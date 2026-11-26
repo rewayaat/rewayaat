@@ -39,8 +39,12 @@ ARABIC_WORD = re.compile(r"[ء-ي٠-٩ٮ-ۓۺ-ۿٰٱً-ٟۖ-ۭـ]+")
 BASMALA = ["بسم", "لله", "لرحمن", "لرحم"]
 
 
+# Thawāb al-Aʿmāl is typed with Persian letters: ی for ي and ک for ك.
+PERSIAN = str.maketrans({"ی": "ي", "ک": "ك", "ۀ": "ه", "ە": "ه"})
+
+
 def skeleton(word):
-    w = DIACRITICS.sub("", word).replace("ٰ", "")
+    w = DIACRITICS.sub("", word.translate(PERSIAN)).replace("ٰ", "")
     w = w.replace("ة", "ه")
     return "".join(ch for ch in w if ch not in DROP)
 
@@ -48,7 +52,7 @@ def skeleton(word):
 def light(word):
     """A stricter form that keeps و and ي, so قال and قيل, or إن and إني, stay apart.
     Short runs must match at this level too; the skeleton alone collides too often."""
-    w = DIACRITICS.sub("", word).replace("\u0670", "")
+    w = DIACRITICS.sub("", word.translate(PERSIAN)).replace("\u0670", "")
     w = w.replace("ة", "ه").replace("ى", "ي").replace("ؤ", "و").replace("ئ", "ي")
     return "".join(ch for ch in w if ch not in "اأإآٱء")
 
