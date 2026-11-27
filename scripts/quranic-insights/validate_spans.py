@@ -22,7 +22,7 @@ QURAN = os.environ.get("QURAN_JSONL", "tmp/qlight-v2/sources/quran.jsonl")
 FIELDS = {"arabic", "english", "chapter"}
 KINDS = {"quote", "partial_quote", "variant", "paraphrase", "number", "surah_name",
          "named_verse", "echo", "story"}
-LINK_KINDS = {"quoted", "explains", "ruling", "theme"}
+LINK_KINDS = {"quoted", "explains", "ruling", "theme", "none"}
 ARABIC = re.compile(r"[؀-ۿ]")
 MAX_EN_WORDS = 40
 # Share of a span's Arabic words that must occur in the verse it names.
@@ -55,13 +55,18 @@ def expand(target):
     return keys
 
 
+def squeeze(word):
+    """Doubled letters collapse: the Uthmani ٱلَّيۡل has one lam where the books write الليل."""
+    return re.sub(r"(.)\1+", r"\1", word)
+
+
 def overlap(text, keys):
-    words = [t[0] for t in tokens(text)]
+    words = [squeeze(t[0]) for t in tokens(text)]
     if not words:
         return 0.0
     pool = set()
     for k in keys:
-        pool.update(verses()[k])
+        pool.update(squeeze(w) for w in verses()[k])
     return sum(w in pool for w in words) / len(words)
 
 
@@ -114,6 +119,10 @@ def validate(inp_path, out_path):
             if ln.get("kind") not in LINK_KINDS:
                 errors.append(f"{where}: kind must be one of {sorted(LINK_KINDS)}")
             en, ar = (ln.get("reason_en") or "").strip(), (ln.get("reason_ar") or "").strip()
+            if ln.get("kind") == "none":
+                if ln.get("check_ar") and not check_ar_matches(vk, ln["check_ar"]):
+                    errors.append(f"{where}: check_ar does not match the verse text")
+                continue
             if not en or len(en.split()) > MAX_EN_WORDS or ARABIC.search(en):
                 errors.append(f"{where}: reason_en missing, over {MAX_EN_WORDS} words, or contains Arabic")
             if not ar or not ARABIC.search(ar):

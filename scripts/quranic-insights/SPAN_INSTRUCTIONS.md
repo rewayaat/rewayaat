@@ -54,6 +54,12 @@ already linked this verse to the narration, with the reason shown in the signal.
   are an `echo` only when the verse is among `verses` with `reviewed` set; otherwise leave
   them out.
 - A shared theme with no wording ("this narration is about patience").
+- A chapter heading that has run into the narration's text («باب تفسير قوله عز وجل ...» in
+  the middle of the Arabic): it belongs to the next narration. Leave it unmarked.
+
+**Quote or echo.** `quote` / `partial_quote` is for words the narration presents as the
+Qur'an's — after a lead-in, in quotation marks, after "Allah says". The same words woven into
+someone's own speech («ولا يقول على الله إلا الحق» as a believer's trait) are an `echo`.
 
 ## Rules for each span
 
@@ -95,13 +101,20 @@ A verse you mark with a `high`-confidence span (not a surah) that is **not** `re
 needs a link for the narration's Qur'an panel, written as the link review wrote them:
 
 - `kind`: `quoted` (the narration quotes or cites it), `explains` (it interprets or applies
-  it), `ruling` (a legal ruling rests on it), `theme` (it makes the same specific point).
+  it), `ruling` (a legal ruling rests on it), `theme` (it makes the same specific point),
+  or `none` (see below).
 - `reason_en`: one sentence, at most 30 words, on what connects **this** narration to
   **this** verse. Name the specific point: "The Imam quotes this verse to prove that …".
   Not "This verse is about …". Credit words to whoever says them: al-Ṣadūq's own comment
   after a narration is al-Ṣadūq's, a narrator's question is the narrator's. Use "the
   Imam", "the Prophet", "Imam Ali"; no praise, no rulings the narration does not state.
 - `reason_ar`: the same sentence in clear Modern Standard Arabic (الإمام، النبي (ص)، الإمام علي (ع)).
+- `kind: "none"` (with no reasons) when the verse's words are only **used**, not cited,
+  explained or relied on: a supplication or ziyara built from Qur'anic phrases, a passage
+  recited at length (give the passage's first verse a real link and the rest `none`), a
+  verse named in a list of things to recite. The phrase is still marked; the reader just
+  is not shown a tafsir link for it. If the narration says something about the recitation
+  (its reward, when to recite it), that is `explains`, not `none`.
 - A verse you found yourself, that is not in `verses`, also needs `check_ar`: its opening
   three or four Arabic words, copied from the lookup tool. A script compares them with the
   Qur'an and throws the verse away if they do not match.
