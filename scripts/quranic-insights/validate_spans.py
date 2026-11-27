@@ -3,6 +3,9 @@
 
     python3 scripts/quranic-insights/validate_spans.py <input.jsonl> <output.jsonl>
     python3 scripts/quranic-insights/validate_spans.py --all <inputs dir> <outputs dir>
+    python3 scripts/quranic-insights/validate_spans.py --pending <inputs dir> <outputs dir>
+        # prints a JSON list of batch names with no output or a failing one: the
+        # span-pass workflow's args, so a rerun picks up exactly what is left
 
 What a wrong answer could break is checked, not trusted: every span must be an exact
 substring of its field; an Arabic quote must share most of its consonant skeleton with
@@ -208,6 +211,15 @@ def validate(inp_path, out_path):
 
 
 def main():
+    if sys.argv[1] == "--pending":
+        inp_dir, out_dir = sys.argv[2], sys.argv[3]
+        names = sorted(f for f in os.listdir(inp_dir) if f.endswith(".jsonl"))
+        pending = [f[:-len(".jsonl")] for f in names
+                   if not os.path.exists(os.path.join(out_dir, f))
+                   or validate(os.path.join(inp_dir, f), os.path.join(out_dir, f))]
+        print(json.dumps(pending))
+        print(f"{len(pending)} of {len(names)} batches pending", file=sys.stderr)
+        return
     if sys.argv[1] == "--all":
         inp_dir, out_dir = sys.argv[2], sys.argv[3]
         bad = 0

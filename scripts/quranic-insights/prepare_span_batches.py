@@ -16,6 +16,10 @@ Batches are sized by text, not by count, so a batch of long narrations is not a 
         # writes tmp/qlight-v2/spans/inputs/batch_NNNN.jsonl
     python3 scripts/quranic-insights/prepare_span_batches.py --root tmp/qlight-v2 --pilot 120
         # writes a stratified pilot to tmp/qlight-v2/spans/pilot-inputs/ instead
+
+    # later: only what is new or whose text changed since a finished run
+    python3 scripts/quranic-insights/prepare_span_batches.py --root tmp/qlight-v2 \
+        --skip-done tmp/qlight-v2/spans/outputs --out tmp/qlight-v2/spans/inputs-<date>
 """
 
 import argparse
@@ -167,8 +171,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="tmp/qlight-v2")
     ap.add_argument("--pilot", type=int, default=0, help="write a stratified pilot of about this many narrations")
+    ap.add_argument("--skip-done", action="append", default=[],
+                    help="output folder of an earlier run: narrations it did, with the same text_hash, are left out")
+    ap.add_argument("--out", help="inputs folder (default <root>/spans/inputs)")
     args = ap.parse_args()
     records, why = build(args.root)
+    if args.skip_done:
+        done = {}
+        for folder in args.skip_done:
+            for f in sorted(os.listdir(folder)):
+                if f.endswith(".jsonl"):
+                    for d in jsonl(os.path.join(folder, f)):
+                        done[d["hadith_id"]] = d.get("text_hash")
+        before = len(records)
+        records = [r for r in records if done.get(r["hadith_id"]) != r["text_hash"]]
+        print(f"skipping {before - len(records)} narrations already done with the same text")
     print(f"{len(records)} narrations in the pass; by source: {dict(why.most_common())}")
     if args.pilot:
         rnd = random.Random(20261127)
@@ -194,7 +211,10 @@ def main():
     else:
         rnd = random.Random(1)
         rnd.shuffle(records)          # mix books and lengths across batches
-        batches = write_batches(records, f"{args.root}/spans/inputs")
+        out_dir = args.out or f"{args.root}/spans/inputs"
+        if os.path.isdir(out_dir) and os.listdir(out_dir):
+            raise SystemExit(f"{out_dir} is not empty; batch names would collide with a run's outputs")
+        batches = write_batches(records, out_dir)
         print(f"{len(batches)} batches")
 
 
