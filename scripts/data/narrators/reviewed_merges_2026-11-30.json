@@ -1,0 +1,17 @@
+[
+ {
+  "group": "r2026-11-30:hand-01",
+  "primary": "n000706",
+  "other": "n038181",
+  "sources": [
+   "najashi:713",
+   "fihrist:429",
+   "ardabili:5754",
+   "khoei:29752",
+   "tusi:5860",
+   "khoei:29741"
+  ],
+  "reason": "[reviewer] al-Khoei identifies the bare ʿAlī b. Ibrāhīm of al-Ṭūsī's al-Hādī companions (#33) with ʿAlī b. Ibrāhīm b. Hāshim al-Qummī, reasoning that al-Ṭūsī would not give him an entry in the Fihrist and leave him out of the Rijāl.",
+  "quote": "الظاهر أنه علي بن إبراهيم بن هاشم القمي الآتي، إذ من البعيد أن يترجم له الشيخ في الفهرست ولا يذكره له في الرجال"
+ }
+]
