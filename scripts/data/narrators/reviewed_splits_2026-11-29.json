@@ -1,0 +1,39 @@
+[
+ {
+  "record": "n002239",
+  "keep": [
+   "ardabili:125",
+   "khoei:23104",
+   "khoei:23106",
+   "tusi:1378"
+  ],
+  "apart": [
+   "khoei:23105"
+  ],
+  "why": "Isḥāq b. al-Faḍl b. ʿAbd al-Raḥmān al-Hāshimī al-Madanī is a different man from Isḥāq b. al-Faḍl b. Yaʿqūb b. al-Faḍl al-Hāshimī (Nawfalī).",
+  "quote": "إسحاق بن الفضل بن عبد الرحمان: الهاشمي المدني، من أصحاب الصادق عليه السلام"
+ },
+ {
+  "record": "n032481",
+  "keep": [
+   "ardabili:3446",
+   "najashi:148"
+  ],
+  "apart": [
+   "khoei:25563"
+  ],
+  "why": "al-Ḥusayn b. Muḥammad b. al-Faḍl b. Tammām is a different man from al-Ḥusayn b. Muḥammad b. al-Faḍl b. Yaʿqūb b. Saʿd al-Hāshimī of al-Najāshī.",
+  "quote": "الحسين بن محمد بن الفضل: ابن تمام: روى عن محمد بن علي بن يحيى الأنصاري"
+ },
+ {
+  "record": "n048046",
+  "keep": [
+   "khoei:32431"
+  ],
+  "apart": [
+   "khoei:32454"
+  ],
+  "why": "Two men. Ibn al-Ṣalt al-Qummī, al-Ṣadūq's shaykh, and al-Khoei's pointer for al-Ḥurr al-ʿĀmilī, which sends the reader to «محمد بن الحسن بن علي بن محمد» — al-Ḥurr's own entry, khoei:32432. Both headings open on those words, and read without the rest of the name the pointer was joined to Ibn al-Ṣalt.",
+  "quote": "محمد بن الحسن الحر العاملي: تقدم بعنوان محمد بن الحسن بن علي بن محمد."
+ }
+]

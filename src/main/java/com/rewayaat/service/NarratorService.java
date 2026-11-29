@@ -270,6 +270,7 @@ public class NarratorService {
                     .query(q -> q.bool(b -> b
                             .mustNot(n -> n.exists(e -> e.field("moved_to")))
                             .mustNot(n -> n.term(t -> t.field("kind").value("scholar")))
+                            .should(beginsOrIsTheName(text, whole))
                             .must(top -> top.functionScore(fs -> fs
                             // Three readings of the same name, the best of them scoring. The
                             // first finds the man, the other two decide which man when several
@@ -386,6 +387,31 @@ public class NarratorService {
 
     private static final List<String> ALL_WHOLE_FIELDS = java.util.stream.Stream
             .concat(WHOLE_HEADING_FIELDS.stream(), WHOLE_NAME_FIELDS.stream()).toList();
+
+    /**
+     * Above every score the match and the books can give, for a man whose name the query
+     * begins or is.
+     *
+     * Everything else in the score is multiplied by how much the books and chains say of a
+     * man, and that factor runs from under one to seven. A man whose name merely holds the
+     * query somewhere inside it, but who is much written about, outscored men whose names
+     * begin with it: «علي بن إبراهيم» put Muḥammad b. ʿAlī b. Ibrāhīm, fifteen entries,
+     * above six men named ʿAlī b. Ibrāhīm, and over 400 names that begin exactly one man's
+     * heading and sit inside others', that man came first 45% of the time. Added outside the
+     * product, the same for every man who qualifies, it orders the two kinds of answer
+     * without touching the order within either.
+     */
+    static final float BEGINS_THE_NAME = 1_000_000.0f;
+
+    private static co.elastic.clients.elasticsearch._types.query_dsl.Query beginsOrIsTheName(
+            String text, boolean whole) {
+        List<String> fields = whole
+                ? java.util.stream.Stream.concat(LEAD_FIELDS.stream(), ALL_WHOLE_FIELDS.stream()).toList()
+                : LEAD_FIELDS;
+        return co.elastic.clients.elasticsearch._types.query_dsl.Query.of(q -> q.constantScore(c -> c
+                .filter(f -> f.multiMatch(m -> m.query(text).type(TextQueryType.Phrase).fields(fields)))
+                .boost(BEGINS_THE_NAME)));
+    }
 
     /** A constant for answering the query whole in «fields» and not in «unless». */
     private static co.elastic.clients.elasticsearch._types.query_dsl.Query wholeName(

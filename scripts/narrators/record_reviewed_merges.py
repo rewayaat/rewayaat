@@ -7,6 +7,9 @@ books that make them one man:
     {"primary": "n000585", "other": "n067727", "reason": "...", "quote": "قد عرفت اتحاده مع سابقه",
      "group": "g038"}
 
+An item may instead name the entry keys themselves, as "sources", when one of them is an entry
+a split recorded in the same round takes off its page.
+
 Each becomes a reviewer «same» over the entry keys the two people hold — the entries their
 pages show, read from the served narrator index — with the reason and the quote as its
 evidence. Entry keys only: build_people lets a «same» join people only when every key in it
@@ -72,10 +75,15 @@ def main():
     decisions, missing = [], []
     for item in judgements:
         one, two = keys.get(item["primary"]), keys.get(item["other"])
-        if not one or not two:
+        if item.get("sources"):
+            # named by entry key: one side is an entry a split in the same round takes off a
+            # page, which has no id of its own until the build mints one
+            sources = list(item["sources"])
+        elif not one or not two:
             missing.append((item["primary"], item["other"]))
             continue
-        sources = one + two
+        else:
+            sources = one + two
         decisions.append(make_decision(
             "same", method="reviewed_duplicate_record", actor="reviewer", confidence="high",
             sources=sources,

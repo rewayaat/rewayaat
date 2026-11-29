@@ -221,3 +221,18 @@ def test_a_judgement_for_another_page_is_not_read_here():
     settled = {"n9|chain_from|محمد بن علي": {"person_id": "n2"}}
     out = join_rows(rows, tables, slugs, None, settled, "n3", "chain_from")
     assert out[0].get("person_id") is None
+
+
+def test_a_judge_is_read_before_the_transliteration():
+    """A judge settles a row whose Arabic two men answer to; an English spelling only one of
+    them carries does not overrule him."""
+    from relations_join import join_rows, english_key
+    tables = ({}, {english_key("Muhammad ibn Ali ibn al-Husayn"): "n067927"})
+    rows = [{"name": "Muhammad ibn Ali ibn al-Husayn", "name_ar": "محمد بن علي بن الحسين"}]
+    from relations_join import arabic_key
+    settled = {f"n000974|narrated_to|{arabic_key('محمد بن علي بن الحسين')}": {"person_id": "n001075"}}
+    out = join_rows(rows, tables, {}, None, settled, "n000974", "narrated_to")
+    assert out[0]["person_id"] == "n001075" and out[0]["settled_by"] == "judge"
+    # no judge: the transliteration still joins it
+    out = join_rows([dict(rows[0])], tables, {}, None, {}, "n000974", "narrated_to")
+    assert out[0]["person_id"] == "n067927"
