@@ -298,6 +298,24 @@ class NarratorNameLookupIntegrationTest extends ElasticsearchTestSupport {
         assertEquals("n001232", first(found("يونس")));
     }
 
+    @Test
+    @DisplayName("a man whose name begins with the query outranks a famous man whose name holds it")
+    void aNameBegunOutranksANameThatHoldsIt() throws Exception {
+        // Muḥammad b. ʿAlī b. Ibrāhīm: fifteen entries, 249 chains, and «علي بن إبراهيم» is
+        // inside his name; the men below have the name as theirs, and one entry apiece.
+        indexDoc(man("n000920", "محمد بن علي بن إبراهيم بن موسى", "Muhammad ibn Ali ibn Ibrahim",
+                15, 249, List.of(), List.of()));
+        indexDoc(man("n067342", "علي بن إبراهيم الهمداني", "Ali ibn Ibrahim al-Hamdani", 1, 0,
+                List.of(), List.of()));
+        indexDoc(man("n038184", "علي بن إبراهيم بن مهزيار", "Ali ibn Ibrahim ibn Mahziyar", 1, 0,
+                List.of(), List.of()));
+        List<String> ids = found("علي بن ابراهيم");
+        assertTrue(ids.indexOf("n000920") > ids.indexOf("n067342")
+                && ids.indexOf("n000920") > ids.indexOf("n038184"), "ranked " + ids);
+        // and he is still first for his own name
+        assertEquals("n000920", first(found("محمد بن علي بن إبراهيم")));
+    }
+
     private String first(List<String> ids) {
         assertFalse(ids.isEmpty(), "the search found nobody");
         return ids.get(0);
