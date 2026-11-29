@@ -2615,19 +2615,30 @@ function initSelect2(select2_id) {
         ],
         optgroupField: 'group',
         lockOptgroupOrder: true,
+        // Tom Select filters what `load` returned against the typed query, word by word,
+        // and a man the server found through an alias or across a hamza — «علي بن ابراهيم»
+        // for «علي بن إبراهيم» — failed that and was dropped. The server's match stands,
+        // and one score for every man keeps them in the order it ranked them.
+        score: function(query) {
+            var score = this.sifter.getScoreFunction(query, this.getSearchOptions());
+            return function(item) {
+                return item.group === 'narrators' ? 1 : score(item);
+            };
+        },
         loadThrottle: 250,
         load: function(query, callback) {
             var term = (query || '').trim();
             if (term.length < 2) {
                 return callback();
             }
-            if (term.indexOf(' ') >= 0) {
-                return callback();
-            }
             var clean = term.replace(/["']/g, "");
-            // Asked for together, so the list does not jump as a second answer lands. Either
-            // side may fail on its own without costing the reader the other.
-            var terms = fetch('/v1/terms/top?term=' + encodeURIComponent(clean))
+            // A name is several words, and turning the list off at the first space hid
+            // every man whose name has more than one. The word completions are of one
+            // word, so a phrase asks for men alone. Asked for together, so the list does
+            // not jump as a second answer lands. Either side may fail on its own without
+            // costing the reader the other.
+            var terms = clean.indexOf(' ') >= 0 ? Promise.resolve([]) :
+                fetch('/v1/terms/top?term=' + encodeURIComponent(clean))
                 .then(function(response) { return response.json(); })
                 .catch(function() { return []; });
             var men = fetch('/v1/narrators?per_page=4&q=' + encodeURIComponent(clean))
