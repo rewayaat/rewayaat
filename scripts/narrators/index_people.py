@@ -287,7 +287,10 @@ PROSE = re.compile(r'(?:كنية|المعروف|يعرف|يكنى|قدوة|سي�
                    r'بال(?:جيم|حاء|خاء|زاي|راء|نون|واو|عين|غين|باء|تاء|ثاء|سين|شين|صاد|ضاد|طاء|ظاء|فاء|قاف|كاف|لام|ميم|هاء|ياء|دال|ذال|معجمة|مهملة)|'
                    # The later books' praise: «… التفرشي السيد الاجل جليل القدر رفيع الشأن».
                    r'الشيخ|شيخ|السيد|الامام|الإمام|جليل|الجليل|الاجل|الأجل|فاضل|عظيم|ورع|'
-                   r'متبحر|مصنف|أستاذ|استاذ|"|؟)')
+                   r'متبحر|مصنف|أستاذ|استاذ|"|؟|'
+                   # al-Kashshī's chapter heads go on past the man: «حماد بن عيسى الجهني البصري
+                   # ودعوة أبى الحسن», «علي بن يقطين واخوته», «جميل بن دراج وغيره».
+                   r'ودعوة|وابنه|وابنيه|واخوته|وإخوته|أخويه|اخويه|وولده|وغيره|وذكر)')
 # Marks of the printed page and of the digital edition, which sit inside a name without being
 # part of it: a line-break hyphen («… بن عبد الله - الكوفي»), OpenITI's milestones and page
 # markers. Dropped from a name, never cut at.
@@ -706,6 +709,31 @@ def tell_apart_shared_headings(documents):
 # عبد» half of «عبد الله».
 FILLER_WORDS = {"بن", "ابن", "بنت", "عبد", "عبيد", "أبي", "ابي", "أبو", "ابو", "أبا", "ابا", "أم", "ذي",
                 "ذو"}
+
+
+# The name of a book is not the name of its author. Ḥammād b. ʿĪsā's «مسائل التلميذ» («the
+# student's questions») gave him the alias «التلميذ», listed on his page beside his kunya.
+TITLE_WORD_BEFORE = re.compile(r'(?:كتاب|كتابه|كتب|مسائل|رسالة|رسالته|رسائل|جوابات|تصنيف|'
+                               r'مصنف)\s*["«“]?\s*$')
+
+
+def a_books_title(alias, texts):
+    """Whether «alias» enters his entries as (part of) the title of a book.
+
+    Its first appearance in every entry that has it must follow a title word; a later one
+    is the book's note on its title — «وتحت الترجمة بخط … القزويني: التلميذ حماد بن عيسى»,
+    the student of the title is Ḥammād — and not a second, independent use of the name.
+    """
+    # «كتاب سليم بن قيس», «تصنيف يونس مولى آل يقطين»: a man's name after the word is the
+    # author's name, his own or another's, never a title
+    if re.search(r"(?:^|\s)(?:بن|ابن|بنت|مولى|أبو|ابو|أبي|ابي|أبا)(?:\s|$)", alias):
+        return False
+    firsts = [match.start() for text in texts
+              for match in [re.search(re.escape(alias), text)] if match]
+    if not firsts:
+        return False
+    return all(TITLE_WORD_BEFORE.search(text[max(0, match.start() - 16):match.start()])
+               for text in texts for match in [re.search(re.escape(alias), text)] if match)
 
 
 def english_for_heading(arabic, aliases, table):
@@ -2655,8 +2683,11 @@ def document(person, source, headless):
 
     all_names_ar = [n["value"] for n in values(person, "primary_names") if n.get("value")]
     not_his = set().union(*(NOT_HIS.get(k, set()) for k in person.get("source_keys") or []))
+    entry_texts = [e.get("text_ar") or "" for e in entries]
     for n in values(person, "arabic_aliases"):
         if not n.get("value") or another_mans_name(person, n["value"]) or not his_alias(n["value"]):
+            continue
+        if a_books_title(n["value"], entry_texts):
             continue
         if normalize_arabic(n["value"]) in not_his:
             continue

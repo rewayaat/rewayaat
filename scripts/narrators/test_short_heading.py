@@ -207,3 +207,24 @@ def test_a_shared_short_heading_is_lengthened_along_his_own_lineage():
     assert jawwani["blurb"].startswith(jawwani["display_en"] + " ")
     # a page whose heading is all the books give him keeps it
     assert stub["display_ar"] == "علي بن إبراهيم"
+
+
+def test_a_book_s_title_is_not_its_author_s_name():
+    from index_people import a_books_title
+    texts = ['رأيت كتابا فيه عبر ومواعظ، وترجمته مسائل التلميذ وتصنيفه عن جعفر بن محمد، وتحت '
+             'الترجمة بخط الحسين بن أحمد بن شيبان القزويني: التلميذ حماد بن عيسى، وهذا الكتاب له',
+             'وترجمته: " مسائل التلميذ وتصنيفه " عن جعفر بن محمد']
+    assert a_books_title("التلميذ", texts)
+    # a name the entry also uses as his name is his
+    assert not a_books_title("الجهني", ["حماد بن عيسى الجهني، له كتاب الجهني"])
+    assert not a_books_title("غريق الجحفة", ["وكان غريق الجحفة"])
+    # the author's name after «كتاب» or «تصنيف» is a name
+    assert not a_books_title("سليم بن قيس العامري", ["هذا نسخة كتاب سليم بن قيس العامري ثم الهلالي"])
+    assert not a_books_title("يونس مولى آل يقطين", ["فقلت: تصنيف يونس مولى آل يقطين"])
+
+
+def test_al_kashshi_s_chapter_head_is_cut_back_to_the_man():
+    from index_people import name_only
+    assert name_only("حماد بن عيسى الجهني البصري ودعوة أبى الحسن") == "حماد بن عيسى الجهني البصري"
+    assert name_only("علي بن يقطين واخوته") == "علي بن يقطين"
+    assert name_only("جميل بن دراج وغيره") == "جميل بن دراج"
