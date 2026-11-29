@@ -55,15 +55,16 @@ def test_prose_in_a_heading_disqualifies_it():
 
 
 def test_a_books_own_spelling_is_preferred_to_ours():
+    # the book drops the ʿayn mark; folded, it is our spelling, and the book's own is kept
     english, made = english_for_heading("عمر بن أذينة",
-                                        ["Umar ibn Adhinah", "Ibn Adina"], TABLE)
-    assert english == "Umar ibn Adhinah"
+                                        ["Umar ibn Udhayna", "Ibn Adina"], TABLE)
+    assert english == "Umar ibn Udhayna"
     assert made is False
 
 
 def test_we_spell_it_ourselves_when_no_book_did():
     english, made = english_for_heading("عمر بن أذينة", ["Ibn Adina"], TABLE)
-    assert english == "Umar ibn Adhinah"
+    assert english == "Umar ibn 'Udhayna"
     assert made is True
 
 
@@ -160,3 +161,49 @@ def test_an_aside_between_dashes_is_dropped_and_the_nisba_after_it_kept():
 def test_a_dash_before_a_name_is_only_a_line_break():
     name = "جعفر بن محمد بن علي بن - الحسين بن علي بن أبي طالب"
     assert name_only(name) == name.replace(" -", "")
+
+
+def test_al_khoei_s_name_after_the_colon_is_his_heading():
+    """«علي بن إبراهيم: ابن مهزيار:» is Ibn Mahziyar, not the seventh bare «علي بن إبراهيم»."""
+    from index_people import khoei_lineage
+    def entry(heading, text):
+        return {"book": "khoei", "heading_ar": heading, "text_ar": text}
+    assert khoei_lineage(entry("علي بن إبراهيم", "علي بن إبراهيم: ابن مهزيار: روى الشيخ عن جماعة")) \
+        == "علي بن إبراهيم بن مهزيار"
+    assert khoei_lineage(entry("علي بن إبراهيم",
+                               "علي بن إبراهيم: ابن إسحاق الطالقاني: من مشايخ الصدوق")) \
+        == "علي بن إبراهيم بن إسحاق الطالقاني"
+    # an honorific is not part of his name, and a comma ends it as a colon does
+    assert khoei_lineage(entry("علي بن إبراهيم",
+                               "علي بن إبراهيم: ابن موسى بن جعفر عليهما السلام، يأتي ذكره")) \
+        == "علي بن إبراهيم بن موسى بن جعفر"
+    # the book's variant readings are dropped from the heading
+    assert khoei_lineage(entry("حميد بن حماد",
+                               "حميد بن حماد: ابن حورا (حوزا) (حواد) التميمي الكوفي: روى")) \
+        == "حميد بن حماد بن حورا التميمي الكوفي"
+    # how he is related to another man stays as the book writes it
+    assert khoei_lineage(entry("عبادة بن الصامت", "عبادة بن الصامت: ابن أخي أبي ذر: من أصحاب")) \
+        == "عبادة بن الصامت ابن أخي أبي ذر"
+    # not his book, not his heading, no «ابن» after the colon: nothing to add
+    assert khoei_lineage({"book": "tusi", "heading_ar": "علي بن إبراهيم",
+                          "text_ar": "علي بن إبراهيم: ابن مهزيار:"}) is None
+    assert khoei_lineage(entry("علي بن إبراهيم", "علي بن محمد: ابن مهزيار:")) is None
+    assert khoei_lineage(entry("علي بن إبراهيم", "علي بن إبراهيم: روى عن أبي بصير")) is None
+
+
+def test_a_shared_short_heading_is_lengthened_along_his_own_lineage():
+    """Al-Jawwānī was the fifth page headed «علي بن إبراهيم»; his lineage tells him apart."""
+    from index_people import tell_apart_shared_headings
+    jawwani = {"person_id": "n000713", "display_ar": "علي بن إبراهيم", "display_en": "Ali ibn Ibrahim",
+               "nasab_ar": "علي بن إبراهيم بن محمد بن الحسن بن محمد بن عبيدالله بن الحسين",
+               "blurb": "Ali ibn Ibrahim was reliable.", "blurb_ar": "علي بن إبراهيم ثقة."}
+    stub = {"person_id": "n038175", "display_ar": "علي بن إبراهيم", "display_en": "Ali ibn Ibrahim"}
+    other = {"person_id": "n000900", "display_ar": "علي بن إبراهيم بن محمد",
+             "display_en": "Ali ibn Ibrahim ibn Muhammad"}
+    assert tell_apart_shared_headings([jawwani, stub, other]) == 1
+    # one link more is still another page's heading, so two
+    assert jawwani["display_ar"] == "علي بن إبراهيم بن محمد بن الحسن"
+    assert jawwani["blurb_ar"].startswith("علي بن إبراهيم بن محمد بن الحسن ")
+    assert jawwani["blurb"].startswith(jawwani["display_en"] + " ")
+    # a page whose heading is all the books give him keeps it
+    assert stub["display_ar"] == "علي بن إبراهيم"

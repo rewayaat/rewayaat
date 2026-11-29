@@ -151,9 +151,13 @@ def vowelled(word):
 
 
 def english_for(arabic, learned):
-    """The whole name in English, word by word, or nothing if it comes out empty."""
+    """The whole name in English, word by word, or nothing if it comes out empty.
+
+    The honorific is not part of the name: «عمر بن علي بن الحسين بن علي بن أبي طالب عليه
+    السلام» was rendered «… ibn Abi Talib 'Alih al-Salam».
+    """
     words = []
-    for word in (arabic or '').split():
+    for word in _HONORIFIC.sub('', arabic or '').split():
         bare = strip(word)
         if not bare:
             continue

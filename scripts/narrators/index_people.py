@@ -611,6 +611,103 @@ def khoei_nisba(entry):
     return [w for w in words if w and w not in NOT_A_NISBA]
 
 
+# He also breaks a long name across the colon: «علي بن إبراهيم: ابن مهزيار: روى الشيخ…». The
+# heading line ends at the first colon, so 821 entries were filed under the opening words alone:
+# seven men — Ibn Mahziyār, al-Ṭāliqānī, Ibn al-Muʿallā, a son of Imam al-Kāẓim's son — each had
+# a page headed «علي بن إبراهيم», and a search for the name returned seven cards no reader could
+# tell apart. The words after the colon are the rest of his name, so the heading carries them.
+KHOEI_LINEAGE = re.compile(r'([^:]{2,80}):\s*(ابن\s[^:،.\n]{1,200}?)\s*(?:[:،.]|$)')
+# «ابن أخي أبي ذر», «ابن عم علي بن الحكم»: how he is related to somebody, which the books use to
+# tell him apart and the heading keeps — but as «ابن», since it is not a link in his own line.
+RELATION_WORDS = re.compile(r'^ابن\s+(?:أخي|أخيه|اخي|أخ|أخت|اخت|أخته|عم|عمه|خال|خاله|بنت|ابنة|امرأة|'
+                            r'امراة|أم|زوجة)(?:\s|$)')
+HONORIFIC = re.compile(r'\s*[-(]*\s*(?:عليهما|عليهم|عليه)\s+السلام\s*[-)]*'
+                       r'|\s*[-(]*\s*(?:رحمه|رحمهما|رضي)\s+الله(?:\s+عنه)?\s*[-)]*'
+                       r'|\s*[-(]*\s*(?:قدس\s+سره|رضوان\s+الله\s+عليهما?)\s*[-)]*')
+
+
+def khoei_lineage(entry):
+    """«entry»'s heading with the rest of the name al-Khoei prints after its colon, or None."""
+    if entry.get("book") != "khoei" or not entry.get("heading_ar"):
+        return None
+    found = KHOEI_LINEAGE.match(entry.get("text_ar") or "")
+    if not found or normalize_arabic(found.group(1)) != normalize_arabic(entry["heading_ar"]):
+        return None
+    rest = HONORIFIC.sub(" ", found.group(2))
+    rest = re.sub(r"\s*\([^)]*\)", "", rest)       # «حورا (حوزا) (حواد)»: the variant readings
+    rest = re.sub(r"\s+-\s+.*$", "", rest)          # «- رضي الدين -»: an aside, and what follows
+    rest = " ".join(rest.split())
+    if not RELATION_WORDS.match(rest):
+        rest = "بن" + rest[len("ابن"):]
+    whole = name_only(found.group(1).strip() + " " + rest)
+    # Cut back to the opening words, the colon was only a colon: «X: ابن فلان روى عنه…»
+    if not whole or normalize_arabic(whole) == normalize_arabic(entry["heading_ar"]):
+        return None
+    return whole
+
+
+def tell_apart_shared_headings(documents):
+    """Lengthen a shortened heading that other pages share, along the man's own lineage.
+
+    The page is headed by the name the books cite him by (short_heading), which is what a
+    reader knows him as — but when that name is also another man's heading, the cards in a
+    search are indistinguishable. Al-Jawwānī, whose lineage in al-Najāshī runs eighteen words
+    to ʿAlī, was headed «علي بن إبراهيم» beside four other men headed exactly so. His heading
+    is lengthened link by link along that lineage, the book's own words, until no other page
+    holds it, and no further than a name's length. A page whose heading is all the books give
+    him is left alone: there is nothing of his to add. Returns how many were lengthened.
+    """
+    live = [d for d in documents if not d.get("moved_to") and d.get("display_ar")]
+    taken = Counter(normalize_arabic(d["display_ar"]) for d in live)
+    lengthened = 0
+    for doc in sorted(live, key=lambda d: d["person_id"]):
+        heading, nasab = doc["display_ar"], doc.get("nasab_ar")
+        if not nasab or taken[normalize_arabic(heading)] < 2:
+            continue
+        words = nasab.split()
+        if normalize_arabic(" ".join(words[:len(heading.split())])) != normalize_arabic(heading):
+            continue
+        better = None
+        for k in range(len(heading.split()) + 1, min(len(words), NASAB_IS_LONG) + 1):
+            # whole links only: it ends where the next «بن» begins, or where the lineage does —
+            # not inside «رأس المذري» or «عبد الله»
+            if words[k - 1] in FILLER_WORDS or (k < len(words) and words[k] not in ("بن", "ابن")):
+                continue
+            candidate = " ".join(words[:k])
+            if name_only(candidate) != candidate:
+                break
+            if not taken[normalize_arabic(candidate)]:
+                better = candidate
+                break
+        if not better:
+            continue
+        taken[normalize_arabic(heading)] -= 1
+        taken[normalize_arabic(better)] += 1
+        old_en = doc.get("display_en") or ""
+        english, made = english_for_heading(better, doc.get("names_en") or [], TRANSLITERATION)
+        english = transliterate.respell(better, english)
+        english, _ = transliterate.checked_english(better, english, doc.get("names_en") or [],
+                                                   TRANSLITERATION)
+        english = english_heading_tidy(english)
+        doc["display_ar"], doc["display_en"], doc["display_en_made"] = better, english, made
+        doc["slug"] = slugify(english or "")
+        if better == nasab:
+            doc["nasab_ar"] = None
+        # the blurb opens on his name
+        if old_en and english and (doc.get("blurb") or "").startswith(old_en):
+            doc["blurb"] = english + doc["blurb"][len(old_en):]
+        if (doc.get("blurb_ar") or "").startswith(heading):
+            doc["blurb_ar"] = better + doc["blurb_ar"][len(heading):]
+        lengthened += 1
+    return lengthened
+
+
+# A heading may not stop on a word that needs the next one: «… بن» is half a link, and «… بن
+# عبد» half of «عبد الله».
+FILLER_WORDS = {"بن", "ابن", "بنت", "عبد", "عبيد", "أبي", "ابي", "أبو", "ابو", "أبا", "ابا", "أم", "ذي",
+                "ذو"}
+
+
 def english_for_heading(arabic, aliases, table):
     """A book's own spelling of this heading where one exists, else ours.
 
@@ -2077,6 +2174,14 @@ def document(person, source, headless):
             "is_printed_entry": "printed_entry" in (profile.get("flags") or ()),
             **where_in_the_book(book, profile),
         })
+    # al-Khoei's heading run on past its colon (khoei_lineage): the entry is filed under his
+    # whole name, and the opening words alone are only where the line broke, not a heading.
+    broken = {}
+    for entry in entries:
+        whole = khoei_lineage(entry)
+        if whole:
+            broken[entry["source_key"]] = (entry["heading_ar"], whole)
+            entry["heading_ar"] = whole
     mark_same_work(entries)
 
     def traced(field, key_name="value"):
@@ -2585,6 +2690,17 @@ def document(person, source, headless):
                                 person.get("primary_arabic_name")) if n}
     # The page's heading is chosen from the headings as the books print them; the cleaned
     # forms are what is searched and listed.
+    # The bare opening words of a broken al-Khoei heading are no heading of his when other men
+    # are filed under the same words — unless a book also files him under exactly those
+    # words. Held by him alone they still name him, and stay: «موسى بن جعفر بن محمد» is a
+    # better heading than the lineage to ʿAlī it opens. The chain resolver and the relations
+    # join read them either way, so the links they made are not moved by the rename.
+    unbroken = {normalize_arabic(e["heading_ar"]) for e in entries
+                if e["source_key"] not in broken and e.get("heading_ar")}
+    only_broken = {normalize_arabic(bare) for bare, _ in broken.values()
+                   if HOLDERS.get(normalize_arabic(bare), 0) > 1} - unbroken
+    broken_off = {h for h in headings_ar if normalize_arabic(h) in only_broken}
+    headings_ar -= broken_off
     raw_headings_ar = set(headings_ar)
     headings_ar = {name_only(h) for h in headings_ar} - {""}
     search_ar = searchable(sorted(headings_ar),
@@ -2616,6 +2732,10 @@ def document(person, source, headless):
     display_ar = anchor.get("primary_arabic_name") or person.get("primary_arabic_name")
     # What relations_join keys on, as it stood before run-on headings were cut: see _join_ar.
     raw_display_ar = display_ar
+    lineage_heading = (person.get("anchor") in broken
+                       and normalize_arabic(broken[person["anchor"]][0]) in only_broken)
+    if lineage_heading:
+        display_ar = broken[person["anchor"]][1]
     raw_names_ar = [n for n in all_names_ar if not group_kind[n]]
     def split_by_evidence(raw):
         """What the entry's words hold, and what only a record says."""
@@ -2696,7 +2816,7 @@ def document(person, source, headless):
     # well past the Arabic; a book's English a word or two longer is its own spelling.
     runs_on = bool(cut_prose and display_en
                    and len(display_en.split()) > len(display_ar.split()) + 2)
-    if display_ar != nasab_ar or runs_on:
+    if display_ar != nasab_ar or runs_on or lineage_heading:
         # The Arabic moved to his filing name, so the English follows it rather than going on
         # reciting a lineage the Arabic beside it no longer does — or the prose the Arabic
         # was cut free of, which the anchor's English was made from.
@@ -2786,7 +2906,8 @@ def document(person, source, headless):
     # (al-Mufīd, Ibn al-Walīd), and a name two records hold joins nobody. Everyone else is
     # joined exactly as before.
     newly_cut = cut_prose and not cut_by_earlier_list(raw_display_ar)
-    join_ar = list(raw_headings_ar) + raw_names_ar + [raw_display_ar if newly_cut else display_ar]
+    join_ar = (list(raw_headings_ar) + sorted(broken_off) + raw_names_ar
+               + [raw_display_ar if newly_cut else display_ar])
     join_en = list(names_en) + ([] if newly_cut or runs_on else [display_en])
     return {
         "_join_ar": join_ar,
@@ -2794,7 +2915,7 @@ def document(person, source, headless):
         # the chain resolver alone (kept in the dump, dropped before the load). Cut, al-
         # Ardabīlī's «أبو على الأشعري اسمه أحمد بن إدريس ويجئ لغيره» became a second
         # «أبو على الأشعري», and al-Kulaynī's shaykh lost 22 links to a tie with it.
-        "_resolver_headings_ar": sorted(set(raw_headings_ar) | {raw_display_ar} - {None}),
+        "_resolver_headings_ar": sorted(set(raw_headings_ar) | broken_off | {raw_display_ar} - {None}),
         "_join_en": join_en,
         "person_id": person["person_id"],
         # the anchor entry's own heading, not the longest name the merge found: that gave Ibn Abi
@@ -3138,6 +3259,8 @@ def main():
     # أبي عبد الله», or Khoei's index read in English against the Arabic of the rest —
     # arrived as two rows each carrying one book. Regrouped by the man the name reaches,
     # which also puts his id on the row so the page can link it.
+    counts["shortened headings another page shared, lengthened along his lineage"] = \
+        tell_apart_shared_headings(documents)
     settled = relations_join.load_settled()
     if settled:
         print(f"  {len(settled):,} rows a judge settled, where no name reaches one man")
