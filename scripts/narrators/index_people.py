@@ -2699,11 +2699,20 @@ def document(person, source, headless):
                 if e["source_key"] not in broken and e.get("heading_ar")}
     only_broken = {normalize_arabic(bare) for bare, _ in broken.values()
                    if HOLDERS.get(normalize_arabic(bare), 0) > 1} - unbroken
+    # held by him alone, the bare words stay a heading: they are what the chains call him
+    headings_ar |= {bare for bare, _ in broken.values() if normalize_arabic(bare) not in only_broken}
     broken_off = {h for h in headings_ar if normalize_arabic(h) in only_broken}
     headings_ar -= broken_off
+    # Every broken entry's bare words, whether or not they were also one of his headings, are
+    # what the resolver and the join read before the fix, and go on reading: without them
+    # al-Ṣadūq lost «محمد بن علي بن الحسين», and al-Ṣaffār's student row went to the line
+    # al-Ṭūsī gives Imam al-Bāqir.
+    bare_keys = {bare for bare, _ in broken.values()} | broken_off
     raw_headings_ar = set(headings_ar)
     headings_ar = {name_only(h) for h in headings_ar} - {""}
-    search_ar = searchable(sorted(headings_ar),
+    # The chain search goes on reading the bare words a broken heading gave way to: which
+    # narrations a page finds is not this change's to decide.
+    search_ar = searchable(sorted(headings_ar | ({name_only(h) for h in broken_off} - {""})),
                            sorted({without_note(n["value"])[0] for n in values(person, "arabic_aliases")
                                    if n.get("value") and his_alias(n["value"])
                                    and normalize_arabic(n["value"]) not in not_his
@@ -2732,8 +2741,9 @@ def document(person, source, headless):
     display_ar = anchor.get("primary_arabic_name") or person.get("primary_arabic_name")
     # What relations_join keys on, as it stood before run-on headings were cut: see _join_ar.
     raw_display_ar = display_ar
-    lineage_heading = (person.get("anchor") in broken
-                       and normalize_arabic(broken[person["anchor"]][0]) in only_broken)
+    # A page anchored on a broken entry is headed by the whole name; a name over seven words
+    # is still shortened below, to the bare words where they name him alone.
+    lineage_heading = person.get("anchor") in broken
     if lineage_heading:
         display_ar = broken[person["anchor"]][1]
     raw_names_ar = [n for n in all_names_ar if not group_kind[n]]
@@ -2906,7 +2916,7 @@ def document(person, source, headless):
     # (al-Mufīd, Ibn al-Walīd), and a name two records hold joins nobody. Everyone else is
     # joined exactly as before.
     newly_cut = cut_prose and not cut_by_earlier_list(raw_display_ar)
-    join_ar = (list(raw_headings_ar) + sorted(broken_off) + raw_names_ar
+    join_ar = (list(raw_headings_ar) + sorted(bare_keys) + raw_names_ar
                + [raw_display_ar if newly_cut else display_ar])
     join_en = list(names_en) + ([] if newly_cut or runs_on else [display_en])
     return {
@@ -2915,7 +2925,7 @@ def document(person, source, headless):
         # the chain resolver alone (kept in the dump, dropped before the load). Cut, al-
         # Ardabīlī's «أبو على الأشعري اسمه أحمد بن إدريس ويجئ لغيره» became a second
         # «أبو على الأشعري», and al-Kulaynī's shaykh lost 22 links to a tie with it.
-        "_resolver_headings_ar": sorted(set(raw_headings_ar) | broken_off | {raw_display_ar} - {None}),
+        "_resolver_headings_ar": sorted(set(raw_headings_ar) | bare_keys | {raw_display_ar} - {None}),
         "_join_en": join_en,
         "person_id": person["person_id"],
         # the anchor entry's own heading, not the longest name the merge found: that gave Ibn Abi

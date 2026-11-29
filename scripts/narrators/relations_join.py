@@ -103,15 +103,18 @@ def lookup(documents):
 
 def whose(row, tables):
     """The man a row names, read from its Arabic first and its transliteration second."""
-    by_arabic, by_english = tables
+    return whose_arabic(row, tables) or whose_english(row, tables)
+
+
+def whose_arabic(row, tables):
     written = row.get("name") or ""
     folded = arabic_key(row.get("name_ar") or (written if _has_arabic(written) else ""))
-    if folded in by_arabic:
-        return by_arabic[folded]
-    latin = english_key(written)
-    if latin in by_english:
-        return by_english[latin]
-    return None
+    return tables[0].get(folded) if folded else None
+
+
+def whose_english(row, tables):
+    latin = english_key(row.get("name") or "")
+    return tables[1].get(latin) if latin else None
 
 
 #: The letters a careful Arabic typesetter writes and a hasty one drops. Counting them is
@@ -216,8 +219,9 @@ def settled_for(settled, subject, field, row):
     which candidate the served chains stand beside him, which candidate's own entry names
     him back. That reading is done offline and lands in a table keyed by the man, the list
     and the folded name — the same row the page prints. The judge's answer is consulted
-    only after the names have failed, so it can never overrule a name that does reach one
-    man.
+    only after the Arabic name has failed, so it can never overrule an Arabic name that does
+    reach one man; it comes before the transliteration, which is weaker evidence than his
+    reading.
     """
     if not settled or not subject or not field:
         return None
@@ -234,13 +238,22 @@ def join_rows(rows, tables, slugs, displays=None, settled=None, subject=None, fi
     order, groups = [], defaultdict(list)
     by_name, by_judge = set(), set()
     for row in rows:
-        pid = whose(row, tables)
+        # The Arabic, then the judge, then the transliteration. A judge reads the rows whose
+        # Arabic two men answer to, and the English that happens to be one man's spelling is
+        # weaker evidence than his reading: al-Ṣaffār's student «محمد بن علي بن الحسين», which
+        # a judge gave to al-Ṣadūq, went to the line al-Ṭūsī gives Imam al-Bāqir the day that
+        # line's English lost its «ʿAliham al-Salam» and became the only page spelt so.
+        pid = whose_arabic(row, tables)
         if pid:
             by_name.add(pid)
         else:
             pid = settled_for(settled, subject, field, row)
             if pid:
                 by_judge.add(pid)
+            else:
+                pid = whose_english(row, tables)
+                if pid:
+                    by_name.add(pid)
         # A row reaching nobody falls back to its own spelling, which is what the grouping
         # did before any of this: two rows that are the same name are the same row whether
         # or not we can say whose name it is. Only a row with no key at all stands alone,

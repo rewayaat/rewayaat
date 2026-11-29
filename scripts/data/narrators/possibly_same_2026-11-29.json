@@ -1,0 +1,28 @@
+{
+ "possibly_same": [
+  {
+   "pair": "r2026-11-29:hand-02",
+   "a": "n038181",
+   "b": "n002146",
+   "book": "ardabili",
+   "quote_ar": "كأنه الهمداني",
+   "why": "al-Ardabīlī takes the ʿAlī b. Ibrāhīm of Kitāb al-Ḍuʿafāʾ, who «had a tie to Abū al-Ḥasan», to be al-Hamdānī — «as though he were», not certain."
+  },
+  {
+   "pair": "r2026-11-29:m1-20",
+   "a": "n019226",
+   "b": "n036644",
+   "book": "khoei",
+   "quote_ar": "كوفي، ذكر في الوسيط والمجمع: أن الشيخ ذكره في أصحاب الصادق عليه السلام، والظاهر أنه سهو",
+   "why": "Al-Khoei lists the two separately (Baqir vs Sadiq) but Ardabili's note appears to conflate them."
+  },
+  {
+   "pair": "r2026-11-29:m4-18",
+   "a": "n012272",
+   "b": "n066660",
+   "book": "khoei",
+   "quote_ar": "الشيخ محمد بن جعفر الحائري: فاضل، جليل، له كتاب ما اتفق من الاخبار في فضل الأئمة الأطهار",
+   "why": "Both are called al-Ha'iri, but Khoei does not identify them and b's famous work is al-Mazar, not a book on virtues."
+  }
+ ]
+}
