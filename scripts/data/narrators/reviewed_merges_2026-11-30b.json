@@ -1,0 +1,149 @@
+[
+ {
+  "group": "a2026-11-30:01",
+  "primary": "n000250",
+  "other": "n035673",
+  "reason": "[audit of the top 25] al-Ardabīlī's kunya entry names him: Abū ʿAlī al-Ashʿarī is Aḥmad b. Idrīs.",
+  "quote": "أبو على الأشعري اسمه أحمد بن إدريس"
+ },
+ {
+  "group": "a2026-11-30:02",
+  "primary": "n000924",
+  "other": "n038701",
+  "reason": "[audit of the top 25] al-Khoei identifies this Muḥammad b. Khālid by the man who narrates from him.",
+  "quote": "أقول: الظاهر أنه محمد بن خالد البرقي الآتي بقرينة راويه"
+ },
+ {
+  "group": "a2026-11-30:03",
+  "primary": "n000924",
+  "other": "n067612",
+  "reason": "[audit of the top 25] al-Khoei: «محمد البرقي» = Muḥammad b. Khālid, except the reports from al-Ṣaffār, which are a grandson's.",
+  "quote": "أقول: هذا هو محمد بن خالد البرقي، إلا فيما روى فيه عن الصفار، فإنه من أحفاد محمد بن خالد البرقي"
+ },
+ {
+  "group": "a2026-11-30:04",
+  "primary": "n000912",
+  "other": "n038593",
+  "reason": "[audit of the top 25] al-Khoei reads al-Ṭūsī's «محمد بن أبي عمر (أبي عمرة)» as Muḥammad b. Abī ʿUmayr, the cloth-seller.",
+  "quote": "أقول: الصحيح من هذه النسخ محمد بن أبي عمير"
+ },
+ {
+  "group": "a2026-11-30:05",
+  "primary": "n000912",
+  "other": "n038596",
+  "reason": "[audit of the top 25] al-Khoei's pointer to the same entry.",
+  "quote": "محمد بن أبي عمير: بياع السابري: تقدم في محمد بن أبي عمر"
+ },
+ {
+  "group": "a2026-11-30:06",
+  "primary": "n000912",
+  "other": "n039282",
+  "reason": "[audit of the top 25] al-Khoei: the «ابن زياد» al-Ṭāṭarī narrates from is Ibn Abī ʿUmayr (Muḥammad b. Ziyād).",
+  "quote": "أقول: الظاهر أنه محمد بن أبي عمير، وقد تقدمت ترجمته"
+ },
+ {
+  "group": "a2026-11-30:07",
+  "primary": "n000912",
+  "other": "n045959",
+  "reason": "[audit of the top 25] al-Khoei: Muḥammad b. Ziyād al-Azdī is Ibn Abī ʿUmayr.",
+  "quote": "أقول: هو محمد بن أبي عمير المتقدم"
+ },
+ {
+  "group": "a2026-11-30:08",
+  "primary": "n000912",
+  "other": "n039275",
+  "reason": "[audit of the top 25] al-Khoei's catalogue of the 4,715 chains under the bare «ابن أبي عمير» refers the reader to his biography under Muḥammad b. Abī ʿUmayr.",
+  "quote": "وتقدمت ترجمته بعنوان محمد بن أبي عمير"
+ },
+ {
+  "group": "a2026-11-30:09",
+  "primary": "n000170",
+  "other": "n037098",
+  "reason": "[audit of the top 25] al-Khoei equates «الحسين بن محمد» and «الحسين بن محمد الأشعري» with al-Ḥusayn b. Muḥammad b. ʿĀmir al-Ashʿarī, whose entry is on this page.",
+  "quote": "أقول: هو متحد مع الحسين بن محمد بن عامر الأشعري الآتي"
+ },
+ {
+  "group": "a2026-11-30:10",
+  "primary": "n000220",
+  "other": "n031687",
+  "reason": "[audit of the top 25] The rest of al-Ardabīlī's entry on Aḥmad b. Muḥammad b. ʿĪsā, cut off into a page of its own.",
+  "quote": "أحمد بن محمد بن عيسى عن عبد الله بن - المغيرة"
+ },
+ {
+  "group": "a2026-11-30:11",
+  "primary": "n000220",
+  "other": "n068048",
+  "reason": "[audit of the top 25] al-Khoei: the «أبو جعفر النحوي» of one Tahdhīb report reads «أبو جعفر» in the Istibṣār and is al-Ashʿarī.",
+  "quote": "وعليه فالظاهر أنه أحمد بن محمد بن عيسى، بقرينة الراوي والمروي عنه"
+ },
+ {
+  "group": "a2026-11-30:12",
+  "primary": "n000205",
+  "other": "n016055",
+  "reason": "[audit of the top 25] al-Khoei: the grandfather of Aḥmad b. ʿAbd Allāh is al-Barqī.",
+  "quote": "أقول: هذا هو أحمد بن أبي عبد الله البرقي، روى عنه حفيده أحمد بن عبد الله"
+ },
+ {
+  "group": "a2026-11-30:13",
+  "primary": "n000923",
+  "other": "n038677",
+  "reason": "[audit of the top 25] al-Khoei identifies Tafsīr al-Qummī's Muḥammad b. al-Ḥusayn.",
+  "quote": "أقول: الظاهر أن محمد بن الحسين هذا، هو محمد بن الحسين بن أبي الخطاب"
+ },
+ {
+  "group": "a2026-11-30:14",
+  "primary": "n000085",
+  "other": "n016225",
+  "reason": "[audit of the top 25] al-Khoei: the father of Aḥmad and Muḥammad is Ibn Faḍḍāl.",
+  "quote": "أقول: هذا هو الحسن بن علي بن فضال، وتقدمت ترجمته"
+ },
+ {
+  "group": "a2026-11-30:15",
+  "primary": "n001068",
+  "other": "n039736",
+  "reason": "[audit of the top 25] al-Khoei: Muḥammad b. Aḥmad b. al-Walīd is Ibn al-Walīd (d. 343).",
+  "quote": "فإن الظاهر، أن محمد بن أحمد بن الوليد هو محمد بن الحسن بن أحمد بن الوليد المتوفى سنة (343)"
+ },
+ {
+  "group": "a2026-11-30:16",
+  "primary": "n001068",
+  "other": "n060717",
+  "reason": "[audit of the top 25] al-Khoei: al-Ṣadūq's shaykh «محمد بن أحمد بن الوليد» is Ibn al-Walīd.",
+  "quote": "أقول: الظاهر أنه محمد بن الحسن بن أحمد بن الوليد الآتي"
+ },
+ {
+  "group": "a2026-11-30:17",
+  "primary": "n000907",
+  "other": "n038845",
+  "reason": "[audit of the top 25] al-Khoei closes his catalogue of the 2,276 chains under the bare «محمد بن مسلم» by identifying him.",
+  "quote": "أقول: محمد بن مسلم هذا، هو محمد بن مسلم بن رياح"
+ },
+ {
+  "group": "a2026-11-30:18",
+  "primary": "n000034",
+  "other": "n024653",
+  "reason": "[audit of the top 25] al-Khoei: «ابن أبي إسحاق» is a misprint for «أبي إسحاق», who in these reports is Ibrāhīm b. Hāshim.",
+  "quote": "والمراد بأبي إسحاق في هذه الروايات، هو إبراهيم بن هاشم"
+ },
+ {
+  "group": "a2026-11-30:19",
+  "primary": "n000515",
+  "other": "n039281",
+  "reason": "[audit of the top 25] al-Khoei refers «ابن زياد», from whom al-Kulaynī's «عدة من أصحابنا» narrate, to Sahl b. Ziyād's biography.",
+  "quote": "وتقدمت ترجمته بعنوان سهل بن زياد"
+ },
+ {
+  "group": "a2026-11-30:20",
+  "primary": "n038181",
+  "other": "n033884",
+  "reason": "[audit] al-Khoei's pointer for «علي بن محمد بن إبراهيم بن محمد الهمداني», the deputy al-Ardabīlī names, sends the reader to ʿAlī b. Ibrāhīm b. Muḥammad al-Hamdānī; al-Khoei calls the inverted name al-ʿAllāma's slip.",
+  "quote": "علي بن محمد بن إبراهيم: ابن محمد الهمداني: تقدم في علي بن إبراهيم بن محمد الهمداني."
+ },
+ {
+  "group": "a2026-11-30:21",
+  "primary": "n000907",
+  "other": "n047642",
+  "reason": "[audit of the top 25] al-Khoei's «ابن مسلم», from al-Bāqir and al-Ṣādiq with Ḥarīz narrating from him, is referred to Muḥammad b. Muslim.",
+  "quote": "وتقدمت ترجمته بعنوان محمد بن مسلم."
+ }
+]
