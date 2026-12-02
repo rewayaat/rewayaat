@@ -31,19 +31,23 @@
     }
 
     /**
-     * Tom Select's scoring, except that a narrator the server returned is never dropped.
+     * What the server answered for the query being typed, and nothing else, in its order.
      *
-     * Tom Select filters what `load` returned against the typed query, word by word. The
-     * server already matched the man — through his aliases, across a hamza, with one
-     * letter's slip — so «علي بن ابراهيم» found «علي بن إبراهيم» and Tom Select then threw
-     * him out, because «ابراهيم» is not a substring of «إبراهيم».
+     * Every suggestion comes from the server, which already matched it — a man through his
+     * aliases or across a hamza, a word across its harakat — so Tom Select's own filtering
+     * against the typed text only throws good answers out («الصَّلَاة» typed, «الصلاة» offered,
+     * no substring in common). Each answer replaces the options before it (`freshOptions`), so
+     * a score of one for every option left shows exactly the latest answer, in its order.
+     * Kept instead of replaced, the men for «زرارة» stayed in the list under «صفوان».
      */
-    function keepNarrators(query) {
-        var score = this.sifter.getScoreFunction(query, this.getSearchOptions());
-        return function (item) {
-            // one score for all of them, so they keep the order the server ranked them in
-            return item.group === 'narrators' ? 1 : score(item);
-        };
+    function everyOption() {
+        return function () { return 1; };
+    }
+
+    /** Drop what an earlier query loaded, and let Tom Select ask again for a query it saw. */
+    function freshOptions(control) {
+        control.clearOptions();
+        control.loadedSearches = {};
     }
 
     function t(key, fallback) {
@@ -169,14 +173,16 @@
             optgroupField: 'group',
             lockOptgroupOrder: true,
             searchField: ['text', 'ar'],
-            score: keepNarrators,
+            score: everyOption,
             loadThrottle: 250,
             load: function (query, callback) {
                 var term = (query || '').trim();
                 // Two letters: the same floor the search page uses.
                 if (term.length < 2) {
+                    freshOptions(this);
                     return callback();
                 }
+                var control = this;
                 var clean = term.replace(/["']/g, '');
                 // A name is several words — «علي بن إبراهيم» — and turning the list off
                 // at the first space hid every man whose name has more than one. The
@@ -209,6 +215,7 @@
                             results.push({ value: item, text: item, group: 'terms' });
                         }
                     });
+                    freshOptions(control);
                     callback(results);
                 }).catch(function () { callback(); });
             },
