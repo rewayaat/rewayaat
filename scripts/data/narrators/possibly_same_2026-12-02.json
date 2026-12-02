@@ -1,0 +1,92 @@
+{
+ "possibly_same": [
+  {
+   "pair": "s2026-12-02:A007",
+   "a": "n067151",
+   "b": "n000183",
+   "book": "khoei",
+   "quote_ar": "إسحاق بن عمار بن حيان: = إسحاق بن عمار. = إسحاق بن عمار الساباطي.",
+   "why": "Al-Khoei's heading equates the page's Ishaq b. Ammar b. Hayyan with Ishaq b. Ammar al-Sabati with no hedge in the entry."
+  },
+  {
+   "pair": "s2026-12-02:A017",
+   "a": "n009029",
+   "b": "n000769",
+   "book": "khoei",
+   "quote_ar": "ولا شك في اتحادهما",
+   "why": "Al-Khoei says there is no doubt that al-Abbas b. Musa al-Warraq and al-Tusi's al-Abbas b. Muhammad al-Warraq are one man."
+  },
+  {
+   "pair": "s2026-12-02:A085",
+   "a": "n008446",
+   "b": "n013123",
+   "book": "khoei",
+   "quote_ar": "أقول: هو محمد بن عمران مولى أبي جعفر عليه السلام الآتي",
+   "why": "Equated with the client of Abu Jafar, who is on the target page."
+  },
+  {
+   "pair": "s2026-12-02:A124",
+   "a": "n067281",
+   "b": "n032826",
+   "book": "khoei",
+   "quote_ar": "وتقدمت ترجمته بعنوان (زكريا أبو يحيى كوكب الدم)",
+   "why": "Only the Abu Yahya Kawkab al-Dam entries are Zakariyya Abu Yahya Kawkab al-Dam; the other entries are Zakariyya al-Kalabi and Abu Yahya al-Da'a."
+  },
+  {
+   "pair": "s2026-12-02:A156",
+   "a": "n000990",
+   "b": "n038880",
+   "book": "khoei",
+   "quote_ar": "الظاهر أن محمد بن يحيى هذا، هو محمد بن يحيى الخزاز الآتي",
+   "why": "Khoei identifies the subject with al-Khazzaz from the narrator evidence."
+  },
+  {
+   "pair": "s2026-12-02:A218",
+   "a": "n000110",
+   "b": "n067949",
+   "book": "khoei",
+   "quote_ar": "هو الحسن بن زياد الطائي",
+   "why": "Ibn Ziyad al-Ta'i is al-Hasan b Ziyad al-Ta'i, whom Khoei equates with al-Hasan b Ziyad al-Attar (khoei:24768)."
+  },
+  {
+   "pair": "s2026-12-02:B029",
+   "a": "n037866",
+   "b": "n009145",
+   "book": "khoei",
+   "quote_ar": "عبد الرحمان بن زياد: = عبد الرحمان بن القصير.",
+   "why": "Equated with Abd al-Rahman al-Qasir, whose own entry says his identity with Ibn Ziyad al-Qasir is likely."
+  },
+  {
+   "pair": "s2026-12-02:A205",
+   "a": "n000183",
+   "b": "n067151",
+   "book": "khoei",
+   "quote_ar": "إسحاق بن عمار الساباطي: = إسحاق بن عمار بن حيان",
+   "why": "Khoei equates al-Sabati with Ishaq b. Ammar b. Hayyan."
+  },
+  {
+   "pair": "s2026-12-02:D004",
+   "a": "n002613",
+   "b": "n037809",
+   "book": null,
+   "quote_ar": "روى محمد بن عبد الرحمن بن أبي ليلى عن أبيه عن أبي جعفر عليه السلام",
+   "why": "Same name with no distinguishing lineage, and Ardabili already files the narrator-of-his-son entry on the first page."
+  },
+  {
+   "pair": "s2026-12-02:D029",
+   "a": "n009706",
+   "b": "n029514",
+   "book": null,
+   "quote_ar": "من أصحاب الجواد (عليه السلام)",
+   "why": "Same name with a Tusi entry in the same chapter; the doubled 'dawud' is a copyist variant."
+  },
+  {
+   "pair": "s2026-12-02:D030",
+   "a": "n010698",
+   "b": "n033887",
+   "book": null,
+   "quote_ar": "كأن علي بن محمد بن الجهم، هو علي بن الجهم المتقدم",
+   "why": "Ardabili's entry cites Ibn Babawayh, matching the Saduq report on the page, so both are the same narrator."
+  }
+ ]
+}

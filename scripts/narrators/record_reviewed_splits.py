@@ -7,7 +7,8 @@ are another man, with the words in the books that make them two:
     {"record": "n012308", "keep": ["tusi:6407", ...], "apart": ["khoei:32384", ...],
      "why": "...", "quote": "فالظهر أنه غير محمد بن الحسن البراني الآتي"}
 
-Each becomes a reviewer «partition» and a reviewer «distinct» over the two groups. The
+Each becomes a reviewer «partition» and a reviewer «distinct» over the two groups — or over
+every group, when "apart_groups" lists the entries taken off as several men. The
 distinct is hard at reviewer rank, so no rule, agent or name match joins them again; the
 partition is what build_people splits on. The man's other records follow whichever side
 their own decisions reach. The «apart» side is minted a new id (a split, `split_from`).
@@ -44,7 +45,9 @@ def main():
     run = "review:" + os.path.splitext(os.path.basename(args.judgements))[0]
     decisions = []
     for item in judgements:
-        groups = [item["keep"], item["apart"]]
+        # "apart_groups" when the entries taken off are themselves several men: al-Ṣayrafī's
+        # page held Ibn Isḥāq of the Sīra, Ibn al-Nadīm and Ibn Abān, each apart from the others
+        groups = [item["keep"]] + (item.get("apart_groups") or [item["apart"]])
         held = {membership.get(k) for g in groups for k in g}
         if held != {item["record"]}:
             raise SystemExit(f"{item['record']}: the keys are held by {sorted(map(str, held))}, "

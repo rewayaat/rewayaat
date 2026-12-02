@@ -1,0 +1,309 @@
+[
+ {
+  "record": "n000218",
+  "keep": [
+   "fihrist:118",
+   "khoei:22640",
+   "khoei:22650",
+   "najashi:222",
+   "tusi:6131"
+  ],
+  "apart": [
+   "ardabili:2050"
+  ],
+  "why": "Ahmad b. Ali b. Ibrahim b. Muhammad b. al-Hasan al-Jawani (Abu al-Abbas) is a different man from Ahmad b. Ali b. Muhammad b. Jafar al-Alawi al-Aqiqi.",
+  "quote": "يكنى أبا العباس الكوفي الجواني روى عنه التلعكبري أحاديث يسيرة"
+ },
+ {
+  "record": "n000753",
+  "keep": [
+   "ardabili:5987",
+   "khoei:30261",
+   "najashi:761",
+   "tusi:5453"
+  ],
+  "apart": [
+   "khoei:30262"
+  ],
+  "why": "Ali b. Ali b. Zarin al-Khuzai, brother of Di'bil, is not the later shaykh Ali b. Ali b. Abd al-Samad of Muntajab al-Din.",
+  "quote": "الشيخ ركن الدين علي بن علي ابن عبد الصمد: فقيه، (ثقة)، قرأ على والده"
+ },
+ {
+  "record": "n000826",
+  "keep": [
+   "ardabili:6361",
+   "fihrist:1247",
+   "khoei:31130",
+   "khoei:31131",
+   "khoei:31132",
+   "khoei:31133",
+   "najashi:834",
+   "tusi:3765"
+  ],
+  "apart": [
+   "ardabili:1769",
+   "fihrist:1253",
+   "khoei:31137"
+  ],
+  "why": "Isa b. Abdullah b. Muhammad b. Umar differs from Isa b. Abdullah al-Hashimi, whom al-Saduq gives as son of Abdullah b. Ali b. Umar, per Khoei.",
+  "quote": "الظاهر تعدد الرجلين كما هو ظاهر الشيخ"
+ },
+ {
+  "record": "n000920",
+  "keep": [
+   "ardabili:1273",
+   "ardabili:7451",
+   "ardabili:7460",
+   "ardabili:7464",
+   "duafa:131",
+   "fihrist:1353",
+   "fihrist:615",
+   "khoei:33185",
+   "khoei:33308",
+   "khoei:36249",
+   "najashi:932",
+   "tusi:5520"
+  ],
+  "apart": [
+   "khoei:33307",
+   "khoei:33314",
+   "khoei:33315"
+  ],
+  "why": "Muhammad ibn Ali ibn Ibrahim Abu Sumayna is distinct, per al-Khoei, from Muhammad ibn Ali al-Qurashi (narrator of Ibn Abi al-Qasim) and from the other Kufan Sayrafi.",
+  "quote": "أن محمد بن علي القرشي، غير أبي سمينة فراجع"
+ },
+ {
+  "record": "n000940",
+  "keep": [
+   "ardabili:1106",
+   "duafa:142",
+   "khoei:32175",
+   "khoei:32180",
+   "khoei:32202",
+   "khoei:36006",
+   "khoei:37262",
+   "najashi:953"
+  ],
+  "apart": [
+   "khoei:32192"
+  ],
+  "why": "Muhammad ibn Ismail ibn Ahmad ibn Bashir al-Barmaki is not Muhammad ibn Ismail ibn al-Fadl al-Hashimi, a narrator from Imam Musa al-Kazim.",
+  "quote": "روى عن أبي الحسن موسى عليه السلام، النص على امامة ابنه علي بن موسى الرضا"
+ },
+ {
+  "record": "n002203",
+  "keep": [
+   "ardabili:1983",
+   "khoei:22384",
+   "khoei:22385",
+   "khoei:22387",
+   "tusi:6096"
+  ],
+  "apart": [
+   "ardabili:72"
+  ],
+  "why": "Ahmad b. Bishr b. Hammad al-Sayrafi (Companions of al-Sadiq) is a different man from Ahmad b. Bashir al-Barqi.",
+  "quote": "أحمد بن بشر بن حماد الصيرفي"
+ },
+ {
+  "record": "n002944",
+  "keep": [
+   "ardabili:1045",
+   "khoei:31923",
+   "khoei:33230"
+  ],
+  "apart": [
+   "khoei:33627"
+  ],
+  "why": "Muhammad b. Muhammad b. Ali al-Hamdani is the son of Muhammad b. Abi al-Khayr (Ali b. Zafar), not the father himself.",
+  "quote": "ابنه محمد بن محمد بن علي الحمداني فقيه فاضل"
+ },
+ {
+  "record": "n004286",
+  "keep": [
+   "khoei:22660",
+   "khoei:22669"
+  ],
+  "apart": [
+   "khoei:22668",
+   "khoei:22671"
+  ],
+  "why": "Ahmad b. Amr b. Kaysaba (Abu al-Malik) is a different man from Ahmad b. Amr b. Sulayman/Muslim al-Bajali, a Kafi narrator from Ismail b. al-Hasan.",
+  "quote": "أحمد بن عمرو بن سليمان البجلي: روى عن إسماعيل بن الحسن بن إسماعيل بن شعيب بن ميثم التمار"
+ },
+ {
+  "record": "n029378",
+  "keep": [
+   "ardabili:3139",
+   "fihrist:243",
+   "kashshi:554",
+   "khoei:24747",
+   "khoei:24780",
+   "tusi:5365"
+  ],
+  "apart": [
+   "ardabili:272"
+  ],
+  "why": "Al-Hasan b. Sa'id al-Bajali al-Ahmasi al-Kufi is a different man from al-Hasan b. Sa'id b. Hammad al-Ahwazi, brother of al-Husayn.",
+  "quote": "الحسن بن سعيد البجلي الأحمسي الكوفي"
+ },
+ {
+  "record": "n000994",
+  "keep": [
+   "ardabili:1101",
+   "fihrist:1410",
+   "fihrist:636",
+   "khoei:32141",
+   "najashi:1008",
+   "tusi:5251",
+   "tusi:5532"
+  ],
+  "apart_groups": [
+   [
+    "ardabili:6871",
+    "ardabili:6872",
+    "khoei:32143",
+    "khoei:32149",
+    "khoei:32154",
+    "tusi:1697",
+    "tusi:59"
+   ],
+   [
+    "ardabili:1730",
+    "khoei:32131",
+    "khoei:32142",
+    "khoei:37062"
+   ],
+   [
+    "ardabili:1100",
+    "khoei:32134"
+   ],
+   [
+    "ardabili:1099"
+   ],
+   [
+    "khoei:32129"
+   ]
+  ],
+  "why": "Five men on Ibn ʿAmmār al-Ṣayrafī's page: Ibn Isḥāq b. Yasār of the Sīra, Ibn al-Nadīm of the Fihrist, Muḥammad b. Isḥāq b. Abān, the brother of Yazīd Shaʿr, and al-Kashshī's man of the ʿāmma whom al-Khoei cannot place.",
+  "quote": "محمد بن إسحاق بن يسار المدني، مولى فاطمة بنت عتبة، أسند عنه، يكنى أبا بكر، صاحب المغازي"
+ },
+ {
+  "record": "n000088",
+  "keep": [
+   "khoei:25046",
+   "khoei:25054",
+   "khoei:25076",
+   "najashi:91"
+  ],
+  "apart": [
+   "khoei:25579"
+  ],
+  "why": "Only the Husayn al-Nawfali entry is the target's man; the page's subject is al-Hasan b. Muhammad b. Sahl al-Nawfali, a different man.",
+  "quote": "الحسين بن محمد النوفلي: = الحسين بن محمد بن الفضل بن يعقوب."
+ },
+ {
+  "record": "n001037",
+  "keep": [
+   "ardabili:1189",
+   "fihrist:1378",
+   "fihrist:1405",
+   "khoei:32561",
+   "khoei:32564",
+   "khoei:32569",
+   "najashi:1051"
+  ],
+  "apart": [
+   "khoei:35818"
+  ],
+  "why": "Only the Abu al-Ash'ath al-Muzani entry is said to be Muhammad b. Hammad Abu al-Ash'ath; the other entries are al-Harithi.",
+  "quote": "أبو الأشعث المزني: أقول: هذا هو محمد بن حماد أبو الأشعث المتقدم"
+ },
+ {
+  "record": "n007618",
+  "keep": [
+   "ardabili:3976"
+  ],
+  "apart": [
+   "khoei:26498"
+  ],
+  "why": "Khoei's Rahim entry is Rahim Abdus; the Ardabili entry also covers unrelated men.",
+  "quote": "أقول: الظاهر أنه متحد مع رحيم عبدوس الخلنجي الآتي."
+ },
+ {
+  "record": "n008856",
+  "keep": [
+   "ardabili:4796",
+   "khoei:27895"
+  ],
+  "apart": [
+   "khoei:27896"
+  ],
+  "why": "Only the Durays entry is the target; the Darghama entries are only referred onward.",
+  "quote": "ضريس: = ضريس بن عبد الملك."
+ },
+ {
+  "record": "n011553",
+  "keep": [
+   "ardabili:6534",
+   "khoei:31456"
+  ],
+  "apart": [
+   "ardabili:8593",
+   "khoei:35596"
+  ],
+  "why": "Only the Yasa b. Abd Allah entries are the target; Qasim b. Ubaydallah is a variant reading of the narration.",
+  "quote": "أقول: هذا هو اليسع القمي الآتي."
+ },
+ {
+  "record": "n067324",
+  "keep": [
+   "ardabili:5171",
+   "khoei:28575",
+   "tusi:5486",
+   "tusi:6328"
+  ],
+  "apart": [
+   "khoei:28573"
+  ],
+  "why": "Khoei equates this heading with al-Ansari (= al-Ghaffari), but the Abu al-Abbas entries (Tusi, Ardabili, khoei:28575) are a different, non-imam-companion man.",
+  "quote": "عبد الله بن إبراهيم: = عبد الله بن إبراهيم الأنصاري."
+ },
+ {
+  "record": "n067510",
+  "keep": [
+   "khoei:24300"
+  ],
+  "apart": [
+   "khoei:36957"
+  ],
+  "why": "Only the Ibn Daraj entry is identified as Jamil b Daraj, while the main Jamil entry calls the name shared between Jamil b Daraj and Jamil b Salih.",
+  "quote": "أقول: الظاهر أنه جميل بن دراج."
+ },
+ {
+  "record": "n003542",
+  "keep": [
+   "ardabili:5424",
+   "khoei:29079",
+   "tusi:6323"
+  ],
+  "apart": [
+   "khoei:29075",
+   "khoei:36670"
+  ],
+  "why": "The Damascene entries point to Abd Allah b. Muhammad, kunya Abu Muhammad al-Shami al-Dimashqi, which is n029644.",
+  "quote": "عبد الله بن محمد الدمشقي: تقدم في عبد الله بن محمد، يكنى أبا محمد الشامي."
+ },
+ {
+  "record": "n006109",
+  "keep": [
+   "khoei:24668",
+   "khoei:24878"
+  ],
+  "apart": [
+   "khoei:24669"
+  ],
+  "why": "Only the Ibn Ashnas entry is referred to al-Hasan b. Muhammad b. Isma'il b. Muhammad b. Ashnas (the Iqbal author), not the Ibn al-Hammami entry.",
+  "quote": "الحسن بن أشناس: يأتي في الحسن بن محمد بن إسماعيل بن محمد بن أشناس."
+ }
+]

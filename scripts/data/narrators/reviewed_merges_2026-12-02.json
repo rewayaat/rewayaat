@@ -1,0 +1,1660 @@
+[
+ {
+  "group": "s2026-12-02:A000",
+  "primary": "n001348",
+  "other": "n000069",
+  "reason": "[site-wide audit] Al-Khoei equates this entry's own subject, Ismail b. Umar b. Aban, with Ismail b. Uthman b. Aban and nothing on the page points elsewhere.",
+  "quote": "إسماعيل بن عمر بن أبان: = إسماعيل بن عثمان بن أبان."
+ },
+ {
+  "group": "s2026-12-02:A006",
+  "primary": "n006504",
+  "other": "n000170",
+  "reason": "[site-wide audit] Al-Khoei equates the page's subject (the thiqa Ashari Qummi) with al-Husayn al-Ashari, and the target's own entry says the same.",
+  "quote": "الحسين بن محمد بن عمران بن أبي بكر: = الحسين الأشعري."
+ },
+ {
+  "group": "s2026-12-02:A012",
+  "primary": "n036343",
+  "other": "n000282",
+  "reason": "[site-wide audit] Al-Khoei argues at length that Adam b. al-Mutawakkil, Adam bayyi al-lulu and Abu al-Husayn al-Lului are one man.",
+  "quote": "آدم بن المتوكل: = آدم أبو الحسين اللؤلؤي. = آدم بياع اللؤلؤ."
+ },
+ {
+  "group": "s2026-12-02:A014",
+  "primary": "n030238",
+  "other": "n000588",
+  "reason": "[site-wide audit] Al-Khoei states Abu Talib Abdullah b. al-Salt is identical with Abu Talib al-Qummi, and Kashshi names him Abdullah b. al-Salt.",
+  "quote": "وهو متحد مع أبي طالب القمي أيضا"
+ },
+ {
+  "group": "s2026-12-02:A023",
+  "primary": "n012205",
+  "other": "n001057",
+  "reason": "[site-wide audit] Khoei says this Muhammad b. Muhammad b. al-Ash'ath is Abu Ali al-Kufi.",
+  "quote": "أقول: هذا هو محمد بن الأشعث، أبو علي الكوفي المتقدم."
+ },
+ {
+  "group": "s2026-12-02:A024",
+  "primary": "n030247",
+  "other": "n001180",
+  "reason": "[site-wide audit] Abu al-Bakhtari is stated to be Wahb b. Wahb.",
+  "quote": "أقول: هذا هو وهب بن وهب المتقدم، ومتحد مع أبي البختري وهب بن وهب الآتي"
+ },
+ {
+  "group": "s2026-12-02:A025",
+  "primary": "n066693",
+  "other": "n001195",
+  "reason": "[site-wide audit] Ibn Ubayd Abu Kahmas is cross-referenced to al-Haytham b. Abd Allah Abu Kahmas.",
+  "quote": "الهيثم بن عبيد أبو كهمس: له روايات، تقدم في الهيثم بن عبد الله أبي كهمس."
+ },
+ {
+  "group": "s2026-12-02:A031",
+  "primary": "n032342",
+  "other": "n001425",
+  "reason": "[site-wide audit] Khoei equates al-Hasan b. Ali al-Kalbi with al-Hasan b. Alwan, noting he appeared earlier under that heading.",
+  "quote": "الحسن بن علي الكلبي: = الحسن بن علوان"
+ },
+ {
+  "group": "s2026-12-02:A033",
+  "primary": "n000395",
+  "other": "n001465",
+  "reason": "[site-wide audit] Khoei argues and concludes that Hammad al-Nab is Hammad b. Uthman b. Amr al-Fazari.",
+  "quote": "فيترتب على ذلك، أن حماد بن عثمان الناب، متحد مع حماد بن عثمان ابن عمرو بن خالد الفزاري"
+ },
+ {
+  "group": "s2026-12-02:A036",
+  "primary": "n000121",
+  "other": "n002345",
+  "reason": "[site-wide audit] Khoei equates Ibn Hayy with al-Hasan b. Salih b. Hayy, who the target page identifies with al-Ahwal.",
+  "quote": "الحسن بن حي: = الحسن بن صالح بن حي"
+ },
+ {
+  "group": "s2026-12-02:A046",
+  "primary": "n003747",
+  "other": "n003746",
+  "reason": "[site-wide audit] Khoei equates al-Hashimi al-Madani with Ibrahim b. al-Fadl.",
+  "quote": "إبراهيم بن الفضل الهاشمي: = إبراهيم بن الفضل"
+ },
+ {
+  "group": "s2026-12-02:A048",
+  "primary": "n000228",
+  "other": "n004601",
+  "reason": "[site-wide audit] Khoei equates the entry directly with the target.",
+  "quote": "= أحمد بن محمد بن عمران بن موسى الجندي"
+ },
+ {
+  "group": "s2026-12-02:A049",
+  "primary": "n001262",
+  "other": "n004923",
+  "reason": "[site-wide audit] Khoei and Ardabili both say this Abu Abd Allah al-Razi is al-Jamurani.",
+  "quote": "أقول: هذا هو أبو عبد الله الجاموراني المتقدم."
+ },
+ {
+  "group": "s2026-12-02:A063",
+  "primary": "n027051",
+  "other": "n007599",
+  "reason": "[site-wide audit] Spelling variant of the same name, explicitly equated.",
+  "quote": "ربيعة بن ناجد: = ربيعة بن ناجذ."
+ },
+ {
+  "group": "s2026-12-02:A066",
+  "primary": "n007008",
+  "other": "n008298",
+  "reason": "[site-wide audit] Abu Sasan al-Ansari's biography is given under al-Husayn b. al-Mundhir.",
+  "quote": "وتقدمت ترجمته بعنوان الحصين بن المنذر."
+ },
+ {
+  "group": "s2026-12-02:A067",
+  "primary": "n066098",
+  "other": "n008692",
+  "reason": "[site-wide audit] Khoei equates the entry with the target.",
+  "quote": "شهر بن حوشب: = شهر بن عبد الله بن حوشب."
+ },
+ {
+  "group": "s2026-12-02:A070",
+  "primary": "n002602",
+  "other": "n008975",
+  "reason": "[site-wide audit] Treated under al-Ahmasi heading.",
+  "quote": "عائذ بن نباتة: الأحمسي: تقدم في عائذ الأحمسي."
+ },
+ {
+  "group": "s2026-12-02:A073",
+  "primary": "n009958",
+  "other": "n010031",
+  "reason": "[site-wide audit] Treated as the same man (a variant reading of Ubayd b. Abd Allah).",
+  "quote": "تقدم في عبيد بن عبد الله بن بشير الخثعمي الكوفي برقم 7419."
+ },
+ {
+  "group": "s2026-12-02:A075",
+  "primary": "n002885",
+  "other": "n010705",
+  "reason": "[site-wide audit] Same Hamdani shaykh treated under the Nasir al-Din heading.",
+  "quote": "علي بن محمد بن حمدان: الحمداني: تقدم في علي بن الإمام ناصر الدين."
+ },
+ {
+  "group": "s2026-12-02:A080",
+  "primary": "n000928",
+  "other": "n012083",
+  "reason": "[site-wide audit] Ardabili and Khoei both identify him with Ibn Abi Qatada.",
+  "quote": "محمد بن أحمد بن علي بن محمد هو محمد بن أحمد بن أبي قتادة قد تقدم"
+ },
+ {
+  "group": "s2026-12-02:A091",
+  "primary": "n001916",
+  "other": "n015014",
+  "reason": "[site-wide audit] Abu al-Aswad al-Du'ali is Zalim (b. Zalim / b. Amr), the same man.",
+  "quote": "أقول: هذا هو ظالم بن ظالم المتقدم."
+ },
+ {
+  "group": "s2026-12-02:A092",
+  "primary": "n035219",
+  "other": "n015052",
+  "reason": "[site-wide audit] Abu Basir al-Makfuf is Yahya b. al-Qasim.",
+  "quote": "أقول: هو يحيى بن القاسم على ما تقدم في ترجمته."
+ },
+ {
+  "group": "s2026-12-02:A096",
+  "primary": "n000918",
+  "other": "n015336",
+  "reason": "[site-wide audit] Al-Khoei says Abu Tahir al-Warraq is Muhammad b. Abi Yunus Tasnim.",
+  "quote": "أقول: هو محمد بن أبي يونس تسنيم، المتقدم"
+ },
+ {
+  "group": "s2026-12-02:A100",
+  "primary": "n004022",
+  "other": "n015989",
+  "reason": "[site-wide audit] Al-Khoei states Ibn al-Mubarak is Yahya b. al-Mubarak, citing al-Kafi.",
+  "quote": "أقول: هو يحيى بن المبارك، على ما صرح به في رواية الكافي"
+ },
+ {
+  "group": "s2026-12-02:A102",
+  "primary": "n013095",
+  "other": "n016069",
+  "reason": "[site-wide audit] The grandfather of Isa b. Abdillah is said to be Muhammad b. Umar b. Ali, whose biography came earlier.",
+  "quote": "وقد تقدمت ترجمته بعنوان: محمد بن عمر بن علي بن أبي طالب عليهما السلام"
+ },
+ {
+  "group": "s2026-12-02:A103",
+  "primary": "n002441",
+  "other": "n016176",
+  "reason": "[site-wide audit] Al-Khoei says the uncle of Muhammad b. Ismail b. Bazi' is Hamza b. Bazi'.",
+  "quote": "أقول: هذا هو حمزة بن بزيع"
+ },
+ {
+  "group": "s2026-12-02:A105",
+  "primary": "n000922",
+  "other": "n016218",
+  "reason": "[site-wide audit] The father of Abu Ja'far is stated to be Muhammad b. Isa b. Ubayd.",
+  "quote": "أقول: هذا هو محمد بن عيسى بن عبيد"
+ },
+ {
+  "group": "s2026-12-02:A107",
+  "primary": "n000146",
+  "other": "n021389",
+  "reason": "[site-wide audit] Husayn b. Muwaffaq is a variant of Hasan b. Muwaffaq, discussed there.",
+  "quote": "الحسين بن موفق: تقدم في الحسن بن موفق"
+ },
+ {
+  "group": "s2026-12-02:A108",
+  "primary": "n007485",
+  "other": "n022195",
+  "reason": "[site-wide audit] Al-Khoei equates Dawud b. Rashid with Dawud al-Abzari.",
+  "quote": "داود بن راشد: = داود الابزاري"
+ },
+ {
+  "group": "s2026-12-02:A110",
+  "primary": "n003352",
+  "other": "n024764",
+  "reason": "[site-wide audit] Al-Khoei says al-Qaddah is named Maymun, whose biography is under Maymun al-Qaddah.",
+  "quote": "أقول: إن القداح اسمه ميمون، وتقدمت ترجمته بعنوان ميمون القداح"
+ },
+ {
+  "group": "s2026-12-02:A111",
+  "primary": "n005651",
+  "other": "n025395",
+  "reason": "[site-wide audit] Abu Abdillah al-Bajali's biography is said to be under Jarir b. Abdillah.",
+  "quote": "وتقدمت ترجمته بعنوان جرير بن عبد الله"
+ },
+ {
+  "group": "s2026-12-02:A112",
+  "primary": "n006195",
+  "other": "n026173",
+  "reason": "[site-wide audit] Al-Khoei equates al-Husayn al-Arjani with Husayn b. Abdillah al-Arjani.",
+  "quote": "الحسين الأرجاني: = الحسين بن عبد الله الأرجاني"
+ },
+ {
+  "group": "s2026-12-02:A114",
+  "primary": "n034226",
+  "other": "n026227",
+  "reason": "[site-wide audit] Al-Khoei says Qasim b. Muhammad Kasula is Qasim b. Muhammad al-Isfahani.",
+  "quote": "أقول: هو القاسم بن محمد الأصفهاني المتقدم"
+ },
+ {
+  "group": "s2026-12-02:A115",
+  "primary": "n000691",
+  "other": "n026286",
+  "reason": "[site-wide audit] Al-Mas'udi's biography is said to be under Ali b. al-Husayn b. Ali al-Mas'udi.",
+  "quote": "وتقدمت ترجمته بعنوان علي بن الحسين بن علي المسعودي"
+ },
+ {
+  "group": "s2026-12-02:A116",
+  "primary": "n013890",
+  "other": "n027477",
+  "reason": "[site-wide audit] Al-Khoei says Mu'adh b. Muslim al-Harra is one with Mu'adh bayyi' al-aksiya.",
+  "quote": "أقول: هذا متحد مع معاذ بياع الأكسية"
+ },
+ {
+  "group": "s2026-12-02:A118",
+  "primary": "n011021",
+  "other": "n028355",
+  "reason": "[site-wide audit] Amr al-Karabisi is Amr sahib al-karabis, a spelling variant of the target's name.",
+  "quote": "أقول: هو عمرو صاحب الكرابيس"
+ },
+ {
+  "group": "s2026-12-02:A119",
+  "primary": "n033158",
+  "other": "n029571",
+  "reason": "[site-wide audit] Salih b. Musa b. Umar is the variant reading of Salih b. Isa b. Umar b. Bazi', discussed there.",
+  "quote": "صالح بن موسى بن عمر: تقدم في صالح بن عيسى"
+ },
+ {
+  "group": "s2026-12-02:A121",
+  "primary": "n004185",
+  "other": "n031681",
+  "reason": "[site-wide audit] Al-Khoei equates the two forms of the name.",
+  "quote": "أحمد بن محمد الصائغ العدل: = أحمد بن محمد بن الصقر الصائغ العدل"
+ },
+ {
+  "group": "s2026-12-02:A126",
+  "primary": "n000490",
+  "other": "n035938",
+  "reason": "[site-wide audit] Abu al-Husayn al-Asadi is Zuhr b. Abdillah's kunya, discussed there.",
+  "quote": "أبو الحصين الأسدي: تقدم في زحر بن عبد الله"
+ },
+ {
+  "group": "s2026-12-02:A127",
+  "primary": "n037686",
+  "other": "n036269",
+  "reason": "[site-wide audit] Sayid al-Nahdi is a spelling variant of Sa'id al-Nahdi.",
+  "quote": "صايد النهدي: تقدم في صائد النهدي"
+ },
+ {
+  "group": "s2026-12-02:A129",
+  "primary": "n000155",
+  "other": "n036987",
+  "reason": "[site-wide audit] Abu Uthman is named Abd al-Wahid, so Hasan b. Ali b. Abd al-Wahid is Hasan b. Ali b. Abi Uthman.",
+  "quote": "الحسن بن علي بن عبد الواحد: تقدم في الحسن بن علي بن أبي عثمان"
+ },
+ {
+  "group": "s2026-12-02:A130",
+  "primary": "n000098",
+  "other": "n037010",
+  "reason": "[site-wide audit] Al-Khoei says Hasan b. Musa in these chains is Hasan b. Musa al-Khashshab.",
+  "quote": "أقول: هو الحسن بن موسى الخشاب الآتي"
+ },
+ {
+  "group": "s2026-12-02:A132",
+  "primary": "n036947",
+  "other": "n037072",
+  "reason": "[site-wide audit] Husayn b. Shihab al-Wasiti is a variant of Hasan b. Shihab al-Wasiti.",
+  "quote": "الحسين بن شهاب: الواسطي: تقدم في الحسن بن شهاب"
+ },
+ {
+  "group": "s2026-12-02:A135",
+  "primary": "n026644",
+  "other": "n037239",
+  "reason": "[site-wide audit] Hannan is the variant of Hayyan al-Sarraj, discussed under his entry.",
+  "quote": "حنان (حيان) السراج: يأتي في حيان السراج"
+ },
+ {
+  "group": "s2026-12-02:A138",
+  "primary": "n018435",
+  "other": "n037724",
+  "reason": "[site-wide audit] Khoei identifies the subject with Sabah b. Musa.",
+  "quote": "أقول: هو صباح بن موسى الآتي."
+ },
+ {
+  "group": "s2026-12-02:A139",
+  "primary": "n037833",
+  "other": "n037844",
+  "reason": "[site-wide audit] Entry refers to the target under a spelling variant of the same name.",
+  "quote": "تقدم في عبد الرحمان بن عبد بن الكنود"
+ },
+ {
+  "group": "s2026-12-02:A143",
+  "primary": "n033849",
+  "other": "n038281",
+  "reason": "[site-wide audit] Khoei refers the subject to the target page.",
+  "quote": "علي بن عبد الله: العلوي: تقدم في (علي بن عبد الله أبو طالب)."
+ },
+ {
+  "group": "s2026-12-02:A148",
+  "primary": "n001025",
+  "other": "n038630",
+  "reason": "[site-wide audit] Khoei closes the entry by identifying the subject with the target.",
+  "quote": "أقول: هذا هو محمد بن أسلم الطبري الجبلي الآتي."
+ },
+ {
+  "group": "s2026-12-02:A149",
+  "primary": "n012383",
+  "other": "n038679",
+  "reason": "[site-wide audit] Khoei's redirect equates the two headings.",
+  "quote": "محمد بن الحسين بن سفيان البزوفري أبو جعفر: = محمد بن الحسين البزوفري أبو جعفر."
+ },
+ {
+  "group": "s2026-12-02:A153",
+  "primary": "n013280",
+  "other": "n038838",
+  "reason": "[site-wide audit] Entry refers to the target page for the same man.",
+  "quote": "محمد بن محمد المدعو شوشو: تقدم في محمد بن محمد بن محمد، المدعو شوشو."
+ },
+ {
+  "group": "s2026-12-02:A157",
+  "primary": "n013166",
+  "other": "n038894",
+  "reason": "[site-wide audit] Entry refers to the target page for the same man.",
+  "quote": "محمد رفيع بن فتح الله: القزويني، تقدم في محمد بن فتح الله القزويني."
+ },
+ {
+  "group": "s2026-12-02:A158",
+  "primary": "n014188",
+  "other": "n039008",
+  "reason": "[site-wide audit] Khoei identifies the subject with Musa b. Muhammad, brother of al-Hadi.",
+  "quote": "أقول: هو موسى بن محمد أخو أبي الحسن الثالث المتقدم."
+ },
+ {
+  "group": "s2026-12-02:A164",
+  "primary": "n036081",
+  "other": "n039182",
+  "reason": "[site-wide audit] Khoei says the subject's biography was given under Muhammad b. Abi Zaynab.",
+  "quote": "وتقدمت ترجمته بعنوان محمد بن أبي زينب."
+ },
+ {
+  "group": "s2026-12-02:A166",
+  "primary": "n000254",
+  "other": "n039294",
+  "reason": "[site-wide audit] Khoei says the subject's biography was given under the target.",
+  "quote": "وقد تقدمت ترجمته بعنوان أحمد بن محمد بن أحمد بن طلحة."
+ },
+ {
+  "group": "s2026-12-02:A167",
+  "primary": "n001996",
+  "other": "n039298",
+  "reason": "[site-wide audit] Khoei identifies the subject with Muhammad b. Quluwayh.",
+  "quote": "أقول: هذا هو محمد بن قولويه الذي تقدمت ترجمته."
+ },
+ {
+  "group": "s2026-12-02:A168",
+  "primary": "n001149",
+  "other": "n039303",
+  "reason": "[site-wide audit] Khoei says the subject's biography was given under Musma' b. Abd al-Malik (Kardin).",
+  "quote": "وتقدمت ترجمته بعنوان مسمع بن عبد الملك."
+ },
+ {
+  "group": "s2026-12-02:A169",
+  "primary": "n000457",
+  "other": "n039316",
+  "reason": "[site-wide audit] Khoei says the subject's biography was given under Dharih b. Muhammad.",
+  "quote": "وتقدمت ترجمته بعنوان ذريح بن محمد بن يزيد."
+ },
+ {
+  "group": "s2026-12-02:A172",
+  "primary": "n034408",
+  "other": "n041122",
+  "reason": "[site-wide audit] Khoei refers the subject to Muhammad b. Ahmad b. Abi Awf.",
+  "quote": "بخاري، من أصحاب العياشي، تقدم في محمد بن أحمد بن أبي عوف."
+ },
+ {
+  "group": "s2026-12-02:A173",
+  "primary": "n000254",
+  "other": "n042311",
+  "reason": "[site-wide audit] Khoei's redirect equates the subject with the target.",
+  "quote": "أحمد بن محمد العاصمي: = أحمد بن محمد بن أحمد بن طلحة العاصمي."
+ },
+ {
+  "group": "s2026-12-02:A179",
+  "primary": "n000123",
+  "other": "n047648",
+  "reason": "[site-wide audit] The whole entry says Ibn Ways is treated under al-Hasan b. al-Jahm b. Bukayr.",
+  "quote": "تقدم في الحسن بن الجهم بن بكير"
+ },
+ {
+  "group": "s2026-12-02:A181",
+  "primary": "n000063",
+  "other": "n047683",
+  "reason": "[site-wide audit] Khoei says al-Sakuni's biography appeared under Isma'il b. Abi Ziyad.",
+  "quote": "أقول: وتقدمت ترجمته بعنوان إسماعيل بن أبي زياد"
+ },
+ {
+  "group": "s2026-12-02:A182",
+  "primary": "n046812",
+  "other": "n047715",
+  "reason": "[site-wide audit] al-Mashriqi's biography is said to have appeared under Hisham b. Ibrahim al-Mashriqi.",
+  "quote": "وتقدمت ترجمته بعنوان هشام بن إبراهيم المشرقي"
+ },
+ {
+  "group": "s2026-12-02:A183",
+  "primary": "n001446",
+  "other": "n056791",
+  "reason": "[site-wide audit] Khoei equates the Qummi with al-Muharrir, whose Kashshi entry sits on the target page.",
+  "quote": "الحسين بن عبيد الله القمي: = الحسين بن عبيد الله المحرر"
+ },
+ {
+  "group": "s2026-12-02:A185",
+  "primary": "n066504",
+  "other": "n057388",
+  "reason": "[site-wide audit] Khoei equates Ahmad b. Ishaq al-Razi with Ahmad b. Ishaq.",
+  "quote": "أحمد بن إسحاق الرازي: = أحمد بن إسحاق"
+ },
+ {
+  "group": "s2026-12-02:A189",
+  "primary": "n012093",
+  "other": "n059523",
+  "reason": "[site-wide audit] The whole entry says al-Mu'adhi is treated under Muhammad b. Ahmad b. Muhammad b. Yahya al-Attar al-Mu'adhi.",
+  "quote": "تقدم في محمد بن أحمد بن محمد بن يحيى العطار المعاذي"
+ },
+ {
+  "group": "s2026-12-02:A192",
+  "primary": "n029388",
+  "other": "n060558",
+  "reason": "[site-wide audit] al-Nawfali's biography is said to have appeared under al-Husayn b. Yazid b. Muhammad.",
+  "quote": "أقول: وتقدمت ترجمته بعنوان الحسين بن يزيد بن محمد"
+ },
+ {
+  "group": "s2026-12-02:A194",
+  "primary": "n002286",
+  "other": "n066358",
+  "reason": "[site-wide audit] The whole entry says it was treated under Thabit b. Samit, a spelling variant.",
+  "quote": "ثابت بن مامت (مصامت): تقدم في ثابت بن صامت"
+ },
+ {
+  "group": "s2026-12-02:A195",
+  "primary": "n040287",
+  "other": "n066372",
+  "reason": "[site-wide audit] The whole entry says it was treated under Habib b. Bashshar, a spelling variant.",
+  "quote": "حبيب بن يسار (بشار): تقدم في حبيب بن بشار"
+ },
+ {
+  "group": "s2026-12-02:A196",
+  "primary": "n000653",
+  "other": "n066618",
+  "reason": "[site-wide audit] al-Arzami's biography is said to have appeared under Abd al-Rahman b. Muhammad b. Ubayd Allah al-Arzami.",
+  "quote": "أقول: تقدمت ترجمته بعنوان عبد الرحمان بن محمد بن عبيد الله العرزمي"
+ },
+ {
+  "group": "s2026-12-02:A198",
+  "primary": "n004255",
+  "other": "n066699",
+  "reason": "[site-wide audit] Khoei states Abu al-Hasan al-Tamimi is Muhammad b. Ja'far al-Tamimi.",
+  "quote": "أقول: هو محمد بن جعفر التميمي"
+ },
+ {
+  "group": "s2026-12-02:A199",
+  "primary": "n004255",
+  "other": "n066702",
+  "reason": "[site-wide audit] Khoei states Abu al-Hasan al-Nahwi is Muhammad b. Ja'far al-Tamimi.",
+  "quote": "أقول: هو محمد بن جعفر التميمي"
+ },
+ {
+  "group": "s2026-12-02:A200",
+  "primary": "n004365",
+  "other": "n066705",
+  "reason": "[site-wide audit] Khoei states Ibn al-Hajjaj al-Karkhi is Khalid b. al-Hajjaj al-Karkhi.",
+  "quote": "أقول: هو خالد بن الحجاج الكرخي"
+ },
+ {
+  "group": "s2026-12-02:A201",
+  "primary": "n002112",
+  "other": "n066707",
+  "reason": "[site-wide audit] Ibn Miyah's biography is said to have appeared under al-Husayn b. Miyah al-Mada'ini.",
+  "quote": "وتقدمت ترجمته بعنوان الحسين بن مياح المدائني"
+ },
+ {
+  "group": "s2026-12-02:A206",
+  "primary": "n000135",
+  "other": "n067153",
+  "reason": "[site-wide audit] Khoei equates al-Husayn b. Abi Hamza with al-Husayn b. Hamza.",
+  "quote": "الحسين بن أبي حمزة: = الحسين بن حمزة"
+ },
+ {
+  "group": "s2026-12-02:A210",
+  "primary": "n006138",
+  "other": "n067347",
+  "reason": "[site-wide audit] Khoei equates al-Husayni al-Aswad with al-Alawi and al-Hashimi, all one man.",
+  "quote": "الحسين بن الحسن الحسيني الأسود: = الحسين بن الحسن العلوي."
+ },
+ {
+  "group": "s2026-12-02:A212",
+  "primary": "n000995",
+  "other": "n067361",
+  "reason": "[site-wide audit] Maskin is treated under Sakin, and Ardabili calls the form a copyist error for Sakin.",
+  "quote": "محمد بن مسكين: تقدم في محمد بن سكين."
+ },
+ {
+  "group": "s2026-12-02:A221",
+  "primary": "n000538",
+  "other": "n068049",
+  "reason": "[site-wide audit] Khoei says the entry's own subject was already translated under Suhayl b Ziyad.",
+  "quote": "وتقدمت ترجمته بعنوان سهيل بن زياد (أبو يحيى الواسطي)."
+ },
+ {
+  "group": "s2026-12-02:A222",
+  "primary": "n001239",
+  "other": "n068093",
+  "reason": "[site-wide audit] Yaqub al-Qummi is declared to be Yaqub b Yazid al-Katib, who belongs to the target page.",
+  "quote": "أقول: هذا هو يعقوب بن يزيد الكاتب المتقدم."
+ },
+ {
+  "group": "s2026-12-02:A223",
+  "primary": "n000489",
+  "other": "n076390",
+  "reason": "[site-wide audit] Khoei equates Zakkar b Yahya with Zakkar b al-Hasan and says his identity was established earlier.",
+  "quote": "زكار بن يحيى: = زكار بن الحسن."
+ },
+ {
+  "group": "s2026-12-02:B008",
+  "primary": "n038198",
+  "other": "n002745",
+  "reason": "[site-wide audit] Khoei:29795 on n038198 is Muntajab al-Din's al-Adib Muwaffaq al-Din Ali b. Abi Ali al-Hasan b. Ali b. Ziyada al-Ahnafi, the same man.",
+  "quote": "علي بن الحسن بن علي الأحنفي: تقدم في علي بن أبي علي."
+ },
+ {
+  "group": "s2026-12-02:B018",
+  "primary": "n001022",
+  "other": "n004533",
+  "reason": "[site-wide audit] The Ash'ari is declared identical with Muhammad b. Sahl b. al-Yasa', matching the Ash'ari Qummi page rather than the Kufi companion of al-Sadiq.",
+  "quote": "أقول: هذا متحد مع محمد بن سهل بن اليسع الآتي."
+ },
+ {
+  "group": "s2026-12-02:B025",
+  "primary": "n037503",
+  "other": "n008139",
+  "reason": "[site-wide audit] The Sa'd/Sa'id bayyi' al-Sabiri is declared identical with Sa'id b. Yasar bayyi' al-Sabiri, the page that Khoei distinguishes from the Dabbi hannat.",
+  "quote": "أقول: هو متحد مع سعيد بن يسار بياع السابري المتقدم."
+ },
+ {
+  "group": "s2026-12-02:B031",
+  "primary": "n038054",
+  "other": "n009404",
+  "reason": "[site-wide audit] The Abdullah b. Qays page holds Abu Musa al-Ash'ari, not the Masir of the Amma.",
+  "quote": "عبد الله أبو موسى: الأشعري: يأتي في عبد الله بن قيس."
+ },
+ {
+  "group": "s2026-12-02:B032",
+  "primary": "n037967",
+  "other": "n009421",
+  "reason": "[site-wide audit] The page narrating from Jabir with Isma'il b. Mihran is the one that says «أبي» is an interpolation for Abdullah b. al-Harith.",
+  "quote": "عبد الله بن أبي الحارث الهمداني: = عبد الله بن الحارث."
+ },
+ {
+  "group": "s2026-12-02:B035",
+  "primary": "n038047",
+  "other": "n009663",
+  "reason": "[site-wide audit] The Laythi is the one on the page headed «عبد الله بن عمير (عمر) الليثي».",
+  "quote": "عبد الله بن عمر الليثي: يأتي في عبد الله بن عمير."
+ },
+ {
+  "group": "s2026-12-02:B036",
+  "primary": "n038219",
+  "other": "n010392",
+  "reason": "[site-wide audit] Page n038219 is «علي بن الحسن (الحسين) بن الفرج أبو الحسن المؤذن» of the same name and epithet.",
+  "quote": "علي بن الحسين بن فرج: المؤذن: تقدم في علي بن الحسن بن فرج."
+ },
+ {
+  "group": "s2026-12-02:B038",
+  "primary": "n033992",
+  "other": "n010916",
+  "reason": "[site-wide audit] Umar brother of Udhafir is Umar b. Isa al-Sayrafi, whose page names his brother Udhafir.",
+  "quote": "عمر أخو عذافر: = عمر بن عيسى."
+ },
+ {
+  "group": "s2026-12-02:B053",
+  "primary": "n000693",
+  "other": "n016081",
+  "reason": "[site-wide audit] Al-Jarmi is identified with Ali b. al-Hasan b. Muhammad al-Tatari, whose page n000693 is headed Tai al-Jarmi.",
+  "quote": "الظاهر أنه علي بن الحسن بن محمد الطاطري، وتقدمت ترجمته"
+ },
+ {
+  "group": "s2026-12-02:B054",
+  "primary": "n000063",
+  "other": "n016140",
+  "reason": "[site-wide audit] Al-Shuayri is Ismail b. Muslim al-Sakuni, i.e. Ismail b. Abi Ziyad (page n000063), not Ismail b. Muslim al-Makki.",
+  "quote": "هذا هو إسماعيل بن مسلم الشعيري (المعروف بالسكوني)"
+ },
+ {
+  "group": "s2026-12-02:B056",
+  "primary": "n000620",
+  "other": "n016196",
+  "reason": "[site-wide audit] Al-Muzakhraf is Abdullah b. Muhammad al-Asadi al-Hajjal, whose page n000620 (Najashi: al-Hajjal al-Muzakhraf) is listed.",
+  "quote": "هو عبد الله بن محمد الأسدي الحجال، المتقدم ترجمته"
+ },
+ {
+  "group": "s2026-12-02:B060",
+  "primary": "n036522",
+  "other": "n025217",
+  "reason": "[site-wide audit] Al-Sahib is Ismail b. Abi al-Hasan (Ibn Abbad), matching page n036522 quoting al-Hurr on al-Sahib al-Kafi.",
+  "quote": "تقدم في إسماعيل بن أبي الحسن"
+ },
+ {
+  "group": "s2026-12-02:B067",
+  "primary": "n037022",
+  "other": "n030369",
+  "reason": "[site-wide audit] Abu Awn al-Abrash is al-Hasan b. al-Nadr, and page n037022 is the one headed Abu Awn al-Abrash.",
+  "quote": "تقدم في الحسن بن النضر"
+ },
+ {
+  "group": "s2026-12-02:B068",
+  "primary": "n057252",
+  "other": "n033316",
+  "reason": "[site-wide audit] Abd al-Bahir is Abd al-Qahir b. Muhammad, matching n057252 (Ibn Qays al-Asadi al-Kufi, Rijal al-Shaykh 251).",
+  "quote": "يأتي في عبد القاهر بن محمد"
+ },
+ {
+  "group": "s2026-12-02:B069",
+  "primary": "n002650",
+  "other": "n033475",
+  "reason": "[site-wide audit] Ibn Bukayr al-Muradi is Abdullah b. Bakr al-Muradi al-Kufi, page n002650, not al-Rajani.",
+  "quote": "تقدم في عبد الله بن بكر"
+ },
+ {
+  "group": "s2026-12-02:B074",
+  "primary": "n005679",
+  "other": "n036725",
+  "reason": "[site-wide audit] Referred to Jafar b. Ibrahim (Ismail) al-Hadrami, matching n005679.",
+  "quote": "تقدم في جعفر بن إبراهيم"
+ },
+ {
+  "group": "s2026-12-02:B075",
+  "primary": "n036730",
+  "other": "n036727",
+  "reason": "[site-wide audit] Ibn Hasaka is referred to Ja'far b. al-Husayn b. Hasaka, the page headed so.",
+  "quote": "ابن حسكة: يأتي في جعفر بن الحسين بن حسكة"
+ },
+ {
+  "group": "s2026-12-02:B076",
+  "primary": "n031481",
+  "other": "n036951",
+  "reason": "[site-wide audit] Khoei says he is the previously treated al-Hasan b. Ziyad al-Sayqal.",
+  "quote": "أقول: هو الحسن بن زياد الصيقل المتقدم"
+ },
+ {
+  "group": "s2026-12-02:B080",
+  "primary": "n000484",
+  "other": "n037344",
+  "reason": "[site-wide audit] Khoei refers him to Zakariyya b. al-Hurr, whose al-Ja'fi page carries the variant (Abjar).",
+  "quote": "زكريا بن أبجر: يأتي في زكريا بن الحر"
+ },
+ {
+  "group": "s2026-12-02:B082",
+  "primary": "n037775",
+  "other": "n037985",
+  "reason": "[site-wide audit] Al-Barsi is treated under Abd al-A'la (Abd Allah) b. Hammad al-Barsi.",
+  "quote": "البرسي: تقدم في عبد الاعلى"
+ },
+ {
+  "group": "s2026-12-02:B086",
+  "primary": "n038451",
+  "other": "n038415",
+  "reason": "[site-wide audit] Equated with Amr b. Yahya, the unknown companion of al-Baqir in Rijal al-Tusi (72).",
+  "quote": "= عمرو بن يحيى. من أصحاب الباقر عليه السلام، مجهول"
+ },
+ {
+  "group": "s2026-12-02:B089",
+  "primary": "n000959",
+  "other": "n038627",
+  "reason": "[site-wide audit] Al-Qummi is the Shaykh's name for Muhammad b. Abi Ishaq the mutakallim.",
+  "quote": "محمد بن إسحاق القمي: تقدم في محمد بن أبي إسحاق"
+ },
+ {
+  "group": "s2026-12-02:B090",
+  "primary": "n038801",
+  "other": "n038805",
+  "reason": "[site-wide audit] The Waqifi qualifier matches Muhammad b. Umar (Amr), Waqifi, companion of al-Kazim.",
+  "quote": "واقفي، تقدم في محمد بن عمر"
+ },
+ {
+  "group": "s2026-12-02:B091",
+  "primary": "n000976",
+  "other": "n038856",
+  "reason": "[site-wide audit] Tusi's al-Tamimi al-Za'farani is the al-Za'farani page.",
+  "quote": "تقدم في محمد بن ميمون، أبي نصر الزعفراني"
+ },
+ {
+  "group": "s2026-12-02:B092",
+  "primary": "n038877",
+  "other": "n038906",
+  "reason": "[site-wide audit] The Prophet's servant matches the page holding Khoei's entry on him.",
+  "quote": "خادم النبي صلى الله عليه وآله، تقدم في محمد بن الهمداني خادم النبي"
+ },
+ {
+  "group": "s2026-12-02:B094",
+  "primary": "n000604",
+  "other": "n039300",
+  "reason": "[site-wide audit] Al-Kahili is explicitly treated as Abd Allah b. Yahya Abu Muhammad al-Kahili.",
+  "quote": "أقول: وتقدمت ترجمته بعنوان عبد الله بن يحيى أبي محمد الكاهلي"
+ },
+ {
+  "group": "s2026-12-02:B096",
+  "primary": "n037967",
+  "other": "n039688",
+  "reason": "[site-wide audit] The Rawda narration (hadith 550, from Jabir) is the entry of n037967 which corrects it from Abd Allah b. Abi al-Harith al-Hamdani.",
+  "quote": "تقدم في عبد الله بن الحارث في رواية الروضة"
+ },
+ {
+  "group": "s2026-12-02:B097",
+  "primary": "n035334",
+  "other": "n039802",
+  "reason": "[site-wide audit] Ardabili's Yusuf b. al-Harith al-Kamidani is the listed page n035334, not the Abu Basir Batri.",
+  "quote": "يوسف بن الحارث الكميذاني: تقدم في يوسف بن الحارث"
+ },
+ {
+  "group": "s2026-12-02:B099",
+  "primary": "n032312",
+  "other": "n042767",
+  "reason": "[site-wide audit] Equated with al-Hasan b. al-Hasan (al-Husayn) al-Marwazi.",
+  "quote": "= الحسن بن الحسن المروزي. تقدم في الحسن بن الحسن المروزي"
+ },
+ {
+  "group": "s2026-12-02:B104",
+  "primary": "n029737",
+  "other": "n047209",
+  "reason": "[site-wide audit] Abu al-Hasan b. Abi Tahir al-Tabari is Tusi's Ali b. al-Husayn b. Ali.",
+  "quote": "وتقدمت ترجمته بعنوان علي بن الحسين بن علي"
+ },
+ {
+  "group": "s2026-12-02:B105",
+  "primary": "n036390",
+  "other": "n057781",
+  "reason": "[site-wide audit] Equated with Ahmad b. al-Hasan b. Asbat, the page with Khoei's Ibn Asbat entry.",
+  "quote": "أحمد بن الحسين بن أسباط: = أحمد بن الحسن بن أسباط"
+ },
+ {
+  "group": "s2026-12-02:B108",
+  "primary": "n038586",
+  "other": "n059526",
+  "reason": "[site-wide audit] Matches Khoei's Muhammad b. Abi Ishaq (Muhammad b. Ishaq) b. Ahmad al-Laythi.",
+  "quote": "تقدم في محمد بن أبي إسحاق بن أحمد"
+ },
+ {
+  "group": "s2026-12-02:B109",
+  "primary": "n000620",
+  "other": "n060530",
+  "reason": "[site-wide audit] Al-Hajjal is stated to be treated as Abd Allah b. Muhammad al-Asadi, the al-Hajjal al-Muzakhraf.",
+  "quote": "وكيف كان، فقد تقدمت ترجمته بعنوان عبد الله بن محمد الأسدي"
+ },
+ {
+  "group": "s2026-12-02:B112",
+  "primary": "n000620",
+  "other": "n067417",
+  "reason": "[site-wide audit] Ibn al-Muzakhraf is al-Hajjal, i.e. Abd Allah b. Muhammad al-Asadi.",
+  "quote": "تقدم في عبد الله بن محمد الأسدي الحجال"
+ },
+ {
+  "group": "s2026-12-02:B115",
+  "primary": "n037067",
+  "other": "n067525",
+  "reason": "[site-wide audit] Husayn b. Salama Abu Umara is the Abu Umara al-Hamdani entry under Husayn b. Salim (salama variant).",
+  "quote": "أبو عمارة: تقدم في الحسين بن سالم"
+ },
+ {
+  "group": "s2026-12-02:B116",
+  "primary": "n036453",
+  "other": "n067933",
+  "reason": "[site-wide audit] Ahmad b. Hawdha is Ahmad b. al-Nadr b. Sa'id, whose father was nicknamed Hawdha.",
+  "quote": "أقول: هو أحمد بن النضر بن سعيد المتقدم"
+ },
+ {
+  "group": "s2026-12-02:A002",
+  "primary": "n067520",
+  "other": "n000088",
+  "sources": [
+   "khoei:25564",
+   "khoei:25579"
+  ],
+  "reason": "[site-wide audit] Only the Husayn al-Nawfali entry is the target's man; the page's subject is al-Hasan b. Muhammad b. Sahl al-Nawfali, a different man.",
+  "quote": "الحسين بن محمد النوفلي: = الحسين بن محمد بن الفضل بن يعقوب."
+ },
+ {
+  "group": "s2026-12-02:A008",
+  "primary": "n066504",
+  "other": "n000197",
+  "reason": "[site-wide audit] Al-Khoei equates the Ashari with the generic Ahmad b. Ishaq and the page's other khoei entries concur, though the Abhari variant is hedged.",
+  "quote": "أحمد بن إسحاق الأشعري: = أحمد بن إسحاق. = أحمد بن إسحاق أبو علي."
+ },
+ {
+  "group": "s2026-12-02:A019",
+  "primary": "n068332",
+  "other": "n001028",
+  "reason": "[site-wide audit] Khoei equates al-Attar with Muhammad b. al-Hasan b. Ziyad, the page's own subject.",
+  "quote": "محمد بن الحسن العطار: = محمد بن الحسن بن زياد"
+ },
+ {
+  "group": "s2026-12-02:A021",
+  "primary": "n038684",
+  "other": "n001037",
+  "sources": [
+   "khoei:32562",
+   "khoei:35818"
+  ],
+  "reason": "[site-wide audit] Only the Abu al-Ash'ath al-Muzani entry is said to be Muhammad b. Hammad Abu al-Ash'ath; the other entries are al-Harithi.",
+  "quote": "أبو الأشعث المزني: أقول: هذا هو محمد بن حماد أبو الأشعث المتقدم"
+ },
+ {
+  "group": "s2026-12-02:A026",
+  "primary": "n043679",
+  "other": "n001260",
+  "reason": "[site-wide audit] Khoei says this Abu Yahya al-Hannat's biography came earlier under Zakariyya Abu Yahya al-Hannat.",
+  "quote": "وتقدمت ترجمته بعنوان (زكريا أبو يحيى الحناط)"
+ },
+ {
+  "group": "s2026-12-02:A037",
+  "primary": "n006073",
+  "other": "n002346",
+  "reason": "[site-wide audit] Khoei equates Ibn Khunays with Ibn Hubaysh, who form the target page, though the Kashshi reading is noted as uncertain.",
+  "quote": "الحسن بن خنيس: = الحسن بن حبيش"
+ },
+ {
+  "group": "s2026-12-02:A039",
+  "primary": "n003987",
+  "other": "n002372",
+  "reason": "[site-wide audit] Khoei treats Ibn Umar as a corruption for the printed Rijal's al-Hasan b. Yazid.",
+  "quote": "الحسن بن عمر (عمرو): = الحسن بن يزيد"
+ },
+ {
+  "group": "s2026-12-02:A043",
+  "primary": "n066661",
+  "other": "n003037",
+  "reason": "[site-wide audit] Ibn Hannan al-Jallab is cross-referenced to Muhammad b. al-Hubab al-Jallab.",
+  "quote": "محمد بن حنان: الجلاب: تقدم في محمد بن حباب الجلاب"
+ },
+ {
+  "group": "s2026-12-02:A045",
+  "primary": "n000808",
+  "other": "n003618",
+  "reason": "[site-wide audit] The entry is cross-referenced to Ammar Abu al-Yaqzan al-Asadi, the page's subject.",
+  "quote": "أبو اليقظان عمار الأسدي: تقدم في (عمار أبو اليقظان الأسدي)"
+ },
+ {
+  "group": "s2026-12-02:A051",
+  "primary": "n036589",
+  "other": "n005148",
+  "reason": "[site-wide audit] Entry is equated with Ismail b. Mukhallad al-Sarraj.",
+  "quote": "أقول: الظاهر اتحاده مع إسماعيل بن مخلد السراج المتقدم."
+ },
+ {
+  "group": "s2026-12-02:A064",
+  "primary": "n007621",
+  "other": "n007618",
+  "sources": [
+   "khoei:26498",
+   "khoei:26500"
+  ],
+  "reason": "[site-wide audit] Khoei's Rahim entry is Rahim Abdus; the Ardabili entry also covers unrelated men.",
+  "quote": "أقول: الظاهر أنه متحد مع رحيم عبدوس الخلنجي الآتي."
+ },
+ {
+  "group": "s2026-12-02:A069",
+  "primary": "n016098",
+  "other": "n008856",
+  "sources": [
+   "ardabili:4797",
+   "kashshi:343",
+   "khoei:27896",
+   "khoei:27897",
+   "khoei:27898",
+   "khoei:27902",
+   "tusi:3198"
+  ],
+  "reason": "[site-wide audit] Only the Durays entry is the target; the Darghama entries are only referred onward.",
+  "quote": "ضريس: = ضريس بن عبد الملك."
+ },
+ {
+  "group": "s2026-12-02:A076",
+  "primary": "n000795",
+  "other": "n011025",
+  "reason": "[site-wide audit] Khoei gives the identification without alternatives.",
+  "quote": "أقول: الظاهر أنه عمرو بن عبيد الله الأزرق الآتي."
+ },
+ {
+  "group": "s2026-12-02:A078",
+  "primary": "n039101",
+  "other": "n011553",
+  "sources": [
+   "ardabili:8593",
+   "khoei:35596",
+   "khoei:35598"
+  ],
+  "reason": "[site-wide audit] Only the Yasa b. Abd Allah entries are the target; Qasim b. Ubaydallah is a variant reading of the narration.",
+  "quote": "أقول: هذا هو اليسع القمي الآتي."
+ },
+ {
+  "group": "s2026-12-02:A083",
+  "primary": "n012168",
+  "other": "n013046",
+  "reason": "[site-wide audit] Ibn Da'wi dar is treated under the target's fuller name.",
+  "quote": "تقدم في محمد بن أسعد بن علي بن هبة الله."
+ },
+ {
+  "group": "s2026-12-02:A088",
+  "primary": "n014634",
+  "other": "n014675",
+  "reason": "[site-wide audit] Treated under Yahya al-Akbar b. al-Hasan.",
+  "quote": "يحيى بن الحسن بن سعيد: تقدم في يحيى الأكبر بن الحسن."
+ },
+ {
+  "group": "s2026-12-02:A093",
+  "primary": "n015846",
+  "other": "n015164",
+  "reason": "[site-wide audit] His biography is given under Ali b. Abi Hamza.",
+  "quote": "تقدمت ترجمته بعنوان علي بن أبي حمزة."
+ },
+ {
+  "group": "s2026-12-02:A094",
+  "primary": "n047209",
+  "other": "n015180",
+  "reason": "[site-wide audit] Variant kunya, treated under the target heading.",
+  "quote": "أبو الحسين بن أبي طاهر: تقدم في (أبو الحسن بن أبي طاهر)، واسمه علي بن الحسين بن علي."
+ },
+ {
+  "group": "s2026-12-02:A097",
+  "primary": "n004681",
+  "other": "n015439",
+  "reason": "[site-wide audit] Abu Ali b. Mutahhar's biography is said to be under Ahmad b. Muhammad b. Mutahhar; the hedge concerns only the variant reading.",
+  "quote": "وتقدمت ترجمته بعنوان: أحمد بن محمد بن مطهر"
+ },
+ {
+  "group": "s2026-12-02:A101",
+  "primary": "n001058",
+  "other": "n016018",
+  "reason": "[site-wide audit] Al-Khoei judges Ibn Hammam apparently to be Muhammad b. Hammam, with supporting evidence.",
+  "quote": "أقول: الظاهر أنه محمد بن همام المتقدم"
+ },
+ {
+  "group": "s2026-12-02:A106",
+  "primary": "n000916",
+  "other": "n016230",
+  "reason": "[site-wide audit] Al-Khoei says the father of Ja'far is apparently Muhammad b. Sama'a.",
+  "quote": "أقول: الظاهر أنه محمد بن سماعة والد جعفر والحسن"
+ },
+ {
+  "group": "s2026-12-02:A109",
+  "primary": "n002170",
+  "other": "n024583",
+  "reason": "[site-wide audit] Abu Rafi's biography is said to be under Ibrahim Abu Rafi.",
+  "quote": "وتقدمت ترجمته بعنوان (إبراهيم أبو رافع)"
+ },
+ {
+  "group": "s2026-12-02:A131",
+  "primary": "n000163",
+  "other": "n037036",
+  "reason": "[site-wide audit] Hasan b. Yahya al-Alawi is referred to Hasan b. Muhammad b. Yahya, whose kunya is also Abu Muhammad.",
+  "quote": "الحسن بن يحيى: العلوي الحسيني: أبو محمد: من مشايخ الصدوق - قدس سره -، تقدم في الحسن بن محمد بن يحيى"
+ },
+ {
+  "group": "s2026-12-02:A133",
+  "primary": "n000163",
+  "other": "n037102",
+  "reason": "[site-wide audit] Al-Khoei refers Husayn b. Muhammad b. Yahya to the entry on Hasan b. Muhammad b. Yahya.",
+  "quote": "الحسين بن محمد: ابن يحيى: تقدم في الحسن بن محمد بن يحيى"
+ },
+ {
+  "group": "s2026-12-02:A134",
+  "primary": "n000388",
+  "other": "n037214",
+  "reason": "[site-wide audit] The entry is headed as equal to Hamza b. al-Qasim b. Ali, though a later hedge says perhaps one with him.",
+  "quote": "حمزة بن علي: = حمزة بن القاسم بن علي أبي يعلى"
+ },
+ {
+  "group": "s2026-12-02:A137",
+  "primary": "n041482",
+  "other": "n037575",
+  "reason": "[site-wide audit] Khoei refers the entry's own subject to the target page.",
+  "quote": "سليمان بن سليمان: العبسي: تقدم في (سلمان أبو عبد الله)."
+ },
+ {
+  "group": "s2026-12-02:A141",
+  "primary": "n025299",
+  "other": "n037996",
+  "reason": "[site-wide audit] Khoei states the apparent identity of the subject with al-Amiri.",
+  "quote": "أقول: الظاهر أنه عبد الله بن سليمان العامري الآتي"
+ },
+ {
+  "group": "s2026-12-02:A142",
+  "primary": "n000634",
+  "other": "n038068",
+  "reason": "[site-wide audit] Khoei's redirect equates the subject with the target and the sibling entry points back to this one.",
+  "quote": "عبد الله بن محمد بن ياسين: = عبد الله بن محمد بن عبد الله"
+ },
+ {
+  "group": "s2026-12-02:A152",
+  "primary": "n013222",
+  "other": "n038828",
+  "reason": "[site-wide audit] Khoei states the apparent identity of the subject with Abu Nasr al-Asadi.",
+  "quote": "أقول: الظاهر أنه محمد بن قيس أبو نصر الأسدي الكوفي الآتي"
+ },
+ {
+  "group": "s2026-12-02:A154",
+  "primary": "n001687",
+  "other": "n038840",
+  "reason": "[site-wide audit] Khoei gives the apparent identity with al-Dhuhli and reasons from his fame.",
+  "quote": "أقول: الظاهر أنه محمد بن مروان الذهلي الآتي"
+ },
+ {
+  "group": "s2026-12-02:A155",
+  "primary": "n034827",
+  "other": "n038861",
+  "reason": "[site-wide audit] Khoei states the apparent identity with al-Numayri.",
+  "quote": "أقول: الظاهر أنه محمد بن نصير النميري الآتي."
+ },
+ {
+  "group": "s2026-12-02:A161",
+  "primary": "n003355",
+  "other": "n039159",
+  "reason": "[site-wide audit] Entry refers the subject to Najiya Abu Habib, which is on the target page.",
+  "quote": "أبو حبيب: ناجية، تقدم في (ناجية أبو حبيب)."
+ },
+ {
+  "group": "s2026-12-02:A162",
+  "primary": "n004277",
+  "other": "n039171",
+  "reason": "[site-wide audit] Khoei's redirect equates the subject with Ahmad b. Ali al-Nahhas.",
+  "quote": "أبو الحسين بن أحمد: ابن علي النجاشي = أحمد بن علي النحاس."
+ },
+ {
+  "group": "s2026-12-02:A163",
+  "primary": "n004277",
+  "other": "n039172",
+  "reason": "[site-wide audit] Khoei's redirect equates the subject with Ahmad b. Ali al-Nahhas.",
+  "quote": "أبو الحسين بن أحمد: النجاشي = أحمد بن علي النحاس."
+ },
+ {
+  "group": "s2026-12-02:A165",
+  "primary": "n015299",
+  "other": "n039212",
+  "reason": "[site-wide audit] Entry refers to the target under a copyist spelling variant.",
+  "quote": "أبو سمر بن أبرهة: يأتي في (أبو شمر بن أبرهة)."
+ },
+ {
+  "group": "s2026-12-02:A170",
+  "primary": "n000387",
+  "other": "n039646",
+  "reason": "[site-wide audit] Khoei states all these headings are one person, already treated under al-Harith b. Abi Ja'far.",
+  "quote": "الحارث بن محمد في جميع هذه العناوين المتقدمة شخص واحد"
+ },
+ {
+  "group": "s2026-12-02:A176",
+  "primary": "n043679",
+  "other": "n047362",
+  "reason": "[site-wide audit] Entry refers the subject to the target page.",
+  "quote": "أبو يحيى زكريا الموصلي: تقدم في (زكريا أبو يحيى الموصلي)."
+ },
+ {
+  "group": "s2026-12-02:A177",
+  "primary": "n000647",
+  "other": "n047436",
+  "reason": "[site-wide audit] Khoei closes the generic Ibn Abi Najran entry saying his biography appeared under Abd al-Rahman b. Abi Najran.",
+  "quote": "أقول: وتقدمت ترجمته بعنوان عبد الرحمان بن أبي نجران"
+ },
+ {
+  "group": "s2026-12-02:A178",
+  "primary": "n000580",
+  "other": "n047438",
+  "reason": "[site-wide audit] Khoei closes the Ibn Abi Ya'fur entry saying his biography appeared under Abd Allah b. Abi Ya'fur.",
+  "quote": "وتقدمت ترجمته بعنوان عبد الله بن أبي يعفور"
+ },
+ {
+  "group": "s2026-12-02:A180",
+  "primary": "n001262",
+  "other": "n047660",
+  "reason": "[site-wide audit] The entry is Muhammad b. Ahmad al-Jamurani al-Razi, said identical with the following Abu Abd Allah al-Jamurani entry.",
+  "quote": "وتقدمت ترجمته بعنوان: محمد بن أحمد الجاموراني الرازي، وهو أيضا متحد مع من بعده"
+ },
+ {
+  "group": "s2026-12-02:A184",
+  "primary": "n015233",
+  "other": "n056997",
+  "reason": "[site-wide audit] After a hedged earlier remark Khoei states flatly that this Abu Dawud is al-Subay'i.",
+  "quote": "أقول: هذا هو أبو داود السبيعي الآتي، الذي يروي عن أبي عبد الله الجدلي"
+ },
+ {
+  "group": "s2026-12-02:A191",
+  "primary": "n000040",
+  "other": "n060326",
+  "reason": "[site-wide audit] Khoei ends the Abu al-Sabah entry saying he is Abu al-Sabah al-Kinani, i.e. Ibrahim b. Nu'aym.",
+  "quote": "أقول: هذا هو أبو الصباح الكناني الآتي"
+ },
+ {
+  "group": "s2026-12-02:A193",
+  "primary": "n010306",
+  "other": "n060699",
+  "reason": "[site-wide audit] Khoei identifies the subject with Ali b. Ahmad b. Abd Allah al-Barqi, already treated.",
+  "quote": "أقول: هو علي بن أحمد بن عبد الله بن محمد بن أحمد بن أبي عبد الله البرقي، وقد تقدم"
+ },
+ {
+  "group": "s2026-12-02:A197",
+  "primary": "n001145",
+  "other": "n066681",
+  "reason": "[site-wide audit] Khoei judges the generic Marwan entry identical with Marwan b. Muslim, in his usual firm 'al-zahir' idiom.",
+  "quote": "أقول: الظاهر مروان هذا متحد مع مروان بن مسلم الآتي"
+ },
+ {
+  "group": "s2026-12-02:A203",
+  "primary": "n001019",
+  "other": "n066920",
+  "reason": "[site-wide audit] Khoei judges the entry's subject to be Muhammad b. Ja'far b. Muhammad, nicknamed Dibaja.",
+  "quote": "أقول: الظاهر أنه محمد بن جعفر بن محمد بن علي بن الحسين، يلقب ديباجة"
+ },
+ {
+  "group": "s2026-12-02:A208",
+  "primary": "n001193",
+  "other": "n067319",
+  "reason": "[site-wide audit] Khoei equates the entry with Hashim b. Ibrahim al-Abbasi and says the heading is a corruption of that name.",
+  "quote": "أقول: الظاهر أن في النسخة تحريفا. والصحيح هاشم بن إبراهيم العباسي"
+ },
+ {
+  "group": "s2026-12-02:A209",
+  "primary": "n000615",
+  "other": "n067324",
+  "sources": [
+   "ardabili:5172",
+   "ardabili:5173",
+   "ardabili:9179",
+   "duafa:78",
+   "fihrist:1164",
+   "fihrist:1630",
+   "fihrist:452",
+   "fihrist:472",
+   "khoei:28573",
+   "khoei:28577",
+   "khoei:28583",
+   "khoei:36673",
+   "khoei:37111",
+   "khoei:37309",
+   "najashi:622"
+  ],
+  "reason": "[site-wide audit] Khoei equates this heading with al-Ansari (= al-Ghaffari), but the Abu al-Abbas entries (Tusi, Ardabili, khoei:28575) are a different, non-imam-companion man.",
+  "quote": "عبد الله بن إبراهيم: = عبد الله بن إبراهيم الأنصاري."
+ },
+ {
+  "group": "s2026-12-02:A211",
+  "primary": "n000507",
+  "other": "n067350",
+  "reason": "[site-wide audit] Khoei equates Sulayman b Zakariyya with Sulayman al-Daylami, who is = Sulayman b Abdullah al-Daylami (khoei:27463).",
+  "quote": "سليمان بن زكريا: = سليمان الديلمي."
+ },
+ {
+  "group": "s2026-12-02:A216",
+  "primary": "n000349",
+  "other": "n067510",
+  "sources": [
+   "fihrist:198",
+   "kashshi:327",
+   "khoei:24301",
+   "khoei:36957",
+   "najashi:353",
+   "tusi:2223",
+   "tusi:5086"
+  ],
+  "reason": "[site-wide audit] Only the Ibn Daraj entry is identified as Jamil b Daraj, while the main Jamil entry calls the name shared between Jamil b Daraj and Jamil b Salih.",
+  "quote": "أقول: الظاهر أنه جميل بن دراج."
+ },
+ {
+  "group": "s2026-12-02:A217",
+  "primary": "n002993",
+  "other": "n067623",
+  "reason": "[site-wide audit] Both entries are identified (khoei:32201 and 32194) as Muhammad b Ismail b Musa b Jafar.",
+  "quote": "الظاهر أنه هو محمد بن إسماعيل بن موسى بن جعفر"
+ },
+ {
+  "group": "s2026-12-02:B013",
+  "primary": "n036459",
+  "other": "n003479",
+  "reason": "[site-wide audit] Khoei treats Abu Nasr b. Yahya under Ahmad b. Yahya, and khoei:22946 on n036459 (kunya Abu Nasr, Ayyashi's circle) says perhaps he is Abu Nasr b. Yahya al-Faqih, hedged.",
+  "quote": "أبو نصر بن يحيى: تقدم في أحمد بن يحيى."
+ },
+ {
+  "group": "s2026-12-02:B014",
+  "primary": "n029644",
+  "other": "n003542",
+  "sources": [
+   "khoei:29027",
+   "khoei:29075",
+   "khoei:36670",
+   "tusi:6000"
+  ],
+  "reason": "[site-wide audit] The Damascene entries point to Abd Allah b. Muhammad, kunya Abu Muhammad al-Shami al-Dimashqi, which is n029644.",
+  "quote": "عبد الله بن محمد الدمشقي: تقدم في عبد الله بن محمد، يكنى أبا محمد الشامي."
+ },
+ {
+  "group": "s2026-12-02:B015",
+  "primary": "n036351",
+  "other": "n003656",
+  "reason": "[site-wide audit] The ibn Azhur heading matches the page whose entry quotes al-Barqi's «إبراهيم بن إسحاق ابن أزور شيخ لا بأس به», not the Ahmari or the bare thiqa page.",
+  "quote": "إبراهيم بن إسحاق بن أزور: = إبراهيم بن إسحاق."
+ },
+ {
+  "group": "s2026-12-02:B022",
+  "primary": "n039657",
+  "other": "n006109",
+  "sources": [
+   "khoei:24669",
+   "khoei:25027"
+  ],
+  "reason": "[site-wide audit] Only the Ibn Ashnas entry is referred to al-Hasan b. Muhammad b. Isma'il b. Muhammad b. Ashnas (the Iqbal author), not the Ibn al-Hammami entry.",
+  "quote": "الحسن بن أشناس: يأتي في الحسن بن محمد بن إسماعيل بن محمد بن أشناس."
+ },
+ {
+  "group": "s2026-12-02:B027",
+  "primary": "n037580",
+  "other": "n008368",
+  "reason": "[site-wide audit] The page referred to is the one stating that the printed Tahdhib's «سليمان بن جرير عن حريز» is a corruption of Sulayman b. Muhammad.",
+  "quote": "سليمان بن جرير: يأتي في سليمان بن محمد."
+ },
+ {
+  "group": "s2026-12-02:B028",
+  "primary": "n067561",
+  "other": "n009113",
+  "reason": "[site-wide audit] The page entry that notes the printed Rijal reads «عبد الرحمان بن أبي زيد (139)» in place of Ibn Zayd al-Jurashi is the one this refers to.",
+  "quote": "عبد الرحمان بن أبي زيد: يأتي في عبد الرحمان بن زيد."
+ },
+ {
+  "group": "s2026-12-02:B040",
+  "primary": "n028357",
+  "other": "n011108",
+  "reason": "[site-wide audit] The page entry «عمرو بن يزيد (فرقد): الهمداني، الكوفي» carries the Farqad name.",
+  "quote": "عمرو بن فرقد: يأتي في عمرو بن يزيد."
+ },
+ {
+  "group": "s2026-12-02:B048",
+  "primary": "n039173",
+  "other": "n015192",
+  "reason": "[site-wide audit] Referred to Abu al-Husayn b. al-Mahlus al-Alawi, whose page n039173 is the Alawi al-Musawi cited by al-Najashi.",
+  "quote": "تقدم في (أبو الحسين بن المهلوس العلوي)"
+ },
+ {
+  "group": "s2026-12-02:B050",
+  "primary": "n040335",
+  "other": "n015684",
+  "reason": "[site-wide audit] Al-Khoei refers him to Yusuf b. al-Harith Abu Basir (Batri), matching the Batri page n040335 rather than the Tahdhib narrator.",
+  "quote": "تقدم في (يوسف بن الحارث أبو بصير)"
+ },
+ {
+  "group": "s2026-12-02:B063",
+  "primary": "n038217",
+  "other": "n026810",
+  "reason": "[site-wide audit] He is Ali b. al-Hasan (al-Husayn) al-Qunawi, companion of al-Hadi, matching the listed page n038217.",
+  "quote": "علي بن الحسن بن الحسين: = علي بن الحسن (الحسين). القنوي، من أصحاب الهادي عليه السلام"
+ },
+ {
+  "group": "s2026-12-02:B071",
+  "primary": "n039237",
+  "other": "n035697",
+  "reason": "[site-wide audit] Abu Umar al-Shaybani is referred to Abu Amr al-Shaybani, page n039237, who narrates from Abu Abdillah and is narrated from by Jamil b. Salih.",
+  "quote": "يأتي في (أبو عمرو الشيباني)"
+ },
+ {
+  "group": "s2026-12-02:B072",
+  "primary": "n036416",
+  "other": "n036420",
+  "reason": "[site-wide audit] Equated with Ahmad b. Abdullah b. Rabia, matching n036416 (Ahmad b. Abdullah (Ubaydullah) b. Rabia al-Hashimi).",
+  "quote": "أحمد بن عبيد الله بن ربيعة: = أحمد بن عبد الله بن ربيعة"
+ },
+ {
+  "group": "s2026-12-02:B073",
+  "primary": "n031793",
+  "other": "n036562",
+  "reason": "[site-wide audit] Referred to Ismail b. Abi Abdillah, whose page n031793 pairs him with Ismail b. Ali and Muhammad b. Isa transmits from them.",
+  "quote": "روى عنه محمد بن عيسى، تقدم في إسماعيل بن أبي عبد الله"
+ },
+ {
+  "group": "s2026-12-02:B078",
+  "primary": "n066975",
+  "other": "n037086",
+  "reason": "[site-wide audit] Equated with al-Husayn b. Abd Allah whose listed page has the same teacher and student (Ahmad b. Idris), though some narrations are assigned to other men.",
+  "quote": "الحسين بن عبيد الله: = الحسين بن عبد الله. روى عن الحسن بن علي بن أبي عثمان"
+ },
+ {
+  "group": "s2026-12-02:B081",
+  "primary": "n002563",
+  "other": "n037600",
+  "reason": "[site-wide audit] Referred to Suwayd b. Ghafala, whose main Khoei entry sits on n002563; other pages are bare cross-references or Tusi lines.",
+  "quote": "سويد بن علقمة: يأتي في سويد بن غفلة"
+ },
+ {
+  "group": "s2026-12-02:B088",
+  "primary": "n000912",
+  "other": "n038595",
+  "reason": "[site-wide audit] The heading Muhammad b. Abi Umar (Abi Umra) (Abi Umayr) is Ibn Abi Umayr's, where Khoei calls Ibn Abi Umayr the correct form.",
+  "quote": "محمد بن أبي عمرة: تقدم في محمد بن أبي عمر"
+ },
+ {
+  "group": "s2026-12-02:B093",
+  "primary": "n039201",
+  "other": "n039199",
+  "reason": "[site-wide audit] The book-owning Abu Sa'd is the Abu Sa'id (Abu Sa'd) with the Kitab al-Tahara.",
+  "quote": "أبو سعد: له كتاب، يأتي في (أبو سعيد)"
+ },
+ {
+  "group": "s2026-12-02:B100",
+  "primary": "n037058",
+  "other": "n043302",
+  "reason": "[site-wide audit] The Rabab spelling matches Khoei's al-Husayn b. Ri'ab (Rabab) page.",
+  "quote": "الحسين مولى رباب: تقدم في الحسين بن رئاب"
+ },
+ {
+  "group": "s2026-12-02:B101",
+  "primary": "n037962",
+  "other": "n044445",
+  "reason": "[site-wide audit] He is the Companion Abd Allah b. Ja'far b. Abi Talib, whose Khoei entry carries the main heading.",
+  "quote": "عبد الله بن جعفر الطيار: تقدم في عبد الله بن جعفر"
+ },
+ {
+  "group": "s2026-12-02:B102",
+  "primary": "n030993",
+  "other": "n045965",
+  "reason": "[site-wide audit] Muhammad b. Sa'id b. Mazid (Yazid), Kashshi's teacher Abu al-Hasan, is Tusi's Muhammad b. Sa'd Abu al-Hasan of Kashsh.",
+  "quote": "تقدم في محمد بن سعد"
+ },
+ {
+  "group": "s2026-12-02:B107",
+  "primary": "n038215",
+  "other": "n059092",
+  "reason": "[site-wide audit] The (al-Harb) variant is carried by Khoei's Ali b. al-Harith (al-Harb) entry.",
+  "quote": "علي بن الحرب: تقدم في علي بن الحارث"
+ },
+ {
+  "group": "s2026-12-02:B110",
+  "primary": "n012064",
+  "other": "n066701",
+  "reason": "[site-wide audit] Treated under Muhammad b. Tammam al-Kufi Abu al-Hasan, the page carrying Khoei's entry.",
+  "quote": "تقدم في محمد بن تمام الكوفي أبو الحسن"
+ },
+ {
+  "group": "s2026-12-02:B114",
+  "primary": "n032485",
+  "other": "n067520",
+  "reason": "[site-wide audit] Page subject is al-Husayn b. Muhammad al-Nawfali, whose narrations match the pure al-Nawfali page (n032485), though n000088 also holds an entry for him.",
+  "quote": "وتأتي له الروايات بعنوان الحسين بن محمد النوفلي"
+ },
+ {
+  "group": "s2026-12-02:D002",
+  "primary": "n000723",
+  "other": "n038277",
+  "reason": "[site-wide audit] Khoei's entry on Ali ibn Abdullah ibn Salih refers back to the Najashi entry already on the first page.",
+  "quote": "تقدمت ترجمته عن النجاشي في علي بن أبي راشد"
+ },
+ {
+  "group": "s2026-12-02:D003",
+  "primary": "n002333",
+  "other": "n036885",
+  "reason": "[site-wide audit] Same full lineage and the same Tusi companion-of-al-Sadiq listing, with nothing separating them.",
+  "quote": "من أصحاب الصادق (عليه السلام)، رجال الشيخ (5)"
+ },
+ {
+  "group": "s2026-12-02:D005",
+  "primary": "n002698",
+  "other": "n028532",
+  "reason": "[site-wide audit] Identical name and the same Ajli brother of Ubaydallah, Kufan Arab.",
+  "quote": "عبد الله بن الوليد الوصافي العجلي، أخو عبيد الله، كوفي عربي"
+ },
+ {
+  "group": "s2026-12-02:D006",
+  "primary": "n002763",
+  "other": "n048000",
+  "reason": "[site-wide audit] Both are the same Muntajab al-Din entry on al-Adl Zayn al-Din; the third is Saduq's earlier teacher.",
+  "quote": "العدل زين الدين علي بن أحمد بن محمد: ثقة، وهو خال الشيخ فخر الدين"
+ },
+ {
+  "group": "s2026-12-02:D007",
+  "primary": "n003131",
+  "other": "n048062",
+  "reason": "[site-wide audit] Both are the Muntajab al-Din Shaykh Zayn al-Din; the Hamadani agent of the Imams' time is a different, earlier man.",
+  "quote": "الشيخ زين الدين أبو جعفر، محمد ابن علي بن إبراهيم: فقيه، صالح"
+ },
+ {
+  "group": "s2026-12-02:D010",
+  "primary": "n012094",
+  "other": "n034434",
+  "reason": "[site-wide audit] Khoei quotes the same Muntajab entry that Ardabili records on the other page.",
+  "quote": "السيد الجليل محمد بن أحمد بن محمد الحسيني: صاحب كتاب الرضا عليه السلام، فاضل، ثقة"
+ },
+ {
+  "group": "s2026-12-02:D012",
+  "primary": "n012937",
+  "other": "n034717",
+  "reason": "[site-wide audit] Both are the same Muntajab al-Din entry on Sayyid Abu al-Ghayth.",
+  "quote": "السيد أبو الغيث محمد بن علي بن الحسين (الحسني): فقيه، فاضل"
+ },
+ {
+  "group": "s2026-12-02:D013",
+  "primary": "n000028",
+  "other": "n002182",
+  "reason": "[site-wide audit] Khoei equates Ibrahim ibn Abi Yahya al-Mada'ini with Ibrahim ibn Muhammad ibn Abi Yahya, and both narrate from al-Sadiq.",
+  "quote": "إبراهيم بن أبي يحيى: = إبراهيم بن أبي يحيى المدائني"
+ },
+ {
+  "group": "s2026-12-02:D014",
+  "primary": "n000086",
+  "other": "n067152",
+  "reason": "[site-wide audit] The Fihrist entry is the book of al-Hasan ibn Ali ibn Abi Hamza, with nothing separating him from the Waqifi Batani.",
+  "quote": "له كتاب، أخبرنا به أحمد بن عبدون، عن الأنباري، عن حميد، عن أحمد بن ميثم"
+ },
+ {
+  "group": "s2026-12-02:D017",
+  "primary": "n000123",
+  "other": "n006564",
+  "reason": "[site-wide audit] Khoei says the Husayn ibn Jahm heading of Allama and Ibn Dawud is a slip for al-Hasan ibn al-Jahm.",
+  "quote": "فإن الذي وثقه الشيخ في رجاله هو الحسن بن الجهم"
+ },
+ {
+  "group": "s2026-12-02:D022",
+  "primary": "n006398",
+  "other": "n032480",
+  "reason": "[site-wide audit] Both are al-Husayn b. Muhammad b. al-Farazdaq al-Qat'i, whom al-Khoei identifies with al-Fazari.",
+  "quote": "= الحسين بن محمد الفزاري"
+ },
+ {
+  "group": "s2026-12-02:D025",
+  "primary": "n000405",
+  "other": "n067126",
+  "reason": "[site-wide audit] The Ghanawi page duplicates the Ghanawi entry already on the main page, and al-Najashi treats him as one man.",
+  "quote": "حاصله ان حسان بن مهران رجل واحد"
+ },
+ {
+  "group": "s2026-12-02:D026",
+  "primary": "n000420",
+  "other": "n075989",
+  "reason": "[site-wide audit] Identical name and the same Najashi entry on both pages.",
+  "quote": "ذكره أحمد بن الحسين وقال: رأيت له كتابا في الامامة كبيرا"
+ },
+ {
+  "group": "s2026-12-02:D027",
+  "primary": "n009105",
+  "other": "n037839",
+  "reason": "[site-wide audit] Al-Khoei says the Azdi, greeted in the Rajabi ziyara, is apparently the same as the Arhabi companion of al-Husayn.",
+  "quote": "والظاهر اتحاده مع ما قبله"
+ },
+ {
+  "group": "s2026-12-02:D028",
+  "primary": "n009521",
+  "other": "n033492",
+  "reason": "[site-wide audit] Same Muntajab al-Din entry, same lineage, quoted by Khoei and Ardabili.",
+  "quote": "السيد الزاهد أبو الرضا عبد الله"
+ },
+ {
+  "group": "s2026-12-02:D031",
+  "primary": "n010729",
+  "other": "n033905",
+  "reason": "[site-wide audit] Same Muntajab al-Din entry for Shaykh Imad al-Din al-Tusi, same lineage.",
+  "quote": "الشيخ عماد الدين علي بن محمد"
+ },
+ {
+  "group": "s2026-12-02:D032",
+  "primary": "n013364",
+  "other": "n028872",
+  "reason": "[site-wide audit] Tusi's companion of al-Sadiq is the Ash'ari Kufi with the identical lineage in Ardabili and Khoei.",
+  "quote": "من أصحاب الصادق عليه السلام، رجال الشيخ"
+ },
+ {
+  "group": "s2026-12-02:D033",
+  "primary": "n014844",
+  "other": "n035306",
+  "reason": "[site-wide audit] Same Ya'qub b. Ja'far b. Ibrahim narrating from al-Kazim through al-Hasan b. Rashid.",
+  "quote": "هذا هو يعقوب بن جعفر الجعفري"
+ },
+ {
+  "group": "s2026-12-02:D034",
+  "primary": "n003781",
+  "other": "n049262",
+  "reason": "[site-wide audit] Same transmission (Salih b. Sa'id from him from Abu Ja'far) and identical name.",
+  "quote": "روى عن أبي جعفر عليه السلام، وروى عنه صالح بن سعيد"
+ },
+ {
+  "group": "s2026-12-02:D038",
+  "primary": "n004590",
+  "other": "n066524",
+  "reason": "[site-wide audit] Same Muntajab al-Din entry for al-Sayyid Misbah al-Din Abu Layla al-Husayni.",
+  "quote": "السيد مصباح الدين، أبو ليلى"
+ },
+ {
+  "group": "s2026-12-02:D040",
+  "primary": "n004686",
+  "other": "n066338",
+  "reason": "[site-wide audit] Same Ahmad b. Muhammad b. al-Haytham al-'Ijli, thiqa, father of al-Hasan.",
+  "quote": "ويأتي عن [جش] في ابنه الحسن بن أحمد توثيقه"
+ },
+ {
+  "group": "s2026-12-02:D042",
+  "primary": "n000916",
+  "other": "n066483",
+  "reason": "[site-wide audit] The Ibn Mahran page matches the Ibn Mahran entry already on the main page, narrated by Ahmad b. Abi Nasr.",
+  "quote": "محمد بن سماعة ابن مهران"
+ },
+ {
+  "group": "s2026-12-02:D043",
+  "primary": "n000931",
+  "other": "n039585",
+  "reason": "[site-wide audit] Same al-'Attar, Kufan client of Bajila, identical name in Tusi.",
+  "quote": "محمد بن عبد الحميد العطار، كوفي، مولي بجيلة"
+ },
+ {
+  "group": "s2026-12-02:D044",
+  "primary": "n000943",
+  "other": "n039068",
+  "reason": "[site-wide audit] Same Yahya b. Ibrahim b. Abi al-Bilad, narrating from his father.",
+  "quote": "روى عن أبيه، وروى عنه أحمد بن محمد بن خالد"
+ },
+ {
+  "group": "s2026-12-02:D047",
+  "primary": "n001412",
+  "other": "n026768",
+  "reason": "[site-wide audit] Same al-Hasan b. Musa al-Hannat al-Kufi, companion of al-Sadiq, source of Ibn Abi Umayr.",
+  "quote": "وعن أبيه عن أبي عبد الله عليه السلام"
+ },
+ {
+  "group": "s2026-12-02:D048",
+  "primary": "n001745",
+  "other": "n046565",
+  "reason": "[site-wide audit] The Ibn Jabala page is the same Tusi/Fihrist entry that already sits on the main page.",
+  "quote": "معاوية بن وهب، بن جبلة، له كتاب"
+ },
+ {
+  "group": "s2026-12-02:D051",
+  "primary": "n015377",
+  "other": "n035657",
+  "reason": "[site-wide audit] Same agent of the holy Nahiya, with Ardabili referring to the same Najashi passage.",
+  "quote": "أبو عبد الله بن هارون: من وكلاء الناحية المقدسة"
+ },
+ {
+  "group": "s2026-12-02:D052",
+  "primary": "n016517",
+  "other": "n041046",
+  "reason": "[site-wide audit] Al-Khoei says the one Ibn Babawayh narrates from is apparently al-'Attar al-Qummi.",
+  "quote": "الظاهر: انه هو أحمد بن محمد بن يحيى العطار"
+ },
+ {
+  "group": "s2026-12-02:D053",
+  "primary": "n025310",
+  "other": "n040262",
+  "reason": "[site-wide audit] Al-Khoei treats the Tusi entries across the Imams as one Abdullah b. Muhammad al-Ju'fi.",
+  "quote": "فقد روى عن أبي جعفر وأبي عبد الله"
+ },
+ {
+  "group": "s2026-12-02:D053",
+  "primary": "n025310",
+  "other": "n067289",
+  "reason": "[site-wide audit] Al-Khoei treats the Tusi entries across the Imams as one Abdullah b. Muhammad al-Ju'fi.",
+  "quote": "فقد روى عن أبي جعفر وأبي عبد الله"
+ },
+ {
+  "group": "s2026-12-02:D055",
+  "primary": "n027106",
+  "other": "n033372",
+  "reason": "[site-wide audit] Same Abd al-Rahman b. Abd Rabbih, the second page being a truncated Ardabili entry.",
+  "quote": "وفي (سين) عبد الرحمن بن عبد ربه الخزرجي"
+ },
+ {
+  "group": "s2026-12-02:D056",
+  "primary": "n027250",
+  "other": "n032573",
+  "reason": "[site-wide audit] Same al-Hakim b. al-Hakim b. Abbad b. Hunayf al-Ansari in Tusi and Ardabili.",
+  "quote": "روى عنه وعن أبي جعفر وأبى عبد الله"
+ },
+ {
+  "group": "s2026-12-02:D057",
+  "primary": "n027343",
+  "other": "n036644",
+  "reason": "[site-wide audit] Same Bishr b. Abdullah b. Amr b. Sa'id al-Khath'ami, Kufan.",
+  "quote": "كوفي، ذكر في الوسيط والمجمع"
+ },
+ {
+  "group": "s2026-12-02:D058",
+  "primary": "n027389",
+  "other": "n039535",
+  "reason": "[site-wide audit] Abu Ubayda al-Hadhdha is Ziyad b. Abi Rajaʾ al-Kufi, and both pages carry the same Tusi entry.",
+  "quote": "هو زياد بن أبي رجاء المتقدم"
+ },
+ {
+  "group": "s2026-12-02:D061",
+  "primary": "n030088",
+  "other": "n066802",
+  "reason": "[site-wide audit] Khoei and al-Ardabili identify Tusi's Muhammad b. Khalil with al-Najashi's entry, both narrated by Humayd.",
+  "quote": "واتحاده مع من عنونه النجاشي ظاهر"
+ },
+ {
+  "group": "s2026-12-02:D067",
+  "primary": "n033824",
+  "other": "n059097",
+  "reason": "[site-wide audit] Both are Muntajab al-Din's entry on Shaykh Majd al-Din al-Dastjirdi.",
+  "quote": "الشيخ مجد الدين علي بن الحسن ابن علي الدستجردي"
+ },
+ {
+  "group": "s2026-12-02:D071",
+  "primary": "n035262",
+  "other": "n059043",
+  "reason": "[site-wide audit] Same narrator from al-Hadi with Ali b. Ibrahim narrating from him, as in al-Ardabili.",
+  "quote": "روى عن أبي الحسن الثالث عليه السلام، وروى عنه علي بن إبراهيم"
+ },
+ {
+  "group": "s2026-12-02:D073",
+  "primary": "n039010",
+  "other": "n067037",
+  "reason": "[site-wide audit] Same Sadiq-companion mawla, with Khoei noting the Tusi variant is a corruption.",
+  "quote": "موسى مولى أبى عبد الله في (جخ) في (ق) موسى مولى جعفر بن أحمد"
+ },
+ {
+  "group": "s2026-12-02:D085",
+  "primary": "n039780",
+  "other": "n039781",
+  "reason": "[site-wide audit] Khoei states there is no doubt that all Mu'ammar b. Yahya b. Bassam entries are one man.",
+  "quote": "فلا ينبغي الشك في اتحاد الجميع"
+ },
+ {
+  "group": "s2026-12-02:D088",
+  "primary": "n066873",
+  "other": "n066910",
+  "reason": "[site-wide audit] Same Yusuf b. Ammar b. Hayyan, brother of Ishaq, with identical full name and no separating evidence.",
+  "quote": "تقدم عن النجاشي في ترجمة أخيه إسحاق"
+ }
+]

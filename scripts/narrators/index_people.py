@@ -1487,6 +1487,9 @@ def vanishing(host, previous_index, documents):
     """
     import urllib.request
     held = {d["person_id"] for d in documents if d.get("person_id")}
+    by_id = {d["person_id"]: d for d in documents if d.get("person_id") and not d.get("moved_to")}
+    redirected = {d["person_id"]: d["moved_to"] for d in documents
+                  if d.get("person_id") and d.get("moved_to")}
     holder = {}
     for doc in documents:
         if doc.get("moved_to"):
@@ -1517,12 +1520,20 @@ def vanishing(host, previous_index, documents):
                 else (votes.most_common(1)[0][0] if votes else None)
             if not target:
                 continue
-            man = next(d for d in documents if d.get("person_id") == target)
+            # the target may itself be a page this pass has just redirected: follow it to its man.
+            # Looking only in «documents» raised StopIteration here, which the caller took for an
+            # unreachable index — and 77 pages went without their redirects.
+            while target in redirected:
+                target = redirected[target]
+            man = by_id.get(target)
+            if man is None:
+                continue
             out.append({"person_id": old, "moved_to": target, "kind": "narrator",
                         "display_ar": man.get("display_ar"), "display_en": man.get("display_en"),
                         "slug": man.get("slug"), "holds_entry": False, "entry_count": 0,
                         "chain_count": 0})
             held.add(old)
+            redirected[old] = target
         page = post("/_search/scroll", {"scroll": "3m", "scroll_id": scroll})
     return out
 
@@ -3370,7 +3381,7 @@ def main():
     if args.previous_index:
         try:
             dropped = vanishing(args.es_host, args.previous_index, documents)
-        except Exception as unreachable:  # noqa: BLE001
+        except OSError as unreachable:
             dropped = []
             print(f"  could not read {args.previous_index} ({unreachable}); a page this build "
                   f"drops will 404", file=sys.stderr)
