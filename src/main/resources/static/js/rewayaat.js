@@ -2615,20 +2615,25 @@ function initSelect2(select2_id) {
         ],
         optgroupField: 'group',
         lockOptgroupOrder: true,
-        // Tom Select filters what `load` returned against the typed query, word by word,
-        // and a man the server found through an alias or across a hamza — «علي بن ابراهيم»
-        // for «علي بن إبراهيم» — failed that and was dropped. The server's match stands,
-        // and one score for every man keeps them in the order it ranked them.
-        score: function(query) {
-            var score = this.sifter.getScoreFunction(query, this.getSearchOptions());
-            return function(item) {
-                return item.group === 'narrators' ? 1 : score(item);
-            };
+        // Every suggestion is the server's, already matched — a man through his aliases or
+        // across a hamza, a word across its harakat — and Tom Select's own filtering against
+        // the typed text only threw good answers out («الصَّلَاة» typed, «الصلاة» offered). Each
+        // answer replaces the options before it (below), so one score for every option left
+        // shows exactly the latest answer in the server's order. Kept instead of replaced,
+        // the men for «زرارة» stayed in the list under «صفوان».
+        score: function() {
+            return function() { return 1; };
         },
         loadThrottle: 250,
         load: function(query, callback) {
+            var control = this;
+            var fresh = function() {
+                control.clearOptions();
+                control.loadedSearches = {};
+            };
             var term = (query || '').trim();
             if (term.length < 2) {
+                fresh();
                 return callback();
             }
             var clean = term.replace(/["']/g, "");
@@ -2680,6 +2685,7 @@ function initSelect2(select2_id) {
                         results.push({value: item, text: item, group: 'terms'});
                     }
                 });
+                fresh();
                 callback(results);
             }).catch(function() { callback(); });
         },
