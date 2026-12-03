@@ -1,5 +1,6 @@
 package com.rewayaat.controllers.rest;
 
+import com.rewayaat.mcp.NarrationRepository;
 import com.rewayaat.service.NarratorService;
 import com.rewayaat.service.UiMessages;
 import io.swagger.v3.oas.annotations.Operation;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -45,6 +47,86 @@ public class NarratorController {
 
     @Autowired
     private com.rewayaat.service.ProminentNarrators prominent;
+
+    @Autowired
+    private NarrationRepository narrations;
+
+    /** The lists a teacher or a pupil can stand in, which carry the narrations they share. */
+    private static final List<String> RELATION_FIELDS = List.of(
+            "narrated_from", "narrated_to", "chain_from", "chain_to");
+    private static final int PAIR_PAGE = 25;
+    private static final int SNIPPET = 240;
+
+    /**
+     * The narrations in which one man stands right beside another in the chain.
+     *
+     * <p>A row under «Narrates from» says «in 61 narrations here»; this lists them. The ids
+     * are the ones the index build recorded for the pair while it counted the steps, so the
+     * list is exactly what the count counted and no search is run to find it. It is fetched
+     * by the page when a reader opens the row, not linked: a URL per pair would be a million
+     * pages for a crawler to walk, and /v1/ is disallowed to them.
+     */
+    @CrossOrigin(origins = {"*"}, allowCredentials = "false")
+    @RequestMapping(value = "/v1/narrators/{id}/with/{other}", method = RequestMethod.GET,
+                    produces = "application/json")
+    @ResponseBody
+    public ResponseEntity<Map<String, Object>> shared(
+            @Parameter(name = "id", description = "The narrator whose page it is, «n000394»",
+                       required = true)
+            @PathVariable("id") String id,
+            @Parameter(name = "other", description = "The man beside him, «n000399»",
+                       required = true)
+            @PathVariable("other") String other,
+            @RequestParam(value = "page", defaultValue = "1") int page) {
+        Map<String, Object> payload = new LinkedHashMap<>();
+        Map<String, Object> narrator = narratorService.getNarrator(id);
+        if (narrator == null) {
+            payload.put("ok", false);
+            return new ResponseEntity<>(payload, HttpStatus.NOT_FOUND);
+        }
+        Set<String> ids = new LinkedHashSet<>();
+        for (String field : RELATION_FIELDS) {
+            if (!(narrator.get(field) instanceof List<?> rows)) {
+                continue;
+            }
+            for (Object row : rows) {
+                if (row instanceof Map<?, ?> map && other.equals(map.get("person_id"))
+                        && map.get("narration_ids") instanceof List<?> held) {
+                    held.forEach(h -> ids.add(String.valueOf(h)));
+                }
+            }
+        }
+        List<String> all = new ArrayList<>(ids);
+        int from = Math.min(Math.max(page - 1, 0) * PAIR_PAGE, all.size());
+        List<String> slice = all.subList(from, Math.min(from + PAIR_PAGE, all.size()));
+        List<Map<String, Object>> out = new ArrayList<>();
+        try {
+            for (NarrationRepository.Narration n : narrations.getAll(slice)) {
+                Map<String, Object> source = n.source();
+                Map<String, Object> item = new LinkedHashMap<>();
+                item.put("id", n.id());
+                item.put("book", source.get("book"));
+                item.put("number", source.get("number"));
+                item.put("arabic", clip(source.get("arabic")));
+                item.put("english", clip(source.get("english")));
+                out.add(item);
+            }
+        } catch (Exception e) {
+            payload.put("ok", false);
+            return new ResponseEntity<>(payload, HttpStatus.SERVICE_UNAVAILABLE);
+        }
+        payload.put("ok", true);
+        payload.put("total", all.size());
+        payload.put("page", Math.max(page, 1));
+        payload.put("more", from + slice.size() < all.size());
+        payload.put("narrations", out);
+        return new ResponseEntity<>(payload, HttpStatus.OK);
+    }
+
+    private static String clip(Object text) {
+        String value = text == null ? "" : String.valueOf(text).strip();
+        return value.length() <= SNIPPET ? value : value.substring(0, SNIPPET).strip() + "…";
+    }
 
     // Which of the Fourteen an id names, for the two client surfaces that would otherwise
     // read «kind: imam» and call the Prophet an Imam.

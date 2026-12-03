@@ -88,3 +88,11 @@ def test_a_latin_name_holding_an_imams_name_is_still_a_man():
 def test_an_imam_two_generations_out_stays_too():
     """Ibn Shammūn, filed under al-Jawād onward, lived long enough to have heard al-Kāẓim."""
     assert settled([row("أبو الحسن موسى")], imams={9, 10, 11}) == [("أبو الحسن موسى", None)]
+
+
+def test_an_imams_nasab_one_generation_further_is_the_imam_in_his_company():
+    """Ḥammād b. ʿĪsā's «جعفر بن محمد بن علي» is al-Ṣādiq."""
+    assert settled([row("جعفر بن محمد بن علي", stated=True)]) == [("Jaʿfar al-Ṣādiq", "i06")]
+    # and for a man the books put nowhere near al-Ṣādiq it stays a name
+    assert settled([row("جعفر بن محمد بن علي", stated=True)], imams={10, 11}) == [
+        ("جعفر بن محمد بن علي", None)]

@@ -40,6 +40,7 @@ IMAM_ROSTER = imams   # the module: a local named «imams» in document() is a s
 import relation_evidence  # noqa: E402
 import relations_join  # noqa: E402
 import isnad_neighbours  # noqa: E402
+import relations_check  # noqa: E402
 from narrator_schema import (imam_generations, is_reasoned, normalize_arabic,  # noqa: E402
                              normalize_english, says_no_imam)
 import transliterate  # noqa: E402
@@ -935,6 +936,14 @@ def _fold_latin(text):
 
 
 _KUNYA_CASE = re.compile(r"^اب[وا] ")
+#: An Imam's nasab carried one generation further than the roster holds it: Ḥammād b. ʿĪsā's
+#: «جعفر بن محمد بن علي» (Kitāb al-Ḍuʿafāʾ) is al-Ṣādiq, and joined by name it went to a
+#: fourth-century Qummī. Only names no ordinary contemporary is known by; «علي بن محمد بن
+#: علي» is left out, a dozen Qummīs bore it. settle_imams still takes one only for a man the
+#: books put in that Imam's company.
+_FULLER_NASAB = {normalize_arabic(k): v for k, v in {
+    "جعفر بن محمد بن علي": "i06", "موسى بن جعفر بن محمد": "i07",
+    "علي بن موسى بن جعفر": "i08", "محمد بن علي بن الحسين بن علي": "i05"}.items()}
 
 
 def _imam_ids(name):
@@ -951,6 +960,9 @@ def _imam_ids(name):
         # The roster spells a kunya in the genitive, as a chain does («عن أبي الحسن الأول»);
         # an index heading writes the nominative, «أبو الحسن الأوّل», and was read as a man.
         ids = set(imams.identify(_KUNYA_CASE.sub("ابي ", normalize_arabic(base), count=1)))
+    if not ids:
+        ids = {iid for nasab, iid in _FULLER_NASAB.items()
+               if " ".join(normalize_arabic(base).split()[:len(nasab.split())]) == nasab}
     if not ids and not ARABIC_RANGE.search(base):
         bare = " ".join(_fold_latin(base).split())
         for pattern, arabic in EN_KUNYA:
@@ -1054,18 +1066,24 @@ def only_an_imam(name):
 
 
 def out_of_reach(iid, subject_imams):
-    """An Imam three generations or more from every Imam the books put the man with.
+    """An Imam the man cannot have heard, measured in years, not in Imams.
 
-    Nearer than that rules nothing out. The books file a man under the Imams they knew of
-    him with: Zayd al-Narsī, filed under al-Ṣādiq, has narrations from al-Kāẓim; Nasīm,
-    filed under al-ʿAskarī, reports from the twelfth; and Ibn Shammūn, filed under al-Jawād
-    and after, lived a hundred and fourteen years and could have heard al-Kāẓim, two out.
-    ʿAlī among Ḥammād b. ʿĪsā's teachers is five generations out.
+    The books file a man under the Imams they knew of him with, and the Imams are not evenly
+    spaced: al-Riḍā (203) and al-ʿAskarī (260) are 57 years apart. So an Imam is out of his
+    reach only when he died more than 90 years before the first Imam the man is filed under
+    — ʿAlī (40) among Ḥammād b. ʿĪsā's teachers (al-Ṣādiq, 148) — or more than 60 years after
+    the last. Zayd al-Narsī, filed under al-Ṣādiq, has narrations from al-Kāẓim; Ibn Shammūn,
+    filed under al-Jawād and after, lived 114 years and could have heard al-Kāẓim.
     """
     ordinal = imams.BY_ID[iid]["ordinal"]
     if ordinal is None or not subject_imams:
         return False
-    return ordinal < min(subject_imams) - 2 or ordinal > max(subject_imams) + 2
+    died = relations_check.IMAM_DIED
+    known = [o for o in subject_imams if o is not None and 0 <= o < len(died)]
+    if not known or ordinal >= len(died):
+        return False
+    return (died[min(known)] - died[ordinal] > relations_check.PUPIL_TOO_LATE
+            or died[ordinal] - died[max(known)] > relations_check.TEACHER_TOO_LATE)
 
 
 def settle_imams(rows, subject_imams, teachers_side):
@@ -3248,6 +3266,7 @@ def attach_served(doc, beside, by_id):
     Returns (rows given a count, rows the corpus added).
     """
     shared = beside.get("beside") or {}
+    ids = beside.get("ids") or {}
     marked = placed = 0
     # Read once, before anything is appended: a man a book already places stays where the
     # book put him rather than being printed a second time.
@@ -3265,8 +3284,11 @@ def attach_served(doc, beside, by_id):
         for row in rows:
             narrations = shared.get(row.get("person_id"))
             if narrations:
-                # A pairing both the books and the corpus hold. One row, saying so.
-                row["narrations"] = narrations
+                # A pairing both the books and the corpus hold. One row, saying so. The count
+                # is of narrations, the ones listed under it, not of steps: a chain that holds
+                # the pair twice is one narration.
+                row["narration_ids"] = ids.get(row["person_id"]) or []
+                row["narrations"] = len(row["narration_ids"]) or narrations
                 marked += 1
         for pid, narrations in sorted(counted.items(), key=lambda s: (-s[1], s[0])):
             man = by_id.get(pid)
@@ -3277,7 +3299,9 @@ def attach_served(doc, beside, by_id):
                 "display_en": man.get("display_en"),
                 "display_ar": man.get("display_ar"),
                 "person_id": pid, "slug": man.get("slug"),
-                "books": [], "books_ar": [], "narrations": narrations,
+                "books": [], "books_ar": [],
+                "narrations": len(ids.get(pid) or []) or narrations,
+                "narration_ids": ids.get(pid) or [],
                 "kind": "chain", "stated": False, "unsaid": False,
             })
             placed += 1
@@ -3568,6 +3592,10 @@ def main():
             placed += was_placed
         counts["isnad rows the books also hold, now counted here too"] = marked
         counts["men the corpus puts beside him that no index names"] = placed
+        # Short names placed by his company, dates, directions, the unchecked rows, and
+        # the rows that are no man's name: relations_check.
+        for label, n in relations_check.run(documents, seen_here).most_common():
+            counts[label] = n
     for label, n in counts.most_common():
         print(f"  {n:7d}  {label}")
     for label, n in RELAYED.most_common():

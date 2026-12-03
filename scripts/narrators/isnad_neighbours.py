@@ -108,7 +108,7 @@ def _chains(host, index):
             text = hit["_source"].get("arabic") or ""
             links = sorted(hit["_source"].get("chain_links") or [],
                            key=lambda span: span.get("s", 0))
-            spans = [dict(span) for span in links]
+            spans = [dict(span, h=hit["_id"]) for span in links]
             for previous, span in zip(spans, spans[1:]):
                 _, end = _locate(text, previous)
                 start, _ = _locate(text, span)
@@ -126,6 +126,8 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
     """
     before = defaultdict(Counter)
     after = defaultdict(Counter)
+    # Which narrations hold each pair, so a page can list them under the count it prints.
+    held = defaultdict(lambda: defaultdict(set))
     steps = 0
     for links in _chains(host, index):
         for position, span in enumerate(links):
@@ -140,6 +142,9 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
                 if nxt and nxt != who:
                     after[who][nxt] += 1
                     before[nxt][who] += 1
+                    if span.get("h"):
+                        held[who][nxt].add(span["h"])
+                        held[nxt][who].add(span["h"])
     out = {}
     for who in set(before) | set(after):
         kept_before = {k: v for k, v in before[who].items()
@@ -159,7 +164,8 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
         beside.update(after[who])
         beside = {k: v for k, v in beside.items() if not k.startswith(IMAM_PREFIX)}
         if kept_before or kept_after or beside:
-            out[who] = {"before": kept_before, "after": kept_after, "beside": beside}
+            out[who] = {"before": kept_before, "after": kept_after, "beside": beside,
+                        "ids": {k: sorted(v) for k, v in held[who].items() if k in beside}}
     return out, steps
 
 

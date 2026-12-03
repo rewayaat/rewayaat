@@ -524,6 +524,11 @@
           "name": {
             "type": "text",
             "analyzer": "arabic_names"
+          },
+          "narration_ids": {
+            "type": "keyword",
+            "index": false,
+            "doc_values": false
           }
         }
       },
@@ -533,6 +538,11 @@
           "name": {
             "type": "text",
             "analyzer": "arabic_names"
+          },
+          "narration_ids": {
+            "type": "keyword",
+            "index": false,
+            "doc_values": false
           }
         }
       },
@@ -615,6 +625,46 @@
       },
       "cited_count": {
         "type": "integer"
+      },
+      "chain_from": {
+        "type": "object",
+        "properties": {
+          "narration_ids": {
+            "type": "keyword",
+            "index": false,
+            "doc_values": false
+          }
+        }
+      },
+      "chain_to": {
+        "type": "object",
+        "properties": {
+          "narration_ids": {
+            "type": "keyword",
+            "index": false,
+            "doc_values": false
+          }
+        }
+      },
+      "unsaid_from": {
+        "type": "object",
+        "properties": {
+          "narration_ids": {
+            "type": "keyword",
+            "index": false,
+            "doc_values": false
+          }
+        }
+      },
+      "unsaid_to": {
+        "type": "object",
+        "properties": {
+          "narration_ids": {
+            "type": "keyword",
+            "index": false,
+            "doc_values": false
+          }
+        }
       }
     }
   }

@@ -17766,3 +17766,83 @@ body.is-search-mode .site-nav .search-entry-shell:focus-within {
         font-size: 0.98rem;
     }
 }
+
+/* Teachers & students, 2026-12-03: the count on a row is a button that opens, under the
+   row, the narrations in which the two stand side by side. Same gold small type as the
+   count it replaces; the list is quiet, one reference and a clipped line of text each. */
+button.chains__open {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    border-bottom: 1px dotted color-mix(in srgb, var(--accent-gold, #c8a23d) 55%, transparent);
+}
+
+button.chains__open:hover,
+button.chains__open:focus-visible,
+button.chains__open[aria-expanded="true"] {
+    border-bottom-style: solid;
+}
+
+.chains__narrations {
+    list-style: none;
+    margin: 0.4rem 0 0.6rem;
+    padding: 0 0 0 0.9rem;
+    border-inline-start: 2px solid color-mix(in srgb, var(--accent-gold, #c8a23d) 35%, transparent);
+    width: 100%;
+}
+
+.chains__narration {
+    margin: 0 0 0.55rem;
+}
+
+.chains__narration-ref {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--accent-gold, #c8a23d);
+    text-decoration: none;
+}
+
+.chains__narration-text {
+    margin: 0.1rem 0 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.chains__narration-status,
+.chains__narration-more {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+/* The row is a flex line of name and evidence; the narrations it opens take a line of their
+   own beneath both. */
+.chains__row:has(.chains__narrations) {
+    flex-wrap: wrap;
+}
+
+.chains__narrations {
+    flex-basis: 100%;
+}
+
+/* The names an index printed that we cannot identify, folded under each list. */
+.chains__unknown {
+    margin-top: 0.6rem;
+}
+
+.chains__unknown > summary {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.chains__list--unknown .chains__name {
+    color: var(--text-muted);
+}
