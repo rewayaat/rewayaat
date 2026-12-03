@@ -29,6 +29,7 @@ rather than «narrates from».
 """
 import json
 import os
+import re
 import sys
 import urllib.request
 from collections import Counter, defaultdict
@@ -46,10 +47,57 @@ def _post(host, path, body):
     return json.load(urllib.request.urlopen(request))
 
 
+#: How much stronger one direction must be before a pair the corpus holds both ways round is
+#: printed at all. Ṣahl b. Ziyād beside al-ʿAṭṭār is 65 one way and 60 the other: that is
+#: not a teacher and a pupil but a resolver that cannot tell two men apart, and printing
+#: either direction would be a guess.
+DOMINANT = 3
+
+#: The words that may stand between a man and the man he took from. Anything else in the
+#: gap means the two are not one step apart: an unresolved name («عن الحلبي عن»), an unnamed
+#: link («عن رجل عن», «عن بعض أصحابه عن», «عمن ذكره»), a skipped stretch («رفعه»), or — most
+#: often — «و», which joins two men who took from the same teacher, or two parallel chains:
+#: al-Kāfī's «علي بن إبراهيم عن أبيه، ومحمد بن إسماعيل عن الفضل… جميعاً» read straight
+#: through gave Ibrāhīm b. Hāshim a teacher in Muḥammad b. Ismāʿīl 173 times.
+CONNECTORS = {"عن", "قال", "قالا", "حدثنا", "حدثني", "حدثنى", "اخبرنا", "اخبرني", "اخبرنى",
+              "سمعت", "جميعا", "انه", "يقول", "يرفعه"}
+_HONORIFIC = re.compile(r"(رحمهما|رحمهم|رحمه) الله|رض[يى] الله عن(هما|هم|ه)|قدس سره|"
+                        r"رحمة الله عليه|عليه الرحمة|\bره\b|\bرض\b")
+_MARKS = re.compile("[\u064B-\u0652\u0670\u0640]")
+_PUNCT = re.compile(r"[،,:؛.()\[\]«»\"'\-–—/]")
+
+
+def _fold(text):
+    text = _MARKS.sub("", text or "")
+    text = text.replace("ی", "ي").replace("ک", "ك").replace("أ", "ا").replace("إ", "ا")
+    text = _PUNCT.sub(" ", text)
+    return _HONORIFIC.sub(" ", text)
+
+
+def joined(gap):
+    """True when the text between two named men says only that one took from the other."""
+    words = _fold(gap).split()
+    return all(word in CONNECTORS for word in words)
+
+
+def _locate(text, span):
+    """Where a span's words really are. About one span in fourteen is stored a character
+    early, which would hand the gap a stray letter of the name beside it."""
+    start, end, words = span.get("s", 0), span.get("e", 0), span.get("t")
+    if not words or text[start:end] == words:
+        return start, end
+    found = text.find(words, max(0, start - 4), end + 4 + len(words))
+    return (found, found + len(words)) if found >= 0 else (start, end)
+
+
 def _chains(host, index):
-    """Every narration's resolved chain, in printed order, one page held at a time."""
+    """Every narration's resolved chain, in printed order, one page held at a time.
+
+    Each span after the first carries `joined`: whether the text between it and the span
+    before says only that the one took from the other.
+    """
     page = _post(host, f"/{index}/_search?scroll=5m",
-                 {"size": 500, "_source": ["chain_links"],
+                 {"size": 500, "_source": ["chain_links", "arabic"],
                   "query": {"exists": {"field": "chain_links"}}})
     scroll = page.get("_scroll_id")
     while True:
@@ -57,8 +105,15 @@ def _chains(host, index):
         if not hits:
             return
         for hit in hits:
-            links = hit["_source"].get("chain_links") or []
-            yield sorted(links, key=lambda span: span.get("s", 0))
+            text = hit["_source"].get("arabic") or ""
+            links = sorted(hit["_source"].get("chain_links") or [],
+                           key=lambda span: span.get("s", 0))
+            spans = [dict(span) for span in links]
+            for previous, span in zip(spans, spans[1:]):
+                _, end = _locate(text, previous)
+                start, _ = _locate(text, span)
+                span["joined"] = joined(text[end:start]) if start >= end else True
+            yield spans
         page = _post(host, "/_search/scroll", {"scroll": "5m", "scroll_id": scroll})
 
 
@@ -78,7 +133,7 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
             if not who:
                 continue
             steps += 1
-            if position + 1 < len(links):
+            if position + 1 < len(links) and links[position + 1].get("joined", True):
                 nxt = links[position + 1].get("p")
                 # A name repeated across two spans is one man, not a pair. «أبيه» resolved
                 # to the same id as the name before it is the common way that happens.
@@ -88,9 +143,11 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
     out = {}
     for who in set(before) | set(after):
         kept_before = {k: v for k, v in before[who].items()
-                       if v >= least and not k.startswith(IMAM_PREFIX)}
+                       if v >= least and not k.startswith(IMAM_PREFIX)
+                       and v >= DOMINANT * after[who].get(k, 0)}
         kept_after = {k: v for k, v in after[who].items()
-                      if v >= least and not k.startswith(IMAM_PREFIX)}
+                      if v >= least and not k.startswith(IMAM_PREFIX)
+                      and v >= DOMINANT * before[who].get(k, 0)}
         # And the same pairings with both limits lifted: every man the corpus ever stands
         # next to him, which way round and how often not asked. Neither limit holds once a
         # rijālī index has named the pairing itself. The order is then the book's claim and
