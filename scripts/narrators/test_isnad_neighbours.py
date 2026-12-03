@@ -80,7 +80,9 @@ def test_a_man_no_book_names_still_needs_the_corpus_to_repeat_him():
     doc = {"person_id": "a", "chain_from": [], "chain_to": []}
     marked, placed = attach_served(doc, table["a"], {"b": man("b"), "c": man("c")})
     assert (marked, placed) == (0, 1)
-    assert [(r["person_id"], r["narrations"]) for r in doc["chain_to"]] == [("c", 2)]
+    # «a» is printed first, so «c» is the man he took from: a teacher, not a student.
+    assert [(r["person_id"], r["narrations"]) for r in doc["chain_from"]] == [("c", 2)]
+    assert doc["chain_to"] == []
 
 
 def test_a_man_only_a_book_names_keeps_no_count_at_all():
@@ -101,9 +103,18 @@ def test_the_headline_count_is_taken_again_after_the_corpus_rows_land():
 
 def test_a_man_a_book_places_elsewhere_is_not_added_to_the_chains():
     """He is already named as a teacher; the isnād list does not print him again."""
-    table = table_for(("b", "a"), ("b", "a"))
+    table = table_for(("a", "b"), ("a", "b"))
     doc = {"person_id": "a", "narrated_from": [book_row("B", "b")],
            "chain_from": [], "chain_to": []}
     marked, placed = attach_served(doc, table["a"], {"b": man("b")})
     assert (marked, placed) == (0, 0)
     assert doc["chain_from"] == [] and doc["chain_to"] == []
+
+
+def test_the_man_printed_after_him_is_his_teacher():
+    """Ḥammād b. ʿĪsā is printed before Ḥarīz in every chain they share: Ḥarīz is his teacher."""
+    table = table_for(*[("student", "hammad", "hariz")] * 3)
+    doc = {"person_id": "hammad", "chain_from": [], "chain_to": []}
+    attach_served(doc, table["hammad"], {"hariz": man("hariz"), "student": man("student")})
+    assert [r["person_id"] for r in doc["chain_from"]] == ["hariz"]
+    assert [r["person_id"] for r in doc["chain_to"]] == ["student"]

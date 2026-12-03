@@ -3151,7 +3151,12 @@ def attach_served(doc, beside, by_id):
     every_list = tuple(relations_join.RELATION_FIELDS) + ("imams_from", "imams_to")
     already = {row.get("person_id") for field in every_list
                for row in (doc.get(field) or []) if row.get("person_id")}
-    for field, side in (("chain_from", "before"), ("chain_to", "after")):
+    # A chain is printed from the compiler's end back to the Imam, so the man printed after
+    # him is the man he took from. «after» is his teachers and «before» his students; read
+    # the other way round, 5,642 rows on 1,034 pages had Ibn Abī ʿUmayr passing hadith *to*
+    # Muʿāwiya b. ʿAmmār and Ḥammād b. ʿĪsā taking from al-Barqī, who outlived him by sixty
+    # years.
+    for field, side in (("chain_from", "after"), ("chain_to", "before")):
         counted = beside.get(side) or {}
         rows = list(doc.get(field) or [])
         for row in rows:
