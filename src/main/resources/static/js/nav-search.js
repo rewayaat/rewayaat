@@ -100,15 +100,31 @@
         var en = man.display_en || '';
         var label = arabicSite() ? (ar || en) : (en || ar);
         return {
-            value: label,
+            // Keyed by the man, not his name: two men printed alike were one row, and the
+            // row is not a search term any more — choosing it opens his page (openNarrator).
+            value: 'narrator:' + man.person_id,
             text: label,
-            // The row shows the name and nothing else. The other spelling is still
-            // matched on, through `searchField` below: Tom Select filters what the
-            // endpoint returned against the typed query, so an Arabic name dropped
-            // out of `text` would stop «زرارة» finding the man on the English site.
             ar: arabicSite() ? en : ar,
+            pid: man.person_id,
+            slug: man.slug || '',
             group: 'narrators'
         };
+    }
+
+    /**
+     * A man chosen from the suggestions is the man wanted: open his page rather than search
+     * the narrations for his name. Clicking the row, or arrowing to it and pressing Enter,
+     * comes here; Enter on what was typed still searches.
+     */
+    function openNarrator(control, value) {
+        var option = control.options[value];
+        if (!option || option.group !== 'narrators' || !option.pid) {
+            return false;
+        }
+        control.removeItem(value, true);
+        window.location.href = (arabicSite() ? '/ar' : '') + '/narrator/' + option.pid
+            + (option.slug ? '/' + option.slug : '');
+        return true;
     }
 
     function submit(control, form) {
@@ -209,7 +225,7 @@
                 Promise.all([men, terms]).then(function (both) {
                     var results = both[0].map(narratorOption);
                     var seen = {};
-                    results.forEach(function (row) { seen[row.value.toLowerCase()] = true; });
+                    results.forEach(function (row) { seen[row.text.toLowerCase()] = true; });
                     (Array.isArray(both[1]) ? both[1] : []).forEach(function (item) {
                         if (!seen[String(item).toLowerCase()]) {
                             results.push({ value: item, text: item, group: 'terms' });
@@ -231,6 +247,7 @@
                         + t('js.noSuggestions', 'No results found') + '</div>';
                 }
             },
+            onItemAdd: function (value) { openNarrator(this, value); },
             onDropdownOpen: function () { alignDropdown(this, shell); },
             onType: function () { alignDropdown(this, shell); }
         });
@@ -303,6 +320,17 @@
         // search page does: Enter submits unless they actually moved to an option.
         var arrowed = false;
         control.control_input.addEventListener('keydown', function (event) {
+            // The first row is highlighted as the list opens, so the first ↓ went to the
+            // second — and choosing a man opens his page: «زرارة بن أع», ↓, Enter opened
+            // ʿUbayd b. Zurāra. The first ↓ takes the first row.
+            if (event.key === 'ArrowDown' && !arrowed && control.isOpen && control.activeOption
+                    && control.dropdown_content
+                    && control.dropdown_content.querySelector('.option[data-selectable]') === control.activeOption) {
+                arrowed = true;
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                return;
+            }
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
                 arrowed = true;
                 return;
