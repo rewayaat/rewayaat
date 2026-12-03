@@ -574,6 +574,14 @@ function syncSearchPlaceholderAnimation(control) {
     stopSearchPlaceholderAnimation(control, SEARCH_PLACEHOLDER_DEFAULT);
 }
 
+/** Whether the row Tom Select has highlighted is the first one the list shows. */
+function firstSuggestionIsHighlighted(control) {
+    if (!control || !control.isOpen || !control.activeOption || !control.dropdown_content) {
+        return false;
+    }
+    return control.dropdown_content.querySelector('.option[data-selectable]') === control.activeOption;
+}
+
 function setupSelect2EnterKeyListener(select2_id) {
     if (!searchSelectControl || !searchSelectControl.control_input) {
         return;
@@ -583,6 +591,18 @@ function setupSelect2EnterKeyListener(select2_id) {
         return;
     }
     input.dataset.boundSearchInput = 'true';
+    // Tom Select highlights the first row as the list opens, so the first ↓ went to the
+    // second — and choosing a man now opens his page, so «زرارة بن أع», ↓, Enter opened
+    // ʿUbayd b. Zurāra. The first ↓ takes the first row. Capturing, so it runs before Tom
+    // Select's own key handler on this input moves the highlight.
+    input.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowDown' && !searchSuggestionNavigationArmed
+                && firstSuggestionIsHighlighted(searchSelectControl)) {
+            searchSuggestionNavigationArmed = true;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+        }
+    }, true);
     input.addEventListener('keydown', function(e) {
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
             searchSuggestionNavigationArmed = true;
@@ -2671,15 +2691,19 @@ function initSelect2(select2_id) {
                     var ar = man.display_ar || '';
                     var en = man.display_en || '';
                     var label = arabicPage ? (ar || en) : (en || ar);
+                    // Keyed by the man: choosing the row opens his page (onItemAdd), and two
+                    // men printed alike are two rows.
                     return {
-                        value: label,
+                        value: 'narrator:' + man.person_id,
                         text: label,
                         ar: arabicPage ? en : ar,
+                        pid: man.person_id,
+                        slug: man.slug || '',
                         group: 'narrators'
                     };
                 });
                 var seen = {};
-                results.forEach(function(row) { seen[row.value.toLowerCase()] = true; });
+                results.forEach(function(row) { seen[row.text.toLowerCase()] = true; });
                 (Array.isArray(both[1]) ? both[1] : []).forEach(function(item) {
                     if (!seen[String(item).toLowerCase()]) {
                         results.push({value: item, text: item, group: 'terms'});
@@ -2689,7 +2713,16 @@ function initSelect2(select2_id) {
                 callback(results);
             }).catch(function() { callback(); });
         },
-        onItemAdd: function() {
+        onItemAdd: function(value) {
+            // A man chosen from the suggestions is the man wanted: his page, not a search
+            // of the narrations for his name.
+            var chosen = this.options[value];
+            if (chosen && chosen.group === 'narrators' && chosen.pid) {
+                this.removeItem(value, true);
+                window.location.href = ((window.I18N_LOCALE === 'ar') ? '/ar' : '') + '/narrator/'
+                    + chosen.pid + (chosen.slug ? '/' + chosen.slug : '');
+                return;
+            }
             if (!suppressSearchGlow) {
                 indicatePendingSearchTerms();
             }
