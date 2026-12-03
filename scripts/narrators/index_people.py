@@ -925,6 +925,9 @@ def _fold_latin(text):
     return re.sub(r"[dz]h", "z", low)
 
 
+_KUNYA_CASE = re.compile(r"^اب[وا] ")
+
+
 def _imam_ids(name):
     """Which Imams a relation name could mean: (ids from the base, ids it is qualified with).
 
@@ -935,6 +938,10 @@ def _imam_ids(name):
     inside = " ".join(PAREN.findall(name))
     base = BLESSING.sub(" ", PAREN.sub(" ", name))
     ids = set(imams.identify(normalize_arabic(base)))
+    if not ids:
+        # The roster spells a kunya in the genitive, as a chain does («عن أبي الحسن الأول»);
+        # an index heading writes the nominative, «أبو الحسن الأوّل», and was read as a man.
+        ids = set(imams.identify(_KUNYA_CASE.sub("ابي ", normalize_arabic(base), count=1)))
     if not ids and not ARABIC_RANGE.search(base):
         bare = " ".join(_fold_latin(base).split())
         for pattern, arabic in EN_KUNYA:
@@ -990,6 +997,68 @@ def which_imam(name, subject_imams):
     return None
 
 
+#: «X بن Y» is a nasab an ordinary man can bear — al-Ṭūsī lists a dozen «علي بن الحسين».
+_PLAIN_NASAB = re.compile(r"^\S+( بن \S+)+$")
+#: A kunya with nothing after it: the Imams bore these and so did many of their companions.
+_BARE_KUNYA = re.compile(r"^اب[يوا] (عبد الله|جعفر|الحسن|ابراهيم|محمد|القاسم|الحسين|علي)$")
+#: Titles that are one word and name one of the fourteen alone.
+_ONE_WORD_TITLES = {"الرضا", "الصادق", "الباقر", "الكاظم", "الجواد", "الهادي", "العسكري",
+                    "السجاد", "النبي"}
+#: Fāṭima (i13) is one of the fourteen but no Imam: she is not on the Imams list, and
+#: Jābir did narrate from her — her row is the one the page has, so it is never dropped.
+NOT_IN_THE_LIST = {"i13"}
+
+
+def only_an_imam(name):
+    """The one Imam a name can mean and nobody else: a title, an ordinal kunya, a blessing,
+    «علي بن أبي طالب». None for a bare kunya, a bare ism, a plain nasab, or anything else."""
+    ids, hinted = _imam_ids(name)
+    if (ids | hinted) & NOT_IN_THE_LIST:
+        return None
+    if not ARABIC_RANGE.search(name):
+        # A Latin name only by the Imam's own title, alone or after his kunya: the loose
+        # reading finds «al-Husayn» inside "Muhammad ibn al-Husayn" and "al-Husayn ibn
+        # Sa'id", and a first build on it dropped 421 ordinary men.
+        found = [iid for iid in ids | hinted if titled(name, iid)]
+        return found[0] if len(found) == 1 else None
+    if hinted:
+        # A bracket holding a title, «(الباقر)», settles it; one holding a gloss does not —
+        # «الحسين بن سعيد (Al-Husayn ibn Sa'id)», «محمد بن الحسن (الحسين)».
+        found = {only_an_imam(part) for part in PAREN.findall(name)} - {None}
+        return next(iter(found)) if len(found) == 1 else None
+    if len(ids) != 1:
+        return None
+    iid = next(iter(ids))
+    if BLESSING.search(name):
+        return iid
+    folded = normalize_arabic(BLESSING.sub(" ", PAREN.sub(" ", name)))
+    if len(folded.split()) < 2:
+        # «الرضا» is a title; «علي», «الحسين» are a man's ism as often as an Imam's
+        return iid if folded in _ONE_WORD_TITLES else None
+    if _BARE_KUNYA.match(folded):
+        return None                     # «أبو عبد الله» is al-Barqī's kunya too
+    if _PLAIN_NASAB.match(folded) and "طالب" not in folded:
+        return None
+    if _KUNYA_CASE.sub("ابي ", folded) in imams.SHARED or folded in imams.SHARED:
+        return None
+    return iid
+
+
+def out_of_reach(iid, subject_imams):
+    """An Imam three generations or more from every Imam the books put the man with.
+
+    Nearer than that rules nothing out. The books file a man under the Imams they knew of
+    him with: Zayd al-Narsī, filed under al-Ṣādiq, has narrations from al-Kāẓim; Nasīm,
+    filed under al-ʿAskarī, reports from the twelfth; and Ibn Shammūn, filed under al-Jawād
+    and after, lived a hundred and fourteen years and could have heard al-Kāẓim, two out.
+    ʿAlī among Ḥammād b. ʿĪsā's teachers is five generations out.
+    """
+    ordinal = imams.BY_ID[iid]["ordinal"]
+    if ordinal is None or not subject_imams:
+        return False
+    return ordinal < min(subject_imams) - 2 or ordinal > max(subject_imams) + 2
+
+
 def settle_imams(rows, subject_imams, teachers_side):
     """Move an Imam out of the human rows and give each Imam one row under one name."""
     out, held = [], {}
@@ -1002,16 +1071,21 @@ def settle_imams(rows, subject_imams, teachers_side):
     subject_imams = set(subject_imams) | named
     for row in rows:
         iid = None
+        # A Latin row is read through its Arabic as well: "Ja'far bin Muhammad" from the
+        # Tanqīḥ index is «جعفر بن محمد», which the roster knows and the transliteration not.
+        said = row["name"]
+        if not ARABIC_RANGE.search(said) and row.get("name_ar") and not any(_imam_ids(said)):
+            said = row["name_ar"]
         if row["kind"] == "imam":
-            iid = which_imam(row["name"], subject_imams)
+            iid = which_imam(said, subject_imams)
         elif teachers_side and subject_imams and row["kind"] in ("person", "bare"):
-            ids, hinted = _imam_ids(row["name"])
+            ids, hinted = _imam_ids(said)
             # a parenthesis that is not an Imam's name («Ahmad ibn Muhammad's father») marks a
             # man, and a name with a qualifier the roster does not know is left as written
-            if PAREN.search(HONORIFIC_PAREN.sub(" ", row["name"])) and not hinted:
+            if PAREN.search(HONORIFIC_PAREN.sub(" ", said)) and not hinted:
                 iid = None
             else:
-                iid = which_imam(row["name"], subject_imams)
+                iid = which_imam(said, subject_imams)
                 # a name that is also an ordinary man's («علي بن الحسين», «جعفر بن محمد») is
                 # taken for the Imam only when the subject's own books put him in that Imam's
                 # company; otherwise it is whichever man of that name the book meant
@@ -1021,6 +1095,18 @@ def settle_imams(rows, subject_imams, teachers_side):
             if iid:
                 IMAM_STATS["a human teacher row that was an Imam"] += 1
         if not iid:
+            # A chain index row that can only be an Imam, and not one this man could have
+            # heard: «علي بن أبي طالب» among Ḥammād b. ʿĪsā's teachers, «أبو الحسن» among
+            # anyone's pupils. It is the far end of a chain the index summarised, not a
+            # teacher, and filing it under the Imams would say he narrated from them. Only
+            # an index row goes — a book's own statement stays — and only a name no ordinary
+            # man bears: a bare kunya or a plain «X بن Y» may still be a man.
+            # On the pupils' side always — no Imam took hadith from a narrator. On the
+            # teachers' side only when the Imam is out of his reach (out_of_reach).
+            only = None if row.get("stated") else only_an_imam(said)
+            if only and (not teachers_side or out_of_reach(only, subject_imams)):
+                IMAM_STATS["an index row naming an Imam he could not have heard, dropped"] += 1
+                continue
             out.append(row)
             continue
         imam = imams.BY_ID[iid]

@@ -321,14 +321,36 @@ def _bare(name):
     return re.sub(r"\s*\([^()]*\)", "", name or "").strip()
 
 
+def _his_own_name(row, own):
+    """A row printing one of his own names in full (two words or more), with no note that
+    it means a relative."""
+    name = row.get("name") or ""
+    if RELATIVE_NOTE.search(name):
+        return False
+    keys = {arabic_key(_bare(name)), english_key(_bare(name)),
+            arabic_key(_bare(row.get("name_ar")))} - {""}
+    return any(len(key.split()) >= _LEAST_WORDS and key in own for key in keys)
+
+
 def not_himself(doc, field, rows):
     pid = doc.get("person_id")
     own = {arabic_key(n) for n in [doc.get("display_ar")] + list(doc.get("names_ar") or [])
            + list(doc.get("headings_ar") or []) if n}
     own |= {english_key(n) for n in [doc.get("display_en")] + list(doc.get("names_en") or [])
             if n}
+    # For a row that links to nobody, only the name the page is headed by. His other names
+    # hold kunyas and short forms — «أبو الحسن» for ʿAlī b. Mahziyār, «أحمد بن محمد» for
+    # al-Barqī — which in a list of his teachers are the Imam, or Ibn ʿĪsā, not himself.
+    heading = {arabic_key(doc.get("display_ar")), english_key(doc.get("display_en"))} - {""}
     out = []
     for row in rows:
+        if not row.get("person_id") and field.startswith(("chain_", "unsaid_")) \
+                and _his_own_name(row, heading):
+            # The same reading as the linked case below, for a name too common to link: the
+            # Muʿjam's chain index heads Ḥammād b. ʿĪsā's list with «حماد بن عيسى» because
+            # two men answer to it, which is a reason not to link it, not a teacher.
+            SELF_ROWS["dropped unlinked"] += 1
+            continue
         if not pid or row.get("person_id") != pid:
             out.append(row)
             continue

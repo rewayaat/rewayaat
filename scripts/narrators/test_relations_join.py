@@ -236,3 +236,26 @@ def test_a_judge_is_read_before_the_transliteration():
     # no judge: the transliteration still joins it
     out = join_rows([dict(rows[0])], tables, {}, None, {}, "n000974", "narrated_to")
     assert out[0]["person_id"] == "n067927"
+
+
+import relations_join  # noqa: E402
+
+
+def test_an_unlinked_row_in_his_own_name_is_not_his_teacher():
+    """The Muʿjam heads Ḥammād b. ʿĪsā's chain list with «حماد بن عيسى»."""
+    doc = {"person_id": "n1", "display_ar": "حماد بن عيسى", "display_en": "Hammad ibn 'Isa",
+           "names_ar": ["حماد بن عيسى الجهني"], "names_en": []}
+    rows = [{"name": "Hammad ibn 'Isa", "name_ar": "حماد بن عيسى"}, {"name": "حماد"},
+            {"name": "أبان بن محمد بن أبان (his son)"}]
+    kept = [r["name"] for r in relations_join.not_himself(doc, "chain_from", rows)]
+    assert kept == ["حماد", "أبان بن محمد بن أبان (his son)"]
+    # a book's own statement is left alone
+    assert len(relations_join.not_himself(doc, "narrated_from", rows)) == 3
+
+
+def test_a_kunya_he_shares_is_not_taken_for_himself():
+    """ʿAlī b. Mahziyār is Abū al-Ḥasan; «أبو الحسن» among his teachers is the Imam."""
+    doc = {"person_id": "n2", "display_ar": "علي بن مهزيار", "display_en": "Ali ibn Mahziyar",
+           "names_ar": ["أبو الحسن", "علي بن مهزيار الأهوازي"], "names_en": ["Abu al-Hasan"]}
+    rows = [{"name": "Abu al-Hasan"}, {"name": "أبو الحسن"}, {"name": "علي بن مهزيار الأهوازي"}]
+    assert len(relations_join.not_himself(doc, "chain_from", rows)) == 3
