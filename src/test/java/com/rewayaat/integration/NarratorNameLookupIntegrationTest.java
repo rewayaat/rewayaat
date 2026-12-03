@@ -316,6 +316,23 @@ class NarratorNameLookupIntegrationTest extends ElasticsearchTestSupport {
         assertEquals("n000920", first(found("محمد بن علي بن إبراهيم")));
     }
 
+    @Test
+    @DisplayName("a name typed into the search box, its last word half written, finds him")
+    void aHalfTypedNameFindsHim() throws Exception {
+        indexDoc(man("n000706", "علي بن إبراهيم بن هاشم", "Ali ibn Ibrahim ibn Hashim", 4, 4728,
+                List.of(), List.of()));
+        indexDoc(man("n004070", "أحمد بن أحمد الكوفي الكاتب", "Ahmad ibn Ahmad al-Kufi al-Katib", 1, 0,
+                List.of(), List.of()));
+        indexDoc(man("n009387", "عبد الكريم بن عمرو", "Abd al-Karim ibn Amr", 6, 50, List.of(), List.of()));
+        assertEquals("n000706", first(found("علي بن إبراه")));
+        assertEquals("n000706", first(found("علي بن ابراه")));
+        assertEquals("n000706", first(found("ali ibn ibrah")));
+        // a half-typed nisba keeps its article, which the name fields drop
+        assertEquals("n004070", first(found("أحمد بن أحمد الك")));
+        // and «عبد ال…» is one word to them, so the article there stays
+        assertEquals("n009387", first(found("عبد الكر")));
+    }
+
     private String first(List<String> ids) {
         assertFalse(ids.isEmpty(), "the search found nobody");
         return ids.get(0);
