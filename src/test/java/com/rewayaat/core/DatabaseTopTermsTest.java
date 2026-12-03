@@ -39,6 +39,18 @@ class DatabaseTopTermsTest {
     }
 
     @Test
+    @DisplayName("a word joined to the next by «و» is not offered, nor one carrying an invisible mark")
+    void joinedAndMarkedWords() {
+        List<String> texts = List.of("القراءة القراءة القراءةوالصلاة الجنة الجنةومن القرآن\u200c﴾ القرآن",
+                "the Prophet’s word, the Prophet");
+        assertEquals(List.of("القراءة"), DatabaseTopTerms.suggestions(texts, "القراء", 5));
+        assertEquals(List.of("الجنة"), DatabaseTopTerms.suggestions(texts, "الجن", 5));
+        List<String> quran = DatabaseTopTerms.suggestions(texts, "القرآ", 5);
+        assertTrue(quran.contains("القرآن") && quran.stream().noneMatch(w -> w.contains("\u200c")), quran.toString());
+        assertEquals(List.of("Prophet"), DatabaseTopTerms.suggestions(texts, "proph", 5));
+    }
+
+    @Test
     @DisplayName("the commoner word comes first")
     void frequencyOrders() {
         assertEquals("الصلاة", DatabaseTopTerms.suggestions(TEXTS, "ال", 5).get(0));

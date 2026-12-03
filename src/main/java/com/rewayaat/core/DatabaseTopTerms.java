@@ -28,7 +28,11 @@ import org.json.JSONArray;
 public class DatabaseTopTerms {
 
     private static final Pattern MARKS = Pattern.compile("[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]");
-    private static final Pattern WORD_BREAK = Pattern.compile("[\\s\\p{Punct}–—،؛؟«»“”]+");
+    // Spaces and punctuation end a word, and so do the marks a text carries without showing
+    // them — zero-width joiners, direction marks — the Qur'an's ornate brackets and curly
+    // quotes: «القرآن» came back as «القرآن\u200c», «Prophet’s» as a word of its own.
+    private static final Pattern WORD_BREAK = Pattern.compile(
+            "[\\s\\p{Punct}–—،؛؟«»“”‘’﴾﴿\\u200b-\\u200f\\u202a-\\u202e\\u2066-\\u2069\\ufeff]+");
 
     private final String language;
     private final int size;
@@ -79,9 +83,11 @@ public class DatabaseTopTerms {
         for (String key : counts.keySet()) {
             boolean glued = false;
             for (String other : counts.keySet()) {
-                if (!other.equals(key) && key.startsWith(other)
-                        && key.substring(other.length()).startsWith("ال")
-                        && key.length() - other.length() >= 4) {
+                String rest = key.startsWith(other) ? key.substring(other.length()) : "";
+                // «الصلاةالمفروضة», and «القراءةوالصلاة», «الجنةومن»: the next word, or «و» and it
+                if (!other.equals(key) && !rest.isEmpty()
+                        && ((rest.startsWith("ال") && rest.length() >= 4)
+                            || (rest.startsWith("و") && rest.length() >= 3 && other.length() >= 4))) {
                     glued = true;
                     break;
                 }

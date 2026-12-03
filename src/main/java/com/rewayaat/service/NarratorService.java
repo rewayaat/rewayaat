@@ -322,6 +322,17 @@ public class NarratorService {
                                     .type(TextQueryType.Phrase)
                                     .fields(LEAD_FIELDS)
                                     .boost(8.0f)))
+                            // The search box asks after every letter, so the last word is
+                            // usually half typed: «علي بن إبراه» is three letters short of
+                            // «إبراهيم», past the one edit the match above allows, and found
+                            // nobody. Every word but the last must be there; the last one
+                            // only has to begin a word of the name.
+                            .should(typed -> typed.multiMatch(m -> m
+                                    .query(text)
+                                    .type(TextQueryType.BoolPrefix)
+                                    .operator(Operator.And)
+                                    .fields(NAME_FIELDS)
+                                    .boost(2.0f)))
                             .should(whole ? List.of(
                                     wholeName(text, WHOLE_HEADING_FIELDS, List.of(), WHOLE_HEADING_BOOST),
                                     wholeName(text, WHOLE_NAME_FIELDS, WHOLE_HEADING_FIELDS,
@@ -408,9 +419,40 @@ public class NarratorService {
         List<String> fields = whole
                 ? java.util.stream.Stream.concat(LEAD_FIELDS.stream(), ALL_WHOLE_FIELDS.stream()).toList()
                 : LEAD_FIELDS;
+        // The name begins with what was typed, its last word possibly still half written.
+        // Two readings of that, because the fields that know where a name begins also rewrite
+        // it: the Arabic drops a word's «ال» once two letters follow it, so «الكوفي» is stored
+        // «كوفي» and a half-typed «الك» began nothing; the English keeps consonants only, «sh»
+        // as one letter, so «ahmad ibn bas» did not begin «Ahmad ibn Bashir». The Arabic half
+        // word is sent without its «ال», and the English is also matched against the heading
+        // as written.
+        String leadText = withoutArticleOnLastWord(text);
         return co.elastic.clients.elasticsearch._types.query_dsl.Query.of(q -> q.constantScore(c -> c
-                .filter(f -> f.multiMatch(m -> m.query(text).type(TextQueryType.Phrase).fields(fields)))
+                .filter(f -> f.bool(b -> b
+                        .should(s -> s.multiMatch(m -> m.query(text).type(TextQueryType.Phrase).fields(fields)))
+                        // a one-letter half word expands to every word it begins, not the first
+                        // fifty: «محمد بن الح» is «ح» here, and fifty stopped short of «حسن»
+                        .should(s -> s.multiMatch(m -> m.query(leadText).type(TextQueryType.PhrasePrefix)
+                                .maxExpansions(2000).fields(LEAD_FIELDS)))
+                        .should(s -> s.prefix(p -> p.field("display_en.keyword").value(text.trim())
+                                .caseInsensitive(true)))
+                        .minimumShouldMatch("1")))
                 .boost(BEGINS_THE_NAME)));
+    }
+
+    /** «علي بن إبراهيم الك» → «علي بن إبراهيم ك»: the article off a half-typed last word. */
+    static String withoutArticleOnLastWord(String text) {
+        String trimmed = text.trim();
+        int cut = trimmed.lastIndexOf(' ') + 1;
+        String last = trimmed.substring(cut);
+        String before = trimmed.substring(0, cut).trim();
+        // «عبد الر»: these fields join «عبد ال…» into one word, «عبدالرحمن», so the article
+        // after «عبد» or «عبيد» is part of the name and stays
+        boolean joined = before.endsWith("عبد") || before.endsWith("عبيد");
+        if (!joined && last.length() > 2 && (last.startsWith("ال") || last.startsWith("لل"))) {
+            return trimmed.substring(0, cut) + last.substring(2);
+        }
+        return trimmed;
     }
 
     /** A constant for answering the query whole in «fields» and not in «unless». */
