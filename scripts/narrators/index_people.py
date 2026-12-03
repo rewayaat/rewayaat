@@ -829,7 +829,7 @@ def one_man(name):
     return whole_arabic(name) or fold_english(name)
 
 
-def sources_by_name(statements, stated_keys, key_of, text_for):
+def sources_by_name(statements, stated_keys, key_of, text_for, own_words=None):
     """«Ibn Abi 'Umayr → [al-Najashi, Khoei]»: each man once, with who records the link.
 
     A teacher named by four books is better evidence than one named in a single chain note,
@@ -867,10 +867,18 @@ def sources_by_name(statements, stated_keys, key_of, text_for):
         # only 34.4% of 771 were upheld. Set aside the ones the passage does not hold and
         # the rest read 73.3%, at the cost of 7 names in 419 that an auditor would have kept.
         says = relation_evidence.names_him(name, text_for(key), whole_arabic, fold_english)
+        if says == "named" and own_words is not None and relation_evidence.relayed_only(
+                name, text_for(key), whole_arabic, own_words):
+            # in the chain the book was handed down by, above the man who heard it from him
+            RELAYED["a pupil who only hands his book down further up, set aside"] += 1
+            held.setdefault("relayed", []).append(book)
+            continue
         (held["absent"] if says == "absent" else held["names"]).append(book)
 
     rows = []
     for held in found.values():
+        if held.get("relayed") and not (held["names"] or held["absent"] or held.get("indexed")):
+            continue
         books = held["names"] or held["absent"] or held.get("indexed") or []
         # An Arabic page should not read «روى عنه Abu al-Hasan Musa». Where the books
         # themselves spelled this man's name in Arabic somewhere in the corpus, that
@@ -906,6 +914,7 @@ BLESSING = re.compile(r"عليه السلام|عليهما السلام|عليه
                       r"صلى الله عليه وآله|صلى الله عليه وآله وسلم|^الإمام\s+|^الامام\s+|^امام\s+")
 PAREN = re.compile(r"\(([^)]*)\)")
 IMAM_STATS = Counter()
+RELAYED = Counter()
 # «Abu al-Hasan (AS)», «Abu Abdillah (as)»: the bracket is the blessing, not a note about which
 # man is meant, and a bracket that is a note is what keeps a row a person below. 91 Imams stood
 # among men's human teachers for it.
@@ -2729,7 +2738,15 @@ def document(person, source, headless):
         return text_of(source[key]) if key in source else None
 
     all_from = sources_by_name(values(person, "narrated_from"), stated_keys, key_of, text_for)
-    all_to = sources_by_name(values(person, "narrated_to"), stated_keys, key_of, text_for)
+    # Every word of every name he goes by: a chain names him by kunya or nisba as often as by
+    # ism — «قال حدثنا أبو ضمرة بكتابه», «عن الوشاء» — and a pupil before that heard from him.
+    own_words = {word for n in [e.get("heading_ar") for e in entries]
+                 + [v.get("value") for f in ("primary_names", "arabic_aliases", "kunyahs_arabic")
+                    for v in values(person, f)]
+                 if isinstance(n, str) and ARABIC_RANGE.search(n)
+                 for word in relation_evidence.arabic_tokens(n)}
+    all_to = sources_by_name(values(person, "narrated_to"), stated_keys, key_of, text_for,
+                             own_words)
 
     # Three lists, because they are three different claims and the page may not blur them:
     # men a book says he learned from, men who merely stand beside him in an index of
@@ -3553,6 +3570,8 @@ def main():
         counts["men the corpus puts beside him that no index names"] = placed
     for label, n in counts.most_common():
         print(f"  {n:7d}  {label}")
+    for label, n in RELAYED.most_common():
+        print(f"  {n:>7}  {label}")
     for label, n in IMAM_STATS.most_common():
         print(f"  {n:7d}  {label}")
     for label, n in ENGLISH_FIXES.most_common():
