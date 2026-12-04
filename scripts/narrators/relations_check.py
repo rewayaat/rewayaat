@@ -214,6 +214,13 @@ def cannot_have_heard(teacher, pupil):
         return True
     if t_died and p_died:
         return False                    # both deaths known and within reach: settled
+    # One death year against the other's Imams: al-Ṭūsī (d. 460) is not the pupil of a man
+    # last filed under al-Hādī (254). A man rarely outlives his last Imam by more than sixty
+    # years, and a pupil his teacher by more than ninety, so 150 is safe.
+    if p_died and t_years and p_died - t_years[1] > 150:
+        return True
+    if t_died and p_years and p_years[0] - t_died > 120:
+        return True
     if t_years and p_years and (p_years[0] - t_years[1] > MEN_PUPIL_TOO_LATE
                                 or t_years[0] - p_years[1] > MEN_TEACHER_TOO_LATE):
         return True
@@ -370,7 +377,29 @@ def place_short_names(doc, beside, by_id, bearers=None):
                 STATS["short names placed by the company he keeps"] += 1
                 changed = True
             elif len(who) > 1:
-                STATS["short names that fit two men of his company, left"] += 1
+                # Two men of his company fit. One already on this list is the one meant —
+                # the folded «حميد» beside an identified Ḥumayd b. Ziyād — and failing that,
+                # one the chains put beside him far more often than the other: Samāʿa's
+                # «أبو بصير» is the one he stands with 150 times.
+                on_list = {r.get("person_id") for r in rows if r.get("person_id")} & who
+                shared = (beside or {}).get("beside") or {}
+                ranked = sorted(who, key=lambda q: -shared.get(q, 0))
+                if len(on_list) == 1:
+                    pick = on_list.pop()
+                    STATS["names two men fit, given to the one already on the list"] += 1
+                elif shared.get(ranked[0], 0) >= 5 and \
+                        shared.get(ranked[0], 0) >= 5 * max(shared.get(ranked[1], 0), 1):
+                    pick = ranked[0]
+                    STATS["names two men fit, given to the one the chains stand him with"] += 1
+                else:
+                    STATS["short names that fit two men of his company, left"] += 1
+                    continue
+                _link(row, by_id[pick])
+                row["settled_by"] = "company"
+                held = ((beside or {}).get("ids") or {}).get(pick) or []
+                if held and not row.get("narration_ids"):
+                    row["narration_ids"], row["narrations"] = held, len(held)
+                changed = True
         if changed:
             doc[field] = _fold(rows)
 
@@ -459,7 +488,10 @@ def check_dates(doc, by_id, beside):
             # the served chains overrule an index's direction outright
             this_way = after.get(pid, 0) if side == "from" else before.get(pid, 0)
             that_way = before.get(pid, 0) if side == "from" else after.get(pid, 0)
-            if index_row and this_way == 0 and that_way >= OVERRULE:
+            # the chains overrule an index's direction where they run the other way three
+            # times or more and five to one: one stray contrary step (a misread «عنه») no
+            # longer shields Saʿd b. ʿAbd Allāh among al-Ṣaffār's teachers
+            if index_row and that_way >= OVERRULE and that_way >= 5 * this_way:
                 moves[OTHER[field]].append(row)
                 STATS["index rows the served chains turn round"] += 1
                 continue
@@ -552,6 +584,134 @@ def fold_unsaid(doc, beside):
             doc[field] = _fold(list(doc.get(field) or []) + rows)
 
 
+def weigh_index_rows(doc, beside):
+    """An index row the served chains never put side by side with him.
+
+    Read against 1,286 sampled rows, rows resting on a book's index of chains alone were wrong
+    45% of the time, against 7% where the chains here also stand the two together — mostly a
+    man two or three places away, the index summarising a longer line. Where the chains hold
+    the two in the same narrations but never side by side, that is most likely what it is;
+    where they say nothing either way, nothing confirms it. Both stay, marked unconfirmed, and
+    the page lists them apart from the men it counts.
+    """
+    shared = (beside or {}).get("beside") or {}
+    together = (beside or {}).get("together") or {}
+    for field in ("chain_from", "chain_to"):
+        kept = []
+        for row in doc.get(field) or []:
+            pid = row.get("person_id")
+            if not pid or row.get("kind") == "chain" or shared.get(pid):
+                kept.append(row)
+                continue
+            # Shown apart, not dropped, even where the chains hold the two together and
+            # never side by side: three in four such rows were wrong in the spot test, and
+            # the fourth is a man the book names whom a reader should still be able to find.
+            row["unconfirmed"] = True
+            STATS["index rows the chains hold apart, never side by side, shown apart"
+                  if together.get(pid, 0) >= 2
+                  else "index rows no chain here confirms, shown apart"] += 1
+            kept.append(row)
+        doc[field] = kept
+
+
+def one_way(doc, beside):
+    """A man on both lists keeps the side the chains favour three to one, unless a book's
+    entry states the other: Aḥmad b. Muḥammad b. ʿĪsā takes from Ibn Abī ʿUmayr 128 times
+    and gives to him once."""
+    after = (beside or {}).get("after") or {}
+    before = (beside or {}).get("before") or {}
+    ids = {side: {r.get("person_id") for f, s_ in SIDES.items() if s_ == side
+                  for r in doc.get(f) or [] if r.get("person_id")} for side in ("from", "to")}
+    for pid in ids["from"] & ids["to"]:
+        teacher, pupil = after.get(pid, 0), before.get(pid, 0)
+        if teacher >= 3 and teacher >= 3 * max(pupil, 1):
+            wrong = "to"
+        elif pupil >= 3 and pupil >= 3 * max(teacher, 1):
+            wrong = "from"
+        else:
+            continue
+        for field, side in SIDES.items():
+            if side != wrong or field.startswith("narrated"):
+                continue
+            rows = doc.get(field) or []
+            doc[field] = [r for r in rows if r.get("person_id") != pid]
+            STATS["a man on both lists, kept on the side the chains favour"] += len(rows) - len(doc[field])
+
+
+def beyond_his_reach(doc, iid):
+    """The same test index_people.out_of_reach makes of an Imam row, in years, and also the
+    man's own death against the Imam's imamate."""
+    try:
+        ordinal = int(iid[1:])
+    except ValueError:
+        return False
+    if ordinal >= len(IMAM_DIED):
+        return False
+    life = doc.get("life") or {}
+    order = [IMAM_ORDER.index(i) for i in life.get("imams") or [] if i in IMAM_ORDER]
+    if order and (IMAM_DIED[min(order)] - IMAM_DIED[ordinal] > PUPIL_TOO_LATE
+                  or IMAM_DIED[ordinal] - IMAM_DIED[max(order)] > TEACHER_TOO_LATE):
+        return True
+    died = life.get("died")
+    # His own death against the Imam's: Jābir b. Yazīd died in 128, 88 years after ʿAlī; Ibn
+    # Shammūn, who lived 114 years, died 75 after al-Kāẓim.
+    return bool(died and (IMAMATE_BEGAN.get(iid, 0) > died
+                          or died - IMAM_DIED[ordinal] > HEARD_AS_A_BOY))
+
+
+#: How long after an Imam's death a man who heard him may die.
+HEARD_AS_A_BOY = 85
+
+
+def imams_out_of_the_lists(doc, by_id):
+    """One of the fourteen linked in an ordinary list. Among his pupils: none of them took
+    from a narrator, so the link goes (Najāshī's «علي بن موسى بن جعفر» among Aḥmad b.
+    Muḥammad b. ʿĪsā's pupils is the Kamandānī). Among his teachers: he moves to the Imams."""
+    for field, side in SIDES.items():
+        kept = []
+        for row in doc.get(field) or []:
+            pid = row.get("person_id") or ""
+            if not pid.startswith("i"):
+                kept.append(row)
+                continue
+            if side == "to":
+                _unlink(row)
+                STATS["an Imam linked among his pupils, unlinked"] += 1
+                kept.append(row)
+                continue
+            if beyond_his_reach(doc, pid) and not row.get("stated"):
+                # Jābir b. Yazīd (al-Bāqir, al-Ṣādiq) linked to ʿAlī: not an Imam he heard
+                STATS["an Imam linked among his teachers he could not have heard, dropped"] += 1
+                continue
+            imams = doc.setdefault("imams_from", [])
+            if not any(r.get("imam_id") == pid for r in imams):
+                imam = by_id.get(pid) or {}
+                imams.append({"name": imam.get("display_en") or row.get("name"),
+                              "name_ar": imam.get("display_ar") or row.get("name_ar"),
+                              "kind": "imam", "imam_id": pid, "slug": imam.get("slug"),
+                              "books": row.get("books") or [], "books_ar": row.get("books_ar") or [],
+                              "stated": bool(row.get("stated")), "unsaid": False})
+            STATS["an Imam linked among his teachers, moved to the Imams"] += 1
+        doc[field] = kept
+
+
+#: The year each Imam's imamate began: the death of the one before.
+IMAMATE_BEGAN = {f"i{n:02d}": (IMAM_DIED[n - 1] if n else 0) for n in range(13)}
+
+
+def imams_after_his_death(doc):
+    """An Imam whose imamate began after the man died is not one he narrated from: Yūnus b.
+    ʿAbd al-Raḥmān (d. 208) and al-Hādī (from 220). Only an index's row; a book's stays."""
+    died = ((doc.get("life") or {}).get("died"))
+    if not died:
+        return
+    rows = doc.get("imams_from") or []
+    kept = [r for r in rows if r.get("stated") or not r.get("imam_id")
+            or IMAMATE_BEGAN.get(r["imam_id"], 0) <= died]
+    STATS["Imams whose imamate began after he died, dropped"] += len(rows) - len(kept)
+    doc["imams_from"] = kept
+
+
 def run(documents, neighbours):
     """All three passes over every page. `neighbours` is isnad_neighbours.build's table."""
     by_id = {d["person_id"]: d for d in documents if d.get("person_id")}
@@ -565,6 +725,10 @@ def run(documents, neighbours):
         place_the_only_bearer(doc, by_id, bearers)
         fold_misspellings(doc)
         fold_unsaid(doc, beside)
+        imams_out_of_the_lists(doc, by_id)
         check_dates(doc, by_id, beside)
+        one_way(doc, beside)
+        weigh_index_rows(doc, beside)
+        imams_after_his_death(doc)
         doc["chain_only_count"] = len(doc.get("chain_from") or []) + len(doc.get("chain_to") or [])
     return STATS

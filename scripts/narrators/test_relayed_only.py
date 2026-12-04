@@ -60,3 +60,11 @@ def test_a_son_from_his_father_by_name_heard_from_him():
     # and «حدثنا أبي عن موسى» still puts the father between
     text = "أحمد بن محمد بن يحيى قال حدثنا أبي، عن موسى بن جعفر بكتابه"
     assert relayed_only("أحمد بن محمد بن يحيى", text, same, {"موسى", "جعفر"})
+
+
+def test_a_co_transmitter_joined_by_wa_does_not_hide_the_step():
+    text = "محمد بن الحسن الصفار والحسن بن متيل، عن محمد بن الحسين بن أبي الخطاب، عن جعفر بن بشير"
+    assert relayed_only("محمد بن الحسن الصفار", text, same, {"جعفر", "بشير"})
+    # and where the two heard from him, he is still the pupil
+    text = "رواه عنه علي بن الحكم وصفوان بن يحيى عنه"
+    assert not relayed_only("علي بن الحكم", text, same, {"جعفر", "بشير"})

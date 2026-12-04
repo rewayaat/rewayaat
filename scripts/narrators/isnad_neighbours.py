@@ -128,13 +128,28 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
     after = defaultdict(Counter)
     # Which narrations hold each pair, so a page can list them under the count it prints.
     held = defaultdict(lambda: defaultdict(set))
+    # Pairs that share a narration's chain at all, side by side or not. An index that calls
+    # two men teacher and pupil when the chains hold them together, always with someone
+    # between, is summarising a longer line (relations_check reads this).
+    together = defaultdict(Counter)
     steps = 0
     for links in _chains(host, index):
+        present = {span.get("p") for span in links
+                   if span.get("p") and not span["p"].startswith(IMAM_PREFIX)}
+        for one in present:
+            for other in present:
+                if one != other:
+                    together[one][other] += 1
         for position, span in enumerate(links):
             who = span.get("p")
             if not who:
                 continue
             steps += 1
+            # «عنه» heading a chain points back at the man who headed the one before, and the
+            # resolver guesses which: al-ʿAṭṭār was given al-Ṣādiq's companions for teachers
+            # through it. Its step to the next man is not counted.
+            if position == 0 and _fold(span.get("t") or "").split() in (["عنه"], ["وعنه"]):
+                continue
             if position + 1 < len(links) and links[position + 1].get("joined", True):
                 nxt = links[position + 1].get("p")
                 # A name repeated across two spans is one man, not a pair. «أبيه» resolved
@@ -146,7 +161,7 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
                         held[who][nxt].add(span["h"])
                         held[nxt][who].add(span["h"])
     out = {}
-    for who in set(before) | set(after):
+    for who in set(before) | set(after) | set(together):
         kept_before = {k: v for k, v in before[who].items()
                        if v >= least and not k.startswith(IMAM_PREFIX)
                        and v >= DOMINANT * after[who].get(k, 0)}
@@ -163,9 +178,10 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
         beside.update(before[who])
         beside.update(after[who])
         beside = {k: v for k, v in beside.items() if not k.startswith(IMAM_PREFIX)}
-        if kept_before or kept_after or beside:
+        if kept_before or kept_after or beside or together[who]:
             out[who] = {"before": kept_before, "after": kept_after, "beside": beside,
-                        "ids": {k: sorted(v) for k, v in held[who].items() if k in beside}}
+                        "ids": {k: sorted(v) for k, v in held[who].items() if k in beside},
+                        "together": dict(together[who])}
     return out, steps
 
 

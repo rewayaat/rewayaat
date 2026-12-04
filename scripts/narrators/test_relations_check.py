@@ -28,6 +28,8 @@ def test_a_word_from_inside_a_name_does_not_fit_it():
 
 
 def man(pid, name, died=None, imams=None, **extra):
+    rc._NAMES.pop(pid, None)            # the caches are per build; ids repeat across tests
+    rc._ALL_WORDS.pop(pid, None)
     return dict({"person_id": pid, "display_ar": name, "names_ar": [name], "slug": pid,
                  "life": {"died": died, "imams": imams or []}}, **extra)
 
@@ -125,3 +127,63 @@ def test_the_dates_do_not_overrule_the_chains():
     hammad["chain_from"] = [{"name": "x", "person_id": "n3", "books": ["M"]}]
     rc.check_dates(hammad, {"n3": ali, "n4": hammad}, {"beside": {"n3": 2}})
     assert [r["person_id"] for r in hammad["chain_from"]] == ["n3"]
+
+
+def test_an_index_row_the_chains_hold_apart_goes_and_one_they_never_hold_is_marked():
+    doc = man("n1", "ابن مسكان")
+    doc["chain_to"] = [{"name": "علي بن إبراهيم", "person_id": "n2", "books": ["M"]},
+                       {"name": "x", "person_id": "n3", "books": ["M"]},
+                       {"name": "y", "person_id": "n4", "books": ["M"]}]
+    rc.weigh_index_rows(doc, {"beside": {"n4": 5}, "together": {"n2": 40, "n4": 5}})
+    assert [(r["person_id"], r.get("unconfirmed")) for r in doc["chain_to"]] == [
+        ("n2", True), ("n3", True), ("n4", None)]
+
+
+def test_two_men_fit_and_the_chains_choose():
+    doc = man("n1", "سماعة بن مهران")
+    a, b = man("n2", "يحيى بن أبي القاسم أبو بصير"), man("n3", "ليث بن البختري أبو بصير")
+    a["kunyahs_ar"], b["kunyahs_ar"] = ["أبو بصير"], ["أبو بصير"]
+    for pid in ("n2", "n3"):
+        rc._NAMES.pop(pid, None)
+        rc._ALL_WORDS.pop(pid, None)
+    doc["chain_from"] = [{"name": "أبو بصير", "books": ["M"]}]
+    rc.place_short_names(doc, {"beside": {"n2": 150, "n3": 4}}, {"n1": doc, "n2": a, "n3": b})
+    assert doc["chain_from"][0]["person_id"] == "n2"
+
+
+def test_a_man_on_both_lists_keeps_the_side_the_chains_favour():
+    doc = man("n1", "ابن أبي عمير")
+    doc["chain_from"] = [{"name": "a", "person_id": "n2", "books": ["M"]}]
+    doc["chain_to"] = [{"name": "a", "person_id": "n2", "books": ["M"]}]
+    rc.one_way(doc, {"after": {"n2": 1}, "before": {"n2": 128}})
+    assert doc["chain_from"] == [] and len(doc["chain_to"]) == 1
+
+
+def test_an_imam_is_never_a_pupil_and_moves_from_the_teachers():
+    doc = man("n1", "أحمد بن محمد بن عيسى")
+    doc["narrated_to"] = [{"name": "علي بن موسى بن جعفر", "person_id": "i08", "books": ["N"]}]
+    doc["chain_from"] = [{"name": "الرضا", "person_id": "i08", "books": ["M"]}]
+    rc.imams_out_of_the_lists(doc, {"i08": {"display_en": "ʿAlī al-Riḍā", "slug": "ali-al-rida"}})
+    assert "person_id" not in doc["narrated_to"][0]
+    assert doc["chain_from"] == [] and doc["imams_from"][0]["imam_id"] == "i08"
+
+
+def test_an_imam_after_his_death_is_dropped_unless_a_book_says_it():
+    doc = man("n1", "يونس بن عبد الرحمن", died=208)
+    doc["imams_from"] = [{"imam_id": "i10", "stated": False}, {"imam_id": "i08", "stated": False},
+                         {"imam_id": "i11", "stated": True}]
+    rc.imams_after_his_death(doc)
+    assert [r["imam_id"] for r in doc["imams_from"]] == ["i08", "i11"]
+
+
+def test_one_death_year_against_imams():
+    tusi = man("n2", "الطوسي", died=460)
+    yaqub = man("n1", "يعقوب بن يزيد", imams=["al-Riḍā", "al-Jawād", "al-Hādī"])
+    assert rc.cannot_have_heard(yaqub, tusi)
+
+
+def test_an_imam_moved_out_of_the_teachers_must_be_in_his_reach():
+    jabir = man("n1", "جابر بن يزيد", died=128, imams=["al-Bāqir", "al-Ṣādiq"])
+    jabir["chain_from"] = [{"name": "علي", "person_id": "i01", "books": ["M"]}]
+    rc.imams_out_of_the_lists(jabir, {})
+    assert jabir["chain_from"] == [] and not jabir.get("imams_from")

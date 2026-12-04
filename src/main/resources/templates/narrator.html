@@ -681,7 +681,7 @@
                 </h2>
                 <p class="chains__basis" th:if="${!#lists.isEmpty(teachers)}"
                    th:text="#{narrator.chains.basisFrom}">named in a book's entry, a book's index of chains, or the chains here</p>
-                <p class="chains__note" th:if="${#lists.isEmpty(teachers) and #lists.isEmpty(teachersUnknown)}"
+                <p class="chains__note" th:if="${#lists.isEmpty(teachers) and #lists.isEmpty(teachersUnknown) and #lists.isEmpty(teachersUnconfirmed)}"
                    th:text="#{narrator.chains.noneFrom}">Nobody is named.</p>
                 <ul class="chains__list">
                     <li class="chains__row" th:each="man : ${teachers}">
@@ -712,6 +712,21 @@
                         <ol class="chains__narrations" hidden></ol>
                     </li>
                 </ul>
+                <details class="chains__unknown" th:if="${!#lists.isEmpty(teachersUnconfirmed)}">
+                    <summary th:text="${@counts.of(#lists.size(teachersUnconfirmed), 'narrator.chains.unconfirmed')}">9 more a book's index names, not found beside him here</summary>
+                    <ul class="chains__list chains__list--unknown">
+                        <li class="chains__row" th:each="man : ${teachersUnconfirmed}">
+                            <span class="chains__name"
+                                  th:with="shown=${isArabic ? (man['display_ar'] != null ? man['display_ar'] : man.name) : (man['display_en'] != null ? man['display_en'] : man.name)}"><a
+                                  th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}
+                                           + (${man['slug']} != null and !${#strings.isEmpty(man['slug'])} ? '/' + ${man['slug']} : '')"
+                                  th:text="${shown}">Ibn Abī ʿUmayr</a></span>
+                            <span class="chains__books"
+                                  th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(man['books_ar'])
+                                             ? man['books_ar'] : man.books, ' · ')}">Muʿjam</span>
+                        </li>
+                    </ul>
+                </details>
                 <details class="chains__unknown" th:if="${!#lists.isEmpty(teachersUnknown)}">
                     <summary th:text="${@counts.of(#lists.size(teachersUnknown), 'narrator.chains.unknown')}">12 more names we cannot identify</summary>
                     <ul class="chains__list chains__list--unknown">
@@ -734,7 +749,7 @@
                 </h2>
                 <p class="chains__basis" th:if="${!#lists.isEmpty(pupils)}"
                    th:text="#{narrator.chains.basisTo}">named in a book's entry, a book's index of chains, or the chains here</p>
-                <p class="chains__note" th:if="${#lists.isEmpty(pupils) and #lists.isEmpty(pupilsUnknown)}"
+                <p class="chains__note" th:if="${#lists.isEmpty(pupils) and #lists.isEmpty(pupilsUnknown) and #lists.isEmpty(pupilsUnconfirmed)}"
                    th:text="#{narrator.chains.noneTo}">Nobody is named.</p>
                 <ul class="chains__list">
                     <li class="chains__row" th:each="man : ${pupils}">
@@ -765,6 +780,21 @@
                         <ol class="chains__narrations" hidden></ol>
                     </li>
                 </ul>
+                <details class="chains__unknown" th:if="${!#lists.isEmpty(pupilsUnconfirmed)}">
+                    <summary th:text="${@counts.of(#lists.size(pupilsUnconfirmed), 'narrator.chains.unconfirmed')}">9 more a book's index names, not found beside him here</summary>
+                    <ul class="chains__list chains__list--unknown">
+                        <li class="chains__row" th:each="man : ${pupilsUnconfirmed}">
+                            <span class="chains__name"
+                                  th:with="shown=${isArabic ? (man['display_ar'] != null ? man['display_ar'] : man.name) : (man['display_en'] != null ? man['display_en'] : man.name)}"><a
+                                  th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}
+                                           + (${man['slug']} != null and !${#strings.isEmpty(man['slug'])} ? '/' + ${man['slug']} : '')"
+                                  th:text="${shown}">Ibn Abī ʿUmayr</a></span>
+                            <span class="chains__books"
+                                  th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(man['books_ar'])
+                                             ? man['books_ar'] : man.books, ' · ')}">Muʿjam</span>
+                        </li>
+                    </ul>
+                </details>
                 <details class="chains__unknown" th:if="${!#lists.isEmpty(pupilsUnknown)}">
                     <summary th:text="${@counts.of(#lists.size(pupilsUnknown), 'narrator.chains.unknown')}">12 more names we cannot identify</summary>
                     <ul class="chains__list chains__list--unknown">

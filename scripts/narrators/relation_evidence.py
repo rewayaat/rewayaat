@@ -143,6 +143,10 @@ _RELAYS = re.compile(r"^[^ء-ي]*(?:قال[^ء-ي]*(?:حدثنا|حدثني|اخ
 _KIN = {"ابيه", "جده", "عمه", "اخيه", "خاله", "ابنه", "امه"}
 
 
+#: «، والحسن بن متيل،» after a name: another man who heard alongside him, up to the step.
+_WITH = re.compile(r"^[^ء-ي]*و(?!عن)(?:[ء-ي]+ ?){1,6}?(?=[^ء-ي]*(?:قال|عن|حدثنا|اخبرنا)(?![ء-ي]))")
+
+
 def _next_two(after, step):
     """The word after a kunya's «ابو» (which arabic_tokens drops) or after a kinship word:
     «حدثنا أبو ضمرة» → «ضمرة», «عن أبيه سليمان» → «سليمان»."""
@@ -167,7 +171,12 @@ def relayed_only(name, text, whole_arabic, own_words):
     if not places:
         return False
     for place in places:
-        after = _HONOUR.sub("", body[place.end():place.end() + 60])
+        after = _HONOUR.sub("", body[place.end():place.end() + 120])
+        # «الصفار والحسن بن متيل، عن محمد بن الحسين»: a co-transmitter joined by «و» heard
+        # from the same man; the step that follows both is the one that counts.
+        joint = _WITH.match(after)
+        if joint:
+            after = after[joint.end():]
         if _HEARD.match(after):
             return False
         step = _RELAYS.match(after)
