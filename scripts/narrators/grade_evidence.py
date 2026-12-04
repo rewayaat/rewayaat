@@ -235,3 +235,63 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# --- the grade the passage itself carries ----------------------------------------------
+#
+# A verdict whose own word is not in its passage is set aside, and rightly: the audit found
+# such claims wrong every time. But the extraction sometimes reads a passage as the wrong
+# grade, and setting the claim aside then throws away the grade the passage plainly gives.
+# Al-Najāshī on Muḥammad b. Aḥmad b. Yaḥyā: «كان ثقة في الحديث، إلا أن أصحابنا قالوا: كان
+# يروي عن الضعفاء ويعتمد المراسيل» was read as «disputed»; «مختلف» is not in it, so the verdict
+# went, and the page called the author of Nawādir al-Ḥikma «mentioned, not graded».
+#
+# So the passage is read for itself: a tawthīq word and no weakening of the man is thiqa; a
+# weakening and no tawthīq is ḍaʿīf; both is disputed. What a passage says about whom he
+# narrated from — «يروي عن الضعفاء», «يعتمد المراسيل», «لا يبالي عمن أخذ» — is a remark on his
+# sources, not a grade of him: al-Najāshī says it of men he calls thiqa in the same breath.
+ABOUT_HIS_SOURCES = ["يروي عن الضعفاء", "يروى عن الضعفاء", "روى عن الضعفاء", "عن الضعفاء",
+                     "يعتمد المراسيل", "يعتمد على المراسيل", "لا يبالي عمن اخذ",
+                     "لا يبالى عمن اخذ", "يستثني من روايته", "يستثنى من روايته",
+                     "يستثني من رواية", "يستثنى من رواية", "عن ضعيف", "عن الضعيف"]
+#: Tawthīq forms the grade list does not hold: Ibn Faḍḍāl is al-Najāshī's «وثقتهم», the
+#: trusted one of the Kūfan Shīʿa.
+TRUSTED_ONE = ["ثقتهم", "وثقتهم", "ثقة ثقة"]
+NEGATED_TAWTHIQ = ["بكل الثبت", "بالثبت", "غير ثقة", "ليس بثقة", "ليس بالثقة", "لم يوثق", "لا يوثق",
+                   "بذلك الثقة", "بذاك الثقة", "ليس بذاك", "ليس بذلك", "لم يكن بذاك",
+                   "لم يكن بذلك"]
+#: Only the early notices, whose own description of the man is the verdict. Al-Kashshī's
+#: entries are collections of reports — «وليست ساعة الكذب هذه الساعة» is a story, not a grade —
+#: and the compilers quote every side; read for a word, they made Abū Dharr ḍaʿīf.
+REREAD_BOOKS = {"najashi", "fihrist", "tusi"}
+#: The notice's own description comes first, before the chains to his books and the reports.
+OPENING = 250
+#: The words that weaken him, without the bare «كذب» that a story carries.
+AGAINST = None
+
+
+def passage_grade(text, book=None):
+    """The grade an early notice carries in its own opening words: 'thiqa', 'daif',
+    'mukhtalaf_fih', or None — and None for any book whose passages are not notices."""
+    global AGAINST
+    if not text or (book is not None and book not in REREAD_BOOKS):
+        return None
+    if AGAINST is None:
+        AGAINST = [w for g in ("daif", "very_weak") for w in GRADE_EVIDENCE_AR[g]] + \
+            ["كذاب", "وضاع", "يضع الحديث"]
+    body = normalize_arabic(text)[:OPENING]
+    for phrase in _normed(ABOUT_HIS_SOURCES):
+        body = phrase.sub(" ", body) if hasattr(phrase, "sub") else body.replace(phrase, " ")
+    against = any(_stands_in(n, body) for n in _normed(NEGATED_TAWTHIQ))
+    against = against or any(_stands_in(n, body) for n in _normed(AGAINST))
+    for phrase in _normed(NEGATED_TAWTHIQ):
+        body = phrase.sub(" ", body) if hasattr(phrase, "sub") else body.replace(phrase, " ")
+    for_him = any(_stands_in(n, body) for n in _normed(GRADE_EVIDENCE_AR["thiqa"])) or \
+        any(n in body for n in (normalize_arabic(w) for w in TRUSTED_ONE))
+    if for_him and against:
+        return "mukhtalaf_fih"
+    if for_him:
+        return "thiqa"
+    if against:
+        return "daif"
+    return None
