@@ -884,3 +884,117 @@ a.hub-stat:focus-visible {
     .gens-card, .gens-card.is-open, .gens-card__arrow,
     .hub-hero--rijal .gens.is-live .gens__mark { transition: none; }
 }
+
+/* ── Arabic set to be read, not squinted at (2026-12-05) ──────────────────────────────────
+   Scheherazade draws small for its nominal size, and at 22px an entry of al-Najāshī read
+   like the 16px English beside it; on the Arabic page the lines around it — the book, the
+   page, the edition, «ذُكر في أصحاب…», the grade — were 12.8–15px of a UI face, which is
+   fine print. The entry text goes to 26px (24px on a phone) with more leading; the Arabic
+   names set in a sentence, the chips and the lists come up with it; and on the Arabic page
+   the citation lines are brought to a size a reader can hold at arm's length. */
+#narrator-view .narrator-entry__text[dir="rtl"],
+#narrator-view .narrator-entry__text .arabic-text {
+    font-size: 1.65rem;
+    line-height: 1.9;
+}
+
+#narrator-view .narrator-entry__text[dir="rtl"] {
+    max-width: 32em;
+}
+
+#narrator-view .narrator-entry__heading {
+    font-size: 1.35rem;
+}
+
+#narrator-view .narrator-entry__series-heading {
+    font-size: 1.2rem;
+}
+
+#narrator-view .narrator-names__chip {
+    font-size: 1.25rem;
+}
+
+#narrator-view .narrator-names__chips--latin .narrator-names__chip {
+    font-size: 1rem;
+}
+
+/* The names the books print, in Arabic on either page, in the Teachers & students lists. */
+html[lang="ar"] #narrator-view .chains__name,
+#narrator-view .chains__list--unknown .chains__name {
+    font-size: 1.15rem;
+}
+
+html[lang="ar"] #narrator-view .chains__narration-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+html[lang="ar"] #narrator-view .narrator-entry__book {
+    font-size: 1.15rem;
+}
+
+html[lang="ar"] #narrator-view .narrator-entry__author,
+html[lang="ar"] #narrator-view .narrator-entry__page,
+html[lang="ar"] #narrator-view .narrator-entry__edition,
+html[lang="ar"] #narrator-view .narrator-entry__note,
+html[lang="ar"] #narrator-view .narrator-entry__series,
+html[lang="ar"] #narrator-view .narrator-entry__series-line,
+html[lang="ar"] #narrator-view .narrator-entry__generation,
+html[lang="ar"] #narrator-view .narrator-entry__generation span,
+html[lang="ar"] #narrator-view .narrator-entry__label,
+html[lang="ar"] #narrator-view .narrator-entry__cite,
+html[lang="ar"] #narrator-view .narrator-entry__long summary {
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+html[lang="ar"] #narrator-view .narrator-entry__grade {
+    font-size: 0.95rem;
+}
+
+html[lang="ar"] #narrator-view .hadith-reading-foot .text-toggle {
+    font-size: 0.85rem;
+}
+
+html[lang="ar"] #narrator-view .chains__books,
+html[lang="ar"] #narrator-view .chains__here {
+    font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+    #narrator-view .narrator-entry__text[dir="rtl"],
+    #narrator-view .narrator-entry__text .arabic-text {
+        font-size: 1.5rem;
+        line-height: 1.85;
+    }
+}
+
+/* And the Arabic page's own labels: section heads, notes, the basis under each list, the
+   «show more», the report link. 11–13px is legible in Latin and is not in Arabic, whose
+   letters close up into each other well before Latin ones do; nothing here goes under 15px. */
+html[lang="ar"] #narrator-view .hub-group__label,
+html[lang="ar"] #narrator-view .hub-group__note,
+html[lang="ar"] #narrator-view .narrator-stands__note,
+html[lang="ar"] #narrator-view .narrator-stands__position,
+html[lang="ar"] #narrator-view .narrator-stands__why,
+html[lang="ar"] #narrator-view .narrator-report__link,
+html[lang="ar"] #narrator-view .narrator-report__note,
+html[lang="ar"] #narrator-view .narrator-provenance,
+html[lang="ar"] #narrator-view .chains__basis,
+html[lang="ar"] #narrator-view .chains__unknown > summary,
+html[lang="ar"] #narrator-view .text-toggle,
+html[lang="ar"] #narrator-view .text-toggle span {
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+html[lang="ar"] #narrator-view .chains__books,
+html[lang="ar"] #narrator-view .chains__here,
+html[lang="ar"] #narrator-view .hadith-reading-foot .text-toggle {
+    font-size: 0.95rem;
+}
+
+/* The basis line under each list, on the English page too: 11px of grey capitals. */
+#narrator-view .chains__basis {
+    font-size: 0.8rem;
+}
