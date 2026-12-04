@@ -46,8 +46,8 @@ def test_beside_holds_a_pairing_the_corpus_has_only_once():
 
 def test_beside_counts_both_directions_as_one_pairing():
     table = table_for(("a", "b"), ("a", "b"), ("b", "a"))
-    assert table["a"]["after"] == {"b": 2}
-    assert table["a"]["before"] == {}        # the one chain the other way is under the floor
+    # Two one way and one the other is no direction at all: neither list prints him.
+    assert table["a"]["after"] == {} and table["a"]["before"] == {}
     assert table["a"]["beside"] == {"b": 3}  # three chains stand them together, all the same
 
 
@@ -80,7 +80,9 @@ def test_a_man_no_book_names_still_needs_the_corpus_to_repeat_him():
     doc = {"person_id": "a", "chain_from": [], "chain_to": []}
     marked, placed = attach_served(doc, table["a"], {"b": man("b"), "c": man("c")})
     assert (marked, placed) == (0, 1)
-    assert [(r["person_id"], r["narrations"]) for r in doc["chain_to"]] == [("c", 2)]
+    # «a» is printed first, so «c» is the man he took from: a teacher, not a student.
+    assert [(r["person_id"], r["narrations"]) for r in doc["chain_from"]] == [("c", 2)]
+    assert doc["chain_to"] == []
 
 
 def test_a_man_only_a_book_names_keeps_no_count_at_all():
@@ -101,9 +103,68 @@ def test_the_headline_count_is_taken_again_after_the_corpus_rows_land():
 
 def test_a_man_a_book_places_elsewhere_is_not_added_to_the_chains():
     """He is already named as a teacher; the isnād list does not print him again."""
-    table = table_for(("b", "a"), ("b", "a"))
+    table = table_for(("a", "b"), ("a", "b"))
     doc = {"person_id": "a", "narrated_from": [book_row("B", "b")],
            "chain_from": [], "chain_to": []}
     marked, placed = attach_served(doc, table["a"], {"b": man("b")})
     assert (marked, placed) == (0, 0)
     assert doc["chain_from"] == [] and doc["chain_to"] == []
+
+
+def test_the_man_printed_after_him_is_his_teacher():
+    """Ḥammād b. ʿĪsā is printed before Ḥarīz in every chain they share: Ḥarīz is his teacher."""
+    table = table_for(*[("student", "hammad", "hariz")] * 3)
+    doc = {"person_id": "hammad", "chain_from": [], "chain_to": []}
+    attach_served(doc, table["hammad"], {"hariz": man("hariz"), "student": man("student")})
+    assert [r["person_id"] for r in doc["chain_from"]] == ["hariz"]
+    assert [r["person_id"] for r in doc["chain_to"]] == ["student"]
+
+
+def joined_chain(*links):
+    """A served chain whose spans say, each, whether the words before them join them on."""
+    return [{"s": n, "p": who, "joined": glue} for n, (who, glue) in enumerate(links)]
+
+
+def table_of(*narrations):
+    def served(host, index):
+        yield from narrations
+    reading = isnad_neighbours._chains
+    isnad_neighbours._chains = served
+    try:
+        table, _ = isnad_neighbours.build("http://es")
+    finally:
+        isnad_neighbours._chains = reading
+    return table
+
+
+def test_only_a_word_of_transmission_joins_two_men():
+    joined = isnad_neighbours.joined
+    for gap in ["عن", "، عن", "جميعاً عن", "، قَالَ: حَدَّثَنَا", "رضي الله عنه قال: حدثنا",
+                "(رحمه الله)، قال: حدثنا", "رضي الله عنهما قالا حدثنا", ""]:
+        assert joined(gap), gap
+    # «و» joins two men who took from the same teacher, or two whole chains; the rest put a
+    # man we could not name between them.
+    for gap in ["، وَ", "وعن", "عن أحمد بن محمد عن", "عَنْ بَعْضِ أَصْحَابِهِ، عَنْ",
+                "عمن ذكره عن", "عن رجل عن", "رفعه إلى", "عن أبيه عن"]:
+        assert not joined(gap), gap
+
+
+def test_parallel_chains_joined_by_wa_are_not_a_teacher_and_pupil():
+    """«علي بن إبراهيم عن أبيه، ومحمد بن إسماعيل عن الفضل جميعاً عن ابن أبي عمير»."""
+    # Ids are not to start with «i»: that prefix is the fourteen's.
+    chain = joined_chain(("n_ali", True), ("n_father", True), ("n_ismail", False),
+                         ("n_fadl", True), ("n_umayr", True))
+    table = table_of(chain, chain)
+    assert "n_ismail" not in table["n_father"]["after"]
+    assert table["n_fadl"]["after"] == {"n_umayr": 2}
+    assert table["n_ali"]["after"] == {"n_father": 2}
+
+
+def test_a_pair_held_both_ways_round_is_printed_only_when_one_way_dominates():
+    even = [joined_chain(("a", True), ("b", True))] * 3 + [joined_chain(("b", True), ("a", True))] * 2
+    table = table_of(*even)
+    assert "b" not in table["a"]["after"] and "b" not in table["a"]["before"]
+    assert table["a"]["beside"] == {"b": 5}       # the pairing itself still counted
+    lopsided = [joined_chain(("a", True), ("b", True))] * 6 + [joined_chain(("b", True), ("a", True))] * 2
+    table = table_of(*lopsided)
+    assert table["a"]["after"] == {"b": 6} and "b" not in table["a"]["before"]

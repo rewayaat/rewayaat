@@ -119,3 +119,67 @@ def names_him(name, text, whole_arabic, fold):
     if not known or len(known) < max(1, len(parts) - 1):
         return "untestable"
     return "named" if any(t in body for t in known) else "absent"
+
+
+# --- a man in the chain to the book is not the man's pupil ------------------------------
+#
+# «له كتاب، أخبرنا به الحسين بن عبيد الله عن أحمد بن جعفر عن حميد بن زياد عن ابن نهيك عنه»:
+# every name there handed the book down, and only the last — the one before «عنه» — took it
+# from him. The extraction filed the whole line as his pupils, so al-Ṣadūq, two centuries
+# later, was Ḥammād b. ʿĪsā's student. Each place the name stands is read for what follows
+# it: «عنه», «به», «بكتابه», or «عن» and the man himself make him the one who heard; «قال
+# حدثنا», «عن» and someone else make him a link further up. A name is set aside only when
+# every place it stands is the second kind.
+_HONOUR = re.compile(r"^(?:[^ء-ي]*(?:رحمه الله|رضي الله عنه|رضى الله عنه|ره|رض))*")
+_HEARD = re.compile(r"^[^ء-ي]*(?:عنه|عنهما|عنهم|به|بها|بكتابه|بكتبه|بجميع|بالكتاب|بكتبه|"
+                    r"بروايته|برواياته|بنسخته|بالنسخه|بالنسخة)(?![ء-ي])")
+#: «قال حدثنا» is a step; a bare «أخبرنا» after a name is the author starting his own chain —
+#: «يرويه جماعة، منهم عبيس بن هشام الناشري، أخبرنا…» — and ʿUbays is the one who heard.
+_RELAYS = re.compile(r"^[^ء-ي]*(?:قال[^ء-ي]*(?:حدثنا|حدثني|اخبرنا|اخبرني|انبانا)|عن)(?![ء-ي])"
+                     r"[^ء-ي]*([ء-ي]+)")
+
+
+#: «عن أبيه سليمان الديلمي»: a kinship word, then the man it means.
+_KIN = {"ابيه", "جده", "عمه", "اخيه", "خاله", "ابنه", "امه"}
+
+
+#: «، والحسن بن متيل،» after a name: another man who heard alongside him, up to the step.
+_WITH = re.compile(r"^[^ء-ي]*و(?!عن)(?:[ء-ي]+ ?){1,6}?(?=[^ء-ي]*(?:قال|عن|حدثنا|اخبرنا)(?![ء-ي]))")
+
+
+def _next_two(after, step):
+    """The word after a kunya's «ابو» (which arabic_tokens drops) or after a kinship word:
+    «حدثنا أبو ضمرة» → «ضمرة», «عن أبيه سليمان» → «سليمان»."""
+    rest = after[step.end():].split()
+    return rest[0] if (step.group(1) in ARABIC_GLUE or step.group(1) in _KIN) and rest else None
+
+
+def relayed_only(name, text, whole_arabic, own_words):
+    """True when every place the passage names this man is a link above the one who heard.
+
+    `own_words` holds every folded word of the subject's own names — ism, kunya, nisba — so
+    that «عن حماد», «حدثنا أبو ضمرة», «عن الوشاء» after a name read as the man taking from
+    him, not from somebody else.
+    """
+    body = normalize_arabic(text or "")
+    whole = whole_arabic(name) if body else None
+    parts = arabic_tokens(whole) if whole else []
+    if len(parts) < 2:
+        return False                    # a bare word could stand anywhere; leave it be
+    run = GAP.join(re.escape(p) for p in parts)
+    places = list(re.finditer(run, body))
+    if not places:
+        return False
+    for place in places:
+        after = _HONOUR.sub("", body[place.end():place.end() + 120])
+        # «الصفار والحسن بن متيل، عن محمد بن الحسين»: a co-transmitter joined by «و» heard
+        # from the same man; the step that follows both is the one that counts.
+        joint = _WITH.match(after)
+        if joint:
+            after = after[joint.end():]
+        if _HEARD.match(after):
+            return False
+        step = _RELAYS.match(after)
+        if not step or step.group(1) in own_words or _next_two(after, step) in own_words:
+            return False                # «عن حماد», or not a chain at all: he heard
+    return True

@@ -668,93 +668,146 @@
              database is empty about a man 83 chains run through. The qualification rides on
              each count instead of in a paragraph above them: a column says what it counts,
              and a zero hands the reader the chains where the men it does not hold are listed. -->
+        <!-- Teachers and pupils, one list each way. A man standing right beside him in an
+             isnād took from him or gave to him, which is what «narrated from» means, so the
+             chains and the books' indexes of chains feed the same list as the books' own
+             entries, each row naming what it rests on. -->
         <section class="chains">
             <div class="chains__side">
                 <h2 class="hub-group__label">
                     <span th:text="#{narrator.ledger.narratesFrom}">Narrates from</span>
-                    <span class="hub-group__note"
-                          th:if="${!#lists.isEmpty(narrator.narrated_from)}"
-                          th:text="${@localeDigits.grouped(narrator.teacher_count)}">37</span>
+                    <span class="hub-group__note" th:if="${!#lists.isEmpty(teachers)}"
+                          th:text="${@localeDigits.grouped(#lists.size(teachers))}">37</span>
                 </h2>
-                <p class="chains__basis" th:if="${!#lists.isEmpty(narrator.narrated_from)}"
-                   th:text="#{narrator.chains.namedByBook}">named by a book</p>
-                <p class="chains__note" th:if="${#lists.isEmpty(narrator.narrated_from)}"
-                   th:text="#{narrator.chains.noTeachers}">
-                    No book names anyone he narrates from.
-                </p>
-                <!-- A zero here is a fact about the rijal books, not about the man, and left on
-                     its own it reads as the second thing. Where no book names a teacher but the
-                     chains put men above him, the note hands the reader the place those men are
-                     listed instead of ending the column. -->
-                <a class="chains__note chains__note--to" th:href="'#same-isnad'"
-                   th:if="${#lists.isEmpty(narrator.narrated_from) and !#lists.isEmpty(narrator.chain_from)}"
-                   th:text="${@counts.of(#lists.size(narrator.chain_from), 'narrator.reach.chainMen')}">
-                    76 men stand with him in the chains &rarr;
-                </a>
+                <p class="chains__basis" th:if="${!#lists.isEmpty(teachers)}"
+                   th:text="#{narrator.chains.basisFrom}">named in a book's entry, a book's index of chains, or the chains here</p>
+                <p class="chains__note" th:if="${#lists.isEmpty(teachers) and #lists.isEmpty(teachersUnknown) and #lists.isEmpty(teachersUnconfirmed)}"
+                   th:text="#{narrator.chains.noneFrom}">Nobody is named.</p>
                 <ul class="chains__list">
-                    <li class="chains__row" th:each="man : ${narrator.narrated_from}">
+                    <li class="chains__row" th:each="man : ${teachers}">
                         <span class="chains__name"
                               th:attr="lang=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'en' : null,
                                        dir=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'ltr' : null"
                               th:with="shown=${isArabic ? (man['name_ar'] != null ? man['name_ar'] : (man['display_ar'] != null ? man['display_ar'] : man.name)) : (man['display_en'] != null and !#strings.toString(man.name).matches('.*[A-Za-z].*') ? man['display_en'] : man.name)}"><!--
-                             The name links to the man's own page wherever the books let him be identified.
-                             Where they do not — a name two men answer to, or one no record holds — it stays
-                             plain text rather than guessing, which is the same rule the chains follow. --><a
+                             The name links to the man's own page wherever he can be identified;
+                             a name two men answer to stays plain text rather than a guess. --><a
                               th:if="${man['person_id'] != null}"
                               th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}
                                        + (${man['slug']} != null and !${#strings.isEmpty(man['slug'])} ? '/' + ${man['slug']} : '')"
                               th:text="${shown}">Ibn Abī ʿUmayr</a><span
                               th:if="${man['person_id'] == null}" th:text="${shown}">Ibn Abī ʿUmayr</span></span>
-                        <span class="chains__books"
-                          th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(man['books_ar'])
-                                     ? man['books_ar'] : man.books, ' · ')}">al-Najāshī</span>
+                        <!-- What the row rests on: the books (an entry, or an index of chains),
+                             and the narrations here in which the two stand side by side, which
+                             open in place. Fetched, not linked: a URL per pair is a million pages
+                             for a crawler. -->
+                        <span class="chains__books"><span
+                              th:if="${!#lists.isEmpty(man.books)}"
+                              th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(man['books_ar'])
+                                         ? man['books_ar'] : man.books, ' · ')}">al-Najāshī</span><button
+                              type="button" class="chains__here chains__open"
+                              th:if="${man['narrations'] != null and man['person_id'] != null}"
+                              th:classappend="${!#lists.isEmpty(man.books)} ? 'chains__here--after' : ''"
+                              th:attr="data-pair=@{/v1/narrators/{id}/with/{other}(id=${narratorId},other=${man['person_id']})},aria-expanded='false'"
+                              th:text="${@counts.of(man['narrations'], 'narrator.chains.inNarrations')}">61 narrations</button></span>
+                        <ol class="chains__narrations" hidden></ol>
                     </li>
                 </ul>
+                <details class="chains__unknown" th:if="${!#lists.isEmpty(teachersUnconfirmed)}">
+                    <summary th:text="${@counts.of(#lists.size(teachersUnconfirmed), 'narrator.chains.unconfirmed')}">9 more a book's index names, not found beside him here</summary>
+                    <ul class="chains__list chains__list--unknown">
+                        <li class="chains__row" th:each="man : ${teachersUnconfirmed}">
+                            <span class="chains__name"
+                                  th:with="shown=${isArabic ? (man['display_ar'] != null ? man['display_ar'] : man.name) : (man['display_en'] != null ? man['display_en'] : man.name)}"><a
+                                  th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}
+                                           + (${man['slug']} != null and !${#strings.isEmpty(man['slug'])} ? '/' + ${man['slug']} : '')"
+                                  th:text="${shown}">Ibn Abī ʿUmayr</a></span>
+                            <span class="chains__books"
+                                  th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(man['books_ar'])
+                                             ? man['books_ar'] : man.books, ' · ')}">Muʿjam</span>
+                        </li>
+                    </ul>
+                </details>
+                <details class="chains__unknown" th:if="${!#lists.isEmpty(teachersUnknown)}">
+                    <summary th:text="${@counts.of(#lists.size(teachersUnknown), 'narrator.chains.unknown')}">12 more names we cannot identify</summary>
+                    <ul class="chains__list chains__list--unknown">
+                        <li class="chains__row" th:each="man : ${teachersUnknown}">
+                            <span class="chains__name" th:with="shown=${isArabic ? (man['name_ar'] != null ? man['name_ar'] : man.name) : man.name}"
+                                  th:attr="dir=${#strings.toString(shown).matches('.*[A-Za-z].*')} ? 'ltr' : 'rtl'"
+                                  th:text="${shown}">الحسن</span>
+                            <span class="chains__books"
+                                  th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(man['books_ar'])
+                                             ? man['books_ar'] : man.books, ' · ')}">Muʿjam</span>
+                        </li>
+                    </ul>
+                </details>
             </div>
             <div class="chains__side">
                 <h2 class="hub-group__label">
                     <span th:text="#{narrator.ledger.narratedTo}">Narrated to</span>
-                    <span class="hub-group__note"
-                          th:if="${!#lists.isEmpty(narrator.narrated_to)}"
-                          th:text="${@localeDigits.grouped(narrator.student_count)}">26</span>
+                    <span class="hub-group__note" th:if="${!#lists.isEmpty(pupils)}"
+                          th:text="${@localeDigits.grouped(#lists.size(pupils))}">37</span>
                 </h2>
-                <p class="chains__basis" th:if="${!#lists.isEmpty(narrator.narrated_to)}"
-                   th:text="#{narrator.chains.namedByBook}">named by a book</p>
-                <p class="chains__note" th:if="${#lists.isEmpty(narrator.narrated_to)}"
-                   th:text="#{narrator.chains.noStudents}">
-                    No book names anyone who takes from him.
-                </p>
-                <a class="chains__note chains__note--to" th:href="'#same-isnad'"
-                   th:if="${#lists.isEmpty(narrator.narrated_to) and !#lists.isEmpty(narrator.chain_to)}"
-                   th:text="${@counts.of(#lists.size(narrator.chain_to), 'narrator.reach.chainMen')}">
-                    76 men stand with him in the chains &rarr;
-                </a>
+                <p class="chains__basis" th:if="${!#lists.isEmpty(pupils)}"
+                   th:text="#{narrator.chains.basisTo}">named in a book's entry, a book's index of chains, or the chains here</p>
+                <p class="chains__note" th:if="${#lists.isEmpty(pupils) and #lists.isEmpty(pupilsUnknown) and #lists.isEmpty(pupilsUnconfirmed)}"
+                   th:text="#{narrator.chains.noneTo}">Nobody is named.</p>
                 <ul class="chains__list">
-                    <li class="chains__row" th:each="man : ${narrator.narrated_to}">
+                    <li class="chains__row" th:each="man : ${pupils}">
                         <span class="chains__name"
                               th:attr="lang=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'en' : null,
                                        dir=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'ltr' : null"
                               th:with="shown=${isArabic ? (man['name_ar'] != null ? man['name_ar'] : (man['display_ar'] != null ? man['display_ar'] : man.name)) : (man['display_en'] != null and !#strings.toString(man.name).matches('.*[A-Za-z].*') ? man['display_en'] : man.name)}"><!--
-                             The name links to the man's own page wherever the books let him be identified.
-                             Where they do not — a name two men answer to, or one no record holds — it stays
-                             plain text rather than guessing, which is the same rule the chains follow. --><a
+                             The name links to the man's own page wherever he can be identified;
+                             a name two men answer to stays plain text rather than a guess. --><a
                               th:if="${man['person_id'] != null}"
                               th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}
                                        + (${man['slug']} != null and !${#strings.isEmpty(man['slug'])} ? '/' + ${man['slug']} : '')"
-                              th:text="${shown}">al-Kulaynī</a><span
-                              th:if="${man['person_id'] == null}" th:text="${shown}">al-Kulaynī</span></span>
-                        <!-- Where this pairing comes from. A book's chain index names it, or the
-                         chains this database serves put the two together so many times, or
-                         both — in which case the books are named and the count follows them. -->
-                    <span class="chains__books"><span
-                          th:if="${!#lists.isEmpty(man.books)}"
-                          th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(man['books_ar'])
-                                     ? man['books_ar'] : man.books, ' · ')}">Khoei</span><span
-                          th:if="${man['narrations'] != null}" class="chains__here"
-                          th:classappend="${!#lists.isEmpty(man.books)} ? 'chains__here--after' : ''"
-                          th:text="${@counts.of(man['narrations'], 'narrator.chains.here')}">12 chains here</span></span>
+                              th:text="${shown}">Ibn Abī ʿUmayr</a><span
+                              th:if="${man['person_id'] == null}" th:text="${shown}">Ibn Abī ʿUmayr</span></span>
+                        <!-- What the row rests on: the books (an entry, or an index of chains),
+                             and the narrations here in which the two stand side by side, which
+                             open in place. Fetched, not linked: a URL per pair is a million pages
+                             for a crawler. -->
+                        <span class="chains__books"><span
+                              th:if="${!#lists.isEmpty(man.books)}"
+                              th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(man['books_ar'])
+                                         ? man['books_ar'] : man.books, ' · ')}">al-Najāshī</span><button
+                              type="button" class="chains__here chains__open"
+                              th:if="${man['narrations'] != null and man['person_id'] != null}"
+                              th:classappend="${!#lists.isEmpty(man.books)} ? 'chains__here--after' : ''"
+                              th:attr="data-pair=@{/v1/narrators/{id}/with/{other}(id=${narratorId},other=${man['person_id']})},aria-expanded='false'"
+                              th:text="${@counts.of(man['narrations'], 'narrator.chains.inNarrations')}">61 narrations</button></span>
+                        <ol class="chains__narrations" hidden></ol>
                     </li>
                 </ul>
+                <details class="chains__unknown" th:if="${!#lists.isEmpty(pupilsUnconfirmed)}">
+                    <summary th:text="${@counts.of(#lists.size(pupilsUnconfirmed), 'narrator.chains.unconfirmed')}">9 more a book's index names, not found beside him here</summary>
+                    <ul class="chains__list chains__list--unknown">
+                        <li class="chains__row" th:each="man : ${pupilsUnconfirmed}">
+                            <span class="chains__name"
+                                  th:with="shown=${isArabic ? (man['display_ar'] != null ? man['display_ar'] : man.name) : (man['display_en'] != null ? man['display_en'] : man.name)}"><a
+                                  th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}
+                                           + (${man['slug']} != null and !${#strings.isEmpty(man['slug'])} ? '/' + ${man['slug']} : '')"
+                                  th:text="${shown}">Ibn Abī ʿUmayr</a></span>
+                            <span class="chains__books"
+                                  th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(man['books_ar'])
+                                             ? man['books_ar'] : man.books, ' · ')}">Muʿjam</span>
+                        </li>
+                    </ul>
+                </details>
+                <details class="chains__unknown" th:if="${!#lists.isEmpty(pupilsUnknown)}">
+                    <summary th:text="${@counts.of(#lists.size(pupilsUnknown), 'narrator.chains.unknown')}">12 more names we cannot identify</summary>
+                    <ul class="chains__list chains__list--unknown">
+                        <li class="chains__row" th:each="man : ${pupilsUnknown}">
+                            <span class="chains__name" th:with="shown=${isArabic ? (man['name_ar'] != null ? man['name_ar'] : man.name) : man.name}"
+                                  th:attr="dir=${#strings.toString(shown).matches('.*[A-Za-z].*')} ? 'ltr' : 'rtl'"
+                                  th:text="${shown}">الحسن</span>
+                            <span class="chains__books"
+                                  th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(man['books_ar'])
+                                             ? man['books_ar'] : man.books, ' · ')}">Muʿjam</span>
+                        </li>
+                    </ul>
+                </details>
             </div>
         </section>
         <!-- The Imams, apart. Everyone transmits from them, so mixed into the list above they
@@ -786,138 +839,8 @@
                 </li>
             </ul>
         </section>
-
-        <!-- Names our records attach to him out of an entry that does not contain them. The
-             audit put a single relation name at 34.4% upheld; where the cited entry names
-             the man it is 73.3%, and these are the rest. Shown, because the record holds
-             them, and apart, because the entry cited cannot be read to say it. -->
-        <section class="chains__indexed chains__indexed--unsaid"
-                 th:if="${!#lists.isEmpty(narrator.unsaid_from) or !#lists.isEmpty(narrator.unsaid_to)}">
-            <h2 class="hub-group__label" th:text="#{narrator.chains.unsaidHeading}">
-                Named with him, but not in the entry we hold
-            </h2>
-            <p class="chains__note" th:text="#{narrator.chains.unsaidNote}">
-                Our records tie these men to him on the authority of these books, but the
-                entries we hold do not name them.
-            </p>
-            <ul class="chains__list chains__list--indexed">
-                <li class="chains__row" th:each="man : ${narrator.unsaid_from}">
-                    <span class="chains__who"><span class="chains__dir" th:text="#{narrator.chains.dirFrom}">from</span>
-                    <span class="chains__name"
-                          th:attr="lang=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'en' : null,
-                                   dir=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'ltr' : null"
-                          th:with="shown=${isArabic ? (man['name_ar'] != null ? man['name_ar'] : (man['display_ar'] != null ? man['display_ar'] : man.name)) : (man['display_en'] != null and !#strings.toString(man.name).matches('.*[A-Za-z].*') ? man['display_en'] : man.name)}"><!--
-                         The name links to the man's own page wherever the books let him be identified.
-                         Where they do not — a name two men answer to, or one no record holds — it stays
-                         plain text rather than guessing, which is the same rule the chains follow. --><a
-                          th:if="${man['person_id'] != null}"
-                          th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}
-                                   + (${man['slug']} != null and !${#strings.isEmpty(man['slug'])} ? '/' + ${man['slug']} : '')"
-                          th:text="${shown}">اسم</a><span
-                          th:if="${man['person_id'] == null}" th:text="${shown}">اسم</span></span></span>
-                    <!-- Where this pairing comes from. A book's chain index names it, or the
-                         chains this database serves put the two together so many times, or
-                         both — in which case the books are named and the count follows them. -->
-                    <span class="chains__books"><span
-                          th:if="${!#lists.isEmpty(man.books)}"
-                          th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(man['books_ar'])
-                                     ? man['books_ar'] : man.books, ' · ')}">Khoei</span><span
-                          th:if="${man['narrations'] != null}" class="chains__here"
-                          th:classappend="${!#lists.isEmpty(man.books)} ? 'chains__here--after' : ''"
-                          th:text="${@counts.of(man['narrations'], 'narrator.chains.here')}">12 chains here</span></span>
-                </li>
-                <li class="chains__row" th:each="man : ${narrator.unsaid_to}">
-                    <span class="chains__who"><span class="chains__dir" th:text="#{narrator.chains.dirTo}">to</span>
-                    <span class="chains__name"
-                          th:attr="lang=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'en' : null,
-                                   dir=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'ltr' : null"
-                          th:with="shown=${isArabic ? (man['name_ar'] != null ? man['name_ar'] : (man['display_ar'] != null ? man['display_ar'] : man.name)) : (man['display_en'] != null and !#strings.toString(man.name).matches('.*[A-Za-z].*') ? man['display_en'] : man.name)}"><!--
-                         The name links to the man's own page wherever the books let him be identified.
-                         Where they do not — a name two men answer to, or one no record holds — it stays
-                         plain text rather than guessing, which is the same rule the chains follow. --><a
-                          th:if="${man['person_id'] != null}"
-                          th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}
-                                   + (${man['slug']} != null and !${#strings.isEmpty(man['slug'])} ? '/' + ${man['slug']} : '')"
-                          th:text="${shown}">اسم</a><span
-                          th:if="${man['person_id'] == null}" th:text="${shown}">اسم</span></span></span>
-                    <!-- Where this pairing comes from. A book's chain index names it, or the
-                         chains this database serves put the two together so many times, or
-                         both — in which case the books are named and the count follows them. -->
-                    <span class="chains__books"><span
-                          th:if="${!#lists.isEmpty(man.books)}"
-                          th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(man['books_ar'])
-                                     ? man['books_ar'] : man.books, ' · ')}">Khoei</span><span
-                          th:if="${man['narrations'] != null}" class="chains__here"
-                          th:classappend="${!#lists.isEmpty(man.books)} ? 'chains__here--after' : ''"
-                          th:text="${@counts.of(man['narrations'], 'narrator.chains.here')}">12 chains here</span></span>
-                </li>
-            </ul>
-        </section>
-
-        <!-- What the books do not say of him, only show him standing in. Khoei lists the
-             chains a man appears in as well as writing him up, and 87% of every link in this
-             corpus comes from a list of that kind. It is true and it is a weaker claim. -->
-        <section class="chains__indexed" id="same-isnad"
-                 th:if="${!#lists.isEmpty(narrator.chain_from) or !#lists.isEmpty(narrator.chain_to)}">
-            <h2 class="hub-group__label" th:text="#{narrator.chains.indexedHeading}">
-                Also stands beside him in the chain indexes
-            </h2>
-            <p class="chains__note" th:text="#{narrator.chains.indexedNote}">
-                No book says these men were his teachers or his pupils.
-            </p>
-            <ul class="chains__list chains__list--indexed">
-                <li class="chains__row" th:each="man : ${narrator.chain_from}">
-                    <span class="chains__who"><span class="chains__dir" th:text="#{narrator.chains.dirFrom}">from</span>
-                    <span class="chains__name"
-                          th:attr="lang=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'en' : null,
-                                   dir=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'ltr' : null"
-                          th:with="shown=${isArabic ? (man['name_ar'] != null ? man['name_ar'] : (man['display_ar'] != null ? man['display_ar'] : man.name)) : (man['display_en'] != null and !#strings.toString(man.name).matches('.*[A-Za-z].*') ? man['display_en'] : man.name)}"><!--
-                         The name links to the man's own page wherever the books let him be identified.
-                         Where they do not — a name two men answer to, or one no record holds — it stays
-                         plain text rather than guessing, which is the same rule the chains follow. --><a
-                          th:if="${man['person_id'] != null}"
-                          th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}
-                                   + (${man['slug']} != null and !${#strings.isEmpty(man['slug'])} ? '/' + ${man['slug']} : '')"
-                          th:text="${shown}">اسم</a><span
-                          th:if="${man['person_id'] == null}" th:text="${shown}">اسم</span></span></span>
-                    <!-- Where this pairing comes from. A book's chain index names it, or the
-                         chains this database serves put the two together so many times, or
-                         both — in which case the books are named and the count follows them. -->
-                    <span class="chains__books"><span
-                          th:if="${!#lists.isEmpty(man.books)}"
-                          th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(man['books_ar'])
-                                     ? man['books_ar'] : man.books, ' · ')}">Khoei</span><span
-                          th:if="${man['narrations'] != null}" class="chains__here"
-                          th:classappend="${!#lists.isEmpty(man.books)} ? 'chains__here--after' : ''"
-                          th:text="${@counts.of(man['narrations'], 'narrator.chains.here')}">12 chains here</span></span>
-                </li>
-                <li class="chains__row" th:each="man : ${narrator.chain_to}">
-                    <span class="chains__who"><span class="chains__dir" th:text="#{narrator.chains.dirTo}">to</span>
-                    <span class="chains__name"
-                          th:attr="lang=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'en' : null,
-                                   dir=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'ltr' : null"
-                          th:with="shown=${isArabic ? (man['name_ar'] != null ? man['name_ar'] : (man['display_ar'] != null ? man['display_ar'] : man.name)) : (man['display_en'] != null and !#strings.toString(man.name).matches('.*[A-Za-z].*') ? man['display_en'] : man.name)}"><!--
-                         The name links to the man's own page wherever the books let him be identified.
-                         Where they do not — a name two men answer to, or one no record holds — it stays
-                         plain text rather than guessing, which is the same rule the chains follow. --><a
-                          th:if="${man['person_id'] != null}"
-                          th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}
-                                   + (${man['slug']} != null and !${#strings.isEmpty(man['slug'])} ? '/' + ${man['slug']} : '')"
-                          th:text="${shown}">اسم</a><span
-                          th:if="${man['person_id'] == null}" th:text="${shown}">اسم</span></span></span>
-                    <!-- Where this pairing comes from. A book's chain index names it, or the
-                         chains this database serves put the two together so many times, or
-                         both — in which case the books are named and the count follows them. -->
-                    <span class="chains__books"><span
-                          th:if="${!#lists.isEmpty(man.books)}"
-                          th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(man['books_ar'])
-                                     ? man['books_ar'] : man.books, ' · ')}">Khoei</span><span
-                          th:if="${man['narrations'] != null}" class="chains__here"
-                          th:classappend="${!#lists.isEmpty(man.books)} ? 'chains__here--after' : ''"
-                          th:text="${@counts.of(man['narrations'], 'narrator.chains.here')}">12 chains here</span></span>
-                </li>
-            </ul>
-        </section>
+        <div id="chains-strings" hidden
+             th:attr="data-loading=#{narrator.chains.loading},data-more=#{narrator.chains.more},data-failed=#{narrator.chains.failed},data-prefix=${arPrefix} ?: '',data-arabic=${isArabic}"></div>
     </div>
 
     <!-- The narrations that name him, in the same card the search results and chapter pages
@@ -1080,6 +1003,7 @@
 <script src="/js/narrator-gens.js" th:src="@{/js/narrator-gens.js}" defer></script>
 <script src="/js/narrator-tabs.js" th:src="@{/js/narrator-tabs.js}" defer></script>
 <script src="/js/rijal-chain.js" th:src="@{/js/rijal-chain.js}" defer></script>
+<script src="/js/narrator-pairs.js" th:src="@{/js/narrator-pairs.js}" defer></script>
 <th:block th:replace="~{fragments/site :: analytics}"></th:block>
 </body>
 </html>

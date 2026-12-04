@@ -40,6 +40,7 @@ IMAM_ROSTER = imams   # the module: a local named «imams» in document() is a s
 import relation_evidence  # noqa: E402
 import relations_join  # noqa: E402
 import isnad_neighbours  # noqa: E402
+import relations_check  # noqa: E402
 from narrator_schema import (imam_generations, is_reasoned, normalize_arabic,  # noqa: E402
                              normalize_english, says_no_imam)
 import transliterate  # noqa: E402
@@ -829,7 +830,7 @@ def one_man(name):
     return whole_arabic(name) or fold_english(name)
 
 
-def sources_by_name(statements, stated_keys, key_of, text_for):
+def sources_by_name(statements, stated_keys, key_of, text_for, own_words=None):
     """«Ibn Abi 'Umayr → [al-Najashi, Khoei]»: each man once, with who records the link.
 
     A teacher named by four books is better evidence than one named in a single chain note,
@@ -867,10 +868,18 @@ def sources_by_name(statements, stated_keys, key_of, text_for):
         # only 34.4% of 771 were upheld. Set aside the ones the passage does not hold and
         # the rest read 73.3%, at the cost of 7 names in 419 that an auditor would have kept.
         says = relation_evidence.names_him(name, text_for(key), whole_arabic, fold_english)
+        if says == "named" and own_words is not None and relation_evidence.relayed_only(
+                name, text_for(key), whole_arabic, own_words):
+            # in the chain the book was handed down by, above the man who heard it from him
+            RELAYED["a pupil who only hands his book down further up, set aside"] += 1
+            held.setdefault("relayed", []).append(book)
+            continue
         (held["absent"] if says == "absent" else held["names"]).append(book)
 
     rows = []
     for held in found.values():
+        if held.get("relayed") and not (held["names"] or held["absent"] or held.get("indexed")):
+            continue
         books = held["names"] or held["absent"] or held.get("indexed") or []
         # An Arabic page should not read «روى عنه Abu al-Hasan Musa». Where the books
         # themselves spelled this man's name in Arabic somewhere in the corpus, that
@@ -906,6 +915,7 @@ BLESSING = re.compile(r"عليه السلام|عليهما السلام|عليه
                       r"صلى الله عليه وآله|صلى الله عليه وآله وسلم|^الإمام\s+|^الامام\s+|^امام\s+")
 PAREN = re.compile(r"\(([^)]*)\)")
 IMAM_STATS = Counter()
+RELAYED = Counter()
 # «Abu al-Hasan (AS)», «Abu Abdillah (as)»: the bracket is the blessing, not a note about which
 # man is meant, and a bracket that is a note is what keeps a row a person below. 91 Imams stood
 # among men's human teachers for it.
@@ -925,6 +935,17 @@ def _fold_latin(text):
     return re.sub(r"[dz]h", "z", low)
 
 
+_KUNYA_CASE = re.compile(r"^اب[وا] ")
+#: An Imam's nasab carried one generation further than the roster holds it: Ḥammād b. ʿĪsā's
+#: «جعفر بن محمد بن علي» (Kitāb al-Ḍuʿafāʾ) is al-Ṣādiq, and joined by name it went to a
+#: fourth-century Qummī. Only names no ordinary contemporary is known by; «علي بن محمد بن
+#: علي» is left out, a dozen Qummīs bore it. settle_imams still takes one only for a man the
+#: books put in that Imam's company.
+_FULLER_NASAB = {normalize_arabic(k): v for k, v in {
+    "جعفر بن محمد بن علي": "i06", "موسى بن جعفر بن محمد": "i07",
+    "علي بن موسى بن جعفر": "i08", "محمد بن علي بن الحسين بن علي": "i05"}.items()}
+
+
 def _imam_ids(name):
     """Which Imams a relation name could mean: (ids from the base, ids it is qualified with).
 
@@ -935,6 +956,13 @@ def _imam_ids(name):
     inside = " ".join(PAREN.findall(name))
     base = BLESSING.sub(" ", PAREN.sub(" ", name))
     ids = set(imams.identify(normalize_arabic(base)))
+    if not ids:
+        # The roster spells a kunya in the genitive, as a chain does («عن أبي الحسن الأول»);
+        # an index heading writes the nominative, «أبو الحسن الأوّل», and was read as a man.
+        ids = set(imams.identify(_KUNYA_CASE.sub("ابي ", normalize_arabic(base), count=1)))
+    if not ids:
+        ids = {iid for nasab, iid in _FULLER_NASAB.items()
+               if " ".join(normalize_arabic(base).split()[:len(nasab.split())]) == nasab}
     if not ids and not ARABIC_RANGE.search(base):
         bare = " ".join(_fold_latin(base).split())
         for pattern, arabic in EN_KUNYA:
@@ -990,6 +1018,74 @@ def which_imam(name, subject_imams):
     return None
 
 
+#: «X بن Y» is a nasab an ordinary man can bear — al-Ṭūsī lists a dozen «علي بن الحسين».
+_PLAIN_NASAB = re.compile(r"^\S+( بن \S+)+$")
+#: A kunya with nothing after it: the Imams bore these and so did many of their companions.
+_BARE_KUNYA = re.compile(r"^اب[يوا] (عبد الله|جعفر|الحسن|ابراهيم|محمد|القاسم|الحسين|علي)$")
+#: Titles that are one word and name one of the fourteen alone.
+_ONE_WORD_TITLES = {"الرضا", "الصادق", "الباقر", "الكاظم", "الجواد", "الهادي", "العسكري",
+                    "السجاد", "النبي"}
+#: Fāṭima (i13) is one of the fourteen but no Imam: she is not on the Imams list, and
+#: Jābir did narrate from her — her row is the one the page has, so it is never dropped.
+NOT_IN_THE_LIST = {"i13"}
+
+
+def only_an_imam(name):
+    """The one Imam a name can mean and nobody else: a title, an ordinal kunya, a blessing,
+    «علي بن أبي طالب». None for a bare kunya, a bare ism, a plain nasab, or anything else."""
+    ids, hinted = _imam_ids(name)
+    if (ids | hinted) & NOT_IN_THE_LIST:
+        return None
+    if not ARABIC_RANGE.search(name):
+        # A Latin name only by the Imam's own title, alone or after his kunya: the loose
+        # reading finds «al-Husayn» inside "Muhammad ibn al-Husayn" and "al-Husayn ibn
+        # Sa'id", and a first build on it dropped 421 ordinary men.
+        found = [iid for iid in ids | hinted if titled(name, iid)]
+        return found[0] if len(found) == 1 else None
+    if hinted:
+        # A bracket holding a title, «(الباقر)», settles it; one holding a gloss does not —
+        # «الحسين بن سعيد (Al-Husayn ibn Sa'id)», «محمد بن الحسن (الحسين)».
+        found = {only_an_imam(part) for part in PAREN.findall(name)} - {None}
+        return next(iter(found)) if len(found) == 1 else None
+    if len(ids) != 1:
+        return None
+    iid = next(iter(ids))
+    if BLESSING.search(name):
+        return iid
+    folded = normalize_arabic(BLESSING.sub(" ", PAREN.sub(" ", name)))
+    if len(folded.split()) < 2:
+        # «الرضا» is a title; «علي», «الحسين» are a man's ism as often as an Imam's
+        return iid if folded in _ONE_WORD_TITLES else None
+    if _BARE_KUNYA.match(folded):
+        return None                     # «أبو عبد الله» is al-Barqī's kunya too
+    if _PLAIN_NASAB.match(folded) and "طالب" not in folded:
+        return None
+    if _KUNYA_CASE.sub("ابي ", folded) in imams.SHARED or folded in imams.SHARED:
+        return None
+    return iid
+
+
+def out_of_reach(iid, subject_imams):
+    """An Imam the man cannot have heard, measured in years, not in Imams.
+
+    The books file a man under the Imams they knew of him with, and the Imams are not evenly
+    spaced: al-Riḍā (203) and al-ʿAskarī (260) are 57 years apart. So an Imam is out of his
+    reach only when he died more than 90 years before the first Imam the man is filed under
+    — ʿAlī (40) among Ḥammād b. ʿĪsā's teachers (al-Ṣādiq, 148) — or more than 60 years after
+    the last. Zayd al-Narsī, filed under al-Ṣādiq, has narrations from al-Kāẓim; Ibn Shammūn,
+    filed under al-Jawād and after, lived 114 years and could have heard al-Kāẓim.
+    """
+    ordinal = imams.BY_ID[iid]["ordinal"]
+    if ordinal is None or not subject_imams:
+        return False
+    died = relations_check.IMAM_DIED
+    known = [o for o in subject_imams if o is not None and 0 <= o < len(died)]
+    if not known or ordinal >= len(died):
+        return False
+    return (died[min(known)] - died[ordinal] > relations_check.PUPIL_TOO_LATE
+            or died[ordinal] - died[max(known)] > relations_check.TEACHER_TOO_LATE)
+
+
 def settle_imams(rows, subject_imams, teachers_side):
     """Move an Imam out of the human rows and give each Imam one row under one name."""
     out, held = [], {}
@@ -1002,16 +1098,21 @@ def settle_imams(rows, subject_imams, teachers_side):
     subject_imams = set(subject_imams) | named
     for row in rows:
         iid = None
+        # A Latin row is read through its Arabic as well: "Ja'far bin Muhammad" from the
+        # Tanqīḥ index is «جعفر بن محمد», which the roster knows and the transliteration not.
+        said = row["name"]
+        if not ARABIC_RANGE.search(said) and row.get("name_ar") and not any(_imam_ids(said)):
+            said = row["name_ar"]
         if row["kind"] == "imam":
-            iid = which_imam(row["name"], subject_imams)
+            iid = which_imam(said, subject_imams)
         elif teachers_side and subject_imams and row["kind"] in ("person", "bare"):
-            ids, hinted = _imam_ids(row["name"])
+            ids, hinted = _imam_ids(said)
             # a parenthesis that is not an Imam's name («Ahmad ibn Muhammad's father») marks a
             # man, and a name with a qualifier the roster does not know is left as written
-            if PAREN.search(HONORIFIC_PAREN.sub(" ", row["name"])) and not hinted:
+            if PAREN.search(HONORIFIC_PAREN.sub(" ", said)) and not hinted:
                 iid = None
             else:
-                iid = which_imam(row["name"], subject_imams)
+                iid = which_imam(said, subject_imams)
                 # a name that is also an ordinary man's («علي بن الحسين», «جعفر بن محمد») is
                 # taken for the Imam only when the subject's own books put him in that Imam's
                 # company; otherwise it is whichever man of that name the book meant
@@ -1021,6 +1122,18 @@ def settle_imams(rows, subject_imams, teachers_side):
             if iid:
                 IMAM_STATS["a human teacher row that was an Imam"] += 1
         if not iid:
+            # A chain index row that can only be an Imam, and not one this man could have
+            # heard: «علي بن أبي طالب» among Ḥammād b. ʿĪsā's teachers, «أبو الحسن» among
+            # anyone's pupils. It is the far end of a chain the index summarised, not a
+            # teacher, and filing it under the Imams would say he narrated from them. Only
+            # an index row goes — a book's own statement stays — and only a name no ordinary
+            # man bears: a bare kunya or a plain «X بن Y» may still be a man.
+            # On the pupils' side always — no Imam took hadith from a narrator. On the
+            # teachers' side only when the Imam is out of his reach (out_of_reach).
+            only = None if row.get("stated") else only_an_imam(said)
+            if only and (not teachers_side or out_of_reach(only, subject_imams)):
+                IMAM_STATS["an index row naming an Imam he could not have heard, dropped"] += 1
+                continue
             out.append(row)
             continue
         imam = imams.BY_ID[iid]
@@ -2643,7 +2756,15 @@ def document(person, source, headless):
         return text_of(source[key]) if key in source else None
 
     all_from = sources_by_name(values(person, "narrated_from"), stated_keys, key_of, text_for)
-    all_to = sources_by_name(values(person, "narrated_to"), stated_keys, key_of, text_for)
+    # Every word of every name he goes by: a chain names him by kunya or nisba as often as by
+    # ism — «قال حدثنا أبو ضمرة بكتابه», «عن الوشاء» — and a pupil before that heard from him.
+    own_words = {word for n in [e.get("heading_ar") for e in entries]
+                 + [v.get("value") for f in ("primary_names", "arabic_aliases", "kunyahs_arabic")
+                    for v in values(person, f)]
+                 if isinstance(n, str) and ARABIC_RANGE.search(n)
+                 for word in relation_evidence.arabic_tokens(n)}
+    all_to = sources_by_name(values(person, "narrated_to"), stated_keys, key_of, text_for,
+                             own_words)
 
     # Three lists, because they are three different claims and the page may not blur them:
     # men a book says he learned from, men who merely stand beside him in an index of
@@ -3145,20 +3266,29 @@ def attach_served(doc, beside, by_id):
     Returns (rows given a count, rows the corpus added).
     """
     shared = beside.get("beside") or {}
+    ids = beside.get("ids") or {}
     marked = placed = 0
     # Read once, before anything is appended: a man a book already places stays where the
     # book put him rather than being printed a second time.
     every_list = tuple(relations_join.RELATION_FIELDS) + ("imams_from", "imams_to")
     already = {row.get("person_id") for field in every_list
                for row in (doc.get(field) or []) if row.get("person_id")}
-    for field, side in (("chain_from", "before"), ("chain_to", "after")):
+    # A chain is printed from the compiler's end back to the Imam, so the man printed after
+    # him is the man he took from. «after» is his teachers and «before» his students; read
+    # the other way round, 5,642 rows on 1,034 pages had Ibn Abī ʿUmayr passing hadith *to*
+    # Muʿāwiya b. ʿAmmār and Ḥammād b. ʿĪsā taking from al-Barqī, who outlived him by sixty
+    # years.
+    for field, side in (("chain_from", "after"), ("chain_to", "before")):
         counted = beside.get(side) or {}
         rows = list(doc.get(field) or [])
         for row in rows:
             narrations = shared.get(row.get("person_id"))
             if narrations:
-                # A pairing both the books and the corpus hold. One row, saying so.
-                row["narrations"] = narrations
+                # A pairing both the books and the corpus hold. One row, saying so. The count
+                # is of narrations, the ones listed under it, not of steps: a chain that holds
+                # the pair twice is one narration.
+                row["narration_ids"] = ids.get(row["person_id"]) or []
+                row["narrations"] = len(row["narration_ids"]) or narrations
                 marked += 1
         for pid, narrations in sorted(counted.items(), key=lambda s: (-s[1], s[0])):
             man = by_id.get(pid)
@@ -3169,7 +3299,9 @@ def attach_served(doc, beside, by_id):
                 "display_en": man.get("display_en"),
                 "display_ar": man.get("display_ar"),
                 "person_id": pid, "slug": man.get("slug"),
-                "books": [], "books_ar": [], "narrations": narrations,
+                "books": [], "books_ar": [],
+                "narrations": len(ids.get(pid) or []) or narrations,
+                "narration_ids": ids.get(pid) or [],
                 "kind": "chain", "stated": False, "unsaid": False,
             })
             placed += 1
@@ -3460,8 +3592,14 @@ def main():
             placed += was_placed
         counts["isnad rows the books also hold, now counted here too"] = marked
         counts["men the corpus puts beside him that no index names"] = placed
+        # Short names placed by his company, dates, directions, the unchecked rows, and
+        # the rows that are no man's name: relations_check.
+        for label, n in relations_check.run(documents, seen_here).most_common():
+            counts[label] = n
     for label, n in counts.most_common():
         print(f"  {n:7d}  {label}")
+    for label, n in RELAYED.most_common():
+        print(f"  {n:>7}  {label}")
     for label, n in IMAM_STATS.most_common():
         print(f"  {n:7d}  {label}")
     for label, n in ENGLISH_FIXES.most_common():

@@ -279,6 +279,23 @@ public class NarratorPageController {
 
         model.addAttribute("narrator", narrator);
         model.addAttribute("narratorId", id);
+        // One list each way. Standing right beside him in an isnād is what «narrated from»
+        // means, so the men the chains put there are his teachers and pupils as much as the
+        // ones a book's entry names; each row says which kind of evidence it rests on.
+        // The men we can identify, and apart from them, folded away, the names an index
+        // printed that we cannot: «الحسن», «إبراهيم», «الحميري» are true to the book and of no
+        // use to a reader looking for who he was, and mixed in they buried the rest.
+        List<Map<String, Object>> teachers = oneList(narrator.get("narrated_from"), narrator.get("chain_from"));
+        List<Map<String, Object>> pupils = oneList(narrator.get("narrated_to"), narrator.get("chain_to"));
+        // And apart again, the men only a book's index of chains names, whom the chains here
+        // never stand beside him: read against 1,286 sampled rows, those were wrong 45% of
+        // the time against 7% where the chains agree, so they are listed, not counted.
+        model.addAttribute("teachers", teachers.stream().filter(r -> r.get("person_id") != null && !Boolean.TRUE.equals(r.get("unconfirmed"))).toList());
+        model.addAttribute("teachersUnconfirmed", teachers.stream().filter(r -> r.get("person_id") != null && Boolean.TRUE.equals(r.get("unconfirmed"))).toList());
+        model.addAttribute("teachersUnknown", teachers.stream().filter(r -> r.get("person_id") == null).toList());
+        model.addAttribute("pupils", pupils.stream().filter(r -> r.get("person_id") != null && !Boolean.TRUE.equals(r.get("unconfirmed"))).toList());
+        model.addAttribute("pupilsUnconfirmed", pupils.stream().filter(r -> r.get("person_id") != null && Boolean.TRUE.equals(r.get("unconfirmed"))).toList());
+        model.addAttribute("pupilsUnknown", pupils.stream().filter(r -> r.get("person_id") == null).toList());
         // The seal's ring is how much of the corpus runs through him, and the grid cards draw
         // it from the chain index. The page used the narration total instead, so the same man's
         // seal was one size on the card he was tapped from and another on the page it opened:
@@ -645,6 +662,53 @@ public class NarratorPageController {
 
     private String msg(PageLocale locale, String key, Object... args) {
         return messages.getMessage(key, args, locale.locale());
+    }
+
+    /**
+     * A book's rows first, then the chains', each man once: a chain row for a man a book
+     * already names lends that row its books and its narrations instead of standing apart.
+     */
+    @SuppressWarnings("unchecked")
+    static List<Map<String, Object>> oneList(Object named, Object chained) {
+        List<Map<String, Object>> out = new ArrayList<>();
+        Map<String, Map<String, Object>> byMan = new LinkedHashMap<>();
+        for (Object list : new Object[]{named, chained}) {
+            if (!(list instanceof List<?> rows)) {
+                continue;
+            }
+            boolean fromBook = list == named;
+            for (Object item : rows) {
+                if (!(item instanceof Map<?, ?> raw)) {
+                    continue;
+                }
+                Map<String, Object> row = new LinkedHashMap<>((Map<String, Object>) raw);
+                row.put("fromEntry", fromBook);
+                String man = row.get("person_id") == null ? null : String.valueOf(row.get("person_id"));
+                Map<String, Object> kept = man == null ? null : byMan.get(man);
+                if (kept == null) {
+                    if (man != null) {
+                        byMan.put(man, row);
+                    }
+                    out.add(row);
+                    continue;
+                }
+                List<Object> books = new ArrayList<>(asList(kept.get("books")));
+                asList(row.get("books")).stream().filter(b -> !books.contains(b)).forEach(books::add);
+                kept.put("books", books);
+                List<Object> booksAr = new ArrayList<>(asList(kept.get("books_ar")));
+                asList(row.get("books_ar")).stream().filter(b -> !booksAr.contains(b)).forEach(booksAr::add);
+                kept.put("books_ar", booksAr);
+                if (kept.get("narrations") == null && row.get("narrations") != null) {
+                    kept.put("narrations", row.get("narrations"));
+                    kept.put("narration_ids", row.get("narration_ids"));
+                }
+            }
+        }
+        return out;
+    }
+
+    private static List<?> asList(Object value) {
+        return value instanceof List<?> list ? list : List.of();
     }
 
     private String text(Object value) {
