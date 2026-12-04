@@ -34,7 +34,7 @@ import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_people import MAIN_BOOKS, is_entry, not_entries, unnamed_subjects  # noqa: E402
-from grade_evidence import shown  # noqa: E402
+from grade_evidence import passage_grade, shown  # noqa: E402
 import imams  # noqa: E402
 IMAM_ROSTER = imams   # the module: a local named «imams» in document() is a set
 import relation_evidence  # noqa: E402
@@ -916,6 +916,7 @@ BLESSING = re.compile(r"عليه السلام|عليهما السلام|عليه
 PAREN = re.compile(r"\(([^)]*)\)")
 IMAM_STATS = Counter()
 RELAYED = Counter()
+REREAD = Counter()
 # «Abu al-Hasan (AS)», «Abu Abdillah (as)»: the bracket is the blessing, not a note about which
 # man is meant, and a bracket that is a note is what keeps a row a person below. 91 Imams stood
 # among men's human teachers for it.
@@ -2471,8 +2472,18 @@ def document(person, source, headless):
         # all, 18 of 22 where only another grade's word did. 1,125 of the 4,087 verdicts the
         # page presented as a book's position are of those two kinds, 816 of them Khoei's.
         if not shown(verdict["grade"], text_of(source[passage_key])):
-            set_aside(verdict, "not_in_passage")
-            continue
+            # The verdict's word is not in its passage. Before setting it aside, read the
+            # passage for the grade it does carry: al-Najāshī's «كان ثقة في الحديث، إلا أن
+            # أصحابنا قالوا: كان يروي عن الضعفاء» was extracted as «disputed» and, set aside,
+            # left the author of Nawādir al-Ḥikma «mentioned, not graded».
+            carried = passage_grade(text_of(source[passage_key]), verdict["book"])
+            if not carried:
+                set_aside(verdict, "not_in_passage")
+                continue
+            REREAD[f"{verdict['grade']} read from the passage as {carried}"] += 1
+            if carried != verdict["grade"]:
+                verdict = dict(verdict, grade=carried,
+                               said=GRADE_WORDS.get(carried, (carried,))[0])
         book = verdict["book"]
         held = stands.setdefault(book, {"book": book, "book_title": verdict["book_title"],
                                         "book_title_ar": verdict["book_title_ar"],
@@ -3598,6 +3609,8 @@ def main():
             counts[label] = n
     for label, n in counts.most_common():
         print(f"  {n:7d}  {label}")
+    for label, n in REREAD.most_common():
+        print(f"  {n:>7}  {label}")
     for label, n in RELAYED.most_common():
         print(f"  {n:>7}  {label}")
     for label, n in IMAM_STATS.most_common():
