@@ -750,25 +750,60 @@ public class NarratorPageController {
      * under, and counting them as such told a reader al-Barqī answered to 79.
      * Order is kept: the first spelling of each name is the one shown.
      */
-    private static List<String> distinctNames(List<String> names) {
+    /**
+     * The names, each once. Two forms are one name when they differ only by diacritics, by
+     * hamza on the alif, by Persian ی/ک, or by the case of a kunya — «أبا أحمد», «أبي أحمد» and
+     * «أبو أحمد» are one kunya lifted from three sentences — and the nominative is the one kept.
+     * «بن أبي عمير» is a nasab, where the genitive is right, so a kunya word after «بن» is left.
+     *
+     * The hamza fold had never worked: «"\\u0627"» as a replaceAll replacement is an escaped
+     * «u», so every أ became the text "u0627" and «محمد بن أبي عمير» stood beside «محمد بن ابي
+     * عمير» on Ibn Abī ʿUmayr's page.
+     */
+    static List<String> distinctNames(List<String> names) {
         List<String> out = new ArrayList<>();
-        java.util.Set<String> seen = new java.util.HashSet<>();
+        Map<String, Integer> seen = new java.util.HashMap<>();
         for (String name : names) {
             if (name == null || name.isBlank()) {
                 continue;
             }
-            String folded = MARKS.matcher(name).replaceAll("")
-                    .replaceAll("[\\u0622\\u0623\\u0625\\u0671]", "\\u0627")
-                    .replace('\u0649', '\u064a')
-                    .replace('\u0629', '\u0647')
-                    .replaceAll("\\s+", " ")
-                    .trim()
-                    .toLowerCase(java.util.Locale.ROOT);
-            if (seen.add(folded)) {
+            String key = foldName(name);
+            Integer at = seen.get(key);
+            if (at == null) {
+                seen.put(key, out.size());
                 out.add(name.trim());
+            } else if (nominative(name) && !nominative(out.get(at))) {
+                out.set(at, name.trim());
             }
         }
         return out;
+    }
+
+    static String foldName(String name) {
+        String folded = MARKS.matcher(name).replaceAll("");
+        StringBuilder plain = new StringBuilder(folded.length());
+        for (char c : folded.toCharArray()) {
+            plain.append(switch (c) {
+                case '\u0622', '\u0623', '\u0625', '\u0671' -> '\u0627';
+                case '\u0649', '\u06cc' -> '\u064a';
+                case '\u0629' -> '\u0647';
+                case '\u06a9' -> '\u0643';
+                default -> c;
+            });
+        }
+        String[] words = plain.toString().trim().split("\\s+");
+        for (int i = 0; i < words.length; i++) {
+            boolean afterIbn = i > 0 && words[i - 1].equals("\u0628\u0646");
+            if (!afterIbn && (words[i].equals("\u0627\u0628\u0627") || words[i].equals("\u0627\u0628\u064a"))) {
+                words[i] = "\u0627\u0628\u0648";
+            }
+        }
+        return String.join(" ", words).toLowerCase(java.util.Locale.ROOT);
+    }
+
+    /** A kunya in the nominative, «أبو», as a heading writes it — the form worth keeping. */
+    private static boolean nominative(String name) {
+        return name.contains("\u0623\u0628\u0648 ") || name.contains("\u0627\u0628\u0648 ");
     }
 
 }
