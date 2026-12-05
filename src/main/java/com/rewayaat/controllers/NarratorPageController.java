@@ -374,6 +374,14 @@ public class NarratorPageController {
             }
             alsoAr = kept;
         }
+        // The index's own list, where the build has made one: each distinct name once, with
+        // one English rendering (scripts/narrators/distinct_names.py). Supersedes the lists
+        // above, which every printed form and spelling used to fill.
+        if (narrator.get("also_named") instanceof Map<?, ?> distinctNames) {
+            model.addAttribute("distinctNames", distinctNames.get("names"));
+            model.addAttribute("distinctVariant", distinctNames.get("variant"));
+            model.addAttribute("distinctConjecture", distinctNames.get("conjecture"));
+        }
         model.addAttribute("alsoNamesVariantAr", variantAr);
         model.addAttribute("alsoNamesConjectureAr", conjectureAr);
         model.addAttribute("alsoNamesAr", alsoAr);

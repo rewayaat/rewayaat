@@ -665,6 +665,10 @@
             "doc_values": false
           }
         }
+      },
+      "also_named": {
+        "type": "object",
+        "enabled": false
       }
     }
   }
