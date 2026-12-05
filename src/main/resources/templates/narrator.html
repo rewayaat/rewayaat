@@ -490,6 +490,33 @@
              th:if="${!#lists.isEmpty(narrator.names_ar) or !#lists.isEmpty(narrator['names_group_ar'])
                      or (!isArabic and !#lists.isEmpty(narrator['names_group_en']))}">
         <h2 class="hub-group__label" th:text="#{narrator.names.heading}">Also named</h2>
+        <!-- Each distinct name he went by, once: the index groups the forms a book printed
+             («محمد بن أبي عمير», «…الأزدي», «…زياد بن عيسى») into one name and gives it one
+             English rendering from the transliteration table. On an English page the English
+             leads and the Arabic sits under it; where no reliable English could be made, the
+             Arabic alone. -->
+        <th:block th:if="${distinctNames != null}">
+            <ul class="narrator-names__chips">
+                <li class="narrator-names__chip" th:each="n : ${distinctNames}"
+                    th:attr="dir=${isArabic or #strings.isEmpty(n['en'])} ? 'rtl' : 'ltr',lang=${isArabic or #strings.isEmpty(n['en'])} ? 'ar' : 'en'">
+                    <span th:text="${isArabic or #strings.isEmpty(n['en'])} ? ${n['ar']} : ${n['en']}">Ibn Abi Umayr</span><span
+                          class="narrator-names__chip-ar" th:if="${!isArabic and !#strings.isEmpty(n['en'])}"
+                          dir="rtl" lang="ar" th:text="${n['ar']}">ابن أبي عمير</span></li>
+            </ul>
+            <div class="narrator-names__group" th:if="${!#lists.isEmpty(distinctVariant)}">
+                <span class="narrator-names__group-label" th:text="#{narrator.names.variant}">Readings the books themselves correct</span>
+                <ul class="narrator-names__chips narrator-names__chips--group">
+                    <li class="narrator-names__chip" th:each="n : ${distinctVariant}" dir="rtl" lang="ar" th:text="${n['ar']}">اسم</li>
+                </ul>
+            </div>
+            <div class="narrator-names__group" th:if="${!#lists.isEmpty(distinctConjecture)}">
+                <span class="narrator-names__group-label" th:text="#{narrator.names.conjecture}">Possibly him, as the books conjecture</span>
+                <ul class="narrator-names__chips narrator-names__chips--group">
+                    <li class="narrator-names__chip" th:each="n : ${distinctConjecture}" dir="rtl" lang="ar" th:text="${n['ar']}">اسم</li>
+                </ul>
+            </div>
+        </th:block>
+        <th:block th:if="${distinctNames == null}">
         <ul class="narrator-names__chips">
             <li class="narrator-names__chip" th:each="name : ${alsoNamesAr}"
                 dir="rtl" lang="ar" th:text="${name}">اسم</li>
@@ -520,6 +547,7 @@
                 th:text="${name}">A name</li>
         </ul>
         </div>
+        </th:block>
         <!-- «آل أعين» is a house and «المحدّث» an epithet; neither is a name he answered to,
              and run in with the chips above they read as two more spellings of Zurāra. Each
              kind is a labelled row of its own, Arabic first and, on an English page only,

@@ -1,0 +1,1636 @@
+{
+ "about": "Names on narrator pages read twice, blind, on 2026-12-06 (252 narrators with 50+ narrations); only names both readings agreed on, each with the passage words that show it. Display only: hide = another man / not a name / scan error; variant = a reading the book itself corrects; conjecture = the book only conjectures it is him.",
+ "narrators": {
+  "n000924": {
+   "hide": [
+    {
+     "name": "والد البرقي",
+     "why": "not_a_name",
+     "evidence": "والد البرقي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "أحمد بن محمد بن عيسى",
+     "why": "another_man",
+     "evidence": "عن احمد بن محمد بن عيسي واحمد بن ابي عبد الله جميعا، عن محمد بن خالد",
+     "book": "Al-Fihrist"
+    },
+    {
+     "name": "أحمد ابنه",
+     "why": "another_man",
+     "evidence": "واحمد ابنه",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "أحمد",
+     "why": "another_man",
+     "evidence": "احمد بن ابي عبد الله، عن ابيه",
+     "book": "Rijāl al-Najāshī"
+    },
+    {
+     "name": "أحمد بن محمد",
+     "why": "another_man",
+     "evidence": "عن احمد بن محمد بن عيسي واحمد بن ابي عبد الله جميعا، عن محمد بن خالد",
+     "book": "Al-Fihrist"
+    }
+   ],
+   "variant": [
+    {
+     "name": "أحمد البرقي",
+     "why": "variant_or_misprint",
+     "evidence": "وفيه احمد البرقي، بدل ابي عبد الله البرقي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": [
+    {
+     "name": "محمد بن خالد",
+     "why": "tentative",
+     "evidence": "الظاهر أنه محمد بن خالد البرقي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n001239": {
+   "hide": [
+    {
+     "name": "يعقوب بن يزيد الكاتب ب الأنباري",
+     "why": "scan_error",
+     "evidence": "الكاتب ب الأنباري",
+     "book": "Al-Fihrist"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n001068": {
+   "hide": [
+    {
+     "name": "شيخ القميين",
+     "why": "not_a_name",
+     "evidence": "شيخ القميين، وفقيههم، ومتقدمهم، ووجههم",
+     "book": "Rijāl al-Najāshī"
+    }
+   ],
+   "variant": [],
+   "conjecture": [
+    {
+     "name": "محمد بن أحمد بن الوليد",
+     "why": "tentative",
+     "evidence": "الظاهر أنه محمد بن الحسن بن أحمد بن الوليد الآتي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n000123": {
+   "hide": [],
+   "variant": [],
+   "conjecture": [
+    {
+     "name": "الحسن بن الجهم الرازي",
+     "why": "tentative",
+     "evidence": "لا يبعد ان يكون الزراري فيتحد مع السابق مع احتماله بدونه",
+     "book": "Jāmiʿ al-Ruwāt"
+    },
+    {
+     "name": "الحسين بن الجهم الرازي",
+     "why": "tentative",
+     "evidence": "و الظاهر أنه الزراري",
+     "book": "Jāmiʿ al-Ruwāt"
+    }
+   ]
+  },
+  "n000041": {
+   "hide": [],
+   "variant": [],
+   "conjecture": [
+    {
+     "name": "إبراهيم بن زياد أبو أيوب الخزاز الكوفي",
+     "why": "tentative",
+     "evidence": "قيل ابن عثمان وقيل ابن عيسى",
+     "book": "Jāmiʿ al-Ruwāt"
+    },
+    {
+     "name": "إبراهيم بن زياد أبو أيوب الخزّاز الكوفي",
+     "why": "tentative",
+     "evidence": "قيل ابن عثمان وقيل ابن عيسى",
+     "book": "Jāmiʿ al-Ruwāt"
+    },
+    {
+     "name": "إبراهيم بن زياد أبو أيوب",
+     "why": "tentative",
+     "evidence": "ولكن الظاهر اتحادهما",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n000806": {
+   "hide": [
+    {
+     "name": "أبو الحسن الساباطي",
+     "why": "another_man",
+     "evidence": "وروي عنه ابو الحسن الساباطي، وحماد بن عثمان",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000085": {
+   "hide": [
+    {
+     "name": "والد أحمد ومحمد",
+     "why": "not_a_name",
+     "evidence": "والد أحمد ومحمد",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "ولده",
+     "why": "not_a_name",
+     "evidence": "امراته او بعض ولده",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "والد محمد وأحمد",
+     "why": "not_a_name",
+     "evidence": "والد محمد وأحمد: تقدم في والد أحمد ومحمد",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000967": {
+   "hide": [
+    {
+     "name": "محمد بن علي ماجيلويه",
+     "why": "another_man",
+     "evidence": "ومحمد بن علي ماجيلويه م ، عن محمد بن يحيي العطار، عن محمد بن علي بن محبوب",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [
+    {
+     "name": "أحمد بن علي بن محبوب",
+     "why": "variant_or_misprint",
+     "evidence": "وهو الصحيح الموافق للوافي والوسائل",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000647": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "عبد الله بن أبي نجران",
+     "why": "variant_or_misprint",
+     "evidence": "وهو الصحيح بقرينه ساير الروايات",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "عبد الله بن نجران",
+     "why": "variant_or_misprint",
+     "evidence": "عبد الرحمان بن أبي نجران، وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n001098": {
+   "hide": [
+    {
+     "name": "هو (موسى بن القاسم)",
+     "why": "not_a_name",
+     "evidence": "هذا هو موسي بن القاسم بن معاويه الاتي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [
+    {
+     "name": "موسى بن القاسم الحلبي",
+     "why": "variant_or_misprint",
+     "evidence": "موسى بن القاسم البجلي، بدل ما في هذه الطبعة، وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "موسى بن القاسم بن معاوية العجلي",
+     "why": "variant_or_misprint",
+     "evidence": "موسى بن القاسم بن معاوية البجلي، بدل ما في هذه الطبعة من الكافي، وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000648": {
+   "hide": [],
+   "variant": [],
+   "conjecture": [
+    {
+     "name": "الرزاز (البزاز)",
+     "why": "tentative",
+     "evidence": "الظاهر اتحاده مع عبد الرحمن بن محمد بن ابي هشام البجلي الاتي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "عبد الرحمان بن محمد الأسدي",
+     "why": "tentative",
+     "evidence": "الظاهر اتحاده مع عبد الرحمان بن أبي هاشم البجلي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n000925": {
+   "hide": [
+    {
+     "name": "أبي الحسن",
+     "why": "another_man",
+     "evidence": "وقيل انه سمع من ابي الحسن حديثين",
+     "book": "Rijāl al-Najāshī"
+    }
+   ],
+   "variant": [],
+   "conjecture": [
+    {
+     "name": "محمد بن الحسن البصري",
+     "why": "tentative",
+     "evidence": "الظاهر محمد بن الحسن البصري هذا، هو محمد بن الحسن بن شمون الآتي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n001405": {
+   "hide": [
+    {
+     "name": "أبا الحسن",
+     "why": "another_man",
+     "evidence": "ان محبوبا ابا الحسن",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000513": {
+   "hide": [
+    {
+     "name": "بصري",
+     "why": "not_a_name",
+     "evidence": "الشاذكوني بصري",
+     "book": "Rijāl al-Najāshī"
+    }
+   ],
+   "variant": [
+    {
+     "name": "سليمان بن واقد",
+     "why": "variant_or_misprint",
+     "evidence": "وهو الصحيح بقرينة الراوي والمروي ع",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000920": {
+   "hide": [
+    {
+     "name": "محمد بن علي بن إبراهيم بن محمد",
+     "why": "another_man",
+     "evidence": "غير محمد بن علي بن ابراهيم بن محمد الهمداني المتقدم",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "ابن أخت خلاد",
+     "why": "not_a_name",
+     "evidence": "ابن اخت خلاد المقري",
+     "book": "Rijāl al-Najāshī"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n026639": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "الحسين بن حماد",
+     "why": "variant_or_misprint",
+     "evidence": "والظاهر أنه تصحيف والصحيح الحسين بن عثمان",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "الحسن الأحمسي",
+     "why": "variant_or_misprint",
+     "evidence": "الحسين الأحمسي وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000221": {
+   "hide": [
+    {
+     "name": "المتصنّع",
+     "why": "not_a_name",
+     "evidence": "احذروا الصوفي المتصنع",
+     "book": "Ikhtiyār Maʿrifat al-Rijāl"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000034": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "إبراهيم بن سهل بن هاشم",
+     "why": "variant_or_misprint",
+     "evidence": "والصحيح ما في التهذيب الموافق للكافي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "ابن أبي إسحاق",
+     "why": "variant_or_misprint",
+     "evidence": "أبو إسحاق، بدل ابن أبي إسحاق، وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n002224": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "أحمد بن علي بن زياد",
+     "why": "variant_or_misprint",
+     "evidence": "وهو الصحيح، كما تقدم",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": [
+    {
+     "name": "أحمد بن زياد الهمداني",
+     "why": "tentative",
+     "evidence": "الظاهر اتحاده مع أحمد بن زياد بن جعفر الهمداني المتقدم",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n000098": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "الحسين بن موسى الخشاب",
+     "why": "variant_or_misprint",
+     "evidence": "وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "الحسين بن موسى الخشّاب",
+     "why": "variant_or_misprint",
+     "evidence": "وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000966": {
+   "hide": [
+    {
+     "name": "أحمد بن محمد",
+     "why": "another_man",
+     "evidence": "عن احمد بن محمد بن يحيي، عن ابيه",
+     "book": "Rijāl al-Najāshī"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000399": {
+   "hide": [
+    {
+     "name": "أبي محمّد",
+     "why": "another_man",
+     "evidence": "ابي محمد الحسن بن حمزه العلوي",
+     "book": "Al-Fihrist"
+    }
+   ],
+   "variant": [
+    {
+     "name": "جرير بن عبد الله السجستاني",
+     "why": "variant_or_misprint",
+     "evidence": "ومن المطمأن به أن نسخة البرقي فيها تحريف، والصحيح هو حريز",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "جرير بن عبد اللّه السجستاني الأزدي",
+     "why": "variant_or_misprint",
+     "evidence": "تعرض النجاشي والشيخ لترجمه الرجل بعنوان حريز",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000043": {
+   "hide": [
+    {
+     "name": "إبراهيم بن عبد الحميد الصنعاني",
+     "why": "another_man",
+     "evidence": "اللهم الا ان يكون المراد بابراهيم بن عبد الحميد الذي يروي عن الرضا ابراهيم بن عبد الحميد الصنعاني الاتي، وهو بعيد",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000202": {
+   "hide": [
+    {
+     "name": "أحمد بن الحسن واقف",
+     "why": "not_a_name",
+     "evidence": "قال احمد بن الحسن واقف",
+     "book": "Rijāl al-Najāshī"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n036032": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "الحسن بن علي بن عبيد الله",
+     "why": "variant_or_misprint",
+     "evidence": "ومن تبقي نسخا الحسن بن علي بن عبد الله وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "الحسين بن علي الكوفي",
+     "why": "variant_or_misprint",
+     "evidence": "ولكن في الطبعة القديمة الحسن بن علي الكوفي، وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "الحسن بن علي الكرخي",
+     "why": "variant_or_misprint",
+     "evidence": "لا يبعد وقوع التحريف فيه والصحيح الكوفي بدل الكرخي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "محمد بن الحسن بن علي الكوفي",
+     "why": "variant_or_misprint",
+     "evidence": "ولكن الظاهر أن الصحيح الحسن بن علي الكوفي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n002310": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "جعفر بن محمد بن علي الأشعري",
+     "why": "variant_or_misprint",
+     "evidence": "من غلط النسخة",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "جعفر بن محمد بن عبد الله",
+     "why": "variant_or_misprint",
+     "evidence": "الا ان فيها جعفر بن محمد بن عبد الله",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": [
+    {
+     "name": "جعفر بن محمد القمي",
+     "why": "tentative",
+     "evidence": "الظاهر اتحاده مع جعفر بن محمد الأشعري المتقدم",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n000042": {
+   "hide": [
+    {
+     "name": "أبو العباس",
+     "why": "another_man",
+     "evidence": "ذكر ذلك، ابو العباس وغيره",
+     "book": "Rijāl al-Najāshī"
+    }
+   ],
+   "variant": [
+    {
+     "name": "إبراهيم بن عثمان اليماني",
+     "why": "variant_or_misprint",
+     "evidence": "وإنما ذكر كلهم إبراهيم بن عمر اليماني",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000323": {
+   "hide": [
+    {
+     "name": "ثعلبة فقط",
+     "why": "not_a_name",
+     "evidence": "ثعلبه فقط، بلا كنيه",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000974": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "محمد بن الحسن بن أحمد الصفار",
+     "why": "variant_or_misprint",
+     "evidence": "وهو الصحيح الموافق للوافي والوسائل",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000197": {
+   "hide": [
+    {
+     "name": "أحمد بن أبي عبد اللّه",
+     "why": "another_man",
+     "evidence": "احمد بن ابي عبد الله البرقي",
+     "book": "Ikhtiyār Maʿrifat al-Rijāl"
+    }
+   ],
+   "variant": [
+    {
+     "name": "محمد بن إسحاق الأشعري",
+     "why": "variant_or_misprint",
+     "evidence": "الصحيح أحمد بن إسحاق الأشعري، بدل محمد بن إسحاق الأشعري",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000737": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "علي بن رقبة",
+     "why": "variant_or_misprint",
+     "evidence": "ولكنه غير صحيح، والصحيح علي بن عقبة",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000912": {
+   "hide": [
+    {
+     "name": "محمد بن زياد",
+     "why": "another_man",
+     "evidence": "ومحمد بن زياد قد ادرك الجواد",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [
+    {
+     "name": "أبو أحمد بن محمد بن زياد الأزدي",
+     "why": "variant_or_misprint",
+     "evidence": "أبا أحمد محمد بن زياد الأزدي، وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "محمد بن أبي عمر",
+     "why": "variant_or_misprint",
+     "evidence": "الصحيح من هذه النسخ محمد بن أبي عمير",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": [
+    {
+     "name": "محمد بن زياد بياع السابري",
+     "why": "tentative",
+     "evidence": "الظاهر اتحاده مع محمد بن أبي عمير زياد",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "محمد بن زياد بن عيسى بياع السابري",
+     "why": "tentative",
+     "evidence": "الظاهر اتحاده مع من بعده",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "ابن زياد",
+     "why": "tentative",
+     "evidence": "الظاهر أنه محمد بن أبي عمير",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n000620": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "عبيد الله بن محمد الحجال",
+     "why": "variant_or_misprint",
+     "evidence": "عبد الله بن محمد الحجال، وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "عبد الله بن محمد الحجاج",
+     "why": "variant_or_misprint",
+     "evidence": "الا ان فيه عبد الله بن محمد الحجاج، والصحيح ما في التهذيب",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000983": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "محمد بن الحكم",
+     "why": "variant_or_misprint",
+     "evidence": "والظاهر هو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000549": {
+   "hide": [
+    {
+     "name": "صفوان بن يحيى بياع السابري ومحمد بن سنان وزكريا ابن آدم وسعد بن سعد القمي",
+     "why": "not_a_name",
+     "evidence": "ما روى في صفوان بن يحيى بياع السابري ومحمد بن سنان وزكريا ابن آدم وسعد بن سعد القمي",
+     "book": "Ikhtiyār Maʿrifat al-Rijāl"
+    },
+    {
+     "name": "صفوان بن يحيى وإسماعيل بن الخطاب",
+     "why": "not_a_name",
+     "evidence": "ما روى في صفوان بن يحيى وإسماعيل بن الخطاب",
+     "book": "Ikhtiyār Maʿrifat al-Rijāl"
+    }
+   ],
+   "variant": [
+    {
+     "name": "صفوان بن يحيى الأزرق",
+     "why": "variant_or_misprint",
+     "evidence": "والصحيح: صفوان بن يحيى عن يحيى الأزرق",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000887": {
+   "hide": [],
+   "variant": [],
+   "conjecture": [
+    {
+     "name": "القاسم بن محمد الأصفهاني",
+     "why": "tentative",
+     "evidence": "الذي يظهر لنا ان يكون القاسم بن محمد الاصفهاني",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "القاسم بن محمد القمي",
+     "why": "tentative",
+     "evidence": "الذي يظهر لنا ان يكون القاسم بن محمد الاصفهاني، والقاسم بن محمد الجوهري، والقاسم بن محمد القمي، متحدا",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n003817": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "إسماعيل بن فرار",
+     "why": "variant_or_misprint",
+     "evidence": "إسماعيل بن مرار وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "إسماعيل ابن فرار",
+     "why": "variant_or_misprint",
+     "evidence": "كما تقدم بعنوان اسماعيل ابن ضرار، واسماعيل ابن فرار",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "إسماعيل بن ضرار",
+     "why": "variant_or_misprint",
+     "evidence": "هذه النسخة محرفة جزما",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n001106": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "ابن بكير",
+     "why": "variant_or_misprint",
+     "evidence": "والصحيح ما في التهذيب الموافق للكافي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "موسى بن بكير",
+     "why": "variant_or_misprint",
+     "evidence": "موسى بن بكر، بدل موسى بن بكير، وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000424": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "خلف بن حماد بن ياسر",
+     "why": "variant_or_misprint",
+     "evidence": "ياسر (ناشر)",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "خلف بن حمّاد بن ياسر",
+     "why": "variant_or_misprint",
+     "evidence": "ياسر (ناشر)",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "خالد بن حماد",
+     "why": "variant_or_misprint",
+     "evidence": "ولكن الكليني رواه عن أحمد بن محمد بن خالد، عن خلف بن حماد",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000518": {
+   "hide": [
+    {
+     "name": "بغدادي",
+     "why": "not_a_name",
+     "evidence": "الديباجي، بغدادي",
+     "book": "Rijāl al-Ṭūsī"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000250": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "أحمد بن محمد بن إدريس",
+     "why": "variant_or_misprint",
+     "evidence": "وهو الصحيح. فإن شيخ الكليني أحمد بن إدريس",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "أحمد بن محمّد بن إدريس",
+     "why": "variant_or_misprint",
+     "evidence": "وهو الصحيح. فإن شيخ الكليني أحمد بن إدريس",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000786": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "عمرو بن أبان",
+     "why": "variant_or_misprint",
+     "evidence": "عمر بن أبان، وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n001189": {
+   "hide": [
+    {
+     "name": "مولى بنى شيبان",
+     "why": "not_a_name",
+     "evidence": "وهو مولي بني شيبان",
+     "book": "Al-Fihrist"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000710": {
+   "hide": [
+    {
+     "name": "شيخ القميين",
+     "why": "not_a_name",
+     "evidence": "شيخ القميين في عصره",
+     "book": "Rijāl al-Najāshī"
+    },
+    {
+     "name": "ابن بابويه",
+     "why": "another_man",
+     "evidence": "عن ابي جعفر ابن بابويه، عن ابيه",
+     "book": "Al-Fihrist"
+    }
+   ],
+   "variant": [
+    {
+     "name": "علي الحسين بن بابويه أبي الحسن",
+     "why": "variant_or_misprint",
+     "evidence": "بعنوان علي الحسين بن بابويه ابي الحسن",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000741": {
+   "hide": [
+    {
+     "name": "أبا الحسن",
+     "why": "another_man",
+     "evidence": "وابو الحسن محبوس سنه ثمانين ومايه",
+     "book": "Ikhtiyār Maʿrifat al-Rijāl"
+    },
+    {
+     "name": "ابو الحسن الثاني",
+     "why": "another_man",
+     "evidence": "منهم ابو الحسن الثاني",
+     "book": "Ikhtiyār Maʿrifat al-Rijāl"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000040": {
+   "hide": [
+    {
+     "name": "أبو الصباح الكناني وقال ابن عقدة",
+     "why": "not_a_name",
+     "evidence": "وقال ابن عقدة اسمه إبراهيم بن نعيم",
+     "book": "Jāmiʿ al-Ruwāt"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000374": {
+   "hide": [
+    {
+     "name": "أبي عبد الله",
+     "why": "another_man",
+     "evidence": "روي عن ابي عبد الله",
+     "book": "Rijāl al-Najāshī"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000743": {
+   "hide": [
+    {
+     "name": "أبو جعفر",
+     "why": "another_man",
+     "evidence": "وروي عنه ابو جعفر",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000402": {
+   "hide": [
+    {
+     "name": "عباد المكي",
+     "why": "another_man",
+     "evidence": "عن حنان بن سدير، عن عباد المكي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000170": {
+   "hide": [],
+   "variant": [],
+   "conjecture": [
+    {
+     "name": "الحسين الأشعري القمي",
+     "why": "tentative",
+     "evidence": "وكانه المراد به",
+     "book": "Jāmiʿ al-Ruwāt"
+    },
+    {
+     "name": "الحسين الأشعري",
+     "why": "tentative",
+     "evidence": "والظاهر أنه الحسين بن محمد بن عمران الأشعري الآتي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n001190": {
+   "hide": [
+    {
+     "name": "عبد الملك بن هشام الحناط",
+     "why": "another_man",
+     "evidence": "زعم هشام بن سالم ان الله عز وجل صوره",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000220": {
+   "hide": [
+    {
+     "name": "أبو علي",
+     "why": "another_man",
+     "evidence": "وروي عنه ابو علي الاشعري",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [
+    {
+     "name": "محمد بن أحمد بن عيسى",
+     "why": "variant_or_misprint",
+     "evidence": "وفي نسخة أخرى: أحمد بن محمد ابن عيسى، وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "أحمد بن محمد بن عيسى بن يزيد",
+     "why": "variant_or_misprint",
+     "evidence": "ولا يبعد صحة تلك النسخة",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "أحمد بن محمّد بن عيسى بن يزيد",
+     "why": "variant_or_misprint",
+     "evidence": "ولا يبعد صحة تلك النسخة",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "أحمد بن عيسى",
+     "why": "variant_or_misprint",
+     "evidence": "وهو الصحيح الموافق للاستبصار",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": [
+    {
+     "name": "أبو جعفر النحوي",
+     "why": "tentative",
+     "evidence": "فالظاهر أنه أحمد بن محمد بن عيسى",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n001754": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "الفضل بن صالح",
+     "why": "variant_or_misprint",
+     "evidence": "إلا أن فيه المفضل بن صالح، وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000643": {
+   "hide": [],
+   "variant": [],
+   "conjecture": [
+    {
+     "name": "عبيد الله بن زرارة بن أعين",
+     "why": "tentative",
+     "evidence": "فالظاهر أنه عبيد المتقدم",
+     "book": "Jāmiʿ al-Ruwāt"
+    }
+   ]
+  },
+  "n001697": {
+   "hide": [
+    {
+     "name": "محمد بن عبد الجبار ومحمد بن أبي خنيس وابن فضال",
+     "why": "not_a_name",
+     "evidence": "ما روى في محمد بن عبد الجبار ومحمد بن أبي خنيس وابن فضال رووا جميعا عن ابن بكير",
+     "book": "Ikhtiyār Maʿrifat al-Rijāl"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000086": {
+   "hide": [
+    {
+     "name": "أبو عبد الله الجاموراني",
+     "why": "another_man",
+     "evidence": "وروي عنه ابو عبد الله الجاموراني الرازي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "أبو عبد الله الرازي",
+     "why": "another_man",
+     "evidence": "وروي عنه، ابو عبد الله الجاموراني، وابو عبد الله الرازي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000214": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "محمد بن أحمد السياري",
+     "why": "variant_or_misprint",
+     "evidence": "والصحيح أحمد بن محمد السياري",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": [
+    {
+     "name": "أحمد بن محمد البصري",
+     "why": "tentative",
+     "evidence": "والظاهر أنه: أحمد بن محمد السياري البصري",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    },
+    {
+     "name": "أحمد بن محمّد البصري",
+     "why": "tentative",
+     "evidence": "والظاهر أنه: أحمد بن محمد السياري البصري",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n003590": {
+   "hide": [
+    {
+     "name": "ميمون",
+     "why": "another_man",
+     "evidence": "واسم ابي عبد الله ميمون",
+     "book": "Rijāl al-Ṭūsī"
+    },
+    {
+     "name": "أبو همام",
+     "why": "another_man",
+     "evidence": "بل ابن ابنه فان ابا همام هو اسماعيل بن همام بن عبد الرحمن بن ميمون",
+     "book": "Jāmiʿ al-Ruwāt"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n001081": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "محمد بن عمر بن سلام الجعابي أبو بكر",
+     "why": "variant_or_misprint",
+     "evidence": "ابن عمر بن محمد بن سلم أو سالم",
+     "book": "Jāmiʿ al-Ruwāt"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000492": {
+   "hide": [
+    {
+     "name": "سعد بن عبد الله القمي عاصره ولم اعلم",
+     "why": "not_a_name",
+     "evidence": "عاصره ولم اعلم أنه روى عنه",
+     "book": "Jāmiʿ al-Ruwāt"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n015164": {
+   "hide": [
+    {
+     "name": "علي بن أبي حمزة الثمالي",
+     "why": "another_man",
+     "evidence": "ليس هو علي بن ابي حمزه البطايني",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n006907": {
+   "hide": [],
+   "variant": [],
+   "conjecture": [
+    {
+     "name": "حمدويه بن نصير الكشي",
+     "why": "tentative",
+     "evidence": "والظاهر اتحاده مع سابقه",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n000574": {
+   "hide": [
+    {
+     "name": "طلحة بن زيد بتري",
+     "why": "not_a_name",
+     "evidence": "طلحة بن زيد بتري",
+     "book": "Jāmiʿ al-Ruwāt"
+    }
+   ],
+   "variant": [
+    {
+     "name": "طلحة بن زيد أبو الجراح",
+     "why": "variant_or_misprint",
+     "evidence": "وفيها: طلحة بن زيد أبو الخزرج، وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000910": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "محمد بن الحلبي",
+     "why": "variant_or_misprint",
+     "evidence": "محمد الحلبي، وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000770": {
+   "hide": [
+    {
+     "name": "أبا جعفر",
+     "why": "another_man",
+     "evidence": "فان ابا جعفر هو احمد بن محمد بن عيسي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000097": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "الحسن بن علي الكندي",
+     "why": "variant_or_misprint",
+     "evidence": "لعدم وجود الحسن بن علي الكندي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000205": {
+   "hide": [
+    {
+     "name": "أحمد بن عبد الله",
+     "why": "another_man",
+     "evidence": "احمد بن عبد الله ابن بنت البرقي",
+     "book": "Al-Fihrist"
+    },
+    {
+     "name": "جد أحمد بن عبد الله",
+     "why": "not_a_name",
+     "evidence": "عن جده",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000023": {
+   "hide": [
+    {
+     "name": "أبان بن محمد بن أبان بن تغلب",
+     "why": "another_man",
+     "evidence": "قال سمعت ابي يقول دخلت مع ابي",
+     "book": "Rijāl al-Najāshī"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n001126": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "منصور بن خارجة",
+     "why": "variant_or_misprint",
+     "evidence": "ولكن في الوسائل: منصور بن حازم، بدل منصور بن خارجة، والظاهر هو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000545": {
+   "hide": [
+    {
+     "name": "ابن أخت أبي بصير يحيى بن القاسم",
+     "why": "not_a_name",
+     "evidence": "ابن اخت ابي بصير يحيي بن القاسم",
+     "book": "Rijāl al-Najāshī"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n001137": {
+   "hide": [
+    {
+     "name": "المفضل بن عمر لقي أبا عبد الله عليه السلام",
+     "why": "not_a_name",
+     "evidence": "لقي أبا عبد الله عليه السلام",
+     "book": "Jāmiʿ al-Ruwāt"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000024": {
+   "hide": [
+    {
+     "name": "أبان بن عثمان ق",
+     "why": "scan_error",
+     "evidence": "وابان بن عثمان قالوا",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000771": {
+   "hide": [],
+   "variant": [],
+   "conjecture": [
+    {
+     "name": "أبو الفضل",
+     "why": "tentative",
+     "evidence": "الظاهر اتحاده مع ما بعده",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n067151": {
+   "hide": [
+    {
+     "name": "إسحاق هذا",
+     "why": "not_a_name",
+     "evidence": "عن اسحاق هذا",
+     "book": "Al-Fihrist"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000597": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "عبد الرحمان بن جعفر",
+     "why": "variant_or_misprint",
+     "evidence": "عبد الله بن جعفر، وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000349": {
+   "hide": [
+    {
+     "name": "بن عبد اللّه أبو علي النخعي",
+     "why": "scan_error",
+     "evidence": "بن عبد الله ابو علي النخعي",
+     "book": "Rijāl al-Najāshī"
+    },
+    {
+     "name": "جميل بن دراج ونوح أخيه",
+     "why": "not_a_name",
+     "evidence": "في جميل بن دراج ونوح أخيه",
+     "book": "Ikhtiyār Maʿrifat al-Rijāl"
+    },
+    {
+     "name": "أخي جميلا",
+     "why": "not_a_name",
+     "evidence": "سالت اخي جميلا",
+     "book": "Ikhtiyār Maʿrifat al-Rijāl"
+    }
+   ],
+   "variant": [],
+   "conjecture": [
+    {
+     "name": "ابن دراج",
+     "why": "tentative",
+     "evidence": "الظاهر أنه جميل بن دراج",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n000940": {
+   "hide": [],
+   "variant": [],
+   "conjecture": [
+    {
+     "name": "أبو الحسن الرازي",
+     "why": "tentative",
+     "evidence": "لا يبعد أنه محمد بن إسماعيل البرمكي الرازي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n000540": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "سعدان عبد الرحمان",
+     "why": "variant_or_misprint",
+     "evidence": "فوقع السقط في الكافي او الزياده في التهذيب",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n001058": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "محمد بن همام بن سهل",
+     "why": "variant_or_misprint",
+     "evidence": "وفيه محمد بن همام بن سهل، بدل سهيل، والصحيح ما في التهذيب",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": [
+    {
+     "name": "ابن همام",
+     "why": "tentative",
+     "evidence": "الظاهر أنه محمد بن همام المتقدم",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n067143": {
+   "hide": [],
+   "variant": [],
+   "conjecture": [
+    {
+     "name": "علي الواسطي",
+     "why": "tentative",
+     "evidence": "غير بعيد أن يكون هو علي بن حسان الواسطي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n001142": {
+   "hide": [],
+   "variant": [],
+   "conjecture": [
+    {
+     "name": "المعلى بن محمد الزيادي",
+     "why": "tentative",
+     "evidence": "الظاهر اتحاده مع المعلى بن محمد البصري",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n009258": {
+   "hide": [
+    {
+     "name": "أخو أحمد بن محمد بن عيسى",
+     "why": "not_a_name",
+     "evidence": "وهو اخو احمد بن محمد بن عيسي",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000922": {
+   "hide": [
+    {
+     "name": "والد أبي جعفر",
+     "why": "not_a_name",
+     "evidence": "والد أبي جعفر: وقع بهذا العنوان في إسناد كثير من الروايات",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000850": {
+   "hide": [
+    {
+     "name": "العيص بن القاسم وكلامه لخاله",
+     "why": "not_a_name",
+     "evidence": "ما روى في العيص بن القاسم وكلامه لخاله",
+     "book": "Ikhtiyār Maʿrifat al-Rijāl"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000804": {
+   "hide": [
+    {
+     "name": "مولاهم",
+     "why": "not_a_name",
+     "evidence": "مولاهم",
+     "book": "Rijāl al-Ṭūsī"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000990": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "محمد بن علي الخزاز",
+     "why": "variant_or_misprint",
+     "evidence": "والصحيح محمد بن يحيى الخزاز، بدل محمد بن علي الخزاز",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n001966": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "الحسن بن خالد",
+     "why": "variant_or_misprint",
+     "evidence": "وعن بعض نسخ الرجال الحسن بن خالد بدل الحسين بن خالد",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n005580": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "جابر بن عبد اللّه بن عمر",
+     "why": "variant_or_misprint",
+     "evidence": "جابر بن عبد الله بن عمرو بن حرام",
+     "book": "Rijāl al-Ṭūsī"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000923": {
+   "hide": [],
+   "variant": [],
+   "conjecture": [
+    {
+     "name": "محمد بن الحسين",
+     "why": "tentative",
+     "evidence": "الظاهر أن محمد بن الحسين هذا، هو محمد بن الحسين بن أبي الخطاب",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ]
+  },
+  "n000395": {
+   "hide": [
+    {
+     "name": "حماد الناب وجعفر والحسين",
+     "why": "not_a_name",
+     "evidence": "حماد الناب وجعفر والحسين أخويه",
+     "book": "Ikhtiyār Maʿrifat al-Rijāl"
+    }
+   ],
+   "variant": [
+    {
+     "name": "حمّاد بن عثمان بن عمر",
+     "why": "variant_or_misprint",
+     "evidence": "حماد بن عثمان بن عمرو بن خالد",
+     "book": "Rijāl al-Najāshī"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000709": {
+   "hide": [
+    {
+     "name": "ماجيلويه",
+     "why": "another_man",
+     "evidence": "المعروف ابوه بماجيلويه",
+     "book": "Jāmiʿ al-Ruwāt"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000585": {
+   "hide": [
+    {
+     "name": "المسمى بعبد الله بن المغيرة",
+     "why": "not_a_name",
+     "evidence": "المسمي بعبد الله بن المغيره",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000779": {
+   "hide": [
+    {
+     "name": "عمر بن أذينة وسبب خروجه",
+     "why": "not_a_name",
+     "evidence": "ما روى في عمر بن أذينة وسبب خروجه",
+     "book": "Ikhtiyār Maʿrifat al-Rijāl"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000973": {
+   "hide": [
+    {
+     "name": "بندار",
+     "why": "another_man",
+     "evidence": "وابو القاسم يلقب بندار",
+     "book": "Rijāl al-Najāshī"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000685": {
+   "hide": [],
+   "variant": [
+    {
+     "name": "علي بن الحسين بن رباط",
+     "why": "variant_or_misprint",
+     "evidence": "علي بن الحسن بن رباط، وهو الصحيح",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "conjecture": []
+  },
+  "n000807": {
+   "hide": [
+    {
+     "name": "مولى بني ثوبان موالي بني يشكر",
+     "why": "not_a_name",
+     "evidence": "مولي بني ثوبان موالي بني يشكر",
+     "book": "Kitāb al-Ḍuʿafāʾ"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n001821": {
+   "hide": [
+    {
+     "name": "أبا عبد الله",
+     "why": "another_man",
+     "evidence": "سمعت ابا عبد الله يقول ان حمران كان يقول",
+     "book": "Ikhtiyār Maʿrifat al-Rijāl"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000130": {
+   "hide": [
+    {
+     "name": "الحسن بن علوان",
+     "why": "another_man",
+     "evidence": "واخوه الحسن يكني ابا محمد",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n000360": {
+   "hide": [
+    {
+     "name": "أبو عبد الله",
+     "why": "another_man",
+     "evidence": "والحسين بن سفيان البزوفري ابو عبد الله",
+     "book": "Muʿjam Rijāl al-Ḥadīth"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  },
+  "n036344": {
+   "hide": [
+    {
+     "name": "أبان بن عبدة الصير",
+     "why": "scan_error",
+     "evidence": "الصير في الكوفي",
+     "book": "Jāmiʿ al-Ruwāt"
+    }
+   ],
+   "variant": [],
+   "conjecture": []
+  }
+ }
+}

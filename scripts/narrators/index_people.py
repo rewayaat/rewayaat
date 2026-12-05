@@ -41,6 +41,7 @@ import relation_evidence  # noqa: E402
 import relations_join  # noqa: E402
 import isnad_neighbours  # noqa: E402
 import relations_check  # noqa: E402
+import distinct_names  # noqa: E402
 from narrator_schema import (imam_generations, is_reasoned, normalize_arabic,  # noqa: E402
                              normalize_english, says_no_imam)
 import transliterate  # noqa: E402
@@ -3607,6 +3608,15 @@ def main():
         # the rows that are no man's name: relations_check.
         for label, n in relations_check.run(documents, seen_here).most_common():
             counts[label] = n
+    # His distinct names, each once with one English rendering from the transliteration
+    # table, and the reviewed names sorted out (distinct_names). The page shows these instead
+    # of every printed form and fifty Latin spellings.
+    review_path = os.path.join(REPO, "scripts/data/narrators/narrator_alias_review.json")
+    reviewed = json.load(open(review_path))["narrators"] if os.path.exists(review_path) else {}
+    for doc in documents:
+        doc["also_named"] = distinct_names.distinct(
+            doc.get("names_ar") or [], doc.get("display_ar"), reviewed.get(doc.get("person_id")),
+            lambda arabic: distinct_names.english(arabic, TRANSLITERATION))
     for label, n in counts.most_common():
         print(f"  {n:7d}  {label}")
     for label, n in REREAD.most_common():
