@@ -351,6 +351,31 @@ public class NarratorPageController {
         @SuppressWarnings("unchecked")
         List<String> alsoEn = distinctNames(
                 (List<String>) narrator.getOrDefault("names_en", List.of()));
+        // The names two blind readings agreed are not names he went by are taken off the
+        // chips: another man's, a phrase, a scanning error. A reading the book itself
+        // corrects, and a name the book only conjectures is his, are shown apart and said to
+        // be so. The record and the search keep every one of them.
+        Map<String, java.util.Set<String>> reviewed = AliasReview.of(id);
+        List<String> variantAr = new ArrayList<>();
+        List<String> conjectureAr = new ArrayList<>();
+        if (!reviewed.isEmpty()) {
+            List<String> kept = new ArrayList<>();
+            for (String name : alsoAr) {
+                String key = foldName(name);
+                if (reviewed.getOrDefault("hide", java.util.Set.of()).contains(key)) {
+                    continue;
+                } else if (reviewed.getOrDefault("variant", java.util.Set.of()).contains(key)) {
+                    variantAr.add(name);
+                } else if (reviewed.getOrDefault("conjecture", java.util.Set.of()).contains(key)) {
+                    conjectureAr.add(name);
+                } else {
+                    kept.add(name);
+                }
+            }
+            alsoAr = kept;
+        }
+        model.addAttribute("alsoNamesVariantAr", variantAr);
+        model.addAttribute("alsoNamesConjectureAr", conjectureAr);
         model.addAttribute("alsoNamesAr", alsoAr);
         model.addAttribute("alsoNamesEn", alsoEn);
         model.addAttribute("alsoNameTotal", alsoAr.size());

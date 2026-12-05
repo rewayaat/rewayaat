@@ -494,6 +494,20 @@
             <li class="narrator-names__chip" th:each="name : ${alsoNamesAr}"
                 dir="rtl" lang="ar" th:text="${name}">اسم</li>
         </ul>
+        <!-- Names the books themselves set apart, read twice: a reading the book corrects
+             («وهو الصحيح…»), and a name it only conjectures is his («الظاهر أنه…»). -->
+        <div class="narrator-names__group" th:if="${!#lists.isEmpty(alsoNamesVariantAr)}">
+            <span class="narrator-names__group-label" th:text="#{narrator.names.variant}">Readings the books themselves correct</span>
+            <ul class="narrator-names__chips narrator-names__chips--group">
+                <li class="narrator-names__chip" th:each="name : ${alsoNamesVariantAr}" dir="rtl" lang="ar" th:text="${name}">اسم</li>
+            </ul>
+        </div>
+        <div class="narrator-names__group" th:if="${!#lists.isEmpty(alsoNamesConjectureAr)}">
+            <span class="narrator-names__group-label" th:text="#{narrator.names.conjecture}">Possibly him, as the books conjecture</span>
+            <ul class="narrator-names__chips narrator-names__chips--group">
+                <li class="narrator-names__chip" th:each="name : ${alsoNamesConjectureAr}" dir="rtl" lang="ar" th:text="${name}">اسم</li>
+            </ul>
+        </div>
         <!-- Not on an Arabic page: a Latin spelling of «زرارة» is for a reader who cannot
              read «زرارة», and the chips above already give every Arabic form. -->
         <!-- Labelled, because unlabelled they read as 44 more names the books head him
