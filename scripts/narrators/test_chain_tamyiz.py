@@ -1,0 +1,51 @@
+"""Which Ḥammād a bare «حماد» is, from the full-name chains — and only where that is decisive."""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import chain_tamyiz as tz  # noqa: E402
+
+IBN_ABI_UMAYR, HALABI, HARIZ, IBRAHIM = "n000912", "n000921", "n000399", "n000034"
+
+
+def span(t, p, joined=True, s=0):
+    return {"t": t, "p": p, "s": s, "e": s + 1, "joined": joined}
+
+
+def corpus(extra):
+    # the books' own full-name chains: Ibn Abī ʿUmayr ← b. ʿUthmān ← al-Ḥalabī (12 times),
+    # Ibrāhīm b. Hāshim ← b. ʿĪsā ← Ḥarīz (12 times)
+    out = [(f"u{i}", [span("ابن أبي عمير", IBN_ABI_UMAYR, s=0), span("حماد بن عثمان", tz.UTHMAN, s=1),
+                      span("الحلبي", HALABI, s=2)]) for i in range(12)]
+    out += [(f"i{i}", [span("إبراهيم بن هاشم", IBRAHIM, s=0), span("حماد بن عيسى", tz.ISA, s=1),
+                       span("حريز", HARIZ, s=2)]) for i in range(12)]
+    return out + extra
+
+
+def test_ibn_abi_umayr_from_a_bare_hammad_from_al_halabi_is_ibn_uthman():
+    chain = ("x", [span("ابن أبي عمير", IBN_ABI_UMAYR, s=0), span("حماد", tz.ISA, s=1),
+                   span("الحلبي", HALABI, s=2)])
+    planned, _ = tz.moves(corpus([chain]))
+    assert [(m["narration"], m["new"]) for m in planned] == [("x", tz.UTHMAN)]
+
+
+def test_a_bare_hammad_from_hariz_stays_ibn_isa():
+    chain = ("y", [span("إبراهيم بن هاشم", IBRAHIM, s=0), span("حماد", tz.ISA, s=1), span("حريز", HARIZ, s=2)])
+    planned, kept = tz.moves(corpus([chain]))
+    assert planned == [] and kept["evidence agrees with the link"] == 1
+
+
+def test_a_co_narrator_joined_by_wa_is_no_evidence():
+    """«ابن أبي عمير وحماد عن معاوية»: Ibn Abī ʿUmayr is not Ḥammād's pupil here."""
+    chain = ("z", [span("ابن أبي عمير", IBN_ABI_UMAYR, s=0), span("حماد", tz.ISA, joined=False, s=1),
+                   span("معاوية", "n001121", s=2)])
+    planned, kept = tz.moves(corpus([chain]))
+    assert planned == [] and kept["undecided, left as it is"] == 1
+
+
+def test_thin_evidence_moves_nothing():
+    thin = [(f"t{i}", [span("يونس", "n001232", s=0), span("حماد بن عثمان", tz.UTHMAN, s=1)]) for i in range(5)]
+    chain = ("w", [span("يونس", "n001232", s=0), span("حماد", tz.ISA, s=1)])
+    planned, _ = tz.moves(corpus(thin + [chain]))
+    assert planned == []

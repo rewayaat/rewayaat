@@ -241,6 +241,16 @@ def main():
           + (f"; {len(failed)} failed" if failed else ""))
     if failed:
         print(json.dumps(failed[:2], ensure_ascii=False)[:600])
+    # The resolver gives every bare «حماد» to Ḥammād b. ʿĪsā; chain_tamyiz moves the ones the
+    # books' full-name chains decisively give to Ḥammād b. ʿUthmān. A reload would undo that,
+    # so it runs again here, on what was just written, with its own change log.
+    import chain_tamyiz
+    planned, kept = chain_tamyiz.moves(list(chain_tamyiz.chains(args.es_host, args.index)))
+    with open(f'{TMP}/narrators_chains/chain_tamyiz_moves.json', "w") as handle:
+        json.dump(planned, handle, ensure_ascii=False, indent=0)
+    written, _, tamyiz_failed = chain_tamyiz.apply(args.es_host, planned, args.index, live=True)
+    print(f"chain_tamyiz: {len(planned)} bare «حماد» moved by the full-name evidence, "
+          f"{written} narrations" + (f"; {tamyiz_failed} failed" if tamyiz_failed else ""))
 
 
 if __name__ == "__main__":
