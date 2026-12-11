@@ -19133,3 +19133,52 @@ body.search-sheet-open {
     color: var(--facet-c);
     font-weight: 600;
 }
+
+/* Hover, press or focus on a chosen option keeps it chosen-looking (a click leaves the
+   pointer on the option it just chose, and a tap leaves :hover stuck on a phone). The hover rules above lighten the
+   background to white, and a chosen option's text is white too: it vanished under the
+   pointer. Unchosen options lighten; chosen ones deepen a little instead. */
+.search-filters .search-pill.is-pinned.tag-filter-bar__pill:hover,
+.search-filters .search-pill.is-pinned.tag-filter-bar__pill:active,
+.search-filters .search-pill.is-pinned.tag-filter-bar__pill:focus {
+    border-color: var(--facet-ink);
+    background: linear-gradient(180deg, var(--facet-ink) 0%, var(--facet-c) 100%);
+    color: #fff;
+}
+
+.search-mini.is-pinned:hover,
+.search-mini.is-pinned:active,
+.search-mini.is-pinned:focus {
+    border-color: var(--facet-ink);
+    background: var(--facet-ink);
+    color: #fff;
+}
+
+.search-facet--topic .search-mini.is-pinned:hover,
+.search-mini.is-pinned:active,
+.search-mini.is-pinned:focus {
+    border-color: #0f2440;
+    background: #f3d98f;
+    color: #0f2440;
+}
+
+/* The narrator's avatar: the scholar, not a letter. */
+.search-pill__avatar--narrator {
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    border: 1px solid var(--facet-line-strong);
+    background: #fff;
+    color: var(--facet-c);
+}
+
+.search-pill__avatar--narrator svg {
+    width: 1.35rem;
+    height: 1.35rem;
+}
+
+.search-pill.is-pinned .search-pill__avatar--narrator {
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}

@@ -583,7 +583,7 @@
                                 v-bind:disabled="narratorCapReached && !option.pinned"
                                 v-bind:title="narratorCapReached && !option.pinned ? tr('js.facets.narratorsCap', 'Up to 3 narrators') : option.title"
                                 v-on:click="toggleNarrator(option.id)">
-                            <span class="search-pill__avatar search-pill__avatar--initial" aria-hidden="true">{{ narratorInitial(option) }}</span>
+                            <span class="search-pill__avatar search-pill__avatar--narrator" aria-hidden="true"><svg><use href="#ico-narrator"></use></svg></span>
                             <span class="tag-filter-bar__pill-label"><bdi>{{ option.label }}</bdi></span>
                             <span class="search-facet__hint" v-if="option.hint"><bdi>{{ option.hint }}</bdi></span>
                             <span class="search-pill__count" v-if="option.count !== null">{{ num(option.count) }}</span>

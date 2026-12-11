@@ -6009,17 +6009,6 @@ function setupVue(query, page, sortFields) {
                 }
                 return localeHref('/narrator/' + option.id + (option.slug ? '/' + option.slug : ''));
             },
-            /** The letter on a narrator's avatar: the first of his Arabic name, past «ال». */
-            narratorInitial: function(option) {
-                if (!option || option.unnamed) {
-                    return '';
-                }
-                var ar = String(option.ar || '').trim().replace(/^ال/, '');
-                if (ar) {
-                    return ar.charAt(0);
-                }
-                return String(option.label || '').trim().charAt(0).toUpperCase();
-            },
             openFilterSheet: function() {
                 this.filterSheetOpen = true;
                 document.body.classList.add('search-sheet-open');
