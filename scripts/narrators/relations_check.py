@@ -788,7 +788,7 @@ def imams_out_of_the_lists(doc, by_id):
 IMAMATE_BEGAN = {f"i{n:02d}": (IMAM_DIED[n - 1] if n else 0) for n in range(13)}
 
 
-_NO_IMAM = "من لم يرو عن واحد من الائمه"
+_NO_IMAM = "من لم يرو عن واحد من"
 
 
 def imams_tusi_rules_out(doc):
