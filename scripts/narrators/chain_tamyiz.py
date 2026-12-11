@@ -111,6 +111,21 @@ TEXT_RULES = [
 ]
 
 
+# Spans a neighbour shows to be another man than the one linked, where that man has no page
+# here or cannot be told apart: (bare name, linked man, the man printed before it — "open:<compiler>"
+# for a chain opening that compiler's book — the man printed after it or None, why). Unlinked.
+CONTEXT_RULES = [
+    ("محمد بن مسلم", "n000907", {"n000699", "n010709"}, None,
+     "al-Kāfī's «علي بن محمد بن سعد عن محمد بن مسلم» is a later man who takes from al-Ḥasan b. "
+     "ʿAlī b. al-Nuʿmān and Ibn Ghazwān, not the companion of al-Bāqir (d. 150)"),
+    ("محمد بن الحسين", "n000923", {"open:n001052"}, {"n000515"},
+     "al-Kāfī's opening «محمد بن الحسين عن سهل بن زياد» is a misprint of «محمد بن الحسن», al-Kulaynī's "
+     "shaykh (al-Khoei); Ibn Abī al-Khaṭṭāb is Sahl's teacher, and al-Kulaynī did not hear him"),
+    ("محمد بن الحسن", "n001068", {"n001052"}, None,
+     "Ibn al-Walīd (d. 343) was al-Kulaynī's contemporary, never his shaykh"),
+]
+
+
 COMPILERS = {
     "Al-Kāfi": "n001052",
     "Al-Amālī": "n001075", "Al-Khiṣāl": "n001075", "Thawāb al-Aʿmāl wa ʿiqāb al-Aʿmāl": "n001075",
@@ -268,6 +283,22 @@ def _too_late(who, after, place_of, place_of_form):
                                                      or his - mine >= YOUNGER)
 
 
+def _too_early(who, before, place_of, place_of_form):
+    """The man who takes from him here usually stands YOUNGER or more links nearer the Imam:
+    al-ʿAṭṭār (5) cannot have taught ʿAlī b. al-Ḥakam or al-Faḍl b. Shādhān (3)."""
+    if not before or before.startswith("c:"):
+        return False
+    mine = place_of_form.get(who, place_of.get(who))
+    his = place_of.get(before)
+    return mine is not None and his is not None and mine - his >= YOUNGER
+
+
+#: How many chains must already give him this very place before they outweigh the order. A
+#: few misread chains vouch for themselves: five al-Kāfī chains print a later «محمد بن مسلم»
+#: under ʿAlī b. Muḥammad b. Saʿd, and all five were linked to the companion of al-Bāqir.
+TRUSTED = 10
+
+
 def profiles(all_chains):
     """Whom each listed man takes from and is taken from by, where the books name him in full."""
     took_from, taken_by = defaultdict(Counter), defaultdict(Counter)
@@ -302,10 +333,29 @@ def moves(all_chains):
                             "before": None, "after": None, "evidence": {"rule": rule[3]}})
                 continue
             name = _bare(span.get("t"))
+            before, after = _before(spans, i), _after(spans, i)
+            opening = f"open:{span.get('book_compiler')}" if i == 0 else None
+            context = next((r for r in CONTEXT_RULES if (r[0] == name or folded == r[0])
+                            and span.get("p") == r[1]
+                            and (before in r[2] or opening in r[2])
+                            and (r[3] is None or after in r[3])), None)
+            if context:
+                out.append({"narration": hid, "s": span["s"], "e": span["e"], "text": span.get("t"),
+                            "name": name or folded, "old": span["p"], "new": None, "before": before,
+                            "after": after, "evidence": {"rule": context[4]}})
+                continue
             men = NAMES.get(name)
             if not men or span.get("p") not in men:
                 continue
-            before, after = _before(spans, i), _after(spans, i)
+            # The order is read against printed men only. The first name is the compiler's own
+            # shaykh — al-ʿAṭṭār opening «محمد بن يحيى عن أحمد بن محمد بن أبي نصر» is al-ʿAṭṭār
+            # with a link dropped after him — and a compiler's shaykh's usual place is a poor
+            # guide (Ibn al-Mutawakkil heads al-Ṣadūq's chains, yet measures 2).
+            # A first name that does not open the compiler's chain is a suspended one (taʿlīq,
+            # «عنه عن علي بن الحكم»): a printed man, whose place is read like any other.
+            pupil_here = before if i >= 2 or (
+                i == 1 and spans[0].get("book_compiler") and not spans[0].get("compiler")) else None
+            ruling = i >= 1
             ruled = RULED.get((name, span.get("book_compiler"), after))
             if ruled:
                 if ruled == span["p"]:
@@ -324,14 +374,18 @@ def moves(all_chains):
                 # as his pupil — al-ʿAṭṭār after Aḥmad b. Muḥammad b. ʿĪsā, whom he hears from.
                 # Then the one man left who is seen in that place takes it, on thinner evidence.
                 left = [w for w in men if not _reversed(w, before, after, took_from, taken_by)
-                        and not _too_late(w, after, place_of, place_of_form)]
+                        and not _too_late(w, after, place_of, place_of_form)
+                        and not _too_early(w, pupil_here, place_of, place_of_form)]
                 # A man the evidence speaks for in this very place is not ruled out by it: the
                 # neighbour that would rule him out may itself be the misread name (al-ʿAṭṭār
                 # opening al-Kulaynī's chain, before an «أحمد بن محمد» linked to the wrong Aḥmad).
-                if score.get(span["p"]):
+                if score.get(span["p"], 0) >= TRUSTED:
                     left = list(men)
-                if span["p"] not in left and not left and _too_late(
-                        span["p"], after, place_of, place_of_form):
+                if not ruling:
+                    left = list(men)
+                if span["p"] not in left and not left and (
+                        _too_late(span["p"], after, place_of, place_of_form)
+                        or _too_early(span["p"], pupil_here, place_of, place_of_form)):
                     # the only man the name can be cannot have stood here
                     out.append({"narration": hid, "s": span["s"], "e": span["e"],
                                 "text": span.get("t"), "name": name, "old": span["p"],

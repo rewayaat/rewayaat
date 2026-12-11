@@ -66,3 +66,17 @@ def test_a_man_the_generations_rule_out_is_unlinked_when_no_one_else_is_decisive
                    span("طلحة بن زيد", talha, s=2), span("الصادق", imam, s=3)])
     planned, _ = tz.moves(full + [chain])
     assert [(m["narration"], m["old"], m["new"]) for m in planned] == [("q", attar, None)]
+
+
+def test_a_context_rule_unlinks_the_kafi_opening_misprint_and_spares_others():
+    import chain_tamyiz as tz
+    def chain(hid, first_compiler):
+        return (hid, [{"s": 0, "e": 5, "t": "مُحَمَّدُ بْنُ الْحُسَيْنِ", "p": "n000923",
+                       "book_compiler": "n001052", "compiler": first_compiler},
+                      {"s": 9, "e": 15, "t": "سَهْلِ بْنِ زِيَادٍ", "p": "n000515", "book_compiler": "n001052"}])
+    planned, _ = tz.moves([chain("k:1", "n001052")])
+    assert [(m["old"], m["new"]) for m in planned] == [("n000923", None)]
+    later = ("k:2", [{"s": 0, "e": 5, "t": "سَهْلُ بْنُ زِيَادٍ", "p": "n000515", "book_compiler": "n001052"},
+                     {"s": 9, "e": 15, "t": "مُحَمَّدِ بْنِ الْحُسَيْنِ", "p": "n000923", "book_compiler": "n001052"}])
+    planned, _ = tz.moves([later])
+    assert not [m for m in planned if m["old"] == "n000923"]
