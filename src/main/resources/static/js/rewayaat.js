@@ -447,7 +447,8 @@ function pinnedFirstByCount(left, right) {
 
 /**
  * Which of the three filter sections start open: all of them on a wide screen, none on a
- * phone, then whatever the reader last chose, and a section holding a pin always open.
+ * phone, then whatever the reader last chose, and on a wide screen a section holding a pin
+ * always open.
  */
 function initialFacetOpen(topicTags, facets) {
     var phone = typeof window !== 'undefined' && window.innerWidth <= 768;
@@ -464,9 +465,13 @@ function initialFacetOpen(topicTags, facets) {
     } catch (e) {
         // storage blocked or corrupt: the defaults stand
     }
-    if (topicTags.length) { open.topic = true; }
-    if (facets.books.length) { open.book = true; }
-    if (facets.narrators.length) { open.narrator = true; }
+    // On a phone the «Filtered by» chips already show every pin, and an opened section
+    // pushes the first result below the fold; there the sections stay as they were.
+    if (!phone) {
+        if (topicTags.length) { open.topic = true; }
+        if (facets.books.length) { open.book = true; }
+        if (facets.narrators.length) { open.narrator = true; }
+    }
     return open;
 }
 
@@ -4939,6 +4944,8 @@ function setupVue(query, page, sortFields) {
             facetOpen: initialFacetOpen(getInitialTopicTags(), getInitialFacetParams()),
             // A later page that came back empty while the total says more: stop asking.
             appendExhausted: false,
+            // The last search request failed: never shown as «no narrations match».
+            searchFailed: false,
             baseNarrationTotal: 0,
             searchResultOrdinalMap: {},
             visibleNarrationCount: INITIAL_VISIBLE_NARRATIONS,
@@ -5155,7 +5162,7 @@ function setupVue(query, page, sortFields) {
                     return t('js.facets.withInChain', 'Narrations with {0} in the chain')
                         .replace('{0}', this.activeNarrators.map(function(id) {
                             return this.narratorLabelFor(id);
-                        }, this).join(' ' + t('js.facets.and', 'and') + ' '))
+                        }, this).join(this.narratorJoiner))
                         + ' \u2014 ' + localeDigits(shown);
                 }
                 if (this.hasAnyPins) {
@@ -5163,12 +5170,18 @@ function setupVue(query, page, sortFields) {
                 }
                 return t('js.resultsFound', '{0} results found.').replace('{0}', localeDigits(shown));
             },
+            /** Between two names: «A and B»; in Arabic «و» joins the next name, «أ وب». */
+            narratorJoiner: function() {
+                var and = t('js.facets.and', 'and');
+                return this.arabicSite ? ' ' + and : ' ' + and + ' ';
+            },
             headingPlain: function() {
                 return this.headingText;
             },
             /** Zero results under a pin: an inline panel, not the «No results» dialog. */
             showNoneMatch: function() {
                 return !this.collectionMode && !this.narrationsLoading && this.hasAnyPins
+                    && !this.searchFailed
                     && this.allNarrations.length === 0 && (Number(this.totalHits) || 0) === 0;
             },
             /** One book pinned and no words: the book's own chapter pages are a better way in. */
@@ -6696,6 +6709,7 @@ function setupVue(query, page, sortFields) {
                     this.allNarrations = [];
                     this.topicTagFacets = {};
                     this.appendExhausted = false;
+                    this.searchFailed = false;
                     this.baseNarrationTotal = 0;
                     this.collectionTitle = '';
                     this.collectionMeta = null;
@@ -6706,6 +6720,7 @@ function setupVue(query, page, sortFields) {
                 }
                 var applyIncomingNarrations = function(respJSON) {
                     if (respJSON.error) {
+                        self.searchFailed = true;
                         self.dismissArabicSuggestion();
                         swal(t('js.oops', 'Oops...'),
                             self.collectionMode
@@ -6814,8 +6829,16 @@ function setupVue(query, page, sortFields) {
                         });
                     return;
                 }
+                // Every request is numbered and only the latest is heard: toggling pins quickly
+                // sends several, and an older answer arriving last would put back a list the
+                // reader has already filtered away.
+                var requestSeq = this._searchRequestSeq = (this._searchRequestSeq || 0) + 1;
+                var isCurrent = function() { return requestSeq === self._searchRequestSeq; };
                 var xhr = new XMLHttpRequest();
                 xhr.onload = function() {
+                    if (!isCurrent()) {
+                        return;
+                    }
                     if (xhr.readyState == XMLHttpRequest.DONE) {
                         var respJSON = {};
                         if (xhr.responseText) {
@@ -6829,12 +6852,19 @@ function setupVue(query, page, sortFields) {
                     }
                 }
                 xhr.onerror = function() {
+                    if (!isCurrent()) {
+                        return;
+                    }
+                    self.searchFailed = true;
                     self.dismissArabicSuggestion();
                     swal(t('js.oops', 'Oops...'),
                         t('js.searchFailed',
                           'Something went wrong while fetching your hadith, please try a different search.'));
                 };
                 xhr.onloadend = function() {
+                    if (!isCurrent()) {
+                        return;
+                    }
                     self.narrationsLoading = false;
                     self.searchAppendInFlight = false;
                     clearPendingSearchTermsIndicator();

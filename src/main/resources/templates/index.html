@@ -263,10 +263,10 @@
                         <div class="collection-hero__meta" v-if="resultsStatusText">{{ resultsStatusText }}</div>
                     </div>
                     <div class="results-heading-inline" v-else-if="totalHits || hasAnyPins">
-                        <h2 class="results-heading-title mb-0" v-if="headingParts.kind === 'narrators'">{{ headingParts.before }}<template v-for="(man, index) in headingNarrators()"><a class="results-heading-link" v-bind:key="man.id" v-bind:href="narratorPageHref(man)" v-bind:title="man.title"><bdi>{{ man.label }}</bdi></a><template v-if="index < headingNarrators().length - 1"> {{ tr('js.facets.and', 'and') }} </template></template>{{ headingParts.after }} <span class="results-heading-count">&mdash; <bdi>{{ headingParts.count }}</bdi></span></h2>
+                        <h2 class="results-heading-title mb-0" v-if="headingParts.kind === 'narrators'">{{ headingParts.before }}<template v-for="(man, index) in headingNarrators()"><a class="results-heading-link" v-bind:key="man.id" v-bind:href="narratorPageHref(man)" v-bind:title="man.title"><bdi>{{ man.label }}</bdi></a><template v-if="index < headingNarrators().length - 1">{{ narratorJoiner }}</template></template>{{ headingParts.after }} <span class="results-heading-count">&mdash; <bdi>{{ headingParts.count }}</bdi></span></h2>
                         <h2 class="results-heading-title mb-0" v-else>{{ resultsHeadingText }}</h2>
                         <div class="results-heading-meta" v-if="resultsStatusText">{{ resultsStatusText }}</div>
-                        <div class="dropdown export-inline-menu" v-if="filteredNarrationTotal > 0">
+                        <div class="dropdown export-inline-menu" v-if="filteredNarrationTotal > 0 && allNarrations.length > 0">
                             <button class="icon-action export-inline-trigger"
                                     type="button"
                                     data-bs-toggle="dropdown"
