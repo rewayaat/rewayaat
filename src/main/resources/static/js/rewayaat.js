@@ -5119,8 +5119,12 @@ function setupVue(query, page, sortFields) {
              * {names} in the chain» carries links, so it is a before and an after around
              * the names and not one string.
              */
+            /** A new list is on its way and the old one is gone: no count is true yet. */
+            resultsRefreshing: function() {
+                return !this.collectionMode && this.narrationsLoading && this.allNarrations.length === 0;
+            },
             headingParts: function() {
-                var count = localeDigits((Number(this.totalHits) || 0).toLocaleString(
+                var count = this.resultsRefreshing ? '\u2026' : localeDigits((Number(this.totalHits) || 0).toLocaleString(
                     window.I18N_LOCALE === 'ar' ? 'ar-EG' : undefined));
                 if (!this.collectionMode && !this.hasWords && this.activeNarrators.length > 0) {
                     var pattern = t('js.facets.withInChain', 'Narrations with {0} in the chain');
@@ -5139,6 +5143,10 @@ function setupVue(query, page, sortFields) {
             },
             /** The heading as plain text, for document.title and for the headings that are only text. */
             headingText: function() {
+                // Between a pin and its answer the old count would be wrong: say it is coming.
+                if (this.resultsRefreshing && this.hasWords) {
+                    return t('js.facets.searching', 'Searching\u2026');
+                }
                 if (this.collectionMode) {
                     if (this.activeTopicTags.length > 0) {
                         return t('js.showingSaved', 'Showing {0}/{1} saved hadith')
