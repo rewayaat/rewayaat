@@ -80,6 +80,13 @@ NAMES = {
                        "n001068": ["محمد بن الحسن بن احمد بن الوليد", "محمد بن الحسن بن الوليد"],
                        "n000925": ["محمد بن الحسن بن شمون"]},
     "سهل": {"n000515": ["سهل بن زياد"], "n000518": ["سهل بن احمد"]},
+    # Ibn Hāshim is al-Kulaynī's shaykh; mid-chain, «محمد بن سليمان عن علي بن إبراهيم عن عبد الله
+    # بن سنان», he is someone older.
+    "علي بن ابراهيم": {"n000706": ["علي بن ابراهيم بن هاشم"], "n010245": ["علي بن ابراهيم الجعفري"],
+                        "n000713": ["علي بن ابراهيم الهاشمي"]},
+    # al-Thaqafī heard al-Bāqir and al-Ṣādiq; «علي بن محمد بن سعد عن محمد بن مسلم عن إسحاق بن
+    # موسى» is a later man.
+    "محمد بن مسلم": {"n000907": ["محمد بن مسلم الثقفي", "محمد بن مسلم بن رباح"]},
 }
 
 # A bare name the rijāl books give to one man in one book's chains beside one neighbour, whatever
@@ -232,10 +239,19 @@ def places(all_chains):
     return median(by_man), median(by_form)
 
 
+#: A man does not take from someone who usually stands this many links further from the Imam
+#: than he does: al-Thaqafī, one link from al-Ṣādiq, «عن إسحاق بن موسى» three links out.
+YOUNGER = 2
+
+
 def _too_late(who, after, place_of, place_of_form):
-    """He usually stands GENERATIONS or more links above the man he takes from here."""
-    mine, his = place_of_form.get(who), place_of.get(after)
-    return mine is not None and his is not None and mine - his >= GENERATIONS
+    """He usually stands GENERATIONS or more links above the man he takes from here, or that
+    man usually stands YOUNGER or more links further out than he does. His own place is read
+    from the chains naming him in full, or where those are too few, from his linked spans."""
+    mine = place_of_form.get(who, place_of.get(who))
+    his = place_of.get(after)
+    return mine is not None and his is not None and (mine - his >= GENERATIONS
+                                                     or his - mine >= YOUNGER)
 
 
 def profiles(all_chains):
@@ -291,6 +307,14 @@ def moves(all_chains):
                 # opening al-Kulaynī's chain, before an «أحمد بن محمد» linked to the wrong Aḥmad).
                 if score.get(span["p"]):
                     left = list(men)
+                if span["p"] not in left and not left and _too_late(
+                        span["p"], after, place_of, place_of_form):
+                    # the only man the name can be cannot have stood here
+                    out.append({"narration": hid, "s": span["s"], "e": span["e"],
+                                "text": span.get("t"), "name": name, "old": span["p"],
+                                "new": None, "before": before, "after": after,
+                                "evidence": {"ruled out": span["p"], "left": []}})
+                    continue
                 if span["p"] not in left and left:
                     ranked = sorted(left, key=lambda who: -score[who])
                     best = ranked[0]
