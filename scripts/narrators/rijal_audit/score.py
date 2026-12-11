@@ -97,6 +97,11 @@ def check(ix, a, site):
             return n <= a["n"], f"{n} narrations (at most {a['n']})"
         if e == "at_least":
             return n >= a["n"], f"{n} narrations (at least {a['n']})"
+    if k == "one_row":
+        target = ix.where(a["other"])
+        own = [r.get("person_id") for r in ix.rows(a["page"], a["side"])
+               if r.get("person_id") and ix.where(r["person_id"]) == target]
+        return len(own) <= 1, f"{len(own)} rows: {own}"
     if k == "same_man":
         a1, a2 = a["pages"]
         return ix.where(a1) == ix.where(a2), f"{a1}->{ix.where(a1)}, {a2}->{ix.where(a2)}"
@@ -171,7 +176,13 @@ def main():
     keep = [] if args.freeze_keep else json.load(open(keep_path))
     ids.update(k["other"] for k in keep)
     ix = Index(args.es, args.index, ids)
-    # A moved page's target has to be fetched too.
+    # Every man the pages name, so a row under a retired id can be followed to the man it
+    # joined, and a moved page's target.
+    named = {r.get("person_id") for p in list(ix.docs) for side in SIDES
+             for r in ix.rows(p, side) if r.get("person_id")}
+    more = (named | {d["moved_to"] for d in ix.docs.values() if d and d.get("moved_to")}) - set(ix.docs)
+    if more:
+        ix.docs.update(fetch(args.es, args.index, more))
     more = {d["moved_to"] for d in ix.docs.values() if d and d.get("moved_to")} - set(ix.docs)
     if more:
         ix.docs.update(fetch(args.es, args.index, more))

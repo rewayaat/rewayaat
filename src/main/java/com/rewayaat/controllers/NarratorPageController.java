@@ -762,6 +762,11 @@ public class NarratorPageController {
                 List<Object> booksAr = new ArrayList<>(asList(kept.get("books_ar")));
                 asList(row.get("books_ar")).stream().filter(b -> !booksAr.contains(b)).forEach(booksAr::add);
                 kept.put("books_ar", booksAr);
+                // A chain row the dates doubt keeps its mark when a book's row for the same man
+                // absorbs it: the printed chain is still what puts the two side by side.
+                if (Boolean.TRUE.equals(row.get("date_doubt"))) {
+                    kept.put("date_doubt", true);
+                }
                 if (kept.get("narrations") == null && row.get("narrations") != null) {
                     kept.put("narrations", row.get("narrations"));
                     kept.put("narration_ids", row.get("narration_ids"));

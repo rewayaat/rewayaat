@@ -712,14 +712,207 @@ def imams_after_his_death(doc):
     doc["imams_from"] = kept
 
 
+# --- the rijāl audit of the top fifty, 2026-12-10 ----------------------------------------
+
+#: Between two men whose death years are both known, a gap past this with no chain holding
+#: them side by side is a ṭarīq, not a hearing: al-Ṣadūq (d. 381) and al-Najāshī (d. 450)
+#: stood among al-Ṣaffār's (d. 290) pupils because Jāmiʿ al-Ruwāt lists the men of the
+#: routes by which his books came down. A man heard as a boy may outlive his teacher by
+#: seventy-five years (Ibn Shammūn); eighty-five is past that.
+UNCHAINED_YEARS_APART = 85
+
+
+def remap_retired(doc, moved):
+    """A row pointing at a page that was merged away points at the man it joined. 199 rows
+    did not: al-Nawfalī listed al-Sakūnī twice, once by his id and once by a retired one."""
+    for field in SIDES:
+        rows = doc.get(field) or []
+        changed = False
+        for row in rows:
+            pid = row.get("person_id")
+            seen = set()
+            while pid in moved and pid not in seen:
+                seen.add(pid)
+                pid = moved[pid]
+            if pid != row.get("person_id"):
+                row["person_id"] = pid
+                row.pop("slug", None)
+                changed = True
+                STATS["rows naming a retired page, pointed at the man it joined"] += 1
+        if changed:
+            doc[field] = _fold(rows)
+
+
+def _order(beside, pid):
+    """(chains printing him ahead of pid, chains printing pid ahead of him), in one line."""
+    return (((beside or {}).get("ahead_of") or {}).get(pid, 0),
+            ((beside or {}).get("behind") or {}).get(pid, 0))
+
+
+def _sides_say(beside, pid):
+    """'from' when the chains make pid his teacher, 'to' when his pupil, None when they do not
+    settle it: side by side first, then the order the lines print them in."""
+    after = ((beside or {}).get("after") or {}).get(pid, 0)
+    before = ((beside or {}).get("before") or {}).get(pid, 0)
+    later, earlier = _order(beside, pid)
+    t = after + later      # pid after him in the line: his teacher
+    p = before + earlier   # pid before him: his pupil
+    # One line is not enough: a single misread name in it («محمد بن جعفر» read as Ibn Baṭṭa)
+    # turns a pair round, and the indexes are right about direction 96 times in 100.
+    if t >= 2 and not p:
+        return "from", t
+    if p >= 2 and not t:
+        return "to", p
+    if t >= OVERRULE and t >= 5 * p:
+        return "from", t
+    if p >= OVERRULE and p >= 5 * t:
+        return "to", p
+    return None, 0
+
+
+def one_side_only(doc, beside):
+    """A man on both his lists stays on the side the chains put him. Ibn Abī ʿUmayr's page
+    had Aḥmad b. Muḥammad b. ʿĪsā as teacher and pupil: the lines print Aḥmad ahead of him
+    143 times and behind him never. A book's own row is overruled only by three chains or
+    more, five to one."""
+    ids = {side: {r.get("person_id") for f, s_ in SIDES.items() if s_ == side
+                  for r in doc.get(f) or [] if r.get("person_id")} for side in ("from", "to")}
+    for pid in ids["from"] & ids["to"]:
+        side, weight = _sides_say(beside, pid)
+        if not side:
+            continue
+        wrong = "to" if side == "from" else "from"
+        for field, s_ in SIDES.items():
+            if s_ != wrong:
+                continue
+            rows = doc.get(field) or []
+            kept = [r for r in rows if r.get("person_id") != pid
+                    or (r.get("stated") and weight < OVERRULE)]
+            if len(kept) != len(rows):
+                STATS["a man on both lists, kept only where the chains put him"] += len(rows) - len(kept)
+            doc[field] = kept
+
+
+def turn_by_order(doc, beside):
+    """An index row the lines contradict, and none supports, turns round: Ibn Muskān's index
+    gives ʿAbd al-Karīm as his teacher, and every line holding both prints ʿAbd al-Karīm
+    ahead of him. A book's own words are not turned, only an index's summary of them."""
+    moves = {field: [] for field in SIDES}
+    for field, side in SIDES.items():
+        kept = []
+        for row in doc.get(field) or []:
+            pid = row.get("person_id")
+            if not pid or row.get("stated") or field.startswith("narrated"):
+                kept.append(row)
+                continue
+            said, _ = _sides_say(beside, pid)
+            if said and said != side:
+                moves[OTHER[field]].append(row)
+                STATS["index rows the order of the chains turns round"] += 1
+                continue
+            kept.append(row)
+        doc[field] = kept
+    for field, rows in moves.items():
+        if rows:
+            doc[field] = _fold(list(doc.get(field) or []) + rows)
+
+
+def flag_dates(doc, by_id, beside):
+    """A row the chains hold side by side that the two men's death years rule out keeps its
+    place, marked: the printed chain is evidence and the reader should see it, but a link has
+    likely dropped between them (decided 2026-12-11). A row no chain holds, between two men
+    dead more than UNCHAINED_YEARS_APART apart, is a route's man, and loses its link."""
+    held = (beside or {}).get("beside") or {}
+    for field, side in SIDES.items():
+        kept = []
+        for row in doc.get(field) or []:
+            man = by_id.get(row.get("person_id"))
+            if not man:
+                kept.append(row)
+                continue
+            teacher, pupil = (man, doc) if side == "from" else (doc, man)
+            t_died = (teacher.get("life") or {}).get("died")
+            p_died = (pupil.get("life") or {}).get("died")
+            if not (t_died and p_died):
+                kept.append(row)
+                continue
+            gap = p_died - t_died
+            if row.get("narration_ids") or held.get(man["person_id"], 0):
+                if gap > MOST_YEARS_APART or gap < -MOST_YEARS_APART:
+                    row["date_doubt"] = True
+                    STATS["chained rows the death years rule out, kept and marked"] += 1
+            elif gap > UNCHAINED_YEARS_APART or gap < -MOST_YEARS_APART:
+                if field.startswith("narrated"):
+                    _unlink(row)
+                    STATS["book rows no chain holds, a route's man by the dates, unlinked"] += 1
+                else:
+                    STATS["index rows no chain holds, a route's man by the dates, dropped"] += 1
+                    continue
+            kept.append(row)
+        doc[field] = kept
+
+
+#: How many of a compiler's chains must open with a man before he is taken for a shaykh.
+#: Al-Kāfī suspends a chain from the one before (taʿlīq) constantly and prints no «حدثنا»
+#: to tell the two apart, so ʿUthmān b. ʿĪsā, Ḥanān b. Sudayr and Yūnus open a few of its
+#: chains each; al-Kulaynī's shaykhs open hundreds (ʿAlī b. Ibrāhīm 3,909, al-ʿAṭṭār 3,423,
+#: Ḥumayd b. Ziyād 271). Al-Ṣadūq, Ibn Qūlawayh and al-Ṭūsī open every chain with «حدثنا»
+#: or «أخبرنا», so two will do.
+LEAST_OPENINGS = {"n001052": 20, "n067140": 3}
+
+
+def compiler_rows(documents, neighbours, by_id):
+    """The compiler as his shaykhs' pupil, and his shaykhs as his teachers. A compiler is never
+    printed in his own chains, so no index lists al-Kulaynī under ʿAlī b. Ibrāhīm, and his own
+    page had none of the men he heard al-Kāfī from. isnad_neighbours reads them from the man
+    each of his chains opens with. A shaykh the dates rule out is a suspended chain (taʿlīq)
+    the ʿidda test missed — Ibn Abī ʿUmayr (d. 217) opens 42 of al-Kāfī's chains bare — and is
+    left off."""
+    for shaykh_id, table in neighbours.items():
+        heard = table.get("compiled_by") or {}
+        shaykh = by_id.get(shaykh_id)
+        if not heard or not shaykh or shaykh.get("moved_to"):
+            continue
+        for compiler_id, ids in heard.items():
+            compiler = by_id.get(compiler_id)
+            if not compiler:
+                continue
+            if len(ids) < LEAST_OPENINGS.get(compiler_id, 2):
+                STATS["a compiler's chains opening with a man too seldom to be his shaykh, left off"] += 1
+                continue
+            t_died = (shaykh.get("life") or {}).get("died")
+            c_died = (compiler.get("life") or {}).get("died")
+            if cannot_have_heard(shaykh, compiler) or (
+                    t_died and c_died and c_died - t_died > UNCHAINED_YEARS_APART):
+                STATS["a compiler's chains opening with a man he could not have heard, left off"] += 1
+                continue
+            for page, other, field in ((shaykh, compiler, "chain_to"),
+                                       (compiler, shaykh, "chain_from")):
+                rows = list(page.get(field) or [])
+                rows.append({
+                    "name": other.get("display_en"), "name_ar": other.get("display_ar"),
+                    "display_en": other.get("display_en"), "display_ar": other.get("display_ar"),
+                    "person_id": other["person_id"], "slug": other.get("slug"),
+                    "books": [], "books_ar": [], "narrations": len(ids),
+                    "narration_ids": list(ids), "kind": "chain", "stated": False,
+                    "unsaid": False, "compiler": True,
+                })
+                page[field] = _fold(rows)
+            STATS["a compiler heard from his shaykh, added to both pages"] += 1
+
+
 def run(documents, neighbours):
     """All three passes over every page. `neighbours` is isnad_neighbours.build's table."""
     by_id = {d["person_id"]: d for d in documents if d.get("person_id")}
+    moved = {d["person_id"]: d["moved_to"] for d in documents
+             if d.get("person_id") and d.get("moved_to")}
     bearers = bearers_by_word(documents)
+    compiler_rows(documents, neighbours, by_id)
     for doc in documents:
-        if (doc.get("kind") or "") == "imam":
+        if (doc.get("kind") or "") == "imam" or doc.get("moved_to"):
             continue
         beside = neighbours.get(doc.get("person_id"))
+        remap_retired(doc, moved)
         drop_non_names(doc)
         place_short_names(doc, beside, by_id, bearers)
         place_the_only_bearer(doc, by_id, bearers)
@@ -728,6 +921,9 @@ def run(documents, neighbours):
         imams_out_of_the_lists(doc, by_id)
         check_dates(doc, by_id, beside)
         one_way(doc, beside)
+        turn_by_order(doc, beside)
+        one_side_only(doc, beside)
+        flag_dates(doc, by_id, beside)
         weigh_index_rows(doc, beside)
         imams_after_his_death(doc)
         doc["chain_only_count"] = len(doc.get("chain_from") or []) + len(doc.get("chain_to") or [])

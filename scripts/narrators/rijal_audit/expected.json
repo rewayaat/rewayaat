@@ -732,13 +732,11 @@
  },
  {
   "key": "n029388_0",
-  "kind": "row",
+  "kind": "one_row",
   "page": "n029388",
   "side": "from",
-  "other": "n036590",
-  "expect": "absent",
-  "flag_ok": false,
-  "note": "retired id, moved_to n000063"
+  "other": "n000063",
+  "note": "al-Sakūnī listed twice, once under a retired id (n036590)"
  },
  {
   "key": "n029388_0",

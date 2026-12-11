@@ -41,6 +41,7 @@ import relation_evidence  # noqa: E402
 import relations_join  # noqa: E402
 import isnad_neighbours  # noqa: E402
 import relations_check  # noqa: E402
+import madhhab  # noqa: E402
 import distinct_names  # noqa: E402
 from narrator_schema import (imam_generations, is_reasoned, normalize_arabic,  # noqa: E402
                              normalize_english, says_no_imam)
@@ -3613,6 +3614,12 @@ def main():
     # of every printed form and fifty Latin spellings.
     review_path = os.path.join(REPO, "scripts/data/narrators/narrator_alias_review.json")
     reviewed = json.load(open(review_path))["narrators"] if os.path.exists(review_path) else {}
+    # The madhhab each man's own entries give him, with the words that say it (madhhab.py).
+    for doc in documents:
+        doc["madhhab"] = madhhab.read(doc.get("entries"))
+        doc["sect_flags"] = [m["sect"] for m in doc["madhhab"]]
+        if doc["madhhab"]:
+            counts["men whose entries give a madhhab, quoted"] += 1
     for doc in documents:
         doc["also_named"] = distinct_names.distinct(
             doc.get("names_ar") or [], doc.get("display_ar"), reviewed.get(doc.get("person_id")),
