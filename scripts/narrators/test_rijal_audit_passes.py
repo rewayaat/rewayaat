@@ -91,3 +91,34 @@ def test_a_bare_book_name_goes_to_the_man_the_chains_put_beside_him_and_joins_hi
     rows = doc["narrated_to"]
     assert [r["person_id"] for r in rows] == [walid]
     assert rows[0]["books"] == ["Al-Fihrist", "Rijāl al-Najāshī"] and rows[0]["narration_ids"] == ["h1"]
+
+
+def test_a_later_author_on_a_companions_page_goes():
+    import relations_check as rc
+    doc = {"person_id": "p", "life": {"imams": ["al-Ṣādiq"]},
+           "narrated_to": [{"name_ar": "الشيخ أبو عبد الله المفيد"}, {"name_ar": "صفوان", "person_id": "s"}]}
+    rc.drop_later_authorities(doc)
+    assert [r.get("person_id") for r in doc["narrated_to"]] == ["s"]
+
+
+def test_his_son_is_read_off_the_pages_own_name():
+    import relations_check as rc
+    son = {"person_id": "n000205", "display_ar": "أحمد بن محمد بن خالد البرقي", "names_ar": []}
+    father = {"person_id": "n000924", "display_ar": "محمد بن خالد بن عبد الرحمن",
+              "chain_to": [{"name_ar": "أحمد ابنه"}]}
+    bearers = rc.full_name_bearers([son, father])
+    rc.name_his_son(father, bearers, {"n000205": son})
+    assert father["chain_to"][0]["person_id"] == "n000205"
+
+
+def test_an_unlinked_kunya_two_men_bear_goes_to_the_one_beside_him():
+    import relations_check as rc
+    idris = {"person_id": "n000250", "display_ar": "أحمد بن إدريس", "names_ar": ["أبو علي الأشعري"]}
+    ashari = {"person_id": "n035674", "display_ar": "محمد بن عيسى بن عبد الله الأشعري",
+              "names_ar": ["أبو علي الأشعري"]}
+    doc = {"person_id": "n001697", "display_ar": "محمد بن عبد الجبار",
+           "chain_to": [{"name_ar": "أبي علي الأشعري"}]}
+    bearers = rc.full_name_bearers([idris, ashari, doc])
+    rc.name_rows_by_chains(doc, {"beside": {"n000250": 300}}, {"n000250": idris, "n035674": ashari},
+                           bearers)
+    assert doc["chain_to"][0]["person_id"] == "n000250"

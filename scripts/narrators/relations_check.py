@@ -27,7 +27,7 @@ the other men's pages, the served chains, or both.
 Nothing here touches the fourteen; their rows are settled elsewhere.
 """
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 
 from narrator_schema import normalize_arabic
 
@@ -867,7 +867,77 @@ def flag_dates(doc, by_id, beside):
 LEAST_BESIDE, BESIDE_RATIO = 3, 3
 
 
-def name_rows_by_chains(doc, beside, by_id):
+# The authors whose books carry the entries, and later scholars they quote: on the page of a
+# companion of the Imams, a row naming one of them is the book's own route to the text or a
+# citation («أخبرنا به الشيخ أبو عبد الله المفيد»), never a pupil. Folded, with death years.
+AUTHORITIES = {"النجاشي": 450, "الشيخ ابو عبد الله المفيد": 413, "ابو عبد الله المفيد": 413,
+               "الشيخ المفيد": 413, "المفيد": 413, "الطوسي": 460, "الشيخ الطوسي": 460,
+               "ابن الغضائري": 411, "العلامه": 726, "العلامه الحلي": 726, "ابن داود": 707,
+               "علي بن عيسي الاربلي": 692, "الاربلي": 692, "ابن شهراشوب": 588}
+
+
+def _kunya_fold(name):
+    folded = normalize_arabic(name or "").strip()
+    for old in ("ابي ", "ابا "):
+        if folded.startswith(old):
+            folded = "ابو " + folded[len(old):]
+    return folded
+
+
+def drop_later_authorities(doc):
+    if not (doc.get("life") or {}).get("imams"):
+        return
+    for field in SIDES:
+        rows = doc.get(field) or []
+        kept = [r for r in rows if r.get("person_id")
+                or normalize_arabic(r.get("name_ar") or r.get("name") or "").strip() not in AUTHORITIES]
+        STATS["a later author's route on a companion's page, dropped"] += len(rows) - len(kept)
+        doc[field] = kept
+
+
+_HIS_SON = re.compile(r"^(\S+(?: \S+)?) ابنه$")
+
+
+def name_his_son(doc, bearers_full, by_id):
+    """«أحمد ابنه» on Muḥammad b. Khālid al-Barqī's page is «أحمد بن محمد بن خالد»: read off
+    the page's own name, where exactly one page bears it."""
+    own = normalize_arabic(doc.get("display_ar") or "").split()
+    if len(own) < 3 or own[1] != "بن":
+        return
+    for field in SIDES:
+        rows = doc.get(field) or []
+        changed = False
+        for row in rows:
+            match = None if row.get("person_id") else _HIS_SON.match(
+                normalize_arabic(row.get("name_ar") or row.get("name") or "").strip())
+            if not match:
+                continue
+            key = f"{match.group(1)} بن {own[0]} بن {own[2]}"
+            found = {pid for name, pids in bearers_full.items()
+                     if name == key or name.startswith(key + " ") for pid in pids}
+            if len(found) == 1 and by_id.get(next(iter(found))):
+                man = by_id[next(iter(found))]
+                row.update({"person_id": man["person_id"], "slug": man.get("slug"),
+                            "display_ar": man.get("display_ar"), "display_en": man.get("display_en")})
+                STATS["«X ابنه» read off the page's own name"] += 1
+                changed = True
+        if changed:
+            doc[field] = _join_same_man(rows)
+
+
+def full_name_bearers(documents):
+    """Every folded name a live page bears, kunyas in one case, to the pages bearing it."""
+    out = defaultdict(set)
+    for doc in documents:
+        if doc.get("moved_to") or not doc.get("person_id"):
+            continue
+        for name in [doc.get("display_ar")] + list(doc.get("names_ar") or []):
+            if name:
+                out[_kunya_fold(name)].add(doc["person_id"])
+    return out
+
+
+def name_rows_by_chains(doc, beside, by_id, bearers_full=None):
     """A book's «حماد» or «محمد بن الحسن» under a man, given to the one of that name who stands
     beside him in the chains. Saʿd b. ʿAbd Allāh's pupil «محمد بن الحسن» in the Fihrist was
     al-Ṣaffār, his contemporary; Ibn al-Walīd stands before Saʿd in the chains, al-Ṣaffār never.
@@ -883,6 +953,11 @@ def name_rows_by_chains(doc, beside, by_id):
                 continue
             name = chain_tamyiz._bare(row.get("name_ar") or row.get("name") or "")
             men = chain_tamyiz.NAMES.get(name) if name else None
+            if not men and not row.get("person_id") and bearers_full:
+                # an unlinked name more than one page bears: «أبي علي الأشعري», the kunya of
+                # Aḥmad b. Idrīs and of Muḥammad b. ʿĪsā al-Ashʿarī
+                bearers = bearers_full.get(_kunya_fold(row.get("name_ar") or row.get("name") or ""))
+                men = bearers if bearers and 1 < len(bearers) <= 8 else None
             if not men or (row.get("person_id") and row["person_id"] not in men):
                 continue
             score = {m: counts.get(m, 0) for m in men}
@@ -1018,6 +1093,7 @@ def run(documents, neighbours):
     moved = {d["person_id"]: d["moved_to"] for d in documents
              if d.get("person_id") and d.get("moved_to")}
     bearers = bearers_by_word(documents)
+    bearers_full = full_name_bearers(documents)
     compiler_rows(documents, neighbours, by_id)
     for doc in documents:
         if (doc.get("kind") or "") == "imam" or doc.get("moved_to"):
@@ -1027,7 +1103,9 @@ def run(documents, neighbours):
         drop_non_names(doc)
         place_short_names(doc, beside, by_id, bearers)
         place_the_only_bearer(doc, by_id, bearers)
-        name_rows_by_chains(doc, beside, by_id)
+        drop_later_authorities(doc)
+        name_his_son(doc, bearers_full, by_id)
+        name_rows_by_chains(doc, beside, by_id, bearers_full)
         fold_misspellings(doc)
         fold_unsaid(doc, beside)
         imams_out_of_the_lists(doc, by_id)
