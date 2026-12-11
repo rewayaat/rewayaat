@@ -300,6 +300,18 @@ a.hub-stat:focus-visible {
     color: var(--primary);
 }
 
+/* The pointer a namesake's page shows instead of a borrowed count. */
+.corpus-band__elsewhere {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.corpus-band__elsewhere a {
+    color: var(--primary);
+    font-weight: 500;
+}
+
 .corpus-band__note {
     margin: 0.5rem 0 0;
     font-size: 0.72rem;

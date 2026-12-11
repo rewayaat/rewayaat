@@ -96,6 +96,24 @@ public class NarratorController {
                 }
             }
         }
+        // Both men's rows, not only the first's. A pair is stored on the page of the man who
+        // lists the other, so asking from the other side found nothing: Muḥammad b. ʿAbd
+        // al-Jabbār's page showed his chief student Aḥmad b. Idrīs with no narrations, while
+        // the same pair asked from Aḥmad's side gave 510.
+        Map<String, Object> partner = narratorService.getNarrator(other);
+        if (partner != null) {
+            for (String field : RELATION_FIELDS) {
+                if (!(partner.get(field) instanceof List<?> rows)) {
+                    continue;
+                }
+                for (Object row : rows) {
+                    if (row instanceof Map<?, ?> map && id.equals(map.get("person_id"))
+                            && map.get("narration_ids") instanceof List<?> held) {
+                        held.forEach(h -> ids.add(String.valueOf(h)));
+                    }
+                }
+            }
+        }
         List<String> all = new ArrayList<>(ids);
         int from = Math.min(Math.max(page - 1, 0) * PAIR_PAGE, all.size());
         List<String> slice = all.subList(from, Math.min(from + PAIR_PAGE, all.size()));

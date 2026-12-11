@@ -251,6 +251,17 @@
                th:text="${@counts.of(chainMen, 'narrator.reach.chainMen')}">
                 261 men stand with him in the chains →</a>
         </div>
+        <!-- A man no chain here is linked to: the narrations that print his name belong, by
+             the resolver's own reading, to the men below. Pointing there is the mushtarak
+             note of the rijāl books; counting them here was lending him their record. -->
+        <p class="corpus-band__elsewhere" th:if="${!#lists.isEmpty(nameLinkedTo)}">
+            <span th:text="#{narrator.corpus.linkedTo}">The narrations under this name here are linked to</span>
+            <th:block th:each="man, it : ${nameLinkedTo}">
+                <a th:href="${man.url}" th:text="${man.name}">Muhammad ibn Abi Umayr</a>
+                <span th:text="'(' + ${@localeDigits.grouped(man.chains)} + ')'">(2,912)</span><span
+                      th:unless="${it.last}">·</span>
+            </th:block>
+        </p>
         <p class="corpus-band__note" th:text="#{narrator.corpus.note}">
             Counted from the narrations and chains this database holds.</p>
     </section>

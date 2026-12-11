@@ -149,6 +149,14 @@ public class NarratorService {
             .expireAfterWrite(Duration.ofHours(6))
             .build();
 
+    // The pointer a namesake's page shows reads a few hundred narrations; 12,000 pages can
+    // ask for it, and a crawler sweeping them must not run that read each time. Small
+    // entries: a man id and a count, at most three per page.
+    private final Cache<String, List<Map<String, Object>>> linkedCache = Caffeine.newBuilder()
+            .maximumSize(20000)
+            .expireAfterWrite(Duration.ofHours(6))
+            .build();
+
     /** One narrator by his permanent id, or null where the index does not hold him. */
     public Map<String, Object> getNarrator(String personId) {
         if (!enabled || personId == null || personId.trim().isEmpty()) {
@@ -701,6 +709,98 @@ public class NarratorService {
      * any three-word name that had strayed onto his record. One man holding the name is
      * what makes it his; length never was.
      */
+    /** How many narrations printing a name are read to find whom the name is linked to. */
+    static final int LINKED_SAMPLE = 300;
+
+    /**
+     * Whom the chains link his name to, when they link it to someone else.
+     *
+     * <p>A page the chain index never reaches used to count every narration whose text
+     * printed his name, and list them as his. For a namesake of a famous man that is the
+     * famous man's record: al-Khoei's Companion «محمد بن أبي عمير», a Syrian of the Prophet's
+     * day, showed 464 of Ibn Abī ʿUmayr's narrations, and al-Bāqir's companion «سهل بن زياد»
+     * showed 1,500 of al-Ādamī's. The resolver has already decided who those chains mean,
+     * so this reads its decision: the spans of {@code chain_links} whose text is one of his
+     * name forms, counted by the man each points at. It sends the reader to the man who
+     * carries the name here, and never puts another man's narrations on this page.
+     *
+     * @return the men the name is linked to, most first: {@code person_id} and the number of
+     *         sampled narrations that link the name to him. Empty when none is.
+     */
+    public List<Map<String, Object>> nameLinkedTo(List<String> nameForms, String selfId) {
+        String key = selfId + "|" + String.join("|", nameForms == null ? List.of() : nameForms);
+        List<Map<String, Object>> cached = linkedCache.getIfPresent(key);
+        if (cached != null) {
+            return cached;
+        }
+        List<Map<String, Object>> found = readLinkedTo(nameForms, selfId);
+        linkedCache.put(key, found);
+        return found;
+    }
+
+    private List<Map<String, Object>> readLinkedTo(List<String> nameForms, String selfId) {
+        List<String> forms = distinctive(nameForms);
+        if (forms.isEmpty()) {
+            return List.of();
+        }
+        java.util.Set<String> folded = new java.util.HashSet<>();
+        for (String form : forms) {
+            folded.add(com.rewayaat.core.SimilarHadithRanking.normalizeArabic(form));
+        }
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        try (ESClientProvider provider = new ESClientProvider()) {
+            SearchResponse<Map> response = provider.client().search(s -> s
+                    .index(ESClientProvider.INDEX)
+                    .size(LINKED_SAMPLE)
+                    .source(src -> src.filter(f -> f.includes("chain_links")))
+                    .query(q -> q.bool(b -> {
+                        for (String form : forms) {
+                            b.should(sh -> sh.matchPhrase(m -> m.field("arabic").query(form)));
+                        }
+                        return b.minimumShouldMatch("1");
+                    })), Map.class);
+            for (Hit<Map> hit : response.hits().hits()) {
+                Object links = hit.source() == null ? null : hit.source().get("chain_links");
+                if (!(links instanceof List<?> spans)) {
+                    continue;
+                }
+                java.util.Set<String> inThis = new java.util.HashSet<>();
+                for (Object span : spans) {
+                    if (!(span instanceof Map<?, ?> link) || link.get("p") == null) {
+                        continue;
+                    }
+                    String person = String.valueOf(link.get("p"));
+                    if (person.equals(selfId) || !namesHim(link.get("t"), folded)) {
+                        continue;
+                    }
+                    inThis.add(person);
+                }
+                inThis.forEach(person -> counts.merge(person, 1, Integer::sum));
+            }
+        } catch (Exception e) {
+            LOGGER.warn("Could not read whom {} is linked to: {}", nameForms, e.getMessage());
+            return List.of();
+        }
+        List<Map<String, Object>> out = new ArrayList<>();
+        counts.entrySet().stream()
+                .sorted((a, b) -> b.getValue() - a.getValue())
+                .limit(3)
+                .forEach(e -> out.add(Map.of("person_id", e.getKey(), "count", e.getValue())));
+        return out;
+    }
+
+    /** A span's text is one of his name forms, read with or without a leading «و». */
+    static boolean namesHim(Object spanText, java.util.Set<String> foldedForms) {
+        if (spanText == null) {
+            return false;
+        }
+        String text = com.rewayaat.core.SimilarHadithRanking.normalizeArabic(String.valueOf(spanText)).trim();
+        if (foldedForms.contains(text)) {
+            return true;
+        }
+        return text.startsWith("و") && foldedForms.contains(text.substring(1));
+    }
+
     private List<String> distinctive(List<String> nameForms) {
         List<String> forms = new ArrayList<>();
         for (String form : nameForms == null ? List.<String>of() : nameForms) {

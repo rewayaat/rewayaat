@@ -419,7 +419,15 @@ public class NarratorPageController {
         // what the sender saw.
         boolean cardLayout = !"index".equals(layout);
         int perPage = cardLayout ? PER_PAGE : COMPACT_PER_PAGE;
-        Map<String, Object> naming = "narrations".equals(view)
+        // A man the chain index never reaches gets no narrations by his name forms any more.
+        // Those were his namesake's: the Companion «محمد بن أبي عمير» listed 464 of Ibn Abī
+        // ʿUmayr's, and the reader took them for his. The chains already say whom the name
+        // means, so the page says that instead and sends the reader there. The Imams keep
+        // the name search: they are reached by title, not by a resolved span.
+        boolean borrowed = chainsThrough == 0 && !"imam".equals(narrator.get("kind"));
+        model.addAttribute("nameLinkedTo", borrowed ? linkedTo(names, id, locale) : List.of());
+        Map<String, Object> naming = borrowed ? Map.of("total", 0L)
+                : "narrations".equals(view)
                 // The chain index when it knows him — exact, complete, and the same figure
                 // his seal draws — and his name forms only when it does not.
                 ? narratorService.narrationsNaming(names, chainsThrough > 0 ? id : null,
@@ -536,6 +544,29 @@ public class NarratorPageController {
         return org.springframework.web.util.HtmlUtils.htmlUnescape(html.replaceAll("<[^>]*>", " "))
                 .replace('\u00a0', ' ')
                 .replaceAll("\\s+", " ").trim();
+    }
+
+    /**
+     * The men his name is linked to in the chains here, each with his own page and the
+     * number of chains he stands in, for the line that replaces a borrowed count.
+     */
+    private List<Map<String, Object>> linkedTo(List<String> names, String id, PageLocale locale) {
+        List<Map<String, Object>> out = new ArrayList<>();
+        for (Map<String, Object> hit : narratorService.nameLinkedTo(names, id)) {
+            String other = String.valueOf(hit.get("person_id"));
+            Map<String, Object> man = narratorService.getNarrator(other);
+            if (man == null) {
+                continue;
+            }
+            String slug = text(man.get("slug"));
+            Map<String, Object> row = new LinkedHashMap<>();
+            String name = text(man.get(locale.isArabic() ? "display_ar" : "display_en"));
+            row.put("name", name.isEmpty() ? text(man.get("display_ar")) : name);
+            row.put("url", locale.prefix() + "/narrator/" + other + (slug.isEmpty() ? "" : "/" + slug));
+            row.put("chains", prominent.chainsOf(other));
+            out.add(row);
+        }
+        return out;
     }
 
     /** The narrations tab's count, and where those narrations sit, for the counters. */
