@@ -18558,3 +18558,300 @@ button.chains__open[aria-expanded="true"] {
         display: none;
     }
 }
+
+/* ── Search filters, third pass: tiles with a preview, drawn icons, more contrast ── */
+
+.search-facet--topic {
+    --facet-ink: #0f2440;
+    --facet-tint-strong: #efe3c2;
+    --facet-line-strong: rgba(30, 58, 95, 0.45);
+}
+
+.search-facet--book {
+    --facet-ink: #5a1420;
+    --facet-tint-strong: #f4dfe1;
+    --facet-line-strong: rgba(138, 31, 45, 0.45);
+}
+
+.search-facet--narrator {
+    --facet-ink: #084443;
+    --facet-tint-strong: #d9eeec;
+    --facet-line-strong: rgba(15, 103, 102, 0.45);
+}
+
+/* The tile is the head: its toggle on top, the preview under it. */
+.search-filters .search-facet__head {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--facet-line);
+    border-inline-start: 4px solid var(--facet-c);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(16, 35, 63, 0.06);
+    overflow: hidden;
+}
+
+.search-filters .search-facet.is-open .search-facet__head {
+    border-color: var(--facet-c);
+    background: var(--facet-tint);
+    box-shadow: 0 4px 14px rgba(16, 35, 63, 0.12);
+}
+
+.search-filters .search-facet__toggle,
+.search-filters .search-facet.is-open .search-facet__toggle {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.search-filters .search-facet__toggle:hover {
+    background: var(--facet-tint);
+    box-shadow: none;
+}
+
+.search-facet__icon svg {
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.search-facet__title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.search-facet__available {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.search-facet__preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0 0.75rem 0.7rem;
+}
+
+.search-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    max-width: 100%;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--facet-line-strong);
+    border-radius: 999px;
+    background: var(--facet-tint);
+    color: var(--facet-ink);
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 650;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.search-mini:hover:not(:disabled) {
+    border-color: var(--facet-c);
+    background: #fff;
+}
+
+.search-mini:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.search-mini__label {
+    max-width: 15ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.search-mini__count {
+    font-size: 0.66rem;
+    font-weight: 800;
+    opacity: 0.7;
+}
+
+.search-mini__tick {
+    font-size: 0.62rem;
+}
+
+.search-mini.is-pinned {
+    background: var(--facet-c);
+    border-color: var(--facet-c);
+    color: #fff;
+}
+
+.search-mini.is-pinned .search-mini__count {
+    opacity: 0.85;
+}
+
+/* Topics keep the tags' own navy and gold, here as everywhere. */
+.search-facet--topic .search-mini {
+    background: #1e3a5f;
+    border-color: #c79a3b;
+    color: #f7e1a6;
+}
+
+.search-facet--topic .search-mini:hover:not(:disabled) {
+    background: #10233f;
+}
+
+.search-facet--topic .search-mini.is-pinned {
+    background: #f7e1a6;
+    border-color: #0f2440;
+    color: #0f2440;
+}
+
+.search-facet__preview-more {
+    padding: 0.2rem 0.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--facet-c);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.search-facet__preview-more:hover {
+    text-decoration: underline;
+}
+
+.search-mini:focus-visible,
+.search-facet__preview-more:focus-visible {
+    outline: 3px solid #245bc6;
+    outline-offset: 2px;
+}
+
+/* Book and narrator options: firmer edges, darker ink, a filled count. */
+.search-filters .search-pill.tag-filter-bar__pill {
+    border: 1px solid var(--facet-line-strong);
+    background: linear-gradient(180deg, #ffffff 0%, var(--facet-tint) 100%);
+    color: var(--facet-ink);
+    font-weight: 650;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 3px rgba(16, 35, 63, 0.12);
+}
+
+.search-filters .search-pill.tag-filter-bar__pill:hover:not(:disabled) {
+    border-color: var(--facet-c);
+    background: #fff;
+}
+
+.search-filters .search-pill .search-pill__count {
+    padding: 0.1rem 0.45rem;
+    background: var(--facet-c);
+    color: #fff;
+}
+
+.search-filters .search-pill.is-pinned.tag-filter-bar__pill {
+    border-color: var(--facet-ink);
+    background: linear-gradient(180deg, var(--facet-c) 0%, var(--facet-ink) 100%);
+    color: #fff;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--facet-c), 0 4px 10px rgba(16, 35, 63, 0.18);
+}
+
+.search-filters .search-pill.is-pinned .search-pill__count {
+    background: #fff;
+    color: var(--facet-ink);
+}
+
+/* Crimson leather takes gold lettering when chosen. */
+.search-filters .search-facet--book .search-pill.is-pinned .search-pill__count {
+    background: #f0cf7a;
+    color: #5a1420;
+}
+
+.search-facet--book .search-pill.is-pinned .search-pill__state {
+    color: #f0cf7a;
+}
+
+.search-pill__avatar--book,
+.search-filters .search-pill__avatar--initial {
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    border: 1px solid var(--facet-line-strong);
+    background: #fff;
+    color: var(--facet-c);
+}
+
+.search-pill__avatar--book svg {
+    width: 1.05rem;
+    height: 1.05rem;
+}
+
+.search-pill.is-pinned .search-pill__avatar--book,
+.search-filters .search-pill.is-pinned .search-pill__avatar--initial {
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+.search-facet--book .search-pill.is-pinned .search-pill__avatar--book {
+    color: #f0cf7a;
+}
+
+/* The «Filtered by» chips: each in its section's colour, with its drawn icon. */
+.search-chip__icon {
+    flex: 0 0 auto;
+    width: 1.05rem;
+    height: 1.05rem;
+    color: #6b5a22;
+}
+
+.search-chip--book,
+.search-chip--narrator {
+    border-width: 1px;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(16, 35, 63, 0.1);
+}
+
+.search-chip--book {
+    border-color: rgba(138, 31, 45, 0.5);
+    background: #f4dfe1;
+    color: #5a1420;
+}
+
+.search-chip--narrator {
+    border-color: rgba(15, 103, 102, 0.5);
+    background: #d9eeec;
+    color: #084443;
+}
+
+.search-chip--book .search-chip__remove {
+    background: rgba(138, 31, 45, 0.14);
+    color: #5a1420;
+}
+
+.search-chip--narrator .search-chip__remove {
+    background: rgba(15, 103, 102, 0.14);
+    color: #084443;
+}
+
+.search-chip--book .search-chip__remove:hover {
+    background: #8a1f2d;
+    color: #fff;
+}
+
+.search-chip--narrator .search-chip__remove:hover {
+    background: #0f6766;
+    color: #fff;
+}
+
+/* An open tile keeps its header at the top, level with its closed neighbours. */
+.search-filters .search-facet__head .search-facet__toggle {
+    flex: 0 0 auto;
+}
+
+/* The first pass centred the head's items for a row; in the tile's column they stretch,
+   or a preview short enough not to wrap would sit in the middle. */
+.search-filters .search-facet__head {
+    align-items: stretch;
+}

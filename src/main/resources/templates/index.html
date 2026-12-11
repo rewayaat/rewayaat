@@ -61,6 +61,27 @@
 </head>
 
 <body>
+<!-- The search filters' icons (issue #170): drawn here, used by <use href="#ico-…">. -->
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="ico-topic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 12.3V5A1.5 1.5 0 0 1 5 3.5h7.3l8.2 8.2a1.6 1.6 0 0 1 0 2.2l-6.6 6.6a1.6 1.6 0 0 1-2.2 0z"/>
+    <circle cx="8.2" cy="8.2" r="1.5"/>
+  </symbol>
+  <symbol id="ico-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2.8 5.6c3-1 6.1-.7 9.2 1.3 3.1-2 6.2-2.3 9.2-1.3v12.9c-3-1-6.1-.7-9.2 1.3-3.1-2-6.2-2.3-9.2-1.3z"/>
+    <path d="M12 6.9v12.9"/>
+    <path d="M5.6 9.2c1.6-.3 3.1-.1 4.4.5M5.6 12.2c1.6-.3 3.1-.1 4.4.5M18.4 9.2c-1.6-.3-3.1-.1-4.4.5M18.4 12.2c-1.6-.3-3.1-.1-4.4.5" stroke-width="1.2" opacity=".75"/>
+  </symbol>
+  <symbol id="ico-narrator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5.3 9.5C4.6 5.8 7.7 2.6 12 2.6s7.4 3.2 6.7 6.9c-2-.7-4.3-1-6.7-1s-4.7.3-6.7 1z" fill="currentColor" fill-opacity=".28"/>
+    <path d="M5.9 7.9c3.4-.5 7-2.3 9.6-4.4M8.3 3.6c3.2.7 7 2.4 10.1 4.6M5.4 9.3c3.9-1.6 9.3-1.6 13.2 0" stroke-width="1.1"/>
+    <path d="M7.1 9.6c-.1 1.6.2 3 .9 4.1M16.9 9.6c.1 1.6-.2 3-.9 4.1"/>
+    <path d="M9.1 11.2c.4-.35.95-.35 1.35 0M13.55 11.2c.4-.35.95-.35 1.35 0" stroke-width="1.1"/>
+    <path d="M7.7 12.6c.1 4 2 6.9 4.3 7.5 2.3-.6 4.2-3.5 4.3-7.5-.9 1.1-2.5 1.8-4.3 1.8s-3.4-.7-4.3-1.8z" fill="currentColor" fill-opacity=".28"/>
+    <path d="M9.9 13.2c.7-.5 1.4-.6 2.1-.15.7-.45 1.4-.35 2.1.15" stroke-width="1.15"/>
+    <path d="M3.4 21.6c.5-2.4 2.3-4 4.8-4.7M20.6 21.6c-.5-2.4-2.3-4-4.8-4.7M9.4 18.9l-.9 2.7M14.6 18.9l.9 2.7"/>
+  </symbol>
+</svg>
 <div id="latest-news-bar" class="small text-center py-1"></div>
 
 <nav class="navbar navbar-expand-lg sticky-top site-nav">
@@ -303,7 +324,7 @@
                 <span class="search-active-filters__label">{{ tr('js.facets.activeLabel', 'Filtered by') }}</span>
                 <span class="search-chip" v-for="chip in activeFilterChips" v-bind:key="chip.kind + ':' + chip.key"
                       v-bind:class="'search-chip--' + chip.kind">
-                    <i class="fa search-chip__icon" v-bind:class="chipIcon(chip.kind)" aria-hidden="true"></i>
+                    <svg class="search-chip__icon" aria-hidden="true"><use v-bind:href="'#ico-' + chip.kind"></use></svg>
                     <span class="search-chip__type">{{ chip.typeLabel }}</span>
                     <span class="search-chip__name" v-bind:title="chip.title"><bdi>{{ chip.label }}</bdi></span>
                     <a class="search-chip__page" v-if="chip.href" v-bind:href="chip.href"
@@ -340,14 +361,33 @@
                             aria-controls="facet-body-topic"
                             v-bind:aria-expanded="facetOpen.topic ? 'true' : 'false'"
                             v-on:click="toggleFacet('topic')">
-                        <span class="search-facet__icon" aria-hidden="true"><i class="fa fa-tags"></i></span>
+                        <span class="search-facet__icon" aria-hidden="true"><svg><use href="#ico-topic"></use></svg></span>
                         <span class="search-facet__label">
-                            <span class="search-facet__title">{{ tr('js.facets.topic', 'Topic') }}</span>
+                            <span class="search-facet__title-row">
+                                <span class="search-facet__title">{{ tr('js.facets.topic', 'Topic') }}</span>
+                                <span class="search-facet__available" v-if="facetAvailable.topic">{{ facetAvailable.topic }}</span>
+                            </span>
                             <span class="search-facet__summary" v-bind:class="{'is-set': activeTopicTags.length}"><bdi>{{ facetSummary.topic }}</bdi></span>
                         </span>
                         <span class="search-facet__badge" v-if="activeTopicTags.length">{{ num(activeTopicTags.length) }}</span>
                         <i class="fa fa-angle-down search-facet__chevron" aria-hidden="true"></i>
                     </button>
+                    <!-- A taste of the section while it is closed: its first few options, live. -->
+                    <div class="search-facet__preview" v-if="!facetOpen.topic && facetPreview.topic.items.length">
+                        <button type="button" class="search-mini"
+                                v-for="item in facetPreview.topic.items" v-bind:key="'topic-preview-' + item.key"
+                                v-bind:class="{'is-pinned': item.pinned}"
+                                v-bind:aria-pressed="item.pinned ? 'true' : 'false'"
+                                v-bind:disabled="item.disabled"
+                                v-bind:title="item.title"
+                                v-on:click="pickPreview('topic', item.key)">
+                            <i class="fa fa-check search-mini__tick" v-if="item.pinned" aria-hidden="true"></i>
+                            <span class="search-mini__label"><bdi>{{ item.label }}</bdi></span>
+                            <span class="search-mini__count" v-if="item.count !== null">{{ num(item.count) }}</span>
+                        </button>
+                        <button type="button" class="search-facet__preview-more" v-if="facetPreview.topic.more > 0"
+                                v-on:click="toggleFacet('topic')">{{ tr('js.facets.moreCount', '+{0} more').replace('{0}', num(facetPreview.topic.more)) }}</button>
+                    </div>
                 </div>
                 <div class="search-facet__body" id="facet-body-topic" role="group"
                      aria-labelledby="facet-head-topic" v-show="facetOpen.topic">
@@ -377,14 +417,33 @@
                             aria-controls="facet-body-book"
                             v-bind:aria-expanded="facetOpen.book ? 'true' : 'false'"
                             v-on:click="toggleFacet('book')">
-                        <span class="search-facet__icon" aria-hidden="true"><i class="fa fa-book"></i></span>
+                        <span class="search-facet__icon" aria-hidden="true"><svg><use href="#ico-book"></use></svg></span>
                         <span class="search-facet__label">
-                            <span class="search-facet__title">{{ tr('js.facets.book', 'Book') }}</span>
+                            <span class="search-facet__title-row">
+                                <span class="search-facet__title">{{ tr('js.facets.book', 'Book') }}</span>
+                                <span class="search-facet__available" v-if="facetAvailable.book">{{ facetAvailable.book }}</span>
+                            </span>
                             <span class="search-facet__summary" v-bind:class="{'is-set': activeBooks.length}"><bdi>{{ facetSummary.book }}</bdi></span>
                         </span>
                         <span class="search-facet__badge" v-if="activeBooks.length">{{ num(activeBooks.length) }}</span>
                         <i class="fa fa-angle-down search-facet__chevron" aria-hidden="true"></i>
                     </button>
+                    <!-- A taste of the section while it is closed: its first few options, live. -->
+                    <div class="search-facet__preview" v-if="!facetOpen.book && facetPreview.book.items.length">
+                        <button type="button" class="search-mini"
+                                v-for="item in facetPreview.book.items" v-bind:key="'book-preview-' + item.key"
+                                v-bind:class="{'is-pinned': item.pinned}"
+                                v-bind:aria-pressed="item.pinned ? 'true' : 'false'"
+                                v-bind:disabled="item.disabled"
+                                v-bind:title="item.title"
+                                v-on:click="pickPreview('book', item.key)">
+                            <i class="fa fa-check search-mini__tick" v-if="item.pinned" aria-hidden="true"></i>
+                            <span class="search-mini__label"><bdi>{{ item.label }}</bdi></span>
+                            <span class="search-mini__count" v-if="item.count !== null">{{ num(item.count) }}</span>
+                        </button>
+                        <button type="button" class="search-facet__preview-more" v-if="facetPreview.book.more > 0"
+                                v-on:click="toggleFacet('book')">{{ tr('js.facets.moreCount', '+{0} more').replace('{0}', num(facetPreview.book.more)) }}</button>
+                    </div>
                 </div>
                 <div class="search-facet__body" id="facet-body-book" role="group"
                      aria-labelledby="facet-head-book" v-show="facetOpen.book">
@@ -398,14 +457,10 @@
                                 v-bind:disabled="bookCapReached && !option.pinned"
                                 v-bind:title="bookCapReached && !option.pinned ? tr('js.facets.booksCap', 'Up to 5 books') : option.title"
                                 v-on:click="toggleBook(option.slug)">
-                            <span class="search-pill__avatar search-pill__avatar--cover" aria-hidden="true">
-                                <i class="fa fa-book"></i>
-                                <img v-bind:src="'/img/books/covers/' + option.slug + '-160.webp'" alt="" loading="lazy"
-                                     onerror="this.remove()">
-                            </span>
+                            <span class="search-pill__avatar search-pill__avatar--book" aria-hidden="true"><svg><use href="#ico-book"></use></svg></span>
                             <span class="tag-filter-bar__pill-label"><bdi>{{ option.label }}</bdi></span>
                             <span class="search-pill__count" v-if="option.count !== null">{{ num(option.count) }}</span>
-                            <i class="fa search-pill__state" v-bind:class="option.pinned ? 'fa-check' : 'fa-plus'" aria-hidden="true"></i>
+                            <i class="fa fa-check search-pill__state" v-if="option.pinned" aria-hidden="true"></i>
                         </button>
                     </div>
                     <button type="button" class="tag-filter-bar__toggle search-facet__more"
@@ -424,14 +479,33 @@
                             aria-controls="facet-body-narrator"
                             v-bind:aria-expanded="facetOpen.narrator ? 'true' : 'false'"
                             v-on:click="toggleFacet('narrator')">
-                        <span class="search-facet__icon" aria-hidden="true"><i class="fa fa-user"></i></span>
+                        <span class="search-facet__icon" aria-hidden="true"><svg><use href="#ico-narrator"></use></svg></span>
                         <span class="search-facet__label">
-                            <span class="search-facet__title">{{ tr('js.facets.narrator', 'Narrator') }}</span>
+                            <span class="search-facet__title-row">
+                                <span class="search-facet__title">{{ tr('js.facets.narrator', 'Narrator') }}</span>
+                                <span class="search-facet__available" v-if="facetAvailable.narrator">{{ facetAvailable.narrator }}</span>
+                            </span>
                             <span class="search-facet__summary" v-bind:class="{'is-set': activeNarrators.length}"><bdi>{{ facetSummary.narrator }}</bdi></span>
                         </span>
                         <span class="search-facet__badge" v-if="activeNarrators.length">{{ num(activeNarrators.length) }}</span>
                         <i class="fa fa-angle-down search-facet__chevron" aria-hidden="true"></i>
                     </button>
+                    <!-- A taste of the section while it is closed: its first few options, live. -->
+                    <div class="search-facet__preview" v-if="!facetOpen.narrator && facetPreview.narrator.items.length">
+                        <button type="button" class="search-mini"
+                                v-for="item in facetPreview.narrator.items" v-bind:key="'narrator-preview-' + item.key"
+                                v-bind:class="{'is-pinned': item.pinned}"
+                                v-bind:aria-pressed="item.pinned ? 'true' : 'false'"
+                                v-bind:disabled="item.disabled"
+                                v-bind:title="item.title"
+                                v-on:click="pickPreview('narrator', item.key)">
+                            <i class="fa fa-check search-mini__tick" v-if="item.pinned" aria-hidden="true"></i>
+                            <span class="search-mini__label"><bdi>{{ item.label }}</bdi></span>
+                            <span class="search-mini__count" v-if="item.count !== null">{{ num(item.count) }}</span>
+                        </button>
+                        <button type="button" class="search-facet__preview-more" v-if="facetPreview.narrator.more > 0"
+                                v-on:click="toggleFacet('narrator')">{{ tr('js.facets.moreCount', '+{0} more').replace('{0}', num(facetPreview.narrator.more)) }}</button>
+                    </div>
                 </div>
                 <div class="search-facet__body" id="facet-body-narrator" role="group"
                      aria-labelledby="facet-head-narrator" v-show="facetOpen.narrator">
@@ -464,7 +538,7 @@
                             <span class="tag-filter-bar__pill-label"><bdi>{{ option.label }}</bdi></span>
                             <span class="search-facet__hint" v-if="option.hint"><bdi>{{ option.hint }}</bdi></span>
                             <span class="search-pill__count" v-if="option.count !== null">{{ num(option.count) }}</span>
-                            <i class="fa search-pill__state" v-bind:class="option.pinned ? 'fa-check' : 'fa-plus'" aria-hidden="true"></i>
+                            <i class="fa fa-check search-pill__state" v-if="option.pinned" aria-hidden="true"></i>
                         </button>
                     </div>
                     <button type="button" class="tag-filter-bar__toggle search-facet__more"

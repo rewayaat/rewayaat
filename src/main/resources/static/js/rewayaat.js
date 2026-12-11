@@ -5438,6 +5438,51 @@ function setupVue(query, page, sortFields) {
                 return [this.topicFacetVisible, this.bookFacetVisible, this.narratorFacetVisible]
                     .filter(Boolean).length || 1;
             },
+            /**
+             * How many options each section holds, for its tile. The narrator list is the
+             * top 30 men of these results, so a full list says «30+»: the box finds the rest.
+             */
+            facetAvailable: function() {
+                function phrase(n, one, many, plus) {
+                    if (!n) {
+                        return '';
+                    }
+                    var shown = localeDigits(String(n)) + (plus ? '+' : '');
+                    return (n === 1 && !plus ? one : many).replace('{0}', shown);
+                }
+                return {
+                    topic: phrase(this.tagFilterOptions.length,
+                        t('js.facets.topicsOne', '1 topic'), t('js.facets.topicsMany', '{0} topics')),
+                    book: phrase(this.bookFilterOptions.length,
+                        t('js.facets.booksOne', '1 book'), t('js.facets.booksMany', '{0} books')),
+                    narrator: phrase(this.narratorFilterOptions.length,
+                        t('js.facets.narratorsOne', '1 narrator'), t('js.facets.narratorsMany', '{0} narrators'),
+                        (this.narratorFacets || []).length >= 30)
+                };
+            },
+            /** The first few options of each section, shown on its tile while it is closed. */
+            facetPreview: function() {
+                // Two on a phone, where three stack each tile tall; three side by side.
+                var size = this.mobileViewport ? 2 : 3;
+                var self = this;
+                function cut(rows) {
+                    return { items: rows.slice(0, size), more: Math.max(0, rows.length - size) };
+                }
+                return {
+                    topic: cut(this.tagFilterOptions.map(function(o) {
+                        return { key: o.slug, label: o.label, title: o.label, count: o.count,
+                            pinned: self.activeTopicTags.indexOf(o.slug) >= 0, disabled: false };
+                    })),
+                    book: cut(this.bookFilterOptions.map(function(o) {
+                        return { key: o.slug, label: o.label, title: o.title, count: o.count, pinned: o.pinned,
+                            disabled: self.bookCapReached && !o.pinned };
+                    })),
+                    narrator: cut(this.narratorFilterOptions.map(function(o) {
+                        return { key: o.id, label: o.label, title: o.title, count: o.count, pinned: o.pinned,
+                            disabled: self.narratorCapReached && !o.pinned };
+                    }))
+                };
+            },
             /** The line under each tile's title: what it is set to, or that it is open. */
             facetSummary: function() {
                 var self = this;
@@ -5911,8 +5956,15 @@ function setupVue(query, page, sortFields) {
                 }
                 return String(option.label || '').trim().charAt(0).toUpperCase();
             },
-            chipIcon: function(kind) {
-                return kind === 'book' ? 'fa-book' : (kind === 'narrator' ? 'fa-user' : 'fa-tag');
+            /** A click on a closed section's preview pins or unpins, as the full list does. */
+            pickPreview: function(kind, key) {
+                if (kind === 'topic') {
+                    this.applyTagFilter(key);
+                } else if (kind === 'book') {
+                    this.toggleBook(key);
+                } else if (kind === 'narrator') {
+                    this.toggleNarrator(key);
+                }
             },
             /** His heading as the page names him, for the sentence above the results. */
             narratorLabelFor: function(id) {
