@@ -1010,6 +1010,13 @@ PLACES_APART = 3
 #: chains' own order.
 
 
+#: Al-Khoei's Muʿjam lists who narrates from whom as the chains of the four books print them.
+#: Measured 2026-12-11: of 53 rows the place rule took that the top-50 audit had let stand, 44
+#: were his — Ibn ʿĪsā from Yāsir al-Khādim, from ʿAbd Allāh b. Sinān — and al-Tahdhīb and
+#: al-Istibṣār are not in our corpus, so «no chain holds it» says nothing against them.
+CHAIN_INDEX = "Muʿjam Rijāl al-Ḥadīth"
+
+
 def flag_places(doc, neighbours, beside):
     """The death-year rule for the many men no book dates. A row no chain holds, whose two men's
     usual places put them PLACES_APART generations apart, is a route's man: an entry's row loses
@@ -1028,7 +1035,12 @@ def flag_places(doc, neighbours, beside):
                 continue
             teacher, pupil = (his, mine) if side == "from" else (mine, his)
             if pupil - teacher >= PLACES_APART:
-                if field.startswith("narrated"):
+                if CHAIN_INDEX in (row.get("books") or []):
+                    # al-Khoei read the pair off a chain of the four books, which our corpus
+                    # does not all hold: printed evidence, marked and kept (as flag_dates)
+                    row["place_doubt"] = True
+                    STATS["al-Khoei's chain rows generations apart by their places, kept and marked"] += 1
+                elif field.startswith("narrated"):
                     _unlink(row)
                     STATS["book rows no chain holds, generations apart by their places, unlinked"] += 1
                 else:

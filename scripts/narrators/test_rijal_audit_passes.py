@@ -122,3 +122,12 @@ def test_an_unlinked_kunya_two_men_bear_goes_to_the_one_beside_him():
     rc.name_rows_by_chains(doc, {"beside": {"n000250": 300}}, {"n000250": idris, "n035674": ashari},
                            bearers)
     assert doc["chain_to"][0]["person_id"] == "n000250"
+
+
+def test_al_khoeis_row_generations_apart_is_kept_and_marked():
+    import relations_check as rc
+    doc = {"person_id": "p", "chain_from": [{"person_id": "old", "name": "x",
+                                             "books": ["Muʿjam Rijāl al-Ḥadīth"]}]}
+    neighbours = {"p": {"place": 4, "beside": {}}, "old": {"place": 1}}
+    rc.flag_places(doc, neighbours, neighbours["p"])
+    assert doc["chain_from"][0]["person_id"] == "old" and doc["chain_from"][0]["place_doubt"]

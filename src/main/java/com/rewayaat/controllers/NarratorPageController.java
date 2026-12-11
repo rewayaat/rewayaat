@@ -767,6 +767,9 @@ public class NarratorPageController {
                 if (Boolean.TRUE.equals(row.get("date_doubt"))) {
                     kept.put("date_doubt", true);
                 }
+                if (Boolean.TRUE.equals(row.get("place_doubt"))) {
+                    kept.put("place_doubt", true);
+                }
                 if (kept.get("narrations") == null && row.get("narrations") != null) {
                     kept.put("narrations", row.get("narrations"));
                     kept.put("narration_ids", row.get("narration_ids"));
