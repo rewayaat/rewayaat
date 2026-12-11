@@ -172,6 +172,27 @@ class SearchFacetsIntegrationTest extends SearchFacetsSeed {
         verify(searchLog).record(eq("prayer"), anyLong(), anyInt(), anyString(), any(), any());
     }
 
+    @Test
+    void anyFilterOnTheSearchPageIsNoindexAndTheBarePageIsNot() {
+        for (String prefix : List.of("", "/ar")) {
+            assertFalse(page(prefix + "/").contains("name=\"robots\""), prefix + "/ must be indexable");
+            for (String query : List.of("q=prayer", "narrator=n000394", "book=al-kafi", "topic_tags=prayer",
+                    "narrator=n000394&book=al-kafi")) {
+                String html = page(prefix + "/?" + query);
+                assertTrue(html.contains("name=\"robots\" content=\"noindex, follow\""),
+                        prefix + "/?" + query + " must say noindex, follow");
+                assertTrue(html.matches("(?s).*<link[^>]*rel=\"canonical\"[^>]*href=\"[^\"?]*/\"[^>]*>.*"),
+                        prefix + "/?" + query + " must keep the canonical on the bare page");
+            }
+        }
+    }
+
+    private String page(String path) {
+        ResponseEntity<String> response = rest.getForEntity(path, String.class);
+        assertEquals(HttpStatus.OK, response.getStatusCode(), path);
+        return response.getBody();
+    }
+
     static Map<String, Number> counts(List<Map> facets, String key) {
         assertNotNull(facets);
         Map<String, Number> out = new java.util.LinkedHashMap<>();

@@ -1,6 +1,7 @@
 package com.rewayaat.controllers;
 
 import com.rewayaat.service.BookCatalog;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletRequest;
@@ -40,7 +41,7 @@ class HomeControllerTest {
         HomeController controller = controller();
         Model model = new ExtendedModelMap();
 
-        String view = controller.home("query", 2, "book:asc", null, model);
+        String view = controller.home("query", 2, "book:asc", null, null, null, null, model);
 
         assertEquals("index", view);
         assertEquals("query", model.getAttribute("query"));
@@ -55,7 +56,7 @@ class HomeControllerTest {
     @Test
     void home_movesARestoredV1IdPermanently() {
         MockHttpServletRequest request = new MockHttpServletRequest();
-        String view = controller().home("_id:30611", 1, null, request, new ExtendedModelMap());
+        String view = controller().home("_id:30611", 1, null, null, null, null, request, new ExtendedModelMap());
         assertEquals("redirect:/hadith/Ghurar-al-Hikam-Amidi:417", view);
         assertEquals(HttpStatus.MOVED_PERMANENTLY, request.getAttribute(View.RESPONSE_STATUS_ATTRIBUTE));
     }
@@ -68,7 +69,7 @@ class HomeControllerTest {
     void home_titleAndDescriptionCarryTheTargetPhrase() {
         Model model = new ExtendedModelMap();
 
-        controller().home("", 1, null, null, model);
+        controller().home("", 1, null, null, null, null, null, model);
 
         String title = (String) model.getAttribute("seoTitle");
         String description = (String) model.getAttribute("seoDescription");
@@ -86,7 +87,7 @@ class HomeControllerTest {
     void home_canonicalIsAbsoluteAndOnTheCanonicalHost() {
         Model model = new ExtendedModelMap();
 
-        controller().home("", 1, null, null, model);
+        controller().home("", 1, null, null, null, null, null, model);
 
         assertEquals("https://rewayaat.info/", model.getAttribute("canonicalUrl"));
     }
@@ -95,7 +96,7 @@ class HomeControllerTest {
     void home_publishesWebsiteAndOrganizationStructuredData() {
         Model model = new ExtendedModelMap();
 
-        controller().home("", 1, null, null, model);
+        controller().home("", 1, null, null, null, null, null, model);
 
         String jsonLd = (String) model.getAttribute("jsonLd");
         assertTrue(jsonLd.contains("\"WebSite\""), "expected WebSite node");
@@ -109,11 +110,28 @@ class HomeControllerTest {
         Model bare = new ExtendedModelMap();
         Model search = new ExtendedModelMap();
 
-        controller().home("", 1, null, null, bare);
-        controller().home("prayer", 1, null, null, search);
+        controller().home("", 1, null, null, null, null, null, bare);
+        controller().home("prayer", 1, null, null, null, null, null, search);
 
         assertNull(bare.getAttribute("robotsDirective"));
         assertEquals("noindex, follow", search.getAttribute("robotsDirective"));
+    }
+
+    /** A filter alone is a search page too (issue #170, AC-C2): no words does not mean indexable. */
+    @Test
+    void home_aFilterAloneIsNoindexedAndABlankOneIsNot() {
+        for (String[] pin : new String[][] {{"topic_tags", "prayer"}, {"book", "al-kafi"}, {"narrator", "n000394"}}) {
+            Model filtered = new ExtendedModelMap();
+            List<String> values = List.of(pin[1]);
+            controller().home("", 1, null,
+                    pin[0].equals("topic_tags") ? values : null,
+                    pin[0].equals("book") ? values : null,
+                    pin[0].equals("narrator") ? values : null, null, filtered);
+            assertEquals("noindex, follow", filtered.getAttribute("robotsDirective"), pin[0]);
+        }
+        Model blank = new ExtendedModelMap();
+        controller().home("", 1, null, List.of(""), List.of(" "), null, null, blank);
+        assertNull(blank.getAttribute("robotsDirective"), "empty values are not a filter");
     }
 
     @Test

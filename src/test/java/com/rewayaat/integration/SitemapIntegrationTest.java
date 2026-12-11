@@ -144,6 +144,24 @@ class SitemapIntegrationTest extends ElasticsearchTestSupport {
         }
     }
 
+    /**
+     * The narrator and book filters are a tool, not a landing page (issue #170, AC-C5): the
+     * indexable pages for the same lists are the narrator's own page and the book's. None of
+     * the sitemaps may carry a filter URL on the search page.
+     */
+    @Test
+    void noSitemapListsAFilterUrl() throws Exception {
+        bulkIndexStubs(3);
+        for (String path : List.of("/sitemap.xml", "/sitemap-static.xml", "/sitemap-books.xml",
+                "/sitemap-hadith-1.xml", "/sitemap-narrators-1.xml")) {
+            ResponseEntity<String> response = restTemplate.getForEntity(path, String.class);
+            String body = response.getBody() == null ? "" : response.getBody();
+            assertFalse(body.contains("narrator="), () -> path + " lists a narrator filter URL");
+            assertFalse(body.contains("book="), () -> path + " lists a book filter URL");
+            assertFalse(body.contains("topic_tags="), () -> path + " lists a topic filter URL");
+        }
+    }
+
     @Test
     void staticSitemap_doesNotDependOnElasticsearch() {
         withMissingIndex(() -> {
