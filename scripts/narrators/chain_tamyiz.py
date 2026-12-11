@@ -44,6 +44,60 @@ NARRATORS = "rewayaat_narrators"
 ISA, UTHMAN = "n000394", "n000395"
 FULL = {"حماد بن عيسي": ISA, "حماد بن عثمان": UTHMAN}
 BARE = {"حماد", "وحماد"}
+
+# Every bare name the books share between men, with the men it may be and the full forms that
+# name each one alone. A bare span is scored by its neighbours against each man's full-name
+# chains, as «حماد» always was. Only a span linked to one of the listed men is ever moved, and
+# only to another of them. A man with no full form here (Bundufar is never named in full in
+# these books) can only be reached by an OPENING rule.
+NAMES = {
+    "حماد": {ISA: ["حماد بن عيسي"], UTHMAN: ["حماد بن عثمان"]},
+    # al-ʿAṭṭār, al-Kulaynī's and Ibn Qūlawayh's shaykh in Qum, against the two Kufan
+    # Muḥammad b. Yaḥyās of al-Ṣādiq's time, whom Aḥmad b. Muḥammad hears from in mid-chain
+    # («محمد بن يحيى عن طلحة بن زيد»).
+    "محمد بن يحيي": {"n034836": ["محمد بن يحيي العطار"], "n000990": ["محمد بن يحيي الخزاز"],
+                      "n000989": ["محمد بن يحيي الخثعمي"]},
+    "محمد بن اسماعيل": {"n000919": ["محمد بن اسماعيل بن بزيع"],
+                         "n000940": ["محمد بن اسماعيل البرمكي"], "n038633": []},
+    "الحلبي": {"n000637": ["عبيد الله بن علي الحلبي", "عبيد الله الحلبي", "عبد الله بن علي الحلبي"],
+               "n000910": ["محمد الحلبي", "محمد بن علي الحلبي"],
+               "n001224": ["يحيي الحلبي", "يحيي بن عمران الحلبي"],
+               "n000267": ["احمد بن عمر الحلبي"], "n007170": ["عمران الحلبي", "عمران بن علي الحلبي"]},
+    # al-Washshāʾ is also «الخزاز» and «ابن بنت الياس» (al-Najāshī 79).
+    "الحسن بن علي": {"n000093": ["الحسن بن علي الوشاء", "الحسن بن علي الخزاز", "الحسن بن علي بن زياد",
+                                  "الحسن بن علي بن بنت الياس"],
+                      "n000085": ["الحسن بن علي بن فضال"], "n000086": ["الحسن بن علي بن ابي حمزه"],
+                      "n000105": ["الحسن بن علي بن يقطين"],
+                      "n036032": ["الحسن بن علي بن عبد الله"],
+                      "n000094": ["الحسن بن علي بن النعمان"], "n000155": ["الحسن بن علي بن ابي عثمان"]},
+    "احمد بن الحسن": {"n000216": ["احمد بن الحسن بن علي"], "n000202": ["احمد بن الحسن الميثمي"],
+                       "n002211": ["احمد بن الحسن القطان"], "n000209": ["احمد بن الحسن القزاز"]},
+    "محمد بن جعفر": {"n012256": ["محمد بن جعفر الرزاز", "ابو العباس محمد بن جعفر", "محمد بن جعفر ابو العباس"],
+                      "n034480": ["محمد بن جعفر الاسدي", "محمد بن جعفر الكوفي"],
+                      "n001045": ["محمد بن جعفر بن بطه"]},
+    "محمد بن الحسن": {"n000974": ["محمد بن الحسن الصفار"],
+                       "n001068": ["محمد بن الحسن بن احمد بن الوليد", "محمد بن الحسن بن الوليد"],
+                       "n000925": ["محمد بن الحسن بن شمون"]},
+    "سهل": {"n000515": ["سهل بن زياد"], "n000518": ["سهل بن احمد"]},
+}
+
+# A bare name the rijāl books give to one man in one book's chains beside one neighbour, whatever
+# the counts say. al-Khoei on Muḥammad b. Ismāʿīl al-Naysābūrī (Bundufar): «روى عن الفضل بن شاذان،
+# وروى عنه محمد بن يعقوب … كثيرة جدا». In al-Kāfī he is the second head al-Kulaynī opens with,
+# «أبو علي الأشعري عن محمد بن عبد الجبار، ومحمدُ بن إسماعيل عن الفضل بن شاذان»: the case ending
+# makes him the compiler's own shaykh, so he is never Ibn Bazīʿ (al-Jawād's companion) there.
+# Keyed (name, compiler of the book, the man he takes from).
+RULED = {("محمد بن اسماعيل", "n001052", "n000866"): "n038633"}
+
+COMPILERS = {
+    "Al-Kāfi": "n001052",
+    "Al-Amālī": "n001075", "Al-Khiṣāl": "n001075", "Thawāb al-Aʿmāl wa ʿiqāb al-Aʿmāl": "n001075",
+    "Maʿānī al-ʾAkhbār": "n001075", "ʿUyūn akhbār al-Riḍā": "n001075", "Al-Tawḥīd": "n001075",
+    "Ṣifāt al-Shīʿa": "n001075", "Faḍaʾil al-Shīʿa": "n001075",
+    "Kāmil al-Ziyārāt": "n000339",
+    "Kitāb al-Ghayba": "n001093",
+    "Kitāb al-Zuhd": "n067140", "Kitāb al-Muʾmin": "n067140",
+}
 #: The evidence must reach this many full-name chains, and three times the other man's.
 #: At 5 the rule moved two «يونس عن حماد» links on five chains' evidence; 10 is the floor.
 LEAST, RATIO = 10, 3
@@ -63,8 +117,11 @@ def post(host, path, body=None):
 
 
 def chains(host, index=HADITH):
+    """Every narration's spans, each knowing whether it is joined to the one before it, and
+    the first whether it opens the chain of a compiler (its «before» is then the compiler)."""
+    from isnad_neighbours import opens_the_chain
     page = post(host, f"/{index}/_search?scroll=5m",
-                {"size": 1000, "_source": ["chain_links", "arabic"],
+                {"size": 1000, "_source": ["chain_links", "arabic", "book"],
                  "query": {"exists": {"field": "chain_links"}}})
     while page["hits"]["hits"]:
         for hit in page["hits"]["hits"]:
@@ -74,6 +131,13 @@ def chains(host, index=HADITH):
                 _, end = _locate(text, prev)
                 start, _ = _locate(text, cur)
                 cur["joined"] = joined(text[end:start]) if start >= end else True
+            compiler = COMPILERS.get(hit["_source"].get("book"))
+            if spans and compiler:
+                start, _ = _locate(text, spans[0])
+                if start is not None and start >= 0 and opens_the_chain(text[:start]):
+                    spans[0]["compiler"] = compiler
+            for span in spans:
+                span["book_compiler"] = compiler
             yield hit["_id"], spans
         page = post(host, "/_search/scroll", {"scroll": "5m", "scroll_id": page["_scroll_id"]})
 
@@ -82,44 +146,122 @@ def _ordinary(span):
     return span.get("p") and not span["p"].startswith("i")
 
 
+def _bare(text):
+    """The table's name a span prints bare, or None. «وحماد» is «حماد»."""
+    folded = fold(text)
+    if folded in NAMES:
+        return folded
+    if folded.startswith("و") and folded[1:] in NAMES:
+        return folded[1:]
+    return None
+
+
+def _named_in_full(text):
+    """(name, man) where the span names one of the table's men in full."""
+    folded = fold(text)
+    folded = folded[1:] if folded.startswith("و") and not folded.startswith("وه") else folded
+    for name, men in NAMES.items():
+        for pid, forms in men.items():
+            if any(folded == f or folded.startswith(f + " ") for f in forms):
+                return name, pid
+    return None
+
+
+def _before(spans, i):
+    """Who took from the span at i: the man before it, or the compiler a chain opens with."""
+    span = spans[i]
+    if i == 0:
+        return "c:" + span["compiler"] if span.get("compiler") else None
+    if span.get("joined", True) and _ordinary(spans[i - 1]):
+        return spans[i - 1]["p"]
+    return None
+
+
+def _after(spans, i):
+    if i + 1 < len(spans) and spans[i + 1].get("joined", True) and _ordinary(spans[i + 1]):
+        return spans[i + 1]["p"]
+    return None
+
+
+#: Where the order rules the linked man out, the man left needs this much evidence, and three
+#: times the next. The order itself is the main evidence; this only says who the other man is.
+REVERSED_LEAST = 3
+
+
+def _reversed(who, before, after, took_from, taken_by):
+    """The full-name chains put him the other way round from here, LEAST times or more, and
+    never this way: he takes from the man before him, or is taken from by the man after."""
+    if before and took_from[who].get(before, 0) >= LEAST and not taken_by[who].get(before):
+        return True
+    if after and taken_by[who].get(after, 0) >= LEAST and not took_from[who].get(after):
+        return True
+    return False
+
+
 def profiles(all_chains):
-    """Whom each Ḥammād takes from and is taken from by, where the books name him in full."""
+    """Whom each listed man takes from and is taken from by, where the books name him in full."""
     took_from, taken_by = defaultdict(Counter), defaultdict(Counter)
     for _, spans in all_chains:
         for i, span in enumerate(spans):
-            who = next((pid for full, pid in FULL.items() if full in fold(span.get("t"))), None)
-            if not who:
+            named = _named_in_full(span.get("t"))
+            if not named:
                 continue
-            if i + 1 < len(spans) and _ordinary(spans[i + 1]) and spans[i + 1].get("joined", True):
-                took_from[who][spans[i + 1]["p"]] += 1
-            if i and _ordinary(spans[i - 1]) and span.get("joined", True):
-                taken_by[who][spans[i - 1]["p"]] += 1
+            who = named[1]
+            after, before = _after(spans, i), _before(spans, i)
+            if after:
+                took_from[who][after] += 1
+            if before:
+                taken_by[who][before] += 1
     return took_from, taken_by
 
 
 def moves(all_chains):
-    """Every bare «حماد» the evidence decisively gives to the other man."""
+    """Every bare name the evidence decisively gives to another of the men it may be."""
     took_from, taken_by = profiles(all_chains)
     out, kept = [], Counter()
     for hid, spans in all_chains:
         for i, span in enumerate(spans):
-            if fold(span.get("t")) not in BARE or span.get("p") not in (ISA, UTHMAN):
+            name = _bare(span.get("t"))
+            men = NAMES.get(name)
+            if not men or span.get("p") not in men:
                 continue
-            before = spans[i - 1]["p"] if i and span.get("joined", True) and _ordinary(spans[i - 1]) else None
-            after = (spans[i + 1]["p"] if i + 1 < len(spans) and spans[i + 1].get("joined", True)
-                     and _ordinary(spans[i + 1]) else None)
-            score = {who: taken_by[who].get(before, 0) + took_from[who].get(after, 0)
-                     for who in (ISA, UTHMAN)}
-            best = ISA if score[ISA] >= score[UTHMAN] else UTHMAN
-            other = UTHMAN if best == ISA else ISA
-            if not (score[best] >= LEAST and score[best] >= RATIO * max(score[other], 1)):
+            before, after = _before(spans, i), _after(spans, i)
+            ruled = RULED.get((name, span.get("book_compiler"), after))
+            if ruled:
+                if ruled == span["p"]:
+                    kept["evidence agrees with the link"] += 1
+                else:
+                    out.append({"narration": hid, "s": span["s"], "e": span["e"], "text": span.get("t"),
+                                "name": name, "old": span["p"], "new": ruled, "before": before,
+                                "after": after, "evidence": {"ruled": f"{span.get('book_compiler')} / {after}"}})
+                continue
+            score = {who: taken_by[who].get(before, 0) + took_from[who].get(after, 0) for who in men}
+            ranked = sorted(score, key=lambda who: (-score[who], who != span["p"]))
+            best = ranked[0]
+            second = score[ranked[1]] if len(ranked) > 1 else 0
+            if not (score[best] >= LEAST and score[best] >= RATIO * max(second, 1)):
+                # The order rules the linked man out: he is the pupil of the man who stands here
+                # as his pupil — al-ʿAṭṭār after Aḥmad b. Muḥammad b. ʿĪsā, whom he hears from.
+                # Then the one man left who is seen in that place takes it, on thinner evidence.
+                left = [w for w in men if not _reversed(w, before, after, took_from, taken_by)]
+                if span["p"] not in left and left:
+                    ranked = sorted(left, key=lambda who: -score[who])
+                    best = ranked[0]
+                    second = score[ranked[1]] if len(ranked) > 1 else 0
+                    if score[best] >= REVERSED_LEAST and score[best] >= RATIO * max(second, 1):
+                        out.append({"narration": hid, "s": span["s"], "e": span["e"],
+                                    "text": span.get("t"), "name": name, "old": span["p"],
+                                    "new": best, "before": before, "after": after,
+                                    "evidence": {**{w: c for w, c in score.items() if c},
+                                                 "order rules out": span["p"]}})
+                        continue
                 kept["undecided, left as it is"] += 1
             elif best == span["p"]:
                 kept["evidence agrees with the link"] += 1
             else:
                 out.append({"narration": hid, "s": span["s"], "e": span["e"], "text": span.get("t"),
-                            "old": span["p"], "new": best, "before": before, "after": after,
-                            "evidence": score})
+                            "name": name, "old": span["p"], "new": best, "before": before,
+                            "after": after, "evidence": {w: c for w, c in score.items() if c}})
     return out, kept
 
 
@@ -193,7 +335,7 @@ def main():
     with open(args.log, "w") as handle:
         json.dump(planned, handle, ensure_ascii=False, indent=0)
     print(f"{len(planned)} links to move;", dict(kept), "->", args.log)
-    print("moves:", dict(Counter((m["old"], m["new"]) for m in planned)))
+    print("moves:", dict(Counter((m["name"], m["old"], m["new"]) for m in planned)))
     written, english_left, failures = apply(args.es_host, planned, args.index, live=args.live)
     print(f"{written} narrations {'written' if args.live else 'would be written'}; "
           f"English left where it does not pair off: {len(english_left)}"
