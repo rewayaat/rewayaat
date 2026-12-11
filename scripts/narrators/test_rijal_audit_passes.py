@@ -237,3 +237,12 @@ def test_an_unpaired_word_is_read_by_its_letters_in_place():
     rc.arabic_for_english_rows(doc, rc.english_to_arabic([other, doc]))
     assert doc["chain_from"][0]["name_ar"] == "عبد الله بن جبلة"
     assert not doc["chain_from"][1].get("name_ar")
+
+
+def test_a_name_joined_by_waw_is_found():
+    import relations_check as rc
+    other = {"display_en": "Abd Allah ibn Ghalib", "display_ar": "عبد الله بن غالب"}
+    doc = {"entries": [{"text_ar": "روى عن إسحاق بن عمار، وعبد الله بن غالب"}],
+           "chain_from": [{"name": "Abd Allah ibn Ghalib"}]}
+    rc.arabic_for_english_rows(doc, rc.english_to_arabic([other, doc]))
+    assert doc["chain_from"][0]["name_ar"] == "عبد الله بن غالب"

@@ -709,7 +709,9 @@ def arabic_for_english_rows(doc, words):
                     STATS["English-only names found in their entry by their letters"] += 1
                 continue
             options = [[a for a, _ in words[w].most_common(3)] for w in ours]
-            found = {" ".join(c) for c in itertools.product(*options) if f" {' '.join(c)} " in text}
+            # al-Khoei's lists join their names with «و»: «وعبد الله بن غالب».
+            found = {" ".join(c) for c in itertools.product(*options)
+                     if f" {' '.join(c)} " in text or f" و{' '.join(c)} " in text}
             # «عبد الله بن غالب» and «عبد الله ابن غالب», «أبو وليد» and «أبي وليد», are one
             # name in two cases or spellings, not two candidates.
             same = {re.sub(r"(?<=\S) ابن ", " بن ", re.sub(r"\bاب[يا]\b", "ابو", f)) for f in found}
