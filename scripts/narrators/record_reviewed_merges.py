@@ -10,6 +10,11 @@ books that make them one man:
 An item may instead name the entry keys themselves, as "sources", when one of them is an entry
 a split recorded in the same round takes off its page.
 
+An item with "retract" withdraws earlier decisions by id, when the merge itself answers the
+question they left open. An agent's «not the same» between a bare «إسحاق بن عمار» mention and
+Ibn Ḥayyān's entry rested on the name being disputed between him and al-Sābāṭī; once the two
+are one man, it holds that man's own mentions off his page.
+
 Each becomes a reviewer «same» over the entry keys the two people hold — the entries their
 pages show, read from the served narrator index — with the reason and the quote as its
 evidence. Entry keys only: build_people lets a «same» join people only when every key in it
@@ -68,6 +73,8 @@ def main():
 
     with open(args.judgements) as handle:
         judgements = json.load(handle)
+    retractions = [item for item in judgements if item.get("retract")]
+    judgements = [item for item in judgements if not item.get("retract")]
     ids = sorted({i for item in judgements for i in (item["primary"], item["other"])})
     keys = entry_keys(args.es_host, args.index, ids)
     run = args.run or "review:" + os.path.splitext(os.path.basename(args.judgements))[0]
@@ -89,6 +96,11 @@ def main():
             sources=sources,
             evidence={"why": item["reason"], "quote": item["quote"],
                       "people": [item["primary"], item["other"]]},
+            origin={"run": run, "group": item.get("group")}))
+    for item in retractions:
+        decisions.append(make_decision(
+            "retract", method="answered_by_reviewed_merge", actor="reviewer", confidence="high",
+            targets=item["retract"], evidence={"why": item["reason"], "quote": item.get("quote")},
             origin={"run": run, "group": item.get("group")}))
     print(f"{len(decisions)} decisions, {len(missing)} judgements naming an id no longer held")
     for pair in missing:

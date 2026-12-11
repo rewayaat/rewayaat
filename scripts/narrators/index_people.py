@@ -552,6 +552,10 @@ HEADING_CORRECTED = {
     # البراثي» — al-Kashshī's shaykh, whom al-Ṭūsī's copy heads «البرناني». His own Khoei
     # entry is headed «محمد بن الحسن البراثي».
     "n012308": "محمد بن الحسن البراثي",
+    # al-Ardabīlī heads him by his kunya, «أبو على الأشعري اسمه محمد بن عيسى بن عبد الله بن سعد»;
+    # al-Khoei by his name. The kunya alone hid the father of Aḥmad b. Muḥammad b. ʿĪsā, whose
+    # «والد أبي جعفر» entry was filed under al-Yaqṭīnī for want of a page that said who he was.
+    "n035674": "محمد بن عيسى بن عبد الله الأشعري",
     # Not a slip but a heading cut short: al-Kashshī's line is «في إبراهيم بن عبد الحميد
     # الصنعاني», and the extraction kept «ابراهيم بن عبد الحميد», which is also al-Asadī's
     # page. al-Khoei heads him «إبراهيم بن عبد الحميد الصنعاني».
