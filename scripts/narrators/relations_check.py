@@ -793,7 +793,13 @@ def one_side_only(doc, beside):
             doc[field] = kept
 
 
-def turn_by_order(doc, beside):
+#: Two men who died this close together are contemporaries, and each may have heard the other
+#: (mudabbaj): the order of a few lines does not turn an index row between them. Al-Ṣaffār
+#: (d. 290) and Saʿd b. ʿAbd Allāh (d. 299), al-Bazanṭī (221) and Ṣafwān b. Yaḥyā (210).
+CONTEMPORARIES = 20
+
+
+def turn_by_order(doc, beside, by_id=None):
     """An index row the lines contradict, and none supports, turns round: Ibn Muskān's index
     gives ʿAbd al-Karīm as his teacher, and every line holding both prints ʿAbd al-Karīm
     ahead of him. A book's own words are not turned, only an index's summary of them."""
@@ -806,6 +812,10 @@ def turn_by_order(doc, beside):
                 kept.append(row)
                 continue
             said, _ = _sides_say(beside, pid)
+            mine = (doc.get("life") or {}).get("died")
+            his = (((by_id or {}).get(pid) or {}).get("life") or {}).get("died")
+            if mine and his and abs(mine - his) <= CONTEMPORARIES:
+                said = None
             if said and said != side:
                 moves[OTHER[field]].append(row)
                 STATS["index rows the order of the chains turns round"] += 1
@@ -921,7 +931,7 @@ def run(documents, neighbours):
         imams_out_of_the_lists(doc, by_id)
         check_dates(doc, by_id, beside)
         one_way(doc, beside)
-        turn_by_order(doc, beside)
+        turn_by_order(doc, beside, by_id)
         one_side_only(doc, beside)
         flag_dates(doc, by_id, beside)
         weigh_index_rows(doc, beside)
