@@ -126,6 +126,15 @@ CONTEXT_RULES = [
 ]
 
 
+# Spans a neighbour shows to be a named other man: (folded name, linked man, the man printed
+# after it, the man it is, why).
+CONTEXT_MOVES = [
+    ("الحارث", "n027760", {"i01"}, "n005885",
+     "«أبو إسحاق عن الحارث عن علي» is al-Ḥārith al-Aʿwar, ʿAlī's companion; n027760 is a "
+     "companion of al-Ṣādiq in al-Ṭūsī"),
+]
+
+
 COMPILERS = {
     "Al-Kāfi": "n001052",
     "Al-Amālī": "n001075", "Al-Khiṣāl": "n001075", "Thawāb al-Aʿmāl wa ʿiqāb al-Aʿmāl": "n001075",
@@ -390,6 +399,15 @@ def moves(all_chains):
                             and span.get("p") == r[1]
                             and (before in r[2] or opening in r[2])
                             and (r[3] is None or after in r[3])), None)
+            printed_next = (spans[i + 1].get("p") if i + 1 < len(spans)
+                            and spans[i + 1].get("joined", True) else None)
+            shift = next((r for r in CONTEXT_MOVES if folded == r[0] and span.get("p") == r[1]
+                          and printed_next in r[2]), None)
+            if shift:
+                out.append({"narration": hid, "s": span["s"], "e": span["e"], "text": span.get("t"),
+                            "name": folded, "old": span["p"], "new": shift[3], "before": before,
+                            "after": after, "evidence": {"rule": shift[4]}})
+                continue
             if context:
                 out.append({"narration": hid, "s": span["s"], "e": span["e"], "text": span.get("t"),
                             "name": name or folded, "old": span["p"], "new": None, "before": before,
