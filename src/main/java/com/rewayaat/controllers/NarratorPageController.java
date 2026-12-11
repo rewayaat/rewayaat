@@ -68,6 +68,9 @@ public class NarratorPageController {
     private ProminentNarrators prominent;
 
     @Autowired
+    private com.rewayaat.service.SearchFacets searchFacets;
+
+    @Autowired
     private MessageSource messages;
 
     /**
@@ -454,6 +457,12 @@ public class NarratorPageController {
 
         model.addAttribute("narrations", narrations);
         model.addAttribute("narrationTotal", narrationTotal);
+        // The band's figure leads to the search filtered to this man, which lists them all in
+        // every book. Never for an Imam (his chain links do not cover the narrations that
+        // name him only in the body), and not at all while the filter is switched off.
+        model.addAttribute("narrationsSearchUrl",
+                searchFacets.enabled() && id != null && id.matches("^n\\d{6}$")
+                        ? locale.prefix() + "/?narrator=" + id : null);
         model.addAttribute("searchedNames", naming.get("searched_for"));
         model.addAttribute("narrationBooks", booksRead(locale, naming.get("books")));
         String filters = (tag == null || tag.isBlank() ? "" : "&tag=" + encode(tag))

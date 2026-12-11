@@ -1013,3 +1013,14 @@ html[lang="ar"] #narrator-view .hadith-reading-foot .text-toggle {
     font-family: var(--font-ui);
     font-size: 0.95rem;
 }
+
+/* The band's figure is a link into the search filtered to this man (issue #170). It keeps
+   the figure's own look; only the underline says it is a link. */
+.corpus-band__narrations {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(36, 91, 198, 0.35);
+    text-underline-offset: 4px;
+}
+.corpus-band__narrations:hover { text-decoration-color: currentColor; }
+.corpus-band__narrations:focus-visible { outline: 3px solid #245bc6; outline-offset: 3px; }

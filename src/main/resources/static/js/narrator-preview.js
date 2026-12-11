@@ -203,6 +203,15 @@
             ? '<b>' + escaped(digits(Number(man.chains).toLocaleString(arabic() ? "ar" : "en"))) + "</b> "
                 + escaped(t("narrators.preview.chains", arabic() ? "سند" : "chains"))
             : (man.book_count ? escaped(countPhrase(man.book_count, "narrators.books")) : "");
+        // For a narrator the figure is a link into the search filtered to him, the same
+        // number from the same query. An Imam's id is not one the filter takes. nofollow:
+        // the filter is a tool for a reader, not a page for a crawler to walk.
+        if (man.chains && /^n\d{6}$/.test(man.person_id || "")) {
+            var figure = '<b>' + escaped(digits(Number(man.chains).toLocaleString(arabic() ? "ar" : "en"))) + "</b>";
+            chains = '<a class="pv__chains" rel="nofollow" href="' + escaped(prefix() + "/?narrator=" + man.person_id) + '">'
+                + t("js.facets.chainsCount", arabic() ? "{0} رواية" : "{0} narrations")
+                    .split("{0}").map(escaped).join(figure) + "</a>";
+        }
         // The name sits beside the seal; the seal's colour is his generation and its ring
         // the weight of the corpus that runs through him.
         return '<div class="pv__head" style="--tint:' + tint + '">'

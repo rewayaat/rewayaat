@@ -79,9 +79,75 @@ abstract class SearchFacetsSeed extends ElasticsearchTestSupport {
         client.index(i -> i.index(INDEX).id(id).withJson(new StringReader(json)).refresh(Refresh.True));
     }
 
+    /** A narrator document with every field the page and the name lookup read. */
     private void narrator(String id, String ar, String en, String slug, String movedTo) throws Exception {
-        String json = "{\"person_id\":\"" + id + "\",\"display_ar\":\"" + ar + "\",\"display_en\":\"" + en
-                + "\",\"slug\":\"" + slug + "\"" + (movedTo == null ? "" : ",\"moved_to\":\"" + movedTo + "\"") + "}";
+        java.util.Map<String, Object> doc = new java.util.LinkedHashMap<>();
+        doc.put("person_id", id);
+        doc.put("display_ar", ar);
+        doc.put("display_en", en);
+        doc.put("display_en_made", false);
+        doc.put("slug", slug);
+        doc.put("kind", "narrator");
+        doc.put("names_ar", List.of(ar));
+        doc.put("headings_ar", List.of(ar));
+        doc.put("search_ar", List.of(ar));
+        doc.put("normalized_ar", List.of(ar));
+        doc.put("names_en", List.of());
+        doc.put("names_group_ar", List.of());
+        doc.put("names_group_en", List.of());
+        doc.put("normalized_en", List.of());
+        doc.put("kunyahs_ar", List.of());
+        doc.put("titles", List.of());
+        doc.put("nisbas_ar", List.of());
+        doc.put("nisbas_en", List.of());
+        doc.put("books", List.of("tusi"));
+        doc.put("entry_count", 1);
+        doc.put("entries", List.of());
+        doc.put("verdicts", List.of());
+        doc.put("where_books_stand", List.of());
+        doc.put("reported_without_a_passage", List.of());
+        doc.put("for_him", List.of());
+        doc.put("against_him", List.of());
+        doc.put("for_him_ar", List.of());
+        doc.put("against_him_ar", List.of());
+        doc.put("standing", "unstated");
+        doc.put("standing_rests_on", "");
+        doc.put("said_by", List.of());
+        java.util.Map<String, Object> life = new java.util.LinkedHashMap<>();
+        for (String key : List.of("city", "city_ar", "died", "died_ar", "city_reported", "city_reported_ar",
+                "died_reported", "died_reported_ar")) {
+            life.put(key, null);
+        }
+        life.put("imams", List.of());
+        life.put("imams_ar", List.of());
+        life.put("no_imam", true);
+        life.put("no_imam_books", List.of());
+        life.put("no_imam_books_ar", List.of());
+        doc.put("life", life);
+        doc.put("blurb", en);
+        doc.put("blurb_ar", ar);
+        doc.put("generations", List.of());
+        doc.put("imam_ordinals", List.of());
+        doc.put("cities_or_tribes", List.of());
+        doc.put("death_years", List.of());
+        doc.put("unsaid_from", List.of());
+        doc.put("unsaid_to", List.of());
+        doc.put("chain_from", List.of());
+        doc.put("chain_to", List.of());
+        doc.put("imams_from", List.of());
+        doc.put("imams_to", List.of());
+        doc.put("teacher_count", 0);
+        doc.put("student_count", 0);
+        doc.put("chain_only_count", 0);
+        doc.put("mention_count", 1);
+        doc.put("holds_entry", true);
+        doc.put("chain_count", 2);
+        doc.put("sect_flags", List.of());
+        doc.put("also_named", java.util.Map.of("names", List.of(), "variant", List.of(), "conjecture", List.of()));
+        if (movedTo != null) {
+            doc.put("moved_to", movedTo);
+        }
+        String json = new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(doc);
         client.index(i -> i.index(NARRATORS).id(id).withJson(new StringReader(json)).refresh(Refresh.True));
     }
 }

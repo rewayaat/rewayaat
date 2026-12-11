@@ -715,3 +715,13 @@ html[dir="rtl"] .pv__ar { text-align: right; padding-right: 0; padding-left: 1.4
 /* With no grade row, the foot still sits at the bottom of the card, in the row that
    takes the slack, so the cards in a row end on one line. */
 .ncard__foot { grid-row: 4; }
+
+/* «N narrations» in the preview card's foot is a link into the search filtered to him. */
+.pv__foot a.pv__chains {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(30, 58, 95, 0.4);
+    text-underline-offset: 3px;
+}
+.pv__foot a.pv__chains:hover { text-decoration-color: currentColor; }
+.pv__foot a.pv__chains:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
