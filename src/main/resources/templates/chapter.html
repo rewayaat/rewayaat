@@ -2,6 +2,7 @@
 <html th:lang="${htmlLang} ?: 'en'" th:dir="${htmlDir} ?: 'ltr'" lang="en" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/site :: sitehead}"></head>
 <body>
+<th:block th:replace="~{fragments/facet-icons :: sprite}"></th:block>
 <nav th:replace="~{fragments/site :: sitenav}"></nav>
 
 <main class="container py-3" th:style="${shelfBook != null} ? |--leather:${shelfBook.leather}|">
@@ -28,26 +29,138 @@
 
     <div th:replace="~{fragments/site :: ornament}"></div>
 
-    <!-- The chapter's tag facet, the one thing reading mode had that these pages did
-         not. Server-rendered as links, so it works without scripts and each filtered
-         view is a real URL a reader can share. -->
-    <div class="tag-filter-bar tag-filter-bar--results mb-3" th:if="${!#lists.isEmpty(tagFacets)}">
-        <div class="tag-filter-bar__head">
-            <span class="tag-filter-bar__label" th:text="#{chapter.filterByTag}">Filter by Tag</span>
-            <a class="tag-filter-bar__clear" th:if="${activeTag != null}" th:href="${clearTagUrl}" th:text="#{chapter.clear}">Clear</a>
+    <!-- The chapter's filters (issue #170): the search page's panel, by topic and by
+         narrator. Every narration of the chapter is already on the page, so picking is done
+         here by chapter-filter.js and asks the server nothing. Picks are buttons: no URL per
+         filter for a crawler to walk. Hidden until the script runs, since without it the
+         buttons would do nothing. -->
+    <div class="chapter-filter" data-chapter-filter hidden
+         th:if="${#lists.size(narrations) > 1 and (!#lists.isEmpty(tagFacets) or !#lists.isEmpty(narratorFacets))}"
+         th:attr="data-initial-tag=${activeTag},data-total=${#lists.size(narrations)},
+                  data-t-any-topic=#{js.facets.anyTopic},data-t-any-narrator=#{js.facets.anyNarrator},
+                  data-t-and-more=#{js.facets.andMore},data-t-more-count=#{js.facets.moreCount},
+                  data-t-topics-one=#{js.facets.topicsOne},data-t-topics-many=#{js.facets.topicsMany},
+                  data-t-narrators-one=#{js.facets.narratorsOne},data-t-narrators-many=#{js.facets.narratorsMany},
+                  data-t-only-one=#{js.facets.onlyOne},data-t-none-here=#{js.facets.noneHere},
+                  data-t-remove=#{js.facets.remove},data-t-topic=#{js.facets.topic},data-t-narrator=#{js.facets.narrator},
+                  data-t-show-more=#{js.showMore},data-t-show-fewer=#{js.showFewer},
+                  data-t-show-many=#{chapter.filter.showMany},data-t-show-one=#{chapter.filter.showOne},
+                  data-t-shown=#{chapter.filter.shown}">
+
+        <div class="search-active-filters" data-cf-active hidden>
+            <span class="search-active-filters__label" th:text="#{js.facets.activeLabel}">Filtered by</span>
+            <span class="chapter-filter__chips" data-cf-chips></span>
+            <button type="button" class="btn btn-link btn-sm search-active-filters__clear" data-cf-clear
+                    th:text="#{js.facets.clearAll}">Clear all filters</button>
         </div>
-        <div class="tag-filter-bar__pills">
-            <!-- Same classes the search page's filter pills use. They had drifted: the
-                 count sat in .topic-pill__count, which is plain dimmed text, while the
-                 search page put it in .tag-filter-bar__pill-count, the filled badge. Same
-                 bar, same data, two different-looking pills. -->
-            <a class="topic-pill tag-filter-bar__pill" th:each="facet : ${tagFacets}"
-               th:href="${facet.active} ? ${clearTagUrl} : ${facet.url}"
-               rel="nofollow"
-               th:classappend="${facet.active} ? 'topic-pill--active' : ''">
-                <span class="tag-filter-bar__pill-label" th:text="${facet.label}">Tag</span>
-                <span class="tag-filter-bar__pill-count" th:text="${facet.count}">2</span>
-            </a>
+
+        <div class="search-filterbar" data-cf-bar hidden>
+            <button type="button" class="search-filterbar__open" data-cf-open
+                    aria-controls="chapter-filters" aria-haspopup="dialog" aria-expanded="false">
+                <i class="fa fa-sliders" aria-hidden="true"></i>
+                <span th:text="#{js.facets.filterButton}">Filter</span>
+                <span class="search-filterbar__count" data-cf-pin-count hidden></span>
+            </button>
+            <div class="search-filterbar__chips" data-cf-bar-chips hidden></div>
+            <span class="search-filterbar__hint" data-cf-bar-hint th:text="#{chapter.filter.hintShort}">Topic or narrator</span>
+        </div>
+        <div class="search-sheet-backdrop" data-cf-backdrop hidden aria-hidden="true"></div>
+
+        <div class="search-filters" id="chapter-filters" data-cf-panel
+             th:style="|--facet-cols: ${(#lists.isEmpty(tagFacets) ? 0 : 1) + (#lists.isEmpty(narratorFacets) ? 0 : 1)}|">
+            <div class="search-filters__sheet-head" data-cf-sheet-only hidden>
+                <span class="search-filters__grip" aria-hidden="true"></span>
+                <h2 class="search-filters__sheet-title" id="chapter-filters-title">
+                    <i class="fa fa-sliders" aria-hidden="true"></i>
+                    <span th:text="#{chapter.filter.title}">Filter this chapter</span>
+                </h2>
+                <button type="button" class="search-filters__sheet-close" data-cf-close
+                        th:attr="aria-label=#{js.facets.close}" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="search-filters__intro" data-cf-wide-only>
+                <i class="fa fa-sliders search-filters__intro-icon" aria-hidden="true"></i>
+                <span class="search-filters__intro-title" th:text="#{chapter.filter.title}">Filter this chapter</span>
+                <span class="search-filters__intro-hint" th:text="#{chapter.filter.hint}">Narrow this chapter by topic or narrator</span>
+            </div>
+            <div class="search-filters__grid">
+
+                <section class="search-facet search-facet--topic" data-cf-section="topic"
+                         th:unless="${#lists.isEmpty(tagFacets)}">
+                    <div class="search-facet__head">
+                        <button type="button" class="search-facet__toggle" id="cf-head-topic" data-cf-toggle
+                                aria-controls="cf-body-topic" aria-expanded="false">
+                            <span class="search-facet__icon" aria-hidden="true"><svg><use href="#ico-topic"></use></svg></span>
+                            <span class="search-facet__label">
+                                <span class="search-facet__title-row">
+                                    <span class="search-facet__title" th:text="#{js.facets.topic}">Topic</span>
+                                    <span class="search-facet__available" data-cf-available></span>
+                                </span>
+                                <span class="search-facet__summary" data-cf-summary></span>
+                            </span>
+                            <span class="search-facet__badge" data-cf-badge hidden></span>
+                            <i class="fa fa-angle-down search-facet__chevron" data-cf-chevron aria-hidden="true"></i>
+                        </button>
+                        <div class="search-facet__preview" data-cf-preview hidden></div>
+                    </div>
+                    <div class="search-facet__body" id="cf-body-topic" role="group"
+                         aria-labelledby="cf-head-topic" data-cf-body hidden>
+                        <div class="tag-filter-bar__pills">
+                            <button type="button" class="topic-pill tag-filter-bar__pill" aria-pressed="false"
+                                    th:each="facet : ${tagFacets}" th:attr="data-cf-option=${facet.slug}">
+                                <span class="tag-filter-bar__pill-label"><bdi th:text="${facet.label}">Tag</bdi></span>
+                                <span class="tag-filter-bar__pill-count" data-cf-count
+                                      th:text="${@localeDigits.of(facet.count)}">2</span>
+                            </button>
+                        </div>
+                        <button type="button" class="tag-filter-bar__toggle search-facet__more" data-cf-more hidden></button>
+                    </div>
+                </section>
+
+                <section class="search-facet search-facet--narrator" data-cf-section="narrator"
+                         th:unless="${#lists.isEmpty(narratorFacets)}">
+                    <div class="search-facet__head">
+                        <button type="button" class="search-facet__toggle" id="cf-head-narrator" data-cf-toggle
+                                aria-controls="cf-body-narrator" aria-expanded="false">
+                            <span class="search-facet__icon" aria-hidden="true"><svg><use href="#ico-narrator"></use></svg></span>
+                            <span class="search-facet__label">
+                                <span class="search-facet__title-row">
+                                    <span class="search-facet__title" th:text="#{js.facets.narrator}">Narrator</span>
+                                    <span class="search-facet__available" data-cf-available></span>
+                                </span>
+                                <span class="search-facet__summary" data-cf-summary></span>
+                            </span>
+                            <span class="search-facet__badge" data-cf-badge hidden></span>
+                            <i class="fa fa-angle-down search-facet__chevron" data-cf-chevron aria-hidden="true"></i>
+                        </button>
+                        <div class="search-facet__preview" data-cf-preview hidden></div>
+                    </div>
+                    <div class="search-facet__body" id="cf-body-narrator" role="group"
+                         aria-labelledby="cf-head-narrator" data-cf-body hidden>
+                        <div class="search-facet__find-row" th:if="${#lists.size(narratorFacets) > 15}">
+                            <input type="search" class="form-control chapter-filter__find" data-cf-find autocomplete="off"
+                                   th:attr="placeholder=#{chapter.filter.findNarrator},aria-label=#{chapter.filter.findNarrator}"/>
+                        </div>
+                        <div class="tag-filter-bar__pills">
+                            <button type="button" class="search-pill search-pill--narrator tag-filter-bar__pill" aria-pressed="false"
+                                    th:each="facet : ${narratorFacets}" th:attr="data-cf-option=${facet.id}">
+                                <span class="search-pill__avatar search-pill__avatar--narrator" aria-hidden="true"><svg><use href="#ico-narrator"></use></svg></span>
+                                <span class="tag-filter-bar__pill-label"><bdi th:text="${facet.label}">Zurara</bdi></span>
+                                <span class="search-pill__count" data-cf-count
+                                      th:text="${@localeDigits.of(facet.count)}">12</span>
+                                <i class="fa fa-check search-pill__state" data-cf-tick aria-hidden="true" hidden></i>
+                            </button>
+                        </div>
+                        <button type="button" class="tag-filter-bar__toggle search-facet__more" data-cf-more hidden></button>
+                    </div>
+                </section>
+            </div>
+            <div class="search-filters__sheet-foot" data-cf-sheet-only hidden>
+                <button type="button" class="search-filters__sheet-clear" data-cf-clear hidden
+                        th:text="#{js.facets.clearAll}">Clear all filters</button>
+                <button type="button" class="search-filters__sheet-show" data-cf-show>Show</button>
+            </div>
         </div>
     </div>
 
@@ -61,19 +174,22 @@
 
     <h2 class="hub-group__label">
         <span th:text="#{chapter.inThisChapter}">In this chapter</span>
-        <span class="hub-group__note" th:if="${activeTag != null}"
-              th:text="#{chapter.filteredBy(${activeTagLabel})}">filtered</span>
+        <span class="hub-group__note" data-cf-shown hidden></span>
     </h2>
 
-    <p class="text-muted" th:if="${#lists.isEmpty(narrations)}"
-       th:text="#{chapter.noneWithTag}">No narrations in this chapter carry that tag.</p>
+    <p class="text-muted chapter-filter__none" data-cf-none hidden>
+        <span th:text="#{chapter.filter.none}">No narration in this chapter matches these filters.</span>
+        <button type="button" class="btn btn-link btn-sm p-0 align-baseline" data-cf-clear
+                th:text="#{js.facets.clearAll}">Clear all filters</button>
+    </p>
 
     <!-- The same card the search results render, from the same fragment and the same
          CSS classes, so moving between the two never feels like changing product. -->
     <section id="hadithView" class="hadith-static-list">
         <div class="hadith-layout">
             <div class="hadith-content">
-                <div class="hadith-entry" th:each="narration, it : ${narrations}">
+                <div class="hadith-entry" th:each="narration, it : ${narrations}"
+                     th:attr="data-tags=${narration.filterTags},data-narrators=${narration.filterNarrators}">
                     <div th:replace="~{fragments/hadith-card :: card(${narration}, ${narration.number})}"></div>
                 </div>
             </div>
@@ -112,6 +228,7 @@
 <script src="/js/narration-collapse.js" th:src="@{/js/narration-collapse.js}"></script>
 <script src="/js/narrator-preview.js" th:src="@{/js/narrator-preview.js}" defer></script>
 <script src="/js/rijal-chain.js" th:src="@{/js/rijal-chain.js}" defer></script>
+<script src="/js/chapter-filter.js" th:src="@{/js/chapter-filter.js}" defer></script>
 <th:block th:replace="~{fragments/site :: analytics}"></th:block>
 </body>
 </html>

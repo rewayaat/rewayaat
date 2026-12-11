@@ -19182,3 +19182,21 @@ body.search-sheet-open {
     background: rgba(255, 255, 255, 0.16);
     color: #fff;
 }
+
+/* The chapter page's filters (issue #170): the search page's panel, with room before the
+   Export button and the list beneath it. */
+.chapter-filter {
+    margin-bottom: 0.9rem;
+}
+
+.chapter-filter .search-facet__find-row {
+    margin-bottom: 0.6rem;
+}
+
+.chapter-filter__find {
+    max-width: 26rem;
+}
+
+.chapter-filter__none {
+    margin: 1rem 0 2rem;
+}

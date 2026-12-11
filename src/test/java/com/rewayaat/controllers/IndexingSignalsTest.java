@@ -144,7 +144,6 @@ class IndexingSignalsTest {
     @Test
     void tagFilterLinksAreNofollow() throws IOException {
         for (Path template : new Path[]{
-                Path.of("src/main/resources/templates/chapter.html"),
                 Path.of("src/main/resources/templates/fragments/hadith-card.html")}) {
             Matcher pill = Pattern.compile("<a\\b[^>]*\\btopic-pill\\b[^>]*>").matcher(read(template));
             int pills = 0;
@@ -157,6 +156,20 @@ class IndexingSignalsTest {
             assertTrue(pills > 0, "found no tag pills in " + template.getFileName()
                     + ", so this test is not checking anything");
         }
+    }
+
+    /**
+     * The chapter page's filters (issue #170) pick in the browser: their options are buttons,
+     * never links, so the panel adds no URL for a crawler to walk. The {@code ?tag=} links it
+     * used to carry were some 19,600 server-rendered pages of the kind the November fleet fed on.
+     */
+    @Test
+    void chapterFiltersAreButtonsNotLinks() throws IOException {
+        String chapter = read(Path.of("src/main/resources/templates/chapter.html"));
+        assertFalse(Pattern.compile("<a\\b[^>]*\\b(topic-pill|search-pill|tag-filter-bar__pill)\\b").matcher(chapter).find(),
+                "chapter.html links a filter option; it must be a button");
+        assertFalse(chapter.contains("?tag="), "chapter.html builds a ?tag= URL");
+        assertTrue(chapter.contains("data-cf-option"), "the chapter filter options are gone, so this test checks nothing");
     }
 
     /**

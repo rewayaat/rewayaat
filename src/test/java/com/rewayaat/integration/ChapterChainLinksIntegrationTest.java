@@ -24,6 +24,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -139,6 +140,36 @@ class ChapterChainLinksIntegrationTest extends ElasticsearchTestSupport {
                 "the English chain carries no link on " + NAME_EN);
     }
 
+    @Test
+    @DisplayName("the chapter's filters are marks on the page, not links")
+    void theChapterFiltersPickOnThePage() {
+        // Issue #170: the chapter filters by topic and narrator in the browser. Each
+        // narration carries what it is filtered by; the options are buttons; ?tag= is
+        // still answered, with the whole chapter, that topic picked and noindex.
+        String html = restTemplate.getForObject(chapterUrl(), String.class);
+        assertNotNull(html);
+        assertTrue(html.contains("data-narrators=\"" + PERSON + "\""),
+                "a narration does not carry the narrator its chain is linked to");
+        assertTrue(html.contains("data-tags=\"gentleness manners\""),
+                "a narration does not carry its topics");
+        assertTrue(html.contains("data-cf-option=\"gentleness\""), "no topic option");
+        String panel = html.substring(html.indexOf("data-chapter-filter"), html.indexOf("hub-list-actions"));
+        assertFalse(panel.contains("?tag=") || panel.contains("<a "), "the filter panel links a view");
+        assertFalse(html.contains("data-initial-tag"), "a plain chapter starts with a topic picked");
+        assertFalse(html.contains("name=\"robots\""), "a plain chapter carries a robots directive");
+
+        String tagged = restTemplate.getForObject(chapterUrl() + "?tag=manners", String.class);
+        assertNotNull(tagged);
+        assertTrue(tagged.contains("data-initial-tag=\"manners\""), "?tag= does not pick the topic");
+        assertTrue(tagged.contains("noindex, follow"), "a ?tag= view is indexable");
+        assertTrue(tagged.split("class=\"hadith-entry\"", -1).length - 1 == 2,
+                "a ?tag= view no longer holds the whole chapter");
+
+        String unknown = restTemplate.getForObject(chapterUrl() + "?tag=no-such-topic", String.class);
+        assertNotNull(unknown);
+        assertFalse(unknown.contains("data-initial-tag"), "a topic the chapter lacks is picked");
+    }
+
     /** The chapter's real URL, from the catalogue rather than a guessed slug. */
     private String chapterUrl() {
         return new BookCatalog().books().stream()
@@ -162,6 +193,7 @@ class ChapterChainLinksIntegrationTest extends ElasticsearchTestSupport {
         doc.put("english", ENGLISH);
         doc.put("arabic", ARABIC);
         doc.put("chain_links", List.of(span(chainOf("arabicChain"), NAME_AR)));
+        doc.put("topic_tags", "1".equals(number) ? List.of("gentleness", "manners") : List.of("gentleness"));
         doc.put("chain_links_en", List.of(span(chainOf("englishChain"), NAME_EN)));
         // So that the page carries the panel as well, which is what made the missing links
         // look like a resolver that had found nobody rather than like a missing field.
