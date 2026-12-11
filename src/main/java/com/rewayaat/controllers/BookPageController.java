@@ -10,6 +10,7 @@ import com.rewayaat.service.BookCatalog;
 import com.rewayaat.service.BookShelf;
 import com.rewayaat.service.HadithCardFactory;
 import com.rewayaat.service.QuranicInsightsService;
+import com.rewayaat.service.SearchFacets;
 import com.rewayaat.service.TopicLabelSource;
 import io.swagger.v3.oas.annotations.Hidden;
 import com.rewayaat.service.ArabicNames;
@@ -32,6 +33,7 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -67,11 +69,13 @@ public class BookPageController {
     private final BookBlurbs blurbs = new BookBlurbs();
 
     private final QuranicInsightsService quranicInsights;
+    private final SearchFacets searchFacets;
 
     public BookPageController(BookCatalog catalog, HadithCardFactory cards,
                               TopicLabelSource topicLabels, QuranicInsightsService quranicInsights,
-                              MessageSource messages) {
+                              MessageSource messages, SearchFacets searchFacets) {
         this.messages = messages;
+        this.searchFacets = searchFacets;
         this.catalog = catalog;
         this.cards = cards;
         this.topicLabels = topicLabels;
@@ -314,22 +318,25 @@ public class BookPageController {
         PageLocale locale = PageLocale.of(request);
         List<Map<String, Object>> all = narrationsIn(chapter, locale);
 
-        // The tag facet, counted over the whole chapter so the counts do not change as
-        // you filter — the same behaviour the search page's tag bar has.
-        List<Map<String, Object>> facets = tagFacets(all, tag, chapter, locale);
-        String activeTag = tag == null || tag.isBlank() ? null : tag.trim();
-        List<Map<String, Object>> narrations = activeTag == null ? all : all.stream()
-                .filter(n -> hasTag(n, activeTag))
-                .toList();
-
+        // The chapter's filters (issue #170): topic and narrator, the search page's panel.
+        // The page already holds every narration in the chapter, so the filtering is done
+        // in the reader's browser by chapter-filter.js, over data-* the cards carry. A pick
+        // is a button, not a link: no click makes a URL, and a crawler has nothing new to
+        // walk. The old ?tag= links each re-rendered the chapter on the server, some 19,600
+        // URLs of them, the pattern the November crawler fleet fed on.
+        List<Map<String, Object>> narrations = all;
+        List<Map<String, Object>> facets = tagFacets(all, null, chapter, locale);
         model.addAttribute("tagFacets", facets);
+        model.addAttribute("narratorFacets", narratorFacets(all, locale));
+        // A ?tag= URL still answers - card tag pills and bookmarks carry it - with the whole
+        // chapter and that topic picked. Only a topic the chapter holds is picked.
+        String askedTag = tag == null || tag.isBlank() ? null : tag.trim();
+        String activeTag = askedTag != null
+                && facets.stream().anyMatch(f -> askedTag.equals(f.get("slug"))) ? askedTag : null;
         model.addAttribute("activeTag", activeTag);
-        model.addAttribute("activeTagLabel",
-                activeTag == null ? null : topicLabels.label(activeTag, locale));
-        model.addAttribute("clearTagUrl", locale.prefix() + chapter.url());
         // A filtered view is a slice of a page that is already indexed, so it points its
         // canonical back at the whole chapter rather than competing with it.
-        model.addAttribute("robotsDirective", activeTag == null ? null : "noindex, follow");
+        model.addAttribute("robotsDirective", askedTag == null ? null : "noindex, follow");
 
         model.addAttribute("chapter", chapter);
         model.addAttribute("shelfBook", BookShelf.thumb(bookSlug));
@@ -480,7 +487,12 @@ public class BookPageController {
                 if (source == null) {
                     continue;
                 }
-                results.add(cards.build(hit.id(), source, chapter.url(), BASE_URL, locale));
+                Map<String, Object> card = cards.build(hit.id(), source, chapter.url(), BASE_URL, locale);
+                List<String> narratorIds = narratorIdsIn(source.get("chain_links"));
+                card.put("filterNarratorIds", narratorIds);
+                card.put("filterNarrators", String.join(" ", narratorIds));
+                card.put("filterTags", String.join(" ", slugsOf(card)));
+                results.add(card);
             }
         }
         results.sort((a, b) -> compareNumbers(str(a.get("number")), str(b.get("number"))));
@@ -554,11 +566,71 @@ public class BookPageController {
                 .map(e -> Map.<String, Object>of(
                         "slug", e.getKey(),
                         "label", topicLabels.label(e.getKey(), locale),
-                        "count", e.getValue(),
-                        "active", e.getKey().equals(activeTag),
-                        "url", locale.prefix() + chapter.url() + "?tag=" + encode(e.getKey())))
+                        "count", e.getValue()))
                 .toList();
     }
+
+    /**
+     * The chapter's narrators, most frequent first, each with the number of its narrations
+     * whose chain names him. Counted from {@code chain_links} like the search page's narrator
+     * filter, so the two agree; Imams are left out there and here (decision D6), and so is
+     * anyone with no narrator page. Empty when the kill switch is off.
+     */
+    private List<Map<String, Object>> narratorFacets(List<Map<String, Object>> narrations,
+                                                     PageLocale locale) {
+        if (!searchFacets.enabled()) {
+            return List.of();
+        }
+        Map<String, Long> counts = new HashMap<>();
+        for (Map<String, Object> narration : narrations) {
+            for (String id : narratorIdsOf(narration)) {
+                counts.merge(id, 1L, Long::sum);
+            }
+        }
+        Map<String, Long> ordered = new LinkedHashMap<>();
+        counts.entrySet().stream()
+                .sorted(Map.Entry.<String, Long>comparingByValue().reversed()
+                        .thenComparing(Map.Entry.comparingByKey()))
+                .forEach(e -> ordered.put(e.getKey(), e.getValue()));
+        List<Map<String, Object>> facets = new ArrayList<>();
+        for (Map<String, Object> facet : searchFacets.narratorFacets(ordered)) {
+            String ar = str(facet.get("display_ar"));
+            String en = str(facet.get("display_en"));
+            String label = locale.isArabic() ? (ar.isBlank() ? en : ar) : (en.isBlank() ? ar : en);
+            if (label.isBlank()) {
+                continue;
+            }
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("id", facet.get("id"));
+            row.put("label", label);
+            row.put("count", facet.get("count"));
+            facets.add(row);
+        }
+        return facets;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<String> narratorIdsOf(Map<String, Object> narration) {
+        Object raw = narration.get("filterNarratorIds");
+        return raw instanceof List<?> list ? (List<String>) list : List.of();
+    }
+
+    /** The narrators a narration's printed chain is linked to: {@code n…} ids, once each. */
+    static List<String> narratorIdsIn(Object chainLinks) {
+        if (!(chainLinks instanceof List<?> links)) {
+            return List.of();
+        }
+        java.util.LinkedHashSet<String> ids = new java.util.LinkedHashSet<>();
+        for (Object link : links) {
+            if (link instanceof Map<?, ?> map && map.get("p") instanceof String id
+                    && NARRATOR_ID.matcher(id).matches()) {
+                ids.add(id);
+            }
+        }
+        return List.copyOf(ids);
+    }
+
+    private static final java.util.regex.Pattern NARRATOR_ID = java.util.regex.Pattern.compile("n[0-9]{6}");
 
     @SuppressWarnings("unchecked")
     private static List<String> slugsOf(Map<String, Object> narration) {
@@ -566,9 +638,6 @@ public class BookPageController {
         return raw instanceof List<?> list ? (List<String>) list : List.of();
     }
 
-    private static boolean hasTag(Map<String, Object> narration, String tag) {
-        return slugsOf(narration).contains(tag);
-    }
 
 
 

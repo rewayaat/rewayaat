@@ -2,6 +2,9 @@ package com.rewayaat.core;
 
 import com.rewayaat.core.data.HadithObject;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,6 +18,18 @@ public class HadithObjectCollection {
     private long totalResultSetSize;
     private long baseResultSetSize;
     private Map<String, Long> topicTagFacets = new LinkedHashMap<>();
+
+    /** Raw counts from the aggregations; the controller turns them into labelled facets. */
+    @JsonIgnore
+    private Map<String, Long> bookCounts = new LinkedHashMap<>();
+    @JsonIgnore
+    private Map<String, Long> narratorCounts = new LinkedHashMap<>();
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private List<Map<String, Object>> bookFacets;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private List<Map<String, Object>> narratorFacets;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private Map<String, Object> appliedFilters;
 
     public HadithObjectCollection(List<HadithObject> collection, long totalResultSize) {
         this.setCollection(collection);
@@ -58,5 +73,47 @@ public class HadithObjectCollection {
 
     public void setTopicTagFacets(Map<String, Long> topicTagFacets) {
         this.topicTagFacets = topicTagFacets == null ? new LinkedHashMap<>() : topicTagFacets;
+    }
+
+    @JsonIgnore
+    public Map<String, Long> getBookCounts() {
+        return bookCounts;
+    }
+
+    public void setBookCounts(Map<String, Long> bookCounts) {
+        this.bookCounts = bookCounts == null ? new LinkedHashMap<>() : bookCounts;
+    }
+
+    @JsonIgnore
+    public Map<String, Long> getNarratorCounts() {
+        return narratorCounts;
+    }
+
+    public void setNarratorCounts(Map<String, Long> narratorCounts) {
+        this.narratorCounts = narratorCounts == null ? new LinkedHashMap<>() : narratorCounts;
+    }
+
+    public List<Map<String, Object>> getBookFacets() {
+        return bookFacets;
+    }
+
+    public void setBookFacets(List<Map<String, Object>> bookFacets) {
+        this.bookFacets = bookFacets;
+    }
+
+    public List<Map<String, Object>> getNarratorFacets() {
+        return narratorFacets;
+    }
+
+    public void setNarratorFacets(List<Map<String, Object>> narratorFacets) {
+        this.narratorFacets = narratorFacets;
+    }
+
+    public Map<String, Object> getAppliedFilters() {
+        return appliedFilters;
+    }
+
+    public void setAppliedFilters(Map<String, Object> appliedFilters) {
+        this.appliedFilters = appliedFilters;
     }
 }

@@ -61,6 +61,7 @@
 </head>
 
 <body>
+<th:block th:replace="~{fragments/facet-icons :: sprite}"></th:block>
 <div id="latest-news-bar" class="small text-center py-1"></div>
 
 <nav class="navbar navbar-expand-lg sticky-top site-nav">
@@ -174,16 +175,23 @@
                      narratorMatches.length === 1 ? 'A narrator by this name' : 'Narrators by this name') }}
             </div>
             <div class="narrator-strip__cards">
-                <a class="narrator-strip__card" v-for="narrator in narratorMatchesShown"
-                   :key="narrator.person_id" :href="narratorUrl(narrator)">
-                    <div class="narrator-strip__name" dir="rtl" lang="ar">{{ narrator.display_ar }}</div>
-                    <!-- The Arabic site stays Arabic: the Latin reading is for the English one. -->
-                    <div class="narrator-strip__name-en" v-if="narrator.display_en && !arabicSite">{{ narrator.display_en }}</div>
-                    <div class="narrator-strip__meta">
-                        <span>{{ narratorCount(narrator.entry_count, 'narrators.entries') }}</span>
-                        <span v-if="imamLine(narrator)">{{ imamLine(narrator) }}</span>
-                    </div>
-                </a>
+                <div class="narrator-strip__card" v-for="narrator in narratorMatchesShown"
+                     :key="narrator.person_id">
+                    <a class="narrator-strip__link" :href="narratorUrl(narrator)">
+                        <div class="narrator-strip__name" dir="rtl" lang="ar">{{ narrator.display_ar }}</div>
+                        <!-- The Arabic site stays Arabic: the Latin reading is for the English one. -->
+                        <div class="narrator-strip__name-en" v-if="narrator.display_en && !arabicSite">{{ narrator.display_en }}</div>
+                        <div class="narrator-strip__meta">
+                            <span>{{ narratorCount(narrator.entry_count, 'narrators.entries') }}</span>
+                            <span v-if="imamLine(narrator)">{{ imamLine(narrator) }}</span>
+                        </div>
+                    </a>
+                    <!-- The direct way from a name search to the filter. nofollow: this is a
+                         tool, not a page to be indexed (issue #170, D7). -->
+                    <a class="narrator-strip__narrations" rel="nofollow"
+                       v-if="facetsEnabled && narratorSearchHref(narrator)"
+                       :href="narratorSearchHref(narrator)">{{ tr('js.narratorStrip.narrations', 'His narrations \u2192') }}</a>
+                </div>
                 <button type="button" class="narrator-strip__more"
                         v-if="narratorMatches.length > 3"
                         v-on:click="narratorMatchesExpanded = !narratorMatchesExpanded">
@@ -195,7 +203,7 @@
             </div>
         </div>
         <div class="tag-filter-bar tag-filter-bar--results mb-3"
-             v-if="collectionMode || totalHits || allNarrations.length > 0">
+             v-if="collectionMode || totalHits || allNarrations.length > 0 || hasAnyPins">
             <div class="tag-filter-bar__results-head">
                 <div>
                     <div class="collection-hero" v-if="collectionMode">
@@ -255,10 +263,11 @@
                         </div>
                         <div class="collection-hero__meta" v-if="resultsStatusText">{{ resultsStatusText }}</div>
                     </div>
-                    <div class="results-heading-inline" v-else-if="totalHits">
-                        <h2 class="results-heading-title mb-0">{{ resultsHeadingText }}</h2>
+                    <div class="results-heading-inline" v-else-if="totalHits || hasAnyPins">
+                        <h2 class="results-heading-title mb-0" v-if="headingParts.kind === 'narrators'">{{ headingParts.before }}<template v-for="(man, index) in headingNarrators()"><a class="results-heading-link" v-bind:key="man.id" v-bind:href="narratorPageHref(man)" v-bind:title="man.title"><bdi>{{ man.label }}</bdi></a><template v-if="index < headingNarrators().length - 1">{{ narratorJoiner }}</template></template>{{ headingParts.after }} <span class="results-heading-count">&mdash; <bdi>{{ headingParts.count }}</bdi></span></h2>
+                        <h2 class="results-heading-title mb-0" v-else>{{ resultsHeadingText }}</h2>
                         <div class="results-heading-meta" v-if="resultsStatusText">{{ resultsStatusText }}</div>
-                        <div class="dropdown export-inline-menu" v-if="filteredNarrationTotal > 0">
+                        <div class="dropdown export-inline-menu" v-if="filteredNarrationTotal > 0 && allNarrations.length > 0">
                             <button class="icon-action export-inline-trigger"
                                     type="button"
                                     data-bs-toggle="dropdown"
@@ -284,37 +293,315 @@
                     <pagination v-if="collectionMode" class="pagination pagination--top"></pagination>
                 </div>
             </div>
-            <div class="tag-filter-bar__head"
-                 v-if="allNarrations.length > 0 && visibleTagFilterOptions.length > 0">
-                <div class="tag-filter-bar__meta">
-                    <div class="tag-filter-bar__title" th:text="#{chapter.filterByTag}">Filter by Tag</div>
-                </div>
-                <div class="tag-filter-bar__actions">
-                    <button type="button"
-                            class="btn btn-link btn-sm"
-                            v-if="activeTopicTags.length > 0"
-                            v-on:click="clearTagFilters" v-text="tr('js.clearAll', 'Clear all')">
+            <p class="search-facets-browse" v-if="browseBookLink">
+                <a v-bind:href="browseBookLink.href">{{ browseBookLink.before }}<bdi>{{ browseBookLink.label }}</bdi>{{ browseBookLink.after }}</a>
+            </p>
+
+            <!-- Every pin as a chip, so what is filtering stays visible with every section
+                 closed. Buttons, never links: a link to a combination of filters is a URL
+                 for a crawler to walk (issue #170, section 14.1). -->
+            <div class="search-active-filters" v-if="activeFilterChips.length > 0 && !mobileViewport">
+                <span class="search-active-filters__label">{{ tr('js.facets.activeLabel', 'Filtered by') }}</span>
+                <span class="search-chip" v-for="chip in activeFilterChips" v-bind:key="chip.kind + ':' + chip.key"
+                      v-bind:class="'search-chip--' + chip.kind">
+                    <svg class="search-chip__icon" aria-hidden="true"><use v-bind:href="'#ico-' + chip.kind"></use></svg>
+                    <span class="search-chip__type">{{ chip.typeLabel }}</span>
+                    <span class="search-chip__name" v-bind:title="chip.title"><bdi>{{ chip.label }}</bdi></span>
+                    <a class="search-chip__page" v-if="chip.href" v-bind:href="chip.href"
+                       v-bind:aria-label="chip.label" v-bind:title="chip.label">
+                        <i class="fa fa-file-text-o" aria-hidden="true"></i>
+                    </a>
+                    <button type="button" class="search-chip__remove"
+                            v-bind:aria-label="tr('js.facets.remove', 'Remove filter: {0}').replace('{0}', chip.label)"
+                            v-on:click="removeChip(chip)">
+                        <span aria-hidden="true">&times;</span>
                     </button>
-                    <button type="button"
-                            class="tag-filter-bar__toggle"
-                            v-if="hasCollapsedTagFilters"
-                            v-on:click="toggleTagFilterExpansion">
+                </span>
+                <button type="button" class="btn btn-link btn-sm search-active-filters__clear"
+                        v-on:click="clearAllFilters">{{ tr('js.facets.clearAll', 'Clear all filters') }}</button>
+            </div>
+
+            <!-- The filters (issue #170). One panel, its three sections closed until asked for:
+                 tiles side by side on a wide screen with the open one's options spread beneath
+                 them, a stack on a phone. Each section has its own colour: topics keep the
+                 site's navy and gold, books are the covers' crimson leather, narrators teal. -->
+            <!-- Phones: one row - a Filter button and the chips in force - and the panel below
+                 becomes a bottom sheet the button opens. The first narration stays in view. -->
+            <div class="search-filterbar" v-if="mobileViewport && (topicFacetVisible || bookFacetVisible || narratorFacetVisible)">
+                <button type="button" class="search-filterbar__open" ref="filterOpen"
+                        aria-controls="search-filters" aria-haspopup="dialog"
+                        v-bind:aria-expanded="filterSheetOpen ? 'true' : 'false'"
+                        v-on:click="openFilterSheet">
+                    <i class="fa fa-sliders" aria-hidden="true"></i>
+                    <span>{{ tr('js.facets.filterButton', 'Filter') }}</span>
+                    <span class="search-filterbar__count" v-if="pinCount">{{ num(pinCount) }}</span>
+                </button>
+                <div class="search-filterbar__chips" v-if="activeFilterChips.length > 0">
+                    <span class="search-chip search-chip--compact" v-for="chip in activeFilterChips"
+                          v-bind:key="'bar-' + chip.kind + ':' + chip.key"
+                          v-bind:class="'search-chip--' + chip.kind" v-bind:title="chip.typeLabel + ': ' + chip.title">
+                        <svg class="search-chip__icon" aria-hidden="true"><use v-bind:href="'#ico-' + chip.kind"></use></svg>
+                        <span class="search-chip__name"><bdi>{{ chip.label }}</bdi></span>
+                        <button type="button" class="search-chip__remove"
+                                v-bind:aria-label="tr('js.facets.remove', 'Remove filter: {0}').replace('{0}', chip.label)"
+                                v-on:click="removeChip(chip)">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </span>
+                </div>
+                <span class="search-filterbar__hint" v-else>{{ tr('js.facets.filterHintShort', 'Topic, book or narrator') }}</span>
+            </div>
+            <div class="search-sheet-backdrop" v-if="mobileViewport && filterSheetOpen"
+                 v-on:click="closeFilterSheet" aria-hidden="true"></div>
+
+            <div class="search-filters" id="search-filters" ref="filterSheet"
+                 v-if="topicFacetVisible || bookFacetVisible || narratorFacetVisible"
+                 v-bind:class="{'search-filters--sheet': mobileViewport, 'is-open': mobileViewport && filterSheetOpen}"
+                 v-bind:style="{'--facet-cols': visibleFacetCount}"
+                 v-bind:role="mobileViewport ? 'dialog' : null"
+                 v-bind:aria-modal="mobileViewport ? 'true' : null"
+                 v-bind:aria-labelledby="mobileViewport ? 'search-filters-title' : null"
+                 v-on:keydown="sheetKeydown">
+                <div class="search-filters__sheet-head" v-if="mobileViewport">
+                    <span class="search-filters__grip" aria-hidden="true"></span>
+                    <h2 class="search-filters__sheet-title" id="search-filters-title">
+                        <i class="fa fa-sliders" aria-hidden="true"></i>
+                        {{ tr('js.facets.filterTitle', 'Filter results') }}
+                    </h2>
+                    <button type="button" class="search-filters__sheet-close" ref="sheetClose"
+                            v-bind:aria-label="tr('js.facets.close', 'Close')" v-on:click="closeFilterSheet">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="search-filters__intro" v-if="!mobileViewport">
+                    <i class="fa fa-sliders search-filters__intro-icon" aria-hidden="true"></i>
+                    <span class="search-filters__intro-title">{{ tr('js.facets.filterTitle', 'Filter results') }}</span>
+                    <span class="search-filters__intro-hint">{{ tr('js.facets.filterHint', 'Narrow these results by topic, book or narrator') }}</span>
+                </div>
+                <div class="search-filters__grid">
+
+            <!-- Topic -->
+            <section class="search-facet search-facet--topic" v-if="topicFacetVisible" v-bind:class="{'is-open': facetOpen.topic && !facetSettled.topic, 'is-settled': facetSettled.topic}">
+                <div class="search-facet__head">
+                    <button type="button" class="search-facet__toggle" id="facet-head-topic"
+                            aria-controls="facet-body-topic"
+                            v-bind:aria-expanded="facetOpen.topic && !facetSettled.topic ? 'true' : 'false'"
+                            v-bind:disabled="facetSettled.topic"
+                            v-on:click="toggleFacet('topic')">
+                        <span class="search-facet__icon" aria-hidden="true"><svg><use href="#ico-topic"></use></svg></span>
+                        <span class="search-facet__label">
+                            <span class="search-facet__title-row">
+                                <span class="search-facet__title">{{ tr('js.facets.topic', 'Topic') }}</span>
+                                <span class="search-facet__available" v-if="facetAvailable.topic">{{ facetAvailable.topic }}</span>
+                            </span>
+                            <span class="search-facet__summary" v-bind:class="{'is-set': activeTopicTags.length}"><bdi>{{ facetSummary.topic }}</bdi></span>
+                        </span>
+                        <span class="search-facet__badge" v-if="activeTopicTags.length">{{ num(activeTopicTags.length) }}</span>
+                        <i class="fa fa-angle-down search-facet__chevron" aria-hidden="true" v-if="!facetSettled.topic"></i>
+                    </button>
+                    <!-- A taste of the section while it is closed: its first few options, live. -->
+                    <div class="search-facet__preview" v-if="!facetOpen.topic && facetPreview.topic.items.length">
+                        <button type="button" class="search-mini"
+                                v-for="item in facetPreview.topic.items" v-bind:key="'topic-preview-' + item.key"
+                                v-bind:class="{'is-pinned': item.pinned}"
+                                v-bind:aria-pressed="item.pinned ? 'true' : 'false'"
+                                v-bind:disabled="item.disabled"
+                                v-bind:title="item.title"
+                                v-on:click="pickPreview('topic', item.key)">
+                            <i class="fa fa-check search-mini__tick" v-if="item.pinned" aria-hidden="true"></i>
+                            <span class="search-mini__label"><bdi>{{ item.label }}</bdi></span>
+                            <span class="search-mini__count" v-if="item.count !== null">{{ num(item.count) }}</span>
+                        </button>
+                        <button type="button" class="search-facet__preview-more" v-if="facetPreview.topic.more > 0"
+                                v-on:click="toggleFacet('topic')">{{ tr('js.facets.moreCount', '+{0} more').replace('{0}', num(facetPreview.topic.more)) }}</button>
+                    </div>
+                </div>
+                <div class="search-facet__body" id="facet-body-topic" role="group"
+                     aria-labelledby="facet-head-topic" v-show="facetOpen.topic && !facetSettled.topic">
+                    <div class="tag-filter-bar__pills">
+                        <button type="button"
+                                v-for="option in visibleTagFilterOptions"
+                                v-bind:key="'tag-option-' + option.slug"
+                                class="topic-pill tag-filter-bar__pill"
+                                v-bind:class="{'topic-pill--active': activeTopicTags.includes(option.slug)}"
+                                v-bind:aria-pressed="activeTopicTags.includes(option.slug) ? 'true' : 'false'"
+                                v-on:click="applyTagFilter(option.slug)">
+                            <span class="tag-filter-bar__pill-label"><bdi>{{ option.label }}</bdi></span>
+                            <span class="tag-filter-bar__pill-count">{{ num(option.count) }}</span>
+                        </button>
+                    </div>
+                    <button type="button" class="tag-filter-bar__toggle search-facet__more"
+                            v-if="hasCollapsedTagFilters" v-on:click="toggleTagFilterExpansion">
                         {{ tagFilterExpanded ? tr('js.showFewer', 'Show fewer') : tr('js.showMore', 'Show more') }}
                     </button>
                 </div>
+            </section>
+
+            <!-- Book: any one of the pinned books may hold the narration -->
+            <section class="search-facet search-facet--book" v-if="bookFacetVisible" v-bind:class="{'is-open': facetOpen.book && !facetSettled.book, 'is-settled': facetSettled.book}">
+                <div class="search-facet__head">
+                    <button type="button" class="search-facet__toggle" id="facet-head-book"
+                            aria-controls="facet-body-book"
+                            v-bind:aria-expanded="facetOpen.book && !facetSettled.book ? 'true' : 'false'"
+                            v-bind:disabled="facetSettled.book"
+                            v-on:click="toggleFacet('book')">
+                        <span class="search-facet__icon" aria-hidden="true"><svg><use href="#ico-book"></use></svg></span>
+                        <span class="search-facet__label">
+                            <span class="search-facet__title-row">
+                                <span class="search-facet__title">{{ tr('js.facets.book', 'Book') }}</span>
+                                <span class="search-facet__available" v-if="facetAvailable.book">{{ facetAvailable.book }}</span>
+                            </span>
+                            <span class="search-facet__summary" v-bind:class="{'is-set': activeBooks.length}"><bdi>{{ facetSummary.book }}</bdi></span>
+                        </span>
+                        <span class="search-facet__badge" v-if="activeBooks.length">{{ num(activeBooks.length) }}</span>
+                        <i class="fa fa-angle-down search-facet__chevron" aria-hidden="true" v-if="!facetSettled.book"></i>
+                    </button>
+                    <!-- A taste of the section while it is closed: its first few options, live. -->
+                    <div class="search-facet__preview" v-if="!facetOpen.book && facetPreview.book.items.length">
+                        <button type="button" class="search-mini"
+                                v-for="item in facetPreview.book.items" v-bind:key="'book-preview-' + item.key"
+                                v-bind:class="{'is-pinned': item.pinned}"
+                                v-bind:aria-pressed="item.pinned ? 'true' : 'false'"
+                                v-bind:disabled="item.disabled"
+                                v-bind:title="item.title"
+                                v-on:click="pickPreview('book', item.key)">
+                            <i class="fa fa-check search-mini__tick" v-if="item.pinned" aria-hidden="true"></i>
+                            <span class="search-mini__label"><bdi>{{ item.label }}</bdi></span>
+                            <span class="search-mini__count" v-if="item.count !== null">{{ num(item.count) }}</span>
+                        </button>
+                        <button type="button" class="search-facet__preview-more" v-if="facetPreview.book.more > 0"
+                                v-on:click="toggleFacet('book')">{{ tr('js.facets.moreCount', '+{0} more').replace('{0}', num(facetPreview.book.more)) }}</button>
+                    </div>
+                </div>
+                <div class="search-facet__body" id="facet-body-book" role="group"
+                     aria-labelledby="facet-head-book" v-show="facetOpen.book && !facetSettled.book">
+                    <div class="tag-filter-bar__pills">
+                        <button type="button"
+                                v-for="option in visibleBookFilterOptions"
+                                v-bind:key="'book-option-' + option.slug"
+                                class="search-pill search-pill--book tag-filter-bar__pill"
+                                v-bind:class="{'is-pinned': option.pinned}"
+                                v-bind:aria-pressed="option.pinned ? 'true' : 'false'"
+                                v-bind:disabled="bookCapReached && !option.pinned"
+                                v-bind:title="bookCapReached && !option.pinned ? tr('js.facets.booksCap', 'Up to 5 books') : option.title"
+                                v-on:click="toggleBook(option.slug)">
+                            <span class="search-pill__avatar search-pill__avatar--book" aria-hidden="true"><svg><use href="#ico-book"></use></svg></span>
+                            <span class="tag-filter-bar__pill-label"><bdi>{{ option.label }}</bdi></span>
+                            <span class="search-pill__count" v-if="option.count !== null">{{ num(option.count) }}</span>
+                            <i class="fa fa-check search-pill__state" v-if="option.pinned" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <button type="button" class="tag-filter-bar__toggle search-facet__more"
+                            v-if="hasCollapsedBookFilters" v-on:click="toggleBookFilterExpansion">
+                        {{ bookFilterExpanded ? tr('js.showFewer', 'Show fewer') : tr('js.showMore', 'Show more') }}
+                    </button>
+                </div>
+            </section>
+
+            <!-- Narrator: every pinned man must be in the chain. v-show, not v-if: the
+                 search box is a Tom Select that has to outlive the section being hidden. -->
+            <section class="search-facet search-facet--narrator" v-show="narratorFacetVisible"
+                     v-bind:class="{'is-open': facetOpen.narrator && !facetSettled.narrator, 'is-settled': facetSettled.narrator}">
+                <div class="search-facet__head">
+                    <button type="button" class="search-facet__toggle" id="facet-head-narrator"
+                            aria-controls="facet-body-narrator"
+                            v-bind:aria-expanded="facetOpen.narrator && !facetSettled.narrator ? 'true' : 'false'"
+                            v-bind:disabled="facetSettled.narrator"
+                            v-on:click="toggleFacet('narrator')">
+                        <span class="search-facet__icon" aria-hidden="true"><svg><use href="#ico-narrator"></use></svg></span>
+                        <span class="search-facet__label">
+                            <span class="search-facet__title-row">
+                                <span class="search-facet__title">{{ tr('js.facets.narrator', 'Narrator') }}</span>
+                                <span class="search-facet__available" v-if="facetAvailable.narrator">{{ facetAvailable.narrator }}</span>
+                            </span>
+                            <span class="search-facet__summary" v-bind:class="{'is-set': activeNarrators.length}"><bdi>{{ facetSummary.narrator }}</bdi></span>
+                        </span>
+                        <span class="search-facet__badge" v-if="activeNarrators.length">{{ num(activeNarrators.length) }}</span>
+                        <i class="fa fa-angle-down search-facet__chevron" aria-hidden="true" v-if="!facetSettled.narrator"></i>
+                    </button>
+                    <!-- A taste of the section while it is closed: its first few options, live. -->
+                    <div class="search-facet__preview" v-if="!facetOpen.narrator && facetPreview.narrator.items.length">
+                        <button type="button" class="search-mini"
+                                v-for="item in facetPreview.narrator.items" v-bind:key="'narrator-preview-' + item.key"
+                                v-bind:class="{'is-pinned': item.pinned}"
+                                v-bind:aria-pressed="item.pinned ? 'true' : 'false'"
+                                v-bind:disabled="item.disabled"
+                                v-bind:title="item.title"
+                                v-on:click="pickPreview('narrator', item.key)">
+                            <i class="fa fa-check search-mini__tick" v-if="item.pinned" aria-hidden="true"></i>
+                            <span class="search-mini__label"><bdi>{{ item.label }}</bdi></span>
+                            <span class="search-mini__count" v-if="item.count !== null">{{ num(item.count) }}</span>
+                        </button>
+                        <button type="button" class="search-facet__preview-more" v-if="facetPreview.narrator.more > 0"
+                                v-on:click="toggleFacet('narrator')">{{ tr('js.facets.moreCount', '+{0} more').replace('{0}', num(facetPreview.narrator.more)) }}</button>
+                    </div>
+                </div>
+                <div class="search-facet__body" id="facet-body-narrator" role="group"
+                     aria-labelledby="facet-head-narrator" v-show="facetOpen.narrator && !facetSettled.narrator">
+                    <div class="search-facet__find-row">
+                        <div class="search-facet__find">
+                            <select ref="narratorFind" autocomplete="off"></select>
+                        </div>
+                        <button type="button" class="search-facet__help" id="facet-help-narrator"
+                                aria-label="Help" v-bind:aria-label="tr('js.facets.help', 'Help')"
+                                aria-controls="facet-help-narrator-text"
+                                v-bind:aria-expanded="narratorHelpOpen ? 'true' : 'false'"
+                                v-on:click="narratorHelpOpen = !narratorHelpOpen"
+                                v-on:keydown.esc="narratorHelpOpen = false">
+                            <i class="fa fa-info-circle" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <p class="search-facet__help-text" id="facet-help-narrator-text" role="note"
+                       v-show="narratorHelpOpen">{{ tr('js.facets.narratorHelp', 'Only names linked to a narrator are counted.') }}</p>
+                    <div class="tag-filter-bar__pills">
+                        <button type="button"
+                                v-for="option in visibleNarratorFilterOptions"
+                                v-bind:key="'narrator-option-' + option.id"
+                                class="search-pill search-pill--narrator tag-filter-bar__pill"
+                                v-bind:class="{'is-pinned': option.pinned}"
+                                v-bind:aria-pressed="option.pinned ? 'true' : 'false'"
+                                v-bind:disabled="narratorCapReached && !option.pinned"
+                                v-bind:title="narratorCapReached && !option.pinned ? tr('js.facets.narratorsCap', 'Up to 3 narrators') : option.title"
+                                v-on:click="toggleNarrator(option.id)">
+                            <span class="search-pill__avatar search-pill__avatar--narrator" aria-hidden="true"><svg><use href="#ico-narrator"></use></svg></span>
+                            <span class="tag-filter-bar__pill-label"><bdi>{{ option.label }}</bdi></span>
+                            <span class="search-facet__hint" v-if="option.hint"><bdi>{{ option.hint }}</bdi></span>
+                            <span class="search-pill__count" v-if="option.count !== null">{{ num(option.count) }}</span>
+                            <i class="fa fa-check search-pill__state" v-if="option.pinned" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <button type="button" class="tag-filter-bar__toggle search-facet__more"
+                            v-if="hasCollapsedNarratorFilters" v-on:click="toggleNarratorFilterExpansion">
+                        {{ narratorFilterExpanded ? tr('js.showFewer', 'Show fewer') : tr('js.showMore', 'Show more') }}
+                    </button>
+                </div>
+            </section>
+                </div>
+                <div class="search-filters__sheet-foot" v-if="mobileViewport">
+                    <button type="button" class="search-filters__sheet-clear" v-if="hasAnyPins"
+                            v-on:click="clearAllFilters">{{ tr('js.facets.clearAll', 'Clear all filters') }}</button>
+                    <button type="button" class="search-filters__sheet-show" v-on:click="closeFilterSheet">{{ sheetShowLabel }}</button>
+                </div>
             </div>
-            <div class="tag-filter-bar__pills"
-                 v-if="allNarrations.length > 0 && visibleTagFilterOptions.length > 0">
-                <button type="button"
-                        v-for="option in visibleTagFilterOptions"
-                        v-bind:key="'tag-option-' + option.slug"
-                        class="topic-pill tag-filter-bar__pill"
-                        v-bind:class="{'topic-pill--active': activeTopicTags.includes(option.slug)}"
-                        v-on:click="applyTagFilter(option.slug)">
-                    <span class="tag-filter-bar__pill-label">{{ option.label }}</span>
-                    <span class="tag-filter-bar__pill-count">{{ num(option.count) }}</span>
-                </button>
+        </div>
+
+        <!-- A combination of pins that matches nothing is an answer, not an error: no dialog,
+             the bar above stays, and one click removes a pin. -->
+        <div class="search-facet-empty" v-if="showNoneMatch" role="status">
+            <p class="search-facet-empty__text">{{ tr('js.facets.noneMatch', 'No narrations match all of these filters.') }}</p>
+            <div class="search-active-filters search-active-filters--inline">
+                <span class="search-chip" v-for="chip in activeFilterChips" v-bind:key="'none-' + chip.kind + ':' + chip.key"
+                      v-bind:class="'search-chip--' + chip.kind">
+                    <span class="search-chip__type">{{ chip.typeLabel }}</span>
+                    <span class="search-chip__name" v-bind:title="chip.title"><bdi>{{ chip.label }}</bdi></span>
+                    <button type="button" class="search-chip__remove"
+                            v-bind:aria-label="tr('js.facets.remove', 'Remove filter: {0}').replace('{0}', chip.label)"
+                            v-on:click="removeChip(chip)">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </span>
             </div>
+            <button type="button" class="btn btn-link btn-sm" v-on:click="clearAllFilters">{{ tr('js.facets.clearAll', 'Clear all filters') }}</button>
         </div>
         <div class="vstack gap-3 mt-3">
             <article class="hadith-card hadith-card--loading"
@@ -988,6 +1275,8 @@
                 </div>
             </div>
         </div>
+
+        <p class="search-window-cap" role="status" v-if="windowCapReached">{{ windowCapText }}</p>
 
         <div v-if="!collectionMode && hasMoreNarrationsToReveal"
              ref="scrollSentinel"

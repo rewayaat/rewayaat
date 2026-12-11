@@ -263,10 +263,23 @@ public class NarratorController {
             @Parameter(name = "page", description = "Page number, from 1")
             @RequestParam(value = "page", defaultValue = "1") int page,
             @Parameter(name = "per_page", description = "Results per page, at most 50")
-            @RequestParam(value = "per_page", defaultValue = "20") int perPage) {
+            @RequestParam(value = "per_page", defaultValue = "20") int perPage,
+            @Parameter(name = "with_chains", description = "Add «chains», the number of narrations he stands in, to each narrator")
+            @RequestParam(value = "with_chains", defaultValue = "false") boolean withChains) {
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("ok", true);
         payload.putAll(narratorService.search(query, page, perPage));
+        if (withChains && payload.get("narrators") instanceof List<?> found) {
+            // A cached count each, at most one page of them; the search box asks for eight.
+            // Off by default so the callers that never show it pay nothing.
+            for (Object row : found) {
+                if (row instanceof Map<?, ?> m) {
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> narrator = (Map<String, Object>) m;
+                    narrator.put("chains", prominent.chainsOf(String.valueOf(narrator.get("person_id"))));
+                }
+            }
+        }
         return new ResponseEntity<>(payload, HttpStatus.OK);
     }
 }

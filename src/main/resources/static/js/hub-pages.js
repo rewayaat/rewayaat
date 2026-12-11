@@ -1121,8 +1121,13 @@ function localeHref(path) {
             event.preventDefault();
 
             var title = trigger.getAttribute('data-print-title') || document.title;
-            var rows = Array.prototype.map.call(
-                document.querySelectorAll('.hadith-card'),
+            // What the reader sees: a narration the chapter's filters have hidden stays out.
+            var cards = Array.prototype.filter.call(document.querySelectorAll('.hadith-card'),
+                function (card) {
+                    var entry = card.closest('.hadith-entry');
+                    return !(entry && entry.hidden);
+                });
+            var rows = cards.map(
                 function (card) {
                     var num = (card.querySelector('.hadith-card__result-num') || {}).textContent || '';
                     var en = (card.querySelector('.hadith-english') || {}).innerHTML || '';
@@ -1138,7 +1143,10 @@ function localeHref(path) {
 
             var frame = document.createElement('iframe');
             frame.setAttribute('aria-hidden', 'true');
-            frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0';
+            // An A4-sized frame out of sight, not a 0x0 one: a browser that prints a frame at
+            // its own size laid the export out in no width, and right-to-left text overflowed
+            // to the left, off the page. The search page's export had the same fault.
+            frame.style.cssText = 'position:fixed;top:0;left:-10000px;width:794px;height:1123px;border:0';
             document.body.appendChild(frame);
             var doc = frame.contentWindow && frame.contentWindow.document;
             if (!doc) { frame.remove(); return; }
@@ -1158,6 +1166,7 @@ function localeHref(path) {
                 + '.num{font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:#777}'
                 + '.chain{font-size:0.85rem;color:#555;margin:0.35rem 0}'
                 + '.en{margin:0.35rem 0}'
+                + '.n,.chain,.en,.ar,.src,h1{overflow-wrap:anywhere}'
                 + '.ar{font-family:"Scheherazade New",serif;font-size:1.25rem;line-height:2;margin-top:0.5rem}'
                 + (arabic
                     ? '[dir="rtl"] .num{letter-spacing:normal;text-transform:none}'

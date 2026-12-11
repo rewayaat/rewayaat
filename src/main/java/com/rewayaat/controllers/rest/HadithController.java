@@ -13,6 +13,7 @@ import com.rewayaat.service.HadithEditorAccessService;
 import com.rewayaat.service.HadithQueryService;
 import com.rewayaat.service.QuranicInsightsService;
 import com.rewayaat.service.PageLocale;
+import com.rewayaat.service.SearchFacets;
 import com.rewayaat.service.SearchLog;
 import com.rewayaat.service.SimilarHadithService;
 import io.swagger.v3.oas.annotations.Hidden;
@@ -117,6 +118,8 @@ public class HadithController {
     @Autowired
     private SearchLog searchLog;
     @Autowired
+    private SearchFacets searchFacets;
+    @Autowired
     private SimilarHadithService similarHadithService;
     @Autowired
     private QuranicInsightsService quranicInsightsService;
@@ -143,6 +146,8 @@ public class HadithController {
             @Parameter(name = "per_page", description = "Number of hadith to include per page.") @RequestParam(value = "per_page", defaultValue = "20") int perPage,
             @Parameter(name = "topic_tags", description = "Controlled topic tags that all must match.", required = false) @RequestParam(value = "topic_tags", required = false) List<String> topicTags,
             @Parameter(name = "topic_tags_any", description = "Controlled topic tags where any may match.", required = false) @RequestParam(value = "topic_tags_any", required = false) List<String> topicTagsAny,
+            @Parameter(name = "book", description = "Book slug (as in /books/<slug>). Repeatable, at most 5; any one of them may hold the narration.", required = false) @RequestParam(value = "book", required = false) List<String> books,
+            @Parameter(name = "narrator", description = "Narrator id (n followed by six digits). Repeatable, at most 3; every one of them must be in the isnad.", required = false) @RequestParam(value = "narrator", required = false) List<String> narrators,
             HttpServletRequest request)
             throws Exception {
         if (perPage < 1) {
@@ -150,7 +155,34 @@ public class HadithController {
         }
         LOGGER.debug("Hadith query: q='{}', page={}, per_page={}, sort_fields='{}', topic_tags={}, topic_tags_any={}",
                 query, page, perPage, sortFields, topicTags, topicTagsAny);
-        List<SortOptions> sortBuilders = hadithQueryService.setupSortBuilders(sortFields);
+        SearchFacets.Narrators pinnedNarrators = searchFacets.resolveNarrators(narrators);
+        SearchFacets.Books pinnedBooks = searchFacets.resolveBooks(books);
+        // No words and nothing to filter by - every pin was invalid, or the kill switch
+        // dropped them - would otherwise sort the whole corpus by script for nobody: the
+        // page shows the welcome content in that case, so this is only ever a bot's request.
+        // Answered without touching Elasticsearch.
+        if (query.isBlank() && sortFields.isEmpty() && !anyValue(topicTags) && !anyValue(topicTagsAny)
+                && pinnedNarrators.ids().isEmpty() && pinnedBooks.names().isEmpty()) {
+            HadithObjectCollection nothing = new HadithObjectCollection(new java.util.LinkedList<>(), 0, 0);
+            if (searchFacets.enabled()) {
+                nothing.setBookFacets(List.of());
+                nothing.setNarratorFacets(List.of());
+            }
+            Map<String, Object> applied = new LinkedHashMap<>();
+            applied.put("books", List.of());
+            applied.put("narrators", List.of());
+            applied.put("droppedNarrators", pinnedNarrators.dropped());
+            nothing.setAppliedFilters(applied);
+            return nothing;
+        }
+        // With no words every score is equal, so a narrator's narrations would come back in
+        // index order. Book order is how the narrator page lists them. The mode stays SEARCH:
+        // this is a sort, not a lookup. An explicit sort_fields always wins.
+        String effectiveSort = sortFields;
+        if (query.isBlank() && sortFields.isEmpty()) {
+            effectiveSort = "book:asc,volume:asc,number:asc";
+        }
+        List<SortOptions> sortBuilders = hadithQueryService.setupSortBuilders(effectiveSort);
         QueryMode queryMode = QueryMode.SEARCH;
         if (!sortFields.isEmpty()) {
             // Assumption: If sort values are provided, a lookup query is required.
@@ -169,16 +201,38 @@ public class HadithController {
                 // so an isnād link on the Arabic site stays on the Arabic site
                 .withLinkPrefix(request == null ? "" : PageLocale.of(request).prefix())
                 .withPhrase(queryMode == QueryMode.SEARCH ? hadithQueryService.phraseOf(query) : null)
+                .withNarrators(pinnedNarrators.ids())
+                .withBooks(pinnedBooks.names())
+                .withFacetCounts(searchFacets.enabled())
                 .result();
+        // Labels for the counts, first page only: an append page ran no aggregation and the
+        // reader's screen already holds the facets. The kill switch leaves the keys out.
+        if (searchFacets.enabled()) {
+            if (page <= 1) {
+                results.setBookFacets(searchFacets.bookFacets(results.getBookCounts()));
+                results.setNarratorFacets(searchFacets.narratorFacets(results.getNarratorCounts()));
+            }
+        }
+        Map<String, Object> applied = new LinkedHashMap<>();
+        applied.put("books", pinnedBooks.labels());
+        applied.put("narrators", pinnedNarrators.labels());
+        applied.put("droppedNarrators", pinnedNarrators.dropped());
+        results.setAppliedFilters(applied);
         // Recorded after the answer exists, so the result count is part of the row and a
         // search that found nothing is as visible as a popular one. Never before: a reader
         // waits on the search, not on us keeping notes about it.
-        if (queryMode == QueryMode.SEARCH && request != null) {
+        // Never for blank words: browsing by a filter alone would add empty-query rows and
+        // inflate the search counts.
+        if (queryMode == QueryMode.SEARCH && request != null && !query.isBlank()) {
             searchLog.record(query, results.getTotalResultSetSize(), page,
                     PageLocale.of(request).isArabic() ? "ar" : "en",
                     request.getServerName(), request.getHeader("User-Agent"));
         }
         return results;
+    }
+
+    private static boolean anyValue(List<String> values) {
+        return values != null && values.stream().anyMatch(v -> v != null && !v.isBlank());
     }
 
     @CrossOrigin(origins = { "*" }, allowCredentials = "false")
