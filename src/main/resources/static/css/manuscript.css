@@ -19106,3 +19106,30 @@ body.search-sheet-open {
     -webkit-mask-image: linear-gradient(to left, #000 88%, transparent);
     mask-image: linear-gradient(to left, #000 88%, transparent);
 }
+
+/* A section with nothing to choose between stays in its place, quietly: no chevron, no
+   hover, its summary saying why (All in Al-Kāfī). */
+.search-filters .search-facet.is-settled .search-facet__head {
+    background: rgba(255, 255, 255, 0.6);
+    border-style: dashed;
+    border-inline-start-style: solid;
+    box-shadow: none;
+}
+
+.search-filters .search-facet.is-settled .search-facet__toggle {
+    cursor: default;
+    opacity: 1;
+}
+
+.search-filters .search-facet.is-settled .search-facet__toggle:hover {
+    background: transparent;
+}
+
+.search-filters .search-facet.is-settled .search-facet__icon {
+    opacity: 0.55;
+}
+
+.search-filters .search-facet.is-settled .search-facet__summary {
+    color: var(--facet-c);
+    font-weight: 600;
+}

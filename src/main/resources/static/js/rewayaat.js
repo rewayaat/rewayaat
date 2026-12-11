@@ -4091,6 +4091,7 @@ function buildPdfExportMarkup(options) {
         '.pdf-card__index{font:800 12px/1.2 "Manrope",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-strong);}' +
         '.pdf-card__reference{font:600 12px/1.4 "Manrope",sans-serif;color:#617284;text-align:right;}' +
         '.pdf-card__english{font-size:16px;color:#243546;}' +
+        '.pdf-card__english,.pdf-card__arabic,.pdf-card__reference,.pdf-meta,.pdf-subtitle{overflow-wrap:anywhere;}' +
         '.pdf-card__arabic{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(64,49,26,.12);font:700 24px/1.9 "Amiri","Scheherazade New",serif;color:#1c2f41;}' +
         '.pdf-card__tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}' +
         '.pdf-tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:rgba(23,77,119,.08);border:1px solid rgba(23,77,119,.12);font:700 11px/1.2 "Manrope",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1f5c86;}' +
@@ -4109,13 +4110,12 @@ function buildPdfExportMarkup(options) {
                     + escapeHtml(t('pdf.eyebrow', 'The Hadith Database')) + '</div>' +
                 '<h1 class="pdf-title">' + title + '</h1>' +
                 (subtitle ? '<div class="pdf-subtitle">' + subtitle + '</div>' : '') +
-                '<div class="pdf-meta">' + metaLine + (metaLine ? ' · ' : '')
+                '<div class="pdf-meta">' + metaLine.replace(/^\s*·\s*/, '') + (metaLine ? ' · ' : '')
                     + escapeHtml(t('pdf.generated', 'Generated {0}').replace('{0}', generatedAt))
                     + '</div>' +
             '</header>' +
             '<section class="pdf-grid">' + cards + '</section>' +
         '</div>' +
-        '<script>window.addEventListener("load",function(){setTimeout(function(){window.print();},300);});<\/script>' +
         '</body></html>';
 }
 
@@ -4128,11 +4128,14 @@ function openPdfExportWindow(options) {
     var iframe = document.createElement('iframe');
     iframe.id = frameId;
     iframe.setAttribute('aria-hidden', 'true');
+    // A page-sized frame, out of sight. At 0x0 a browser that prints a frame at its own
+    // size laid the export out in no width at all: right-to-left text overflows to the
+    // left, so the Arabic export printed past the page's edge.
     iframe.style.position = 'fixed';
-    iframe.style.right = '0';
-    iframe.style.bottom = '0';
-    iframe.style.width = '0';
-    iframe.style.height = '0';
+    iframe.style.top = '0';
+    iframe.style.left = '-10000px';
+    iframe.style.width = '794px';
+    iframe.style.height = '1123px';
     iframe.style.border = '0';
     iframe.style.opacity = '0';
     iframe.style.pointerEvents = 'none';
@@ -4154,16 +4157,23 @@ function openPdfExportWindow(options) {
     }
 
     iframe.onload = function() {
-        try {
-            frameWindow.focus();
-            frameWindow.print();
-        } finally {
-            window.setTimeout(function() {
-                if (iframe.parentNode) {
-                    iframe.parentNode.removeChild(iframe);
-                }
-            }, 1000);
-        }
+        // Once, and only when the Amiri and Manrope faces have arrived: printed before
+        // that, the first page comes out in a fallback face.
+        var fontsReady = frameDocument.fonts && frameDocument.fonts.ready
+            ? frameDocument.fonts.ready : Promise.resolve();
+        var timeout = new Promise(function(resolve) { window.setTimeout(resolve, 2500); });
+        Promise.race([fontsReady, timeout]).then(function() {
+            try {
+                frameWindow.focus();
+                frameWindow.print();
+            } finally {
+                window.setTimeout(function() {
+                    if (iframe.parentNode) {
+                        iframe.parentNode.removeChild(iframe);
+                    }
+                }, 1000);
+            }
+        });
     };
     frameDocument.open();
     frameDocument.write(html);
@@ -5327,17 +5337,23 @@ function setupVue(query, page, sortFields) {
                 return Array.isArray(this.tagFilterOptions)
                     && this.tagFilterOptions.length > visibleCount;
             },
+            /**
+             * The three tiles stay put. A section with one option or none is shown settled
+             * (see facetSettled) rather than taken away: a tile that vanishes moves the others
+             * and hides a fact worth seeing - that every result is in one book.
+             */
             topicFacetVisible: function() {
-                return this.tagFilterOptions.length >= 2 || this.activeTopicTags.length > 0;
+                if (this.collectionMode) {
+                    return this.tagFilterOptions.length >= 2 || this.activeTopicTags.length > 0;
+                }
+                return true;
             },
             /** The scope breadcrumb already shows and clears a book written into the words. */
             bookFacetVisible: function() {
-                return !this.collectionMode && this.facetsEnabled && !this.hasActiveScope
-                    && (this.bookFilterOptions.length >= 2 || this.activeBooks.length > 0);
+                return !this.collectionMode && this.facetsEnabled && !this.hasActiveScope;
             },
             narratorFacetVisible: function() {
-                return !this.collectionMode && this.facetsEnabled
-                    && (this.narratorFilterOptions.length >= 2 || this.activeNarrators.length > 0);
+                return !this.collectionMode && this.facetsEnabled;
             },
             bookCapReached: function() {
                 return this.activeBooks.length >= FACET_MAX_BOOKS;
@@ -5474,22 +5490,33 @@ function setupVue(query, page, sortFields) {
                 // a preview there would only make the sheet longer.
                 var size = this.mobileViewport ? 0 : 3;
                 var self = this;
-                function cut(rows) {
+                function cut(rows, key) {
+                    if (self.facetSettled[key]) {
+                        return { items: [], more: 0 };
+                    }
                     return { items: rows.slice(0, size), more: Math.max(0, rows.length - size) };
                 }
                 return {
                     topic: cut(this.tagFilterOptions.map(function(o) {
                         return { key: o.slug, label: o.label, title: o.label, count: o.count,
                             pinned: self.activeTopicTags.indexOf(o.slug) >= 0, disabled: false };
-                    })),
+                    }), 'topic'),
                     book: cut(this.bookFilterOptions.map(function(o) {
                         return { key: o.slug, label: o.label, title: o.title, count: o.count, pinned: o.pinned,
                             disabled: self.bookCapReached && !o.pinned };
-                    })),
+                    }), 'book'),
                     narrator: cut(this.narratorFilterOptions.map(function(o) {
                         return { key: o.id, label: o.label, title: o.title, count: o.count, pinned: o.pinned,
                             disabled: self.narratorCapReached && !o.pinned };
-                    }))
+                    }), 'narrator')
+                };
+            },
+            /** A section with nothing to choose between: one option or none, and no pin. */
+            facetSettled: function() {
+                return {
+                    topic: this.tagFilterOptions.length <= 1 && this.activeTopicTags.length === 0,
+                    book: this.bookFilterOptions.length <= 1 && this.activeBooks.length === 0,
+                    narrator: this.narratorFilterOptions.length <= 1 && this.activeNarrators.length === 0
                 };
             },
             /** Every pin in force, for the phone's Filter button. */
@@ -5518,12 +5545,21 @@ function setupVue(query, page, sortFields) {
                     return labels.length === 1 ? labels[0]
                         : labels[0] + ' ' + t('js.facets.andMore', '+{0}').replace('{0}', localeDigits(String(labels.length - 1)));
                 }
+                var settled = this.facetSettled;
+                function only(options, pattern) {
+                    return options.length === 1
+                        ? pattern.replace('{0}', options[0].label)
+                        : t('js.facets.noneHere', 'None in these results');
+                }
                 return {
-                    topic: list(this.activeTopicTags.map(function(tag) { return self.taxonomyLabel(tag); }),
+                    topic: settled.topic ? only(this.tagFilterOptions, t('js.facets.onlyOne', 'Only {0}'))
+                        : list(this.activeTopicTags.map(function(tag) { return self.taxonomyLabel(tag); }),
                         t('js.facets.anyTopic', 'Any topic')),
-                    book: list(this.bookFilterOptions.filter(function(o) { return o.pinned; })
+                    book: settled.book ? only(this.bookFilterOptions, t('js.facets.allInBook', 'All in {0}'))
+                        : list(this.bookFilterOptions.filter(function(o) { return o.pinned; })
                         .map(function(o) { return o.label; }), t('js.facets.allBooks', 'All books')),
-                    narrator: list(this.narratorFilterOptions.filter(function(o) { return o.pinned; })
+                    narrator: settled.narrator ? only(this.narratorFilterOptions, t('js.facets.onlyOne', 'Only {0}'))
+                        : list(this.narratorFilterOptions.filter(function(o) { return o.pinned; })
                         .map(function(o) { return o.label; }), t('js.facets.anyNarrator', 'Any narrator'))
                 };
             },
@@ -5936,6 +5972,9 @@ function setupVue(query, page, sortFields) {
                 this.afterPinChange();
             },
             toggleFacet: function(key) {
+                if (this.facetSettled[key]) {
+                    return;
+                }
                 var opening = !this.facetOpen[key];
                 // Side by side, the sections share one panel beneath them: one at a time.
                 if (opening && !this.mobileViewport) {

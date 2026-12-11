@@ -401,11 +401,12 @@
                 <div class="search-filters__grid">
 
             <!-- Topic -->
-            <section class="search-facet search-facet--topic" v-if="topicFacetVisible" v-bind:class="{'is-open': facetOpen.topic}">
+            <section class="search-facet search-facet--topic" v-if="topicFacetVisible" v-bind:class="{'is-open': facetOpen.topic && !facetSettled.topic, 'is-settled': facetSettled.topic}">
                 <div class="search-facet__head">
                     <button type="button" class="search-facet__toggle" id="facet-head-topic"
                             aria-controls="facet-body-topic"
-                            v-bind:aria-expanded="facetOpen.topic ? 'true' : 'false'"
+                            v-bind:aria-expanded="facetOpen.topic && !facetSettled.topic ? 'true' : 'false'"
+                            v-bind:disabled="facetSettled.topic"
                             v-on:click="toggleFacet('topic')">
                         <span class="search-facet__icon" aria-hidden="true"><svg><use href="#ico-topic"></use></svg></span>
                         <span class="search-facet__label">
@@ -416,7 +417,7 @@
                             <span class="search-facet__summary" v-bind:class="{'is-set': activeTopicTags.length}"><bdi>{{ facetSummary.topic }}</bdi></span>
                         </span>
                         <span class="search-facet__badge" v-if="activeTopicTags.length">{{ num(activeTopicTags.length) }}</span>
-                        <i class="fa fa-angle-down search-facet__chevron" aria-hidden="true"></i>
+                        <i class="fa fa-angle-down search-facet__chevron" aria-hidden="true" v-if="!facetSettled.topic"></i>
                     </button>
                     <!-- A taste of the section while it is closed: its first few options, live. -->
                     <div class="search-facet__preview" v-if="!facetOpen.topic && facetPreview.topic.items.length">
@@ -436,7 +437,7 @@
                     </div>
                 </div>
                 <div class="search-facet__body" id="facet-body-topic" role="group"
-                     aria-labelledby="facet-head-topic" v-show="facetOpen.topic">
+                     aria-labelledby="facet-head-topic" v-show="facetOpen.topic && !facetSettled.topic">
                     <div class="tag-filter-bar__pills">
                         <button type="button"
                                 v-for="option in visibleTagFilterOptions"
@@ -457,11 +458,12 @@
             </section>
 
             <!-- Book: any one of the pinned books may hold the narration -->
-            <section class="search-facet search-facet--book" v-if="bookFacetVisible" v-bind:class="{'is-open': facetOpen.book}">
+            <section class="search-facet search-facet--book" v-if="bookFacetVisible" v-bind:class="{'is-open': facetOpen.book && !facetSettled.book, 'is-settled': facetSettled.book}">
                 <div class="search-facet__head">
                     <button type="button" class="search-facet__toggle" id="facet-head-book"
                             aria-controls="facet-body-book"
-                            v-bind:aria-expanded="facetOpen.book ? 'true' : 'false'"
+                            v-bind:aria-expanded="facetOpen.book && !facetSettled.book ? 'true' : 'false'"
+                            v-bind:disabled="facetSettled.book"
                             v-on:click="toggleFacet('book')">
                         <span class="search-facet__icon" aria-hidden="true"><svg><use href="#ico-book"></use></svg></span>
                         <span class="search-facet__label">
@@ -472,7 +474,7 @@
                             <span class="search-facet__summary" v-bind:class="{'is-set': activeBooks.length}"><bdi>{{ facetSummary.book }}</bdi></span>
                         </span>
                         <span class="search-facet__badge" v-if="activeBooks.length">{{ num(activeBooks.length) }}</span>
-                        <i class="fa fa-angle-down search-facet__chevron" aria-hidden="true"></i>
+                        <i class="fa fa-angle-down search-facet__chevron" aria-hidden="true" v-if="!facetSettled.book"></i>
                     </button>
                     <!-- A taste of the section while it is closed: its first few options, live. -->
                     <div class="search-facet__preview" v-if="!facetOpen.book && facetPreview.book.items.length">
@@ -492,7 +494,7 @@
                     </div>
                 </div>
                 <div class="search-facet__body" id="facet-body-book" role="group"
-                     aria-labelledby="facet-head-book" v-show="facetOpen.book">
+                     aria-labelledby="facet-head-book" v-show="facetOpen.book && !facetSettled.book">
                     <div class="tag-filter-bar__pills">
                         <button type="button"
                                 v-for="option in visibleBookFilterOptions"
@@ -519,11 +521,12 @@
             <!-- Narrator: every pinned man must be in the chain. v-show, not v-if: the
                  search box is a Tom Select that has to outlive the section being hidden. -->
             <section class="search-facet search-facet--narrator" v-show="narratorFacetVisible"
-                     v-bind:class="{'is-open': facetOpen.narrator}">
+                     v-bind:class="{'is-open': facetOpen.narrator && !facetSettled.narrator, 'is-settled': facetSettled.narrator}">
                 <div class="search-facet__head">
                     <button type="button" class="search-facet__toggle" id="facet-head-narrator"
                             aria-controls="facet-body-narrator"
-                            v-bind:aria-expanded="facetOpen.narrator ? 'true' : 'false'"
+                            v-bind:aria-expanded="facetOpen.narrator && !facetSettled.narrator ? 'true' : 'false'"
+                            v-bind:disabled="facetSettled.narrator"
                             v-on:click="toggleFacet('narrator')">
                         <span class="search-facet__icon" aria-hidden="true"><svg><use href="#ico-narrator"></use></svg></span>
                         <span class="search-facet__label">
@@ -534,7 +537,7 @@
                             <span class="search-facet__summary" v-bind:class="{'is-set': activeNarrators.length}"><bdi>{{ facetSummary.narrator }}</bdi></span>
                         </span>
                         <span class="search-facet__badge" v-if="activeNarrators.length">{{ num(activeNarrators.length) }}</span>
-                        <i class="fa fa-angle-down search-facet__chevron" aria-hidden="true"></i>
+                        <i class="fa fa-angle-down search-facet__chevron" aria-hidden="true" v-if="!facetSettled.narrator"></i>
                     </button>
                     <!-- A taste of the section while it is closed: its first few options, live. -->
                     <div class="search-facet__preview" v-if="!facetOpen.narrator && facetPreview.narrator.items.length">
@@ -554,7 +557,7 @@
                     </div>
                 </div>
                 <div class="search-facet__body" id="facet-body-narrator" role="group"
-                     aria-labelledby="facet-head-narrator" v-show="facetOpen.narrator">
+                     aria-labelledby="facet-head-narrator" v-show="facetOpen.narrator && !facetSettled.narrator">
                     <div class="search-facet__find-row">
                         <div class="search-facet__find">
                             <select ref="narratorFind" autocomplete="off"></select>
