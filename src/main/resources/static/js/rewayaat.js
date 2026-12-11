@@ -5415,12 +5415,15 @@ function setupVue(query, page, sortFields) {
                     var en = String(row.display_en || '').trim();
                     var label = self.arabicSite ? (ar || en) : (en || ar);
                     var other = self.arabicSite ? en : ar;
+                    // Until the answer names him, an ellipsis: «n000394» in a heading reads
+                    // as a broken page, and a shared link always opens on that moment.
                     return {
                         id: id,
                         slug: row.slug || '',
                         ar: ar,
-                        label: label || id,
-                        title: other && other !== label ? label + ' \u00b7 ' + other : (label || id),
+                        unnamed: !label,
+                        label: label || '\u2026',
+                        title: other && other !== label ? label + ' \u00b7 ' + other : (label || ''),
                         hint: '',
                         count: row.count === null || row.count === undefined ? null : Number(row.count),
                         pinned: self.activeNarrators.indexOf(id) >= 0
@@ -5433,12 +5436,15 @@ function setupVue(query, page, sortFields) {
                 // Two visible pills with one label look like one man: tell them apart.
                 var groups = {};
                 shown.forEach(function(option) {
+                    if (option.unnamed) {
+                        return;
+                    }
                     var key = option.label.trim().toLowerCase();
                     (groups[key] = groups[key] || []).push(option);
                 });
                 var arabicSite = this.arabicSite;
                 return shown.map(function(option) {
-                    var group = groups[option.label.trim().toLowerCase()];
+                    var group = option.unnamed ? [] : groups[option.label.trim().toLowerCase()];
                     var hint = '';
                     if (group.length > 1) {
                         var sameAr = group.filter(function(other) { return other.ar === option.ar; }).length;
@@ -5895,7 +5901,7 @@ function setupVue(query, page, sortFields) {
             /** His heading as the page names him, for the sentence above the results. */
             narratorLabelFor: function(id) {
                 var found = this.narratorFilterOptions.filter(function(o) { return o.id === id; })[0];
-                return found ? found.label : id;
+                return found ? found.label : '\u2026';
             },
             /** The pinned narrators as links for the heading. */
             headingNarrators: function() {
