@@ -77,12 +77,31 @@ class QueryStringQueryResultFacetsTest {
     }
 
     @Test
-    void narratorCountsDropTheImamsWithARegexp() throws Exception {
+    void narratorCountsAskForRoomForTheImamsAndNoPattern() throws Exception {
+        // An include pattern made Elasticsearch test every term of the field: 22ms of a 28ms
+        // aggregation on "prayer". The Imams are dropped after the answer instead.
         SearchRequest request = website("prayer", 0, new Pins());
         var terms = request.aggregations().get("narrator_counts").terms();
         assertEquals(CHAIN, terms.field());
-        assertEquals(30, terms.size());
-        assertEquals("n[0-9]{6}", terms.include().regexp());
+        assertEquals(30 + 14, terms.size());
+        assertNull(terms.include());
+    }
+
+    @Test
+    void theImamsAreDroppedFromTheCountsAndThirtyNarratorsKept() {
+        java.util.Map<String, Long> counted = new java.util.LinkedHashMap<>();
+        counted.put("i05", 900L);
+        for (int i = 1; i <= 35; i++) {
+            counted.put(String.format("n%06d", i), 500L - i);
+            if (i == 3) {
+                counted.put("i06", 400L);
+            }
+        }
+        var narrators = QueryStringQueryResult.narratorCountsOf(counted);
+        assertEquals(30, narrators.size());
+        assertFalse(narrators.containsKey("i05") || narrators.containsKey("i06"));
+        assertEquals("n000001", narrators.keySet().iterator().next());
+        assertEquals(java.util.List.copyOf(narrators.keySet()).get(29), "n000030");
     }
 
     @Test
