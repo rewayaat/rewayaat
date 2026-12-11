@@ -49,3 +49,20 @@ def test_thin_evidence_moves_nothing():
     chain = ("w", [span("يونس", "n001232", s=0), span("حماد", tz.ISA, s=1)])
     planned, _ = tz.moves(corpus(thin + [chain]))
     assert planned == []
+
+
+def test_a_man_the_generations_rule_out_is_unlinked_when_no_one_else_is_decisive():
+    """«إبراهيم بن هاشم عن محمد بن يحيى عن طلحة بن زيد»: al-ʿAṭṭār stands five links from the
+    Imam, Ṭalḥa one; the two Kufans are both possible and neither is decisive."""
+    attar, khazzaz, khathami, talha, imam = "n034836", "n000990", "n000989", "n000574", "i06"
+    full = [(f"a{i}", [span("محمد بن يحيى العطار", attar, s=0)] +
+             [span("x", f"n9{j}", s=j + 1) for j in range(4)] + [span("الصادق", imam, s=9)])
+            for i in range(6)]
+    full += [(f"k{i}", [span("محمد بن يحيى الخزاز", khazzaz, s=0), span("طلحة", talha, s=1),
+                        span("الصادق", imam, s=2)]) for i in range(6)]
+    full += [(f"t{i}", [span("محمد بن يحيى الخثعمي", khathami, s=0), span("طلحة بن زيد", talha, s=1),
+                        span("الصادق", imam, s=2)]) for i in range(6)]
+    chain = ("q", [span("إبراهيم", IBRAHIM, s=0), span("محمد بن يحيى", attar, s=1),
+                   span("طلحة بن زيد", talha, s=2), span("الصادق", imam, s=3)])
+    planned, _ = tz.moves(full + [chain])
+    assert [(m["narration"], m["old"], m["new"]) for m in planned] == [("q", attar, None)]

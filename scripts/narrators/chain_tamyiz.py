@@ -199,6 +199,45 @@ def _reversed(who, before, after, took_from, taken_by):
     return False
 
 
+#: How many links a man must stand above the one he takes from here, in his usual place, before
+#: the generations rule it out. al-ʿAṭṭār stands five links from the Imam; Ṭalḥa b. Zayd and
+#: Ghiyāth b. Ibrāhīm, companions of al-Ṣādiq, one; so «محمد بن يحيى عن طلحة» is not al-ʿAṭṭār.
+GENERATIONS = 3
+#: A usual place needs this many chains to be read.
+LEAST_PLACES = 5
+
+
+def places(all_chains):
+    """Each man's usual distance from the Imam: his median place, counted back from the Imam
+    who closes a chain, stopping at a «و» parallel. A named-in-full form is read by the man it
+    names, so a candidate's place does not depend on how his bare name was linked."""
+    import statistics
+    by_man, by_form = defaultdict(list), defaultdict(list)
+    for _, spans in all_chains:
+        if not spans or not (spans[-1].get("p") or "").startswith("i"):
+            continue
+        depth = 0
+        for j in range(len(spans) - 2, -1, -1):
+            if not spans[j + 1].get("joined", True):
+                break
+            depth += 1
+            if _ordinary(spans[j]):
+                by_man[spans[j]["p"]].append(depth)
+            named = _named_in_full(spans[j].get("t"))
+            if named:
+                by_form[named[1]].append(depth)
+
+    def median(table):
+        return {who: statistics.median(d) for who, d in table.items() if len(d) >= LEAST_PLACES}
+    return median(by_man), median(by_form)
+
+
+def _too_late(who, after, place_of, place_of_form):
+    """He usually stands GENERATIONS or more links above the man he takes from here."""
+    mine, his = place_of_form.get(who), place_of.get(after)
+    return mine is not None and his is not None and mine - his >= GENERATIONS
+
+
 def profiles(all_chains):
     """Whom each listed man takes from and is taken from by, where the books name him in full."""
     took_from, taken_by = defaultdict(Counter), defaultdict(Counter)
@@ -219,6 +258,7 @@ def profiles(all_chains):
 def moves(all_chains):
     """Every bare name the evidence decisively gives to another of the men it may be."""
     took_from, taken_by = profiles(all_chains)
+    place_of, place_of_form = places(all_chains)
     out, kept = [], Counter()
     for hid, spans in all_chains:
         for i, span in enumerate(spans):
@@ -244,7 +284,13 @@ def moves(all_chains):
                 # The order rules the linked man out: he is the pupil of the man who stands here
                 # as his pupil — al-ʿAṭṭār after Aḥmad b. Muḥammad b. ʿĪsā, whom he hears from.
                 # Then the one man left who is seen in that place takes it, on thinner evidence.
-                left = [w for w in men if not _reversed(w, before, after, took_from, taken_by)]
+                left = [w for w in men if not _reversed(w, before, after, took_from, taken_by)
+                        and not _too_late(w, after, place_of, place_of_form)]
+                # A man the evidence speaks for in this very place is not ruled out by it: the
+                # neighbour that would rule him out may itself be the misread name (al-ʿAṭṭār
+                # opening al-Kulaynī's chain, before an «أحمد بن محمد» linked to the wrong Aḥmad).
+                if score.get(span["p"]):
+                    left = list(men)
                 if span["p"] not in left and left:
                     ranked = sorted(left, key=lambda who: -score[who])
                     best = ranked[0]
@@ -256,6 +302,14 @@ def moves(all_chains):
                                     "evidence": {**{w: c for w, c in score.items() if c},
                                                  "order rules out": span["p"]}})
                         continue
+                    # He is ruled out, and the men left cannot be told apart: the name is printed
+                    # without a link rather than tied to a man who cannot have stood there.
+                    out.append({"narration": hid, "s": span["s"], "e": span["e"],
+                                "text": span.get("t"), "name": name, "old": span["p"],
+                                "new": None, "before": before, "after": after,
+                                "evidence": {**{w: c for w, c in score.items() if c},
+                                             "ruled out": span["p"], "left": left}})
+                    continue
                 kept["undecided, left as it is"] += 1
             elif best == span["p"]:
                 kept["evidence agrees with the link"] += 1
@@ -279,7 +333,8 @@ def slug(host, pid, index=NARRATORS):
 
 def apply(host, planned, index=HADITH, live=False):
     """Stamp the moves on the narrations. Returns (narrations written, English left, failures)."""
-    slugs = {pid: slug(host, pid) for pid in {m["new"] for m in planned} | {m["old"] for m in planned}}
+    slugs = {pid: slug(host, pid) for pid in {m["new"] for m in planned} | {m["old"] for m in planned}
+             if pid}
     by_narration = defaultdict(list)
     for move in planned:
         by_narration[move["narration"]].append(move)
@@ -295,20 +350,27 @@ def apply(host, planned, index=HADITH, live=False):
         changed = {}
         for field in ("chain_links", "chain_people"):
             spans = doc.get(field) or []
+            kept_spans = []
             for span in spans:
                 move = at.get((span.get("s"), span.get("e")))
                 if move and span.get("p") == move["old"]:
+                    if move["new"] is None:
+                        continue        # unlinked: the name stays in the text, without a link
                     span["p"], span["g"] = move["new"], slugs[move["new"]]
-            changed[field] = spans
+                kept_spans.append(span)
+            changed[field] = kept_spans
         english = doc.get("chain_links_en") or []
         english_of_old = sorted((z for z in english if z.get("p") in {m["old"] for m in its}),
                                 key=lambda z: z["s"])
         if english_of_old and len(english_of_old) == len(arabic_of_old):
+            dropped = set()
             for key, span in zip(arabic_of_old, english_of_old):
                 move = at.get(key)
-                if move:
+                if move and move["new"] is None:
+                    dropped.add(id(span))
+                elif move:
                     span["p"], span["g"] = move["new"], slugs[move["new"]]
-            changed["chain_links_en"] = english
+            changed["chain_links_en"] = [z for z in english if id(z) not in dropped]
         elif english_of_old:
             english_left.append(hid)
         lines += [{"update": {"_index": index, "_id": hid}}, {"doc": changed}]
