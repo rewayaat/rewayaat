@@ -17846,3 +17846,316 @@ button.chains__open[aria-expanded="true"] {
 .chains__list--unknown .chains__name {
     color: var(--text-muted);
 }
+
+/* ── Search filters: Topic, Book, Narrator (issue #170) ───────────────────
+   Added as new rules, after the ornament pass above, because the duplicate blocks
+   earlier in this file are deliberate and are not consolidated. The pills inside a
+   section are the existing .tag-filter-bar__pill, so they look as they always did. */
+
+.search-facet {
+    margin-top: 0.7rem;
+    border-top: 1px solid rgba(16, 35, 63, 0.1);
+    padding-top: 0.55rem;
+}
+
+.search-facet__head {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.search-facet__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0.35rem 0.1rem;
+    border: 0;
+    background: transparent;
+    color: var(--primary);
+    font-family: var(--font-ui);
+    text-align: start;
+    cursor: pointer;
+}
+
+.search-facet__toggle:hover .search-facet__title {
+    text-decoration: underline;
+}
+
+.search-facet__chevron {
+    width: 1rem;
+    text-align: center;
+    transition: transform 0.18s ease;
+    transform: rotate(-90deg);
+}
+
+.search-facet.is-open .search-facet__chevron {
+    transform: rotate(0deg);
+}
+
+[dir="rtl"] .search-facet__chevron {
+    transform: rotate(90deg);
+}
+
+[dir="rtl"] .search-facet.is-open .search-facet__chevron {
+    transform: rotate(0deg);
+}
+
+.search-facet__title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+[dir="rtl"] .search-facet__title {
+    letter-spacing: 0;
+    font-size: 0.95rem;
+}
+
+.search-facet__selected {
+    margin-inline-start: auto;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.search-facet__help {
+    flex: 0 0 auto;
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.search-facet__help:hover {
+    color: var(--primary);
+}
+
+.search-facet__help-text {
+    margin: 0.3rem 0 0.2rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid rgba(16, 35, 63, 0.14);
+    border-inline-start: 3px solid var(--gold, #c79a3b);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.9);
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.search-facet__body {
+    padding: 0.5rem 0 0.2rem;
+}
+
+.search-facet__more {
+    display: inline-block;
+    margin-top: 0.6rem;
+}
+
+.search-facet__find {
+    margin: 0 0 0.7rem;
+    max-width: 30rem;
+}
+
+.search-facet__hint {
+    font-size: 0.68rem;
+    opacity: 0.75;
+    max-width: 14ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* An Arabic heading runs to forty letters; the full name is in the title attribute. */
+.search-facet .tag-filter-bar__pill-label,
+.search-chip__name {
+    display: inline-block;
+    max-width: 22ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.search-facet .tag-filter-bar__pill:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: grayscale(0.4);
+}
+
+/* The pills are clipped to an ornamental outline, which would also clip a focus ring. */
+.search-facet .tag-filter-bar__pill:focus-visible {
+    clip-path: none;
+    outline: 3px solid #245bc6;
+    outline-offset: 3px;
+}
+
+.search-facet__toggle:focus-visible,
+.search-facet__help:focus-visible,
+.search-chip__remove:focus-visible,
+.search-chip__page:focus-visible,
+.search-active-filters__clear:focus-visible {
+    outline: 3px solid #245bc6;
+    outline-offset: 2px;
+}
+
+/* The option rows of the narrator search box. */
+.search-facet__find .ts-dropdown {
+    min-width: 18rem;
+}
+
+.search-facet__opt-name {
+    font-weight: 600;
+}
+
+.search-facet__opt-meta {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+}
+
+/* The row of pins above the sections. */
+.search-active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.35rem;
+}
+
+.search-active-filters__label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+[dir="rtl"] .search-active-filters__label {
+    letter-spacing: 0;
+    font-size: 0.9rem;
+}
+
+.search-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.3rem 0.2rem 0.7rem;
+    padding-inline: 0.7rem 0.3rem;
+    border: 1px solid var(--gold-light, #d9bd72);
+    border-radius: 999px;
+    background: #fbf3d9;
+    color: #0f2440;
+    font-size: 0.82rem;
+}
+
+.search-chip__type {
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6b5a22;
+}
+
+[dir="rtl"] .search-chip__type {
+    letter-spacing: 0;
+    font-size: 0.78rem;
+}
+
+.search-chip__page {
+    color: #0f2440;
+    padding: 0 0.15rem;
+}
+
+.search-chip__remove {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(15, 36, 64, 0.1);
+    color: #0f2440;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.search-chip__remove:hover {
+    background: rgba(15, 36, 64, 0.25);
+}
+
+.search-facet-empty {
+    margin: 1rem 0;
+    padding: 1.1rem 1.2rem;
+    border: 1px dashed rgba(16, 35, 63, 0.3);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.7);
+    text-align: center;
+}
+
+.search-facet-empty__text {
+    margin: 0 0 0.6rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.search-active-filters--inline {
+    justify-content: center;
+}
+
+.search-facets-browse {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 0.9rem;
+}
+
+.search-window-cap {
+    margin: 1.2rem 0;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.results-heading-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(36, 91, 198, 0.4);
+}
+
+.results-heading-count {
+    white-space: nowrap;
+}
+
+/* The strip's card holds two links now: the man, and his narrations. */
+.narrator-strip__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.narrator-strip__link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.narrator-strip__narrations {
+    align-self: flex-start;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #f7e1a6;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.narrator-strip__card:focus-within {
+    border-color: rgba(243, 229, 184, 0.45);
+}
+
+@media (max-width: 768px) {
+    .search-facet .tag-filter-bar__pill-label,
+    .search-chip__name {
+        max-width: 16ch;
+    }
+}
