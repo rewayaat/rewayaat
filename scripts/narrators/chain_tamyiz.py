@@ -97,6 +97,20 @@ NAMES = {
 # Keyed (name, compiler of the book, the man he takes from).
 RULED = {("محمد بن اسماعيل", "n001052", "n000866"): "n038633"}
 
+# Spans whose printed words name a man the resolver could not have meant: (the folded words a
+# span starts with, the man it is wrongly linked to, the man it is, or None to unlink, why).
+TEXT_RULES = [
+    ("ابيه محمد بن عيسي", "n000922", "n035674",
+     "«عن أبيه محمد بن عيسى» is Aḥmad b. Muḥammad b. ʿĪsā's father al-Ashʿarī, not al-Yaqṭīnī"),
+    ("ابي علي بن راشد", "n000723", None,
+     "«أبو علي بن راشد» is al-Ḥasan b. Rāshid, al-Jawād's agent, not «علي بن أبي راشد»"),
+    ("ابو علي بن راشد", "n000723", None,
+     "«أبو علي بن راشد» is al-Ḥasan b. Rāshid, al-Jawād's agent, not «علي بن أبي راشد»"),
+    ("جعفر بن سلمه", "n000333", None,
+     "«جعفر بن سلمة الأهوازي» is not Jaʿfar b. Sulaymān; he has no page here"),
+]
+
+
 COMPILERS = {
     "Al-Kāfi": "n001052",
     "Al-Amālī": "n001075", "Al-Khiṣāl": "n001075", "Thawāb al-Aʿmāl wa ʿiqāb al-Aʿmāl": "n001075",
@@ -278,6 +292,15 @@ def moves(all_chains):
     out, kept = [], Counter()
     for hid, spans in all_chains:
         for i, span in enumerate(spans):
+            folded = fold(span.get("t"))
+            rule = next((r for r in TEXT_RULES
+                         if (folded == r[0] or folded.startswith(r[0] + " ")) and span.get("p") == r[1]),
+                        None)
+            if rule:
+                out.append({"narration": hid, "s": span["s"], "e": span["e"], "text": span.get("t"),
+                            "name": rule[0], "old": span["p"], "new": rule[2],
+                            "before": None, "after": None, "evidence": {"rule": rule[3]}})
+                continue
             name = _bare(span.get("t"))
             men = NAMES.get(name)
             if not men or span.get("p") not in men:
