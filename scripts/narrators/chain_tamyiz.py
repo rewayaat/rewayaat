@@ -73,7 +73,8 @@ NAMES = {
     "احمد بن الحسن": {"n000216": ["احمد بن الحسن بن علي"], "n000202": ["احمد بن الحسن الميثمي"],
                        "n002211": ["احمد بن الحسن القطان"], "n000209": ["احمد بن الحسن القزاز"]},
     "محمد بن جعفر": {"n012256": ["محمد بن جعفر الرزاز", "ابو العباس محمد بن جعفر", "محمد بن جعفر ابو العباس"],
-                      "n034480": ["محمد بن جعفر الاسدي", "محمد بن جعفر الكوفي"],
+                      # not «الكوفي»: al-Razzāz is Kufan too
+                      "n034480": ["محمد بن جعفر الاسدي"],
                       "n001045": ["محمد بن جعفر بن بطه"]},
     "محمد بن الحسن": {"n000974": ["محمد بن الحسن الصفار"],
                        "n001068": ["محمد بن الحسن بن احمد بن الوليد", "محمد بن الحسن بن الوليد"],
@@ -258,6 +259,13 @@ def moves(all_chains):
                 kept["undecided, left as it is"] += 1
             elif best == span["p"]:
                 kept["evidence agrees with the link"] += 1
+            elif (took_from[best].get(after, 0) < REVERSED_LEAST and (not before or before.startswith("c:"))
+                  and taken_by[span["p"]].get(before)):
+                # Only the compiler speaks for him, and the linked man is the compiler's shaykh
+                # too. al-Kulaynī heard both al-Asadī and al-Razzāz; that the name opens his chain
+                # tells his shaykhs apart from older or later men (Sahl b. Aḥmad), not from each
+                # other. A teacher or a pupil must say it.
+                kept["only the compiler speaks for the other man, left as it is"] += 1
             else:
                 out.append({"narration": hid, "s": span["s"], "e": span["e"], "text": span.get("t"),
                             "name": name, "old": span["p"], "new": best, "before": before,
