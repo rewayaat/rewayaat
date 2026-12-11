@@ -1214,6 +1214,28 @@ def compiler_rows(documents, neighbours, by_id):
             STATS["a compiler heard from his shaykh, added to both pages"] += 1
 
 
+#: An Imam's page: the ordinals of the fourteen as `life.imams` names them.
+_IMAM_AT = {name: i for i, name in enumerate(IMAM_ORDER)}
+_IMAM_ID_AT = {"i00": 0, "i01": 1, "i02": 2, "i03": 3, "i04": 4, "i05": 5, "i06": 6, "i07": 7,
+               "i08": 8, "i09": 9, "i10": 10, "i11": 11, "i12": 12}
+
+
+def imam_students_too_late(doc, by_id):
+    """A man the chains print straight after an Imam, whom the books place only with Imams two
+    or more after him: Aḥmad al-Barqī (al-Jawād, al-Hādī) under al-Ṣādiq, in «أحمد بن أبي عبد
+    الله عن أبي عبد الله ع». The printed chain is kept, marked: a link has dropped."""
+    at = _IMAM_ID_AT.get(doc.get("person_id"))
+    if at is None:
+        return
+    for field in ("chain_to", "narrated_to"):
+        for row in doc.get(field) or []:
+            man = by_id.get(row.get("person_id"))
+            known = [_IMAM_AT[n] for n in ((man or {}).get("life") or {}).get("imams") or [] if n in _IMAM_AT]
+            if known and min(known) >= at + 2:
+                row["era_doubt"] = True
+                STATS["an Imam's pupils the books place only with later Imams, marked"] += 1
+
+
 def run(documents, neighbours):
     """All three passes over every page. `neighbours` is isnad_neighbours.build's table."""
     by_id = {d["person_id"]: d for d in documents if d.get("person_id")}
@@ -1223,7 +1245,10 @@ def run(documents, neighbours):
     bearers_full = full_name_bearers(documents)
     compiler_rows(documents, neighbours, by_id)
     for doc in documents:
-        if (doc.get("kind") or "") == "imam" or doc.get("moved_to"):
+        if (doc.get("kind") or "") == "imam":
+            imam_students_too_late(doc, by_id)
+            continue
+        if doc.get("moved_to"):
             continue
         beside = neighbours.get(doc.get("person_id"))
         remap_retired(doc, moved)

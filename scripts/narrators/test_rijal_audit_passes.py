@@ -188,3 +188,13 @@ def test_an_index_imam_row_goes_when_al_tusi_says_he_narrated_from_none():
                           {"imam_id": "i10", "stated": True}]}
     rc.imams_tusi_rules_out(doc)
     assert [r["imam_id"] for r in doc["imams_from"]] == ["i10"]
+
+
+def test_an_imams_pupil_the_books_place_only_with_later_imams_is_marked():
+    import relations_check as rc
+    barqi = {"person_id": "n000205", "life": {"imams": ["al-Jawād", "al-Hādī"]}}
+    hammad = {"person_id": "n000394", "life": {"imams": ["al-Ṣādiq", "al-Kāẓim"]}}
+    doc = {"person_id": "i06", "kind": "imam",
+           "chain_to": [{"person_id": "n000205"}, {"person_id": "n000394"}]}
+    rc.imam_students_too_late(doc, {"n000205": barqi, "n000394": hammad})
+    assert [bool(r.get("era_doubt")) for r in doc["chain_to"]] == [True, False]

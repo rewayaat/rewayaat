@@ -316,6 +316,57 @@ def profiles(all_chains):
     return took_from, taken_by
 
 
+# Each Imam's name as a chain of the Imams prints it, son to father: «حدثنا علي بن موسى الرضا
+# قال حدثنا موسى بن جعفر قال حدثنا جعفر بن محمد قال حدثنا محمد بن علي».
+IMAM_NAMES = {"i01": "علي بن ابي طالب", "i03": "الحسين بن علي", "i04": "علي بن الحسين",
+              "i05": "محمد بن علي", "i06": "جعفر بن محمد", "i07": "موسي بن جعفر",
+              "i08": "علي بن موسي", "i09": "محمد بن علي", "i10": "علي بن محمد",
+              "i11": "الحسن بن علي"}
+
+
+def _is_imam(pid):
+    return bool(pid) and pid.startswith("i") and pid[1:].isdigit()
+
+
+def imam_moves(all_chains):
+    """The line of the Imams, read right. An Imam's name printed after his son was linked to a
+    namesake — al-Kāẓim to Mūsā b. Jaʿfar b. Wahb al-Baghdādī, al-Bāqir to Muḥammad b. ʿAlī b.
+    Maḥbūb — which gave al-Riḍā and al-Ṣādiq a teacher each. It is the father. And a span
+    linked to an Imam that then narrates from an ordinary man is not the Imam: «عن أبي عبد الله
+    عن عبد الرحمن بن محمد», «عن الحسين بن علي عن إسحاق بن عمار». Unlinked: who he is, the
+    chain does not say."""
+    import imams as roster
+    out = []
+    for hid, spans in all_chains:
+        now = [span.get("p") for span in spans]
+        for i, span in enumerate(spans):
+            if i == 0 or not span.get("joined", True) or _is_imam(now[i]):
+                continue
+            son = now[i - 1]
+            father = roster.FATHER_OF.get(son) if _is_imam(son) else None
+            name = IMAM_NAMES.get(father)
+            folded = fold(span.get("t"))
+            if folded.startswith("ابيه "):
+                folded = folded[len("ابيه "):]
+            if name and (folded == name or folded.startswith(name + " ")):
+                out.append({"narration": hid, "s": span["s"], "e": span["e"], "text": span.get("t"),
+                            "name": name, "old": now[i], "new": father, "before": son, "after": None,
+                            "evidence": {"rule": "the father, printed after his son in the line of the Imams"}})
+                now[i] = father
+        # From the end back, so that «عن أبي عبد الله عن أبيه عن أحمد بن النضر» loses both:
+        # the man taken for an Imam is himself an ordinary man to the span before him.
+        ordinary = [bool(p) and not _is_imam(p) for p in now]
+        for i in range(len(spans) - 2, -1, -1):
+            span, nxt = spans[i], spans[i + 1]
+            if _is_imam(now[i]) and ordinary[i + 1] and nxt.get("joined", True):
+                out.append({"narration": hid, "s": span["s"], "e": span["e"], "text": span.get("t"),
+                            "name": fold(span.get("t")), "old": now[i], "new": None,
+                            "before": None, "after": now[i + 1],
+                            "evidence": {"rule": "narrates from an ordinary man, so not the Imam"}})
+                ordinary[i] = True
+    return out
+
+
 def moves(all_chains):
     """Every bare name the evidence decisively gives to another of the men it may be."""
     took_from, taken_by = profiles(all_chains)
@@ -425,6 +476,8 @@ def moves(all_chains):
                 out.append({"narration": hid, "s": span["s"], "e": span["e"], "text": span.get("t"),
                             "name": name, "old": span["p"], "new": best, "before": before,
                             "after": after, "evidence": {w: c for w, c in score.items() if c}})
+    done = {(m["narration"], m["s"]) for m in out}
+    out += [m for m in imam_moves(all_chains) if (m["narration"], m["s"]) not in done]
     return out, kept
 
 

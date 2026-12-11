@@ -80,3 +80,28 @@ def test_a_context_rule_unlinks_the_kafi_opening_misprint_and_spares_others():
                      {"s": 9, "e": 15, "t": "مُحَمَّدِ بْنِ الْحُسَيْنِ", "p": "n000923", "book_compiler": "n001052"}])
     planned, _ = tz.moves([later])
     assert not [m for m in planned if m["old"] == "n000923"]
+
+
+def test_the_line_of_the_imams_and_a_man_taken_for_an_imam():
+    import chain_tamyiz as tz
+    line = ("k:1", [{"s": 0, "e": 3, "t": "علي بن موسى الرضا", "p": "i08"},
+                    {"s": 9, "e": 12, "t": "موسى بن جعفر", "p": "n001101"},
+                    {"s": 19, "e": 22, "t": "جعفر بن محمد", "p": "i06"},
+                    {"s": 29, "e": 32, "t": "محمد بن علي", "p": "n000967"}])
+    kafi = ("k:2", [{"s": 0, "e": 3, "t": "أَبِي عَبْدِ اللهِ", "p": "i06"},
+                    {"s": 9, "e": 12, "t": "عَبْدِ الرَّحْمَنِ بْنِ مُحَمَّدٍ", "p": "n037869"}])
+    planned = tz.imam_moves([line, kafi])
+    assert sorted((m["narration"], m["old"], m["new"]) for m in planned) == [
+        ("k:1", "n000967", "i05"), ("k:1", "n001101", "i07"), ("k:2", "i06", None)]
+
+
+def test_his_father_prefixed_and_two_men_taken_for_imams():
+    import chain_tamyiz as tz
+    line = ("k:3", [{"s": 0, "e": 3, "t": "أبيه جعفر بن محمد", "p": "i06"},
+                    {"s": 9, "e": 12, "t": "أبيه محمد بن علي", "p": "n000967"}])
+    two = ("k:4", [{"s": 0, "e": 3, "t": "أبي عبد الله", "p": "i06"},
+                   {"s": 9, "e": 12, "t": "أبيه", "p": "i05"},
+                   {"s": 19, "e": 22, "t": "أحمد بن النضر", "p": "n000266"}])
+    planned = tz.imam_moves([line, two])
+    assert sorted((m["narration"], m["old"], m["new"]) for m in planned) == [
+        ("k:3", "n000967", "i05"), ("k:4", "i05", None), ("k:4", "i06", None)]

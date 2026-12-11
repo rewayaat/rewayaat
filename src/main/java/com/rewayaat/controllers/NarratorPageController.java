@@ -770,6 +770,9 @@ public class NarratorPageController {
                 if (Boolean.TRUE.equals(row.get("place_doubt"))) {
                     kept.put("place_doubt", true);
                 }
+                if (Boolean.TRUE.equals(row.get("era_doubt"))) {
+                    kept.put("era_doubt", true);
+                }
                 if (row.get("apart_in") != null && kept.get("apart_in") == null) {
                     kept.put("apart_in", row.get("apart_in"));
                 }
