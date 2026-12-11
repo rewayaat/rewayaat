@@ -206,3 +206,15 @@ def test_an_unnamed_man_is_not_a_name():
     assert rc.not_a_name({"name": "A man", "name_ar": "رجل"})
     assert rc.not_a_name({"name": "A shaykh from his grandchildren"})
     assert not rc.not_a_name({"name": "Abu Basir", "name_ar": "أبو بصير"})
+
+
+def test_english_only_name_takes_the_arabic_its_entry_prints():
+    import relations_check as rc
+    other = {"display_en": "Husayn ibn Sa'id", "display_ar": "الحسين بن سعيد",
+             "chain_to": [{"name": "Zurara", "name_ar": "زرارة"}]}
+    doc = {"display_en": "X", "display_ar": "س", "entries": [{"text_ar": "روى عنه الحسين بن سعيد وغيره"}],
+           "chain_to": [{"name": "Husayn ibn Saeid"}, {"name": "Zurara"}]}
+    words = rc.english_to_arabic([other, doc])
+    rc.arabic_for_english_rows(doc, words)
+    assert doc["chain_to"][0]["name_ar"] == "الحسين بن سعيد"
+    assert not doc["chain_to"][1].get("name_ar")   # its entry does not print «زراره»

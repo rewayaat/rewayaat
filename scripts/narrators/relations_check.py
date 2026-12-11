@@ -582,6 +582,77 @@ def clean_notes(doc):
                         STATS["English notes taken out of a printed name"] += 1
 
 
+#: An English name's words, folded the way transliterations differ: «Sa'id», «Saeid», «Said».
+def _en_word(word):
+    import unicodedata
+    word = unicodedata.normalize("NFKD", word)
+    word = "".join(c for c in word if not unicodedata.combining(c)).lower()
+    word = re.sub(r"[ʿʾ'‘’`.\-]", "", word)
+    word = {"bin": "ibn", "b": "ibn", "ben": "ibn"}.get(word, word)
+    for a, b in (("ee", "i"), ("oo", "u"), ("ou", "u"), ("e", "i"), ("o", "u")):
+        word = word.replace(a, b)
+    return re.sub(r"(.)\1", r"\1", word)
+
+
+def _en_words(name):
+    name = re.sub(r"\(.*?\)|\[.*?\]", "", name or "")
+    name = re.sub(r"\b[Aa]l[- ]", "al", name)
+    return [w for w in (_en_word(t) for t in name.split()) if w]
+
+
+def english_to_arabic(documents):
+    """Each English name word's Arabic, learned from the names this corpus holds in both:
+    a page's two headings and every list row that carries both. Only names whose words
+    pair one for one are read."""
+    words = defaultdict(Counter)
+    for doc in documents:
+        pairs = [(doc.get("display_en"), doc.get("display_ar"))]
+        pairs += [(r.get("name"), r.get("name_ar")) for f in SIDES for r in doc.get(f) or []]
+        for english, arabic in pairs:
+            if not english or not arabic or re.search(r"[\u0600-\u06FF]", english):
+                continue
+            ours, theirs = _en_words(english), normalize_arabic(arabic).split()
+            if len(ours) == len(theirs):
+                for one, other in zip(ours, theirs):
+                    words[one][other] += 1
+    return words
+
+
+def arabic_for_english_rows(doc, words):
+    """A name the reading gave only in English («Husayn ibn Said», «Abu Marim») printed Latin
+    on the Arabic page and could never be linked, for the resolver reads Arabic: 4,395 rows on
+    1,737 pages (2026-12-12). Its Arabic is composed word by word and kept only where the page's
+    own entry prints exactly that name and the two agree letter for letter as the English chain
+    links are held to (chain_links_en.same_man). What the entry does not print stays English."""
+    import itertools
+    import chain_links_en as en
+    text = None
+    for field in SIDES:
+        for row in doc.get(field) or []:
+            name = row.get("name") or ""
+            if row.get("name_ar") or row.get("person_id") or not name \
+                    or re.search(r"[\u0600-\u06FF]", name):
+                continue
+            ours = _en_words(name)
+            if not ours or any(w not in words for w in ours):
+                continue
+            if text is None:
+                text = " " + re.sub(r"\s+", " ", re.sub(r"[^\u0621-\u064A ]", " ", normalize_arabic(
+                    " ".join(e.get("text_ar") or "" for e in doc.get("entries") or [])))) + " "
+            options = [[a for a, _ in words[w].most_common(3)] for w in ours]
+            found = {" ".join(c) for c in itertools.product(*options) if f" {' '.join(c)} " in text}
+            if len(found) != 1:
+                continue
+            arabic = found.pop()
+            if len(arabic.split()) == 1 and len(arabic) < 4:
+                continue
+            bare = re.sub(r"\(.*?\)|\[.*?\]", "", name).strip()
+            if not en.same_man(en.skeleton_en(bare), en.skeleton_ar(arabic), en.AGREE):
+                continue
+            row["name_ar"] = arabic
+            STATS["English-only names given the Arabic their entry prints"] += 1
+
+
 def bare_nisba(doc, by_id):
     """A bare «العبيدي» joined to a man who does not bear it (Ibn Faḍḍāl, through a mention
     group): it goes to the man in the same list who does, or loses its link."""
@@ -1251,6 +1322,7 @@ def run(documents, neighbours):
              if d.get("person_id") and d.get("moved_to")}
     bearers = bearers_by_word(documents)
     bearers_full = full_name_bearers(documents)
+    english_words = english_to_arabic(documents)
     compiler_rows(documents, neighbours, by_id)
     for doc in documents:
         if (doc.get("kind") or "") == "imam":
@@ -1263,6 +1335,7 @@ def run(documents, neighbours):
         drop_non_names(doc)
         drop_via_rows(doc)
         clean_notes(doc)
+        arabic_for_english_rows(doc, english_words)
         place_short_names(doc, beside, by_id, bearers)
         place_the_only_bearer(doc, by_id, bearers)
         drop_later_authorities(doc)

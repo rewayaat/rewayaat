@@ -931,6 +931,13 @@ PAREN = re.compile(r"\(([^)]*)\)")
 IMAM_STATS = Counter()
 RELAYED = Counter()
 REREAD = Counter()
+#: Grades a reviewer read and quoted from a man's own entry, where no lexicon can read them:
+#: {source key: {"grade", "quote", "by"}}. scripts/data/narrators/reread_grades_*.json.
+REREAD_GRADES = {}
+for _path in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data",
+                                           "narrators", "reread_grades_*.json"))):
+    for _item in json.load(open(_path, encoding="utf-8")):
+        REREAD_GRADES[_item["source_key"]] = _item
 # «Abu al-Hasan (AS)», «Abu Abdillah (as)»: the bracket is the blessing, not a note about which
 # man is meant, and a bracket that is a note is what keeps a row a person below. 91 Imams stood
 # among men's human teachers for it.
@@ -2435,6 +2442,36 @@ def document(person, source, headless):
                          # Where the words were read, which is what the grade is tested
                          # against; the entry above is only where a reader can open them.
                          "read_from": read_from_key(person, book, pages, source) or entry_key})
+
+    # The man's own entries that no verdict was tied to. Phase 1 read many grades from other
+    # men's entries that mention him (al-Baṭāʾinī's fifteen all came from khoei:35, :6770 …)
+    # and none from his own, so a page whose own al-Najāshī says «ثقة» — al-Ḥasan b. Muḥammad
+    # b. Samāʿa — or whose own Ibn al-Ghaḍāʾirī says «لعنه الله» showed no grade at all (21 of
+    # the 500 most narrated, 2026-12-11). An early notice is read by the tested lexicon
+    # (grade_evidence.passage_grade: its opening words); al-Khoei's conclusion, al-Kashshī's
+    # reports and Ibn al-Ghaḍāʾirī were read and quoted by a reviewer (REREAD_GRADES). Either
+    # is then held to its passage like every other verdict.
+    tied = {v["source_key"] for v in verdicts if v.get("source_key")}
+    for key in entry_keys:
+        book = key.split(":")[0]
+        reviewed = REREAD_GRADES.get(key)
+        if reviewed:
+            grade = reviewed["grade"]
+            REREAD["own entries graded from the reviewed re-reading"] += 1
+        elif key not in tied:
+            grade = passage_grade(text_of(source[key]), book)
+            if grade:
+                REREAD["own early notices graded by their opening words"] += 1
+        else:
+            grade = None
+        if not grade or (key, grade) in STRUCK_GRADES or any(
+                v["source_key"] == key and v["grade"] == grade for v in verdicts):
+            continue
+        verdicts.append({"grade": grade, "said": GRADE_WORDS.get(grade, (grade,))[0],
+                         "stated": True, "book": book, "book_title": BOOK_TITLE.get(book, book),
+                         "book_title_ar": BOOK_TITLE_AR.get(book),
+                         "pages": list(person["pages_of"].get(key) or []),
+                         "book_note": BOOK_NOTE.get(book), "source_key": key, "read_from": key})
 
     # One position per book, not one per profile. A book is read into several profiles — Khoei's
     # entry spans five pages and phase 1 read each — and the same verdict came back once per
