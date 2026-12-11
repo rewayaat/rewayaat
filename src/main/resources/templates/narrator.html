@@ -797,7 +797,9 @@
                 <details class="chains__unknown" th:if="${!#lists.isEmpty(teachersUnconfirmed)}">
                     <summary th:text="${@counts.of(#lists.size(teachersUnconfirmed), 'narrator.chains.unconfirmed')}">9 more a book's index names, not found beside him here</summary>
                     <ul class="chains__list chains__list--unknown">
-                        <li class="chains__row" th:each="man : ${teachersUnconfirmed}">
+                        <li class="chains__row" th:each="man : ${teachersUnconfirmed}"
+                            th:classappend="${man['date_doubt'] == true or man['place_doubt'] == true} ? 'chains__row--doubt' : ''"
+                            th:attr="title=${man['date_doubt'] == true} ? #{narrator.chains.dateDoubt} : (${man['place_doubt'] == true} ? #{narrator.chains.placeDoubt} : null)">
                             <span class="chains__name"
                                   th:with="shown=${isArabic ? (man['display_ar'] != null ? man['display_ar'] : man.name) : (man['display_en'] != null ? man['display_en'] : man.name)}"><a
                                   th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}
@@ -867,7 +869,9 @@
                 <details class="chains__unknown" th:if="${!#lists.isEmpty(pupilsUnconfirmed)}">
                     <summary th:text="${@counts.of(#lists.size(pupilsUnconfirmed), 'narrator.chains.unconfirmed')}">9 more a book's index names, not found beside him here</summary>
                     <ul class="chains__list chains__list--unknown">
-                        <li class="chains__row" th:each="man : ${pupilsUnconfirmed}">
+                        <li class="chains__row" th:each="man : ${pupilsUnconfirmed}"
+                            th:classappend="${man['date_doubt'] == true or man['place_doubt'] == true} ? 'chains__row--doubt' : ''"
+                            th:attr="title=${man['date_doubt'] == true} ? #{narrator.chains.dateDoubt} : (${man['place_doubt'] == true} ? #{narrator.chains.placeDoubt} : null)">
                             <span class="chains__name"
                                   th:with="shown=${isArabic ? (man['display_ar'] != null ? man['display_ar'] : man.name) : (man['display_en'] != null ? man['display_en'] : man.name)}"><a
                                   th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}
