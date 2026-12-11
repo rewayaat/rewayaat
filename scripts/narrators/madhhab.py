@@ -51,18 +51,27 @@ KHOEI_OPENING = 500
 QUOTE_BEFORE, QUOTE_AFTER = 45, 20
 
 
+_SAME = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي", "ة": "ه"})
+
+
 def _fold(text):
-    text = _MARKS.sub("", text or "")
-    for a, b in (("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ى", "ي"), ("ة", "ه")):
-        text = text.replace(a, b)
-    return text
+    """The text matched against, and where each of its characters stands in the original, so
+    the quote is cut from the book's own words and not from this folded copy of them."""
+    out, where = [], []
+    for position, char in enumerate(text or ""):
+        if _MARKS.match(char):
+            continue
+        out.append(char.translate(_SAME))
+        where.append(position)
+    return "".join(out), where
 
 
 def read(entries):
     """[{sect, label, label_ar, books: [{book, book_title, book_title_ar, quote_ar}]}]."""
     found = {}
     for entry in entries or []:
-        text = _fold(entry.get("text_ar"))
+        original = entry.get("text_ar") or ""
+        text, where = _fold(original)
         if entry.get("book") == "khoei":
             text = text[:KHOEI_OPENING]
         for sect, pattern in _PATTERNS.items():
@@ -78,12 +87,19 @@ def read(entries):
                     break
                 start = max(0, match.start() - QUOTE_BEFORE)
                 end = min(len(text), match.end() + QUOTE_AFTER)
-                quote = " ".join(text[start:end].split())
+                cut_start = where[start] if start else 0
+                cut_end = where[end] if end < len(where) else len(original)
+                # whole words only: a quote that opens on «نَ،» reads as a broken page
+                while cut_start > 0 and not original[cut_start - 1].isspace():
+                    cut_start -= 1
+                while cut_end < len(original) and not original[cut_end].isspace():
+                    cut_end += 1
+                quote = " ".join(original[cut_start:cut_end].split())
                 books[entry.get("book")] = {
                     "book": entry.get("book"),
                     "book_title": entry.get("book_title"),
                     "book_title_ar": entry.get("book_title_ar"),
-                    "quote_ar": ("… " if start else "") + quote + (" …" if end < len(text) else ""),
+                    "quote_ar": ("… " if start else "") + quote + (" …" if end < len(where) else ""),
                 }
                 break
     return [{"sect": sect, "label": SECTS[sect][1], "label_ar": SECTS[sect][2],
