@@ -556,6 +556,14 @@ HEADING_CORRECTED = {
     # al-Khoei by his name. The kunya alone hid the father of Aḥmad b. Muḥammad b. ʿĪsā, whose
     # «والد أبي جعفر» entry was filed under al-Yaqṭīnī for want of a page that said who he was.
     "n035674": "محمد بن عيسى بن عبد الله الأشعري",
+    # al-Najāshī heads him «هاشم», al-Kashshī «هشام». al-Khoei on al-Najāshī's entry: «والظاهر
+    # أن ما في الكشي من أن اسمه هشام هو الصحيح، فإن الموجود في الروايات وفي مشيخة الفقيه: هشام بن
+    # إبراهيم، وأما هاشم بن إبراهيم العباسي ... فلم نجد له ولا رواية واحدة». The chains here agree
+    # (two «هشام», no «هاشم»). The reviewed merge of 2026-12-11 left al-Najāshī's anchor heading.
+    "n001193": "هشام بن إبراهيم العباسي",
+    # Ṭūsī, al-Ardabīlī and twenty-two chains print «عبد الله بن الحسن المؤدب»; the merged
+    # page kept that heading but took its English from al-Khoei's «الحسين» entry.
+    "n024247": "عبد الله بن الحسن المؤدب",
     # Not a slip but a heading cut short: al-Kashshī's line is «في إبراهيم بن عبد الحميد
     # الصنعاني», and the extraction kept «ابراهيم بن عبد الحميد», which is also al-Asadī's
     # page. al-Khoei heads him «إبراهيم بن عبد الحميد الصنعاني».
