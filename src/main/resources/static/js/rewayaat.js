@@ -178,7 +178,6 @@ var FACET_MAX_BOOKS = 5;
 var FACET_MAX_NARRATORS = 3;
 /** Elasticsearch refuses from + size past index.max_result_window; checked on the served index. */
 var SEARCH_WINDOW_CAP = 10000;
-var FACET_OPEN_STORAGE_KEY = 'rewayaat.searchFacets.open';
 var NARRATOR_ID_PATTERN = /^n\d{6}$/;
 var NOTES_COLLAPSE_THRESHOLD = 600;
 var NARRATION_COLLAPSE_THRESHOLD = 700;
@@ -446,33 +445,11 @@ function pinnedFirstByCount(left, right) {
 }
 
 /**
- * Which of the three filter sections start open: all of them on a wide screen, none on a
- * phone, then whatever the reader last chose, and on a wide screen a section holding a pin
- * always open.
+ * Which of the three filter sections start open: none. The results come first; the pins
+ * are on show in the «Filtered by» row and in each closed section's summary line.
  */
-function initialFacetOpen(topicTags, facets) {
-    var phone = typeof window !== 'undefined' && window.innerWidth <= 768;
-    var open = { topic: !phone, book: !phone, narrator: !phone };
-    try {
-        var saved = JSON.parse(window.localStorage.getItem(FACET_OPEN_STORAGE_KEY) || 'null');
-        if (saved && typeof saved === 'object') {
-            ['topic', 'book', 'narrator'].forEach(function(key) {
-                if (typeof saved[key] === 'boolean') {
-                    open[key] = saved[key];
-                }
-            });
-        }
-    } catch (e) {
-        // storage blocked or corrupt: the defaults stand
-    }
-    // On a phone the «Filtered by» chips already show every pin, and an opened section
-    // pushes the first result below the fold; there the sections stay as they were.
-    if (!phone) {
-        if (topicTags.length) { open.topic = true; }
-        if (facets.books.length) { open.book = true; }
-        if (facets.narrators.length) { open.narrator = true; }
-    }
-    return open;
+function initialFacetOpen() {
+    return { topic: false, book: false, narrator: false };
 }
 
 function getInitialTopicTags() {
@@ -4941,7 +4918,7 @@ function setupVue(query, page, sortFields) {
             bookFilterExpanded: false,
             narratorFilterExpanded: false,
             narratorHelpOpen: false,
-            facetOpen: initialFacetOpen(getInitialTopicTags(), getInitialFacetParams()),
+            facetOpen: initialFacetOpen(),
             // A later page that came back empty while the total says more: stop asking.
             appendExhausted: false,
             // The last search request failed: never shown as «no narrations match».
@@ -5456,6 +5433,30 @@ function setupVue(query, page, sortFields) {
             hasCollapsedNarratorFilters: function() {
                 return this.narratorFilterOptions.length > visibleFilterCount(this.mobileViewport);
             },
+            /** How many filter tiles stand side by side. */
+            visibleFacetCount: function() {
+                return [this.topicFacetVisible, this.bookFacetVisible, this.narratorFacetVisible]
+                    .filter(Boolean).length || 1;
+            },
+            /** The line under each tile's title: what it is set to, or that it is open. */
+            facetSummary: function() {
+                var self = this;
+                function list(labels, none) {
+                    if (!labels.length) {
+                        return none;
+                    }
+                    return labels.length === 1 ? labels[0]
+                        : labels[0] + ' ' + t('js.facets.andMore', '+{0}').replace('{0}', localeDigits(String(labels.length - 1)));
+                }
+                return {
+                    topic: list(this.activeTopicTags.map(function(tag) { return self.taxonomyLabel(tag); }),
+                        t('js.facets.anyTopic', 'Any topic')),
+                    book: list(this.bookFilterOptions.filter(function(o) { return o.pinned; })
+                        .map(function(o) { return o.label; }), t('js.facets.allBooks', 'All books')),
+                    narrator: list(this.narratorFilterOptions.filter(function(o) { return o.pinned; })
+                        .map(function(o) { return o.label; }), t('js.facets.anyNarrator', 'Any narrator'))
+                };
+            },
             /** Every pin as one chip, for the row above the sections. */
             activeFilterChips: function() {
                 var self = this;
@@ -5865,16 +5866,17 @@ function setupVue(query, page, sortFields) {
                 this.afterPinChange();
             },
             toggleFacet: function(key) {
-                this.$set(this.facetOpen, key, !this.facetOpen[key]);
-                try {
-                    window.localStorage.setItem(FACET_OPEN_STORAGE_KEY, JSON.stringify({
-                        topic: !!this.facetOpen.topic,
-                        book: !!this.facetOpen.book,
-                        narrator: !!this.facetOpen.narrator
-                    }));
-                } catch (e) {
-                    // storage blocked: the toggle still works for this visit
+                var opening = !this.facetOpen[key];
+                // Side by side, the sections share one panel beneath them: one at a time.
+                if (opening && !this.mobileViewport) {
+                    var self = this;
+                    ['topic', 'book', 'narrator'].forEach(function(other) {
+                        if (other !== key) {
+                            self.$set(self.facetOpen, other, false);
+                        }
+                    });
                 }
+                this.$set(this.facetOpen, key, opening);
                 if (key === 'narrator' && this.facetOpen.narrator) {
                     this.$nextTick(this.ensureNarratorSearch);
                 }
@@ -5897,6 +5899,20 @@ function setupVue(query, page, sortFields) {
                     return '#';
                 }
                 return localeHref('/narrator/' + option.id + (option.slug ? '/' + option.slug : ''));
+            },
+            /** The letter on a narrator's avatar: the first of his Arabic name, past «ال». */
+            narratorInitial: function(option) {
+                if (!option || option.unnamed) {
+                    return '';
+                }
+                var ar = String(option.ar || '').trim().replace(/^ال/, '');
+                if (ar) {
+                    return ar.charAt(0);
+                }
+                return String(option.label || '').trim().charAt(0).toUpperCase();
+            },
+            chipIcon: function(kind) {
+                return kind === 'book' ? 'fa-book' : (kind === 'narrator' ? 'fa-user' : 'fa-tag');
             },
             /** His heading as the page names him, for the sentence above the results. */
             narratorLabelFor: function(id) {

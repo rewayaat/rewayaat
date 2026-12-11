@@ -18159,3 +18159,402 @@ button.chains__open[aria-expanded="true"] {
         max-width: 16ch;
     }
 }
+
+/* ── Search filters, second pass: one panel, tiles, a colour per section ──────
+   New rules after the first pass, not edits to it (the duplicate-block convention).
+   Topic keeps the site's navy and gold; Book is the crimson leather of the covers;
+   Narrator is teal. Each section sets its colours once and everything inside reads them. */
+
+.search-facet--topic {
+    --facet-c: #1e3a5f;
+    --facet-icon: #e7c46a;
+    --facet-tint: #f7f1e1;
+    --facet-line: rgba(30, 58, 95, 0.22);
+}
+
+.search-facet--book {
+    --facet-c: #8a1f2d;
+    --facet-icon: #f0cf7a;
+    --facet-tint: #fbf0f0;
+    --facet-line: rgba(138, 31, 45, 0.24);
+}
+
+.search-facet--narrator {
+    --facet-c: #0f6766;
+    --facet-icon: #ffffff;
+    --facet-tint: #ebf6f5;
+    --facet-line: rgba(15, 103, 102, 0.24);
+}
+
+.search-filters {
+    margin-top: 0.85rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(16, 35, 63, 0.1);
+}
+
+.search-filters__intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.6rem;
+    margin-bottom: 0.65rem;
+}
+
+.search-filters__intro-icon {
+    color: var(--primary);
+    font-size: 0.95rem;
+}
+
+.search-filters__intro-title {
+    font-family: var(--font-ui);
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--primary);
+}
+
+.search-filters__intro-hint {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.search-filters__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+}
+
+/* Reset the first pass's divider: the tiles carry their own borders now. */
+.search-filters .search-facet {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.search-filters .search-facet__head {
+    display: block;
+}
+
+.search-filters .search-facet__toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--facet-line);
+    border-inline-start: 4px solid var(--facet-c);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--facet-c);
+    box-shadow: 0 1px 2px rgba(16, 35, 63, 0.06);
+    transition: background 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.search-filters .search-facet__toggle:hover {
+    background: var(--facet-tint);
+    box-shadow: 0 3px 10px rgba(16, 35, 63, 0.1);
+}
+
+.search-filters .search-facet__toggle:hover .search-facet__title {
+    text-decoration: none;
+}
+
+.search-filters .search-facet.is-open .search-facet__toggle {
+    background: var(--facet-tint);
+    border-color: var(--facet-c);
+    box-shadow: 0 4px 14px rgba(16, 35, 63, 0.12);
+}
+
+.search-facet__icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 50%;
+    background: var(--facet-c);
+    color: var(--facet-icon);
+    font-size: 1rem;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18);
+}
+
+.search-facet__label {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 0.1rem;
+}
+
+.search-filters .search-facet__title {
+    color: var(--facet-c);
+    font-size: 0.74rem;
+}
+
+.search-facet__summary {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.search-facet__summary.is-set {
+    color: var(--facet-c);
+    font-weight: 700;
+}
+
+.search-facet__badge {
+    flex: 0 0 auto;
+    min-width: 1.45rem;
+    height: 1.45rem;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    background: var(--facet-c);
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 800;
+    line-height: 1.45rem;
+    text-align: center;
+}
+
+.search-filters .search-facet__chevron {
+    flex: 0 0 auto;
+    color: var(--facet-c);
+    font-size: 1.1rem;
+}
+
+/* The open section's options: a panel in the section's colours. */
+.search-filters .search-facet__body {
+    margin-top: 0.5rem;
+    padding: 0.85rem 0.9rem 0.8rem;
+    border: 1px solid var(--facet-line);
+    border-top: 3px solid var(--facet-c);
+    border-radius: 12px;
+    background: linear-gradient(180deg, var(--facet-tint), rgba(255, 255, 255, 0.85) 9rem);
+}
+
+.search-facet__find-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.7rem;
+}
+
+.search-facet__find-row .search-facet__find {
+    flex: 1 1 auto;
+    margin: 0;
+}
+
+.search-filters .search-facet__help {
+    color: var(--facet-c);
+}
+
+.search-filters .search-facet__help-text {
+    border-inline-start-color: var(--facet-c);
+    margin: 0 0 0.7rem;
+}
+
+.search-filters .search-facet__more {
+    color: var(--facet-c);
+    font-weight: 700;
+}
+
+/* Wide screens: the tiles side by side, the open one's options spread beneath all of
+   them. display: contents lets each section's head and body sit in the grid directly. */
+@media (min-width: 769px) {
+    .search-filters__grid {
+        grid-template-columns: repeat(var(--facet-cols, 3), minmax(0, 1fr));
+        column-gap: 0.75rem;
+        row-gap: 0;
+    }
+
+    .search-filters__grid > .search-facet {
+        display: contents;
+    }
+
+    .search-filters__grid .search-facet__head {
+        grid-row: 1;
+    }
+
+    .search-filters__grid .search-facet__body {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        margin-top: 0.65rem;
+    }
+}
+
+/* Book and narrator options: a toggle that says so — an avatar, the name, the count,
+   and a plus that turns into a tick. */
+.search-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    max-width: 100%;
+    padding-block: 0.25rem;
+    padding-inline: 0.28rem 0.7rem;
+    border: 1px solid var(--facet-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--facet-c);
+    font-family: var(--font-ui);
+    font-size: 0.83rem;
+    font-weight: 600;
+    line-height: 1.2;
+    box-shadow: 0 1px 2px rgba(16, 35, 63, 0.06);
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.search-pill:hover:not(:disabled) {
+    border-color: var(--facet-c);
+    background: var(--facet-tint);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(16, 35, 63, 0.1);
+}
+
+.search-pill.is-pinned {
+    background: var(--facet-c);
+    border-color: var(--facet-c);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(16, 35, 63, 0.2);
+}
+
+.search-pill__avatar {
+    position: relative;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--facet-tint);
+    color: var(--facet-c);
+}
+
+.search-pill__avatar--cover {
+    width: 1.35rem;
+    height: 1.75rem;
+    border-radius: 3px 5px 5px 3px;
+    background: var(--facet-c);
+    color: var(--facet-icon);
+    font-size: 0.72rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.search-pill__avatar--cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.search-pill__avatar--initial {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    border: 1px solid var(--facet-line);
+    font-family: var(--font-arabic);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.search-pill.is-pinned .search-pill__avatar--initial {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #fff;
+}
+
+.search-pill__count {
+    flex: 0 0 auto;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background: var(--facet-tint);
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.search-pill.is-pinned .search-pill__count {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.search-pill__state {
+    flex: 0 0 auto;
+    font-size: 0.68rem;
+    opacity: 0.55;
+}
+
+.search-pill.is-pinned .search-pill__state {
+    opacity: 1;
+}
+
+.search-pill .search-facet__hint {
+    opacity: 0.7;
+}
+
+/* Chips take their section's colour, with its icon. */
+.search-chip__icon {
+    font-size: 0.75rem;
+    color: #6b5a22;
+}
+
+.search-chip--book {
+    border-color: rgba(138, 31, 45, 0.35);
+    background: #fbf0f0;
+    color: #5e1520;
+}
+
+.search-chip--book .search-chip__type,
+.search-chip--book .search-chip__icon {
+    color: #8a1f2d;
+}
+
+.search-chip--narrator {
+    border-color: rgba(15, 103, 102, 0.35);
+    background: #ebf6f5;
+    color: #0b4a49;
+}
+
+.search-chip--narrator .search-chip__type,
+.search-chip--narrator .search-chip__icon {
+    color: #0f6766;
+}
+
+/* The ornament pass dresses every .tag-filter-bar__pill as a navy tag with gold diamonds
+   and a clipped outline; book and narrator options are not tags, so undo it for them. */
+.search-filters .search-pill.tag-filter-bar__pill {
+    clip-path: none;
+    padding-block: 0.25rem !important;
+    padding-inline: 0.28rem 0.7rem !important;
+}
+
+.search-filters .search-pill.tag-filter-bar__pill::before,
+.search-filters .search-pill.tag-filter-bar__pill::after {
+    content: none;
+    display: none;
+}
+
+/* Scheherazade's tall metrics drop a lone letter below the middle of a small circle. */
+.search-pill__avatar--initial {
+    font-family: var(--font-ui), "Noto Sans Arabic", sans-serif;
+    font-size: 0.95rem;
+}
+
+/* The heading already draws a rule above; a second one only between the chips and the panel. */
+.search-filters {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.search-active-filters + .search-filters {
+    border-top: 1px solid rgba(16, 35, 63, 0.1);
+    padding-top: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    .search-filters__intro-hint {
+        display: none;
+    }
+}
