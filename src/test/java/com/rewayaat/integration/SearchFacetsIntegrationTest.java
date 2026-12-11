@@ -44,6 +44,18 @@ class SearchFacetsIntegrationTest extends SearchFacetsSeed {
     }
 
     @Test
+    void noWordsAndNoValidPinAnswersNothingRatherThanTheWholeCorpus() {
+        // Every pin dropped and no words: a bot's request, answered without a corpus-wide
+        // script sort. The page shows the welcome content in this case.
+        Map body = get("/v1/narrations?q=&narrator=abc&book=no-such-book");
+        assertEquals(List.of(), ids(body));
+        assertEquals(0, ((Number) body.get("totalResultSetSize")).intValue());
+        Map applied = (Map) body.get("appliedFilters");
+        assertEquals(List.of("abc"), applied.get("droppedNarrators"));
+        assertEquals(List.of(), ids(get("/v1/narrations?q=")));
+    }
+
+    @Test
     void twoNarratorsAreBothRequired() {
         assertEquals(List.of("k1"), ids(get("/v1/narrations?narrator=n000001&narrator=n000002")));
         assertEquals(List.of(), ids(get("/v1/narrations?narrator=n000001&narrator=n000003")));

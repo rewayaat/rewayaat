@@ -157,6 +157,24 @@ public class HadithController {
                 query, page, perPage, sortFields, topicTags, topicTagsAny);
         SearchFacets.Narrators pinnedNarrators = searchFacets.resolveNarrators(narrators);
         SearchFacets.Books pinnedBooks = searchFacets.resolveBooks(books);
+        // No words and nothing to filter by - every pin was invalid, or the kill switch
+        // dropped them - would otherwise sort the whole corpus by script for nobody: the
+        // page shows the welcome content in that case, so this is only ever a bot's request.
+        // Answered without touching Elasticsearch.
+        if (query.isBlank() && sortFields.isEmpty() && !anyValue(topicTags) && !anyValue(topicTagsAny)
+                && pinnedNarrators.ids().isEmpty() && pinnedBooks.names().isEmpty()) {
+            HadithObjectCollection nothing = new HadithObjectCollection(new java.util.LinkedList<>(), 0, 0);
+            if (searchFacets.enabled()) {
+                nothing.setBookFacets(List.of());
+                nothing.setNarratorFacets(List.of());
+            }
+            Map<String, Object> applied = new LinkedHashMap<>();
+            applied.put("books", List.of());
+            applied.put("narrators", List.of());
+            applied.put("droppedNarrators", pinnedNarrators.dropped());
+            nothing.setAppliedFilters(applied);
+            return nothing;
+        }
         // With no words every score is equal, so a narrator's narrations would come back in
         // index order. Book order is how the narrator page lists them. The mode stays SEARCH:
         // this is a sort, not a lookup. An explicit sort_fields always wins.
@@ -211,6 +229,10 @@ public class HadithController {
                     request.getServerName(), request.getHeader("User-Agent"));
         }
         return results;
+    }
+
+    private static boolean anyValue(List<String> values) {
+        return values != null && values.stream().anyMatch(v -> v != null && !v.isBlank());
     }
 
     @CrossOrigin(origins = { "*" }, allowCredentials = "false")

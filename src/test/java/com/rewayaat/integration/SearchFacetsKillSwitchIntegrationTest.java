@@ -35,4 +35,12 @@ class SearchFacetsKillSwitchIntegrationTest extends SearchFacetsSeed {
         // topic tags still work
         assertFalse(((Map) body.get("topicTagFacets")).isEmpty());
     }
+
+    @Test
+    void aNarratorAloneWithTheSwitchOffIsNotTurnedIntoTheWholeCorpus() {
+        // In an incident a bot's /?narrator=… must cost nothing, not an unfiltered search.
+        Map body = rest.getForObject("/v1/narrations?q=&narrator=n000001", Map.class);
+        assertTrue(((List) body.get("collection")).isEmpty());
+        assertEquals(0, ((Number) body.get("totalResultSetSize")).intValue());
+    }
 }

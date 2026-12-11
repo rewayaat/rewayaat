@@ -6637,6 +6637,12 @@ function setupVue(query, page, sortFields) {
                     this.narratorFacets = [];
                     this.activeBooks = [];
                     this.activeNarrators = [];
+                    // /?narrator=… with the filter off has nothing left to show.
+                    if (!this.hasWords && !this.hasAnyPins) {
+                        document.body.classList.remove('is-search-mode');
+                        displayWelcomeContent();
+                        return true;
+                    }
                     return false;
                 }
                 this.facetsEnabled = true;
