@@ -218,3 +218,22 @@ def test_english_only_name_takes_the_arabic_its_entry_prints():
     rc.arabic_for_english_rows(doc, words)
     assert doc["chain_to"][0]["name_ar"] == "الحسين بن سعيد"
     assert not doc["chain_to"][1].get("name_ar")   # its entry does not print «زراره»
+
+
+def test_one_name_in_two_spellings_is_one_candidate():
+    import relations_check as rc
+    other = {"display_en": "Abd Allah ibn Ghalib", "display_ar": "عبد الله بن غالب"}
+    doc = {"entries": [{"text_ar": "عن عبد الله بن غالب، وعن عبد الله ابن غالب"}],
+           "chain_from": [{"name": "Abd Allah ibn Ghalib"}]}
+    rc.arabic_for_english_rows(doc, rc.english_to_arabic([other, doc]))
+    assert doc["chain_from"][0]["name_ar"] == "عبد الله بن غالب"
+
+
+def test_an_unpaired_word_is_read_by_its_letters_in_place():
+    import relations_check as rc
+    other = {"display_en": "Abd Allah ibn Sinan", "display_ar": "عبد الله بن سنان"}
+    doc = {"entries": [{"text_ar": "روى عن عبد الله بن جبلة، وعن عمير وابن زيد"}],
+           "chain_from": [{"name": "Abdullah ibn Jiblah"}, {"name": "Umar ibn Zayd"}]}
+    rc.arabic_for_english_rows(doc, rc.english_to_arabic([other, doc]))
+    assert doc["chain_from"][0]["name_ar"] == "عبد الله بن جبلة"
+    assert not doc["chain_from"][1].get("name_ar")

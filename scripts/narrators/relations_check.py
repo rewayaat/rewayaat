@@ -594,10 +594,46 @@ def _en_word(word):
     return re.sub(r"(.)\1", r"\1", word)
 
 
-def _en_words(name):
+def _en_split(name):
+    """The name's English words, one per Arabic word: «Abdullah» is «عبد الله»."""
     name = re.sub(r"\(.*?\)|\[.*?\]", "", name or "")
+    name = re.sub(r"\b(['ʿ‘]?(?:Abd|Ubayd|Ubaid))(?:u|a|i)?l?lah\b", r"\1 Allah", name, flags=re.I)
+    name = re.sub(r"\b(['ʿ‘]?Abd)(?:u|a)?r[- ]?Rah?man\b", r"\1 al-Rahman", name, flags=re.I)
     name = re.sub(r"\b[Aa]l[- ]", "al", name)
-    return [w for w in (_en_word(t) for t in name.split()) if w]
+    return [t for t in name.split() if _en_word(t)]
+
+
+def _en_words(name):
+    return [_en_word(t) for t in _en_split(name)]
+
+
+_FOLD_AR = {"ابن": "بن", "ابي": "ابو", "ابا": "ابو"}
+
+
+def _letters_find(doc_words, row_name, words, en):
+    """Where a name holds words the corpus never pairs («Abu Marim», «Ibn Jabla»): the words it
+    does pair must stand in the entry exactly as paired, and each unknown word, in its place,
+    must agree with the English letter for letter. At most half the words may be unknown."""
+    raw, ours = _en_split(row_name), _en_words(row_name)
+    options = [{_FOLD_AR.get(a, a) for a, _ in words[w].most_common(3)} if w in words else None
+               for w in ours]
+    unknown = sum(o is None for o in options)
+    if len(ours) < 2 or not unknown or unknown * 2 > len(ours):
+        return None
+    found = {}
+    for at in range(len(doc_words) - len(ours) + 1):
+        window = doc_words[at:at + len(ours)]
+        first = window[0][1:] if window[0].startswith("و") and window[0][1:] else window[0]
+        window = [first] + window[1:]
+        for word, option, english in zip(window, options, raw):
+            if option is not None:
+                if _FOLD_AR.get(word, word) not in option:
+                    break
+            elif not en.same_man(en.skeleton_en(english), en.skeleton_ar(word), 0.85):
+                break
+        else:
+            found.setdefault(" ".join(_FOLD_AR.get(w, w) for w in window), " ".join(window))
+    return next(iter(found.values())) if len(found) == 1 else None
 
 
 def english_to_arabic(documents):
@@ -618,6 +654,33 @@ def english_to_arabic(documents):
     return words
 
 
+def _entry_words(doc):
+    """The entries' words as printed (vowel marks off) and as folded for matching, in step."""
+    text = " ".join(e.get("text_ar") or "" for e in doc.get("entries") or [])
+    text = re.sub(r"[\u064B-\u0652\u0640\u0670]", "", text)
+    printed, folded = [], []
+    for word in re.findall(r"[\u0621-\u064A\u0671-\u06D3]+", text):
+        fold = normalize_arabic(word).strip()
+        if fold and len(fold.split()) == 1:
+            printed.append(word)
+            folded.append(fold)
+    return printed, folded
+
+
+def _as_printed(arabic, printed, folded):
+    """The name in the entry's own spelling: «عيسى», «سماعة», not the folded «عيسي», «سماعه»."""
+    want = arabic.split()
+    for at in range(len(folded) - len(want) + 1):
+        window = folded[at:at + len(want)]
+        first = window[0][1:] if window[0] != want[0] and window[0].startswith("و") else window[0]
+        if [first] + window[1:] == want:
+            words = printed[at:at + len(want)]
+            if first != window[0]:
+                words = [words[0][1:]] + words[1:]
+            return " ".join(words)
+    return arabic
+
+
 def arabic_for_english_rows(doc, words):
     """A name the reading gave only in English («Husayn ibn Said», «Abu Marim») printed Latin
     on the Arabic page and could never be linked, for the resolver reads Arabic: 4,395 rows on
@@ -634,22 +697,31 @@ def arabic_for_english_rows(doc, words):
                     or re.search(r"[\u0600-\u06FF]", name):
                 continue
             ours = _en_words(name)
-            if not ours or any(w not in words for w in ours):
+            if not ours:
                 continue
             if text is None:
-                text = " " + re.sub(r"\s+", " ", re.sub(r"[^\u0621-\u064A ]", " ", normalize_arabic(
-                    " ".join(e.get("text_ar") or "" for e in doc.get("entries") or [])))) + " "
+                printed, folded = _entry_words(doc)
+                text = " " + " ".join(folded) + " "
+            if any(w not in words for w in ours):
+                arabic = _letters_find(folded, name, words, en)
+                if arabic:
+                    row["name_ar"] = _as_printed(arabic, printed, folded)
+                    STATS["English-only names found in their entry by their letters"] += 1
+                continue
             options = [[a for a, _ in words[w].most_common(3)] for w in ours]
             found = {" ".join(c) for c in itertools.product(*options) if f" {' '.join(c)} " in text}
-            if len(found) != 1:
+            # «عبد الله بن غالب» and «عبد الله ابن غالب», «أبو وليد» and «أبي وليد», are one
+            # name in two cases or spellings, not two candidates.
+            same = {re.sub(r"(?<=\S) ابن ", " بن ", re.sub(r"\bاب[يا]\b", "ابو", f)) for f in found}
+            if len(same) != 1:
                 continue
-            arabic = found.pop()
+            arabic = min(found, key=lambda f: (" ابن " in f[1:], f))
             if len(arabic.split()) == 1 and len(arabic) < 4:
                 continue
             bare = re.sub(r"\(.*?\)|\[.*?\]", "", name).strip()
             if not en.same_man(en.skeleton_en(bare), en.skeleton_ar(arabic), en.AGREE):
                 continue
-            row["name_ar"] = arabic
+            row["name_ar"] = _as_printed(arabic, printed, folded)
             STATS["English-only names given the Arabic their entry prints"] += 1
 
 
