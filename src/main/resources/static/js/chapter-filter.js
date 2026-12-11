@@ -25,7 +25,7 @@
     var KINDS = ['topic', 'narrator'];
     var arabic = (document.documentElement.getAttribute('lang') || '').indexOf('ar') === 0;
 
-    function t(name) {
+    function copy(name) {
         return root.getAttribute('data-t-' + name) || '';
     }
 
@@ -162,14 +162,14 @@
         var pins = pinCount();
         setHidden(shown, pins === 0);
         if (shown) {
-            shown.textContent = t('shown').replace('{0}', digits(visible.length)).replace('{1}', digits(total));
+            shown.textContent = copy('shown').replace('{0}', digits(visible.length)).replace('{1}', digits(total));
         }
         setHidden(none, visible.length > 0);
         renderChips(pins);
 
         var show = root.querySelector('[data-cf-show]');
         if (show) {
-            show.textContent = visible.length === 1 ? t('show-one') : fill(t('show-many'), digits(visible.length));
+            show.textContent = visible.length === 1 ? copy('show-one') : fill(copy('show-many'), digits(visible.length));
         }
         root.querySelectorAll('[data-cf-clear]').forEach(function(button) {
             setHidden(button, pins === 0);
@@ -219,7 +219,7 @@
         }).length;
         if (section.more) {
             section.more.hidden = !!query || unpinnedOffered <= limit;
-            section.more.textContent = state.expanded[kind] ? t('show-fewer') : t('show-more');
+            section.more.textContent = state.expanded[kind] ? copy('show-fewer') : copy('show-more');
         }
 
         section.el.classList.toggle('is-open', open);
@@ -231,17 +231,17 @@
 
         var n = offered.length;
         section.available.textContent = n === 0 ? ''
-            : n === 1 ? t(kind === 'topic' ? 'topics-one' : 'narrators-one')
-            : fill(t(kind === 'topic' ? 'topics-many' : 'narrators-many'), digits(n));
+            : n === 1 ? copy(kind === 'topic' ? 'topics-one' : 'narrators-one')
+            : fill(copy(kind === 'topic' ? 'topics-many' : 'narrators-many'), digits(n));
 
         var summary;
         if (pins.length) {
             summary = labelOf(kind, pins[0])
-                + (pins.length > 1 ? ' ' + fill(t('and-more'), digits(pins.length - 1)) : '');
+                + (pins.length > 1 ? ' ' + fill(copy('and-more'), digits(pins.length - 1)) : '');
         } else if (settled) {
-            summary = n === 1 ? fill(t('only-one'), offered[0].label) : t('none-here');
+            summary = n === 1 ? fill(copy('only-one'), offered[0].label) : copy('none-here');
         } else {
-            summary = t(kind === 'topic' ? 'any-topic' : 'any-narrator');
+            summary = copy(kind === 'topic' ? 'any-topic' : 'any-narrator');
         }
         section.summary.innerHTML = '';
         var bdi = document.createElement('bdi');
@@ -287,7 +287,7 @@
             var more = document.createElement('button');
             more.type = 'button';
             more.className = 'search-facet__preview-more';
-            more.textContent = fill(t('more-count'), digits(offered.length - PREVIEW_SIZE));
+            more.textContent = fill(copy('more-count'), digits(offered.length - PREVIEW_SIZE));
             more.addEventListener('click', function() {
                 openSection(kind);
             });
@@ -300,7 +300,7 @@
         var label = labelOf(kind, key);
         var el = document.createElement('span');
         el.className = 'search-chip search-chip--' + kind + (compact ? ' search-chip--compact' : '');
-        el.title = t(kind) + ': ' + label;
+        el.title = copy(kind) + ': ' + label;
         var svgNs = 'http://www.w3.org/2000/svg';
         var icon = document.createElementNS(svgNs, 'svg');
         icon.setAttribute('class', 'search-chip__icon');
@@ -312,7 +312,7 @@
         if (!compact) {
             var type = document.createElement('span');
             type.className = 'search-chip__type';
-            type.textContent = t(kind);
+            type.textContent = copy(kind);
             el.appendChild(type);
         }
         var name = document.createElement('span');
@@ -324,7 +324,7 @@
         var remove = document.createElement('button');
         remove.type = 'button';
         remove.className = 'search-chip__remove';
-        remove.setAttribute('aria-label', fill(t('remove'), label));
+        remove.setAttribute('aria-label', fill(copy('remove'), label));
         remove.innerHTML = '<span aria-hidden="true">&times;</span>';
         remove.addEventListener('click', function() {
             toggle(kind, key);
