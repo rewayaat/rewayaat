@@ -961,6 +961,13 @@ function setupGlobalSearchSubmit() {
         if (isSearchBarFocused()) {
             return;
         }
+        // Enter on a control activates that control. This listener used to treat every Enter
+        // on the page as a request to search, which made a focused filter pill unusable by
+        // keyboard: it re-ran the search and reloaded the page instead of toggling the pin.
+        var target = e.target && e.target.closest ? e.target : null;
+        if (target && target.closest('button, a[href], select, textarea, .search-facet, .search-active-filters')) {
+            return;
+        }
         if (!shouldTriggerSearchOnEnter(getPendingSearchTerms(), suppressKeyboardSearchSubmitUntil, Date.now())) {
             e.preventDefault();
             return;
@@ -1713,7 +1720,8 @@ function toggleUserProfileMenu() {
 }
 
 function ensurePublicHomeVisible() {
-    if ((getQueryStringValue('q') || '').trim() || isCollectionMode()) {
+    // A filter alone (/?narrator=...) is a search too: the welcome page must not replace it.
+    if ((getQueryStringValue('q') || '').trim() || isCollectionMode() || hasFacetParams()) {
         return;
     }
     if (welcomeContentLoading) {

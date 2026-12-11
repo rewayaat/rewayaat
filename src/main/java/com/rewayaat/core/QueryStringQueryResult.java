@@ -366,6 +366,11 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
                 .source(sourceConfig)
                 .from(from)
                 .size(size);
+        if (!narratorIds.isEmpty() || !bookNames.isEmpty() || !topicTags.isEmpty() || !topicTagsAny.isEmpty()) {
+            // Elasticsearch stops counting at 10,000 unless asked. Al-Kāfī alone is 14,242,
+            // and the heading, the window cap and the denominator all need the true figure.
+            builder.trackTotalHits(t -> t.enabled(true));
+        }
 
         // A post_filter, so the book counts below ignore it and a reader who pinned one
         // book still sees what the others would add. It limits hits and hits.total too.
@@ -520,6 +525,7 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
                     return b;
                 }))
                 .source(HadithSourceFilter.searchSource())
+                .trackTotalHits(t -> t.enabled(true))
                 .from(0)
                 .size(0); // We only need the count, not actual results
 
