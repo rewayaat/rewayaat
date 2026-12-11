@@ -110,6 +110,8 @@ _OPENING = re.compile(r"^[\s\d٠-٩\-–.:,،()]*(?:(?:حدثنا|حدثني|ا�
 _IDDA = re.compile(r"عده من اصحابنا|جماعه من اصحابنا")
 #: How often a man must open the book's chains after «عدة» to count as a head of the ʿidda.
 IDDA_HEAD = 10
+#: How many chains must place a man before his median place is read.
+LEAST_PLACES = 5
 
 
 def opens_the_chain(prefix):
@@ -179,7 +181,20 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
     # al-Barqī opens 271 chains bare and 798 after the ʿidda, al-Kulaynī's own shaykhs at most 4.
     compiled = defaultdict(lambda: defaultdict(set))
     idda = defaultdict(Counter)
+    # Each man's place: how many links he stands from the Imam who closes a chain, counted
+    # back to the first «و» parallel. Its median is his generation as the chains print it,
+    # which reaches men whose death years no book gives (relations_check.flag_places).
+    places = defaultdict(list)
     for links in _chains(host, index):
+        if links and (links[-1].get("p") or "").startswith(IMAM_PREFIX):
+            depth = 0
+            for j in range(len(links) - 2, -1, -1):
+                if not links[j + 1].get("joined", True):
+                    break
+                depth += 1
+                who = links[j].get("p")
+                if who and not who.startswith(IMAM_PREFIX):
+                    places[who].append(depth)
         present = {span.get("p") for span in links
                    if span.get("p") and not span["p"].startswith(IMAM_PREFIX)}
         for one in present:
@@ -239,8 +254,10 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
             if suspended >= IDDA_HEAD and suspended >= len(ids) / 10:
                 continue
             shaykhs[shaykh][compiler] = sorted(ids)
+    import statistics
+    place = {who: statistics.median(d) for who, d in places.items() if len(d) >= LEAST_PLACES}
     out = {}
-    for who in set(before) | set(after) | set(together) | set(ahead) | set(shaykhs):
+    for who in set(before) | set(after) | set(together) | set(ahead) | set(shaykhs) | set(place):
         kept_before = {k: v for k, v in before[who].items()
                        if v >= least and not k.startswith(IMAM_PREFIX)
                        and v >= DOMINANT * after[who].get(k, 0)}
@@ -257,7 +274,8 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
         beside.update(before[who])
         beside.update(after[who])
         beside = {k: v for k, v in beside.items() if not k.startswith(IMAM_PREFIX)}
-        if kept_before or kept_after or beside or together[who] or ahead[who] or shaykhs.get(who):
+        if (kept_before or kept_after or beside or together[who] or ahead[who] or shaykhs.get(who)
+                or who in place):
             out[who] = {"before": kept_before, "after": kept_after, "beside": beside,
                         "ids": {k: sorted(v) for k, v in held[who].items() if k in beside},
                         "together": dict(together[who]),
@@ -265,7 +283,8 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
                         "ahead_of": dict(ahead[who]),
                         "behind": {k: v[who] for k, v in ahead.items() if who in v},
                         # the compilers who heard from him: {compiler id: narration ids}
-                        "compiled_by": shaykhs.get(who, {})}
+                        "compiled_by": shaykhs.get(who, {}),
+                        "place": place.get(who)}
     return out, steps
 
 

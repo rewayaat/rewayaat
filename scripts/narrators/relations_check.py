@@ -862,6 +862,107 @@ def flag_dates(doc, by_id, beside):
         doc[field] = kept
 
 
+#: A bare shared name in a book's list is the man of that name the chains put beside this man,
+#: where they put one this many times and three times the next (chain_tamyiz.NAMES).
+LEAST_BESIDE, BESIDE_RATIO = 3, 3
+
+
+def name_rows_by_chains(doc, beside, by_id):
+    """A book's «حماد» or «محمد بن الحسن» under a man, given to the one of that name who stands
+    beside him in the chains. Saʿd b. ʿAbd Allāh's pupil «محمد بن الحسن» in the Fihrist was
+    al-Ṣaffār, his contemporary; Ibn al-Walīd stands before Saʿd in the chains, al-Ṣaffār never.
+    A row a chain already holds is the chains' own and is left; so is a row naming someone not
+    in the table. A row re-pointed onto a man already listed joins his row."""
+    import chain_tamyiz
+    counts = (beside or {}).get("beside") or {}
+    for field in SIDES:
+        rows = doc.get(field) or []
+        changed = False
+        for row in rows:
+            if row.get("narration_ids"):
+                continue
+            name = chain_tamyiz._bare(row.get("name_ar") or row.get("name") or "")
+            men = chain_tamyiz.NAMES.get(name) if name else None
+            if not men or (row.get("person_id") and row["person_id"] not in men):
+                continue
+            score = {m: counts.get(m, 0) for m in men}
+            ranked = sorted(score, key=lambda m: -score[m])
+            best, second = ranked[0], (score[ranked[1]] if len(ranked) > 1 else 0)
+            man = by_id.get(best)
+            if (best == row.get("person_id") or not man or score[best] < LEAST_BESIDE
+                    or score[best] < BESIDE_RATIO * max(second, 1)):
+                continue
+            STATS["book names given to the man of that name the chains put beside him"
+                  if row.get("person_id") else
+                  "unidentified book names identified by the man the chains put beside him"] += 1
+            row.update({"person_id": best, "slug": man.get("slug"), "display_ar": man.get("display_ar"),
+                        "display_en": man.get("display_en"), "settled_by": "chains"})
+            changed = True
+        if changed:
+            doc[field] = _join_same_man(rows)
+
+
+def _join_same_man(rows):
+    """One row per man, in the order first met, its books and narrations together."""
+    out, at = [], {}
+    for row in rows:
+        pid = row.get("person_id")
+        if not pid or pid not in at:
+            if pid:
+                at[pid] = row
+            out.append(row)
+            continue
+        kept = at[pid]
+        for key in ("books", "books_ar"):
+            kept[key] = list(dict.fromkeys((kept.get(key) or []) + (row.get(key) or [])))
+        kept["stated"] = bool(kept.get("stated") or row.get("stated"))
+        ids = sorted(set(kept.get("narration_ids") or []) | set(row.get("narration_ids") or []))
+        if ids:
+            kept["narration_ids"], kept["narrations"] = ids, len(ids)
+        # a row that names him outright outranks the chains' reading of a bare name
+        if not row.get("settled_by") and kept.get("settled_by") == "chains":
+            kept.pop("settled_by")
+    return out
+
+
+#: A teacher and pupil whose usual places in the chains (links from the Imam who closes them,
+#: isnad_neighbours "place") stand this many apart are not one step apart: Ibn ʿĪsā (4) from
+#: Dāwūd al-Raqqī (1), Ṭalḥa b. Zayd (1) to al-Ḥusayn b. Saʿīd (4).
+PLACES_APART = 3
+#: Measured 2026-12-11 on a blind reading of 40 rows: the generations rule was right 30 times of
+#: 35 (one direct, four unclear). Its mirror, a teacher who stands two links further out than his
+#: pupil, was right once in five, so it is not used: a reversed pair is turn_by_order's, by the
+#: chains' own order.
+
+
+def flag_places(doc, neighbours, beside):
+    """The death-year rule for the many men no book dates. A row no chain holds, whose two men's
+    usual places put them PLACES_APART generations apart, is a route's man: an entry's row loses
+    its link and keeps its words; an index row goes."""
+    held = (beside or {}).get("beside") or {}
+    mine = (beside or {}).get("place")
+    if mine is None:
+        return
+    for field, side in SIDES.items():
+        kept = []
+        for row in doc.get(field) or []:
+            other = row.get("person_id")
+            his = (neighbours.get(other) or {}).get("place") if other else None
+            if his is None or row.get("narration_ids") or held.get(other):
+                kept.append(row)
+                continue
+            teacher, pupil = (his, mine) if side == "from" else (mine, his)
+            if pupil - teacher >= PLACES_APART:
+                if field.startswith("narrated"):
+                    _unlink(row)
+                    STATS["book rows no chain holds, generations apart by their places, unlinked"] += 1
+                else:
+                    STATS["index rows no chain holds, generations apart by their places, dropped"] += 1
+                    continue
+            kept.append(row)
+        doc[field] = kept
+
+
 #: How many of a compiler's chains must open with a man before he is taken for a shaykh.
 #: Al-Kāfī suspends a chain from the one before (taʿlīq) constantly and prints no «حدثنا»
 #: to tell the two apart, so ʿUthmān b. ʿĪsā, Ḥanān b. Sudayr and Yūnus open a few of its
@@ -926,6 +1027,7 @@ def run(documents, neighbours):
         drop_non_names(doc)
         place_short_names(doc, beside, by_id, bearers)
         place_the_only_bearer(doc, by_id, bearers)
+        name_rows_by_chains(doc, beside, by_id)
         fold_misspellings(doc)
         fold_unsaid(doc, beside)
         imams_out_of_the_lists(doc, by_id)
@@ -934,6 +1036,7 @@ def run(documents, neighbours):
         turn_by_order(doc, beside, by_id)
         one_side_only(doc, beside)
         flag_dates(doc, by_id, beside)
+        flag_places(doc, neighbours, beside)
         weigh_index_rows(doc, beside)
         imams_after_his_death(doc)
         doc["chain_only_count"] = len(doc.get("chain_from") or []) + len(doc.get("chain_to") or [])

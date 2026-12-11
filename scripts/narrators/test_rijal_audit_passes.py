@@ -55,3 +55,39 @@ def test_a_routes_man_no_chain_holds_loses_the_link():
     doc = dict(me, narrated_to=[row("saduq", stated=True)])
     rc.flag_dates(doc, {"saduq": him}, {})
     assert doc["narrated_to"] and "person_id" not in doc["narrated_to"][0]
+
+
+def test_a_row_two_generations_apart_by_place_goes_and_an_entry_row_loses_its_link():
+    import relations_check as rc
+    doc = {"person_id": "p", "chain_from": [{"person_id": "old", "name": "داود الرقي"}],
+           "narrated_from": [{"person_id": "old", "name": "داود الرقي"}],
+           "chain_to": [{"person_id": "near", "name": "x"}]}
+    neighbours = {"p": {"place": 4, "beside": {}}, "old": {"place": 1}, "near": {"place": 5}}
+    rc.flag_places(doc, neighbours, neighbours["p"])
+    assert doc["chain_from"] == []
+    assert "person_id" not in doc["narrated_from"][0] and doc["narrated_from"][0]["name"] == "داود الرقي"
+    assert doc["chain_to"][0]["person_id"] == "near"
+
+
+def test_a_row_the_chains_hold_is_kept_whatever_the_places():
+    import relations_check as rc
+    doc = {"person_id": "p", "chain_from": [{"person_id": "old", "name": "x"}]}
+    neighbours = {"p": {"place": 4, "beside": {"old": 3}}, "old": {"place": 1}}
+    rc.flag_places(doc, neighbours, neighbours["p"])
+    assert doc["chain_from"][0]["person_id"] == "old"
+
+
+def test_a_bare_book_name_goes_to_the_man_the_chains_put_beside_him_and_joins_his_row():
+    import relations_check as rc
+    walid, saffar = "n001068", "n000974"
+    by_id = {walid: {"person_id": walid, "slug": "ibn-al-walid", "display_ar": "ابن الوليد",
+                     "display_en": "Ibn al-Walid"}, saffar: {"person_id": saffar}}
+    doc = {"person_id": "n000492", "narrated_to": [
+        {"person_id": saffar, "name_ar": "محمد بن الحسن", "books": ["Al-Fihrist"], "stated": True},
+        {"person_id": walid, "name_ar": "محمد بن الحسن بن الوليد", "books": ["Rijāl al-Najāshī"],
+         "narration_ids": ["h1"]}]}
+    beside = {"beside": {walid: 40}}
+    rc.name_rows_by_chains(doc, beside, by_id)
+    rows = doc["narrated_to"]
+    assert [r["person_id"] for r in rows] == [walid]
+    assert rows[0]["books"] == ["Al-Fihrist", "Rijāl al-Najāshī"] and rows[0]["narration_ids"] == ["h1"]
