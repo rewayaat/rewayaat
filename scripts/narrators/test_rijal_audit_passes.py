@@ -104,18 +104,20 @@ def test_a_later_author_on_a_companions_page_goes():
 def test_his_son_is_read_off_the_pages_own_name():
     import relations_check as rc
     son = {"person_id": "n000205", "display_ar": "أحمد بن محمد بن خالد البرقي", "names_ar": []}
+    isa = {"person_id": "n000220", "display_ar": "أحمد بن محمد بن عيسى",
+           "names_ar": ["أحمد بن محمد بن خالد"]}
     father = {"person_id": "n000924", "display_ar": "محمد بن خالد بن عبد الرحمن",
               "chain_to": [{"name_ar": "أحمد ابنه"}]}
-    bearers = rc.full_name_bearers([son, father])
+    bearers = rc.full_name_bearers([son, father, isa])
     rc.name_his_son(father, bearers, {"n000205": son})
     assert father["chain_to"][0]["person_id"] == "n000205"
 
 
 def test_an_unlinked_kunya_two_men_bear_goes_to_the_one_beside_him():
     import relations_check as rc
-    idris = {"person_id": "n000250", "display_ar": "أحمد بن إدريس", "names_ar": ["أبو علي الأشعري"]}
+    idris = {"person_id": "n000250", "display_ar": "أحمد بن إدريس", "headings_ar": ["أبو علي الأشعري"]}
     ashari = {"person_id": "n035674", "display_ar": "محمد بن عيسى بن عبد الله الأشعري",
-              "names_ar": ["أبو علي الأشعري"]}
+              "also_named": {"names": [{"ar": "أبو علي الأشعري"}]}}
     doc = {"person_id": "n001697", "display_ar": "محمد بن عبد الجبار",
            "chain_to": [{"name_ar": "أبي علي الأشعري"}]}
     bearers = rc.full_name_bearers([idris, ashari, doc])
@@ -131,3 +133,12 @@ def test_al_khoeis_row_generations_apart_is_kept_and_marked():
     neighbours = {"p": {"place": 4, "beside": {}}, "old": {"place": 1}}
     rc.flag_places(doc, neighbours, neighbours["p"])
     assert doc["chain_from"][0]["person_id"] == "old" and doc["chain_from"][0]["place_doubt"]
+
+
+def test_a_single_bare_word_is_not_given_to_a_bearer():
+    import relations_check as rc
+    a = {"person_id": "a", "display_ar": "العباس"}
+    b = {"person_id": "b", "display_ar": "العباس"}
+    doc = {"person_id": "p", "display_ar": "x", "chain_from": [{"name_ar": "العباس"}]}
+    rc.name_rows_by_chains(doc, {"beside": {"a": 50}}, {"a": a, "b": b}, rc.full_name_bearers([a, b]))
+    assert "person_id" not in doc["chain_from"][0]

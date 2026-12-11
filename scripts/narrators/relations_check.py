@@ -926,12 +926,16 @@ def name_his_son(doc, bearers_full, by_id):
 
 
 def full_name_bearers(documents):
-    """Every folded name a live page bears, kunyas in one case, to the pages bearing it."""
+    """Every folded name a live page is headed by in a book, or was given in the alias review,
+    kunyas in one case, to the pages bearing it. Not names_ar: it holds every spelling a mention
+    was read with, so Muḥammad b. Khālid «bore» «أحمد بن محمد بن عيسى» and «أحمد ابنه»."""
     out = defaultdict(set)
     for doc in documents:
         if doc.get("moved_to") or not doc.get("person_id"):
             continue
-        for name in [doc.get("display_ar")] + list(doc.get("names_ar") or []):
+        reviewed = [n.get("ar") for n in ((doc.get("also_named") or {}).get("names") or [])
+                    if isinstance(n, dict)]
+        for name in [doc.get("display_ar")] + list(doc.get("headings_ar") or []) + reviewed:
             if name:
                 out[_kunya_fold(name)].add(doc["person_id"])
     return out
@@ -956,7 +960,8 @@ def name_rows_by_chains(doc, beside, by_id, bearers_full=None):
             if not men and not row.get("person_id") and bearers_full:
                 # an unlinked name more than one page bears: «أبي علي الأشعري», the kunya of
                 # Aḥmad b. Idrīs and of Muḥammad b. ʿĪsā al-Ashʿarī
-                bearers = bearers_full.get(_kunya_fold(row.get("name_ar") or row.get("name") or ""))
+                said = _kunya_fold(row.get("name_ar") or row.get("name") or "")
+                bearers = bearers_full.get(said) if len(said.split()) >= 2 and "ابنه" not in said else None
                 men = bearers if bearers and 1 < len(bearers) <= 8 else None
             if not men or (row.get("person_id") and row["person_id"] not in men):
                 continue
