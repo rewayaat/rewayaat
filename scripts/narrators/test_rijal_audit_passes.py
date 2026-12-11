@@ -198,3 +198,11 @@ def test_an_imams_pupil_the_books_place_only_with_later_imams_is_marked():
            "chain_to": [{"person_id": "n000205"}, {"person_id": "n000394"}]}
     rc.imam_students_too_late(doc, {"n000205": barqi, "n000394": hammad})
     assert [bool(r.get("era_doubt")) for r in doc["chain_to"]] == [True, False]
+
+
+def test_an_unnamed_man_is_not_a_name():
+    import relations_check as rc
+    assert rc.not_a_name({"name": "A man (from Ibn Abi Umayr)"})
+    assert rc.not_a_name({"name": "A man", "name_ar": "رجل"})
+    assert rc.not_a_name({"name": "A shaykh from his grandchildren"})
+    assert not rc.not_a_name({"name": "Abu Basir", "name_ar": "أبو بصير"})

@@ -525,12 +525,20 @@ _NOT_A_NAME = re.compile(
 _SENTENCE = re.compile(r"(يبلغ|عددهم|زهاء|كثيرة|جماعة من|عدة من)")
 
 
+#: An unnamed man is not a name a reader can look up: «عن رجل», which the reading glossed as
+#: "A man (rajul)", "A man (from Ibn Abi Umayr)", "A shaykh from his grandchildren". The gloss had
+#: no Arabic, so the Arabic page printed it in English.
+_UNNAMED = re.compile(r"^(an?|one|some) (man|woman|person|men|shaykh)\b|^someone\b", re.I)
+
+
 def not_a_name(row):
     """A model's description of who narrated ("Some of the companions", "Weak narrators",
     "General and Specialized groups") or a sentence about a count of shaykhs."""
     name = (row.get("name") or "").strip()
     if not name or row.get("person_id") or row.get("kind") == "imam":
         return False
+    if _UNNAMED.search(name) or normalize_arabic(row.get("name_ar") or "").strip() in ("رجل", "عن رجل"):
+        return True
     if not re.search(r"[؀-ۿ]", name):
         return bool(_NOT_A_NAME.search(name)) and not re.search(r"\bibn\b|\bbin\b|\babu\b", name, re.I)
     return len(normalize_arabic(name).split()) >= 5 and bool(_SENTENCE.search(normalize_arabic(name)))
