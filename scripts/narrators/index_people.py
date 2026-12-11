@@ -1521,6 +1521,14 @@ EARLY_BOOKS = {"najashi", "tusi", "fihrist", "kashshi", "duafa"}
 PAGES_PUBLIC_SINCE = "2026-10-24"
 
 
+def registry_moves():
+    """Every id the registry redirects, to the man it now resolves to."""
+    from identity import load_registry, registry_state, resolve
+    events = load_registry(os.path.join(IDENTITY, "person_ids.jsonl"))
+    state = registry_state(events)
+    return {e["id"]: resolve(state, e["id"]) for e in events if e.get("event") == "redirect"}
+
+
 def merged_away(documents, since=PAGES_PUBLIC_SINCE):
     """A small document for each id merged into a man since the pages went public.
 
@@ -3466,7 +3474,7 @@ def main():
     if settled:
         print(f"  {len(settled):,} rows a judge settled, where no name reaches one man")
     counts["teacher and student rows joined to another naming the same man"] = \
-        relations_join.join(documents, settled)
+        relations_join.join(documents, settled, registry_moves())
     named, pointer_pages = points_elsewhere(documents)
     counts[f"of {pointer_pages} pages that are only a pointer, the ones now naming "
            "the man the book points at"] = named
@@ -3618,6 +3626,11 @@ def main():
     # of every printed form and fifty Latin spellings.
     review_path = os.path.join(REPO, "scripts/data/narrators/narrator_alias_review.json")
     reviewed = json.load(open(review_path))["narrators"] if os.path.exists(review_path) else {}
+    # A review read on a page a reviewed merge has since retired is the merged man's, where his
+    # own page was not reviewed: al-Sābāṭī's «إسحاق هذا» is still not a name on Isḥāq b. ʿAmmār's.
+    for old, now in registry_moves().items():
+        if old in reviewed and now not in reviewed:
+            reviewed[now] = reviewed[old]
     # The madhhab each man's own entries give him, with the words that say it (madhhab.py).
     for doc in documents:
         doc["madhhab"] = madhhab.read(doc.get("entries"))
