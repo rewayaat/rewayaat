@@ -142,3 +142,49 @@ def test_a_single_bare_word_is_not_given_to_a_bearer():
     doc = {"person_id": "p", "display_ar": "x", "chain_from": [{"name_ar": "العباس"}]}
     rc.name_rows_by_chains(doc, {"beside": {"a": 50}}, {"a": a, "b": b}, rc.full_name_bearers([a, b]))
     assert "person_id" not in doc["chain_from"][0]
+
+
+def test_his_son_takes_the_longest_name_that_finds_one_page():
+    import relations_check as rc
+    walid = {"person_id": "n001068", "display_ar": "محمد بن الحسن بن أحمد بن الوليد",
+             "narrated_to": [{"name_ar": "أحمد أبو الحسن ابنه"}]}
+    son = {"person_id": "n031678", "display_ar": "أحمد بن محمد بن الحسن بن أحمد بن الوليد"}
+    other = {"person_id": "x", "display_ar": "أحمد بن محمد بن الحسن القمي"}
+    rc.name_his_son(walid, rc.full_name_bearers([walid, son, other]), {"n031678": son, "x": other})
+    assert walid["narrated_to"][0]["person_id"] == "n031678"
+
+
+def test_a_row_the_book_reaches_via_someone_else_goes():
+    import relations_check as rc
+    doc = {"chain_to": [{"name_ar": "علي بن إبراهيم (via his father)", "person_id": "a"},
+                        {"name_ar": "الكليني (via one intermediary)", "person_id": "k", "narration_ids": ["h"]}]}
+    rc.drop_via_rows(doc)
+    rc.clean_notes(doc)
+    assert [(r["person_id"], r["name_ar"]) for r in doc["chain_to"]] == [("k", "الكليني")]
+
+
+def test_a_bare_nisba_goes_to_the_man_in_the_list_who_bears_it():
+    import relations_check as rc
+    faddal = {"person_id": "n000702", "display_ar": "علي بن الحسن بن علي بن فضال"}
+    ubaydi = {"person_id": "n000922", "display_ar": "محمد بن عيسى بن عبيد", "names_ar": ["محمد بن عيسى العبيدي"]}
+    doc = {"chain_to": [{"name_ar": "العبيدي", "person_id": "n000702", "books": ["Muʿjam Rijāl al-Ḥadīth"]},
+                        {"name_ar": "محمد بن عيسى العبيدي", "person_id": "n000922", "books": ["Tanqīḥ al-Maqāl"]}]}
+    rc.bare_nisba(doc, {"n000702": faddal, "n000922": ubaydi})
+    assert [r["person_id"] for r in doc["chain_to"]] == ["n000922"]
+
+
+def test_an_index_row_opposite_a_books_entry_goes():
+    import relations_check as rc
+    doc = {"narrated_to": [{"person_id": "b", "stated": True}],
+           "chain_from": [{"person_id": "b", "books": ["Tanqīḥ al-Maqāl"]}, {"person_id": "c"}]}
+    rc.both_sides_by_entry(doc)
+    assert [r["person_id"] for r in doc["chain_from"]] == ["c"]
+
+
+def test_an_index_imam_row_goes_when_al_tusi_says_he_narrated_from_none():
+    import relations_check as rc
+    doc = {"generations": [{"book": "tusi", "value": "باب ذكر أسماء من لم يرو عن واحد من الأئمة عليهم السلام"}],
+           "imams_from": [{"imam_id": "i11", "books": ["Muʿjam Rijāl al-Ḥadīth"]},
+                          {"imam_id": "i10", "stated": True}]}
+    rc.imams_tusi_rules_out(doc)
+    assert [r["imam_id"] for r in doc["imams_from"]] == ["i10"]
