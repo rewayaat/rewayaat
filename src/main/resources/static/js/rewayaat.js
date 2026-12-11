@@ -4941,7 +4941,9 @@ function setupVue(query, page, sortFields) {
             collectionSearchQuery: '',
             sidecarWidth: 304,
             sidecarResizeState: null,
-            mobileViewport: typeof window !== 'undefined' ? window.innerWidth <= 768 : false
+            mobileViewport: typeof window !== 'undefined' ? window.innerWidth <= 768 : false,
+            // Phones: the filters live in a bottom sheet, opened from the bar above the results.
+            filterSheetOpen: false
         },
         // runs when the Vue instance has initialized.
         mounted: function() {
@@ -4999,6 +5001,12 @@ function setupVue(query, page, sortFields) {
             },
             narratorCapReached: function() {
                 this.syncNarratorSearchState();
+            },
+            mobileViewport: function(mobile) {
+                // Widened past a phone with the sheet up: the panel is inline again.
+                if (!mobile && this.filterSheetOpen) {
+                    this.closeFilterSheet();
+                }
             },
             narratorFacetVisible: function() {
                 this.$nextTick(this.ensureNarratorSearch);
@@ -5462,8 +5470,9 @@ function setupVue(query, page, sortFields) {
             },
             /** The first few options of each section, shown on its tile while it is closed. */
             facetPreview: function() {
-                // Two on a phone, where three stack each tile tall; three side by side.
-                var size = this.mobileViewport ? 2 : 3;
+                // Side by side only: on a phone the sheet shows every option a tap away, and
+                // a preview there would only make the sheet longer.
+                var size = this.mobileViewport ? 0 : 3;
                 var self = this;
                 function cut(rows) {
                     return { items: rows.slice(0, size), more: Math.max(0, rows.length - size) };
@@ -5482,6 +5491,22 @@ function setupVue(query, page, sortFields) {
                             disabled: self.narratorCapReached && !o.pinned };
                     }))
                 };
+            },
+            /** Every pin in force, for the phone's Filter button. */
+            pinCount: function() {
+                return this.activeTopicTags.length + this.activeBooks.length + this.activeNarrators.length;
+            },
+            /** The sheet's closing button says what closing it will show. */
+            sheetShowLabel: function() {
+                if (this.resultsRefreshing) {
+                    return t('js.facets.searching', 'Searching\u2026');
+                }
+                var n = Number(this.totalHits) || 0;
+                if (n === 1) {
+                    return t('js.facets.showResultsOne', 'Show 1 result');
+                }
+                return t('js.facets.showResults', 'Show {0} results').replace('{0}',
+                    localeDigits(n.toLocaleString(window.I18N_LOCALE === 'ar' ? 'ar-EG' : undefined)));
             },
             /** The line under each tile's title: what it is set to, or that it is open. */
             facetSummary: function() {
@@ -5955,6 +5980,61 @@ function setupVue(query, page, sortFields) {
                     return ar.charAt(0);
                 }
                 return String(option.label || '').trim().charAt(0).toUpperCase();
+            },
+            openFilterSheet: function() {
+                this.filterSheetOpen = true;
+                document.body.classList.add('search-sheet-open');
+                var self = this;
+                this.$nextTick(function() {
+                    if (self.$refs.sheetClose) {
+                        self.$refs.sheetClose.focus();
+                    }
+                });
+            },
+            closeFilterSheet: function() {
+                if (!this.filterSheetOpen) {
+                    return;
+                }
+                this.filterSheetOpen = false;
+                document.body.classList.remove('search-sheet-open');
+                var self = this;
+                this.$nextTick(function() {
+                    if (self.$refs.filterOpen) {
+                        self.$refs.filterOpen.focus();
+                    }
+                });
+            },
+            /** Escape closes the sheet, and Tab goes round inside it while it is up. */
+            sheetKeydown: function(event) {
+                if (!this.mobileViewport || !this.filterSheetOpen) {
+                    return;
+                }
+                // Escape in the narrator box closes its list of names, not the sheet.
+                var inFinder = event.target && event.target.closest && event.target.closest('.search-facet__find');
+                if (event.key === 'Escape' && !inFinder) {
+                    event.preventDefault();
+                    this.closeFilterSheet();
+                    return;
+                }
+                if (event.key !== 'Tab') {
+                    return;
+                }
+                var sheet = this.$refs.filterSheet;
+                var focusable = Array.prototype.filter.call(
+                    sheet.querySelectorAll('button:not([disabled]), input, select, a[href], [tabindex]:not([tabindex="-1"])'),
+                    function(el) { return el.offsetParent !== null; });
+                if (!focusable.length) {
+                    return;
+                }
+                var first = focusable[0];
+                var last = focusable[focusable.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
             },
             /** A click on a closed section's preview pins or unpins, as the full list does. */
             pickPreview: function(kind, key) {

@@ -18855,3 +18855,254 @@ button.chains__open[aria-expanded="true"] {
 .search-filters .search-facet__head {
     align-items: stretch;
 }
+
+/* ── Search filters on a phone: a bar and a bottom sheet ─────────────────── */
+
+.search-filterbar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.7rem;
+}
+
+.search-filterbar__open {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid #1e3a5f;
+    border-radius: 999px;
+    background: #1e3a5f;
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(16, 35, 63, 0.2);
+}
+
+.search-filterbar__count {
+    min-width: 1.35rem;
+    height: 1.35rem;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: #e7c46a;
+    color: #0f2440;
+    font-size: 0.74rem;
+    font-weight: 800;
+    line-height: 1.35rem;
+    text-align: center;
+}
+
+.search-filterbar__chips {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding: 3px 2px;
+    scrollbar-width: none;
+}
+
+.search-filterbar__chips::-webkit-scrollbar {
+    display: none;
+}
+
+.search-chip--compact {
+    flex: 0 0 auto;
+    gap: 0.3rem;
+    padding-inline: 0.55rem 0.25rem;
+    font-size: 0.8rem;
+}
+
+.search-chip--compact .search-chip__name {
+    max-width: 13ch;
+}
+
+.search-filterbar__hint {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.search-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1059;
+    background: rgba(8, 18, 33, 0.5);
+}
+
+body.search-sheet-open {
+    overflow: hidden;
+}
+
+.search-filters.search-filters--sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1060;
+    display: flex;
+    flex-direction: column;
+    max-height: 88vh;
+    max-height: 88dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 18px 18px 0 0;
+    background: #fbfaf7;
+    box-shadow: 0 -10px 40px rgba(8, 18, 33, 0.3);
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.search-filters.search-filters--sheet.is-open {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.25s ease;
+}
+
+.search-filters--sheet .search-filters__grid {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.8rem 1rem 1rem;
+}
+
+.search-filters__sheet-head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1rem 0.65rem;
+    border-bottom: 1px solid rgba(16, 35, 63, 0.1);
+}
+
+.search-filters__grip {
+    position: absolute;
+    top: 0.4rem;
+    left: 50%;
+    width: 2.6rem;
+    height: 0.25rem;
+    border-radius: 999px;
+    background: rgba(16, 35, 63, 0.2);
+    transform: translateX(-50%);
+}
+
+.search-filters__sheet-title {
+    flex: 1 1 auto;
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.search-filters__sheet-close {
+    flex: 0 0 auto;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(16, 35, 63, 0.08);
+    color: var(--primary);
+    font-size: 1.45rem;
+    line-height: 1;
+}
+
+.search-filters__sheet-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid rgba(16, 35, 63, 0.1);
+    background: #fff;
+}
+
+.search-filters__sheet-clear {
+    flex: 0 0 auto;
+    padding: 0.6rem 0.2rem;
+    border: 0;
+    background: transparent;
+    color: #245bc6;
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+.search-filters__sheet-show {
+    flex: 1 1 auto;
+    padding: 0.8rem 1rem;
+    border: 0;
+    border-radius: 12px;
+    background: #1e3a5f;
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.search-filterbar__open:focus-visible,
+.search-filters__sheet-close:focus-visible,
+.search-filters__sheet-show:focus-visible,
+.search-filters__sheet-clear:focus-visible {
+    outline: 3px solid #245bc6;
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    /* The count and the export button on one line. */
+    .results-heading-inline {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .results-heading-inline .results-heading-title {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-size: 1.35rem;
+    }
+
+    .results-heading-inline .export-inline-menu {
+        flex: 0 0 auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .search-filters.search-filters--sheet,
+    .search-filters.search-filters--sheet.is-open {
+        transition: none;
+    }
+}
+
+/* Arabic letters that dip below the line (ي ر و ج) were clipped by the overflow that
+   gives long names their ellipsis. A taller box, pulled back by a negative margin,
+   leaves room for them without moving anything else. */
+.search-chip__name,
+.search-facet .tag-filter-bar__pill-label,
+.search-mini__label,
+.search-facet__summary,
+.search-facet__hint,
+.search-filterbar__hint {
+    line-height: 1.6;
+    padding-block: 0.2em;
+    margin-block: -0.2em;
+}
+
+/* The chip row scrolls sideways; a fade at its end says there is more. */
+.search-filterbar__chips {
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+    mask-image: linear-gradient(to right, #000 88%, transparent);
+    padding-inline-end: 1.2rem;
+}
+
+[dir="rtl"] .search-filterbar__chips {
+    -webkit-mask-image: linear-gradient(to left, #000 88%, transparent);
+    mask-image: linear-gradient(to left, #000 88%, transparent);
+}

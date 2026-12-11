@@ -320,7 +320,7 @@
             <!-- Every pin as a chip, so what is filtering stays visible with every section
                  closed. Buttons, never links: a link to a combination of filters is a URL
                  for a crawler to walk (issue #170, section 14.1). -->
-            <div class="search-active-filters" v-if="activeFilterChips.length > 0">
+            <div class="search-active-filters" v-if="activeFilterChips.length > 0 && !mobileViewport">
                 <span class="search-active-filters__label">{{ tr('js.facets.activeLabel', 'Filtered by') }}</span>
                 <span class="search-chip" v-for="chip in activeFilterChips" v-bind:key="chip.kind + ':' + chip.key"
                       v-bind:class="'search-chip--' + chip.kind">
@@ -345,9 +345,55 @@
                  tiles side by side on a wide screen with the open one's options spread beneath
                  them, a stack on a phone. Each section has its own colour: topics keep the
                  site's navy and gold, books are the covers' crimson leather, narrators teal. -->
-            <div class="search-filters" v-if="topicFacetVisible || bookFacetVisible || narratorFacetVisible"
-                 v-bind:style="{'--facet-cols': visibleFacetCount}">
-                <div class="search-filters__intro">
+            <!-- Phones: one row - a Filter button and the chips in force - and the panel below
+                 becomes a bottom sheet the button opens. The first narration stays in view. -->
+            <div class="search-filterbar" v-if="mobileViewport && (topicFacetVisible || bookFacetVisible || narratorFacetVisible)">
+                <button type="button" class="search-filterbar__open" ref="filterOpen"
+                        aria-controls="search-filters" aria-haspopup="dialog"
+                        v-bind:aria-expanded="filterSheetOpen ? 'true' : 'false'"
+                        v-on:click="openFilterSheet">
+                    <i class="fa fa-sliders" aria-hidden="true"></i>
+                    <span>{{ tr('js.facets.filterButton', 'Filter') }}</span>
+                    <span class="search-filterbar__count" v-if="pinCount">{{ num(pinCount) }}</span>
+                </button>
+                <div class="search-filterbar__chips" v-if="activeFilterChips.length > 0">
+                    <span class="search-chip search-chip--compact" v-for="chip in activeFilterChips"
+                          v-bind:key="'bar-' + chip.kind + ':' + chip.key"
+                          v-bind:class="'search-chip--' + chip.kind" v-bind:title="chip.typeLabel + ': ' + chip.title">
+                        <svg class="search-chip__icon" aria-hidden="true"><use v-bind:href="'#ico-' + chip.kind"></use></svg>
+                        <span class="search-chip__name"><bdi>{{ chip.label }}</bdi></span>
+                        <button type="button" class="search-chip__remove"
+                                v-bind:aria-label="tr('js.facets.remove', 'Remove filter: {0}').replace('{0}', chip.label)"
+                                v-on:click="removeChip(chip)">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </span>
+                </div>
+                <span class="search-filterbar__hint" v-else>{{ tr('js.facets.filterHintShort', 'Topic, book or narrator') }}</span>
+            </div>
+            <div class="search-sheet-backdrop" v-if="mobileViewport && filterSheetOpen"
+                 v-on:click="closeFilterSheet" aria-hidden="true"></div>
+
+            <div class="search-filters" id="search-filters" ref="filterSheet"
+                 v-if="topicFacetVisible || bookFacetVisible || narratorFacetVisible"
+                 v-bind:class="{'search-filters--sheet': mobileViewport, 'is-open': mobileViewport && filterSheetOpen}"
+                 v-bind:style="{'--facet-cols': visibleFacetCount}"
+                 v-bind:role="mobileViewport ? 'dialog' : null"
+                 v-bind:aria-modal="mobileViewport ? 'true' : null"
+                 v-bind:aria-labelledby="mobileViewport ? 'search-filters-title' : null"
+                 v-on:keydown="sheetKeydown">
+                <div class="search-filters__sheet-head" v-if="mobileViewport">
+                    <span class="search-filters__grip" aria-hidden="true"></span>
+                    <h2 class="search-filters__sheet-title" id="search-filters-title">
+                        <i class="fa fa-sliders" aria-hidden="true"></i>
+                        {{ tr('js.facets.filterTitle', 'Filter results') }}
+                    </h2>
+                    <button type="button" class="search-filters__sheet-close" ref="sheetClose"
+                            v-bind:aria-label="tr('js.facets.close', 'Close')" v-on:click="closeFilterSheet">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="search-filters__intro" v-if="!mobileViewport">
                     <i class="fa fa-sliders search-filters__intro-icon" aria-hidden="true"></i>
                     <span class="search-filters__intro-title">{{ tr('js.facets.filterTitle', 'Filter results') }}</span>
                     <span class="search-filters__intro-hint">{{ tr('js.facets.filterHint', 'Narrow these results by topic, book or narrator') }}</span>
@@ -547,6 +593,11 @@
                     </button>
                 </div>
             </section>
+                </div>
+                <div class="search-filters__sheet-foot" v-if="mobileViewport">
+                    <button type="button" class="search-filters__sheet-clear" v-if="hasAnyPins"
+                            v-on:click="clearAllFilters">{{ tr('js.facets.clearAll', 'Clear all filters') }}</button>
+                    <button type="button" class="search-filters__sheet-show" v-on:click="closeFilterSheet">{{ sheetShowLabel }}</button>
                 </div>
             </div>
         </div>
