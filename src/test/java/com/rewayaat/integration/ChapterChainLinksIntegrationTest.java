@@ -13,6 +13,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.boot.test.web.client.TestRestTemplate;
 
 import java.io.StringReader;
@@ -48,6 +49,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * make this test pass by rendering nothing — which is the exact failure it exists to catch.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+// Its own context: the chapter page reads BookCatalog, which re-checks the index only every
+// thirty seconds. A context shared with a class that seeded other chapters a moment earlier
+// served that class's catalog, and the chapter rendered without its narrations - which
+// depended on nothing but test order (issue #170 added contexts and changed that order).
+@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_CLASS)
 class ChapterChainLinksIntegrationTest extends ElasticsearchTestSupport {
 
     private static final Path PRODUCTION_MAPPING = Path.of("scripts/search/v2_mapping.json");

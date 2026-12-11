@@ -69,12 +69,24 @@ See the report; measured in a browser by loading pages until `hasMoreNarrationsT
 
 ## HTML TTFB (AC-C3)
 
-10 runs each, `curl -w %{time_starttransfer}`: `/` 15.3 ms mean, `/?narrator=n000394` 19.4 ms mean
-(+4 ms, +27% relative; the extra is the server-side narrator label lookup for the page title and
-heading). Absolute cost is small but the 10% relative budget is not met.
+40 runs each, interleaved (`/` then `/?narrator=n000394`, so machine load hits both alike),
+`curl -w %{time_starttransfer}`: `/` median 10.8 ms (p90 30.8), `/?narrator=n000394` median
+10.4 ms (p90 30.0). Same shell, no per-filter work: **met**. (An earlier sequential 10-run
+measurement read +27%; that was load noise, and the home controller does no label lookup.)
+
+## Where the no-words time goes
+
+Elasticsearch answers `narrator=n000394` with the sort script in ~10 ms (`took` 8). The rest is
+per-hit work in the app, measured by sampling stacks under load: almost all of it is
+`HadithDisplaySegmenter` (chain/matn split, mostly `findEnglishDialogueBoundary`) over 100 long
+al-Kāfī narrations, ~1.15 MB of JSON. The same cost exists today for any al-Kāfī-heavy search
+(`q=book:"Al-Kāfi" prayer` on master). Follow-up, not this PR: store the segmentation at index
+time, or send fewer than 100 on the first page (16 are shown).
 
 ## Full suite
 
-`mvn test -Dtestcontainers.enabled=true`: 923 run, 2 failures, both in `ChapterChainLinksIntegrationTest`
-(chapter page rendered no chain links). The class passes alone and together with `SearchFacetsIntegrationTest`,
-so it is order dependent in the full run; not shown to be caused or cured by this branch.
+`mvn test -Dtestcontainers.enabled=true` on `origin/master`: 874 tests, 0 failures. On this
+branch before the fix: 925 tests, 2 failures in `ChapterChainLinksIntegrationTest`. Cause: the
+chapter page reads `BookCatalog`, which re-checks the index only every 30 s; with the new test
+contexts the class reused a context whose catalog another class had built from its own seed
+seconds earlier. Fixed with `@DirtiesContext(BEFORE_CLASS)` on that test (test-only).
