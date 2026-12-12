@@ -21,7 +21,10 @@ import urllib.request
 
 HADITH = "rewayaat_hadith"
 NARRATORS = "rewayaat_narrators"
-LINK_FIELDS = ("chain_links", "chain_links_en")
+# chain_people too: it is what the Rijāl panel draws, and what the connector filters a man's
+# narrations by (chain_people.p), and it was left out — 1,854 of its entries still named a record
+# merged into another man (2026-12-12), so his narrations were not found under him.
+LINK_FIELDS = ("chain_links", "chain_links_en", "chain_people")
 PAGE = 500
 
 
