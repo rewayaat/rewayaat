@@ -16996,6 +16996,70 @@ body.is-search-mode .site-nav .search-entry-shell:focus-within {
 .support-note__link:hover,
 .support-note__link:focus-visible { color: #8a6a17; }
 
+/* A line after the 5th narration of a list. Between cards, so no box: thin gold rules
+   either side, muted text, and the link the only thing that stands out. */
+.support-line {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0.4rem 0 0.9rem;
+    padding: 0 2rem;
+}
+.support-line::before,
+.support-line::after {
+    content: "";
+    flex: 1 1 3rem;
+    min-width: 1.5rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200, 162, 61, 0.55));
+}
+.support-line::after { background: linear-gradient(270deg, transparent, rgba(200, 162, 61, 0.55)); }
+.support-line__text {
+    flex: 0 1 31rem;
+    margin: 0;
+    text-align: center;
+    color: var(--text-muted, #5b6472);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+html[lang="ar"] .support-line__text { line-height: 1.9; }
+.support-line__link,
+.support-line__link:visited {
+    color: #0a1830;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(200, 162, 61, 0.7);
+}
+.support-line__link:hover,
+.support-line__link:focus-visible { color: #8a6a17; }
+.support-line__close {
+    position: absolute;
+    inset-inline-end: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: none;
+    color: #9aa3b2;
+    font-size: 1.05rem;
+    line-height: 1;
+    padding: 0.3rem 0.45rem;
+    cursor: pointer;
+}
+.support-line__close:hover,
+.support-line__close:focus-visible { color: #0a1830; }
+.support-line__short { display: none; }
+/* A phone gets the short wording, a smaller size and no side rules, so it fits two lines. */
+@media (max-width: 600px) {
+    .support-line { margin: 0.2rem 0 0.7rem; padding: 0 1.8rem; }
+    .support-line::before,
+    .support-line::after { display: none; }
+    .support-line__text { font-size: 0.8rem; line-height: 1.45; }
+    html[lang="ar"] .support-line__text { line-height: 1.75; }
+    .support-line__long { display: none; }
+    .support-line__short { display: inline; }
+}
+
 /* A note after copying. Bottom corner, opposite the site's own toasts' edge. */
 .support-toast {
     position: fixed;
