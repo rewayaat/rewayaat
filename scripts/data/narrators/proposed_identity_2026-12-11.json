@@ -1,5 +1,5 @@
 {
- "about": "Identity changes from the rijāl audit of the top 50 (2026-12-10) and a scan of al-Khoei's «=» marks. NOT applied: each waits for the user's approval. Merges then go to reviewed_merges_2026-12-11.json (record_reviewed_merges.py), splits to reviewed_splits_2026-12-11.json.",
+ "about": "Identity changes from the rijāl audit of the top 50 (2026-12-10) and a scan of al-Khoei's «=» marks. Merges 1-9 and the splits approved and recorded 2026-12-11; merges 10-11 approved and recorded 2026-12-12. Merges then go to reviewed_merges_2026-12-11.json (record_reviewed_merges.py), splits to reviewed_splits_2026-12-11.json.",
  "merges": [
   {
    "n": 1,

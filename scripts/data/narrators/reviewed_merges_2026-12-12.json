@@ -1,0 +1,18 @@
+[
+ {
+  "group": "r2026-12-12:10",
+  "primary": "n000203",
+  "other": "n066723",
+  "reason": "[rijāl audit 2026-12-12, item 10] Aḥmad b. Muḥammad b. Abī Naṣr al-Bazanṭī = «أحمد بن محمد بن أبي نصير». A print variant al-Khoei records; the page's only row put al-Bazanṭī under himself (rijāl audit 2026-12-12). Approved by the project owner on 2026-12-12.",
+  "quote": "أحمد بن محمد بن أبي نصير: روى عن عمرو بن شمر، وروى عنه إبراهيم بن هاشم. تفسير القمي … ولكن في الطبعة القديمة وتفسير البرهان: أحمد بن محمد بن أبي نصر",
+  "source": "Khoei 806"
+ },
+ {
+  "group": "r2026-12-12:11",
+  "primary": "n000276",
+  "other": "n015174",
+  "reason": "[rijāl audit 2026-12-12, item 11] Ayyūb b. Nūḥ al-Nakhaʿī = «أبو الحسن (الحسين) النخعي». Abū al-Ḥusayn is Ayyūb b. Nūḥ's kunya; his page listed the duplicate as his own pupil. Approved by the project owner on 2026-12-12.",
+  "quote": "أبو الحسن النخعي: روى عن ابن أبي عمير، وروى عنه موسى بن القاسم … في نسخة أخرى من التهذيب: أبو الحسين النخعي، بدل أبي الحسن النخعي، والظاهر أنه الصحيح، لكثرة روايات موسى",
+  "source": "Khoei (أبو الحسن النخعي)"
+ }
+]
