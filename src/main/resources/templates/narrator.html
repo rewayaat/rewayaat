@@ -776,8 +776,8 @@
                    th:text="#{narrator.chains.noneFrom}">Nobody is named.</p>
                 <ul class="chains__list">
                     <li class="chains__row" th:each="man : ${teachers}"
-                        th:classappend="${man['date_doubt'] == true or man['place_doubt'] == true or man['era_doubt'] == true} ? 'chains__row--doubt' : ''"
-                        th:attr="title=${man['date_doubt'] == true} ? #{narrator.chains.dateDoubt} : (${man['place_doubt'] == true} ? #{narrator.chains.placeDoubt} : (${man['era_doubt'] == true} ? #{narrator.chains.eraDoubt} : null))">
+                        th:classappend="${man['date_doubt'] == true or man['place_doubt'] == true or man['era_doubt'] == true or man['chain_doubt'] == true} ? 'chains__row--doubt' : ''"
+                        th:attr="title=${man['date_doubt'] == true} ? #{narrator.chains.dateDoubt} : (${man['place_doubt'] == true} ? #{narrator.chains.placeDoubt} : (${man['era_doubt'] == true} ? #{narrator.chains.eraDoubt} : (${man['chain_doubt'] == true} ? #{narrator.chains.chainDoubt} : null)))">
                         <span class="chains__name"
                               th:attr="lang=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'en' : null,
                                        dir=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'ltr' : null"
@@ -809,8 +809,8 @@
                     <summary th:text="${@counts.of(#lists.size(teachersUnconfirmed), 'narrator.chains.unconfirmed')}">9 more a book's index names, not found beside him here</summary>
                     <ul class="chains__list chains__list--unknown">
                         <li class="chains__row" th:each="man : ${teachersUnconfirmed}"
-                            th:classappend="${man['date_doubt'] == true or man['place_doubt'] == true or man['era_doubt'] == true or man['apart_in'] != null} ? 'chains__row--doubt' : ''"
-                            th:attr="title=${man['date_doubt'] == true} ? #{narrator.chains.dateDoubt} : (${man['place_doubt'] == true} ? #{narrator.chains.placeDoubt} : (${man['era_doubt'] == true} ? #{narrator.chains.eraDoubt} : (${man['apart_in'] != null} ? #{narrator.chains.apartDoubt(${@localeDigits.grouped(man['apart_in'])})} : null)))">
+                            th:classappend="${man['date_doubt'] == true or man['place_doubt'] == true or man['era_doubt'] == true or man['chain_doubt'] == true or man['apart_in'] != null} ? 'chains__row--doubt' : ''"
+                            th:attr="title=${man['date_doubt'] == true} ? #{narrator.chains.dateDoubt} : (${man['place_doubt'] == true} ? #{narrator.chains.placeDoubt} : (${man['era_doubt'] == true} ? #{narrator.chains.eraDoubt} : (${man['chain_doubt'] == true} ? #{narrator.chains.chainDoubt} : (${man['apart_in'] != null} ? #{narrator.chains.apartDoubt(${@localeDigits.grouped(man['apart_in'])})} : null))))">
                             <span class="chains__name"
                                   th:with="shown=${isArabic ? (man['display_ar'] != null ? man['display_ar'] : man.name) : (man['display_en'] != null ? man['display_en'] : man.name)}"><a
                                   th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}
@@ -848,8 +848,8 @@
                    th:text="#{narrator.chains.noneTo}">Nobody is named.</p>
                 <ul class="chains__list">
                     <li class="chains__row" th:each="man : ${pupils}"
-                        th:classappend="${man['date_doubt'] == true or man['place_doubt'] == true or man['era_doubt'] == true} ? 'chains__row--doubt' : ''"
-                        th:attr="title=${man['date_doubt'] == true} ? #{narrator.chains.dateDoubt} : (${man['place_doubt'] == true} ? #{narrator.chains.placeDoubt} : (${man['era_doubt'] == true} ? #{narrator.chains.eraDoubt} : null))">
+                        th:classappend="${man['date_doubt'] == true or man['place_doubt'] == true or man['era_doubt'] == true or man['chain_doubt'] == true} ? 'chains__row--doubt' : ''"
+                        th:attr="title=${man['date_doubt'] == true} ? #{narrator.chains.dateDoubt} : (${man['place_doubt'] == true} ? #{narrator.chains.placeDoubt} : (${man['era_doubt'] == true} ? #{narrator.chains.eraDoubt} : (${man['chain_doubt'] == true} ? #{narrator.chains.chainDoubt} : null)))">
                         <span class="chains__name"
                               th:attr="lang=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'en' : null,
                                        dir=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'ltr' : null"
@@ -881,8 +881,8 @@
                     <summary th:text="${@counts.of(#lists.size(pupilsUnconfirmed), 'narrator.chains.unconfirmed')}">9 more a book's index names, not found beside him here</summary>
                     <ul class="chains__list chains__list--unknown">
                         <li class="chains__row" th:each="man : ${pupilsUnconfirmed}"
-                            th:classappend="${man['date_doubt'] == true or man['place_doubt'] == true or man['era_doubt'] == true or man['apart_in'] != null} ? 'chains__row--doubt' : ''"
-                            th:attr="title=${man['date_doubt'] == true} ? #{narrator.chains.dateDoubt} : (${man['place_doubt'] == true} ? #{narrator.chains.placeDoubt} : (${man['era_doubt'] == true} ? #{narrator.chains.eraDoubt} : (${man['apart_in'] != null} ? #{narrator.chains.apartDoubt(${@localeDigits.grouped(man['apart_in'])})} : null)))">
+                            th:classappend="${man['date_doubt'] == true or man['place_doubt'] == true or man['era_doubt'] == true or man['chain_doubt'] == true or man['apart_in'] != null} ? 'chains__row--doubt' : ''"
+                            th:attr="title=${man['date_doubt'] == true} ? #{narrator.chains.dateDoubt} : (${man['place_doubt'] == true} ? #{narrator.chains.placeDoubt} : (${man['era_doubt'] == true} ? #{narrator.chains.eraDoubt} : (${man['chain_doubt'] == true} ? #{narrator.chains.chainDoubt} : (${man['apart_in'] != null} ? #{narrator.chains.apartDoubt(${@localeDigits.grouped(man['apart_in'])})} : null))))">
                             <span class="chains__name"
                                   th:with="shown=${isArabic ? (man['display_ar'] != null ? man['display_ar'] : man.name) : (man['display_en'] != null ? man['display_en'] : man.name)}"><a
                                   th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}

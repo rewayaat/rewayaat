@@ -282,7 +282,7 @@ def test_a_reviewed_reading_drops_marks_and_links():
     doc = {"person_id": "n001068", "chain_from": [{"name_ar": "إبراهيم بن هاشم", "person_id": "n000034"}],
            "chain_to": [], "narrated_from": [], "narrated_to": []}
     reviewed_routes(doc)
-    assert doc["chain_from"][0]["place_doubt"] is True
+    assert doc["chain_from"][0]["chain_doubt"] is True
     doc = {"person_id": "n001232", "chain_to": [{"name_ar": "إبراهيم بن هاشم", "person_id": "n000034"}],
            "chain_from": [], "narrated_from": [], "narrated_to": []}
     reviewed_routes(doc)

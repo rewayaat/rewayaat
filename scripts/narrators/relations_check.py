@@ -592,7 +592,7 @@ def reviewed_routes(doc):
                 moves[OTHER[field]].append(row)
                 STATS["rows a reviewed route turns round"] += 1
             elif action == "doubt":
-                row["place_doubt"] = True
+                row["chain_doubt"] = True
                 kept.append(row)
                 STATS["rows a reviewed reading marks doubtful"] += 1
             elif action == "link":
