@@ -252,6 +252,37 @@ parent now lists the chapters the part used to, and the eleven unlinked clones w
 in the link graph to begin with. `IndexingSignalsTest` builds real catalogs
 and pins both the rule and the fact that the hubs still link everything.
 
+### 15. Nothing on a narrator page that matters may sit behind a query string
+
+robots.txt disallows `/narrator/*?` since the 2026-11-12 outage, when a crawler fleet walking
+the Narrations tab's book and topic filters took the site down. **Keep that rule.** What it
+also hid was the tabs: the notices from the rijāl books lived at `?tab=books` and the
+teachers and students at `?tab=chains`, so Zurāra's page showed a crawler 421 words while the
+Tarājim tab held 19,000 — the books' own entries, which no other site publishes with English
+summaries — and the only links from one narrator to another were behind the same block.
+
+So:
+
+- **The notices are on the man's own page**, under the verdict table they are the evidence
+  for. `?tab=books` 301s to `#tarajim`. Long al-Kashshī and al-Khoei entries stay folded in a
+  `<details>`, which keeps every word in the markup.
+- **Teachers & students is a path**: `/narrator/{id}/{slug}/teachers-and-students`,
+  self-canonical with its Arabic twin. `?tab=chains` 301s there. One page per man is a
+  bounded set; the filters were the combinatorial one. A man with no slug keeps the query
+  tab, because the path would read as a slug.
+- **A Teachers & students page listing fewer than five men is `noindex, follow`** and left
+  out of the sitemap. `NarratorPageController.teachersPageIndexable` is the one predicate,
+  and `narratorPaths` in the sitemap reads it — the invariant 10 rule again.
+- The Narrations tab stays at `?tab=narrations`, blocked. The narrations have their own pages.
+
+The title states the page's own `standing` — «thiqa (reliable)», «weak (ḍaʿīf)»,
+«disputed» — because «is he reliable» is what a narrator's name is searched for. It is the
+value the verdict table and the blurb already rest on, not a judgement made for the title.
+The Arabic title leads «ترجمة …», the form an Arabic reader types. The meta description is
+the blurb. The h1 holds both names; it held only the Arabic.
+
+`NarratorPageIndexingIntegrationTest` pins all of it.
+
 ## Page inventory
 
 | Surface | Indexable | Rendered by |
@@ -265,6 +296,9 @@ and pins both the rule and the fact that the hubs still link everything.
 | `/books/{book}/{chapter}` | yes — **unless it holds one narration**, then canonical to `/hadith/{id}` | Server |
 | `/books/{book}/{chapter}?tag=` | **no** — `noindex, follow`, and the links are `rel="nofollow"` | Server |
 | `/hadith/{id}` | yes | Server |
+| `/narrator/{id}/{slug}` | yes — overview, verdicts and every book's notice | Server |
+| `/narrator/{id}/{slug}/teachers-and-students` | yes — **unless it lists fewer than five men**, then `noindex, follow` | Server |
+| `/narrator/{id}/{slug}?tab=…` | **no** — blocked in robots.txt; `books` and `chains` 301 to the two above | Server |
 | `/edit`, `/signin.html` | no | — (`X-Robots-Tag: noindex`; crawlable on purpose, see invariant 12) |
 | `/error/*` | no | — (`X-Robots-Tag: noindex`) |
 
@@ -277,6 +311,7 @@ and pins both the rule and the fact that the hubs still link everything.
 | `/sitemap-static.xml` | `/`, `/books`, `/updates.html`, `/search_tips.html`, `/privacy` |
 | `/sitemap-books.xml` | ~11,800 URLs — `/books`, 21 books, 33 volumes, and ~5,800 parts and chapters that are pages in their own right (a part that wraps one chapter or duplicates its parent, and a chapter of one narration, are left out), each of them twice |
 | `/sitemap-hadith-{1..6}.xml` | 50,038 narrations, 10,000 per page |
+| `/sitemap-narrators-{n}.xml` | ~13,500 narrator pages, each followed by his Teachers & students page where that one is indexable (~1,350) |
 
 Every page that exists in both languages is listed twice, each entry carrying the same
 reciprocal `hreflang` set — a one-sided pair is discarded rather than followed. Which
@@ -310,6 +345,7 @@ seconds — long enough that Google gave up on it.
 | `/books/{book}`, `/volume/{n}` | `Book`, `BreadcrumbList` |
 | `/books/{book}/{chapter}` | `ItemList`, `BreadcrumbList` |
 | `/hadith/{id}` | `ScholarlyArticle`, `BreadcrumbList` |
+| `/narrator/{id}/{slug}` | `Person` (English spellings among its `alternateName`s), `BreadcrumbList` |
 
 Every `BreadcrumbList` is built from the same list the visible trail renders from, so the
 two cannot disagree — a mismatch is exactly what Google flags.
