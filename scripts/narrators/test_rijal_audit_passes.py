@@ -273,3 +273,21 @@ def test_a_reviewed_route_row_is_unlinked_or_turned():
            "chain_to": [], "narrated_from": [], "narrated_to": []}
     reviewed_routes(doc)
     assert not doc["chain_from"] and doc["chain_to"][0]["person_id"] == "n015384"
+
+
+def test_a_reviewed_reading_drops_marks_and_links():
+    import relations_check
+    from relations_check import reviewed_routes
+    relations_check.ROUTES = None
+    doc = {"person_id": "n001068", "chain_from": [{"name_ar": "إبراهيم بن هاشم", "person_id": "n000034"}],
+           "chain_to": [], "narrated_from": [], "narrated_to": []}
+    reviewed_routes(doc)
+    assert doc["chain_from"][0]["place_doubt"] is True
+    doc = {"person_id": "n001232", "chain_to": [{"name_ar": "إبراهيم بن هاشم", "person_id": "n000034"}],
+           "chain_from": [], "narrated_from": [], "narrated_to": []}
+    reviewed_routes(doc)
+    assert doc["chain_to"] == []
+    doc = {"person_id": "n000203", "chain_to": [{"name_ar": "محمد بن عبد الحميد"}],
+           "chain_from": [], "narrated_from": [], "narrated_to": []}
+    reviewed_routes(doc)
+    assert doc["chain_to"][0]["person_id"] == "n000931" and doc["chain_to"][0]["narrations"] == 1

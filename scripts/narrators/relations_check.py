@@ -561,33 +561,53 @@ def _load_routes():
     for path in sorted(glob.glob(os.path.join(here, "route_rows_*.json"))):
         with open(path, encoding="utf-8") as handle:
             for row in json.load(handle)["rows"]:
-                out[(row["page"], row["field"], row["other"])] = row
+                # A row with no man yet is found by the name it prints.
+                other = row.get("other") or "name:" + _kunya_fold(row["name"])
+                out[(row["page"], row["field"], other)] = row
     return out
 
 
-#: Rows read against the book's own words and found to rest on a route or a story's isnād, not
-#: on the man's own transmission: scripts/data/narrators/route_rows_*.json, each with its quote.
-ROUTES = _load_routes()
+#: Rows read against the books' own words, each with its quote:
+#: scripts/data/narrators/route_rows_*.json. A row resting on a route or a story's isnād, or
+#: on a misread list, is turned, unlinked or dropped; one the book prints but the chains place
+#: generations apart is kept and marked; a bare name both men's pages tie together is linked.
+ROUTES = None  # read on first use: the name fold it needs is defined further down
 
 
 def reviewed_routes(doc):
+    global ROUTES
+    if ROUTES is None:
+        ROUTES = _load_routes()
     pid = doc.get("person_id")
     moves = {field: [] for field in SIDES}
     for field in SIDES:
         kept = []
         for row in doc.get(field) or []:
-            routed = ROUTES.get((pid, field, row.get("person_id")))
+            other = row.get("person_id") or "name:" + _kunya_fold(row.get("name_ar") or "")
+            routed = ROUTES.get((pid, field, other))
+            action = routed and routed["action"]
             if not routed:
                 kept.append(row)
-            elif routed["action"] == "turn":
+            elif action == "turn":
                 moves[OTHER[field]].append(row)
                 STATS["rows a reviewed route turns round"] += 1
-            elif routed["action"] == "unlink" and field.startswith("narrated"):
+            elif action == "doubt":
+                row["place_doubt"] = True
+                kept.append(row)
+                STATS["rows a reviewed reading marks doubtful"] += 1
+            elif action == "link":
+                row.update({k: routed[k] for k in ("person_id", "slug", "display_ar", "display_en")})
+                if routed.get("narration_ids"):
+                    row["narration_ids"] = routed["narration_ids"]
+                    row["narrations"] = len(routed["narration_ids"])
+                kept.append(row)
+                STATS["bare names a reviewed reading links"] += 1
+            elif action == "unlink" and field.startswith("narrated"):
                 _unlink(row)
                 kept.append(row)
                 STATS["book rows a reviewed route unlinks"] += 1
             else:
-                STATS["index rows a reviewed route drops"] += 1
+                STATS["index rows a reviewed reading drops"] += 1
         doc[field] = kept
     for field, rows in moves.items():
         if rows:
