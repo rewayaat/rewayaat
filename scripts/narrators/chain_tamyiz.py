@@ -113,7 +113,8 @@ TEXT_RULES = [
 
 # Spans a neighbour shows to be another man than the one linked, where that man has no page
 # here or cannot be told apart: (bare name, linked man, the man printed before it — "open:<compiler>"
-# for a chain opening that compiler's book — the man printed after it or None, why). Unlinked.
+# for a chain opening that compiler's book, or None for any — the man printed after it or None,
+# why). Unlinked.
 CONTEXT_RULES = [
     ("محمد بن مسلم", "n000907", {"n000699", "n010709"}, None,
      "al-Kāfī's «علي بن محمد بن سعد عن محمد بن مسلم» is a later man who takes from al-Ḥasan b. "
@@ -123,6 +124,13 @@ CONTEXT_RULES = [
      "shaykh (al-Khoei); Ibn Abī al-Khaṭṭāb is Sahl's teacher, and al-Kulaynī did not hear him"),
     ("محمد بن الحسن", "n001068", {"n001052"}, None,
      "Ibn al-Walīd (d. 343) was al-Kulaynī's contemporary, never his shaykh"),
+    ("محمد بن الحسن", "n001068", None, {"n000515"},
+     "al-Kulaynī's «علي بن محمد ومحمد بن الحسن عن سهل بن زياد», as al-Ṣadūq and al-Nuʿmānī quote "
+     "it: Ibn al-Walīd (d. 343) cannot take from Sahl, and al-Kulaynī's «محمد بن الحسن» here is "
+     "not settled (rijāl audit 2026-12-12)"),
+    ("محمد بن احمد", "n000966", {"n001405"}, None,
+     "«ابن محبوب عن محمد بن أحمد» is a teacher of Ibn Maḥbūb (d. 224); Muḥammad b. Aḥmad b. Yaḥyā "
+     "al-Ashʿarī takes from Ibn Maḥbūb's pupils (rijāl audit 2026-12-12)"),
 ]
 
 
@@ -132,6 +140,12 @@ CONTEXT_MOVES = [
     ("الحارث", "n027760", {"i01"}, "n005885",
      "«أبو إسحاق عن الحارث عن علي» is al-Ḥārith al-Aʿwar, ʿAlī's companion; n027760 is a "
      "companion of al-Ṣādiq in al-Ṭūsī"),
+    ("ابان", "n000024", {"n000020"}, "n002004",
+     "«أبان عن سليم بن قيس» is Abān b. Abī ʿAyyāsh, who carried Sulaym's book (Ibn Udhayna from "
+     "him, from Sulaym); Abān b. ʿUthmān does not take from Sulaym (rijāl audit 2026-12-12)"),
+    ("علي", "n000706", {"n000529"}, "n000744",
+     "«أحمد بن محمد عن علي عن سيف» is ʿAlī b. al-Ḥakam, Sayf b. ʿAmīra's transmitter; ʿAlī b. "
+     "Ibrāhīm is two generations after Sayf (rijāl audit 2026-12-12)"),
 ]
 
 
@@ -397,7 +411,7 @@ def moves(all_chains):
             opening = f"open:{span.get('book_compiler')}" if i == 0 else None
             context = next((r for r in CONTEXT_RULES if (r[0] == name or folded == r[0])
                             and span.get("p") == r[1]
-                            and (before in r[2] or opening in r[2])
+                            and (r[2] is None or before in r[2] or opening in r[2])
                             and (r[3] is None or after in r[3])), None)
             printed_next = (spans[i + 1].get("p") if i + 1 < len(spans)
                             and spans[i + 1].get("joined", True) else None)
