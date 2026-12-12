@@ -26,6 +26,9 @@ the other men's pages, the served chains, or both.
 
 Nothing here touches the fourteen; their rows are settled elsewhere.
 """
+import glob
+import json
+import os
 import re
 from collections import Counter, defaultdict
 
@@ -550,6 +553,45 @@ def drop_non_names(doc):
         kept = [row for row in rows if not not_a_name(row)]
         STATS["rows that are not a man's name, dropped"] += len(rows) - len(kept)
         doc[field] = kept
+
+
+def _load_routes():
+    here = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "narrators")
+    out = {}
+    for path in sorted(glob.glob(os.path.join(here, "route_rows_*.json"))):
+        with open(path, encoding="utf-8") as handle:
+            for row in json.load(handle)["rows"]:
+                out[(row["page"], row["field"], row["other"])] = row
+    return out
+
+
+#: Rows read against the book's own words and found to rest on a route or a story's isnād, not
+#: on the man's own transmission: scripts/data/narrators/route_rows_*.json, each with its quote.
+ROUTES = _load_routes()
+
+
+def reviewed_routes(doc):
+    pid = doc.get("person_id")
+    moves = {field: [] for field in SIDES}
+    for field in SIDES:
+        kept = []
+        for row in doc.get(field) or []:
+            routed = ROUTES.get((pid, field, row.get("person_id")))
+            if not routed:
+                kept.append(row)
+            elif routed["action"] == "turn":
+                moves[OTHER[field]].append(row)
+                STATS["rows a reviewed route turns round"] += 1
+            elif routed["action"] == "unlink" and field.startswith("narrated"):
+                _unlink(row)
+                kept.append(row)
+                STATS["book rows a reviewed route unlinks"] += 1
+            else:
+                STATS["index rows a reviewed route drops"] += 1
+        doc[field] = kept
+    for field, rows in moves.items():
+        if rows:
+            doc[field] = _fold(list(doc.get(field) or []) + rows)
 
 
 def drop_himself(doc):
@@ -1431,6 +1473,7 @@ def run(documents, neighbours):
         remap_retired(doc, moved)
         drop_non_names(doc)
         drop_himself(doc)
+        reviewed_routes(doc)
         drop_via_rows(doc)
         clean_notes(doc)
         arabic_for_english_rows(doc, english_words)

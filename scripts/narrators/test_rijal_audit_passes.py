@@ -259,3 +259,17 @@ def test_a_man_is_not_his_own_teacher():
     drop_himself(doc)
     assert [r["name_ar"] for r in doc["chain_from"]] == ["زرارة بن أعين"]
     assert [r["name_ar"] for r in doc["chain_to"]] == ["محمد بن عيسى"]
+
+
+def test_a_reviewed_route_row_is_unlinked_or_turned():
+    from relations_check import reviewed_routes
+    doc = {"person_id": "n001232",
+           "narrated_to": [{"name_ar": "عبد الله بن جعفر الحميري", "person_id": "n000597"}],
+           "chain_from": [], "chain_to": [], "narrated_from": []}
+    reviewed_routes(doc)
+    assert not doc["narrated_to"][0].get("person_id")
+    assert doc["narrated_to"][0]["name_ar"] == "عبد الله بن جعفر الحميري"
+    doc = {"person_id": "n000250", "chain_from": [{"name_ar": "البزوفري", "person_id": "n015384"}],
+           "chain_to": [], "narrated_from": [], "narrated_to": []}
+    reviewed_routes(doc)
+    assert not doc["chain_from"] and doc["chain_to"][0]["person_id"] == "n015384"
