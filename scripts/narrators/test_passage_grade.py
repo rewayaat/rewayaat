@@ -34,3 +34,20 @@ def test_only_the_early_notices_are_read():
 def test_a_story_word_in_a_notice_is_not_a_grade():
     t = "الحسن بن علي بن زياد الوشاء ... وكان من وجوه هذه الطائفة ... وليست ساعة الكذب هذه الساعة"
     assert passage_grade(t, "najashi") is None
+
+
+def test_a_weakening_by_formula_is_quoted_in_the_books_words():
+    from grade_evidence import own_words
+    assert own_words("daif", "معلى بن محمد البصري أبو الحسن، مضطرب الحديث والمذهب، وكتبه قريبة.")[0] \
+        == "مضطرب الحديث والمذهب"
+    assert own_words("daif", "لا يؤنس بحديثه، ولا يوثق به.")[0] == "ولا يوثق به"
+    assert own_words("daif", "فلان فاسد الحديث روى عن الرضا")[0] == "فاسد الحديث"
+    # the grade's own word is shown as itself
+    assert own_words("daif", "كان ضعيفا مضطربا") is None
+
+
+def test_very_weak_needs_the_books_jiddan():
+    import index_people as ip
+    assert ip.book_grade("very_weak", "k", "كان ضعيفا في الحديث، قال: كان يضع الحديث", "najashi") == "daif"
+    assert ip.book_grade("very_weak", "k", "ضعيف جدا لا يلتفت إليه", "duafa") == "very_weak"
+    assert ip.book_grade("daif", "fihrist:477", "وكان ضعيفا لا يعول على ما ينفرد به", "fihrist") is None

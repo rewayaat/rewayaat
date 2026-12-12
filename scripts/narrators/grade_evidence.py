@@ -300,6 +300,11 @@ _TASHKIL = re.compile("[\u064b-\u0652\u0670\u0640]")
 _CLAUSE_END = re.compile("[،,.؛:()\[\]«»\n]")
 
 
+_LEAD = {"كان", "وكان", "حديثه", "وحديثه", "وهو", "لم", "يكن", "في", "منه", "تارة"}
+_TAIL = {"الحديث", "والمذهب", "المذهب", "الامر", "الأمر", "إليه", "اليه", "به", "منه",
+         "وينكر", "بين", "بذاك", "بذلك", "النقي", "الرواية"}
+
+
 def own_words(grade, text):
     """(the book's phrase, an English gloss) where a passage weakens a man only by a formula;
     None where it uses the grade's own word, or carries no weakening at all."""
@@ -322,23 +327,29 @@ def own_words(grade, text):
     at, _, word, gloss = min(found)
     if at >= len(plain):
         return word, gloss
-    # the clause the formula stands in, as the book prints it: back to the last mark, on to
-    # the next, and never more than six words
-    start = max((m.end() for m in _CLAUSE_END.finditer(plain, 0, at)), default=0)
-    end = _CLAUSE_END.search(plain, at)
-    clause = plain[start:end.start() if end else len(plain)].split()
-    if len(clause) > 6:
-        lead = len(plain[start:at].split())
-        clause = clause[lead:lead + 6]
-    while clause and clause[-1] in {"و", "في", "عن", "من", "ولا", "على"}:
-        clause.pop()
-    return " ".join(clause), gloss
+    # The formula and the words that complete it, as the book prints them: «مضطرب الحديث
+    # والمذهب», «لم يكن في الحديث بذاك», «لا يلتفت إليه». Not the clause round it, which ran
+    # on into «فاسد الحديث روى عن الرضا عليه» and «محمد بن أورمة طعن عليه بالغلو».
+    words = plain.split()
+    upto = len(plain[:at].split())
+    if at and not plain[at - 1].isspace():
+        upto -= 1                   # the formula starts inside a word: «ولا يوثق به»
+    stop = _CLAUSE_END
+    first, last = upto, upto + len(word.split())
+    while first > 0 and words[first - 1] in _LEAD and not stop.search(words[first - 1]):
+        first -= 1
+    while (last < len(words) and stop.sub("", words[last]) in _TAIL
+           and not stop.search(words[last - 1])):
+        last += 1
+    phrase = [stop.sub("", w) for w in words[first:last]]
+    return " ".join(w for w in phrase if w), gloss
 
 
 # Passages whose weakening word is said of another man than the one the entry is about.
 # al-Ṭūsī's notice on ʿAbd Allāh b. Yaḥyā names the man he narrates from, Wahb b. Wahb, and
 # weakens Wahb: «وكان قاضي القضاة ببغداد … وكان ضعيفا لا يعول على ما ينفرد به».
-SAID_OF_ANOTHER = {("fihrist:477", "daif")}
+# al-Khoei's entry on him repeats al-Ṭūsī's words, and the weakening with them.
+SAID_OF_ANOTHER = {("fihrist:477", "daif"), ("khoei:10161", "daif"), ("khoei:29155", "daif")}
 
 REREAD_BOOKS = {"najashi", "fihrist", "tusi"}
 #: The notice's own description comes first, before the chains to his books and the reports.

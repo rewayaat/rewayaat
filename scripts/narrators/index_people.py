@@ -2340,6 +2340,11 @@ def book_grade(grade, key, text, book):
     """
     if not grade or (key, grade) in SAID_OF_ANOTHER:
         return None
+    # «ضعيف جدا» is printed only where the book says «جدا»: al-Najāshī's «كان ضعيفا في
+    # الحديث» on Jaʿfar b. Muḥammad b. Mālik is «ضعيف», whatever else he goes on to report.
+    if grade == "very_weak" and not re.search("ضعيف جدا|ضعيف جد|ضعيفا جدا",
+                                              re.sub("[\u064b-\u0652]", "", text or "")):
+        grade = "daif"
     if shown(grade, text):
         return grade
     carried = passage_grade(text, book)
@@ -2597,7 +2602,8 @@ def document(person, source, headless):
         # all, 18 of 22 where only another grade's word did. 1,125 of the 4,087 verdicts the
         # page presented as a book's position are of those two kinds, 816 of them Khoei's.
         passage = text_of(source[passage_key])
-        if not shown(verdict["grade"], passage) or (passage_key, verdict["grade"]) in SAID_OF_ANOTHER:
+        if (not shown(verdict["grade"], passage) or verdict["grade"] == "very_weak"
+                or (passage_key, verdict["grade"]) in SAID_OF_ANOTHER):
             # The verdict's word is not in its passage. Before setting it aside, read the
             # passage for the grade it does carry: al-Najāshī's «كان ثقة في الحديث، إلا أن
             # أصحابنا قالوا: كان يروي عن الضعفاء» was extracted as «disputed» and, set aside,
