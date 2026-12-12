@@ -1,17 +1,41 @@
 {
  "about": "Rows the rijāl audit of 2026-12-10 found resting on a route (ṭarīq) or a story's isnād rather than a man's own transmission, each checked against the book's words on 2026-12-12. 'unlink' keeps a book's row and its words but no longer counts the man as a pupil or teacher; 'turn' moves an index row to the side the book's words put it on.",
  "rows": [
-  {"page": "n001232", "field": "narrated_to", "other": "n000597", "action": "unlink",
+  {
+   "page": "n001232",
+   "field": "narrated_to",
+   "other": "n000597",
+   "action": "unlink",
    "source": "al-Najāshī, Yūnus b. ʿAbd al-Raḥmān",
    "quote": "حدثنا عبد الله بن جعفر الحميري قال: قال لنا أبو هاشم داود بن القاسم الجعفري رحمه الله: عرضت على أبي محمد صاحب العسكر عليه السلام كتاب يوم وليلة ليونس",
-   "why": "al-Ḥimyarī is in the isnād of a story about Yūnus's book, two links from Abū Hāshim; he did not take from Yūnus (d. 208)"},
-  {"page": "n000974", "field": "narrated_to", "other": "n031678", "action": "unlink",
+   "why": "al-Ḥimyarī is in the isnād of a story about Yūnus's book, two links from Abū Hāshim; he did not take from Yūnus (d. 208)"
+  },
+  {
+   "page": "n001232",
+   "field": "narrated_to",
+   "other": "n000437",
+   "action": "unlink",
+   "source": "al-Najāshī, Yūnus b. ʿAbd al-Raḥmān",
+   "quote": "قال لنا أبو هاشم داود بن القاسم الجعفري رحمه الله: عرضت على أبي محمد صاحب العسكر عليه السلام كتاب يوم وليلة ليونس",
+   "why": "the same story: Abū Hāshim showed Yūnus's book to al-ʿAskarī; the passage says nothing of his hearing from Yūnus"
+  },
+  {
+   "page": "n000974",
+   "field": "narrated_to",
+   "other": "n031678",
+   "action": "unlink",
    "source": "al-Ardabīlī, Jāmiʿ al-Ruwāt, al-Ṣaffār",
    "quote": "اخبرني أحمد بن محمد بن الحسن بن الوليد عن أبيه عنه",
-   "why": "Ibn al-Walīd's son takes from al-Ṣaffār through his father, not from him"},
-  {"page": "n000250", "field": "chain_from", "other": "n015384", "action": "turn",
+   "why": "Ibn al-Walīd's son takes from al-Ṣaffār through his father, not from him"
+  },
+  {
+   "page": "n000250",
+   "field": "chain_from",
+   "other": "n015384",
+   "action": "turn",
    "source": "Tanqīḥ al-Maqāl quoting al-Najāshī (Muḥammad b. Aḥmad b. Rawḥ al-Ṭarsūsī)",
    "quote": "أخبرنا أحمد بن علي بن نوح عن البزوفري عن أحمد بن إدريس",
-   "why": "al-Bazūfarī takes from Aḥmad b. Idrīs; the index read the pair the wrong way round"}
+   "why": "al-Bazūfarī takes from Aḥmad b. Idrīs; the index read the pair the wrong way round"
+  }
  ]
 }
