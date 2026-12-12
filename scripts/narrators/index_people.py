@@ -886,7 +886,7 @@ def sources_by_name(statements, stated_keys, key_of, text_for, own_words=None):
         if says == "named" and own_words is not None and relation_evidence.relayed_only(
                 name, text_for(key), whole_arabic, own_words):
             # in the chain the book was handed down by, above the man who heard it from him
-            RELAYED["a pupil who only hands his book down further up, set aside"] += 1
+            HANDED_ON["a pupil who only hands his book down further up, set aside"] += 1
             held.setdefault("relayed", []).append(book)
             continue
         (held["absent"] if says == "absent" else held["names"]).append(book)
@@ -930,7 +930,7 @@ BLESSING = re.compile(r"عليه السلام|عليهما السلام|عليه
                       r"صلى الله عليه وآله|صلى الله عليه وآله وسلم|^الإمام\s+|^الامام\s+|^امام\s+")
 PAREN = re.compile(r"\(([^)]*)\)")
 IMAM_STATS = Counter()
-RELAYED = Counter()
+HANDED_ON = Counter()  # was also named RELAYED, which shadowed the table of quoted rijālīs
 REREAD = Counter()
 #: Grades a reviewer read and quoted from a man's own entry, where no lexicon can read them:
 #: {source key: {"grade", "quote", "by"}}. scripts/data/narrators/reread_grades_*.json.
@@ -3786,7 +3786,7 @@ def main():
         print(f"  {n:7d}  {label}")
     for label, n in REREAD.most_common():
         print(f"  {n:>7}  {label}")
-    for label, n in RELAYED.most_common():
+    for label, n in HANDED_ON.most_common():
         print(f"  {n:>7}  {label}")
     for label, n in IMAM_STATS.most_common():
         print(f"  {n:7d}  {label}")

@@ -51,3 +51,10 @@ def test_very_weak_needs_the_books_jiddan():
     assert ip.book_grade("very_weak", "k", "كان ضعيفا في الحديث، قال: كان يضع الحديث", "najashi") == "daif"
     assert ip.book_grade("very_weak", "k", "ضعيف جدا لا يلتفت إليه", "duafa") == "very_weak"
     assert ip.book_grade("daif", "fihrist:477", "وكان ضعيفا لا يعول على ما ينفرد به", "fihrist") is None
+
+
+def test_the_quoted_rijali_table_is_not_shadowed():
+    """A stats Counter of the same name once replaced it, and pages read «quoting 194»."""
+    import index_people as ip
+    assert ip.RELAYED["النجاشي"] == "najashi"
+    assert all(isinstance(code, str) for code in ip.RELAYED.values())
