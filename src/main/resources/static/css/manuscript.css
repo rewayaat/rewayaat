@@ -17847,6 +17847,29 @@ button.chains__open[aria-expanded="true"] {
     color: var(--text-muted);
 }
 
+/* A name the English links place in the report itself: the Imam a translation drops from the
+   chain and names in the report («I once asked abu Jaʿfar»), and the names of a translation
+   with no chain the segmenter reads. The chain's own rule is scoped to .hadith-chain, so these
+   took the browser's default blue in the middle of running prose. Same colour and gold rule as
+   a name in the isnād; the report's own weight, not the chain's 600, since it sits in prose. */
+.hadith-english .chain-name,
+.similar-full-english .chain-name {
+    color: #1b4a7a;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(200, 162, 61, 0.45);
+    border-radius: 2px;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.hadith-english .chain-name:hover,
+.hadith-english .chain-name:focus-visible,
+.similar-full-english .chain-name:hover,
+.similar-full-english .chain-name:focus-visible {
+    color: #8a6420;
+    border-bottom-color: var(--gold, #c8a23d);
+    background-color: rgba(200, 162, 61, 0.13);
+}
+
 /* ── Search filters: Topic, Book, Narrator (issue #170) ───────────────────
    Added as new rules, after the ornament pass above, because the duplicate blocks
    earlier in this file are deliberate and are not consolidated. The pills inside a

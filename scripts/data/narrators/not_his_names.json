@@ -6,6 +6,8 @@
     {"entry": "khoei:24954", "name": "ابن علي بن زياد الوشّاء",
      "why": "A fragment of «هو ابن زياد الوشاء المتقدم» (al-Ardabīlī) read as a name; al-Khoei adds that the identification «لم يثبت»."},
     {"entry": "ardabili:3204", "name": "ابن علي بن زياد الوشّاء",
-     "why": "The same fragment, from al-Ardabīlī's line «هو ابن زياد - الوشاء المتقدم»."}
+     "why": "The same fragment, from al-Ardabīlī's line «هو ابن زياد - الوشاء المتقدم»."},
+    {"entry": "najashi:64", "name": "إسماعيل بن أبي زياد السلمي",
+     "why": "Al-Sulamī is another man with his own entries (al-Najāshī 1359, al-Ardabīlī 2281, al-Khoei 23224); al-Sakūnī's own entries never call him «السلمي». Rijāl audit 2026-12-11, item 12, approved by the project owner."}
   ]
 }

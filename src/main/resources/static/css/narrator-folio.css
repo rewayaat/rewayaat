@@ -300,6 +300,18 @@ a.hub-stat:focus-visible {
     color: var(--primary);
 }
 
+/* The pointer a namesake's page shows instead of a borrowed count. */
+.corpus-band__elsewhere {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.corpus-band__elsewhere a {
+    color: var(--primary);
+    font-weight: 500;
+}
+
 .corpus-band__note {
     margin: 0.5rem 0 0;
     font-size: 0.72rem;
@@ -1012,6 +1024,33 @@ html[lang="ar"] #narrator-view .hadith-reading-foot .text-toggle {
 #narrator-view .narrator-names__chip[lang="en"] {
     font-family: var(--font-ui);
     font-size: 0.95rem;
+}
+
+/* The madhhab rows: the book's name, then its own words, quoted. */
+.narrator-madhhab__quote {
+    margin: 0 0 0.35rem;
+    line-height: 1.7;
+}
+
+.narrator-madhhab__book {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-inline-end: 0.5rem;
+}
+
+/* A row the chains print side by side but the dates doubt: kept, and quietly marked. */
+.chains__row--doubt .chains__name a,
+.chains__row--doubt .chains__name span {
+    text-decoration: underline dotted;
+    text-decoration-color: var(--text-muted);
+    text-underline-offset: 3px;
+    cursor: help;
+}
+
+.narrator-madhhab th {
+    padding-inline-end: 1.5rem;
+    white-space: normal;
+    vertical-align: top;
 }
 
 /* The band's figure is a link into the search filtered to this man (issue #170). It keeps

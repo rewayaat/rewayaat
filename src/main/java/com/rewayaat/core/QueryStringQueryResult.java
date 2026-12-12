@@ -260,6 +260,9 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
                 result.get("chain_links"), linkPrefix));
         result.put("englishChain", ChainLinks.render(text(result.get("englishChain")),
                 result.get("chain_links_en"), linkPrefix));
+        // And the names the English links place outside the chain block: a translation with
+        // no chain the segmenter reads, and the Imam named in the report.
+        ChainLinks.linkEnglishBody(result, source.get("english"), linkPrefix);
         // Where the isnād names no Imam and the narration does, say where the chain ends.
         // Computed here rather than in the browser so that the roster of the fourteen
         // stays in one place: the search card draws its chain from chain_people in JS,

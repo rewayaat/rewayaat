@@ -49,3 +49,59 @@ def test_thin_evidence_moves_nothing():
     chain = ("w", [span("يونس", "n001232", s=0), span("حماد", tz.ISA, s=1)])
     planned, _ = tz.moves(corpus(thin + [chain]))
     assert planned == []
+
+
+def test_a_man_the_generations_rule_out_is_unlinked_when_no_one_else_is_decisive():
+    """«إبراهيم بن هاشم عن محمد بن يحيى عن طلحة بن زيد»: al-ʿAṭṭār stands five links from the
+    Imam, Ṭalḥa one; the two Kufans are both possible and neither is decisive."""
+    attar, khazzaz, khathami, talha, imam = "n034836", "n000990", "n000989", "n000574", "i06"
+    full = [(f"a{i}", [span("محمد بن يحيى العطار", attar, s=0)] +
+             [span("x", f"n9{j}", s=j + 1) for j in range(4)] + [span("الصادق", imam, s=9)])
+            for i in range(6)]
+    full += [(f"k{i}", [span("محمد بن يحيى الخزاز", khazzaz, s=0), span("طلحة", talha, s=1),
+                        span("الصادق", imam, s=2)]) for i in range(6)]
+    full += [(f"t{i}", [span("محمد بن يحيى الخثعمي", khathami, s=0), span("طلحة بن زيد", talha, s=1),
+                        span("الصادق", imam, s=2)]) for i in range(6)]
+    chain = ("q", [span("إبراهيم", IBRAHIM, s=0), span("محمد بن يحيى", attar, s=1),
+                   span("طلحة بن زيد", talha, s=2), span("الصادق", imam, s=3)])
+    planned, _ = tz.moves(full + [chain])
+    assert [(m["narration"], m["old"], m["new"]) for m in planned] == [("q", attar, None)]
+
+
+def test_a_context_rule_unlinks_the_kafi_opening_misprint_and_spares_others():
+    import chain_tamyiz as tz
+    def chain(hid, first_compiler):
+        return (hid, [{"s": 0, "e": 5, "t": "مُحَمَّدُ بْنُ الْحُسَيْنِ", "p": "n000923",
+                       "book_compiler": "n001052", "compiler": first_compiler},
+                      {"s": 9, "e": 15, "t": "سَهْلِ بْنِ زِيَادٍ", "p": "n000515", "book_compiler": "n001052"}])
+    planned, _ = tz.moves([chain("k:1", "n001052")])
+    assert [(m["old"], m["new"]) for m in planned] == [("n000923", None)]
+    later = ("k:2", [{"s": 0, "e": 5, "t": "سَهْلُ بْنُ زِيَادٍ", "p": "n000515", "book_compiler": "n001052"},
+                     {"s": 9, "e": 15, "t": "مُحَمَّدِ بْنِ الْحُسَيْنِ", "p": "n000923", "book_compiler": "n001052"}])
+    planned, _ = tz.moves([later])
+    assert not [m for m in planned if m["old"] == "n000923"]
+
+
+def test_the_line_of_the_imams_and_a_man_taken_for_an_imam():
+    import chain_tamyiz as tz
+    line = ("k:1", [{"s": 0, "e": 3, "t": "علي بن موسى الرضا", "p": "i08"},
+                    {"s": 9, "e": 12, "t": "موسى بن جعفر", "p": "n001101"},
+                    {"s": 19, "e": 22, "t": "جعفر بن محمد", "p": "i06"},
+                    {"s": 29, "e": 32, "t": "محمد بن علي", "p": "n000967"}])
+    kafi = ("k:2", [{"s": 0, "e": 3, "t": "أَبِي عَبْدِ اللهِ", "p": "i06"},
+                    {"s": 9, "e": 12, "t": "عَبْدِ الرَّحْمَنِ بْنِ مُحَمَّدٍ", "p": "n037869"}])
+    planned = tz.imam_moves([line, kafi])
+    assert sorted((m["narration"], m["old"], m["new"]) for m in planned) == [
+        ("k:1", "n000967", "i05"), ("k:1", "n001101", "i07"), ("k:2", "i06", None)]
+
+
+def test_his_father_prefixed_and_two_men_taken_for_imams():
+    import chain_tamyiz as tz
+    line = ("k:3", [{"s": 0, "e": 3, "t": "أبيه جعفر بن محمد", "p": "i06"},
+                    {"s": 9, "e": 12, "t": "أبيه محمد بن علي", "p": "n000967"}])
+    two = ("k:4", [{"s": 0, "e": 3, "t": "أبي عبد الله", "p": "i06"},
+                   {"s": 9, "e": 12, "t": "أبيه", "p": "i05"},
+                   {"s": 19, "e": 22, "t": "أحمد بن النضر", "p": "n000266"}])
+    planned = tz.imam_moves([line, two])
+    assert sorted((m["narration"], m["old"], m["new"]) for m in planned) == [
+        ("k:3", "n000967", "i05"), ("k:4", "i05", None), ("k:4", "i06", None)]

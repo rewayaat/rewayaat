@@ -66,6 +66,105 @@ public final class ChainLinks {
         return out.toString();
     }
 
+    /**
+     * The narration's English body with a link on each name the English links place there.
+     *
+     * <p>Two kinds of English link fall outside the chain block. Where the display segmenter
+     * finds no chain in a translation — al-Ṣadūq's Faqīh, which drops its isnāds, writes «It
+     * has been narrated from The Commander of the Faithful» — the whole text is the body. And
+     * where the translation drops the Imam from the chain («… from Samāʿa who has said the
+     * following»), it names him in the report: «I once asked abu Jaʿfar (a.s.)». Both are
+     * stored with offsets into the narration's English text, {@code raw}, trimmed as the
+     * segmenter trims it — the origin the chain's own links count from.
+     *
+     * <p>The body is handed on as it arrived, not escaped: it holds {@code <br>} in 133
+     * narrations, and on a results page the highlight markup, and it was already rendered as
+     * HTML. Only the links are added. The highlight is stepped around — the offsets count the
+     * stored text, which has none — and a name the highlight cuts through is left unlinked
+     * rather than broken.
+     */
+    public static String linkBody(String body, String raw, Object stored, String prefix) {
+        if (body == null || body.isBlank() || raw == null || !(stored instanceof List<?>)) {
+            return body;
+        }
+        StringBuilder plain = new StringBuilder(body.length());
+        List<Integer> at = new ArrayList<>(body.length() + 1);
+        java.util.regex.Matcher tag = java.util.regex.Pattern
+                .compile(java.util.regex.Pattern.quote(HIGHLIGHT) + "|</span>").matcher(body);
+        int from = 0;
+        while (tag.find()) {
+            for (int i = from; i < tag.start(); i++) {
+                plain.append(body.charAt(i));
+                at.add(i);
+            }
+            from = tag.end();
+        }
+        for (int i = from; i < body.length(); i++) {
+            plain.append(body.charAt(i));
+            at.add(i);
+        }
+        at.add(body.length());
+        // The offsets count in the trimmed text, as the segmenter's chain does, so that every
+        // English link — in the chain block or out of it — shares one origin.
+        String text = raw.trim();
+        int lead = 0;
+        while (lead < plain.length() && plain.charAt(lead) <= ' ') {
+            lead++;
+        }
+        int base = text.indexOf(plain.toString().trim());
+        if (base < 0) {
+            return body;
+        }
+        base -= lead;
+        List<Span> spans = spans(text, stored);
+        String linkBase = prefix == null ? "" : prefix;
+        StringBuilder out = new StringBuilder(body.length() + spans.size() * 48);
+        int written = 0;
+        for (Span span : spans) {
+            int start = span.start - base;
+            int end = span.end - base;
+            if (start < 0 || end > plain.length()) {
+                continue;
+            }
+            int bodyStart = at.get(start);
+            int bodyEnd = at.get(end - 1) + 1;
+            if (bodyEnd - bodyStart != end - start || bodyStart < written) {
+                continue;  // a highlight falls inside the name
+            }
+            out.append(body, written, bodyStart);
+            out.append("<a class=\"").append(CLASS)
+                    .append("\" href=\"").append(escape(linkBase))
+                    .append("/narrator/").append(escape(span.person))
+                    .append(span.slug.isEmpty() ? "" : "/" + escape(span.slug))
+                    .append("\">")
+                    .append(body, bodyStart, bodyEnd)
+                    .append("</a>");
+            written = bodyEnd;
+        }
+        if (written == 0) {
+            return body;
+        }
+        out.append(body.substring(written));
+        return out.toString();
+    }
+
+    /**
+     * Links the English body of an enriched narration in place: its {@code englishContent}
+     * where the segmenter split one off, and its {@code english}, which a page shows where it
+     * did not. {@code raw} is the stored English, before any highlight was put on it.
+     */
+    public static void linkEnglishBody(Map<String, Object> narration, Object raw, String prefix) {
+        if (!(raw instanceof String stored)) {
+            return;
+        }
+        Object links = narration.get("chain_links_en");
+        for (String key : List.of("englishContent", "english")) {
+            if (narration.get(key) instanceof String body) {
+                narration.put(key, linkBody(body, stored, links, prefix));
+            }
+        }
+    }
+
     private static List<Span> spans(String chain, Object stored) {
         List<Span> spans = new ArrayList<>();
         if (!(stored instanceof List<?> rows)) {

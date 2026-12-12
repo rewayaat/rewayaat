@@ -287,8 +287,41 @@ def load_settled(path=None):
         return json.load(handle)
 
 
-def join(documents, settled=None):
+def follow_moves(settled, documents, moves=None):
+    """The judged rows, re-keyed to the men the pages now are.
+
+    A judge's answer is keyed by the page it was read on and names a man by his id, and a
+    reviewed merge retires ids on both sides: al-Sābāṭī's page n067151 became Isḥāq b. ʿAmmār's
+    n000183, and the answers read on it — «حفص بن قرط» is al-Nakhaʿī, «محمد بن خالد» al-Barqī —
+    were still filed under the retired id, so the merged page settled none of them. A page's
+    own answers win where a retired page it absorbed answered the same name otherwise.
+    """
+    moved = dict(moves or {})
+    moved.update({d["person_id"]: d["moved_to"] for d in documents
+                  if d.get("person_id") and d.get("moved_to")})
+
+    def final(pid):
+        seen = set()
+        while pid in moved and pid not in seen:
+            seen.add(pid)
+            pid = moved[pid]
+        return pid
+
+    own, carried = {}, {}
+    for key, answer in settled.items():
+        subject, rest = key.split("|", 1)
+        answer = dict(answer)
+        if answer.get("person_id"):
+            answer["person_id"] = final(answer["person_id"])
+        target = own if final(subject) == subject else carried
+        target[f"{final(subject)}|{rest}"] = answer
+    return {**carried, **own}
+
+
+def join(documents, settled=None, moves=None):
     """Regroup every relation list on every document. Returns how many rows went away."""
+    if settled:
+        settled = follow_moves(settled, documents, moves)
     tables = lookup(documents)
     slugs = {doc.get("person_id"): doc.get("slug") for doc in documents if doc.get("person_id")}
     displays = {doc["person_id"]: {"display_ar": doc.get("display_ar"),

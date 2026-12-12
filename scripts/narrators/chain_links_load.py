@@ -249,7 +249,7 @@ def main():
     with open(f'{TMP}/narrators_chains/chain_tamyiz_moves.json', "w") as handle:
         json.dump(planned, handle, ensure_ascii=False, indent=0)
     written, _, tamyiz_failed = chain_tamyiz.apply(args.es_host, planned, args.index, live=True)
-    print(f"chain_tamyiz: {len(planned)} bare «حماد» moved by the full-name evidence, "
+    print(f"chain_tamyiz: {len(planned)} bare shared names moved by the full-name evidence, "
           f"{written} narrations" + (f"; {tamyiz_failed} failed" if tamyiz_failed else ""))
 
 

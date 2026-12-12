@@ -90,7 +90,10 @@ public class HadithCardFactory {
         Object chainLinksEn = source.get("chain_links_en");
         row.put("englishChain", ChainLinks.render(str(segmented.get("englishChain")),
                 chainLinksEn, locale.prefix()));
-        row.put("english", firstNonBlank(str(segmented.get("englishContent")), str(source.get("english"))));
+        // The names the English links place outside the chain block (see ChainLinks.linkBody).
+        row.put("english", ChainLinks.linkBody(
+                firstNonBlank(str(segmented.get("englishContent")), str(source.get("english"))),
+                str(source.get("english")), chainLinksEn, locale.prefix()));
         row.put("arabicChain", ChainLinks.render(str(segmented.get("arabicChain")),
                 chainLinks, locale.prefix()));
         row.put("arabic", firstNonBlank(str(segmented.get("arabicContent")), str(source.get("arabic"))));

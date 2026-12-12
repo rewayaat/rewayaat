@@ -262,6 +262,17 @@
                th:text="${@counts.of(chainMen, 'narrator.reach.chainMen')}">
                 261 men stand with him in the chains →</a>
         </div>
+        <!-- A man no chain here is linked to: the narrations that print his name belong, by
+             the resolver's own reading, to the men below. Pointing there is the mushtarak
+             note of the rijāl books; counting them here was lending him their record. -->
+        <p class="corpus-band__elsewhere" th:if="${!#lists.isEmpty(nameLinkedTo)}">
+            <span th:text="#{narrator.corpus.linkedTo}">The narrations under this name here are linked to</span>
+            <th:block th:each="man, it : ${nameLinkedTo}">
+                <a th:href="${man.url}" th:text="${man.name}">Muhammad ibn Abi Umayr</a>
+                <span th:text="'(' + ${@localeDigits.grouped(man.chains)} + ')'">(2,912)</span><span
+                      th:unless="${it.last}">·</span>
+            </th:block>
+        </p>
         <p class="corpus-band__note" th:text="#{narrator.corpus.note}">
             Counted from the narrations and chains this database holds.</p>
     </section>
@@ -357,6 +368,33 @@
            th:text="#{narrator.stands.note}">
             A grade is the judgment of the scholar who wrote it, not of the tradition.
         </p>
+    </section>
+
+    <!-- His madhhab, as his own entries give it, with the words that say it. A rijālī weighs
+         a Wāqifī's or a Faṭḥī's narration differently from an Imāmī's even where both are
+         thiqa — «فطحي المذهب، إلا أنه ثقة» — so a page that gives the grade and not the
+         madhhab gives half the verdict. The quote is shown because the books sometimes weigh
+         the charge and set it aside, and the reader should see that, not a bare label. -->
+    <section class="narrator-stands narrator-madhhab"
+             th:if="${narrator['madhhab'] != null and !#lists.isEmpty(narrator['madhhab'])}">
+        <h2 class="hub-group__label" th:text="#{narrator.madhhab.heading}">Madhhab, as the books give it</h2>
+        <table class="narrator-stands__table">
+            <tbody>
+            <tr th:each="m : ${narrator['madhhab']}">
+                <th scope="row">
+                    <span th:if="${#locale.language == 'ar'}" dir="rtl" lang="ar" th:text="${m.label_ar}">واقفي</span>
+                    <span th:unless="${#locale.language == 'ar'}" th:text="${m.label}">Wāqifī</span>
+                </th>
+                <td>
+                    <p class="narrator-madhhab__quote" th:each="b : ${m.books}">
+                        <span class="narrator-madhhab__book"
+                              th:text="${#locale.language == 'ar' and b.book_title_ar != null ? b.book_title_ar : b.book_title}">Rijāl al-Ṭūsī</span>
+                        <span dir="rtl" lang="ar" th:text="'«' + ${b.quote_ar} + '»'">«واقفي»</span>
+                    </p>
+                </td>
+            </tr>
+            </tbody>
+        </table>
     </section>
 
     </div>
@@ -737,7 +775,9 @@
                 <p class="chains__note" th:if="${#lists.isEmpty(teachers) and #lists.isEmpty(teachersUnknown) and #lists.isEmpty(teachersUnconfirmed)}"
                    th:text="#{narrator.chains.noneFrom}">Nobody is named.</p>
                 <ul class="chains__list">
-                    <li class="chains__row" th:each="man : ${teachers}">
+                    <li class="chains__row" th:each="man : ${teachers}"
+                        th:classappend="${man['date_doubt'] == true or man['place_doubt'] == true or man['era_doubt'] == true} ? 'chains__row--doubt' : ''"
+                        th:attr="title=${man['date_doubt'] == true} ? #{narrator.chains.dateDoubt} : (${man['place_doubt'] == true} ? #{narrator.chains.placeDoubt} : (${man['era_doubt'] == true} ? #{narrator.chains.eraDoubt} : null))">
                         <span class="chains__name"
                               th:attr="lang=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'en' : null,
                                        dir=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'ltr' : null"
@@ -768,7 +808,9 @@
                 <details class="chains__unknown" th:if="${!#lists.isEmpty(teachersUnconfirmed)}">
                     <summary th:text="${@counts.of(#lists.size(teachersUnconfirmed), 'narrator.chains.unconfirmed')}">9 more a book's index names, not found beside him here</summary>
                     <ul class="chains__list chains__list--unknown">
-                        <li class="chains__row" th:each="man : ${teachersUnconfirmed}">
+                        <li class="chains__row" th:each="man : ${teachersUnconfirmed}"
+                            th:classappend="${man['date_doubt'] == true or man['place_doubt'] == true or man['era_doubt'] == true or man['apart_in'] != null} ? 'chains__row--doubt' : ''"
+                            th:attr="title=${man['date_doubt'] == true} ? #{narrator.chains.dateDoubt} : (${man['place_doubt'] == true} ? #{narrator.chains.placeDoubt} : (${man['era_doubt'] == true} ? #{narrator.chains.eraDoubt} : (${man['apart_in'] != null} ? #{narrator.chains.apartDoubt(${@localeDigits.grouped(man['apart_in'])})} : null)))">
                             <span class="chains__name"
                                   th:with="shown=${isArabic ? (man['display_ar'] != null ? man['display_ar'] : man.name) : (man['display_en'] != null ? man['display_en'] : man.name)}"><a
                                   th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}
@@ -805,7 +847,9 @@
                 <p class="chains__note" th:if="${#lists.isEmpty(pupils) and #lists.isEmpty(pupilsUnknown) and #lists.isEmpty(pupilsUnconfirmed)}"
                    th:text="#{narrator.chains.noneTo}">Nobody is named.</p>
                 <ul class="chains__list">
-                    <li class="chains__row" th:each="man : ${pupils}">
+                    <li class="chains__row" th:each="man : ${pupils}"
+                        th:classappend="${man['date_doubt'] == true or man['place_doubt'] == true or man['era_doubt'] == true} ? 'chains__row--doubt' : ''"
+                        th:attr="title=${man['date_doubt'] == true} ? #{narrator.chains.dateDoubt} : (${man['place_doubt'] == true} ? #{narrator.chains.placeDoubt} : (${man['era_doubt'] == true} ? #{narrator.chains.eraDoubt} : null))">
                         <span class="chains__name"
                               th:attr="lang=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'en' : null,
                                        dir=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'ltr' : null"
@@ -836,7 +880,9 @@
                 <details class="chains__unknown" th:if="${!#lists.isEmpty(pupilsUnconfirmed)}">
                     <summary th:text="${@counts.of(#lists.size(pupilsUnconfirmed), 'narrator.chains.unconfirmed')}">9 more a book's index names, not found beside him here</summary>
                     <ul class="chains__list chains__list--unknown">
-                        <li class="chains__row" th:each="man : ${pupilsUnconfirmed}">
+                        <li class="chains__row" th:each="man : ${pupilsUnconfirmed}"
+                            th:classappend="${man['date_doubt'] == true or man['place_doubt'] == true or man['era_doubt'] == true or man['apart_in'] != null} ? 'chains__row--doubt' : ''"
+                            th:attr="title=${man['date_doubt'] == true} ? #{narrator.chains.dateDoubt} : (${man['place_doubt'] == true} ? #{narrator.chains.placeDoubt} : (${man['era_doubt'] == true} ? #{narrator.chains.eraDoubt} : (${man['apart_in'] != null} ? #{narrator.chains.apartDoubt(${@localeDigits.grouped(man['apart_in'])})} : null)))">
                             <span class="chains__name"
                                   th:with="shown=${isArabic ? (man['display_ar'] != null ? man['display_ar'] : man.name) : (man['display_en'] != null ? man['display_en'] : man.name)}"><a
                                   th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}

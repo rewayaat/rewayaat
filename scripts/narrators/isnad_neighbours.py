@@ -90,6 +90,37 @@ def _locate(text, span):
     return (found, found + len(words)) if found >= 0 else (start, end)
 
 
+#: Whose book it is: the man each chain in it was heard by. A compiler is never printed in
+#: his own chains, so the indexes never list al-Kulaynī among his shaykhs' pupils, and his
+#: page listed no teachers from al-Kāfī at all. Al-Faqīh is left out: its chains open with
+#: the author of the source al-Ṣadūq took the narration from («روى زرارة»), not with his
+#: shaykh. So are the books whose chains are not the compiler's (Mishkāt, the Muʿjam).
+COMPILERS = {
+    "Al-Kāfi": "n001052",
+    "Al-Amālī": "n001075", "Al-Khiṣāl": "n001075", "Thawāb al-Aʿmāl wa ʿiqāb al-Aʿmāl": "n001075",
+    "Maʿānī al-ʾAkhbār": "n001075", "ʿUyūn akhbār al-Riḍā": "n001075", "Al-Tawḥīd": "n001075",
+    "Ṣifāt al-Shīʿa": "n001075", "Faḍaʾil al-Shīʿa": "n001075",
+    "Kāmil al-Ziyārāt": "n000339",
+    "Kitāb al-Ghayba": "n001093",
+    "Kitāb al-Zuhd": "n067140", "Kitāb al-Muʾmin": "n067140",
+}
+_OPENING = re.compile(r"^[\s\d٠-٩\-–.:,،()]*(?:(?:حدثنا|حدثني|اخبرنا|اخبرني)[\s:،,]*)?$")
+
+
+_IDDA = re.compile(r"عده من اصحابنا|جماعه من اصحابنا")
+#: How often a man must open the book's chains after «عدة» to count as a head of the ʿidda.
+IDDA_HEAD = 10
+#: How many chains must place a man before his median place is read.
+LEAST_PLACES = 5
+
+
+def opens_the_chain(prefix):
+    """Only a number and «حدثنا» stand before the first name: he is the compiler's shaykh.
+    «عدة من أصحابنا عن», «وبهذا الإسناد عن» and a name left unread do not qualify."""
+    folded = _fold(prefix or "").replace("ی", "ي")
+    return bool(_OPENING.match(folded))
+
+
 def _chains(host, index):
     """Every narration's resolved chain, in printed order, one page held at a time.
 
@@ -97,7 +128,7 @@ def _chains(host, index):
     before says only that the one took from the other.
     """
     page = _post(host, f"/{index}/_search?scroll=5m",
-                 {"size": 500, "_source": ["chain_links", "arabic"],
+                 {"size": 500, "_source": ["chain_links", "arabic", "book"],
                   "query": {"exists": {"field": "chain_links"}}})
     scroll = page.get("_scroll_id")
     while True:
@@ -109,6 +140,12 @@ def _chains(host, index):
             links = sorted(hit["_source"].get("chain_links") or [],
                            key=lambda span: span.get("s", 0))
             spans = [dict(span, h=hit["_id"]) for span in links]
+            if spans:
+                start, _ = _locate(text, spans[0])
+                spans[0]["opens"] = opens_the_chain(text[:max(start, 0)])
+                spans[0]["after_idda"] = bool(_IDDA.search(
+                    _fold(text[:max(start, 0)]).replace("ة", "ه")))
+                spans[0]["book"] = hit["_source"].get("book")
             for previous, span in zip(spans, spans[1:]):
                 _, end = _locate(text, previous)
                 start, _ = _locate(text, span)
@@ -133,13 +170,63 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
     # between, is summarising a longer line (relations_check reads this).
     together = defaultdict(Counter)
     steps = 0
+    # Who is printed nearer the compiler, at any distance, in the chains that hold both. A
+    # chain runs from the compiler back to the Imam, so the man printed first is the later
+    # one: an index that calls him the other's teacher has the pair the wrong way round, or
+    # the wrong man (relations_check.turn_by_order reads this).
+    ahead = defaultdict(Counter)
+    # The compiler's shaykhs: the man a chain opens with, nothing but «حدثنا» before him. And
+    # the men al-Kāfī opens chains with after «عدة من أصحابنا»: a chain that opens with one
+    # of them bare is suspended (taʿlīq) from the one before, not heard from him directly —
+    # al-Barqī opens 271 chains bare and 798 after the ʿidda, al-Kulaynī's own shaykhs at most 4.
+    compiled = defaultdict(lambda: defaultdict(set))
+    idda = defaultdict(Counter)
+    # Each man's place: how many links he stands from the Imam who closes a chain, counted
+    # back to the first «و» parallel. Its median is his generation as the chains print it,
+    # which reaches men whose death years no book gives (relations_check.flag_places).
+    places = defaultdict(list)
     for links in _chains(host, index):
+        if links and (links[-1].get("p") or "").startswith(IMAM_PREFIX):
+            depth = 0
+            for j in range(len(links) - 2, -1, -1):
+                if not links[j + 1].get("joined", True):
+                    break
+                depth += 1
+                who = links[j].get("p")
+                if who and not who.startswith(IMAM_PREFIX):
+                    places[who].append(depth)
         present = {span.get("p") for span in links
                    if span.get("p") and not span["p"].startswith(IMAM_PREFIX)}
         for one in present:
             for other in present:
                 if one != other:
                     together[one][other] += 1
+        # Within one unbroken line only: «عدة من أصحابنا عن أحمد بن محمد، وعلي بن إبراهيم عن
+        # أبيه» prints ʿAlī b. Ibrāhīm after Ibn ʿĪsā in a parallel chain, not below him.
+        segment, order = [], []
+        for position, span in enumerate(links):
+            if position and not span.get("joined", True):
+                order.append(segment)
+                segment = []
+            who = span.get("p")
+            if who and not who.startswith(IMAM_PREFIX) and who not in segment:
+                segment.append(who)
+        order.append(segment)
+        pairs = set()
+        for segment in order:
+            for i, one in enumerate(segment):
+                for other in segment[i + 1:]:
+                    pairs.add((one, other))
+        for one, other in pairs:
+            if (other, one) not in pairs:
+                ahead[one][other] += 1
+        compiler = COMPILERS.get(links[0].get("book")) if links else None
+        shaykh = links[0].get("p") if links else None
+        if compiler and shaykh and shaykh != compiler and not shaykh.startswith(IMAM_PREFIX):
+            if links[0].get("opens"):
+                compiled[shaykh][compiler].add(links[0]["h"])
+            elif links[0].get("after_idda"):
+                idda[compiler][shaykh] += 1
         for position, span in enumerate(links):
             who = span.get("p")
             if not who:
@@ -160,8 +247,17 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
                     if span.get("h"):
                         held[who][nxt].add(span["h"])
                         held[nxt][who].add(span["h"])
+    shaykhs = defaultdict(dict)
+    for shaykh, by in compiled.items():
+        for compiler, ids in by.items():
+            suspended = idda[compiler].get(shaykh, 0)
+            if suspended >= IDDA_HEAD and suspended >= len(ids) / 10:
+                continue
+            shaykhs[shaykh][compiler] = sorted(ids)
+    import statistics
+    place = {who: statistics.median(d) for who, d in places.items() if len(d) >= LEAST_PLACES}
     out = {}
-    for who in set(before) | set(after) | set(together):
+    for who in set(before) | set(after) | set(together) | set(ahead) | set(shaykhs) | set(place):
         kept_before = {k: v for k, v in before[who].items()
                        if v >= least and not k.startswith(IMAM_PREFIX)
                        and v >= DOMINANT * after[who].get(k, 0)}
@@ -178,10 +274,17 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
         beside.update(before[who])
         beside.update(after[who])
         beside = {k: v for k, v in beside.items() if not k.startswith(IMAM_PREFIX)}
-        if kept_before or kept_after or beside or together[who]:
+        if (kept_before or kept_after or beside or together[who] or ahead[who] or shaykhs.get(who)
+                or who in place):
             out[who] = {"before": kept_before, "after": kept_after, "beside": beside,
                         "ids": {k: sorted(v) for k, v in held[who].items() if k in beside},
-                        "together": dict(together[who])}
+                        "together": dict(together[who]),
+                        # men he is printed ahead of (later than), and men printed ahead of him
+                        "ahead_of": dict(ahead[who]),
+                        "behind": {k: v[who] for k, v in ahead.items() if who in v},
+                        # the compilers who heard from him: {compiler id: narration ids}
+                        "compiled_by": shaykhs.get(who, {}),
+                        "place": place.get(who)}
     return out, steps
 
 

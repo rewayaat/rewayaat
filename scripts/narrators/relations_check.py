@@ -26,8 +26,11 @@ the other men's pages, the served chains, or both.
 
 Nothing here touches the fourteen; their rows are settled elsewhere.
 """
+import glob
+import json
+import os
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 
 from narrator_schema import normalize_arabic
 
@@ -525,12 +528,20 @@ _NOT_A_NAME = re.compile(
 _SENTENCE = re.compile(r"(يبلغ|عددهم|زهاء|كثيرة|جماعة من|عدة من)")
 
 
+#: An unnamed man is not a name a reader can look up: «عن رجل», which the reading glossed as
+#: "A man (rajul)", "A man (from Ibn Abi Umayr)", "A shaykh from his grandchildren". The gloss had
+#: no Arabic, so the Arabic page printed it in English.
+_UNNAMED = re.compile(r"^(an?|one|some) (man|woman|person|men|shaykh)\b|^someone\b", re.I)
+
+
 def not_a_name(row):
     """A model's description of who narrated ("Some of the companions", "Weak narrators",
     "General and Specialized groups") or a sentence about a count of shaykhs."""
     name = (row.get("name") or "").strip()
     if not name or row.get("person_id") or row.get("kind") == "imam":
         return False
+    if _UNNAMED.search(name) or normalize_arabic(row.get("name_ar") or "").strip() in ("رجل", "عن رجل"):
+        return True
     if not re.search(r"[؀-ۿ]", name):
         return bool(_NOT_A_NAME.search(name)) and not re.search(r"\bibn\b|\bbin\b|\babu\b", name, re.I)
     return len(normalize_arabic(name).split()) >= 5 and bool(_SENTENCE.search(normalize_arabic(name)))
@@ -541,6 +552,294 @@ def drop_non_names(doc):
         rows = doc.get(field) or []
         kept = [row for row in rows if not not_a_name(row)]
         STATS["rows that are not a man's name, dropped"] += len(rows) - len(kept)
+        doc[field] = kept
+
+
+def _load_routes():
+    here = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "narrators")
+    out = {}
+    for path in sorted(glob.glob(os.path.join(here, "route_rows_*.json"))):
+        with open(path, encoding="utf-8") as handle:
+            for row in json.load(handle)["rows"]:
+                out[(row["page"], row["field"], row["other"])] = row
+    return out
+
+
+#: Rows read against the book's own words and found to rest on a route or a story's isnād, not
+#: on the man's own transmission: scripts/data/narrators/route_rows_*.json, each with its quote.
+ROUTES = _load_routes()
+
+
+def reviewed_routes(doc):
+    pid = doc.get("person_id")
+    moves = {field: [] for field in SIDES}
+    for field in SIDES:
+        kept = []
+        for row in doc.get(field) or []:
+            routed = ROUTES.get((pid, field, row.get("person_id")))
+            if not routed:
+                kept.append(row)
+            elif routed["action"] == "turn":
+                moves[OTHER[field]].append(row)
+                STATS["rows a reviewed route turns round"] += 1
+            elif routed["action"] == "unlink" and field.startswith("narrated"):
+                _unlink(row)
+                kept.append(row)
+                STATS["book rows a reviewed route unlinks"] += 1
+            else:
+                STATS["index rows a reviewed route drops"] += 1
+        doc[field] = kept
+    for field, rows in moves.items():
+        if rows:
+            doc[field] = _fold(list(doc.get(field) or []) + rows)
+
+
+def drop_himself(doc):
+    """A man is not his own teacher or pupil. 17 rows across the site named the page's own man:
+    «أحمد بن محمد بن عيسى» under Ibn ʿĪsā, «عبد الله بن بكير» under Ibn Bukayr — an entry's
+    words read as a list, or the reading pairing «Abu Ja'far al-Thani» with al-Bazanṭī's own
+    name. Dropped where the row is linked to him, or prints his own name in full (three words or
+    more, so that a bare «محمد بن عيسى» another man also bears is not taken) — linked or not: the
+    two linked cases were a second page of the same man, al-Bazanṭī's «أبي نصير» (al-Khoei's
+    misprint note) and Ayyūb b. Nūḥ's own kunya «أبو الحسين النخعي»."""
+    pid = doc.get("person_id")
+    own = {_kunya_fold(n) for n in [doc.get("display_ar")] + list(doc.get("headings_ar") or []) if n}
+    own = {n.replace("ابن ", "بن ") for n in own}
+    for field in SIDES:
+        rows = doc.get(field) or []
+        kept = []
+        for row in rows:
+            said = _kunya_fold(row.get("name_ar") or "").replace("ابن ", "بن ")
+            if row.get("person_id") == pid or (len(said.split()) >= 3 and said in own):
+                STATS["rows naming the page's own man, dropped"] += 1
+                continue
+            kept.append(row)
+        doc[field] = kept
+
+
+_VIA = re.compile(r"\([^)]*\bvia\b[^)]*\)", re.I)
+_LATIN_NOTE = re.compile(r"\s*\([^)]*[A-Za-z][^)]*\)")
+
+
+def drop_via_rows(doc):
+    """«علي بن إبراهيم (via his father)», «الكليني (via one intermediary)»: the reading of the
+    book noted that the man is reached through someone else, and the row still listed him as a
+    direct teacher or pupil — 238 rows. Gone, unless the chains here put the two side by side."""
+    for field in SIDES:
+        rows = doc.get(field) or []
+        kept = [r for r in rows if r.get("narration_ids")
+                or not _VIA.search(f"{r.get('name_ar') or ''} {r.get('name') or ''}")]
+        STATS["rows the book reaches «via» someone else, dropped"] += len(rows) - len(kept)
+        doc[field] = kept
+
+
+def clean_notes(doc):
+    """An English note never belongs in an Arabic name («أحمد بن أبي عبد الله (his nephew?)»,
+    shown on the Arabic page), and a linked row's man is the link, not the reader's guess."""
+    for field in SIDES:
+        for row in doc.get(field) or []:
+            for key in ("name_ar", "name") if row.get("person_id") else ("name_ar",):
+                value = row.get(key)
+                if value and re.search(r"[\u0600-\u06FF]", value) or (key == "name" and row.get("person_id")):
+                    cleaned = _LATIN_NOTE.sub("", value or "").strip()
+                    if cleaned and cleaned != value:
+                        row[key] = cleaned
+                        STATS["English notes taken out of a printed name"] += 1
+
+
+#: An English name's words, folded the way transliterations differ: «Sa'id», «Saeid», «Said».
+def _en_word(word):
+    import unicodedata
+    word = unicodedata.normalize("NFKD", word)
+    word = "".join(c for c in word if not unicodedata.combining(c)).lower()
+    word = re.sub(r"[ʿʾ'‘’`.\-]", "", word)
+    word = {"bin": "ibn", "b": "ibn", "ben": "ibn"}.get(word, word)
+    for a, b in (("ee", "i"), ("oo", "u"), ("ou", "u"), ("e", "i"), ("o", "u")):
+        word = word.replace(a, b)
+    return re.sub(r"(.)\1", r"\1", word)
+
+
+def _en_split(name):
+    """The name's English words, one per Arabic word: «Abdullah» is «عبد الله»."""
+    name = re.sub(r"\(.*?\)|\[.*?\]", "", name or "")
+    name = re.sub(r"\b(['ʿ‘]?(?:Abd|Ubayd|Ubaid))(?:u|a|i)?l?lah\b", r"\1 Allah", name, flags=re.I)
+    name = re.sub(r"\b(['ʿ‘]?Abd)(?:u|a)?r[- ]?Rah?man\b", r"\1 al-Rahman", name, flags=re.I)
+    name = re.sub(r"\b[Aa]l[- ]", "al", name)
+    return [t for t in name.split() if _en_word(t)]
+
+
+def _en_words(name):
+    return [_en_word(t) for t in _en_split(name)]
+
+
+_FOLD_AR = {"ابن": "بن", "ابي": "ابو", "ابا": "ابو"}
+
+
+def _letters_find(doc_words, row_name, words, en):
+    """Where a name holds words the corpus never pairs («Abu Marim», «Ibn Jabla»): the words it
+    does pair must stand in the entry exactly as paired, and each unknown word, in its place,
+    must agree with the English letter for letter. At most half the words may be unknown."""
+    raw, ours = _en_split(row_name), _en_words(row_name)
+    options = [{_FOLD_AR.get(a, a) for a, _ in words[w].most_common(3)} if w in words else None
+               for w in ours]
+    unknown = sum(o is None for o in options)
+    if len(ours) < 2 or not unknown or unknown * 2 > len(ours):
+        return None
+    found = {}
+    for at in range(len(doc_words) - len(ours) + 1):
+        window = doc_words[at:at + len(ours)]
+        first = window[0][1:] if window[0].startswith("و") and window[0][1:] else window[0]
+        window = [first] + window[1:]
+        for word, option, english in zip(window, options, raw):
+            if option is not None:
+                if _FOLD_AR.get(word, word) not in option:
+                    break
+            elif not en.same_man(en.skeleton_en(english), en.skeleton_ar(word), 0.85):
+                break
+        else:
+            found.setdefault(" ".join(_FOLD_AR.get(w, w) for w in window), " ".join(window))
+    return next(iter(found.values())) if len(found) == 1 else None
+
+
+def english_to_arabic(documents):
+    """Each English name word's Arabic, learned from the names this corpus holds in both:
+    a page's two headings and every list row that carries both. Only names whose words
+    pair one for one are read."""
+    words = defaultdict(Counter)
+    for doc in documents:
+        pairs = [(doc.get("display_en"), doc.get("display_ar"))]
+        pairs += [(r.get("name"), r.get("name_ar")) for f in SIDES for r in doc.get(f) or []]
+        for english, arabic in pairs:
+            if not english or not arabic or re.search(r"[\u0600-\u06FF]", english):
+                continue
+            ours, theirs = _en_words(english), normalize_arabic(arabic).split()
+            if len(ours) == len(theirs):
+                for one, other in zip(ours, theirs):
+                    words[one][other] += 1
+    return words
+
+
+def _entry_words(doc):
+    """The entries' words as printed (vowel marks off) and as folded for matching, in step."""
+    text = " ".join(e.get("text_ar") or "" for e in doc.get("entries") or [])
+    text = re.sub(r"[\u064B-\u0652\u0640\u0670]", "", text)
+    printed, folded = [], []
+    for word in re.findall(r"[\u0621-\u064A\u0671-\u06D3]+", text):
+        fold = normalize_arabic(word).strip()
+        if fold and len(fold.split()) == 1:
+            printed.append(word)
+            folded.append(fold)
+    return printed, folded
+
+
+def _as_printed(arabic, printed, folded):
+    """The name in the entry's own spelling: «عيسى», «سماعة», not the folded «عيسي», «سماعه»."""
+    want = arabic.split()
+    for at in range(len(folded) - len(want) + 1):
+        window = folded[at:at + len(want)]
+        first = window[0][1:] if window[0] != want[0] and window[0].startswith("و") else window[0]
+        if [first] + window[1:] == want:
+            words = printed[at:at + len(want)]
+            if first != window[0]:
+                words = [words[0][1:]] + words[1:]
+            return " ".join(words)
+    return arabic
+
+
+def arabic_for_english_rows(doc, words):
+    """A name the reading gave only in English («Husayn ibn Said», «Abu Marim») printed Latin
+    on the Arabic page and could never be linked, for the resolver reads Arabic: 4,395 rows on
+    1,737 pages (2026-12-12). Its Arabic is composed word by word and kept only where the page's
+    own entry prints exactly that name and the two agree letter for letter as the English chain
+    links are held to (chain_links_en.same_man). What the entry does not print stays English."""
+    import itertools
+    import chain_links_en as en
+    text = None
+    for field in SIDES:
+        for row in doc.get(field) or []:
+            name = row.get("name") or ""
+            if row.get("name_ar") or row.get("person_id") or not name \
+                    or re.search(r"[\u0600-\u06FF]", name):
+                continue
+            ours = _en_words(name)
+            if not ours:
+                continue
+            if text is None:
+                printed, folded = _entry_words(doc)
+                text = " " + " ".join(folded) + " "
+            if any(w not in words for w in ours):
+                arabic = _letters_find(folded, name, words, en)
+                if arabic:
+                    row["name_ar"] = _as_printed(arabic, printed, folded)
+                    STATS["English-only names found in their entry by their letters"] += 1
+                continue
+            options = [[a for a, _ in words[w].most_common(3)] for w in ours]
+            # al-Khoei's lists join their names with «و»: «وعبد الله بن غالب».
+            found = {" ".join(c) for c in itertools.product(*options)
+                     if f" {' '.join(c)} " in text or f" و{' '.join(c)} " in text}
+            # «عبد الله بن غالب» and «عبد الله ابن غالب», «أبو وليد» and «أبي وليد», are one
+            # name in two cases or spellings, not two candidates.
+            same = {re.sub(r"(?<=\S) ابن ", " بن ", re.sub(r"\bاب[يا]\b", "ابو", f)) for f in found}
+            if len(same) != 1:
+                continue
+            arabic = min(found, key=lambda f: (" ابن " in f[1:], f))
+            if len(arabic.split()) == 1 and len(arabic) < 4:
+                continue
+            bare = re.sub(r"\(.*?\)|\[.*?\]", "", name).strip()
+            if not en.same_man(en.skeleton_en(bare), en.skeleton_ar(arabic), en.AGREE):
+                continue
+            row["name_ar"] = _as_printed(arabic, printed, folded)
+            STATS["English-only names given the Arabic their entry prints"] += 1
+
+
+def bare_nisba(doc, by_id):
+    """A bare «العبيدي» joined to a man who does not bear it (Ibn Faḍḍāl, through a mention
+    group): it goes to the man in the same list who does, or loses its link."""
+    for field in SIDES:
+        rows = doc.get(field) or []
+        changed = False
+        for row in rows:
+            word = normalize_arabic(row.get("name_ar") or "").strip()
+            man = by_id.get(row.get("person_id"))
+            if not man or row.get("narration_ids") or len(word.split()) != 1 or not word.startswith("ال"):
+                continue
+            if word in _bears_words(man):
+                continue
+            others = {r.get("person_id") for r in rows if r is not row and r.get("person_id")
+                      and r.get("person_id") in by_id and word in _bears_words(by_id[r["person_id"]])}
+            if len(others) == 1:
+                other = by_id[others.pop()]
+                row.update({"person_id": other["person_id"], "slug": other.get("slug"),
+                            "display_ar": other.get("display_ar"), "display_en": other.get("display_en")})
+                STATS["a bare nisba moved to the man in the list who bears it"] += 1
+            else:
+                _unlink(row)
+                STATS["a bare nisba its man does not bear, unlinked"] += 1
+            row.pop("spellings_ar", None)
+            changed = True
+        if changed:
+            doc[field] = _join_same_man(rows)
+
+
+def _bears_words(man):
+    names = [man.get("display_ar") or ""] + list(man.get("names_ar") or []) + list(man.get("headings_ar") or [])
+    return {w for n in names for w in normalize_arabic(n).split()}
+
+
+def both_sides_by_entry(doc):
+    """A man a book's entry names on one side, listed on the other by an index alone: the entry
+    wins. Al-Najāshī says the Bazūfarīs took Aḥmad b. Idrīs's book from him; the Tanqīḥ's index
+    had them among his teachers."""
+    stated = {side: {r.get("person_id") for f, s_ in SIDES.items() if s_ == side
+                     for r in doc.get(f) or [] if r.get("person_id") and r.get("stated")}
+              for side in ("from", "to")}
+    for field, side in SIDES.items():
+        other = "to" if side == "from" else "from"
+        rows = doc.get(field) or []
+        kept = [r for r in rows if not (r.get("person_id") in stated[other]
+                                        and r.get("person_id") not in stated[side]
+                                        and not r.get("narration_ids") and not r.get("stated"))]
+        STATS["index rows on the side opposite a book's entry, dropped"] += len(rows) - len(kept)
         doc[field] = kept
 
 
@@ -584,6 +883,12 @@ def fold_unsaid(doc, beside):
             doc[field] = _fold(list(doc.get(field) or []) + rows)
 
 
+#: An unconfirmed index row whose two men the chains here hold together this often, never side
+#: by side, says so on the page: Ḥammād b. ʿĪsā and ʿAlī b. Ibrāhīm share 418 narrations, every
+#: one with Ibrāhīm b. Hāshim between them.
+APART_MARK = 5
+
+
 def weigh_index_rows(doc, beside):
     """An index row the served chains never put side by side with him.
 
@@ -607,6 +912,8 @@ def weigh_index_rows(doc, beside):
             # never side by side: three in four such rows were wrong in the spot test, and
             # the fourth is a man the book names whom a reader should still be able to find.
             row["unconfirmed"] = True
+            if together.get(pid, 0) >= APART_MARK:
+                row["apart_in"] = together[pid]
             STATS["index rows the chains hold apart, never side by side, shown apart"
                   if together.get(pid, 0) >= 2
                   else "index rows no chain here confirms, shown apart"] += 1
@@ -699,6 +1006,22 @@ def imams_out_of_the_lists(doc, by_id):
 IMAMATE_BEGAN = {f"i{n:02d}": (IMAM_DIED[n - 1] if n else 0) for n in range(13)}
 
 
+_NO_IMAM = "من لم يرو عن واحد من"
+
+
+def imams_tusi_rules_out(doc):
+    """Al-Ṭūsī files him among «من لم يرو عن واحد من الأئمة» — of Aḥmad b. Idrīs, «لحقه عليه
+    السلام ولم يرو عنه» — and only an index says he narrated from an Imam: the index row goes.
+    His ṭabaqa (a companion of al-ʿAskarī) is the book's, and stays."""
+    if not any(_NO_IMAM in normalize_arabic(g.get("value") or "")
+               for g in doc.get("generations") or [] if g.get("book") == "tusi"):
+        return
+    rows = doc.get("imams_from") or []
+    kept = [r for r in rows if r.get("stated") or r.get("narration_ids") or r.get("narrations")]
+    STATS["Imam rows an index alone gives a man al-Ṭūsī says narrated from none, dropped"] += len(rows) - len(kept)
+    doc["imams_from"] = kept
+
+
 def imams_after_his_death(doc):
     """An Imam whose imamate began after the man died is not one he narrated from: Yūnus b.
     ʿAbd al-Raḥmān (d. 208) and al-Hādī (from 220). Only an index's row; a book's stays."""
@@ -712,23 +1035,467 @@ def imams_after_his_death(doc):
     doc["imams_from"] = kept
 
 
+# --- the rijāl audit of the top fifty, 2026-12-10 ----------------------------------------
+
+#: Between two men whose death years are both known, a gap past this with no chain holding
+#: them side by side is a ṭarīq, not a hearing: al-Ṣadūq (d. 381) and al-Najāshī (d. 450)
+#: stood among al-Ṣaffār's (d. 290) pupils because Jāmiʿ al-Ruwāt lists the men of the
+#: routes by which his books came down. A man heard as a boy may outlive his teacher by
+#: seventy-five years (Ibn Shammūn); eighty-five is past that.
+UNCHAINED_YEARS_APART = 85
+
+
+def remap_retired(doc, moved):
+    """A row pointing at a page that was merged away points at the man it joined. 199 rows
+    did not: al-Nawfalī listed al-Sakūnī twice, once by his id and once by a retired one."""
+    for field in SIDES:
+        rows = doc.get(field) or []
+        changed = False
+        for row in rows:
+            pid = row.get("person_id")
+            seen = set()
+            while pid in moved and pid not in seen:
+                seen.add(pid)
+                pid = moved[pid]
+            if pid != row.get("person_id"):
+                row["person_id"] = pid
+                row.pop("slug", None)
+                changed = True
+                STATS["rows naming a retired page, pointed at the man it joined"] += 1
+        if changed:
+            doc[field] = _fold(rows)
+
+
+def _order(beside, pid):
+    """(chains printing him ahead of pid, chains printing pid ahead of him), in one line."""
+    return (((beside or {}).get("ahead_of") or {}).get(pid, 0),
+            ((beside or {}).get("behind") or {}).get(pid, 0))
+
+
+def _sides_say(beside, pid):
+    """'from' when the chains make pid his teacher, 'to' when his pupil, None when they do not
+    settle it: side by side first, then the order the lines print them in."""
+    after = ((beside or {}).get("after") or {}).get(pid, 0)
+    before = ((beside or {}).get("before") or {}).get(pid, 0)
+    later, earlier = _order(beside, pid)
+    t = after + later      # pid after him in the line: his teacher
+    p = before + earlier   # pid before him: his pupil
+    # One line is not enough: a single misread name in it («محمد بن جعفر» read as Ibn Baṭṭa)
+    # turns a pair round, and the indexes are right about direction 96 times in 100.
+    if t >= 2 and not p:
+        return "from", t
+    if p >= 2 and not t:
+        return "to", p
+    if t >= OVERRULE and t >= 5 * p:
+        return "from", t
+    if p >= OVERRULE and p >= 5 * t:
+        return "to", p
+    return None, 0
+
+
+def one_side_only(doc, beside):
+    """A man on both his lists stays on the side the chains put him. Ibn Abī ʿUmayr's page
+    had Aḥmad b. Muḥammad b. ʿĪsā as teacher and pupil: the lines print Aḥmad ahead of him
+    143 times and behind him never. A book's own row is overruled only by three chains or
+    more, five to one."""
+    ids = {side: {r.get("person_id") for f, s_ in SIDES.items() if s_ == side
+                  for r in doc.get(f) or [] if r.get("person_id")} for side in ("from", "to")}
+    for pid in ids["from"] & ids["to"]:
+        side, weight = _sides_say(beside, pid)
+        if not side:
+            continue
+        wrong = "to" if side == "from" else "from"
+        for field, s_ in SIDES.items():
+            if s_ != wrong:
+                continue
+            rows = doc.get(field) or []
+            kept = [r for r in rows if r.get("person_id") != pid
+                    or (r.get("stated") and weight < OVERRULE)]
+            if len(kept) != len(rows):
+                STATS["a man on both lists, kept only where the chains put him"] += len(rows) - len(kept)
+            doc[field] = kept
+
+
+#: Two men who died this close together are contemporaries, and each may have heard the other
+#: (mudabbaj): the order of a few lines does not turn an index row between them. Al-Ṣaffār
+#: (d. 290) and Saʿd b. ʿAbd Allāh (d. 299), al-Bazanṭī (221) and Ṣafwān b. Yaḥyā (210).
+CONTEMPORARIES = 20
+
+
+def turn_by_order(doc, beside, by_id=None):
+    """An index row the lines contradict, and none supports, turns round: Ibn Muskān's index
+    gives ʿAbd al-Karīm as his teacher, and every line holding both prints ʿAbd al-Karīm
+    ahead of him. A book's own words are not turned, only an index's summary of them."""
+    moves = {field: [] for field in SIDES}
+    for field, side in SIDES.items():
+        kept = []
+        for row in doc.get(field) or []:
+            pid = row.get("person_id")
+            if not pid or row.get("stated") or field.startswith("narrated"):
+                kept.append(row)
+                continue
+            said, _ = _sides_say(beside, pid)
+            mine = (doc.get("life") or {}).get("died")
+            his = (((by_id or {}).get(pid) or {}).get("life") or {}).get("died")
+            if mine and his and abs(mine - his) <= CONTEMPORARIES:
+                said = None
+            if said and said != side:
+                moves[OTHER[field]].append(row)
+                STATS["index rows the order of the chains turns round"] += 1
+                continue
+            kept.append(row)
+        doc[field] = kept
+    for field, rows in moves.items():
+        if rows:
+            doc[field] = _fold(list(doc.get(field) or []) + rows)
+
+
+def flag_dates(doc, by_id, beside):
+    """A row the chains hold side by side that the two men's death years rule out keeps its
+    place, marked: the printed chain is evidence and the reader should see it, but a link has
+    likely dropped between them (decided 2026-12-11). A row no chain holds, between two men
+    dead more than UNCHAINED_YEARS_APART apart, is a route's man, and loses its link."""
+    held = (beside or {}).get("beside") or {}
+    for field, side in SIDES.items():
+        kept = []
+        for row in doc.get(field) or []:
+            man = by_id.get(row.get("person_id"))
+            if not man:
+                kept.append(row)
+                continue
+            teacher, pupil = (man, doc) if side == "from" else (doc, man)
+            t_died = (teacher.get("life") or {}).get("died")
+            p_died = (pupil.get("life") or {}).get("died")
+            if not (t_died and p_died):
+                kept.append(row)
+                continue
+            gap = p_died - t_died
+            if row.get("narration_ids") or held.get(man["person_id"], 0):
+                if gap > MOST_YEARS_APART or gap < -MOST_YEARS_APART:
+                    row["date_doubt"] = True
+                    STATS["chained rows the death years rule out, kept and marked"] += 1
+            elif gap > UNCHAINED_YEARS_APART or gap < -MOST_YEARS_APART:
+                if field.startswith("narrated"):
+                    _unlink(row)
+                    STATS["book rows no chain holds, a route's man by the dates, unlinked"] += 1
+                else:
+                    STATS["index rows no chain holds, a route's man by the dates, dropped"] += 1
+                    continue
+            kept.append(row)
+        doc[field] = kept
+
+
+#: A bare shared name in a book's list is the man of that name the chains put beside this man,
+#: where they put one this many times and three times the next (chain_tamyiz.NAMES).
+LEAST_BESIDE, BESIDE_RATIO = 3, 3
+
+
+# The authors whose books carry the entries, and later scholars they quote: on the page of a
+# companion of the Imams, a row naming one of them is the book's own route to the text or a
+# citation («أخبرنا به الشيخ أبو عبد الله المفيد»), never a pupil. Folded, with death years.
+AUTHORITIES = {"النجاشي": 450, "الشيخ ابو عبد الله المفيد": 413, "ابو عبد الله المفيد": 413,
+               "الشيخ المفيد": 413, "المفيد": 413, "الطوسي": 460, "الشيخ الطوسي": 460,
+               "ابن الغضائري": 411, "العلامه": 726, "العلامه الحلي": 726, "ابن داود": 707,
+               "علي بن عيسي الاربلي": 692, "الاربلي": 692, "ابن شهراشوب": 588}
+
+
+def _kunya_fold(name):
+    folded = normalize_arabic(name or "").strip()
+    for old in ("ابي ", "ابا "):
+        if folded.startswith(old):
+            folded = "ابو " + folded[len(old):]
+    return folded
+
+
+def drop_later_authorities(doc):
+    if not (doc.get("life") or {}).get("imams"):
+        return
+    for field in SIDES:
+        rows = doc.get(field) or []
+        kept = [r for r in rows if r.get("person_id")
+                or normalize_arabic(r.get("name_ar") or r.get("name") or "").strip() not in AUTHORITIES]
+        STATS["a later author's route on a companion's page, dropped"] += len(rows) - len(kept)
+        doc[field] = kept
+
+
+_HIS_SON = re.compile(r"^(\S+)(?: .*)? ابنه$")
+
+
+def name_his_son(doc, bearers_full, by_id):
+    """«أحمد ابنه» on Muḥammad b. Khālid al-Barqī's page is «أحمد بن محمد بن خالد»: read off
+    the page's own name, the son's name built as long as it will go and still find one page —
+    «أحمد بن محمد بن الحسن» fits several men, «… بن أحمد بن الوليد» one."""
+    own = [w for w in normalize_arabic(doc.get("display_ar") or "").split() if w != "بن"]
+    if len(own) < 2:
+        return
+    for field in SIDES:
+        rows = doc.get(field) or []
+        changed = False
+        for row in rows:
+            said = re.sub(r"[()]", "", normalize_arabic(row.get("name_ar") or row.get("name") or "")).strip()
+            match = None if row.get("person_id") else _HIS_SON.match(said)
+            if not match:
+                continue
+            found = set()
+            for length in range(len(own), 1, -1):
+                key = " بن ".join([match.group(1)] + own[:length])
+                found = {pid for name, pids in bearers_full.items()
+                         if name == key or name.startswith(key + " ") for pid in pids}
+                if found:
+                    break
+            if len(found) == 1 and by_id.get(next(iter(found))):
+                man = by_id[next(iter(found))]
+                row.update({"person_id": man["person_id"], "slug": man.get("slug"),
+                            "display_ar": man.get("display_ar"), "display_en": man.get("display_en")})
+                STATS["«X ابنه» read off the page's own name"] += 1
+                changed = True
+        if changed:
+            doc[field] = _join_same_man(rows)
+
+
+def full_name_bearers(documents):
+    """Every folded name a live page is headed by in a book, or was given in the alias review,
+    kunyas in one case, to the pages bearing it. Not names_ar: it holds every spelling a mention
+    was read with, so Muḥammad b. Khālid «bore» «أحمد بن محمد بن عيسى» and «أحمد ابنه»."""
+    out = defaultdict(set)
+    for doc in documents:
+        if doc.get("moved_to") or not doc.get("person_id"):
+            continue
+        reviewed = [n.get("ar") for n in ((doc.get("also_named") or {}).get("names") or [])
+                    if isinstance(n, dict)]
+        for name in [doc.get("display_ar")] + list(doc.get("headings_ar") or []) + reviewed:
+            if name:
+                out[_kunya_fold(name)].add(doc["person_id"])
+    return out
+
+
+def name_rows_by_chains(doc, beside, by_id, bearers_full=None):
+    """A book's «حماد» or «محمد بن الحسن» under a man, given to the one of that name who stands
+    beside him in the chains. Saʿd b. ʿAbd Allāh's pupil «محمد بن الحسن» in the Fihrist was
+    al-Ṣaffār, his contemporary; Ibn al-Walīd stands before Saʿd in the chains, al-Ṣaffār never.
+    A row a chain already holds is the chains' own and is left; so is a row naming someone not
+    in the table. A row re-pointed onto a man already listed joins his row."""
+    import chain_tamyiz
+    counts = (beside or {}).get("beside") or {}
+    for field in SIDES:
+        rows = doc.get(field) or []
+        changed = False
+        for row in rows:
+            if row.get("narration_ids"):
+                continue
+            name = chain_tamyiz._bare(row.get("name_ar") or row.get("name") or "")
+            men = chain_tamyiz.NAMES.get(name) if name else None
+            if not men and not row.get("person_id") and bearers_full:
+                # an unlinked name more than one page bears: «أبي علي الأشعري», the kunya of
+                # Aḥmad b. Idrīs and of Muḥammad b. ʿĪsā al-Ashʿarī
+                said = _kunya_fold(row.get("name_ar") or row.get("name") or "")
+                bearers = bearers_full.get(said) if len(said.split()) >= 2 and "ابنه" not in said else None
+                men = bearers if bearers and 1 < len(bearers) <= 8 else None
+            if not men or (row.get("person_id") and row["person_id"] not in men):
+                continue
+            score = {m: counts.get(m, 0) for m in men}
+            ranked = sorted(score, key=lambda m: -score[m])
+            best, second = ranked[0], (score[ranked[1]] if len(ranked) > 1 else 0)
+            man = by_id.get(best)
+            if (best == row.get("person_id") or not man or score[best] < LEAST_BESIDE
+                    or score[best] < BESIDE_RATIO * max(second, 1)):
+                continue
+            STATS["book names given to the man of that name the chains put beside him"
+                  if row.get("person_id") else
+                  "unidentified book names identified by the man the chains put beside him"] += 1
+            row.update({"person_id": best, "slug": man.get("slug"), "display_ar": man.get("display_ar"),
+                        "display_en": man.get("display_en"), "settled_by": "chains"})
+            changed = True
+        if changed:
+            doc[field] = _join_same_man(rows)
+
+
+def _join_same_man(rows):
+    """One row per man, in the order first met, its books and narrations together."""
+    out, at = [], {}
+    for row in rows:
+        pid = row.get("person_id")
+        if not pid or pid not in at:
+            if pid:
+                at[pid] = row
+            out.append(row)
+            continue
+        kept = at[pid]
+        for key in ("books", "books_ar"):
+            kept[key] = list(dict.fromkeys((kept.get(key) or []) + (row.get(key) or [])))
+        kept["stated"] = bool(kept.get("stated") or row.get("stated"))
+        ids = sorted(set(kept.get("narration_ids") or []) | set(row.get("narration_ids") or []))
+        if ids:
+            kept["narration_ids"], kept["narrations"] = ids, len(ids)
+        # a row that names him outright outranks the chains' reading of a bare name
+        if not row.get("settled_by") and kept.get("settled_by") == "chains":
+            kept.pop("settled_by")
+    return out
+
+
+#: A teacher and pupil whose usual places in the chains (links from the Imam who closes them,
+#: isnad_neighbours "place") stand this many apart are not one step apart: Ibn ʿĪsā (4) from
+#: Dāwūd al-Raqqī (1), Ṭalḥa b. Zayd (1) to al-Ḥusayn b. Saʿīd (4).
+PLACES_APART = 3
+#: Measured 2026-12-11 on a blind reading of 40 rows: the generations rule was right 30 times of
+#: 35 (one direct, four unclear). Its mirror, a teacher who stands two links further out than his
+#: pupil, was right once in five, so it is not used: a reversed pair is turn_by_order's, by the
+#: chains' own order.
+
+
+#: Al-Khoei's Muʿjam lists who narrates from whom as the chains of the four books print them.
+#: Measured 2026-12-11: of 53 rows the place rule took that the top-50 audit had let stand, 44
+#: were his — Ibn ʿĪsā from Yāsir al-Khādim, from ʿAbd Allāh b. Sinān — and al-Tahdhīb and
+#: al-Istibṣār are not in our corpus, so «no chain holds it» says nothing against them.
+CHAIN_INDEX = "Muʿjam Rijāl al-Ḥadīth"
+
+
+def flag_places(doc, neighbours, beside):
+    """The death-year rule for the many men no book dates. A row no chain holds, whose two men's
+    usual places put them PLACES_APART generations apart, is a route's man: an entry's row loses
+    its link and keeps its words; an index row goes."""
+    held = (beside or {}).get("beside") or {}
+    mine = (beside or {}).get("place")
+    if mine is None:
+        return
+    for field, side in SIDES.items():
+        kept = []
+        for row in doc.get(field) or []:
+            other = row.get("person_id")
+            his = (neighbours.get(other) or {}).get("place") if other else None
+            if his is None or row.get("narration_ids") or held.get(other):
+                kept.append(row)
+                continue
+            teacher, pupil = (his, mine) if side == "from" else (mine, his)
+            if pupil - teacher >= PLACES_APART:
+                if CHAIN_INDEX in (row.get("books") or []):
+                    # al-Khoei read the pair off a chain of the four books, which our corpus
+                    # does not all hold: printed evidence, marked and kept (as flag_dates)
+                    row["place_doubt"] = True
+                    STATS["al-Khoei's chain rows generations apart by their places, kept and marked"] += 1
+                elif field.startswith("narrated"):
+                    _unlink(row)
+                    STATS["book rows no chain holds, generations apart by their places, unlinked"] += 1
+                else:
+                    STATS["index rows no chain holds, generations apart by their places, dropped"] += 1
+                    continue
+            kept.append(row)
+        doc[field] = kept
+
+
+#: How many of a compiler's chains must open with a man before he is taken for a shaykh.
+#: Al-Kāfī suspends a chain from the one before (taʿlīq) constantly and prints no «حدثنا»
+#: to tell the two apart, so ʿUthmān b. ʿĪsā, Ḥanān b. Sudayr and Yūnus open a few of its
+#: chains each; al-Kulaynī's shaykhs open hundreds (ʿAlī b. Ibrāhīm 3,909, al-ʿAṭṭār 3,423,
+#: Ḥumayd b. Ziyād 271). Al-Ṣadūq, Ibn Qūlawayh and al-Ṭūsī open every chain with «حدثنا»
+#: or «أخبرنا», so two will do.
+LEAST_OPENINGS = {"n001052": 20, "n067140": 3}
+
+
+def compiler_rows(documents, neighbours, by_id):
+    """The compiler as his shaykhs' pupil, and his shaykhs as his teachers. A compiler is never
+    printed in his own chains, so no index lists al-Kulaynī under ʿAlī b. Ibrāhīm, and his own
+    page had none of the men he heard al-Kāfī from. isnad_neighbours reads them from the man
+    each of his chains opens with. A shaykh the dates rule out is a suspended chain (taʿlīq)
+    the ʿidda test missed — Ibn Abī ʿUmayr (d. 217) opens 42 of al-Kāfī's chains bare — and is
+    left off."""
+    for shaykh_id, table in neighbours.items():
+        heard = table.get("compiled_by") or {}
+        shaykh = by_id.get(shaykh_id)
+        if not heard or not shaykh or shaykh.get("moved_to"):
+            continue
+        for compiler_id, ids in heard.items():
+            compiler = by_id.get(compiler_id)
+            if not compiler:
+                continue
+            if len(ids) < LEAST_OPENINGS.get(compiler_id, 2):
+                STATS["a compiler's chains opening with a man too seldom to be his shaykh, left off"] += 1
+                continue
+            t_died = (shaykh.get("life") or {}).get("died")
+            c_died = (compiler.get("life") or {}).get("died")
+            if cannot_have_heard(shaykh, compiler) or (
+                    t_died and c_died and c_died - t_died > UNCHAINED_YEARS_APART):
+                STATS["a compiler's chains opening with a man he could not have heard, left off"] += 1
+                continue
+            for page, other, field in ((shaykh, compiler, "chain_to"),
+                                       (compiler, shaykh, "chain_from")):
+                rows = list(page.get(field) or [])
+                rows.append({
+                    "name": other.get("display_en"), "name_ar": other.get("display_ar"),
+                    "display_en": other.get("display_en"), "display_ar": other.get("display_ar"),
+                    "person_id": other["person_id"], "slug": other.get("slug"),
+                    "books": [], "books_ar": [], "narrations": len(ids),
+                    "narration_ids": list(ids), "kind": "chain", "stated": False,
+                    "unsaid": False, "compiler": True,
+                })
+                page[field] = _fold(rows)
+            STATS["a compiler heard from his shaykh, added to both pages"] += 1
+
+
+#: An Imam's page: the ordinals of the fourteen as `life.imams` names them.
+_IMAM_AT = {name: i for i, name in enumerate(IMAM_ORDER)}
+_IMAM_ID_AT = {"i00": 0, "i01": 1, "i02": 2, "i03": 3, "i04": 4, "i05": 5, "i06": 6, "i07": 7,
+               "i08": 8, "i09": 9, "i10": 10, "i11": 11, "i12": 12}
+
+
+def imam_students_too_late(doc, by_id):
+    """A man the chains print straight after an Imam, whom the books place only with Imams two
+    or more after him: Aḥmad al-Barqī (al-Jawād, al-Hādī) under al-Ṣādiq, in «أحمد بن أبي عبد
+    الله عن أبي عبد الله ع». The printed chain is kept, marked: a link has dropped."""
+    at = _IMAM_ID_AT.get(doc.get("person_id"))
+    if at is None:
+        return
+    for field in ("chain_to", "narrated_to"):
+        for row in doc.get(field) or []:
+            man = by_id.get(row.get("person_id"))
+            known = [_IMAM_AT[n] for n in ((man or {}).get("life") or {}).get("imams") or [] if n in _IMAM_AT]
+            if known and min(known) >= at + 2:
+                row["era_doubt"] = True
+                STATS["an Imam's pupils the books place only with later Imams, marked"] += 1
+
+
 def run(documents, neighbours):
     """All three passes over every page. `neighbours` is isnad_neighbours.build's table."""
     by_id = {d["person_id"]: d for d in documents if d.get("person_id")}
+    moved = {d["person_id"]: d["moved_to"] for d in documents
+             if d.get("person_id") and d.get("moved_to")}
     bearers = bearers_by_word(documents)
+    bearers_full = full_name_bearers(documents)
+    english_words = english_to_arabic(documents)
+    compiler_rows(documents, neighbours, by_id)
     for doc in documents:
         if (doc.get("kind") or "") == "imam":
+            imam_students_too_late(doc, by_id)
+            continue
+        if doc.get("moved_to"):
             continue
         beside = neighbours.get(doc.get("person_id"))
+        remap_retired(doc, moved)
         drop_non_names(doc)
+        drop_himself(doc)
+        drop_via_rows(doc)
+        clean_notes(doc)
+        arabic_for_english_rows(doc, english_words)
         place_short_names(doc, beside, by_id, bearers)
         place_the_only_bearer(doc, by_id, bearers)
+        drop_later_authorities(doc)
+        name_his_son(doc, bearers_full, by_id)
+        name_rows_by_chains(doc, beside, by_id, bearers_full)
+        bare_nisba(doc, by_id)
         fold_misspellings(doc)
         fold_unsaid(doc, beside)
         imams_out_of_the_lists(doc, by_id)
         check_dates(doc, by_id, beside)
         one_way(doc, beside)
+        turn_by_order(doc, beside, by_id)
+        both_sides_by_entry(doc)
+        one_side_only(doc, beside)
+        flag_dates(doc, by_id, beside)
+        flag_places(doc, neighbours, beside)
         weigh_index_rows(doc, beside)
         imams_after_his_death(doc)
+        imams_tusi_rules_out(doc)
+        # Read against the book's own words: last, so no later pass re-links what it unlinks.
+        reviewed_routes(doc)
         doc["chain_only_count"] = len(doc.get("chain_from") or []) + len(doc.get("chain_to") or [])
     return STATS

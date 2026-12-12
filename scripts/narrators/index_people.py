@@ -41,6 +41,7 @@ import relation_evidence  # noqa: E402
 import relations_join  # noqa: E402
 import isnad_neighbours  # noqa: E402
 import relations_check  # noqa: E402
+import madhhab  # noqa: E402
 import distinct_names  # noqa: E402
 from narrator_schema import (imam_generations, is_reasoned, normalize_arabic,  # noqa: E402
                              normalize_english, says_no_imam)
@@ -551,6 +552,18 @@ HEADING_CORRECTED = {
     # البراثي» — al-Kashshī's shaykh, whom al-Ṭūsī's copy heads «البرناني». His own Khoei
     # entry is headed «محمد بن الحسن البراثي».
     "n012308": "محمد بن الحسن البراثي",
+    # al-Ardabīlī heads him by his kunya, «أبو على الأشعري اسمه محمد بن عيسى بن عبد الله بن سعد»;
+    # al-Khoei by his name. The kunya alone hid the father of Aḥmad b. Muḥammad b. ʿĪsā, whose
+    # «والد أبي جعفر» entry was filed under al-Yaqṭīnī for want of a page that said who he was.
+    "n035674": "محمد بن عيسى بن عبد الله الأشعري",
+    # al-Najāshī heads him «هاشم», al-Kashshī «هشام». al-Khoei on al-Najāshī's entry: «والظاهر
+    # أن ما في الكشي من أن اسمه هشام هو الصحيح، فإن الموجود في الروايات وفي مشيخة الفقيه: هشام بن
+    # إبراهيم، وأما هاشم بن إبراهيم العباسي ... فلم نجد له ولا رواية واحدة». The chains here agree
+    # (two «هشام», no «هاشم»). The reviewed merge of 2026-12-11 left al-Najāshī's anchor heading.
+    "n001193": "هشام بن إبراهيم العباسي",
+    # Ṭūsī, al-Ardabīlī and twenty-two chains print «عبد الله بن الحسن المؤدب»; the merged
+    # page kept that heading but took its English from al-Khoei's «الحسين» entry.
+    "n024247": "عبد الله بن الحسن المؤدب",
     # Not a slip but a heading cut short: al-Kashshī's line is «في إبراهيم بن عبد الحميد
     # الصنعاني», and the extraction kept «ابراهيم بن عبد الحميد», which is also al-Asadī's
     # page. al-Khoei heads him «إبراهيم بن عبد الحميد الصنعاني».
@@ -918,6 +931,13 @@ PAREN = re.compile(r"\(([^)]*)\)")
 IMAM_STATS = Counter()
 RELAYED = Counter()
 REREAD = Counter()
+#: Grades a reviewer read and quoted from a man's own entry, where no lexicon can read them:
+#: {source key: {"grade", "quote", "by"}}. scripts/data/narrators/reread_grades_*.json.
+REREAD_GRADES = {}
+for _path in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data",
+                                           "narrators", "reread_grades_*.json"))):
+    for _item in json.load(open(_path, encoding="utf-8")):
+        REREAD_GRADES[_item["source_key"]] = _item
 # «Abu al-Hasan (AS)», «Abu Abdillah (as)»: the bracket is the blessing, not a note about which
 # man is meant, and a bracket that is a note is what keeps a row a person below. 91 Imams stood
 # among men's human teachers for it.
@@ -1514,6 +1534,14 @@ EARLY_BOOKS = {"najashi", "tusi", "fihrist", "kashshi", "duafa"}
 # The narrator pages went public on rewayaat.info around 2026-10-24; an id merged away since
 # then may sit in a link somebody kept, a search engine's index, or a chain not yet restamped.
 PAGES_PUBLIC_SINCE = "2026-10-24"
+
+
+def registry_moves():
+    """Every id the registry redirects, to the man it now resolves to."""
+    from identity import load_registry, registry_state, resolve
+    events = load_registry(os.path.join(IDENTITY, "person_ids.jsonl"))
+    state = registry_state(events)
+    return {e["id"]: resolve(state, e["id"]) for e in events if e.get("event") == "redirect"}
 
 
 def merged_away(documents, since=PAGES_PUBLIC_SINCE):
@@ -2415,6 +2443,36 @@ def document(person, source, headless):
                          # against; the entry above is only where a reader can open them.
                          "read_from": read_from_key(person, book, pages, source) or entry_key})
 
+    # The man's own entries that no verdict was tied to. Phase 1 read many grades from other
+    # men's entries that mention him (al-Baṭāʾinī's fifteen all came from khoei:35, :6770 …)
+    # and none from his own, so a page whose own al-Najāshī says «ثقة» — al-Ḥasan b. Muḥammad
+    # b. Samāʿa — or whose own Ibn al-Ghaḍāʾirī says «لعنه الله» showed no grade at all (21 of
+    # the 500 most narrated, 2026-12-11). An early notice is read by the tested lexicon
+    # (grade_evidence.passage_grade: its opening words); al-Khoei's conclusion, al-Kashshī's
+    # reports and Ibn al-Ghaḍāʾirī were read and quoted by a reviewer (REREAD_GRADES). Either
+    # is then held to its passage like every other verdict.
+    tied = {v["source_key"] for v in verdicts if v.get("source_key")}
+    for key in entry_keys:
+        book = key.split(":")[0]
+        reviewed = REREAD_GRADES.get(key)
+        if reviewed:
+            grade = reviewed["grade"]
+            REREAD["own entries graded from the reviewed re-reading"] += 1
+        elif key not in tied:
+            grade = passage_grade(text_of(source[key]), book)
+            if grade:
+                REREAD["own early notices graded by their opening words"] += 1
+        else:
+            grade = None
+        if not grade or (key, grade) in STRUCK_GRADES or any(
+                v["source_key"] == key and v["grade"] == grade for v in verdicts):
+            continue
+        verdicts.append({"grade": grade, "said": GRADE_WORDS.get(grade, (grade,))[0],
+                         "stated": True, "book": book, "book_title": BOOK_TITLE.get(book, book),
+                         "book_title_ar": BOOK_TITLE_AR.get(book),
+                         "pages": list(person["pages_of"].get(key) or []),
+                         "book_note": BOOK_NOTE.get(book), "source_key": key, "read_from": key})
+
     # One position per book, not one per profile. A book is read into several profiles — Khoei's
     # entry spans five pages and phase 1 read each — and the same verdict came back once per
     # profile, so a page showed «Tanqīḥ al-Maqāl: thiqa» three times. Where a book really does
@@ -3302,6 +3360,17 @@ def attach_served(doc, beside, by_id):
                 row["narration_ids"] = ids.get(row["person_id"]) or []
                 row["narrations"] = len(row["narration_ids"]) or narrations
                 marked += 1
+        # A man a book's entry names this same way round ‒ al-Fihrist's «روى عنه الحسين بن سعيد»
+        # under Ṣafwān ‒ is printed from the entry, not added again; but the entry's row is
+        # where the chains' count belongs. Left off it, Ṣafwān's page credited al-Ḥusayn b. Saʿīd
+        # with the five chains of his own books and not the 27 that print the pair.
+        book_field = "narrated_from" if field == "chain_from" else "narrated_to"
+        for row in doc.get(book_field) or []:
+            pid = row.get("person_id")
+            if pid and counted.get(pid) and not row.get("narration_ids"):
+                row["narration_ids"] = ids.get(pid) or []
+                row["narrations"] = len(row["narration_ids"]) or counted[pid]
+                marked += 1
         for pid, narrations in sorted(counted.items(), key=lambda s: (-s[1], s[0])):
             man = by_id.get(pid)
             if pid in already or not man:
@@ -3461,7 +3530,7 @@ def main():
     if settled:
         print(f"  {len(settled):,} rows a judge settled, where no name reaches one man")
     counts["teacher and student rows joined to another naming the same man"] = \
-        relations_join.join(documents, settled)
+        relations_join.join(documents, settled, registry_moves())
     named, pointer_pages = points_elsewhere(documents)
     counts[f"of {pointer_pages} pages that are only a pointer, the ones now naming "
            "the man the book points at"] = named
@@ -3613,6 +3682,17 @@ def main():
     # of every printed form and fifty Latin spellings.
     review_path = os.path.join(REPO, "scripts/data/narrators/narrator_alias_review.json")
     reviewed = json.load(open(review_path))["narrators"] if os.path.exists(review_path) else {}
+    # A review read on a page a reviewed merge has since retired is the merged man's, where his
+    # own page was not reviewed: al-Sābāṭī's «إسحاق هذا» is still not a name on Isḥāq b. ʿAmmār's.
+    for old, now in registry_moves().items():
+        if old in reviewed and now not in reviewed:
+            reviewed[now] = reviewed[old]
+    # The madhhab each man's own entries give him, with the words that say it (madhhab.py).
+    for doc in documents:
+        doc["madhhab"] = madhhab.read(doc.get("entries"))
+        doc["sect_flags"] = [m["sect"] for m in doc["madhhab"]]
+        if doc["madhhab"]:
+            counts["men whose entries give a madhhab, quoted"] += 1
     for doc in documents:
         doc["also_named"] = distinct_names.distinct(
             doc.get("names_ar") or [], doc.get("display_ar"), reviewed.get(doc.get("person_id")),

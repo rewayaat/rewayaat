@@ -1,0 +1,910 @@
+[
+ {
+  "key": "n000024_0",
+  "kind": "row",
+  "page": "n000024",
+  "side": "from",
+  "other": "n000020",
+  "expect": "at_most",
+  "flag_ok": false,
+  "n": 1,
+  "note": "Ghayba 32 is Aban b. Abi Ayyash"
+ },
+ {
+  "key": "n000024_0",
+  "kind": "row",
+  "page": "n000024",
+  "side": "to",
+  "other": "n000779",
+  "expect": "present",
+  "flag_ok": false
+ },
+ {
+  "key": "n000024_1",
+  "kind": "row",
+  "page": "n000024",
+  "side": "to",
+  "other": "n000085",
+  "expect": "at_most",
+  "flag_ok": false,
+  "n": 2,
+  "note": "bare al-Hasan b. Ali after Mu'alla is al-Washsha"
+ },
+ {
+  "key": "n000024_1",
+  "kind": "row",
+  "page": "n000024",
+  "side": "to",
+  "other": "n000093",
+  "expect": "present",
+  "flag_ok": false
+ },
+ {
+  "key": "n000034_0",
+  "kind": "row",
+  "page": "n000034",
+  "side": "from",
+  "other": "n034836",
+  "expect": "absent",
+  "flag_ok": false,
+  "note": "Kufan Muhammad b. Yahya, not al-Attar"
+ },
+ {
+  "key": "n000063_0",
+  "kind": "manual",
+  "page": "n000063",
+  "note": "English of Najashi 47 adds 'Kufan, reliable' not in the Arabic"
+ },
+ {
+  "key": "n000063_1",
+  "kind": "name_absent",
+  "page": "n000063",
+  "name": "إسماعيل بن أبي زياد السلمي"
+ },
+ {
+  "key": "n000085_1",
+  "kind": "row",
+  "page": "n000085",
+  "side": "to",
+  "other": "n000250",
+  "expect": "absent",
+  "flag_ok": true,
+  "note": "two links away via Ahmad b. M. b. Isa"
+ },
+ {
+  "key": "n000093_0",
+  "kind": "row",
+  "page": "n000093",
+  "side": "from",
+  "other": "n000690",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000093_0",
+  "kind": "row",
+  "page": "n000093",
+  "side": "to",
+  "other": "n000690",
+  "expect": "present",
+  "flag_ok": false
+ },
+ {
+  "key": "n000093_1",
+  "kind": "row",
+  "page": "n000093",
+  "side": "to",
+  "other": "n000702",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000093_1",
+  "kind": "row",
+  "page": "n000093",
+  "side": "from",
+  "other": "n000702",
+  "expect": "present",
+  "flag_ok": false
+ },
+ {
+  "key": "n000170_0",
+  "kind": "manual",
+  "page": "n021354",
+  "note": "Kufan Sadiq companion page carries the Qummi Ash'ari's 75 Kafi narrations"
+ },
+ {
+  "key": "n000203_1",
+  "kind": "row",
+  "page": "n000203",
+  "side": "from",
+  "other": "n066723",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000203_2",
+  "kind": "row",
+  "page": "n000203",
+  "side": "to",
+  "other": "n000518",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000203_2",
+  "kind": "row",
+  "page": "n000203",
+  "side": "to",
+  "other": "n000515",
+  "expect": "present",
+  "flag_ok": false
+ },
+ {
+  "key": "n000203_8",
+  "kind": "row",
+  "page": "n000203",
+  "side": "to",
+  "other": "n000931",
+  "expect": "present",
+  "flag_ok": false
+ },
+ {
+  "key": "n000220_0",
+  "kind": "row",
+  "page": "n000220",
+  "side": "from",
+  "other": "n000706",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000220_1",
+  "kind": "row",
+  "page": "n000220",
+  "side": "from",
+  "other": "n000515",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000220_1",
+  "kind": "row",
+  "page": "n000220",
+  "side": "to",
+  "other": "n000515",
+  "expect": "present",
+  "flag_ok": false
+ },
+ {
+  "key": "n000250_1",
+  "kind": "row",
+  "page": "n000250",
+  "side": "from",
+  "other": "n002204",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000250_1",
+  "kind": "row",
+  "page": "n000250",
+  "side": "from",
+  "other": "n015384",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000317_0",
+  "kind": "row",
+  "page": "n000317",
+  "side": "to",
+  "other": "n000220",
+  "expect": "absent",
+  "flag_ok": true
+ },
+ {
+  "key": "n000317_0",
+  "kind": "row",
+  "page": "n000317",
+  "side": "to",
+  "other": "n000887",
+  "expect": "absent",
+  "flag_ok": true
+ },
+ {
+  "key": "n000394_4",
+  "kind": "row",
+  "page": "n000394",
+  "side": "to",
+  "other": "n000723",
+  "expect": "absent",
+  "flag_ok": false,
+  "note": "«أبي علي بن راشد» is not «علي بن أبي راشد»"
+ },
+ {
+  "key": "n000395_0",
+  "kind": "row",
+  "page": "n000395",
+  "side": "from",
+  "other": "n000910",
+  "expect": "at_most",
+  "flag_ok": false,
+  "n": 15,
+  "note": "bare «الحلبي» is Ubayd Allah"
+ },
+ {
+  "key": "n000395_0",
+  "kind": "row",
+  "page": "n000395",
+  "side": "from",
+  "other": "n000637",
+  "expect": "at_least",
+  "flag_ok": false,
+  "n": 10
+ },
+ {
+  "key": "n000395_1",
+  "kind": "row",
+  "page": "n000395",
+  "side": "to",
+  "other": "n034836",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000399_2",
+  "kind": "row",
+  "page": "n000399",
+  "side": "from",
+  "other": "n001239",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000492_0",
+  "kind": "row",
+  "page": "n000492",
+  "side": "to",
+  "other": "n000974",
+  "expect": "absent",
+  "flag_ok": false,
+  "note": "the Fihrist's Muhammad b. al-Hasan here is Ibn al-Walid"
+ },
+ {
+  "key": "n000515_0",
+  "kind": "page_count_zero",
+  "page": "n037609"
+ },
+ {
+  "key": "n000542_0",
+  "kind": "sect",
+  "page": "n000542",
+  "contains": "waqifi"
+ },
+ {
+  "key": "n000542_2",
+  "kind": "row",
+  "page": "n000542",
+  "side": "from",
+  "other": "n000671",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000549_6",
+  "kind": "row",
+  "page": "n000549",
+  "side": "to",
+  "other": "n067140",
+  "expect": "at_least",
+  "flag_ok": false,
+  "n": 20
+ },
+ {
+  "key": "n000582_1",
+  "kind": "row",
+  "page": "n000582",
+  "side": "to",
+  "other": "n000706",
+  "expect": "absent",
+  "flag_ok": true
+ },
+ {
+  "key": "n000583_0",
+  "kind": "row",
+  "page": "n000583",
+  "side": "from",
+  "other": "n000671",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000606_2",
+  "kind": "row",
+  "page": "n000606",
+  "side": "to",
+  "other": "n000922",
+  "expect": "absent",
+  "flag_ok": false,
+  "note": "Muhammad b. Isa al-Ash'ari, Ahmad's father"
+ },
+ {
+  "key": "n000706_0",
+  "kind": "row",
+  "page": "n000706",
+  "side": "from",
+  "other": "n000582",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000706_1",
+  "kind": "row",
+  "page": "n000706",
+  "side": "from",
+  "other": "n000333",
+  "expect": "absent",
+  "flag_ok": false,
+  "note": "the chains name Ja'far b. Salama"
+ },
+ {
+  "key": "n000710_3",
+  "kind": "same_man",
+  "pages": [
+   "n029755",
+   "n024247"
+  ]
+ },
+ {
+  "key": "n000744_0",
+  "kind": "row",
+  "page": "n000744",
+  "side": "from",
+  "other": "n034836",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000744_0",
+  "kind": "row",
+  "page": "n000744",
+  "side": "to",
+  "other": "n034836",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000844_0",
+  "kind": "sect",
+  "page": "n000844",
+  "contains": "waqifi"
+ },
+ {
+  "key": "n000866_0",
+  "kind": "row",
+  "page": "n000866",
+  "side": "to",
+  "other": "n000919",
+  "expect": "absent",
+  "flag_ok": false,
+  "note": "Kulayni's Muhammad b. Isma'il is al-Bunduqi"
+ },
+ {
+  "key": "n000866_1",
+  "kind": "row",
+  "page": "n000866",
+  "side": "to",
+  "other": "n041110",
+  "expect": "present",
+  "flag_ok": false
+ },
+ {
+  "key": "n000866_2",
+  "kind": "row",
+  "page": "n000866",
+  "side": "to",
+  "other": "n034836",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000907_0",
+  "kind": "row",
+  "page": "n000907",
+  "side": "to",
+  "other": "n000699",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000907_0",
+  "kind": "row",
+  "page": "n000907",
+  "side": "to",
+  "other": "n010709",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000912_0",
+  "kind": "entry_absent",
+  "page": "n000912",
+  "entries": [
+   "khoei:31951",
+   "khoei:31955",
+   "khoei:31956"
+  ],
+  "note": "Khoei: «فاحتمال الاتحاد ... ساقط»"
+ },
+ {
+  "key": "n000912_3",
+  "kind": "row",
+  "page": "n000912",
+  "side": "from",
+  "other": "n000220",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000912_3",
+  "kind": "row",
+  "page": "n000912",
+  "side": "to",
+  "other": "n000220",
+  "expect": "present",
+  "flag_ok": false
+ },
+ {
+  "key": "n000919_0",
+  "kind": "row",
+  "page": "n000919",
+  "side": "from",
+  "other": "n000866",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000919_1",
+  "kind": "same_man",
+  "pages": [
+   "n028836",
+   "n067127"
+  ]
+ },
+ {
+  "key": "n000919_1",
+  "kind": "same_man",
+  "pages": [
+   "n000745",
+   "n038330"
+  ]
+ },
+ {
+  "key": "n000922_0",
+  "kind": "entry_absent",
+  "page": "n000922",
+  "entries": [
+   "khoei:37386"
+  ],
+  "note": "«والد أبي جعفر» is al-Ash'ari's father"
+ },
+ {
+  "key": "n000922_1",
+  "kind": "row",
+  "page": "n000922",
+  "side": "from",
+  "other": "n000367",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000922_1",
+  "kind": "row",
+  "page": "n000922",
+  "side": "from",
+  "other": "n001180",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000922_1",
+  "kind": "row",
+  "page": "n000922",
+  "side": "from",
+  "other": "n000610",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000922_1",
+  "kind": "row",
+  "page": "n000922",
+  "side": "from",
+  "other": "n000491",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000922_2",
+  "kind": "same_man",
+  "pages": [
+   "n030345",
+   "n000922"
+  ]
+ },
+ {
+  "key": "n000923_1",
+  "kind": "row",
+  "page": "n000923",
+  "side": "to",
+  "other": "n001045",
+  "expect": "at_most",
+  "flag_ok": false,
+  "n": 5,
+  "note": "bare Muhammad b. Ja'far in Kamil is al-Razzaz"
+ },
+ {
+  "key": "n000924_0",
+  "kind": "manual",
+  "page": "n000924",
+  "note": "Najashi «ضعيفا في الحديث» is quoted, shown as unsupported"
+ },
+ {
+  "key": "n000924_2",
+  "kind": "row",
+  "page": "n000924",
+  "side": "to",
+  "other": "n000205",
+  "expect": "present",
+  "flag_ok": false
+ },
+ {
+  "key": "n000924_2",
+  "kind": "unidentified_absent",
+  "page": "n000924",
+  "names": [
+   "أحمد ابنه"
+  ]
+ },
+ {
+  "key": "n000966_0",
+  "kind": "row",
+  "page": "n000966",
+  "side": "from",
+  "other": "n000209",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000966_0",
+  "kind": "row",
+  "page": "n000966",
+  "side": "from",
+  "other": "n000216",
+  "expect": "present",
+  "flag_ok": false
+ },
+ {
+  "key": "n000966_1",
+  "kind": "row",
+  "page": "n000966",
+  "side": "to",
+  "other": "n001098",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000966_1",
+  "kind": "row",
+  "page": "n000966",
+  "side": "from",
+  "other": "n001098",
+  "expect": "present",
+  "flag_ok": false
+ },
+ {
+  "key": "n000974_0",
+  "kind": "row",
+  "page": "n000974",
+  "side": "to",
+  "other": "n001075",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000974_0",
+  "kind": "row",
+  "page": "n000974",
+  "side": "to",
+  "other": "n031678",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n000974_0",
+  "kind": "unidentified_absent",
+  "page": "n000974",
+  "names": [
+   "النجاشي"
+  ]
+ },
+ {
+  "key": "n001068_0",
+  "kind": "row",
+  "page": "n001068",
+  "side": "from",
+  "other": "n000919",
+  "expect": "absent",
+  "flag_ok": true
+ },
+ {
+  "key": "n001068_0",
+  "kind": "row",
+  "page": "n001068",
+  "side": "from",
+  "other": "n000515",
+  "expect": "absent",
+  "flag_ok": true
+ },
+ {
+  "key": "n001068_0",
+  "kind": "row",
+  "page": "n001068",
+  "side": "from",
+  "other": "n000085",
+  "expect": "absent",
+  "flag_ok": true
+ },
+ {
+  "key": "n001068_1",
+  "kind": "row",
+  "page": "n001068",
+  "side": "from",
+  "other": "n000034",
+  "expect": "absent",
+  "flag_ok": true
+ },
+ {
+  "key": "n001142_0",
+  "kind": "manual",
+  "page": "n001142",
+  "note": "Najashi says «مضطرب الحديث والمذهب», shown as ḍaʿīf"
+ },
+ {
+  "key": "n001232_2",
+  "kind": "row",
+  "page": "n001232",
+  "side": "to",
+  "other": "n000034",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n001232_2",
+  "kind": "row",
+  "page": "n001232",
+  "side": "to",
+  "other": "n000974",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n001232_2",
+  "kind": "row",
+  "page": "n001232",
+  "side": "to",
+  "other": "n000597",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n001405_1",
+  "kind": "row",
+  "page": "n001405",
+  "side": "to",
+  "other": "n000966",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n001697_0",
+  "kind": "row",
+  "page": "n001697",
+  "side": "to",
+  "other": "n000250",
+  "expect": "present",
+  "flag_ok": false
+ },
+ {
+  "key": "n001697_0",
+  "kind": "unidentified_absent",
+  "page": "n001697",
+  "names": [
+   "أبي علي الأشعري"
+  ]
+ },
+ {
+  "key": "n015164_0",
+  "kind": "sect",
+  "page": "n015164",
+  "contains": "waqifi"
+ },
+ {
+  "key": "n029388_0",
+  "kind": "one_row",
+  "page": "n029388",
+  "side": "from",
+  "other": "n000063",
+  "note": "al-Sakūnī listed twice, once under a retired id (n036590)"
+ },
+ {
+  "key": "n029388_0",
+  "kind": "row",
+  "page": "n029388",
+  "side": "from",
+  "other": "n000063",
+  "expect": "present",
+  "flag_ok": false
+ },
+ {
+  "key": "n034836_0",
+  "kind": "row",
+  "page": "n034836",
+  "side": "from",
+  "other": "n000574",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n034836_1",
+  "kind": "row",
+  "page": "n034836",
+  "side": "from",
+  "other": "n000395",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n034836_1",
+  "kind": "row",
+  "page": "n034836",
+  "side": "to",
+  "other": "n000690",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n034836_2",
+  "kind": "row",
+  "page": "n034836",
+  "side": "from",
+  "other": "n000859",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n034836_2",
+  "kind": "row",
+  "page": "n034836",
+  "side": "to",
+  "other": "n000744",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n034836_2",
+  "kind": "row",
+  "page": "n034836",
+  "side": "to",
+  "other": "n000034",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n034836_3",
+  "kind": "row",
+  "page": "n034836",
+  "side": "to",
+  "other": "n000583",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n041110_0",
+  "kind": "same_man",
+  "pages": [
+   "n038633",
+   "n041110"
+  ]
+ },
+ {
+  "key": "n041110_0",
+  "kind": "same_man",
+  "pages": [
+   "n038636",
+   "n041110"
+  ]
+ },
+ {
+  "key": "n041110_0",
+  "kind": "distinct",
+  "pages": [
+   "n038635",
+   "n041110"
+  ]
+ },
+ {
+  "key": "n041110_1",
+  "kind": "row",
+  "page": "n041110",
+  "side": "from",
+  "other": "n000317",
+  "expect": "absent",
+  "flag_ok": false
+ },
+ {
+  "key": "n041110_3",
+  "kind": "row",
+  "page": "n041110",
+  "side": "to",
+  "other": "n001052",
+  "expect": "present",
+  "flag_ok": false,
+  "note": "al-Kulayni, the compiler"
+ },
+ {
+  "key": "n067151_0",
+  "kind": "same_man",
+  "pages": [
+   "n000183",
+   "n067151"
+  ]
+ },
+ {
+  "key": "n067151_0",
+  "kind": "same_man",
+  "pages": [
+   "n066134",
+   "n067151"
+  ]
+ },
+ {
+  "key": "n067151_1",
+  "kind": "manual",
+  "page": "n067151",
+  "note": "Abu Basir unidentified; link by chain"
+ },
+ {
+  "key": "n067151_2",
+  "kind": "unidentified_absent",
+  "page": "n067151",
+  "names": [
+   "الشيخ أبو عبد الله المفيد",
+   "علي بن عيسى الأربلي"
+  ]
+ },
+ {
+  "key": "n001697_x1",
+  "kind": "same_man",
+  "pages": [
+   "n029533",
+   "n001697"
+  ]
+ },
+ {
+  "key": "n000250_x1",
+  "kind": "heading_not",
+  "page": "n035674",
+  "heading": "أبو على الأشعري"
+ },
+ {
+  "key": "n000250_x1",
+  "kind": "same_man",
+  "pages": [
+   "n013158",
+   "n035674"
+  ],
+  "probable": true
+ }
+]
