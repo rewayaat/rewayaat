@@ -15,8 +15,8 @@
   var other = form.querySelector('[data-other]'), otherInput = form.querySelector('[data-other-input]');
   var go = form.querySelector('[data-go]'), msg = form.querySelector('[data-msg]');
   var seg = [].slice.call(form.querySelectorAll('[data-interval]'));
-  var SETS = { month: [5, 10, 25, 50, 'other'], once: [25, 50, 100, 250, 'other'] };
-  var DEFAULT = { month: 10, once: 50 };
+  var SETS = { month: [10, 25, 50, 'other'], once: [25, 50, 100, 250, 'other'] };
+  var DEFAULT = { month: 25, once: 50 };
   var mode = 'month', amount = DEFAULT.month;
 
   function text(name) { return form.getAttribute('data-label-' + name) || ''; }
@@ -32,6 +32,8 @@
   function draw() {
     seg.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-interval') === mode)); });
     box.textContent = '';
+    // The CSS lays the buttons out by how many there are: monthly has four, one-time five.
+    box.setAttribute('data-count', String(SETS[mode].length));
     SETS[mode].forEach(function (a) {
       var b = document.createElement('button');
       b.type = 'button';

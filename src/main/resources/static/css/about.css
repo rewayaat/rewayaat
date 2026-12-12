@@ -93,6 +93,7 @@
 .give__seg button{border:0;background:transparent;color:#c9d4e4;min-height:44px;font:600 .9rem var(--ui);letter-spacing:.04em;cursor:pointer}
 .give__seg button[aria-pressed="true"]{background:linear-gradient(180deg,#e9c46a,#c8a23d);color:#1a1405}
 .give__amts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.give__amts[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
 .give__amts button{min-height:46px;border:1px solid rgba(232,198,120,.3);background:rgba(255,255,255,.03);color:#f3e5b8;font:700 1.02rem var(--display);font-variant-numeric:lining-nums tabular-nums;cursor:pointer}
 .give__amts button:hover{border-color:rgba(232,198,120,.7)}
 .give__amts button[aria-pressed="true"]{border-color:#e9c46a;background:rgba(233,196,106,.14);color:#fff;box-shadow:inset 0 0 0 1px #e9c46a,0 0 18px rgba(233,196,106,.2)}
@@ -132,6 +133,7 @@
 @media (max-width:760px){
   .give-band__inner{grid-template-columns:minmax(0,1fr);gap:32px;padding:40px 16px 48px}
   .give__amts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .give__amts[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
   .about-us__inner{padding:36px 16px 44px}
 }
 
