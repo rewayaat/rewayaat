@@ -16,7 +16,9 @@ The field is emptied, so the page shows the translation alone instead of a promi
 **Invisible characters.** 3,779 narrations carry zero-width joiners, directional marks or
 bidi embedding controls — «بقاء‌ه» inside a word, and in al-Tawḥīd's English whole runs
 of them left by the extraction. They are invisible on the page but they sit inside words,
-where they defeat any literal match.
+where they defeat any literal match. Most are dropped; about 600 that stand where a space
+belongs («حَدَّثَني‏أَبي», «م‏ح‏م‏د») become that space (2026-12-12 — dropping them all, as
+first written, would have glued those word pairs into one).
 
 **Misplaced shadda.** Ghurar al-Ḥikam and Mīzān al-Ḥikma write the salutation «الّسَلامُ»,
 with the doubling mark on the article's lām instead of the sīn, 14,447 times. The rule is
@@ -29,6 +31,10 @@ is not a guess; «شىء», where the alif maqṣūra is medial, is the one exce
 
 **Tabs and non-breaking spaces.** A tab separates the list markers Word left in 783
 translations; three narrations use U+00A0 to separate words. Both become an ordinary space.
+
+Search's working copies of the text (semantic_matn_source and two others) take the same
+repairs as the field they copy: the matn copy is searched at four times the narration's
+weight, and left damaged it would keep the old misses.
 
 Chain links are stored as offsets into the segmenter's chain, not into the whole narration,
 so this remaps every one of them: it recovers where the chain starts, shifts each span by
@@ -63,6 +69,30 @@ SUN = "تثدذرزسشصضطظن"
 # Zero-width joiners, the directional marks, the bidi embedding controls and the BOM. All of
 # them render as nothing and all of them break a literal match.
 INVISIBLE = re.compile("[​-‏‪-‮⁠﻿]")
+# Most of the marks sit inside a word — before a hamza («شي‏ء»), after one with an ending
+# («جاء‌ه», «قراء‌ة»), or after a one-letter prefix («فَ‏آتاهم») — and are simply dropped. But in
+# al-ʿUyūn, al-Kāfī and others about 600 of them stand where a space belongs: «حَدَّثَني‏أَبي»,
+# «بْنِ‏الأَشْعَرِيِّ», «عليه‌السلام», and the Imam's name written letter by letter, «م‏ح‏م‏د».
+# Dropping those glues two words into one that nothing matches, so between two whole words the
+# mark becomes the space it stood for.
+HARAKAT = "\u064b-\u0652\u0670"
+PREFIX = set("فبولكتسيأن")
+
+
+def invisible_instead(match):
+    text, at, end = match.string, match.start(), match.end()
+    right = text[end:end + 1]
+    left_word = re.search(f"[\u0621-\u064a{HARAKAT}]*$", text[:at]).group()
+    if not left_word or not re.match("[\u0621-\u064a]", right):
+        return ""                          # beside a space, a mark, or a vowel sign
+    base = re.sub(f"[{HARAKAT}]", "", left_word)
+    if right == "\u0621" or base.endswith(("\u0621", "\u0626", "\u0624")):
+        return ""                          # the hamza and its word
+    if len(base) == 1 and base in PREFIX:
+        return ""                          # a prefix written apart from its word
+    return " "
+
+
 NBSP = re.compile(" ")
 TAB = re.compile("\t")
 # The doubling mark one letter early, on the article's lām. Aimed at «الّسَلام» by the «لا»
@@ -72,10 +102,14 @@ ARTICLE_SHADDA = re.compile(f"(?<![{LETTER}])([وفبكل]?ال)"
 # A tāʾ marbūṭa or alif maqṣūra with a word glued to it. Both are word-final — except the
 # alif maqṣūra of «شىء», which is why a hamza never counts as the start of the next word.
 GLUED_TA = re.compile(f"(ة[ً-ٕ]*)(?=[{LETTER}])")
-GLUED_YA = re.compile(f"(ى[ً-ٕ]*)(?=[آ-ي])")
+# Nor before ة: «مىة» and «بالسيىة» are the old spellings of «مئة» and «السيئة», a hamza seated
+# on the yāʾ mid-word. And what follows must be two letters at least, or it is a stray letter
+# («الْوَغَىي،» in Nahj al-Balāgha, mended by name instead), not a word — save «وَ», which some
+# editions write apart («الْيُسْرَىوَ قَدْ»).
+GLUED_YA = re.compile(f"(ى[ً-ٕ]*)(?=(?!ة)[آ-ي][ً-ٕ]*[آ-ي]|و[ً-ٕ]*(?![آ-ي]))")
 
 RULES = (
-    ("invisible", INVISIBLE, "", ("arabic", "english")),
+    ("invisible", INVISIBLE, invisible_instead, ("arabic", "english")),
     ("nbsp", NBSP, " ", ("arabic", "english")),
     ("tab", TAB, " ", ("arabic", "english")),
     ("shadda", ARTICLE_SHADDA, r"\1\2ّ", ("arabic",)),
@@ -83,6 +117,15 @@ RULES = (
     ("glue", GLUED_YA, r"\1 ", ("arabic",)),
 )
 CLASSES = ("lost", "placeholder", "invisible", "nbsp", "tab", "shadda", "glue")
+
+# Search's working copies of the text. semantic_matn_source is the matn alone and is searched
+# at four times the weight of the narration, so a word the repair mends in `arabic` would still
+# be found — or missed — as it was if the copy kept the damage. They carry no chain spans, so
+# they take the same rules as the field they copy and nothing has to shift.
+COPIES = {"semantic_matn_source": "arabic",
+          "semantic_significant_terms_source": "arabic",
+          "semantic_english_hint_source": "english"}
+PLACEHOLDER = re.compile(r"^\s*(to be added|arabicnotfound)\s*$", re.I)
 
 
 def ask(path, body=None, method=None):
@@ -133,6 +176,11 @@ def edits_for(text, field, per_case, only):
         if not found and case["new"] and occurrences(text, case["new"]):
             case["done"] = True           # already mended; a re-run must not undo or refuse
             continue
+        if not found:
+            # Neither the damage nor its mending is there: the text was replaced since the
+            # audit. Nothing to do; it is reported as unmatched, and the narration's other
+            # repairs still go ahead.
+            continue
         if len(found) != 1:
             raise Refused(f"{case['old']!r} occurs {len(found)} times, expected once")
         # The manifest names the whole word, so that a reader can see what was decided and
@@ -148,7 +196,7 @@ def edits_for(text, field, per_case, only):
         if field not in fields or name not in only:
             continue
         for match in rule.finditer(text):
-            edits.append((match.start(), match.end(), match.expand(instead), name))
+            edits.append((match.start(), match.end(), (instead(match) if callable(instead) else match.expand(instead)), name))
     edits.sort()
     for before, after in zip(edits, edits[1:]):
         if before[1] > after[0]:
@@ -209,6 +257,27 @@ def chain_start(text, links):
     return min(candidates, key=abs) if candidates else None
 
 
+def copy_edits(text, parent, per_case, only):
+    """The changes a search copy wants: its parent field's rules, and a named lost character
+    wherever the damaged word sits exactly once in the copy. Never refuses: a copy that cannot
+    be mended cleanly is left as it was, and the narration itself is still repaired."""
+    edits = []
+    if "lost" in only:
+        for case in per_case:
+            if case.get("skip") or case.get("blank") or case["field"] != parent:
+                continue
+            found = occurrences(text, case["old"])
+            if len(found) == 1:
+                edits.append((found[0], found[0] + len(case["old"]), case["new"], "lost"))
+    for name, rule, instead, fields in RULES:
+        if parent in fields and name in only:
+            edits += [(m.start(), m.end(), (instead(m) if callable(instead) else m.expand(instead)), name) for m in rule.finditer(text)]
+    edits.sort()
+    if any(a[1] > b[0] for a, b in zip(edits, edits[1:])):
+        return []
+    return edits
+
+
 def repair(doc, per_case, only):
     """One narration: the new text, the new spans, and what changed. Refuses, or returns."""
     new = {}
@@ -255,6 +324,18 @@ def repair(doc, per_case, only):
                                   f"{link['t']!r} onto {covered!r}")
                 spans.append({**link, "s": low, "e": high, "t": covered})
             new[array] = spans
+    for copy, parent in COPIES.items():
+        text = doc.get(copy) or ""
+        if not text:
+            continue
+        if new.get(parent) == "" and "placeholder" in only and PLACEHOLDER.match(text):
+            new[copy] = ""
+            counts["copies mended"] += 1
+            continue
+        edits = copy_edits(text, parent, per_case, only)
+        if edits:
+            new[copy] = apply_edits(text, edits)
+            counts["copies mended"] += 1
     return new, counts
 
 
@@ -290,7 +371,7 @@ def main():
         verify()
         return
 
-    source = ["arabic", "english", "book"] + list(LINK_FIELDS)
+    source = ["arabic", "english", "book"] + list(LINK_FIELDS) + list(COPIES)
     counts = Counter()
     touched = refused = 0
     spans_moved = 0
@@ -323,7 +404,7 @@ def main():
     already = sum(1 for c in sum(per_doc.values(), []) if c.get("done"))
     print(f"\n  {touched:,} narrations {'repaired' if args.live else 'to repair'}, "
           f"{refused} refused, {spans_moved:,} chain spans remapped")
-    for name in CLASSES:
+    for name in CLASSES + ("copies mended",):
         if counts[name]:
             print(f"      {counts[name]:7,}  {name}")
     if already:
@@ -356,12 +437,18 @@ def verify():
     aligned = Counter()
     adrift = []
     seen = 0
-    for doc_id, doc in narrations(["arabic", "english"] + list(LINK_FIELDS)):
+    for doc_id, doc in narrations(["arabic", "english"] + list(LINK_FIELDS) + list(COPIES)):
         seen += 1
+        for copy, parent in COPIES.items():
+            text = doc.get(copy) or ""
+            if "�" in text or INVISIBLE.search(text) or NBSP.search(text) or TAB.search(text) \
+                    or (parent == "arabic" and (ARTICLE_SHADDA.search(text) or GLUED_TA.search(text)
+                                                or GLUED_YA.search(text))):
+                damaged[f"{copy} (search copy)"] += 1
         both = (doc.get("arabic") or "") + "\n" + (doc.get("english") or "")
         if "�" in both:
             damaged["lost characters"] += 1
-        if re.search(r"^\s*(to be added|arabicnotfound)\s*$", doc.get("arabic") or "", re.I):
+        if PLACEHOLDER.match(doc.get("arabic") or ""):
             damaged["placeholders"] += 1
         if INVISIBLE.search(both):
             damaged["invisible characters"] += 1

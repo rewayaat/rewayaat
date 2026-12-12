@@ -722,6 +722,13 @@
    "old": "Allٍah",
    "new": "Allah",
    "why": "an Arabic kasra inside a Latin word"
+  },
+  {
+   "id": "Nahj-al-Balagha-Radi:162",
+   "field": "arabic",
+   "old": "الْوَغَىي،",
+   "new": "الْوَغَى،",
+   "why": "a stray yāʾ after «الوغى»; the sermon reads «لو حمس الوغى، واستحر الموت»"
   }
  ],
  "blank_field": [
