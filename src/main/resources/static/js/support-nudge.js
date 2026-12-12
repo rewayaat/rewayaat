@@ -1,7 +1,9 @@
 /*
- * The three quiet reminders that the library takes support, all leading to /about#support:
+ * The four quiet reminders that the library takes support, all leading to /about#support:
  *
  *   - a bold "Support the library" under Contact in the footer of every page;
+ *   - a line after the 5th narration of a chapter or narrator list, until the reader closes
+ *     it, then not for 30 days; a chapter that shows it does not also get the note below;
  *   - a note at the end of a chapter, at most once every 14 days;
  *   - a note after the reader copies a narration or its link, at most once every 30 days.
  *
@@ -23,6 +25,7 @@
 
   var DAY = 864e5, now = Date.now();
   var GIVEN = 'rw.support.given', CHAPTER = 'rw.support.chapter', COPY = 'rw.support.copy';
+  var LIST = 'rw.support.list';
   var prefix = window.I18N_LOCALE === 'ar' ? '/ar' : '';
   var path = location.pathname.replace(/^\/ar(?=\/|$)/, '') || '/';
   var ASK = prefix + '/about#support';
@@ -60,6 +63,53 @@
     var contact = columns[columns.length - 1];
     if (!contact || contact.querySelector('.support-footer__link')) { return; }
     contact.appendChild(askLink('support-footer__link', t('support.footer.link', 'Support the library')));
+  }
+
+  /*
+   * A line between the 5th and 6th narrations of a chapter or a narrator's list, for a reader
+   * who has read that far. Not in search results: a reader there is looking for one narration,
+   * and the results are redrawn under it. The chapter filter can hide cards at any time, so
+   * the line follows the 5th card the reader can see, and goes when fewer than 6 are left.
+   * Returns whether the line was placed, so the chapter note is not added on the same page.
+   */
+  function listLine() {
+    if (!/^\/(books|narrator)\//.test(path) || daysSince(LIST) < 30) { return false; }
+    var entries = document.querySelectorAll('.hadith-entry');
+    if (entries.length < 6) { return false; }
+    var line = el('aside', 'support-line');
+    line.setAttribute('aria-label', t('support.footer.link', 'Support the library'));
+    // Two wordings; CSS shows the short one on a phone so the line stays within two lines.
+    var text = el('p', 'support-line__text');
+    text.appendChild(el('span', 'support-line__long', t('support.list.text', 'Readers like you have helped bring the light of the Ahlul Bayt (a.s.) to thousands of people.') + ' '));
+    text.appendChild(el('span', 'support-line__short', t('support.list.short', 'Readers like you brought this light to thousands.') + ' '));
+    text.appendChild(askLink('support-line__link', t('support.list.link', 'Help it reach further')));
+    text.appendChild(document.createTextNode('.'));
+    var close = el('button', 'support-line__close', '×');
+    close.type = 'button';
+    close.setAttribute('aria-label', t('js.close', 'Close'));
+    line.appendChild(text);
+    line.appendChild(close);
+
+    function place() {
+      var shown = [];
+      for (var i = 0; i < entries.length; i++) {
+        if (!entries[i].hidden && entries[i].offsetParent !== null) { shown.push(entries[i]); }
+      }
+      if (shown.length < 6) { line.remove(); return; }
+      if (line.previousElementSibling !== shown[4]) { shown[4].after(line); }
+    }
+    place();
+    if (!line.isConnected) { return false; }
+    var watch = 'MutationObserver' in window ? new MutationObserver(place) : null;
+    if (watch) {
+      for (var j = 0; j < entries.length; j++) { watch.observe(entries[j], { attributes: true, attributeFilter: ['hidden', 'style', 'class'] }); }
+    }
+    close.addEventListener('click', function () {
+      remember(LIST);
+      if (watch) { watch.disconnect(); }
+      line.remove();
+    });
+    return true;
   }
 
   /* Counted as shown only once it is actually on screen, so a reader who never scrolls to
@@ -136,6 +186,6 @@
     });
   }
 
-  function start() { footerLine(); chapterNote(); }
+  function start() { footerLine(); if (!listLine()) { chapterNote(); } }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', start); } else { start(); }
 })();
