@@ -855,6 +855,66 @@ def english_leads(resolved, english, es_host, index):
     return out
 
 
+# How the translations name an Imam when they name him in the report rather than the chain.
+IMAM_TITLE = re.compile(
+    r"(?:\bImam\s+)?\b(?:abu\s+[‘'’`]?\s?Abd\s?(?:al)?[-\s]?Allah|abu\s+[‘'’`]?Abdallah"
+    r"|abu\s+Ja\s?[‘'’`]?\s?far(?:\s+al[-\s]Thani)?"
+    r"|abu\s+al[-\s]Hassa?n(?:\s+al[-\s](?:Awwal|Thani|Rida|Madi))?|abu\s+Ibrahim"
+    r"|abu\s+Muhammad|al[-\s]Sadiq|al[-\s]Baqir|al[-\s]Rida"
+    r"|Amir\s+al[-\s]Mu[’'‘]?minin|the\s+Messenger\s+of\s+Allah|the\s+Holy\s+Prophet)", re.I)
+#: How far into the report the Imam it is reported from is still the one named first.
+REPORT_OPENING = 250
+
+
+def imams_in_report(english_chains, es_host, index, slug_of, counts):
+    """English links for the Imam a translation drops from the chain and names in the report.
+
+    «عن سماعة قال: سألت أبا جعفر (عليه السلام)» comes out «from Sama'ah who has said the
+    following: "I once asked abu Ja'far (a.s.)…"», and the Imam who closes the Arabic chain has
+    no English name in the chain to take his link: 4,997 of the 7,433 Arabic links al-Kāfī's
+    English lacked (2026-12-12). The first Imam's title in the report's opening is linked to
+    him, where it is the same title as the Arabic's — «أبي جعفر» and "abu Ja'far" — read by
+    the same skeleton test as every name here. The links are added to what the narration
+    holds; nothing it holds is changed."""
+    import urllib.request
+    updates = []
+    ids = list(english_chains)
+    for at in range(0, len(ids), 1000):
+        request = urllib.request.Request(
+            f"{es_host}/{index}/_mget?_source_includes=english,chain_links,chain_links_en",
+            json.dumps({"ids": ids[at:at + 1000]}).encode(), {"content-type": "application/json"})
+        for doc in json.load(urllib.request.urlopen(request))["docs"]:
+            source = doc.get("_source") or {}
+            english = source.get("english") or ""
+            arabic = sorted((link for link in source.get("chain_links") or [] if link.get("p")),
+                            key=lambda link: link["s"])
+            if not doc.get("found") or not english or not arabic:
+                continue
+            last = arabic[-1]
+            held = source.get("chain_links_en") or []
+            if not last["p"].startswith("i") or any(link.get("p") == last["p"] for link in held):
+                continue
+            chain = english_chains[doc["_id"]]
+            start = english.find(chain)
+            if start < 0:
+                counts["Imam in the report: chain not found in the text"] += 1
+                continue
+            start += len(chain)
+            title = IMAM_TITLE.search(english, start, start + REPORT_OPENING)
+            if not title:
+                continue
+            words = re.sub(r"(?i)^Imam\s+", "", title.group(0))
+            if not same_man(skeleton_en(words), skeleton_ar(last.get("t") or ""), 0.7):
+                counts["Imam in the report: another title than the Arabic's"] += 1
+                continue
+            begin = title.start() + (len(title.group(0)) - len(words))
+            link = {"s": begin, "e": title.end(), "t": english[begin:title.end()],
+                    "p": last["p"], "g": slug_of.get(last["p"], "")}
+            updates.append({"_id": doc["_id"], "chain_links_en": held + [link]})
+            counts["Imam in the report: linked"] += 1
+    return updates
+
+
 def keep_unlinked_only(updates, es_host, index, counts):
     """The updates for narrations the index holds no English link for, each cut to the men
     its Arabic links name now."""
@@ -897,6 +957,9 @@ def main():
                              "to men the index's Arabic links still name: the index's chains "
                              "have moved since resolved.jsonl (chain_tamyiz --live), and a "
                              "full rewrite from it would undo those moves in English")
+    parser.add_argument("--imams-in-report", action="store_true",
+                        help="only add a link to the Imam a translation names in the report "
+                             "after dropping him from the chain; reads the index's chains")
     parser.add_argument("--dump", help="write every link placed to this file, so that a "
                                        "change to the alignment can be diffed against a run "
                                        "made before it")
@@ -911,6 +974,20 @@ def main():
             row = json.loads(line)
             if row.get("chain_en"):
                 english[row["id"]] = row["chain_en"]
+
+    if args.imams_in_report:
+        counts = Counter()
+        updates = imams_in_report(english, args.es_host, args.index, slug_of, counts)
+        for label, count in counts.most_common():
+            print(f"  {count:7,}  {label}")
+        if args.dump:
+            with open(args.dump, "w") as handle:
+                for update in updates:
+                    handle.write(json.dumps({"id": update["_id"], **update["chain_links_en"][-1]},
+                                            ensure_ascii=False) + "\n")
+        if args.live:
+            write_links(updates, args.es_host, args.index)
+        return
 
     # Where the display segmenter found no chain in the English, the names are still there,
     # in the translation's own words before the report begins: al-Ṣadūq's Faqīh drops its
@@ -978,15 +1055,19 @@ def main():
     if args.dry_run or not args.live:
         return
 
+    write_links(updates, args.es_host, args.index)
+
+
+def write_links(updates, es_host, index):
     from elasticsearch import Elasticsearch, helpers
-    es = Elasticsearch(args.es_host, request_timeout=120)
+    es = Elasticsearch(es_host, request_timeout=120)
     loaded, failed = helpers.bulk(
-        es, ({"_op_type": "update", "_index": args.index, "_id": u["_id"],
+        es, ({"_op_type": "update", "_index": index, "_id": u["_id"],
               "doc": {"chain_links_en": [{k: link[k] for k in SHIPPED}
                                          for link in u["chain_links_en"]]}} for u in updates),
         chunk_size=500, raise_on_error=False)
-    es.indices.refresh(index=args.index)
-    print(f"\nwrote chain_links_en on {loaded:,} narrations in {args.index}"
+    es.indices.refresh(index=index)
+    print(f"\nwrote chain_links_en on {loaded:,} narrations in {index}"
           + (f"; {len(failed)} failed" if failed else ""))
 
 
