@@ -312,3 +312,11 @@ def test_a_bare_abu_basir_in_khoeis_lists_is_yahya():
     own = {"person_id": "n015052", "chain_from": [{"name_ar": "أبو بصير", "books_ar": khoei}]}
     rc.khoei_abu_basir(own, {"n015052": yahya})
     assert not own["chain_from"][0].get("person_id")
+
+
+def test_the_extractions_hedges_are_not_names():
+    for note in ("al-Shaykh al-Tusi (implied context)", "Abdullah (likely ibn Abbas or similar)",
+                 "His brother", "Father"):
+        assert rc.not_a_name({"name": note}), note
+    for name in ("His son Muhammad", "Kulayb ibn Muawiya", "His father (Sa'id)"):
+        assert not rc.not_a_name({"name": name}), name

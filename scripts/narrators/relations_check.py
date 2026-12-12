@@ -534,6 +534,12 @@ _SENTENCE = re.compile(r"(يبلغ|عددهم|زهاء|كثيرة|جماعة م�
 _UNNAMED = re.compile(r"^(an?|one|some) (man|woman|person|men|shaykh)\b|^someone\b", re.I)
 
 
+_HEDGED = re.compile(r"\([^)]*\b(?:implied|context|likely|probably|possibly|perhaps|presumably"
+                     r"|i\.e\.|unclear|unnamed|apparently|mentioned|referring|refers)\b[^)]*\)", re.I)
+_BARE_RELATIVE = re.compile(r"^(?:(?:his|her|their|the)\s+)?(?:father|son|brother|uncle|grandfather"
+                            r"|sons|brothers)$", re.I)
+
+
 def not_a_name(row):
     """A model's description of who narrated ("Some of the companions", "Weak narrators",
     "General and Specialized groups") or a sentence about a count of shaykhs."""
@@ -543,6 +549,10 @@ def not_a_name(row):
     if _UNNAMED.search(name) or normalize_arabic(row.get("name_ar") or "").strip() in ("رجل", "عن رجل"):
         return True
     if not re.search(r"[؀-ۿ]", name):
+        # the extraction's own hedges and pointers, kept as names: «al-Shaykh al-Tusi
+        # (implied context)», «Abdullah (likely ibn Abbas or similar)», «His brother»
+        if not row.get("name_ar") and (_HEDGED.search(name) or _BARE_RELATIVE.match(name)):
+            return True
         return bool(_NOT_A_NAME.search(name)) and not re.search(r"\bibn\b|\bbin\b|\babu\b", name, re.I)
     return len(normalize_arabic(name).split()) >= 5 and bool(_SENTENCE.search(normalize_arabic(name)))
 
