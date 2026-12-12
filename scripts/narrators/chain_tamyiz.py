@@ -116,6 +116,10 @@ TEXT_RULES = [
 # for a chain opening that compiler's book, or None for any — the man printed after it or None,
 # why). Unlinked.
 CONTEXT_RULES = [
+    ("احمد بن محمد بن الحسن", "n031678", {"n000974"}, None,
+     "al-Ṣaffār (d. 290) cannot take from Ibn al-Walīd's son, a man of the next century; the "
+     "edition prints «الصفار عن أحمد بن محمد بن الحسن عن الحسن بن الجهم» (Thawāb 375), whoever he "
+     "is (rijāl audit 2026-12-12)"),
     ("محمد بن مسلم", "n000907", {"n000699", "n010709"}, None,
      "al-Kāfī's «علي بن محمد بن سعد عن محمد بن مسلم» is a later man who takes from al-Ḥasan b. "
      "ʿAlī b. al-Nuʿmān and Ibn Ghazwān, not the companion of al-Bāqir (d. 150)"),
@@ -137,6 +141,10 @@ CONTEXT_RULES = [
 # Spans a neighbour shows to be a named other man: (folded name, linked man, the man printed
 # after it, the man it is, why).
 CONTEXT_MOVES = [
+    ("ابيه محمد بن الحسن", "n000974", {"n000974"}, "n001068",
+     "«أحمد بن محمد بن الحسن بن الوليد عن أبيه محمد بن الحسن عن محمد بن الحسن الصفار»: the father "
+     "is Ibn al-Walīd, al-Ṣaffār's pupil, not al-Ṣaffār from himself (Amālī al-Mufīd 1; rijāl "
+     "audit 2026-12-12)"),
     ("الحارث", "n027760", {"i01"}, "n005885",
      "«أبو إسحاق عن الحارث عن علي» is al-Ḥārith al-Aʿwar, ʿAlī's companion; n027760 is a "
      "companion of al-Ṣādiq in al-Ṭūsī"),

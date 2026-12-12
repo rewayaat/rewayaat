@@ -1473,7 +1473,6 @@ def run(documents, neighbours):
         remap_retired(doc, moved)
         drop_non_names(doc)
         drop_himself(doc)
-        reviewed_routes(doc)
         drop_via_rows(doc)
         clean_notes(doc)
         arabic_for_english_rows(doc, english_words)
@@ -1496,5 +1495,7 @@ def run(documents, neighbours):
         weigh_index_rows(doc, beside)
         imams_after_his_death(doc)
         imams_tusi_rules_out(doc)
+        # Read against the book's own words: last, so no later pass re-links what it unlinks.
+        reviewed_routes(doc)
         doc["chain_only_count"] = len(doc.get("chain_from") or []) + len(doc.get("chain_to") or [])
     return STATS
