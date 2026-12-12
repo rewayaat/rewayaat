@@ -17059,6 +17059,10 @@ html[lang="ar"] .support-line__text { line-height: 1.9; }
     .support-line__long { display: none; }
     .support-line__short { display: inline; }
 }
+@media (max-width: 380px) {
+    .support-line { padding: 0 1.5rem; }
+    .support-line__text { font-size: 0.74rem; }
+}
 
 /* A note after copying. Bottom corner, opposite the site's own toasts' edge. */
 .support-toast {

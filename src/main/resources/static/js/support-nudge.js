@@ -81,7 +81,7 @@
     // Two wordings; CSS shows the short one on a phone so the line stays within two lines.
     var text = el('p', 'support-line__text');
     text.appendChild(el('span', 'support-line__long', t('support.list.text', 'Readers like you have helped bring the light of the Ahlul Bayt (a.s.) to thousands of people.') + ' '));
-    text.appendChild(el('span', 'support-line__short', t('support.list.short', 'Readers like you brought this light to thousands.') + ' '));
+    text.appendChild(el('span', 'support-line__short', t('support.list.short', 'Readers like you brought the light of the Ahlul Bayt (a.s.) to thousands.') + ' '));
     text.appendChild(askLink('support-line__link', t('support.list.link', 'Help it reach further')));
     text.appendChild(document.createTextNode('.'));
     var close = el('button', 'support-line__close', '×');
