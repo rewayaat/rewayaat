@@ -6,8 +6,9 @@ Six classes, found by scanning all 50,038 narrations:
 **Lost characters.** 89 narrations carry U+FFFD where a character used to be — al-Kāfi and
 the other OCR'd books lost it at ingest, and the run length says what went: an Arabic letter
 is two bytes, so «��» is one lost letter or vowel mark. Each is restored by name in
-`data/corpus_text_repairs.json`, with the reading that settles it; one, in a line of poetry,
-is left lost rather than guessed.
+`data/corpus_text_repairs.json`, with the reading that settles it. Every Arabic reading was
+then checked against an OpenITI edition of its book (2026-12-12, its `edition`), and all agree;
+the line of poetry once left lost is restored from the edition's own text of it.
 
 **Placeholders.** Three narrations serve «To be added» or «arabicnotfound» as their Arabic.
 The field is emptied, so the page shows the translation alone instead of a promise.
