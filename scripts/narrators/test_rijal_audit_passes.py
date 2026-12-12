@@ -291,3 +291,24 @@ def test_a_reviewed_reading_drops_marks_and_links():
            "chain_from": [], "narrated_from": [], "narrated_to": []}
     reviewed_routes(doc)
     assert doc["chain_to"][0]["person_id"] == "n000931" and doc["chain_to"][0]["narrations"] == 1
+
+
+def test_a_bare_abu_basir_in_khoeis_lists_is_yahya():
+    """al-Khoei: «أبا بصير عندما أطلق، فالمراد به هو: يحيى بن أبي القاسم»."""
+    yahya = {"person_id": "n015052", "slug": "yahya-ibn-al-qasim", "display_ar": "يحيى بن القاسم",
+             "display_en": "Yahya ibn al-Qasim"}
+    khoei = ["معجم رجال الحديث"]
+    doc = {"person_id": "n000183", "chain_to": [], "narrated_from": [], "narrated_to": [],
+           "chain_from": [{"name_ar": "أبو بصير", "books_ar": khoei},
+                          {"name_ar": "أبي بصير", "books_ar": khoei, "person_id": "n015051"},
+                          {"name_ar": "أبو بصير", "books_ar": khoei, "person_id": "n000902"},
+                          {"name_ar": "أبو بصير", "books_ar": ["تنقيح المقال"]},
+                          {"name_ar": "أبو بصير الأسدي", "books_ar": khoei}]}
+    rc.khoei_abu_basir(doc, {"n015052": yahya})
+    assert [r.get("person_id") for r in doc["chain_from"]] == [
+        "n015052", "n015052", "n000902", None, None]
+    assert doc["chain_from"][0]["slug"] == "yahya-ibn-al-qasim"
+    # his own page is left alone
+    own = {"person_id": "n015052", "chain_from": [{"name_ar": "أبو بصير", "books_ar": khoei}]}
+    rc.khoei_abu_basir(own, {"n015052": yahya})
+    assert not own["chain_from"][0].get("person_id")

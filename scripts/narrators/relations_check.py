@@ -1474,6 +1474,39 @@ def imam_students_too_late(doc, by_id):
                 STATS["an Imam's pupils the books place only with later Imams, marked"] += 1
 
 
+ABU_BASIR = "n015052"            # Yaḥyā b. al-Qāsim (b. Abī al-Qāsim) Abū Baṣīr al-Asadī
+# al-Khoei's own notes on the kunya: the list entry («يكنى به جماعة»), the note on «محمد بن
+# أحمد بن يحيى عن أبي بصير», and «أبو بصير الأسدي». None of them is a man a list row means.
+ABU_BASIR_NOTES = {"n015039", "n015051", "n066491"}
+_BARE_ABU_BASIR = re.compile(r"^(?:ابو|أبو|ابي|أبي|ابا|أبا) بصير$")
+
+
+def khoei_abu_basir(doc, by_id):
+    """A bare «أبو بصير» in al-Khoei's lists is Yaḥyā b. al-Qāsim, on al-Khoei's own word.
+
+    al-Khoei, under Abū Baṣīr: «ذكرنا في ترجمة يحيى بن القاسم، أن أبا بصير عندما أطلق،
+    فالمراد به هو: يحيى بن أبي القاسم، وعلى تقدير الاغماض فالامر يتردد بينه وبين ليث بن
+    البختري المرادي، الثقة … وأما غيرهما فليس بمعروف بهذه الكنية». So in rows read from his
+    Muʿjam the compiler has said whom he means. 139 of them stood unlinked, and twelve were
+    linked to his note on a later Abū Baṣīr, who narrates only to Muḥammad b. Aḥmad b. Yaḥyā
+    (rijāl audit 2026-12-12). Runs before the dates are checked, so a row the dates rule out
+    is still marked. Rows a chain names with Layth are left where they are.
+    """
+    man = by_id.get(ABU_BASIR)
+    if not man or doc.get("person_id") in {ABU_BASIR, "n000902"}:
+        return
+    for field in ("chain_from", "chain_to", "narrated_from", "narrated_to"):
+        for row in doc.get(field) or []:
+            name = re.sub("[\u064b-\u0652]", "", row.get("name_ar") or "").strip()
+            books = row.get("books_ar") or []
+            if (not _BARE_ABU_BASIR.match(name) or "معجم رجال الحديث" not in books
+                    or (row.get("person_id") and row["person_id"] not in ABU_BASIR_NOTES)):
+                continue
+            row.update({"person_id": ABU_BASIR, "slug": man.get("slug"),
+                        "display_ar": man.get("display_ar"), "display_en": man.get("display_en")})
+            STATS["bare «أبو بصير» in al-Khoei's lists linked to Yaḥyā, on his word"] += 1
+
+
 def run(documents, neighbours):
     """All three passes over every page. `neighbours` is isnad_neighbours.build's table."""
     by_id = {d["person_id"]: d for d in documents if d.get("person_id")}
@@ -1501,6 +1534,7 @@ def run(documents, neighbours):
         drop_later_authorities(doc)
         name_his_son(doc, bearers_full, by_id)
         name_rows_by_chains(doc, beside, by_id, bearers_full)
+        khoei_abu_basir(doc, by_id)
         bare_nisba(doc, by_id)
         fold_misspellings(doc)
         fold_unsaid(doc, beside)
