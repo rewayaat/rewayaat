@@ -534,6 +534,12 @@ _SENTENCE = re.compile(r"(يبلغ|عددهم|زهاء|كثيرة|جماعة م�
 _UNNAMED = re.compile(r"^(an?|one|some) (man|woman|person|men|shaykh)\b|^someone\b", re.I)
 
 
+_HEDGED = re.compile(r"\([^)]*\b(?:implied|context|likely|probably|possibly|perhaps|presumably"
+                     r"|i\.e\.|unclear|unnamed|apparently|mentioned|referring|refers)\b[^)]*\)", re.I)
+_BARE_RELATIVE = re.compile(r"^(?:(?:his|her|their|the)\s+)?(?:father|son|brother|uncle|grandfather"
+                            r"|sons|brothers)$", re.I)
+
+
 def not_a_name(row):
     """A model's description of who narrated ("Some of the companions", "Weak narrators",
     "General and Specialized groups") or a sentence about a count of shaykhs."""
@@ -543,6 +549,10 @@ def not_a_name(row):
     if _UNNAMED.search(name) or normalize_arabic(row.get("name_ar") or "").strip() in ("رجل", "عن رجل"):
         return True
     if not re.search(r"[؀-ۿ]", name):
+        # the extraction's own hedges and pointers, kept as names: «al-Shaykh al-Tusi
+        # (implied context)», «Abdullah (likely ibn Abbas or similar)», «His brother»
+        if not row.get("name_ar") and (_HEDGED.search(name) or _BARE_RELATIVE.match(name)):
+            return True
         return bool(_NOT_A_NAME.search(name)) and not re.search(r"\bibn\b|\bbin\b|\babu\b", name, re.I)
     return len(normalize_arabic(name).split()) >= 5 and bool(_SENTENCE.search(normalize_arabic(name)))
 
@@ -561,33 +571,53 @@ def _load_routes():
     for path in sorted(glob.glob(os.path.join(here, "route_rows_*.json"))):
         with open(path, encoding="utf-8") as handle:
             for row in json.load(handle)["rows"]:
-                out[(row["page"], row["field"], row["other"])] = row
+                # A row with no man yet is found by the name it prints.
+                other = row.get("other") or "name:" + _kunya_fold(row["name"])
+                out[(row["page"], row["field"], other)] = row
     return out
 
 
-#: Rows read against the book's own words and found to rest on a route or a story's isnād, not
-#: on the man's own transmission: scripts/data/narrators/route_rows_*.json, each with its quote.
-ROUTES = _load_routes()
+#: Rows read against the books' own words, each with its quote:
+#: scripts/data/narrators/route_rows_*.json. A row resting on a route or a story's isnād, or
+#: on a misread list, is turned, unlinked or dropped; one the book prints but the chains place
+#: generations apart is kept and marked; a bare name both men's pages tie together is linked.
+ROUTES = None  # read on first use: the name fold it needs is defined further down
 
 
 def reviewed_routes(doc):
+    global ROUTES
+    if ROUTES is None:
+        ROUTES = _load_routes()
     pid = doc.get("person_id")
     moves = {field: [] for field in SIDES}
     for field in SIDES:
         kept = []
         for row in doc.get(field) or []:
-            routed = ROUTES.get((pid, field, row.get("person_id")))
+            other = row.get("person_id") or "name:" + _kunya_fold(row.get("name_ar") or "")
+            routed = ROUTES.get((pid, field, other))
+            action = routed and routed["action"]
             if not routed:
                 kept.append(row)
-            elif routed["action"] == "turn":
+            elif action == "turn":
                 moves[OTHER[field]].append(row)
                 STATS["rows a reviewed route turns round"] += 1
-            elif routed["action"] == "unlink" and field.startswith("narrated"):
+            elif action == "doubt":
+                row["chain_doubt"] = True
+                kept.append(row)
+                STATS["rows a reviewed reading marks doubtful"] += 1
+            elif action == "link":
+                row.update({k: routed[k] for k in ("person_id", "slug", "display_ar", "display_en")})
+                if routed.get("narration_ids"):
+                    row["narration_ids"] = routed["narration_ids"]
+                    row["narrations"] = len(routed["narration_ids"])
+                kept.append(row)
+                STATS["bare names a reviewed reading links"] += 1
+            elif action == "unlink" and field.startswith("narrated"):
                 _unlink(row)
                 kept.append(row)
                 STATS["book rows a reviewed route unlinks"] += 1
             else:
-                STATS["index rows a reviewed route drops"] += 1
+                STATS["index rows a reviewed reading drops"] += 1
         doc[field] = kept
     for field, rows in moves.items():
         if rows:
@@ -1454,6 +1484,39 @@ def imam_students_too_late(doc, by_id):
                 STATS["an Imam's pupils the books place only with later Imams, marked"] += 1
 
 
+ABU_BASIR = "n015052"            # Yaḥyā b. al-Qāsim (b. Abī al-Qāsim) Abū Baṣīr al-Asadī
+# al-Khoei's own notes on the kunya: the list entry («يكنى به جماعة»), the note on «محمد بن
+# أحمد بن يحيى عن أبي بصير», and «أبو بصير الأسدي». None of them is a man a list row means.
+ABU_BASIR_NOTES = {"n015039", "n015051", "n066491"}
+_BARE_ABU_BASIR = re.compile(r"^(?:ابو|أبو|ابي|أبي|ابا|أبا) بصير$")
+
+
+def khoei_abu_basir(doc, by_id):
+    """A bare «أبو بصير» in al-Khoei's lists is Yaḥyā b. al-Qāsim, on al-Khoei's own word.
+
+    al-Khoei, under Abū Baṣīr: «ذكرنا في ترجمة يحيى بن القاسم، أن أبا بصير عندما أطلق،
+    فالمراد به هو: يحيى بن أبي القاسم، وعلى تقدير الاغماض فالامر يتردد بينه وبين ليث بن
+    البختري المرادي، الثقة … وأما غيرهما فليس بمعروف بهذه الكنية». So in rows read from his
+    Muʿjam the compiler has said whom he means. 139 of them stood unlinked, and twelve were
+    linked to his note on a later Abū Baṣīr, who narrates only to Muḥammad b. Aḥmad b. Yaḥyā
+    (rijāl audit 2026-12-12). Runs before the dates are checked, so a row the dates rule out
+    is still marked. Rows a chain names with Layth are left where they are.
+    """
+    man = by_id.get(ABU_BASIR)
+    if not man or doc.get("person_id") in {ABU_BASIR, "n000902"}:
+        return
+    for field in ("chain_from", "chain_to", "narrated_from", "narrated_to"):
+        for row in doc.get(field) or []:
+            name = re.sub("[\u064b-\u0652]", "", row.get("name_ar") or "").strip()
+            books = row.get("books_ar") or []
+            if (not _BARE_ABU_BASIR.match(name) or "معجم رجال الحديث" not in books
+                    or (row.get("person_id") and row["person_id"] not in ABU_BASIR_NOTES)):
+                continue
+            row.update({"person_id": ABU_BASIR, "slug": man.get("slug"),
+                        "display_ar": man.get("display_ar"), "display_en": man.get("display_en")})
+            STATS["bare «أبو بصير» in al-Khoei's lists linked to Yaḥyā, on his word"] += 1
+
+
 def run(documents, neighbours):
     """All three passes over every page. `neighbours` is isnad_neighbours.build's table."""
     by_id = {d["person_id"]: d for d in documents if d.get("person_id")}
@@ -1481,6 +1544,7 @@ def run(documents, neighbours):
         drop_later_authorities(doc)
         name_his_son(doc, bearers_full, by_id)
         name_rows_by_chains(doc, beside, by_id, bearers_full)
+        khoei_abu_basir(doc, by_id)
         bare_nisba(doc, by_id)
         fold_misspellings(doc)
         fold_unsaid(doc, beside)

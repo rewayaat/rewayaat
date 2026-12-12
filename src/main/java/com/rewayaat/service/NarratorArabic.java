@@ -83,15 +83,15 @@ public final class NarratorArabic {
         out.put("cities_or_tribes", swapEach(narrator.get("cities_or_tribes"), SOURCED));
         out.put("death_years", swapEach(narrator.get("death_years"), SOURCED));
         out.put("sect_flags", swapEach(narrator.get("sect_flags"), SOURCED));
-        out.put("narrated_from", swapEach(narrator.get("narrated_from"), LINK));
-        out.put("narrated_to", swapEach(narrator.get("narrated_to"), LINK));
+        out.put("narrated_from", swapNamed(narrator.get("narrated_from")));
+        out.put("narrated_to", swapNamed(narrator.get("narrated_to")));
         // The chain-index links are shown beside the stated ones and were missed when they
         // were added, so an Arabic page named their books in English.
-        out.put("chain_from", swapEach(narrator.get("chain_from"), LINK));
-        out.put("chain_to", swapEach(narrator.get("chain_to"), LINK));
+        out.put("chain_from", swapNamed(narrator.get("chain_from")));
+        out.put("chain_to", swapNamed(narrator.get("chain_to")));
         // and the links the gate sets aside, shown in the same tab
-        out.put("unsaid_from", swapEach(narrator.get("unsaid_from"), LINK));
-        out.put("unsaid_to", swapEach(narrator.get("unsaid_to"), LINK));
+        out.put("unsaid_from", swapNamed(narrator.get("unsaid_from")));
+        out.put("unsaid_to", swapNamed(narrator.get("unsaid_to")));
         out.put("reported_without_a_passage",
                 swapEach(narrator.get("reported_without_a_passage"), UNSOURCED));
 
@@ -115,6 +115,24 @@ public final class NarratorArabic {
                 out.put(field, value);
             }
         });
+        return out;
+    }
+
+    /**
+     * A teacher or pupil list as an Arabic page prints it. A row no man is linked to and no
+     * Arabic name was read for has nothing to show here but the extraction's English («Husayn
+     * ibn 'Ubaydullah», «Kulayb ibn Muawiya»), which on «/ar» is a leak, not a name; 1,830
+     * such rows stood on the pages (2026-12-12). A linked row is named from the man's page.
+     */
+    private static List<Object> swapNamed(Object rows) {
+        List<Object> out = new ArrayList<>();
+        for (Object row : asList(rows)) {
+            Map<String, Object> man = asMap(row);
+            if (man.get("person_id") == null && !said(man.get("name_ar"))) {
+                continue;
+            }
+            out.add(swap(man, LINK));
+        }
         return out;
     }
 

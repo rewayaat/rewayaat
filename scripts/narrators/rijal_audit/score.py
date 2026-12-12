@@ -28,7 +28,7 @@ SIDES = {"from": ("narrated_from", "chain_from"), "to": ("narrated_to", "chain_t
 # The mark batch 2 puts on a row the chain prints but the dates rule out. Not
 # «unconfirmed»: that only says a book index names the pair and no chain does, and the
 # ṭarīq rows the audit objected to already carry it.
-FLAGS = ("date_doubt", "place_doubt", "era_doubt")
+FLAGS = ("date_doubt", "place_doubt", "era_doubt", "chain_doubt")
 # All three draw the same doubt mark and title on the page (narrator.html, chains__row--doubt).
 # So does an index row the chains here always hold with a man between them (unconfirmed with
 # apart_in), and it is folded away under «a book's index names, not found in the chains here».
@@ -204,10 +204,14 @@ def main():
     for a in expected:
         ok, why = check(ix, a, args.site)
         by_key.setdefault(a["key"], []).append((ok, why, a))
-    passed = failed = manual = 0
+    passed = failed = manual = withdrawn = 0
     for key, results in by_key.items():
         oks = [r[0] for r in results]
-        if any(o is False for o in oks):
+        # A finding the books themselves answer the other way, with the reason kept beside it.
+        if any(r[2].get("withdrawn") for r in results):
+            withdrawn += 1
+            state = "wdrn"
+        elif any(o is False for o in oks):
             failed += 1
             state = "FAIL"
         elif all(o is None for o in oks):
@@ -222,8 +226,8 @@ def main():
                 mark = {True: "ok", False: "NO", None: "--"}[ok]
                 print(f"{state} {key:12} {mark} {a['kind']:19} {a.get('side', ''):4} {what} {why}")
     lost = [k for k in keep if not ix.linked(k["page"], k["side"], k["other"])]
-    print(f"\nfindings: {passed} fixed, {failed} open, {manual} to read by hand "
-          f"(of {len(by_key)})")
+    print(f"\nfindings: {passed} fixed, {failed} open, {manual} to read by hand, "
+          f"{withdrawn} withdrawn on the books' evidence (of {len(by_key)})")
     print(f"right rows kept: {len(keep) - len(lost)} of {len(keep)} "
           f"({100 * (len(keep) - len(lost)) / max(len(keep), 1):.1f}%)")
     if lost and args.verbose:

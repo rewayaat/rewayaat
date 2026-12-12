@@ -19223,3 +19223,7 @@ body.search-sheet-open {
 .chapter-filter__none {
     margin: 1rem 0 2rem;
 }
+
+/* The hero's standing line links to the Tarajim tab where its grades are listed (2026-12-12). */
+.hub-hero__standing a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.hub-hero__standing a:hover { opacity: 0.85; }

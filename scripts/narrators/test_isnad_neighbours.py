@@ -102,13 +102,15 @@ def test_the_headline_count_is_taken_again_after_the_corpus_rows_land():
 
 
 def test_a_man_a_book_places_elsewhere_is_not_added_to_the_chains():
-    """He is already named as a teacher; the isnād list does not print him again."""
+    """He is already named as a teacher; the isnād list does not print him again, and the
+    book's row is where the chains' count goes (Ṣafwān's al-Ḥusayn b. Saʿīd, 2026-12-12)."""
     table = table_for(("a", "b"), ("a", "b"))
     doc = {"person_id": "a", "narrated_from": [book_row("B", "b")],
            "chain_from": [], "chain_to": []}
     marked, placed = attach_served(doc, table["a"], {"b": man("b")})
-    assert (marked, placed) == (0, 0)
+    assert (marked, placed) == (1, 0)
     assert doc["chain_from"] == [] and doc["chain_to"] == []
+    assert doc["narrated_from"][0]["narrations"] == 2
 
 
 def test_the_man_printed_after_him_is_his_teacher():
