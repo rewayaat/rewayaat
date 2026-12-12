@@ -827,8 +827,23 @@ def link_chain(chain, places, mentions, agree, slug_of, counts, missed=None):
 LEAD = re.compile(r'^(.{0,400}?)(?=["\u201c\u00ab:]|$)', re.S)
 
 
+def java_trim(text):
+    """The text the display segmenter splits, and so what every English offset counts in: it
+    is trimmed first, as Java's String.trim() does — every character up to U+0020 at either
+    end — so a translation that opens with a space has its links one place earlier than
+    their place in the stored field. Python's strip() would take more than that."""
+    text = text or ""
+    start, end = 0, len(text)
+    while start < end and text[start] <= " ":
+        start += 1
+    while end > start and text[end - 1] <= " ":
+        end -= 1
+    return text[start:end]
+
+
 def lead_of(text):
     """The translation's words before the report begins, with their offsets kept."""
+    text = java_trim(text)
     found = LEAD.match(text or "")
     lead = found.group(1) if found else (text or "")[:400]
     return lead if lead.strip() else None
@@ -885,7 +900,7 @@ def imams_in_report(english_chains, es_host, index, slug_of, counts):
             json.dumps({"ids": ids[at:at + 1000]}).encode(), {"content-type": "application/json"})
         for doc in json.load(urllib.request.urlopen(request))["docs"]:
             source = doc.get("_source") or {}
-            english = source.get("english") or ""
+            english = java_trim(source.get("english"))
             arabic = sorted((link for link in source.get("chain_links") or [] if link.get("p")),
                             key=lambda link: link["s"])
             if not doc.get("found") or not english or not arabic:

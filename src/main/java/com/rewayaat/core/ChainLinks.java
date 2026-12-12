@@ -74,7 +74,8 @@ public final class ChainLinks {
      * has been narrated from The Commander of the Faithful» — the whole text is the body. And
      * where the translation drops the Imam from the chain («… from Samāʿa who has said the
      * following»), it names him in the report: «I once asked abu Jaʿfar (a.s.)». Both are
-     * stored with offsets into the narration's whole English text, {@code raw}.
+     * stored with offsets into the narration's English text, {@code raw}, trimmed as the
+     * segmenter trims it — the origin the chain's own links count from.
      *
      * <p>The body is handed on as it arrived, not escaped: it holds {@code <br>} in 133
      * narrations, and on a results page the highlight markup, and it was already rendered as
@@ -103,11 +104,19 @@ public final class ChainLinks {
             at.add(i);
         }
         at.add(body.length());
-        int base = raw.indexOf(plain.toString());
+        // The offsets count in the trimmed text, as the segmenter's chain does, so that every
+        // English link — in the chain block or out of it — shares one origin.
+        String text = raw.trim();
+        int lead = 0;
+        while (lead < plain.length() && plain.charAt(lead) <= ' ') {
+            lead++;
+        }
+        int base = text.indexOf(plain.toString().trim());
         if (base < 0) {
             return body;
         }
-        List<Span> spans = spans(raw, stored);
+        base -= lead;
+        List<Span> spans = spans(text, stored);
         String linkBase = prefix == null ? "" : prefix;
         StringBuilder out = new StringBuilder(body.length() + spans.size() * 48);
         int written = 0;

@@ -40,6 +40,14 @@ class ChainLinksBodyTest {
     }
 
     @Test
+    void offsetsCountFromTheTrimmedTextAsTheChainsDo() {
+        String stored = "  " + RAW;
+        String linked = ChainLinks.linkBody(stored, stored, imam(), "");
+        assertEquals(stored.replace("abu Ja'far",
+                "<a class=\"chain-name\" href=\"/narrator/i05/muhammad-al-baqir\">abu Ja'far</a>"), linked);
+    }
+
+    @Test
     void aSpanWhoseTextMovedIsDropped() {
         String raw = RAW.replace("abu Ja'far", "abu Jafar!");
         assertEquals(raw, ChainLinks.linkBody(raw, raw, imam(), ""));
