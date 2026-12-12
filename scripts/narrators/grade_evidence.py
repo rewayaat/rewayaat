@@ -66,7 +66,14 @@ GRADE_EVIDENCE_AR = {
     "daif": ["ضعيف", "ضعف", "ضعاف", "ضعفاء", "تضعيف", "مطعون", "لا يلتفت", "لا يعبأ",
              "متروك", "غير معتمد", "مرتفع القول", "ليس بشيء", "ليس بذاك", "فاسد الحديث",
              "منكر الحديث", "مناكير", "مضطرب", "لم يوثق", "في حديثه نظر",
-             "يروي عن الضعفاء", "لا يعتمد", "لا يعول عليه"],
+             "يروي عن الضعفاء", "لا يعتمد", "لا يعول عليه",
+             # Forms and formulas the rijāl audit of 2026-12-12 found carrying a verdict the
+             # list missed: the accusative after «كان» (al-Najāshī's «وكان محمد ضعيفا في
+             # الحديث» on al-Barqī), the verb with its object («ضعفه القميون»), and the
+             # formulas al-Najāshī and al-Ḍuʿafāʾ weaken a man with.
+             "ضعيفا", "ضعفه", "ضعفوه", "لم يكن بذاك", "لم يكن بذلك", "ليس بذلك",
+             "في الحديث بذاك", "يعرف وينكر", "يعرف منه وينكر", "يعرف حديثه وينكر",
+             "يعرف تارة وينكر", "لا يوثق به", "طعن عليه", "طعنوا عليه"],
     # A passage that weakens the man carries the substance of «very weak» even where it does
     # not reach for the word, so this grade reads from al-ḍaʿīf's words as well as its own.
     "very_weak": ["ضعيف جدا", "ضعيف جد"],
@@ -82,7 +89,8 @@ GRADE_EVIDENCE_AR = {
 # «ضعف» stands in «الضعفاء», so «يروي عن الضعفاء» — a statement about whom he narrates from —
 # was being read as a grade of him. These have to stand as words of their own.
 WHOLE_WORD = {"عين", "ثبت", "قوي", "قوة", "صدق", "مدح", "كذب",
-              "حسن", "حسان", "ضعف", "ثقة", "ثقه", "وثق", "ضعيف", "صالح الحديث"}
+              "حسن", "حسان", "ضعف", "ثقة", "ثقه", "وثق", "ضعيف", "صالح الحديث",
+              "ضعيفا", "ضعفه", "ضعفوه"}
 _LETTER = r"\u0621-\u064a"
 _PREFIX = r"(?:و|ف|ب|ل|ك|ال|وال|فال|بال|لل)?"
 
@@ -263,6 +271,75 @@ NEGATED_TAWTHIQ = ["بكل الثبت", "بالثبت", "غير ثقة", "ليس
 #: Only the early notices, whose own description of the man is the verdict. Al-Kashshī's
 #: entries are collections of reports — «وليست ساعة الكذب هذه الساعة» is a story, not a grade —
 #: and the compilers quote every side; read for a word, they made Abū Dharr ḍaʿīf.
+# Weakening said in the book's own formula rather than with «ضعيف». A page that printed
+# «ضعيف» for al-Najāshī's «مضطرب الحديث والمذهب» put a word in his mouth, and the gap
+# between the two is what al-Khoei's defence of al-Muʿallā b. Muḥammad turns on: a man whose
+# narrations are a mixture of the known and the denied is not thereby a liar. So where a
+# passage weakens a man only by a formula, the page quotes the formula (rijāl audit
+# 2026-12-12). The English is a gloss of the formula, not of the grade.
+OWN_WORDS = {
+    "مضطرب": "muḍṭarib — confused", "فاسد الحديث": "fāsid al-ḥadīth — corrupt in narration",
+    "منكر الحديث": "munkar al-ḥadīth — his narrations denied",
+    "مناكير": "narrates munkar reports", "مطعون": "maṭʿūn — impugned",
+    "طعن عليه": "impugned", "طعنوا عليه": "impugned",
+    "لا يلتفت": "not to be heeded", "لا يعبأ": "of no account", "متروك": "matrūk — abandoned",
+    "غير معتمد": "not relied upon", "لا يعتمد": "not relied upon",
+    "لا يعول عليه": "not relied upon", "لا يوثق به": "not to be trusted",
+    "مرتفع القول": "murtafiʿ al-qawl — extreme in doctrine",
+    "ليس بشيء": "laysa bi-shayʾ — of no worth",
+    "ليس بذاك": "not of standing", "ليس بذلك": "not of standing",
+    "لم يكن بذاك": "not of standing", "لم يكن بذلك": "not of standing",
+    "في الحديث بذاك": "not of standing in hadith",
+    "يعرف وينكر": "some of his narrations known, some denied",
+    "يعرف منه وينكر": "some of his narrations known, some denied",
+    "يعرف حديثه وينكر": "some of his narrations known, some denied",
+    "يعرف تارة وينكر": "some of his narrations known, some denied",
+    "لم يوثق": "not declared reliable", "في حديثه نظر": "his narration questioned",
+}
+_TASHKIL = re.compile("[\u064b-\u0652\u0670\u0640]")
+_CLAUSE_END = re.compile("[،,.؛:()\[\]«»\n]")
+
+
+def own_words(grade, text):
+    """(the book's phrase, an English gloss) where a passage weakens a man only by a formula;
+    None where it uses the grade's own word, or carries no weakening at all."""
+    if grade != "daif" or not text:
+        return None
+    body = normalize_arabic(text)
+    roots = [w for w in GRADE_EVIDENCE_AR["daif"] if w not in OWN_WORDS]
+    if any(_stands_in(n, body) for n in _normed(roots)):
+        return None
+    plain = _TASHKIL.sub("", text)
+    found = []
+    for word, gloss in OWN_WORDS.items():
+        at = plain.find(word)
+        if at < 0 and _stands_in(_needle(word), body):
+            at = len(plain)          # in the passage, but not in this spelling
+        if at >= 0:
+            found.append((at, -len(word), word, gloss))
+    if not found:
+        return None
+    at, _, word, gloss = min(found)
+    if at >= len(plain):
+        return word, gloss
+    # the clause the formula stands in, as the book prints it: back to the last mark, on to
+    # the next, and never more than six words
+    start = max((m.end() for m in _CLAUSE_END.finditer(plain, 0, at)), default=0)
+    end = _CLAUSE_END.search(plain, at)
+    clause = plain[start:end.start() if end else len(plain)].split()
+    if len(clause) > 6:
+        lead = len(plain[start:at].split())
+        clause = clause[lead:lead + 6]
+    while clause and clause[-1] in {"و", "في", "عن", "من", "ولا", "على"}:
+        clause.pop()
+    return " ".join(clause), gloss
+
+
+# Passages whose weakening word is said of another man than the one the entry is about.
+# al-Ṭūsī's notice on ʿAbd Allāh b. Yaḥyā names the man he narrates from, Wahb b. Wahb, and
+# weakens Wahb: «وكان قاضي القضاة ببغداد … وكان ضعيفا لا يعول على ما ينفرد به».
+SAID_OF_ANOTHER = {("fihrist:477", "daif")}
+
 REREAD_BOOKS = {"najashi", "fihrist", "tusi"}
 #: The notice's own description comes first, before the chains to his books and the reports.
 OPENING = 250

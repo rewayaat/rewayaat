@@ -34,7 +34,8 @@ import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_people import MAIN_BOOKS, is_entry, not_entries, unnamed_subjects  # noqa: E402
-from grade_evidence import passage_grade, shown  # noqa: E402
+from grade_evidence import (NO_VERDICT, SAID_OF_ANOTHER, own_words,  # noqa: E402
+                            passage_grade, shown)
 import imams  # noqa: E402
 IMAM_ROSTER = imams   # the module: a local named «imams» in document() is a set
 import relation_evidence  # noqa: E402
@@ -2301,6 +2302,62 @@ def mark_same_work(entries):
                                          and set(o["pages"] or ()) & set(entry["pages"] or ())]
 
 
+# What an English summary may say only where the Arabic it stands under says it too. The
+# English column is the extraction's own summary, not a translation, and it drew on more
+# than the passage: al-Najāshī's entry on al-Sakūnī, which grades nobody and names no city,
+# was summarised «Kufan, reliable»; al-Kashshī's passage on Sufyān al-Thawrī «Famous Sunni
+# jurist»; al-Ardabīlī's on Sayf b. ʿAmīra «Waqifi [al-Mamaqani]». Under the Arabic, such a
+# line reads as the book's word, so it is withheld (rijāl audit 2026-12-12: 92 entries).
+EN_CLAIMS = (
+    (re.compile(r"\b(reliable|trustworth\w*|thiqa|trusted)\b", re.I),
+     re.compile("ثق|وثق|موثوق|صحيح الحديث|مامون|ثبت|معتمد|يعتمد|عين|صدوق|بذاك|بذلك")),
+    (re.compile(r"\b(weak\w*|da.?if|ḍaʿīf)\b", re.I),
+     re.compile("ضعف|ضعي|مطعون|طعن|غمز|مضطرب|متهم|كذاب|كذب|لا يلتفت|لا يعبا|بذاك|بذلك|منكر"
+                "|مناكير|فاسد|مخلط|خلط|ارتفاع|مرتفع|غال|غلو|ينكر")),
+    (re.compile(r"\b(waqif\w*|fathi\w*|ghal[iu]\w*|ghulu\w*|exaggerat\w*|zaydi\w*|sunni|ʿāmmī"
+                r"|ammi)\b", re.I),
+     re.compile("واقف|وقف|فطح|غال|غلو|ارتفاع|مرتفع|زيد|عامي|عامه|العامة|خطابي|ناووس|كيسان"
+                "|تخليط|مخلط")),
+    (re.compile(r"\bkuf(an|a)\b", re.I), re.compile("كوف")),
+)
+
+
+def english_overreaches(english, arabic):
+    """Whether an English summary claims a grade, a madhhab or Kufa its Arabic does not."""
+    if not english:
+        return False
+    plain = re.sub("[\u064b-\u0652\u0670]", "", arabic or "").replace("أ", "ا").replace("إ", "ا")
+    return any(en.search(english) and not ar.search(plain) for en, ar in EN_CLAIMS)
+
+
+def book_grade(grade, key, text, book):
+    """The grade a book's passage bears, as a page may print it, or None.
+
+    The verdict's own word must stand in the passage; where it does not, the passage is read
+    for the grade it does carry (al-Najāshī's «كان ثقة في الحديث، إلا أن أصحابنا قالوا…»
+    extracted as «disputed»). The positions table and the entry's badge both ask this, so a
+    page cannot print one grade for a passage in its table and another on the passage's card.
+    """
+    if not grade or (key, grade) in SAID_OF_ANOTHER:
+        return None
+    if shown(grade, text):
+        return grade
+    carried = passage_grade(text, book)
+    if carried and (key, carried) in SAID_OF_ANOTHER:
+        return None
+    return carried
+
+
+def grade_words(grade, text):
+    """(English, Arabic, leaning) for a grade as its passage says it: the book's formula where
+    it weakens a man without the word «ضعيف», else the grade's own word."""
+    said, leaning = GRADE_WORDS.get(grade, (None, None))
+    formula = own_words(grade, text)
+    if formula:
+        return formula[1], formula[0], leaning
+    return said, GRADE_WORDS_AR.get(grade), leaning
+
+
 def document(person, source, headless):
     """One narrator, as a page will read him."""
     keys = sorted(person["source_keys"],
@@ -2317,6 +2374,13 @@ def document(person, source, headless):
         pages = profile.get("source_pages") or []
         grade_here = (None if (key, profile.get("reliability_grade")) in STRUCK_GRADES
                       else profile.get("reliability_grade"))
+        # The badge says what the passage says, by the test the positions table uses: 617
+        # badges carried an extracted grade whose word the passage does not hold —
+        # al-Najāshī's «مضطرب الحديث والمذهب» on al-Muʿallā b. Muḥammad was badged
+        # «disputed» (rijāl audit 2026-12-12).
+        if grade_here and grade_here not in NO_VERDICT:
+            grade_here = book_grade(grade_here, key, text_of(profile), book)
+        said_here = grade_words(grade_here, text_of(profile)) if grade_here else (None,) * 3
         entries.append({
             "source_key": key,
             "book": book,
@@ -2330,18 +2394,20 @@ def document(person, source, headless):
             "pages": pages,
             "page_first": pages[0] if pages else None,
             "text_ar": text_of(profile),
-            "text_en": text_of(profile, arabic=False),
+            "text_en": (None if english_overreaches(text_of(profile, arabic=False),
+                                                    text_of(profile))
+                        else text_of(profile, arabic=False)),
             "grade": grade_here,
             # the grade in words, as the verdicts use: a badge reading «VERY_WEAK» is our
             # vocabulary showing through, not the book's
-            "grade_said": GRADE_WORDS.get(grade_here, (None, None))[0],
-            "grade_said_ar": GRADE_WORDS_AR.get(grade_here),
+            "grade_said": said_here[0],
+            "grade_said_ar": said_here[1],
             # The entry's own leaning («for», «against», «mixed»), from the same table said_by
             # uses, so a chip can be tinted from the entry itself. said_by is built only from
             # verdicts traced to a passage that holds the grade's word, so an entry can carry a
             # grade (Sahl b. Ziyād's «كذاب») that has no said_by row at all, and a chip that
             # looked its colour up there rendered grey beside green thiqa and red daif.
-            "grade_leaning": GRADE_WORDS.get(grade_here, (None, None))[1],
+            "grade_leaning": said_here[2],
             # Which Imam this entry places him under, in short. The raw statement is the book's
             # chapter heading — «أصحاب أبي جعفر محمد بن علي الثاني عليهما السلام» — and printed
             # under all three of al-Tusi's listings it said the same thing three times in the
@@ -2530,12 +2596,13 @@ def document(person, source, headless):
         # from the cited passage the claim is wrong — 36 of 36 where no verdict word stood at
         # all, 18 of 22 where only another grade's word did. 1,125 of the 4,087 verdicts the
         # page presented as a book's position are of those two kinds, 816 of them Khoei's.
-        if not shown(verdict["grade"], text_of(source[passage_key])):
+        passage = text_of(source[passage_key])
+        if not shown(verdict["grade"], passage) or (passage_key, verdict["grade"]) in SAID_OF_ANOTHER:
             # The verdict's word is not in its passage. Before setting it aside, read the
             # passage for the grade it does carry: al-Najāshī's «كان ثقة في الحديث، إلا أن
             # أصحابنا قالوا: كان يروي عن الضعفاء» was extracted as «disputed» and, set aside,
             # left the author of Nawādir al-Ḥikma «mentioned, not graded».
-            carried = passage_grade(text_of(source[passage_key]), verdict["book"])
+            carried = book_grade(verdict["grade"], passage_key, passage, verdict["book"])
             if not carried:
                 set_aside(verdict, "not_in_passage")
                 continue
@@ -2547,26 +2614,29 @@ def document(person, source, headless):
         held = stands.setdefault(book, {"book": book, "book_title": verdict["book_title"],
                                         "book_title_ar": verdict["book_title_ar"],
                                         "book_note": verdict["book_note"], "positions": []})
-        already = next((p for p in held["positions"] if p["grade"] == verdict["grade"]), None)
+        word, word_ar, leaning = grade_words(verdict["grade"], passage)
+        if word is None:
+            word, leaning = verdict["said"], "mixed"
+        already = next((p for p in held["positions"] if p["grade"] == verdict["grade"]
+                        and p["said_ar"] == word_ar), None)
         if already:
             already["pages"] = sorted(set(already["pages"]) | set(verdict["pages"] or []))
             continue
-        word, leaning = GRADE_WORDS.get(verdict["grade"], (verdict["said"], "mixed"))
         # Whom a compiler is quoting, where his entry names an earlier rijālī. His position
         # is still shown — he did take it — but it is not counted a second time as though
         # another book had spoken.
         relays, relays_ar = [], []
         if book in LATE_BOOKS:
-            passage = normalize_arabic(text_of(source[passage_key]) or "")
+            relayed_in = normalize_arabic(passage or "")
             # Named for the reader, not keyed: «quoting Rijāl al-Najāshī», not «najashi».
             # In both scripts: an Arabic page was printing «نقلاً عن Ikhtiyār Maʿrifat
             # al-Rijāl», which is the leak this very feature introduced.
             quoted = sorted({code for name, code in RELAYED.items()
-                             if normalize_arabic(name) in passage})
+                             if normalize_arabic(name) in relayed_in})
             relays = [BOOK_TITLE.get(c, c) for c in quoted]
             relays_ar = [BOOK_TITLE_AR[c] for c in quoted if BOOK_TITLE_AR.get(c)]
         held["positions"].append({"grade": verdict["grade"], "said": word,
-                                  "said_ar": GRADE_WORDS_AR.get(verdict["grade"]),
+                                  "said_ar": word_ar,
                                   "leaning": leaning, "pages": list(verdict["pages"] or []),
                                   "relays": relays, "relays_ar": relays_ar})
     where_books_stand = []
@@ -2774,6 +2844,14 @@ def document(person, source, headless):
                               for p in b["positions"])]
     standing = ("disputed" if for_him and against_him else "trusted" if for_him
                 else "weakened" if against_him else "unstated")
+    # Why there is no standing, said as a fact about the page and never as a verdict. The
+    # page used to print «مهمل» here for 13,025 of 14,200 men: muhmal is a rijālī's
+    # classification, not ours to assign, and for 2,306 of them a book does grade the man —
+    # al-Ṣadūq himself among them — only not in a passage this page can quote (2026-12-12).
+    standing_detail = None
+    if standing == "unstated":
+        standing_detail = ("graded_unquoted" if reported_without_a_passage
+                           else "no_verdict" if entries else "no_entry")
 
     # Whose authority the one word rests on. The eight books are not eight equal voices: al-
     # Najāshī and al-Ṭūsī wrote within living memory of the men they assess, al-Ardabīlī in
@@ -3210,6 +3288,7 @@ def document(person, source, headless):
         "for_him": sorted(for_him),
         "against_him": sorted(against_him),
         "standing": standing,
+        "standing_detail": standing_detail,
         "standing_rests_on": rests_on,
         "said_by": said_by,
         "life": life,

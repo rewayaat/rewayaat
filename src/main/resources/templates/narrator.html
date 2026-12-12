@@ -76,7 +76,9 @@
                  the note below says the same thing there, and says it at length. -->
             <p class="hub-hero__standing"
                th:if="${#lists.isEmpty(narrator['said_by']) and narrator['kind'] != 'imam'}"
-               th:text="#{'narrator.standing.' + ${narrator.standing}}">No book grades him</p>
+               th:text="${narrator['standing_detail'] != null
+                         ? #messages.msg('narrator.standing.unstated.' + narrator['standing_detail'])
+                         : #messages.msg('narrator.standing.' + narrator.standing)}">No book grades him</p>
             <!-- A page whose one entry does nothing but send the reader on. al-Khoei heads a
                  man under every form his name takes in the chains, and under the variant he
                  writes «=» and the heading he treats as the man's own. Where that pointer
@@ -511,9 +513,12 @@
             <!-- An Arabic page gives the book's own words and stops. The English rendering
                  of al-Najāshī is for a reader who cannot read him, and on «/ar» it was
                  putting whole English paragraphs under the Arabic. -->
+            <!-- A summary, and said to be one: the extraction wrote it, often shorter than the
+                 passage, and under the Arabic an unlabelled line read as its translation. -->
             <p class="narrator-entry__text-en"
-               th:if="${entry.text_en != null and #locale.language != 'ar'}"
-               th:text="${entry.text_en}">The entry in English.</p>
+               th:if="${entry.text_en != null and #locale.language != 'ar'}"><span
+                    class="narrator-entry__label" th:text="#{narrator.entries.englishSummary}">In
+                brief, not a translation:</span> <span th:text="${entry.text_en}">The entry in English.</span></p>
 
             <p class="narrator-entry__generation" th:if="${!#lists.isEmpty(entry.under_imams)}">
                 <span class="narrator-entry__label" th:text="#{narrator.entries.listedUnder}">Listed under</span>
