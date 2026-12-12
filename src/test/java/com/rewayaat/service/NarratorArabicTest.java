@@ -42,7 +42,7 @@ class NarratorArabicTest {
                         "grade", "thiqa")))));
         person.put("death_years", List.of(Map.of("value", 150,
                 "book_title", "Rijāl al-Najāshī", "book_title_ar", "رجال النجاشي")));
-        person.put("narrated_from", List.of(Map.of("name", "ابن أبي عمير",
+        person.put("narrated_from", List.of(Map.of("name", "ابن أبي عمير", "person_id", "n000912",
                 "books", List.of("Rijāl al-Najāshī"), "books_ar", List.of("رجال النجاشي"))));
         return person;
     }
@@ -137,5 +137,20 @@ class NarratorArabicTest {
     @SuppressWarnings("unchecked")
     private static Map<String, Object> firstOf(Object rows) {
         return (Map<String, Object>) ((List<Object>) rows).get(0);
+    }
+
+    @Test
+    @DisplayName("an unlinked teacher with only an English name is not printed on /ar")
+    void englishOnlyRowsAreLeftOff() {
+        Map<String, Object> person = new LinkedHashMap<>();
+        person.put("narrated_to", List.of(
+                Map.of("name", "Al-Husayn ibn Mutayyil", "kind", "person"),
+                Map.of("name", "Ahmad", "name_ar", "أحمد بن إدريس", "kind", "person"),
+                Map.of("name", "Sa'd", "person_id", "n000515", "kind", "person")));
+        Map<String, Object> arabic = NarratorArabic.localise(person, PageLocale.ARABIC);
+        List<?> rows = (List<?>) arabic.get("narrated_to");
+        assertEquals(2, rows.size());
+        assertEquals("أحمد بن إدريس", ((Map<?, ?>) rows.get(0)).get("name"));
+        assertEquals(3, ((List<?>) NarratorArabic.localise(person, PageLocale.ENGLISH).get("narrated_to")).size());
     }
 }

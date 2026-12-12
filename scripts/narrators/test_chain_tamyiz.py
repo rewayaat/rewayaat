@@ -105,3 +105,25 @@ def test_his_father_prefixed_and_two_men_taken_for_imams():
     planned = tz.imam_moves([line, two])
     assert sorted((m["narration"], m["old"], m["new"]) for m in planned) == [
         ("k:3", "n000967", "i05"), ("k:4", "i05", None), ("k:4", "i06", None)]
+
+
+def test_a_chain_head_anhu_goes_to_the_man_who_narrates_from_the_next():
+    """«علي بن إبراهيم عن أبيه …» then «عنه عن صفوان»: Ibrāhīm b. Hāshim, al-Khoei's rule."""
+    ali, safwan = "n000706", "n000250"
+    chains = [(f"x:{i}", [span("إبراهيم بن هاشم", IBRAHIM, s=0), span("صفوان", safwan, s=1)])
+              for i in range(6)]
+    chains += [("Kafi:1", [span("علي بن إبراهيم", ali, s=0), span("أبيه", IBRAHIM, s=1),
+                           span("ابن أبي عمير", IBN_ABI_UMAYR, s=2)]),
+               ("Kafi:2", [span("عنه", ali, s=0), span("صفوان", safwan, s=1)])]
+    moved = tz.anhu_moves(chains)
+    assert [(m["narration"], m["old"], m["new"]) for m in moved] == [("Kafi:2", ali, IBRAHIM)]
+
+
+def test_anhu_is_not_judged_past_an_unlinked_name():
+    """«عنه عن أبيه عن حماد» (Kāfī 2:318): the man after «عنه» is not the next linked one."""
+    ali = "n000706"
+    chains = [(f"x:{i}", [span("ابن محبوب", "n001405", s=0), span("حماد", tz.ISA, s=1)])
+              for i in range(6)]
+    chains += [("Kafi:1", [span("علي بن إبراهيم", ali, s=0), span("ابن محبوب", "n001405", s=1)]),
+               ("Kafi:2", [span("عنه", ali, s=0), span("حماد", tz.ISA, joined=False, s=1)])]
+    assert tz.anhu_moves(chains) == []
