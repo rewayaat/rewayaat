@@ -111,6 +111,9 @@ public class HomeController {
     public final String home(@RequestParam(value = "q", required = false, defaultValue = "") String query,
                              @RequestParam(value = "page", defaultValue = "1") int page,
                              @RequestParam(value = "sort_fields", required = false) String sortFields,
+                             @RequestParam(value = "topic_tags", required = false) List<String> topicTags,
+                             @RequestParam(value = "book", required = false) List<String> bookPins,
+                             @RequestParam(value = "narrator", required = false) List<String> narrators,
                              HttpServletRequest request, final Model model) {
         Optional<String> moved = legacyIds.target(query);
         if (moved.isPresent()) {
@@ -152,9 +155,19 @@ public class HomeController {
         // A search result page is thin, unbounded and duplicates the narration pages it
         // links to. The canonical already folds it into the home page; "noindex, follow"
         // makes that explicit while still letting crawlers walk through to the results.
-        model.addAttribute("robotsDirective", query.isBlank() ? null : "noindex, follow");
+        // The same holds for a filter alone: /?narrator=n000394 is the shell with a list
+        // fetched into it, and the indexable pages for that list are the narrator's own page
+        // and the book's. Not Disallowed in robots.txt: a blocked URL can still be indexed
+        // from a link, because the crawler never sees the noindex (issue #170, D7). The
+        // values are not validated here; the page is the same shell either way.
+        boolean filtered = anyValue(topicTags) || anyValue(bookPins) || anyValue(narrators);
+        model.addAttribute("robotsDirective", query.isBlank() && !filtered ? null : "noindex, follow");
 
         return "index";
+    }
+
+    private static boolean anyValue(List<String> values) {
+        return values != null && values.stream().anyMatch(v -> v != null && !v.isBlank());
     }
 
     @RequestMapping(value = "/auth/verify", method = RequestMethod.GET)

@@ -173,6 +173,12 @@ var SEARCH_PAGE_SIZE = 100;
 var INITIAL_VISIBLE_NARRATIONS = 16;
 var REVEAL_BATCH_SIZE = 12;
 var INITIAL_VISIBLE_TAG_FILTERS = 15;
+/** Pins the search takes, mirrored from SearchFacets on the server, which is what enforces them. */
+var FACET_MAX_BOOKS = 5;
+var FACET_MAX_NARRATORS = 3;
+/** Elasticsearch refuses from + size past index.max_result_window; checked on the served index. */
+var SEARCH_WINDOW_CAP = 10000;
+var NARRATOR_ID_PATTERN = /^n\d{6}$/;
 var NOTES_COLLAPSE_THRESHOLD = 600;
 var NARRATION_COLLAPSE_THRESHOLD = 700;
 var MOBILE_VISIBLE_TAGS = 2;
@@ -254,7 +260,10 @@ function loadQuery(query, page = 1, sortFields, skipBrowseRedirect) {
     // A query that is nothing but a scope - book:"Al-Kāfi", or that plus a volume - is a
     // request to browse, not to search. Those pages exist and are server-rendered, so send
     // the reader to the real URL instead of rendering a scoped result set here.
-    if (!skipBrowseRedirect && query && !isCollectionMode() && isPureScopeQuery(query)) {
+    // A pin beside the scope means the reader asked for a search, and the browse page has
+    // nowhere to put a narrator: redirecting would silently lose it.
+    if (!skipBrowseRedirect && query && !isCollectionMode() && !hasFacetParams()
+            && isPureScopeQuery(query)) {
         resolveScopedBrowsePage(query, function() {
             loadQuery(query, page, sortFields, true);
         });
@@ -294,6 +303,15 @@ function loadQuery(query, page = 1, sortFields, skipBrowseRedirect) {
                 "error");
             displayWelcomeContent();
         }
+    } else if (hasFacetParams()) {
+        // A filter with no words: /?narrator=n000394 lists a narrator's narrations. The
+        // query is empty on purpose and skips validQuery, which wants two characters; the
+        // welcome page stays out of it.
+        $.getJSON("/book_blurbs.json", function(book_blurbs) {
+            bookBlurbs = book_blurbs;
+            setupVue('', 1, sortFields);
+            syncChromeForQuery('', sortFields, true);
+        });
     } else {
         //setLatestNewsBarHTML('Our team has recently added <b><a target="_blank" style="color: black;text-decoration: underline;" href="' + window.location.href + '?q=book:%22al-amali%22">Al-Amali</a></b>, <b><a target="_blank" style="color: black;text-decoration: underline;" href="' + window.location.href + '?q=book%3A%22Khisal%22">Al Khisal</a></b> and <b><a target="_blank" style="color: black;text-decoration: underline;" href="' + window.location.href + '?q=book%3A%22Uyun%22">Uyun Akhbar Al-Rida</a></b> to our Collection!');
         // show default mark-down welcome page
@@ -329,6 +347,109 @@ function resolveCollectionIdParam() {
 
 function isCollectionMode() {
     return !!resolveCollectionIdParam();
+}
+
+/** The values of a repeatable URL param, trimmed, with the empty ones dropped. */
+function getInitialParamValues(name) {
+    try {
+        return new URLSearchParams(window.location.search || '').getAll(name).map(function(value) {
+            return String(value || '').trim();
+        }).filter(function(value) {
+            return !!value;
+        });
+    } catch (e) {
+        return [];
+    }
+}
+
+/**
+ * The book and narrator pins in the address. Not validated here: the server normalises them
+ * (case, duplicates, caps, merged narrators) and answers with the pins it applied, which
+ * the page then adopts and writes back to the address bar.
+ */
+function getInitialFacetParams() {
+    if (isCollectionMode()) {
+        // The collections endpoint filters by tags only.
+        return { books: [], narrators: [] };
+    }
+    return {
+        books: getInitialParamValues('book'),
+        narrators: getInitialParamValues('narrator')
+    };
+}
+
+function hasFacetParams() {
+    var facets = getInitialFacetParams();
+    return getInitialTopicTags().length > 0 || facets.books.length > 0 || facets.narrators.length > 0;
+}
+
+/**
+ * The one writer of a search URL's query string, so that two views of the same filter state
+ * always have the same address: q, match_mode, topic_tags, book, narrator, then the rest.
+ * Returns '' or a string starting with '?'.
+ */
+function buildSearchUrl(state) {
+    var parts = [];
+    var add = function(key, value) {
+        parts.push(encodeURIComponent(key) + '=' + encodeURIComponent(value));
+    };
+    if (state.q) {
+        add('q', state.q);
+    }
+    if (state.matchMode) {
+        add('match_mode', state.matchMode);
+    }
+    (state.topicTags || []).forEach(function(tag) { add('topic_tags', tag); });
+    (state.books || []).forEach(function(slug) { add('book', slug); });
+    (state.narrators || []).forEach(function(id) { add('narrator', id); });
+    (state.extra || []).forEach(function(pair) {
+        if (pair[1] !== '' && pair[1] !== null && pair[1] !== undefined) {
+            add(pair[0], pair[1]);
+        }
+    });
+    return parts.length ? '?' + parts.join('&') : '';
+}
+
+function sameList(left, right) {
+    return left.length === right.length && left.every(function(value, index) {
+        return value === right[index];
+    });
+}
+
+/** gtag 'filter' event for every pin and unpin (issue #170, section 8.10). */
+function trackFilter(type, value, action) {
+    if (typeof gtag === 'function') {
+        gtag('event', 'filter', { filter_type: type, filter_value: value, action: action });
+    }
+}
+
+function visibleFilterCount(mobile) {
+    return mobile ? 5 : INITIAL_VISIBLE_TAG_FILTERS;
+}
+
+function collapseOptions(options, expanded, mobile) {
+    return expanded ? options : options.slice(0, visibleFilterCount(mobile));
+}
+
+/** Pinned first, then by count (an uncounted pin is not worse than a counted one), then by name. */
+function pinnedFirstByCount(left, right) {
+    if (left.pinned !== right.pinned) {
+        return left.pinned ? -1 : 1;
+    }
+    var l = left.count === null ? -1 : left.count;
+    var r = right.count === null ? -1 : right.count;
+    if (r !== l) {
+        return r - l;
+    }
+    return left.label.localeCompare(right.label);
+}
+
+/**
+ * Which of the three filter sections start open: none. The results come first; the pins
+ * are on show in the «Filtered by» row and in each closed section's summary line.
+ */
+function initialFacetOpen() {
+    return { topic: false, book: false, narrator: false };
 }
 
 function getInitialTopicTags() {
@@ -820,6 +941,13 @@ function setupGlobalSearchSubmit() {
             return;
         }
         if (isSearchBarFocused()) {
+            return;
+        }
+        // Enter on a control activates that control. This listener used to treat every Enter
+        // on the page as a request to search, which made a focused filter pill unusable by
+        // keyboard: it re-ran the search and reloaded the page instead of toggling the pin.
+        var target = e.target && e.target.closest ? e.target : null;
+        if (target && target.closest('button, a[href], select, textarea, .search-facet, .search-active-filters')) {
             return;
         }
         if (!shouldTriggerSearchOnEnter(getPendingSearchTerms(), suppressKeyboardSearchSubmitUntil, Date.now())) {
@@ -1574,7 +1702,8 @@ function toggleUserProfileMenu() {
 }
 
 function ensurePublicHomeVisible() {
-    if ((getQueryStringValue('q') || '').trim() || isCollectionMode()) {
+    // A filter alone (/?narrator=...) is a search too: the welcome page must not replace it.
+    if ((getQueryStringValue('q') || '').trim() || isCollectionMode() || hasFacetParams()) {
         return;
     }
     if (welcomeContentLoading) {
@@ -2982,24 +3111,32 @@ function submitSearchQuery(modeOverride) {
 }
 
 function redirectToSearchResult(query, page, sortFields, focusId, matchMode, entryContext) {
-    var queryParamString = '?q=' + encodeURIComponent(query.trim())
+    var matchValue = normalizeSearchMatchMode(typeof matchMode === 'string' ? matchMode : resolveSearchMatchModeParam());
+    var extra = [];
     if (sortFields) {
-        queryParamString += '&sort_fields=' + encodeURIComponent(sortFields.trim())
+        extra.push(['sort_fields', sortFields.trim()]);
     }
     if (page) {
-        queryParamString += '&page=' + page;
+        extra.push(['page', page]);
     }
-    var matchValue = normalizeSearchMatchMode(typeof matchMode === 'string' ? matchMode : resolveSearchMatchModeParam());
-    queryParamString += '&match_mode=' + encodeURIComponent(matchValue);
     var entryValue = (entryContext || resolveEntryContextParam() || '').toLowerCase();
     if (entryValue === 'browse') {
-        queryParamString += '&entry=browse';
+        extra.push(['entry', 'browse']);
     }
     if (focusId) {
-        queryParamString += '&focus_id=' + encodeURIComponent(String(focusId).trim());
+        extra.push(['focus_id', String(focusId).trim()]);
     }
+    // New words keep where the reader is looking (book and narrator) and drop what was
+    // counted from the old words (topic tags). Issue #170, decision D8.
+    var pins = getInitialFacetParams();
     window.location.href = window.location.protocol + "//" +
-        window.location.host + window.location.pathname + queryParamString;
+        window.location.host + window.location.pathname + buildSearchUrl({
+            q: query.trim(),
+            matchMode: matchValue,
+            books: pins.books,
+            narrators: pins.narrators,
+            extra: extra
+        });
 }
 
 function buildCollectionViewUrl(collectionId, page, topicTags) {
@@ -3644,7 +3781,7 @@ function buildFacetSummary(facets) {
  * volume, part or chapter page instead, so nothing enters that state and nothing is left
  * to leave it in.
  */
-function syncChromeForQuery(query, sortFields) {
+function syncChromeForQuery(query, sortFields, facetOnly) {
     var queryBar = document.getElementById('queryBar');
     var hadithView = document.getElementById('hadithView');
     var welcome = document.getElementById('welcome');
@@ -3654,7 +3791,7 @@ function syncChromeForQuery(query, sortFields) {
     }
     if (document && document.body) {
         document.body.classList.toggle('is-collection-mode', activeCollectionMode);
-        document.body.classList.toggle('is-search-mode', !!query && !activeCollectionMode);
+        document.body.classList.toggle('is-search-mode', (!!query || !!facetOnly) && !activeCollectionMode);
     }
     if (queryBar) {
         queryBar.classList.toggle('is-hidden', activeCollectionMode);
@@ -3954,6 +4091,7 @@ function buildPdfExportMarkup(options) {
         '.pdf-card__index{font:800 12px/1.2 "Manrope",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-strong);}' +
         '.pdf-card__reference{font:600 12px/1.4 "Manrope",sans-serif;color:#617284;text-align:right;}' +
         '.pdf-card__english{font-size:16px;color:#243546;}' +
+        '.pdf-card__english,.pdf-card__arabic,.pdf-card__reference,.pdf-meta,.pdf-subtitle{overflow-wrap:anywhere;}' +
         '.pdf-card__arabic{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(64,49,26,.12);font:700 24px/1.9 "Amiri","Scheherazade New",serif;color:#1c2f41;}' +
         '.pdf-card__tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}' +
         '.pdf-tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:rgba(23,77,119,.08);border:1px solid rgba(23,77,119,.12);font:700 11px/1.2 "Manrope",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1f5c86;}' +
@@ -3972,13 +4110,12 @@ function buildPdfExportMarkup(options) {
                     + escapeHtml(t('pdf.eyebrow', 'The Hadith Database')) + '</div>' +
                 '<h1 class="pdf-title">' + title + '</h1>' +
                 (subtitle ? '<div class="pdf-subtitle">' + subtitle + '</div>' : '') +
-                '<div class="pdf-meta">' + metaLine + (metaLine ? ' · ' : '')
+                '<div class="pdf-meta">' + metaLine.replace(/^\s*·\s*/, '') + (metaLine ? ' · ' : '')
                     + escapeHtml(t('pdf.generated', 'Generated {0}').replace('{0}', generatedAt))
                     + '</div>' +
             '</header>' +
             '<section class="pdf-grid">' + cards + '</section>' +
         '</div>' +
-        '<script>window.addEventListener("load",function(){setTimeout(function(){window.print();},300);});<\/script>' +
         '</body></html>';
 }
 
@@ -3991,11 +4128,14 @@ function openPdfExportWindow(options) {
     var iframe = document.createElement('iframe');
     iframe.id = frameId;
     iframe.setAttribute('aria-hidden', 'true');
+    // A page-sized frame, out of sight. At 0x0 a browser that prints a frame at its own
+    // size laid the export out in no width at all: right-to-left text overflows to the
+    // left, so the Arabic export printed past the page's edge.
     iframe.style.position = 'fixed';
-    iframe.style.right = '0';
-    iframe.style.bottom = '0';
-    iframe.style.width = '0';
-    iframe.style.height = '0';
+    iframe.style.top = '0';
+    iframe.style.left = '-10000px';
+    iframe.style.width = '794px';
+    iframe.style.height = '1123px';
     iframe.style.border = '0';
     iframe.style.opacity = '0';
     iframe.style.pointerEvents = 'none';
@@ -4017,16 +4157,23 @@ function openPdfExportWindow(options) {
     }
 
     iframe.onload = function() {
-        try {
-            frameWindow.focus();
-            frameWindow.print();
-        } finally {
-            window.setTimeout(function() {
-                if (iframe.parentNode) {
-                    iframe.parentNode.removeChild(iframe);
-                }
-            }, 1000);
-        }
+        // Once, and only when the Amiri and Manrope faces have arrived: printed before
+        // that, the first page comes out in a fallback face.
+        var fontsReady = frameDocument.fonts && frameDocument.fonts.ready
+            ? frameDocument.fonts.ready : Promise.resolve();
+        var timeout = new Promise(function(resolve) { window.setTimeout(resolve, 2500); });
+        Promise.race([fontsReady, timeout]).then(function() {
+            try {
+                frameWindow.focus();
+                frameWindow.print();
+            } finally {
+                window.setTimeout(function() {
+                    if (iframe.parentNode) {
+                        iframe.parentNode.removeChild(iframe);
+                    }
+                }, 1000);
+            }
+        });
     };
     frameDocument.open();
     frameDocument.write(html);
@@ -4767,6 +4914,25 @@ function setupVue(query, page, sortFields) {
             activeTopicTags: getInitialTopicTags(),
             tagFilterExpanded: false,
             topicTagFacets: {},
+            // Book and narrator pins. Slugs and ids, as in the address; the server's
+            // appliedFilters replace them once it has normalised them.
+            activeBooks: getInitialFacetParams().books,
+            activeNarrators: getInitialFacetParams().narrators,
+            // Labels for the pins, from appliedFilters: a pinned man is not always among
+            // the thirty counted (no results, say), and his chip still needs his name.
+            appliedFacetLabels: { books: {}, narrators: {} },
+            bookFacets: [],
+            narratorFacets: [],
+            // False once a first page answers without the facet keys: the kill switch.
+            facetsEnabled: true,
+            bookFilterExpanded: false,
+            narratorFilterExpanded: false,
+            narratorHelpOpen: false,
+            facetOpen: initialFacetOpen(),
+            // A later page that came back empty while the total says more: stop asking.
+            appendExhausted: false,
+            // The last search request failed: never shown as «no narrations match».
+            searchFailed: false,
             baseNarrationTotal: 0,
             searchResultOrdinalMap: {},
             visibleNarrationCount: INITIAL_VISIBLE_NARRATIONS,
@@ -4785,12 +4951,15 @@ function setupVue(query, page, sortFields) {
             collectionSearchQuery: '',
             sidecarWidth: 304,
             sidecarResizeState: null,
-            mobileViewport: typeof window !== 'undefined' ? window.innerWidth <= 768 : false
+            mobileViewport: typeof window !== 'undefined' ? window.innerWidth <= 768 : false,
+            // Phones: the filters live in a bottom sheet, opened from the bar above the results.
+            filterSheetOpen: false
         },
         // runs when the Vue instance has initialized.
         mounted: function() {
             this.loadTaxonomy();
             this.fetchNarrations();
+            this.$nextTick(this.ensureNarratorSearch);
             this.initCollectionSidebar();
             this.restoreSidecarWidthPreference();
             var self = this;
@@ -4828,6 +4997,30 @@ function setupVue(query, page, sortFields) {
             window.removeEventListener('resize', this._handleSidecarResizeWindow);
             window.removeEventListener('resize', this._handleViewportResize);
             document.body.classList.remove('is-resizing-sidecar');
+            if (this._narratorSelect) {
+                this._narratorSelect.destroy();
+                this._narratorSelect = null;
+            }
+        },
+        watch: {
+            headingPlain: function(text) {
+                // Tabs and bookmarks read sensibly while a filter is on.
+                if (!this.collectionMode && this.hasAnyPins && text) {
+                    document.title = text + ' \u2014 ' + t('site.name', 'The Hadith Database');
+                }
+            },
+            narratorCapReached: function() {
+                this.syncNarratorSearchState();
+            },
+            mobileViewport: function(mobile) {
+                // Widened past a phone with the sheet up: the panel is inline again.
+                if (!mobile && this.filterSheetOpen) {
+                    this.closeFilterSheet();
+                }
+            },
+            narratorFacetVisible: function() {
+                this.$nextTick(this.ensureNarratorSearch);
+            }
         },
         computed: {
             queryState: function() {
@@ -4847,15 +5040,35 @@ function setupVue(query, page, sortFields) {
             hasKeywordQuery: function() {
                 return !!this.queryState.keywordQuery;
             },
+            hasAnyPins: function() {
+                return this.activeTopicTags.length > 0
+                    || this.activeBooks.length > 0
+                    || this.activeNarrators.length > 0;
+            },
+            /** How many narrations the list can reach: the server's filtered total, never past the window. */
+            revealTotal: function() {
+                var target = this.hasAnyPins ? (Number(this.totalHits) || 0) : this.filteredNarrationTotal;
+                return Math.min(target, SEARCH_WINDOW_CAP);
+            },
+            windowCapReached: function() {
+                return !this.collectionMode
+                    && this.allNarrations.length >= SEARCH_WINDOW_CAP
+                    && (Number(this.totalHits) || 0) > SEARCH_WINDOW_CAP;
+            },
+            windowCapText: function() {
+                return t('js.facets.windowCap',
+                    'Showing the first {0}. Add words or filters to narrow the list.')
+                    .replace('{0}', localeDigits(SEARCH_WINDOW_CAP.toLocaleString(
+                        window.I18N_LOCALE === 'ar' ? 'ar-EG' : undefined)));
+            },
             hasMoreNarrationsToReveal: function() {
-                if (this.collectionMode) {
+                if (this.collectionMode || this.appendExhausted) {
                     return false;
                 }
-                // When tags are active, compare against matching narrations count
-                var targetCount = this.activeTopicTags.length > 0
-                    ? this.matchingNarrationsTotal
-                    : this.filteredNarrationTotal;
-                return this.narrations.length < targetCount;
+                // The server filters by topic, book and narrator, so what is on the page is
+                // the answer and the total is the server's: counting matches among the
+                // loaded hundred stopped the scroll after the first page.
+                return this.narrations.length < this.revealTotal;
             },
             scopeBreadcrumbText: function() {
                 if (!this.hasActiveScope) {
@@ -4891,7 +5104,44 @@ function setupVue(query, page, sortFields) {
                     ? this.narratorMatches
                     : this.narratorMatches.slice(0, 3);
             },
+            /** Words in the search box, as opposed to a bare filter. */
+            hasWords: function() {
+                var words = String(this.queryStr || '').trim();
+                return !!words && words !== '*' && words !== '*:*';
+            },
+            /**
+             * The heading as the pieces a template can draw without v-html. «Narrations with
+             * {names} in the chain» carries links, so it is a before and an after around
+             * the names and not one string.
+             */
+            /** A new list is on its way and the old one is gone: no count is true yet. */
+            resultsRefreshing: function() {
+                return !this.collectionMode && this.narrationsLoading && this.allNarrations.length === 0;
+            },
+            headingParts: function() {
+                var count = this.resultsRefreshing ? '\u2026' : localeDigits((Number(this.totalHits) || 0).toLocaleString(
+                    window.I18N_LOCALE === 'ar' ? 'ar-EG' : undefined));
+                if (!this.collectionMode && !this.hasWords && this.activeNarrators.length > 0) {
+                    var pattern = t('js.facets.withInChain', 'Narrations with {0} in the chain');
+                    var at = pattern.indexOf('{0}');
+                    return {
+                        kind: 'narrators',
+                        before: at < 0 ? '' : pattern.slice(0, at),
+                        after: at < 0 ? '' : pattern.slice(at + 3),
+                        count: count
+                    };
+                }
+                return { kind: 'text', text: this.headingText, count: count };
+            },
             resultsHeadingText: function() {
+                return this.headingText;
+            },
+            /** The heading as plain text, for document.title and for the headings that are only text. */
+            headingText: function() {
+                // Between a pin and its answer the old count would be wrong: say it is coming.
+                if (this.resultsRefreshing && this.hasWords) {
+                    return t('js.facets.searching', 'Searching\u2026');
+                }
                 if (this.collectionMode) {
                     if (this.activeTopicTags.length > 0) {
                         return t('js.showingSaved', 'Showing {0}/{1} saved hadith')
@@ -4900,16 +5150,62 @@ function setupVue(query, page, sortFields) {
                     }
                     return this.collectionTitle || t('js.savedHadith', 'Saved Hadith');
                 }
-                if (this.activeTopicTags.length > 0) {
-                    var tagTotal = this.topicTagTotalForActive;
-                    var totalCount = Number(this.baseNarrationTotal) || Number(this.totalHits) || 0;
+                var shown = (Number(this.totalHits) || 0).toLocaleString(
+                    window.I18N_LOCALE === 'ar' ? 'ar-EG' : undefined);
+                if (this.hasAnyPins && this.hasWords) {
+                    // totalHits is the filtered total. It used to be the largest single
+                    // tag's count, which is wrong for two tags: the intersection is smaller.
+                    var base = Number(this.baseNarrationTotal) || Number(this.totalHits) || 0;
                     return t('js.showingResults', 'Showing {0}/{1} results')
-                        .replace('{0}', localeDigits(tagTotal || this.matchingNarrationsCount))
-                        .replace('{1}', localeDigits(totalCount));
+                        .replace('{0}', localeDigits(shown))
+                        .replace('{1}', localeDigits(base.toLocaleString(
+                            window.I18N_LOCALE === 'ar' ? 'ar-EG' : undefined)));
                 }
-                var total = (Number(this.totalHits) || 0);
-                return t('js.resultsFound', '{0} results found.')
-                    .replace('{0}', total.toLocaleString(window.I18N_LOCALE === 'ar' ? 'ar-EG' : undefined));
+                if (this.hasAnyPins && this.activeNarrators.length > 0) {
+                    return t('js.facets.withInChain', 'Narrations with {0} in the chain')
+                        .replace('{0}', this.activeNarrators.map(function(id) {
+                            return this.narratorLabelFor(id);
+                        }, this).join(this.narratorJoiner))
+                        + ' \u2014 ' + localeDigits(shown);
+                }
+                if (this.hasAnyPins) {
+                    return t('js.facets.narrationCount', '{0} narrations').replace('{0}', localeDigits(shown));
+                }
+                return t('js.resultsFound', '{0} results found.').replace('{0}', localeDigits(shown));
+            },
+            /** Between two names: «A and B»; in Arabic «و» joins the next name, «أ وب». */
+            narratorJoiner: function() {
+                var and = t('js.facets.and', 'and');
+                return this.arabicSite ? ' ' + and : ' ' + and + ' ';
+            },
+            headingPlain: function() {
+                return this.headingText;
+            },
+            /** Zero results under a pin: an inline panel, not the «No results» dialog. */
+            showNoneMatch: function() {
+                return !this.collectionMode && !this.narrationsLoading && this.hasAnyPins
+                    && !this.searchFailed
+                    && this.allNarrations.length === 0 && (Number(this.totalHits) || 0) === 0;
+            },
+            /** One book pinned and no words: the book's own chapter pages are a better way in. */
+            browseBookLink: function() {
+                if (this.collectionMode || this.hasWords || this.activeBooks.length !== 1
+                        || this.activeNarrators.length > 0 || this.activeTopicTags.length > 0) {
+                    return null;
+                }
+                var slug = this.activeBooks[0];
+                var option = this.bookFilterOptions.filter(function(o) { return o.slug === slug; })[0];
+                if (!option) {
+                    return null;
+                }
+                var pattern = t('js.facets.browseBook', 'Browse {0} by chapter \u2192');
+                var at = pattern.indexOf('{0}');
+                return {
+                    href: localeHref('/books/' + slug),
+                    before: at < 0 ? pattern : pattern.slice(0, at),
+                    after: at < 0 ? '' : pattern.slice(at + 3),
+                    label: option.label
+                };
             },
             matchingNarrationsCount: function() {
                 var self = this;
@@ -4922,18 +5218,17 @@ function setupVue(query, page, sortFields) {
                     }
                     return Number(this.totalHits) || 0;
                 }
-                // In search mode, count matching items from loaded results
-                if (!this.activeTopicTags.length) {
-                    return Array.isArray(this.allNarrations) ? this.allNarrations.length : 0;
+                // In search mode the server has already filtered, and its total is the count.
+                if (this.hasAnyPins) {
+                    return Number(this.totalHits) || 0;
                 }
-                return this.allNarrations.filter(function(item) {
-                    return self.matchesActiveTopicTags(item);
-                }).length;
+                return Array.isArray(this.allNarrations) ? this.allNarrations.length : 0;
             },
             filteredNarrationsAll: function() {
                 var self = this;
-                // Filter by active topic tags
-                if (!this.activeTopicTags.length) {
+                // Only a collection filters in the browser: its endpoint pages by tag on the
+                // server too, but a saved set is small and the pills there count what is loaded.
+                if (!this.collectionMode || !this.activeTopicTags.length) {
                     return this.allNarrations;
                 }
                 return this.allNarrations.filter(function(item) {
@@ -4965,8 +5260,10 @@ function setupVue(query, page, sortFields) {
                 return '';
             },
             matchingNarrationsTotal: function() {
-                // When tags are active, show count of matching narrations
                 var self = this;
+                if (!this.collectionMode) {
+                    return this.hasAnyPins ? (Number(this.totalHits) || 0) : this.filteredNarrationTotal;
+                }
                 if (!this.activeTopicTags.length) {
                     return this.filteredNarrationTotal;
                 }
@@ -5039,6 +5336,252 @@ function setupVue(query, page, sortFields) {
                 var visibleCount = this.mobileViewport ? 5 : INITIAL_VISIBLE_TAG_FILTERS;
                 return Array.isArray(this.tagFilterOptions)
                     && this.tagFilterOptions.length > visibleCount;
+            },
+            /**
+             * The three tiles stay put. A section with one option or none is shown settled
+             * (see facetSettled) rather than taken away: a tile that vanishes moves the others
+             * and hides a fact worth seeing - that every result is in one book.
+             */
+            topicFacetVisible: function() {
+                if (this.collectionMode) {
+                    return this.tagFilterOptions.length >= 2 || this.activeTopicTags.length > 0;
+                }
+                return true;
+            },
+            /** The scope breadcrumb already shows and clears a book written into the words. */
+            bookFacetVisible: function() {
+                return !this.collectionMode && this.facetsEnabled && !this.hasActiveScope;
+            },
+            narratorFacetVisible: function() {
+                return !this.collectionMode && this.facetsEnabled;
+            },
+            bookCapReached: function() {
+                return this.activeBooks.length >= FACET_MAX_BOOKS;
+            },
+            narratorCapReached: function() {
+                return this.activeNarrators.length >= FACET_MAX_NARRATORS;
+            },
+            bookFilterOptions: function() {
+                var self = this;
+                var rows = {};
+                (this.bookFacets || []).forEach(function(facet) {
+                    if (facet && facet.slug) {
+                        rows[facet.slug] = facet;
+                    }
+                });
+                this.activeBooks.forEach(function(slug) {
+                    if (!rows[slug]) {
+                        // pinned but not counted in these results: still shown, still removable
+                        rows[slug] = Object.assign({ slug: slug, count: null },
+                            self.appliedFacetLabels.books[slug] || {});
+                    }
+                });
+                return Object.keys(rows).map(function(slug) {
+                    var row = rows[slug];
+                    var label = (self.arabicSite && row.nameAr) || row.name || slug;
+                    return {
+                        slug: slug,
+                        label: label,
+                        title: (self.arabicSite ? (row.name || '') : (row.nameAr || '')) || label,
+                        count: row.count === null || row.count === undefined ? null : Number(row.count),
+                        pinned: self.activeBooks.indexOf(slug) >= 0
+                    };
+                }).sort(pinnedFirstByCount);
+            },
+            visibleBookFilterOptions: function() {
+                return collapseOptions(this.bookFilterOptions, this.bookFilterExpanded, this.mobileViewport);
+            },
+            hasCollapsedBookFilters: function() {
+                return this.bookFilterOptions.length > visibleFilterCount(this.mobileViewport);
+            },
+            narratorFilterOptions: function() {
+                var self = this;
+                var rows = {};
+                (this.narratorFacets || []).forEach(function(facet) {
+                    if (facet && facet.id) {
+                        rows[facet.id] = facet;
+                    }
+                });
+                this.activeNarrators.forEach(function(id) {
+                    if (!rows[id]) {
+                        rows[id] = Object.assign({ id: id, count: null },
+                            self.appliedFacetLabels.narrators[id] || {});
+                    }
+                });
+                return Object.keys(rows).map(function(id) {
+                    var row = rows[id];
+                    // One name: his page's heading. Never an alias - aliases are shared
+                    // between men, so a chip made of one would look like another man.
+                    var ar = String(row.display_ar || '').trim();
+                    var en = String(row.display_en || '').trim();
+                    var label = self.arabicSite ? (ar || en) : (en || ar);
+                    var other = self.arabicSite ? en : ar;
+                    // Until the answer names him, an ellipsis: «n000394» in a heading reads
+                    // as a broken page, and a shared link always opens on that moment.
+                    return {
+                        id: id,
+                        slug: row.slug || '',
+                        ar: ar,
+                        unnamed: !label,
+                        label: label || '\u2026',
+                        title: other && other !== label ? label + ' \u00b7 ' + other : (label || ''),
+                        hint: '',
+                        count: row.count === null || row.count === undefined ? null : Number(row.count),
+                        pinned: self.activeNarrators.indexOf(id) >= 0
+                    };
+                }).sort(pinnedFirstByCount);
+            },
+            visibleNarratorFilterOptions: function() {
+                var shown = collapseOptions(this.narratorFilterOptions, this.narratorFilterExpanded,
+                    this.mobileViewport);
+                // Two visible pills with one label look like one man: tell them apart.
+                var groups = {};
+                shown.forEach(function(option) {
+                    if (option.unnamed) {
+                        return;
+                    }
+                    var key = option.label.trim().toLowerCase();
+                    (groups[key] = groups[key] || []).push(option);
+                });
+                var arabicSite = this.arabicSite;
+                return shown.map(function(option) {
+                    var group = option.unnamed ? [] : groups[option.label.trim().toLowerCase()];
+                    var hint = '';
+                    if (group.length > 1) {
+                        var sameAr = group.filter(function(other) { return other.ar === option.ar; }).length;
+                        hint = (!arabicSite && option.ar && sameAr === 1) ? option.ar : '\u00b7 ' + option.id;
+                    }
+                    return Object.assign({}, option, { hint: hint });
+                });
+            },
+            hasCollapsedNarratorFilters: function() {
+                return this.narratorFilterOptions.length > visibleFilterCount(this.mobileViewport);
+            },
+            /** How many filter tiles stand side by side. */
+            visibleFacetCount: function() {
+                return [this.topicFacetVisible, this.bookFacetVisible, this.narratorFacetVisible]
+                    .filter(Boolean).length || 1;
+            },
+            /**
+             * How many options each section holds, for its tile. The narrator list is the
+             * top 30 men of these results, so a full list says «30+»: the box finds the rest.
+             */
+            facetAvailable: function() {
+                function phrase(n, one, many, plus) {
+                    if (!n) {
+                        return '';
+                    }
+                    var shown = localeDigits(String(n)) + (plus ? '+' : '');
+                    return (n === 1 && !plus ? one : many).replace('{0}', shown);
+                }
+                return {
+                    topic: phrase(this.tagFilterOptions.length,
+                        t('js.facets.topicsOne', '1 topic'), t('js.facets.topicsMany', '{0} topics')),
+                    book: phrase(this.bookFilterOptions.length,
+                        t('js.facets.booksOne', '1 book'), t('js.facets.booksMany', '{0} books')),
+                    narrator: phrase(this.narratorFilterOptions.length,
+                        t('js.facets.narratorsOne', '1 narrator'), t('js.facets.narratorsMany', '{0} narrators'),
+                        (this.narratorFacets || []).length >= 30)
+                };
+            },
+            /** The first few options of each section, shown on its tile while it is closed. */
+            facetPreview: function() {
+                // Side by side only: on a phone the sheet shows every option a tap away, and
+                // a preview there would only make the sheet longer.
+                var size = this.mobileViewport ? 0 : 3;
+                var self = this;
+                function cut(rows, key) {
+                    if (self.facetSettled[key]) {
+                        return { items: [], more: 0 };
+                    }
+                    return { items: rows.slice(0, size), more: Math.max(0, rows.length - size) };
+                }
+                return {
+                    topic: cut(this.tagFilterOptions.map(function(o) {
+                        return { key: o.slug, label: o.label, title: o.label, count: o.count,
+                            pinned: self.activeTopicTags.indexOf(o.slug) >= 0, disabled: false };
+                    }), 'topic'),
+                    book: cut(this.bookFilterOptions.map(function(o) {
+                        return { key: o.slug, label: o.label, title: o.title, count: o.count, pinned: o.pinned,
+                            disabled: self.bookCapReached && !o.pinned };
+                    }), 'book'),
+                    narrator: cut(this.narratorFilterOptions.map(function(o) {
+                        return { key: o.id, label: o.label, title: o.title, count: o.count, pinned: o.pinned,
+                            disabled: self.narratorCapReached && !o.pinned };
+                    }), 'narrator')
+                };
+            },
+            /** A section with nothing to choose between: one option or none, and no pin. */
+            facetSettled: function() {
+                return {
+                    topic: this.tagFilterOptions.length <= 1 && this.activeTopicTags.length === 0,
+                    book: this.bookFilterOptions.length <= 1 && this.activeBooks.length === 0,
+                    narrator: this.narratorFilterOptions.length <= 1 && this.activeNarrators.length === 0
+                };
+            },
+            /** Every pin in force, for the phone's Filter button. */
+            pinCount: function() {
+                return this.activeTopicTags.length + this.activeBooks.length + this.activeNarrators.length;
+            },
+            /** The sheet's closing button says what closing it will show. */
+            sheetShowLabel: function() {
+                if (this.resultsRefreshing) {
+                    return t('js.facets.searching', 'Searching\u2026');
+                }
+                var n = Number(this.totalHits) || 0;
+                if (n === 1) {
+                    return t('js.facets.showResultsOne', 'Show 1 result');
+                }
+                return t('js.facets.showResults', 'Show {0} results').replace('{0}',
+                    localeDigits(n.toLocaleString(window.I18N_LOCALE === 'ar' ? 'ar-EG' : undefined)));
+            },
+            /** The line under each tile's title: what it is set to, or that it is open. */
+            facetSummary: function() {
+                var self = this;
+                function list(labels, none) {
+                    if (!labels.length) {
+                        return none;
+                    }
+                    return labels.length === 1 ? labels[0]
+                        : labels[0] + ' ' + t('js.facets.andMore', '+{0}').replace('{0}', localeDigits(String(labels.length - 1)));
+                }
+                var settled = this.facetSettled;
+                function only(options, pattern) {
+                    return options.length === 1
+                        ? pattern.replace('{0}', options[0].label)
+                        : t('js.facets.noneHere', 'None in these results');
+                }
+                return {
+                    topic: settled.topic ? only(this.tagFilterOptions, t('js.facets.onlyOne', 'Only {0}'))
+                        : list(this.activeTopicTags.map(function(tag) { return self.taxonomyLabel(tag); }),
+                        t('js.facets.anyTopic', 'Any topic')),
+                    book: settled.book ? only(this.bookFilterOptions, t('js.facets.allInBook', 'All in {0}'))
+                        : list(this.bookFilterOptions.filter(function(o) { return o.pinned; })
+                        .map(function(o) { return o.label; }), t('js.facets.allBooks', 'All books')),
+                    narrator: settled.narrator ? only(this.narratorFilterOptions, t('js.facets.onlyOne', 'Only {0}'))
+                        : list(this.narratorFilterOptions.filter(function(o) { return o.pinned; })
+                        .map(function(o) { return o.label; }), t('js.facets.anyNarrator', 'Any narrator'))
+                };
+            },
+            /** Every pin as one chip, for the row above the sections. */
+            activeFilterChips: function() {
+                var self = this;
+                var chips = [];
+                this.narratorFilterOptions.filter(function(o) { return o.pinned; }).forEach(function(o) {
+                    chips.push({ kind: 'narrator', key: o.id, label: o.label, title: o.title,
+                        typeLabel: t('js.facets.narrator', 'Narrator'),
+                        href: self.narratorPageHref(o) });
+                });
+                this.bookFilterOptions.filter(function(o) { return o.pinned; }).forEach(function(o) {
+                    chips.push({ kind: 'book', key: o.slug, label: o.label, title: o.title,
+                        typeLabel: t('js.facets.book', 'Book'), href: '' });
+                });
+                this.activeTopicTags.forEach(function(tag) {
+                    var label = self.taxonomyLabel(tag);
+                    chips.push({ kind: 'topic', key: tag, label: label, title: label,
+                        typeLabel: t('js.facets.topic', 'Topic'), href: '' });
+                });
+                return chips;
             },
             isAuthenticated: function() {
                 return this.authStateProxy && this.authStateProxy.authenticated;
@@ -5289,20 +5832,40 @@ function setupVue(query, page, sortFields) {
             taxonomyParent: function(slug) {
                 return (this.taxonomy[slug] && this.taxonomy[slug].parent) || '';
             },
-            syncTopicFilterUrl: function() {
+            /**
+             * Writes the filter state into the address bar, in the canonical order
+             * (buildSearchUrl), without adding a history entry: Back still leaves the page in
+             * one step and the address always reproduces what is on screen. Anything else in
+             * the address (sort, focus, collection id) is kept as it is.
+             */
+            syncFacetUrl: function() {
                 if (!window.history || !window.history.replaceState) {
                     return;
                 }
                 try {
-                    var url = new URL(window.location.href);
-                    url.searchParams.delete('topic_tags');
-                    this.activeTopicTags.forEach(function(tag) {
-                        url.searchParams.append('topic_tags', tag);
+                    var params = new URLSearchParams(window.location.search || '');
+                    var own = ['q', 'match_mode', 'topic_tags', 'book', 'narrator'];
+                    var extra = [];
+                    var collectionMode = this.collectionMode;
+                    params.forEach(function(value, key) {
+                        if (own.indexOf(key) >= 0 || (key === 'page' && !collectionMode)) {
+                            return;
+                        }
+                        extra.push([key, value]);
                     });
-                    if (!this.collectionMode) {
-                        url.searchParams.delete('page');
-                    }
-                    window.history.replaceState({}, '', url.toString());
+                    // With the kill switch off the server ignores book and narrator, and
+                    // the address keeps them: harmless, and a reader's link stays whole.
+                    var books = this.facetsEnabled ? this.activeBooks : params.getAll('book');
+                    var narrators = this.facetsEnabled ? this.activeNarrators : params.getAll('narrator');
+                    var query = buildSearchUrl({
+                        q: params.get('q'),
+                        matchMode: params.get('match_mode'),
+                        topicTags: this.activeTopicTags,
+                        books: books,
+                        narrators: narrators,
+                        extra: extra
+                    });
+                    window.history.replaceState({}, '', window.location.pathname + query + window.location.hash);
                 } catch (e) {
                     // ignore
                 }
@@ -5326,21 +5889,315 @@ function setupVue(query, page, sortFields) {
                 } else {
                     this.activeTopicTags.push(slug);
                 }
+                trackFilter('topic', slug, idx >= 0 ? 'remove' : 'add');
                 // Keep tag filter collapsed when selecting tags
                 this.tagFilterExpanded = false;
-                this.visibleNarrationCount = INITIAL_VISIBLE_NARRATIONS;
-                this.syncTopicFilterUrl();
-                this.fetchNarrations();
+                this.afterPinChange();
             },
             clearTagFilters: function() {
                 if (!this.activeTopicTags.length) {
                     return;
                 }
+                this.activeTopicTags.forEach(function(tag) { trackFilter('topic', tag, 'remove'); });
                 this.activeTopicTags = [];
                 this.tagFilterExpanded = false;
+                this.afterPinChange();
+            },
+            /** Every pin change ends here: reset the reveal, rewrite the address, ask again. */
+            afterPinChange: function() {
                 this.visibleNarrationCount = INITIAL_VISIBLE_NARRATIONS;
-                this.syncTopicFilterUrl();
+                this.syncFacetUrl();
+                // Nothing left to look for: the unfiltered list would be all 50,038, so go home.
+                if (!this.collectionMode && !this.hasWords && !this.hasAnyPins) {
+                    window.location.assign(localeHref('/'));
+                    return;
+                }
                 this.fetchNarrations();
+            },
+            toggleBook: function(slug) {
+                var idx = this.activeBooks.indexOf(slug);
+                if (idx >= 0) {
+                    this.activeBooks.splice(idx, 1);
+                } else if (this.bookCapReached) {
+                    return;
+                } else {
+                    this.activeBooks.push(slug);
+                }
+                trackFilter('book', slug, idx >= 0 ? 'remove' : 'add');
+                this.afterPinChange();
+            },
+            toggleNarrator: function(id) {
+                var idx = this.activeNarrators.indexOf(id);
+                if (idx >= 0) {
+                    this.activeNarrators.splice(idx, 1);
+                } else if (this.narratorCapReached) {
+                    return;
+                } else {
+                    this.activeNarrators.push(id);
+                }
+                trackFilter('narrator', id, idx >= 0 ? 'remove' : 'add');
+                this.afterPinChange();
+            },
+            /** A man chosen in the search box; pinning him twice does nothing. */
+            pinNarratorFromSearch: function(man) {
+                if (!man || !man.value || this.activeNarrators.indexOf(man.value) >= 0
+                        || this.narratorCapReached) {
+                    return;
+                }
+                this.$set(this.appliedFacetLabels.narrators, man.value, {
+                    id: man.value, display_ar: man.ar, display_en: man.en, slug: man.slug
+                });
+                this.toggleNarrator(man.value);
+            },
+            removeChip: function(chip) {
+                if (!chip) {
+                    return;
+                }
+                if (chip.kind === 'narrator') {
+                    this.toggleNarrator(chip.key);
+                } else if (chip.kind === 'book') {
+                    this.toggleBook(chip.key);
+                } else {
+                    this.applyTagFilter(chip.key);
+                }
+            },
+            clearAllFilters: function() {
+                this.activeNarrators.forEach(function(id) { trackFilter('narrator', id, 'remove'); });
+                this.activeBooks.forEach(function(slug) { trackFilter('book', slug, 'remove'); });
+                this.activeTopicTags.forEach(function(tag) { trackFilter('topic', tag, 'remove'); });
+                this.activeNarrators = [];
+                this.activeBooks = [];
+                this.activeTopicTags = [];
+                this.tagFilterExpanded = false;
+                this.afterPinChange();
+            },
+            toggleFacet: function(key) {
+                if (this.facetSettled[key]) {
+                    return;
+                }
+                var opening = !this.facetOpen[key];
+                // Side by side, the sections share one panel beneath them: one at a time.
+                if (opening && !this.mobileViewport) {
+                    var self = this;
+                    ['topic', 'book', 'narrator'].forEach(function(other) {
+                        if (other !== key) {
+                            self.$set(self.facetOpen, other, false);
+                        }
+                    });
+                }
+                this.$set(this.facetOpen, key, opening);
+                if (key === 'narrator' && this.facetOpen.narrator) {
+                    this.$nextTick(this.ensureNarratorSearch);
+                }
+            },
+            toggleBookFilterExpansion: function() {
+                this.bookFilterExpanded = !this.bookFilterExpanded;
+            },
+            toggleNarratorFilterExpansion: function() {
+                this.narratorFilterExpanded = !this.narratorFilterExpanded;
+            },
+            /** «His narrations» on the strip: the search filtered to one man. */
+            narratorSearchHref: function(narrator) {
+                if (!narrator || !NARRATOR_ID_PATTERN.test(narrator.person_id || '')) {
+                    return '';
+                }
+                return localeHref('/?narrator=' + narrator.person_id);
+            },
+            narratorPageHref: function(option) {
+                if (!option || !option.id) {
+                    return '#';
+                }
+                return localeHref('/narrator/' + option.id + (option.slug ? '/' + option.slug : ''));
+            },
+            openFilterSheet: function() {
+                this.filterSheetOpen = true;
+                document.body.classList.add('search-sheet-open');
+                var self = this;
+                this.$nextTick(function() {
+                    if (self.$refs.sheetClose) {
+                        self.$refs.sheetClose.focus();
+                    }
+                });
+            },
+            closeFilterSheet: function() {
+                if (!this.filterSheetOpen) {
+                    return;
+                }
+                this.filterSheetOpen = false;
+                document.body.classList.remove('search-sheet-open');
+                var self = this;
+                this.$nextTick(function() {
+                    if (self.$refs.filterOpen) {
+                        self.$refs.filterOpen.focus();
+                    }
+                });
+            },
+            /** Escape closes the sheet, and Tab goes round inside it while it is up. */
+            sheetKeydown: function(event) {
+                if (!this.mobileViewport || !this.filterSheetOpen) {
+                    return;
+                }
+                // Escape in the narrator box closes its list of names, not the sheet.
+                var inFinder = event.target && event.target.closest && event.target.closest('.search-facet__find');
+                if (event.key === 'Escape' && !inFinder) {
+                    event.preventDefault();
+                    this.closeFilterSheet();
+                    return;
+                }
+                if (event.key !== 'Tab') {
+                    return;
+                }
+                var sheet = this.$refs.filterSheet;
+                var focusable = Array.prototype.filter.call(
+                    sheet.querySelectorAll('button:not([disabled]), input, select, a[href], [tabindex]:not([tabindex="-1"])'),
+                    function(el) { return el.offsetParent !== null; });
+                if (!focusable.length) {
+                    return;
+                }
+                var first = focusable[0];
+                var last = focusable[focusable.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            },
+            /** A click on a closed section's preview pins or unpins, as the full list does. */
+            pickPreview: function(kind, key) {
+                if (kind === 'topic') {
+                    this.applyTagFilter(key);
+                } else if (kind === 'book') {
+                    this.toggleBook(key);
+                } else if (kind === 'narrator') {
+                    this.toggleNarrator(key);
+                }
+            },
+            /** His heading as the page names him, for the sentence above the results. */
+            narratorLabelFor: function(id) {
+                var found = this.narratorFilterOptions.filter(function(o) { return o.id === id; })[0];
+                return found ? found.label : '\u2026';
+            },
+            /** The pinned narrators as links for the heading. */
+            headingNarrators: function() {
+                return this.narratorFilterOptions.filter(function(o) { return o.pinned; });
+            },
+            /**
+             * The «Find a narrator» box: a single-select Tom Select that loads men from
+             * /v1/narrators as the reader types, the way the header search does.
+             *
+             * Men the box must not offer: Imams (they cannot be pinned), anything that is not
+             * an n-id, and men who stand in no resolved chain (pinning one always returns
+             * nothing). The server's order is kept and every answer replaces the last.
+             */
+            ensureNarratorSearch: function() {
+                var self = this;
+                var el = this.$refs && this.$refs.narratorFind;
+                if (!el || typeof window.TomSelect !== 'function') {
+                    return;
+                }
+                if (this._narratorSelect) {
+                    if (this._narratorSelect.input === el) {
+                        return;
+                    }
+                    this._narratorSelect.destroy();
+                    this._narratorSelect = null;
+                }
+                var count = function(n) {
+                    return typeof window.narratorCountPhrase === 'function'
+                        ? window.narratorCountPhrase(n, 'js.facets.chainsCount')
+                        : t('js.facets.chainsCount', '{0} narrations').replace('{0}', localeDigits(n));
+                };
+                var control = new window.TomSelect(el, {
+                    maxItems: 1,
+                    create: false,
+                    persist: false,
+                    closeAfterSelect: true,
+                    valueField: 'value',
+                    labelField: 'text',
+                    searchField: ['text', 'other'],
+                    placeholder: t('js.facets.findNarrator', 'Find a narrator\u2026'),
+                    score: function() { return function() { return 1; }; },
+                    loadThrottle: 250,
+                    shouldLoad: function(query) { return String(query || '').trim().length >= 2; },
+                    load: function(query, callback) {
+                        var term = String(query || '').trim();
+                        var ts = this;
+                        fetch('/v1/narrators?q=' + encodeURIComponent(term) + '&per_page=8&with_chains=1')
+                            .then(function(response) { return response.ok ? response.json() : null; })
+                            .then(function(payload) {
+                                var men = ((payload && payload.narrators) || []).filter(function(man) {
+                                    return man && man.kind !== 'imam' && NARRATOR_ID_PATTERN.test(man.person_id || '')
+                                        && Number(man.chains) > 0;
+                                });
+                                ts.clearOptions();
+                                ts.loadedSearches = {};
+                                callback(men.map(function(man) {
+                                    var ar = man.display_ar || '';
+                                    var en = man.display_en || '';
+                                    var name = self.arabicSite ? (ar || en) : (en || ar);
+                                    return {
+                                        value: man.person_id,
+                                        text: name,
+                                        // the other language, on the English site only
+                                        other: self.arabicSite ? '' : (name === en ? ar : en),
+                                        ar: ar, en: en, slug: man.slug || '',
+                                        imams: self.imamLine(man),
+                                        count: count(Number(man.chains))
+                                    };
+                                }));
+                            })
+                            .catch(function() { callback(); });
+                    },
+                    render: {
+                        option: function(data, escape) {
+                            var meta = [];
+                            if (data.other) { meta.push('<bdi>' + escape(data.other) + '</bdi>'); }
+                            if (data.imams) { meta.push('<bdi>' + escape(data.imams) + '</bdi>'); }
+                            meta.push(escape(data.count));
+                            return '<div class="search-facet__opt">'
+                                + '<div class="search-facet__opt-name"><bdi>' + escape(data.text) + '</bdi></div>'
+                                + '<div class="search-facet__opt-meta">' + meta.join(' \u00b7 ') + '</div></div>';
+                        },
+                        item: function(data, escape) {
+                            return '<div><bdi>' + escape(data.text) + '</bdi></div>';
+                        },
+                        no_results: function(data, escape) {
+                            return '<div class="no-results">' + escape(t('js.noSuggestions', 'No results found')) + '</div>';
+                        }
+                    },
+                    onItemAdd: function(value) {
+                        var ts = this;
+                        var man = ts.options[value];
+                        setTimeout(function() {
+                            ts.clear(true);
+                            ts.clearOptions();
+                            ts.close();
+                        }, 0);
+                        self.pinNarratorFromSearch(man);
+                    }
+                });
+                if (control.control_input) {
+                    control.control_input.setAttribute('aria-label', t('js.facets.findNarrator', 'Find a narrator\u2026'));
+                }
+                this._narratorSelect = control;
+                this.syncNarratorSearchState();
+            },
+            syncNarratorSearchState: function() {
+                var control = this._narratorSelect;
+                if (!control) {
+                    return;
+                }
+                var capped = this.narratorCapReached;
+                if (capped) { control.disable(); } else { control.enable(); }
+                if (control.wrapper) {
+                    if (capped) {
+                        control.wrapper.setAttribute('title', t('js.facets.narratorsCap', 'Up to 3 narrators'));
+                    } else {
+                        control.wrapper.removeAttribute('title');
+                    }
+                }
             },
             clearScope: function() {
                 var queryState = extractQueryState(this.queryStr || '');
@@ -5666,11 +6523,11 @@ function setupVue(query, page, sortFields) {
                     return;
                 }
                 var nextVisibleCount = Math.min(
-                    this.filteredNarrationTotal,
+                    this.revealTotal,
                     (Math.max(0, Number(this.visibleNarrationCount) || 0) + REVEAL_BATCH_SIZE)
                 );
                 if (nextVisibleCount > this.allNarrations.length
-                        && this.allNarrations.length < this.totalHits) {
+                        && this.allNarrations.length < Math.min(this.totalHits, SEARCH_WINDOW_CAP)) {
                     this.visibleNarrationCount = nextVisibleCount;
                     if (!this.searchAppendInFlight) {
                         this.page = Math.max(1, Number(this.page) || 1) + 1;
@@ -5963,6 +6820,67 @@ function setupVue(query, page, sortFields) {
                         self.arabicSuggestionLoading = false;
                     });
             },
+            /**
+             * Takes what the server says about the facets from a first-page answer.
+             *
+             * The counts become the pills. The pins the server applied replace the ones the
+             * page asked for: it lowercases ids, drops the unknown and the surplus, follows a
+             * merged narrator to the man he moved to. The address is rewritten to match, and
+             * a narrator that could not be found is said so once.
+             *
+             * Returns true when there is nothing left to show: no words and not one pin
+             * survived, in which case the welcome page is put back instead of the whole corpus.
+             */
+            adoptFacets: function(respJSON) {
+                if (!Array.isArray(respJSON.bookFacets)) {
+                    // The facet keys are absent: the server has them switched off. The page
+                    // keeps the address as it was and shows no Book or Narrator section.
+                    this.facetsEnabled = false;
+                    this.bookFacets = [];
+                    this.narratorFacets = [];
+                    this.activeBooks = [];
+                    this.activeNarrators = [];
+                    // /?narrator=… with the filter off has nothing left to show.
+                    if (!this.hasWords && !this.hasAnyPins) {
+                        document.body.classList.remove('is-search-mode');
+                        displayWelcomeContent();
+                        return true;
+                    }
+                    return false;
+                }
+                this.facetsEnabled = true;
+                this.bookFacets = respJSON.bookFacets;
+                this.narratorFacets = Array.isArray(respJSON.narratorFacets) ? respJSON.narratorFacets : [];
+                var applied = respJSON.appliedFilters;
+                if (!applied) {
+                    return false;
+                }
+                var self = this;
+                var books = (applied.books || []).map(function(book) {
+                    self.$set(self.appliedFacetLabels.books, book.slug, book);
+                    return book.slug;
+                });
+                var narrators = (applied.narrators || []).map(function(man) {
+                    self.$set(self.appliedFacetLabels.narrators, man.id, man);
+                    return man.id;
+                });
+                var changed = !sameList(books, this.activeBooks) || !sameList(narrators, this.activeNarrators);
+                this.activeBooks = books;
+                this.activeNarrators = narrators;
+                if ((applied.droppedNarrators || []).length) {
+                    showToast(t('js.facets.narratorNotFound', 'That narrator could not be found.'), 'warning');
+                    changed = true;
+                }
+                if (changed) {
+                    this.syncFacetUrl();
+                }
+                if (!this.hasWords && !this.hasAnyPins) {
+                    document.body.classList.remove('is-search-mode');
+                    displayWelcomeContent();
+                    return true;
+                }
+                return false;
+            },
             // fetches more narrations to display using the API.
             fetchNarrations: function(options) {
                 var self = this;
@@ -5980,6 +6898,8 @@ function setupVue(query, page, sortFields) {
                     this.narrations = [];
                     this.allNarrations = [];
                     this.topicTagFacets = {};
+                    this.appendExhausted = false;
+                    this.searchFailed = false;
                     this.baseNarrationTotal = 0;
                     this.collectionTitle = '';
                     this.collectionMeta = null;
@@ -5990,6 +6910,7 @@ function setupVue(query, page, sortFields) {
                 }
                 var applyIncomingNarrations = function(respJSON) {
                     if (respJSON.error) {
+                        self.searchFailed = true;
                         self.dismissArabicSuggestion();
                         swal(t('js.oops', 'Oops...'),
                             self.collectionMode
@@ -6000,8 +6921,24 @@ function setupVue(query, page, sortFields) {
                         return;
                     }
                     var items = Array.isArray(respJSON.collection) ? respJSON.collection : [];
+                    if (!self.collectionMode && !appendMode && self.adoptFacets(respJSON)) {
+                        // Every pin was dropped and there are no words: this is the welcome page.
+                        return;
+                    }
+                    if (appendMode && items.length < 1) {
+                        // The total says more but the server has no more to give: stop asking.
+                        self.appendExhausted = true;
+                    }
                     if (items.length < 1 && self.allNarrations.length === 0) {
                         self.dismissArabicSuggestion();
+                        if (!self.collectionMode && self.hasAnyPins) {
+                            // Zero under a filter is an answer, not an error: the panel in
+                            // the page says so and keeps the filters in reach.
+                            self.baseNarrationTotal = Number(respJSON.baseResultSetSize) || 0;
+                            self.totalHits = 0;
+                            self.topicTagFacets = respJSON.topicTagFacets || {};
+                            return;
+                        }
                         if (self.collectionMode) {
                             self.allNarrations = [];
                             self.narrations = [];
@@ -6030,10 +6967,14 @@ function setupVue(query, page, sortFields) {
                     // totalResultSetSize is the filtered count (e.g., 368 matching topic tag)
                     // baseResultSetSize is the unfiltered count (e.g., 1242 total in reading scope)
                     var filteredCount = Number(respJSON.totalResultSetSize) || incoming.length;
-                    var baseCount = Number(respJSON.baseResultSetSize) || filteredCount;
-                    self.baseNarrationTotal = baseCount;
                     self.totalHits = filteredCount;
-                    self.topicTagFacets = respJSON.topicTagFacets || {};
+                    // A later page ran no aggregation and no base count; what the first page
+                    // gave is still on screen and is kept. (Collections send everything every time.)
+                    if (!appendMode || self.collectionMode) {
+                        var baseCount = Number(respJSON.baseResultSetSize) || filteredCount;
+                        self.baseNarrationTotal = baseCount;
+                        self.topicTagFacets = respJSON.topicTagFacets || {};
+                    }
                     self.requestArabicSuggestion(incoming);
                     self.$nextTick(function() {
                         self.focusNarrationFromQuery();
@@ -6078,8 +7019,16 @@ function setupVue(query, page, sortFields) {
                         });
                     return;
                 }
+                // Every request is numbered and only the latest is heard: toggling pins quickly
+                // sends several, and an older answer arriving last would put back a list the
+                // reader has already filtered away.
+                var requestSeq = this._searchRequestSeq = (this._searchRequestSeq || 0) + 1;
+                var isCurrent = function() { return requestSeq === self._searchRequestSeq; };
                 var xhr = new XMLHttpRequest();
                 xhr.onload = function() {
+                    if (!isCurrent()) {
+                        return;
+                    }
                     if (xhr.readyState == XMLHttpRequest.DONE) {
                         var respJSON = {};
                         if (xhr.responseText) {
@@ -6093,12 +7042,19 @@ function setupVue(query, page, sortFields) {
                     }
                 }
                 xhr.onerror = function() {
+                    if (!isCurrent()) {
+                        return;
+                    }
+                    self.searchFailed = true;
                     self.dismissArabicSuggestion();
                     swal(t('js.oops', 'Oops...'),
                         t('js.searchFailed',
                           'Something went wrong while fetching your hadith, please try a different search.'));
                 };
                 xhr.onloadend = function() {
+                    if (!isCurrent()) {
+                        return;
+                    }
                     self.narrationsLoading = false;
                     self.searchAppendInFlight = false;
                     clearPendingSearchTermsIndicator();
@@ -6114,6 +7070,13 @@ function setupVue(query, page, sortFields) {
                 }
                 this.activeTopicTags.forEach(function(tag) {
                     reqUrl += '&topic_tags=' + encodeURIComponent(tag);
+                });
+                // The server filters by these, and normalises them; see adoptFacets.
+                this.activeBooks.forEach(function(slug) {
+                    reqUrl += '&book=' + encodeURIComponent(slug);
+                });
+                this.activeNarrators.forEach(function(id) {
+                    reqUrl += '&narrator=' + encodeURIComponent(id);
                 });
                 reqUrl += '&match_mode=' + encodeURIComponent(resolveSearchMatchModeParam());
                 xhr.open('GET', reqUrl);
@@ -7174,7 +8137,7 @@ function setupVue(query, page, sortFields) {
                 this.editingCollectionTitle = '';
             },
             exportNarrationsPdf: function() {
-                var sourceNarrations = this.activeTopicTags.length > 0 ? this.filteredNarrationsAll : this.allNarrations;
+                var sourceNarrations = this.filteredNarrationsAll;
                 var narrations = Array.isArray(sourceNarrations) ? sourceNarrations.slice() : [];
                 if (!narrations.length) {
                     return;
@@ -7193,6 +8156,17 @@ function setupVue(query, page, sortFields) {
                 var metaLine = this.resultsStatusText;
                 if (tagSummary) {
                     metaLine += ' · ' + t('pdf.tags', 'Tags: {0}').replace('{0}', tagSummary);
+                }
+                // The books and narrators the list is limited to, by the labels on screen.
+                var pinnedBooks = this.bookFilterOptions.filter(function(o) { return o.pinned; })
+                    .map(function(o) { return o.label; }).join(', ');
+                var pinnedMen = this.narratorFilterOptions.filter(function(o) { return o.pinned; })
+                    .map(function(o) { return o.label; }).join(', ');
+                if (pinnedBooks) {
+                    metaLine += ' · ' + t('js.facets.book', 'Book') + ': ' + pinnedBooks;
+                }
+                if (pinnedMen) {
+                    metaLine += ' · ' + t('js.facets.narrator', 'Narrator') + ': ' + pinnedMen;
                 }
                 openPdfExportWindow({
                     title: this.collectionMode

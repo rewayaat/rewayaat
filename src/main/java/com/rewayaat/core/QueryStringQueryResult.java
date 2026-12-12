@@ -58,7 +58,40 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
     private List<String> topicTags = Collections.emptyList();
     private List<String> topicTagsAny = Collections.emptyList();
     private List<String> queryFields = null;
+    /** Narrator ids (chain_links.p) that must all be in the chain; already validated. */
+    private List<String> narratorIds = Collections.emptyList();
+    /** Book names (the {@code book} keyword values) of which any one may hold the narration. */
+    private List<String> bookNames = Collections.emptyList();
+    /** False skips the book and narrator counts: the facet kill switch. */
+    private boolean facetCounts = true;
     private final ObjectMapper mapper = new ObjectMapper();
+
+    /**
+     * Keeps only narrations whose isnād holds every one of these narrators. The ids arrive
+     * validated and normalised by {@link com.rewayaat.service.SearchFacets}; this class
+     * trusts them. A fluent setter, not a constructor parameter, so the callers that never
+     * filter by narrator (the MCP repository) compile and behave as before.
+     */
+    public QueryStringQueryResult withNarrators(List<String> ids) {
+        this.narratorIds = ids == null ? Collections.emptyList() : List.copyOf(ids);
+        return this;
+    }
+
+    /**
+     * Keeps only narrations from any one of these books, given by the {@code book} keyword
+     * value (the name, not the slug). Applied as a post_filter so that the book counts
+     * still show what the other books would add.
+     */
+    public QueryStringQueryResult withBooks(List<String> names) {
+        this.bookNames = names == null ? Collections.emptyList() : List.copyOf(names);
+        return this;
+    }
+
+    /** Turns the book and narrator counts off; the facet-filter kill switch. */
+    public QueryStringQueryResult withFacetCounts(boolean on) {
+        this.facetCounts = on;
+        return this;
+    }
 
     /** «/ar» where the reader is reading Arabic, so a link does not drop him into English. */
     private String linkPrefix = "";
@@ -152,11 +185,14 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
         Highlight highlightBuilder = getHighlightBuilder(this.query);
         SearchRequest searchRequest = buildSearchRequest(query, highlightBuilder);
         boolean hasTopicTags = !topicTags.isEmpty() || !topicTagsAny.isEmpty();
+        boolean hasPins = hasTopicTags || !narratorIds.isEmpty() || !bookNames.isEmpty();
+        // Only the first page counts; an append page already has its base on screen.
+        boolean needsBase = hasPins && page == 0;
 
         try (ESClientProvider provider = new ESClientProvider()) {
-            // If topic tags are applied, first get the base count without topic tag filters
+            // If any filter is applied, first get the base count without them
             long baseHits = 0;
-            if (hasTopicTags) {
+            if (needsBase) {
                 SearchRequest baseRequest = buildBaseSearchRequest(query, highlightBuilder);
                 SearchResponse<Map> baseResp = provider.client().search(baseRequest, Map.class);
                 baseHits = baseResp.hits().total() == null ? 0 : baseResp.hits().total().value();
@@ -175,14 +211,17 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
             if (maxResultWindow > 0) {
                 totalHits = Math.min(totalHits, maxResultWindow);
             }
-            // If no topic tags were applied, baseHits equals totalHits
-            if (!hasTopicTags) {
+            // With no filters, or on an append page that skipped the base count, the base
+            // is the total itself.
+            if (!needsBase) {
                 baseHits = totalHits;
             }
 
             HadithObjectCollection collection = new HadithObjectCollection(
                     new LinkedList<>(new LinkedHashSet<>(hadithes)), totalHits, baseHits);
-            collection.setTopicTagFacets(extractTopicTagFacets(resp));
+            collection.setTopicTagFacets(extractTerms(resp, "topic_tag_counts"));
+            collection.setBookCounts(extractTerms(resp, "book_counts"));
+            collection.setNarratorCounts(narratorCountsOf(extractTerms(resp, "narrator_counts")));
             return collection;
         }
     }
@@ -320,18 +359,38 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
                                         .map(FieldValue::of)
                                         .collect(Collectors.toList())))));
                     }
+                    for (String narratorId : narratorIds) {
+                        // The clause NarratorService counts a man's narrations with, so the
+                        // number here is the number on his page.
+                        b.filter(f -> f.term(t -> t.field("chain_links.p.keyword").value(narratorId)));
+                    }
                     return b;
                 }))
                 .source(sourceConfig)
                 .from(from)
                 .size(size);
+        if (!narratorIds.isEmpty() || !bookNames.isEmpty() || !topicTags.isEmpty() || !topicTagsAny.isEmpty()) {
+            // Elasticsearch stops counting at 10,000 unless asked. Al-Kāfī alone is 14,242,
+            // and the heading, the window cap and the denominator all need the true figure.
+            builder.trackTotalHits(t -> t.enabled(true));
+        }
+
+        // A post_filter, so the book counts below ignore it and a reader who pinned one
+        // book still sees what the others would add. It limits hits and hits.total too.
+        Query bookFilter = bookFilter();
+        if (bookFilter != null) {
+            builder.postFilter(bookFilter);
+        }
 
         if (highlightBuilder != null) {
-            // Highlighting and the facet aggregation exist for the website's result list.
+            // Highlighting and the facet aggregations exist for the website's result list.
             // A tool result has nowhere to render either, and both cost time and bytes.
-            builder.highlight(highlightBuilder)
-                    .aggregations("topic_tag_counts",
-                            a -> a.terms(t -> t.field("topic_tags").size(200)));
+            builder.highlight(highlightBuilder);
+            // First page only: an append page has the facets on screen already, and the
+            // narrator terms aggregation is the dearest thing here.
+            if (page == 0) {
+                addFacetAggregations(builder, bookFilter);
+            }
         }
 
         for (SortOptions sort : this.sortBuilders) {
@@ -339,6 +398,82 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
         }
         return builder.build();
     }
+
+    private Query bookFilter() {
+        if (bookNames.isEmpty()) {
+            return null;
+        }
+        return Query.of(q -> q.terms(t -> t.field("book")
+                .terms(tv -> tv.value(bookNames.stream().map(FieldValue::of).toList()))));
+    }
+
+    /**
+     * The topic, book and narrator counts.
+     *
+     * <p>{@code book_counts} sits at the top level so the book post_filter cannot touch it.
+     * The other two are nested under {@code in_books} when books are pinned, so they count
+     * what the reader is looking at.
+     */
+    private void addFacetAggregations(SearchRequest.Builder builder, Query bookFilter) {
+        if (facetCounts) {
+            builder.aggregations("book_counts", a -> a.terms(t -> t.field("book").size(50)));
+        }
+        if (bookFilter == null) {
+            builder.aggregations("topic_tag_counts", a -> a.terms(t -> t.field("topic_tags").size(200)));
+            if (facetCounts) {
+                builder.aggregations("narrator_counts", a -> a.terms(narratorTerms()));
+            }
+            return;
+        }
+        builder.aggregations(IN_BOOKS, a -> {
+            var nested = a.filter(bookFilter).aggregations(
+                    "topic_tag_counts", sub -> sub.terms(t -> t.field("topic_tags").size(200)));
+            if (facetCounts) {
+                nested = nested.aggregations("narrator_counts", sub -> sub.terms(narratorTerms()));
+            }
+            return nested;
+        });
+    }
+
+    /**
+     * The most frequent people in the chains, with room for the Imams, who are dropped in
+     * {@link #narratorCountsOf} to leave the 30 most frequent narrators.
+     *
+     * <p>No {@code include} pattern. An {@code include: "n[0-9]{6}"} did the same filtering
+     * in Elasticsearch and cost 22ms of a 28ms aggregation on "prayer" (3,664 hits), because
+     * the pattern is run against every term of the field; without it the aggregation took
+     * 5.5ms. The Imams are a fixed handful (13 ids, «i00»-«i12», in the index), so asking for
+     * that many more rows and dropping them here gives the same 30.
+     */
+    private static co.elastic.clients.elasticsearch._types.aggregations.TermsAggregation narratorTerms() {
+        return co.elastic.clients.elasticsearch._types.aggregations.TermsAggregation.of(t -> t
+                .field("chain_links.p.keyword")
+                .size(NARRATOR_FACET_SIZE + IMAM_ROOM));
+    }
+
+    /** The narrators among the counted people, Imams and anything else not «n» + six digits left out. */
+    static Map<String, Long> narratorCountsOf(Map<String, Long> counted) {
+        Map<String, Long> narrators = new java.util.LinkedHashMap<>();
+        if (counted == null) {
+            return narrators;
+        }
+        for (Map.Entry<String, Long> entry : counted.entrySet()) {
+            if (narrators.size() >= NARRATOR_FACET_SIZE) {
+                break;
+            }
+            if (entry.getKey() != null && NARRATOR_ID.matcher(entry.getKey()).matches()) {
+                narrators.put(entry.getKey(), entry.getValue());
+            }
+        }
+        return narrators;
+    }
+
+    private static final java.util.regex.Pattern NARRATOR_ID = java.util.regex.Pattern.compile("n[0-9]{6}");
+    /** More than the Imam ids the chains carry, so dropping them still leaves 30 narrators. */
+    static final int IMAM_ROOM = 14;
+
+    static final String IN_BOOKS = "in_books";
+    static final int NARRATOR_FACET_SIZE = 30;
 
     /** One hit, before any display shaping: the id and the trimmed {@code _source}. */
     public record RawHit(String id, Map<String, Object> source) {
@@ -422,6 +557,7 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
                     return b;
                 }))
                 .source(HadithSourceFilter.searchSource())
+                .trackTotalHits(t -> t.enabled(true))
                 .from(0)
                 .size(0); // We only need the count, not actual results
 
@@ -619,18 +755,28 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
                 .boost(METADATA_RANKING_BOOST)));
     }
 
-    private Map<String, Long> extractTopicTagFacets(SearchResponse<Map> response) {
-        if (response == null || response.aggregations() == null || !response.aggregations().containsKey("topic_tag_counts")) {
+    /**
+     * The buckets of one terms aggregation, in the order Elasticsearch ranked them.
+     *
+     * <p>Reads {@code in_books} when the book filter nested the aggregation there, else the
+     * top level. Counts are clamped to the max result window, as the totals are.
+     */
+    private Map<String, Long> extractTerms(SearchResponse<Map> response, String name) {
+        if (response == null || response.aggregations() == null) {
             return new LinkedHashMap<>();
         }
         try {
+            var aggs = response.aggregations();
+            var holder = aggs.get(IN_BOOKS);
+            var terms = holder != null && holder.isFilter()
+                    && holder.filter().aggregations().containsKey(name)
+                            ? holder.filter().aggregations().get(name)
+                            : aggs.get(name);
+            if (terms == null) {
+                return new LinkedHashMap<>();
+            }
             long maxCount = maxResultWindow > 0 ? maxResultWindow : Long.MAX_VALUE;
-            return response.aggregations()
-                    .get("topic_tag_counts")
-                    .sterms()
-                    .buckets()
-                    .array()
-                    .stream()
+            return terms.sterms().buckets().array().stream()
                     .filter(Objects::nonNull)
                     .collect(Collectors.toMap(
                             bucket -> bucket.key().stringValue(),
@@ -638,7 +784,7 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
                             (left, right) -> left,
                             LinkedHashMap::new));
         } catch (Exception ex) {
-            LOGGER.debug("Unable to extract topic tag facets from aggregation response.", ex);
+            LOGGER.debug("Unable to extract {} from aggregation response.", name, ex);
             return new LinkedHashMap<>();
         }
     }

@@ -179,6 +179,17 @@
        two, a few (three to ten) and many (eleven up) differently. The bare key carries the
        many form; the rest hang off it. Exposed below, because the search results count the
        same things in the same words. */
+    /** The key of the plural form for a count: «…One», «…Two», «…Few» (3–10), else the base. */
+    function pluralKey(howMany, base) {
+        if (howMany === 1) {
+            return base + "One";
+        }
+        if (howMany === 2) {
+            return base + "Two";
+        }
+        return howMany >= 3 && howMany <= 10 ? base + "Few" : base;
+    }
+
     function countPhrase(howMany, base) {
         var form = base;
         if (howMany === 1) {
@@ -203,6 +214,16 @@
             ? '<b>' + escaped(digits(Number(man.chains).toLocaleString(arabic() ? "ar" : "en"))) + "</b> "
                 + escaped(t("narrators.preview.chains", arabic() ? "سند" : "chains"))
             : (man.book_count ? escaped(countPhrase(man.book_count, "narrators.books")) : "");
+        // For a narrator the figure is a link into the search filtered to him, the same
+        // number from the same query. An Imam's id is not one the filter takes. nofollow:
+        // the filter is a tool for a reader, not a page for a crawler to walk.
+        if (man.chains && /^n\d{6}$/.test(man.person_id || "")) {
+            var figure = '<b>' + escaped(digits(Number(man.chains).toLocaleString(arabic() ? "ar" : "en"))) + "</b>";
+            chains = '<a class="pv__chains" rel="nofollow" href="' + escaped(prefix() + "/?narrator=" + man.person_id) + '">'
+                + t(pluralKey(Number(man.chains), "js.facets.chainsCount"),
+                        t("js.facets.chainsCount", arabic() ? "{0} رواية" : "{0} narrations"))
+                    .split("{0}").map(escaped).join(figure) + "</a>";
+        }
         // The name sits beside the seal; the seal's colour is his generation and its ring
         // the weight of the corpus that runs through him.
         return '<div class="pv__head" style="--tint:' + tint + '">'

@@ -232,10 +232,21 @@
         <p class="corpus-band__label" id="corpus-band-label"
            th:text="#{narrator.corpus.label}">In this collection</p>
         <div class="corpus-band__row">
-            <span class="corpus-band__figure">
-                <span class="corpus-band__count"
-                      th:text="${@localeDigits.grouped(narrationTotal)}">1,750</span>
-                <span th:text="${@counts.of(narrationTotal, 'narrator.reach.narrations')}">narrations</span>
+            <span class="corpus-band__figure"
+                  th:with="linked=${narrationsSearchUrl != null and narrator['kind'] != 'imam' and narrationTotal > 0}">
+                <!-- The count leads to the search filtered to him (issue #170). nofollow: the
+                     filter is a tool, and this page is the indexable one for «his narrations». -->
+                <a class="corpus-band__narrations" th:if="${linked}" rel="nofollow"
+                   th:href="${narrationsSearchUrl}">
+                    <span class="corpus-band__count"
+                          th:text="${@localeDigits.grouped(narrationTotal)}">1,750</span>
+                    <span th:text="${@counts.of(narrationTotal, 'narrator.reach.narrations')}">narrations</span>
+                </a>
+                <th:block th:unless="${linked}">
+                    <span class="corpus-band__count"
+                          th:text="${@localeDigits.grouped(narrationTotal)}">1,750</span>
+                    <span th:text="${@counts.of(narrationTotal, 'narrator.reach.narrations')}">narrations</span>
+                </th:block>
                 <th:block th:if="${!#lists.isEmpty(narrationBooks)}">
                     <span class="corpus-band__dot" aria-hidden="true">·</span>
                     <span th:text="#{narrator.reach.share(${@localeDigits.of(narrationBooks[0].share)},

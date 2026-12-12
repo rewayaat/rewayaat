@@ -17869,3 +17869,1357 @@ button.chains__open[aria-expanded="true"] {
     border-bottom-color: var(--gold, #c8a23d);
     background-color: rgba(200, 162, 61, 0.13);
 }
+
+/* ── Search filters: Topic, Book, Narrator (issue #170) ───────────────────
+   Added as new rules, after the ornament pass above, because the duplicate blocks
+   earlier in this file are deliberate and are not consolidated. The pills inside a
+   section are the existing .tag-filter-bar__pill, so they look as they always did. */
+
+.search-facet {
+    margin-top: 0.7rem;
+    border-top: 1px solid rgba(16, 35, 63, 0.1);
+    padding-top: 0.55rem;
+}
+
+.search-facet__head {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.search-facet__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0.35rem 0.1rem;
+    border: 0;
+    background: transparent;
+    color: var(--primary);
+    font-family: var(--font-ui);
+    text-align: start;
+    cursor: pointer;
+}
+
+.search-facet__toggle:hover .search-facet__title {
+    text-decoration: underline;
+}
+
+.search-facet__chevron {
+    width: 1rem;
+    text-align: center;
+    transition: transform 0.18s ease;
+    transform: rotate(-90deg);
+}
+
+.search-facet.is-open .search-facet__chevron {
+    transform: rotate(0deg);
+}
+
+[dir="rtl"] .search-facet__chevron {
+    transform: rotate(90deg);
+}
+
+[dir="rtl"] .search-facet.is-open .search-facet__chevron {
+    transform: rotate(0deg);
+}
+
+.search-facet__title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+[dir="rtl"] .search-facet__title {
+    letter-spacing: 0;
+    font-size: 0.95rem;
+}
+
+.search-facet__selected {
+    margin-inline-start: auto;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.search-facet__help {
+    flex: 0 0 auto;
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.search-facet__help:hover {
+    color: var(--primary);
+}
+
+.search-facet__help-text {
+    margin: 0.3rem 0 0.2rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid rgba(16, 35, 63, 0.14);
+    border-inline-start: 3px solid var(--gold, #c79a3b);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.9);
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.search-facet__body {
+    padding: 0.5rem 0 0.2rem;
+}
+
+.search-facet__more {
+    display: inline-block;
+    margin-top: 0.6rem;
+}
+
+.search-facet__find {
+    margin: 0 0 0.7rem;
+    max-width: 30rem;
+}
+
+.search-facet__hint {
+    font-size: 0.68rem;
+    opacity: 0.75;
+    max-width: 14ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* An Arabic heading runs to forty letters; the full name is in the title attribute. */
+.search-facet .tag-filter-bar__pill-label,
+.search-chip__name {
+    display: inline-block;
+    max-width: 22ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.search-facet .tag-filter-bar__pill:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: grayscale(0.4);
+}
+
+/* The pills are clipped to an ornamental outline, which would also clip a focus ring. */
+.search-facet .tag-filter-bar__pill:focus-visible {
+    clip-path: none;
+    outline: 3px solid #245bc6;
+    outline-offset: 3px;
+}
+
+.search-facet__toggle:focus-visible,
+.search-facet__help:focus-visible,
+.search-chip__remove:focus-visible,
+.search-chip__page:focus-visible,
+.search-active-filters__clear:focus-visible {
+    outline: 3px solid #245bc6;
+    outline-offset: 2px;
+}
+
+/* The option rows of the narrator search box. */
+.search-facet__find .ts-dropdown {
+    min-width: 18rem;
+}
+
+.search-facet__opt-name {
+    font-weight: 600;
+}
+
+.search-facet__opt-meta {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+}
+
+/* The row of pins above the sections. */
+.search-active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.35rem;
+}
+
+.search-active-filters__label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+[dir="rtl"] .search-active-filters__label {
+    letter-spacing: 0;
+    font-size: 0.9rem;
+}
+
+.search-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.3rem 0.2rem 0.7rem;
+    padding-inline: 0.7rem 0.3rem;
+    border: 1px solid var(--gold-light, #d9bd72);
+    border-radius: 999px;
+    background: #fbf3d9;
+    color: #0f2440;
+    font-size: 0.82rem;
+}
+
+.search-chip__type {
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6b5a22;
+}
+
+[dir="rtl"] .search-chip__type {
+    letter-spacing: 0;
+    font-size: 0.78rem;
+}
+
+.search-chip__page {
+    color: #0f2440;
+    padding: 0 0.15rem;
+}
+
+.search-chip__remove {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(15, 36, 64, 0.1);
+    color: #0f2440;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.search-chip__remove:hover {
+    background: rgba(15, 36, 64, 0.25);
+}
+
+.search-facet-empty {
+    margin: 1rem 0;
+    padding: 1.1rem 1.2rem;
+    border: 1px dashed rgba(16, 35, 63, 0.3);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.7);
+    text-align: center;
+}
+
+.search-facet-empty__text {
+    margin: 0 0 0.6rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.search-active-filters--inline {
+    justify-content: center;
+}
+
+.search-facets-browse {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 0.9rem;
+}
+
+.search-window-cap {
+    margin: 1.2rem 0;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.results-heading-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(36, 91, 198, 0.4);
+}
+
+.results-heading-count {
+    white-space: nowrap;
+}
+
+/* The strip's card holds two links now: the man, and his narrations. */
+.narrator-strip__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.narrator-strip__link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.narrator-strip__narrations {
+    align-self: flex-start;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #f7e1a6;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.narrator-strip__card:focus-within {
+    border-color: rgba(243, 229, 184, 0.45);
+}
+
+@media (max-width: 768px) {
+    .search-facet .tag-filter-bar__pill-label,
+    .search-chip__name {
+        max-width: 16ch;
+    }
+}
+
+/* ── Search filters, second pass: one panel, tiles, a colour per section ──────
+   New rules after the first pass, not edits to it (the duplicate-block convention).
+   Topic keeps the site's navy and gold; Book is the crimson leather of the covers;
+   Narrator is teal. Each section sets its colours once and everything inside reads them. */
+
+.search-facet--topic {
+    --facet-c: #1e3a5f;
+    --facet-icon: #e7c46a;
+    --facet-tint: #f7f1e1;
+    --facet-line: rgba(30, 58, 95, 0.22);
+}
+
+.search-facet--book {
+    --facet-c: #8a1f2d;
+    --facet-icon: #f0cf7a;
+    --facet-tint: #fbf0f0;
+    --facet-line: rgba(138, 31, 45, 0.24);
+}
+
+.search-facet--narrator {
+    --facet-c: #0f6766;
+    --facet-icon: #ffffff;
+    --facet-tint: #ebf6f5;
+    --facet-line: rgba(15, 103, 102, 0.24);
+}
+
+.search-filters {
+    margin-top: 0.85rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(16, 35, 63, 0.1);
+}
+
+.search-filters__intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.6rem;
+    margin-bottom: 0.65rem;
+}
+
+.search-filters__intro-icon {
+    color: var(--primary);
+    font-size: 0.95rem;
+}
+
+.search-filters__intro-title {
+    font-family: var(--font-ui);
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--primary);
+}
+
+.search-filters__intro-hint {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.search-filters__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+}
+
+/* Reset the first pass's divider: the tiles carry their own borders now. */
+.search-filters .search-facet {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.search-filters .search-facet__head {
+    display: block;
+}
+
+.search-filters .search-facet__toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--facet-line);
+    border-inline-start: 4px solid var(--facet-c);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--facet-c);
+    box-shadow: 0 1px 2px rgba(16, 35, 63, 0.06);
+    transition: background 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.search-filters .search-facet__toggle:hover {
+    background: var(--facet-tint);
+    box-shadow: 0 3px 10px rgba(16, 35, 63, 0.1);
+}
+
+.search-filters .search-facet__toggle:hover .search-facet__title {
+    text-decoration: none;
+}
+
+.search-filters .search-facet.is-open .search-facet__toggle {
+    background: var(--facet-tint);
+    border-color: var(--facet-c);
+    box-shadow: 0 4px 14px rgba(16, 35, 63, 0.12);
+}
+
+.search-facet__icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 50%;
+    background: var(--facet-c);
+    color: var(--facet-icon);
+    font-size: 1rem;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18);
+}
+
+.search-facet__label {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 0.1rem;
+}
+
+.search-filters .search-facet__title {
+    color: var(--facet-c);
+    font-size: 0.74rem;
+}
+
+.search-facet__summary {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.search-facet__summary.is-set {
+    color: var(--facet-c);
+    font-weight: 700;
+}
+
+.search-facet__badge {
+    flex: 0 0 auto;
+    min-width: 1.45rem;
+    height: 1.45rem;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    background: var(--facet-c);
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 800;
+    line-height: 1.45rem;
+    text-align: center;
+}
+
+.search-filters .search-facet__chevron {
+    flex: 0 0 auto;
+    color: var(--facet-c);
+    font-size: 1.1rem;
+}
+
+/* The open section's options: a panel in the section's colours. */
+.search-filters .search-facet__body {
+    margin-top: 0.5rem;
+    padding: 0.85rem 0.9rem 0.8rem;
+    border: 1px solid var(--facet-line);
+    border-top: 3px solid var(--facet-c);
+    border-radius: 12px;
+    background: linear-gradient(180deg, var(--facet-tint), rgba(255, 255, 255, 0.85) 9rem);
+}
+
+.search-facet__find-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.7rem;
+}
+
+.search-facet__find-row .search-facet__find {
+    flex: 1 1 auto;
+    margin: 0;
+}
+
+.search-filters .search-facet__help {
+    color: var(--facet-c);
+}
+
+.search-filters .search-facet__help-text {
+    border-inline-start-color: var(--facet-c);
+    margin: 0 0 0.7rem;
+}
+
+.search-filters .search-facet__more {
+    color: var(--facet-c);
+    font-weight: 700;
+}
+
+/* Wide screens: the tiles side by side, the open one's options spread beneath all of
+   them. display: contents lets each section's head and body sit in the grid directly. */
+@media (min-width: 769px) {
+    .search-filters__grid {
+        grid-template-columns: repeat(var(--facet-cols, 3), minmax(0, 1fr));
+        column-gap: 0.75rem;
+        row-gap: 0;
+    }
+
+    .search-filters__grid > .search-facet {
+        display: contents;
+    }
+
+    .search-filters__grid .search-facet__head {
+        grid-row: 1;
+    }
+
+    .search-filters__grid .search-facet__body {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        margin-top: 0.65rem;
+    }
+}
+
+/* Book and narrator options: a toggle that says so — an avatar, the name, the count,
+   and a plus that turns into a tick. */
+.search-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    max-width: 100%;
+    padding-block: 0.25rem;
+    padding-inline: 0.28rem 0.7rem;
+    border: 1px solid var(--facet-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--facet-c);
+    font-family: var(--font-ui);
+    font-size: 0.83rem;
+    font-weight: 600;
+    line-height: 1.2;
+    box-shadow: 0 1px 2px rgba(16, 35, 63, 0.06);
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.search-pill:hover:not(:disabled) {
+    border-color: var(--facet-c);
+    background: var(--facet-tint);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(16, 35, 63, 0.1);
+}
+
+.search-pill.is-pinned {
+    background: var(--facet-c);
+    border-color: var(--facet-c);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(16, 35, 63, 0.2);
+}
+
+.search-pill__avatar {
+    position: relative;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--facet-tint);
+    color: var(--facet-c);
+}
+
+.search-pill__avatar--cover {
+    width: 1.35rem;
+    height: 1.75rem;
+    border-radius: 3px 5px 5px 3px;
+    background: var(--facet-c);
+    color: var(--facet-icon);
+    font-size: 0.72rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.search-pill__avatar--cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.search-pill__avatar--initial {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    border: 1px solid var(--facet-line);
+    font-family: var(--font-arabic);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.search-pill.is-pinned .search-pill__avatar--initial {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #fff;
+}
+
+.search-pill__count {
+    flex: 0 0 auto;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background: var(--facet-tint);
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.search-pill.is-pinned .search-pill__count {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.search-pill__state {
+    flex: 0 0 auto;
+    font-size: 0.68rem;
+    opacity: 0.55;
+}
+
+.search-pill.is-pinned .search-pill__state {
+    opacity: 1;
+}
+
+.search-pill .search-facet__hint {
+    opacity: 0.7;
+}
+
+/* Chips take their section's colour, with its icon. */
+.search-chip__icon {
+    font-size: 0.75rem;
+    color: #6b5a22;
+}
+
+.search-chip--book {
+    border-color: rgba(138, 31, 45, 0.35);
+    background: #fbf0f0;
+    color: #5e1520;
+}
+
+.search-chip--book .search-chip__type,
+.search-chip--book .search-chip__icon {
+    color: #8a1f2d;
+}
+
+.search-chip--narrator {
+    border-color: rgba(15, 103, 102, 0.35);
+    background: #ebf6f5;
+    color: #0b4a49;
+}
+
+.search-chip--narrator .search-chip__type,
+.search-chip--narrator .search-chip__icon {
+    color: #0f6766;
+}
+
+/* The ornament pass dresses every .tag-filter-bar__pill as a navy tag with gold diamonds
+   and a clipped outline; book and narrator options are not tags, so undo it for them. */
+.search-filters .search-pill.tag-filter-bar__pill {
+    clip-path: none;
+    padding-block: 0.25rem !important;
+    padding-inline: 0.28rem 0.7rem !important;
+}
+
+.search-filters .search-pill.tag-filter-bar__pill::before,
+.search-filters .search-pill.tag-filter-bar__pill::after {
+    content: none;
+    display: none;
+}
+
+/* Scheherazade's tall metrics drop a lone letter below the middle of a small circle. */
+.search-pill__avatar--initial {
+    font-family: var(--font-ui), "Noto Sans Arabic", sans-serif;
+    font-size: 0.95rem;
+}
+
+/* The heading already draws a rule above; a second one only between the chips and the panel. */
+.search-filters {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.search-active-filters + .search-filters {
+    border-top: 1px solid rgba(16, 35, 63, 0.1);
+    padding-top: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    .search-filters__intro-hint {
+        display: none;
+    }
+}
+
+/* ── Search filters, third pass: tiles with a preview, drawn icons, more contrast ── */
+
+.search-facet--topic {
+    --facet-ink: #0f2440;
+    --facet-tint-strong: #efe3c2;
+    --facet-line-strong: rgba(30, 58, 95, 0.45);
+}
+
+.search-facet--book {
+    --facet-ink: #5a1420;
+    --facet-tint-strong: #f4dfe1;
+    --facet-line-strong: rgba(138, 31, 45, 0.45);
+}
+
+.search-facet--narrator {
+    --facet-ink: #084443;
+    --facet-tint-strong: #d9eeec;
+    --facet-line-strong: rgba(15, 103, 102, 0.45);
+}
+
+/* The tile is the head: its toggle on top, the preview under it. */
+.search-filters .search-facet__head {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--facet-line);
+    border-inline-start: 4px solid var(--facet-c);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(16, 35, 63, 0.06);
+    overflow: hidden;
+}
+
+.search-filters .search-facet.is-open .search-facet__head {
+    border-color: var(--facet-c);
+    background: var(--facet-tint);
+    box-shadow: 0 4px 14px rgba(16, 35, 63, 0.12);
+}
+
+.search-filters .search-facet__toggle,
+.search-filters .search-facet.is-open .search-facet__toggle {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.search-filters .search-facet__toggle:hover {
+    background: var(--facet-tint);
+    box-shadow: none;
+}
+
+.search-facet__icon svg {
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.search-facet__title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.search-facet__available {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.search-facet__preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0 0.75rem 0.7rem;
+}
+
+.search-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    max-width: 100%;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--facet-line-strong);
+    border-radius: 999px;
+    background: var(--facet-tint);
+    color: var(--facet-ink);
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 650;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.search-mini:hover:not(:disabled) {
+    border-color: var(--facet-c);
+    background: #fff;
+}
+
+.search-mini:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.search-mini__label {
+    max-width: 15ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.search-mini__count {
+    font-size: 0.66rem;
+    font-weight: 800;
+    opacity: 0.7;
+}
+
+.search-mini__tick {
+    font-size: 0.62rem;
+}
+
+.search-mini.is-pinned {
+    background: var(--facet-c);
+    border-color: var(--facet-c);
+    color: #fff;
+}
+
+.search-mini.is-pinned .search-mini__count {
+    opacity: 0.85;
+}
+
+/* Topics keep the tags' own navy and gold, here as everywhere. */
+.search-facet--topic .search-mini {
+    background: #1e3a5f;
+    border-color: #c79a3b;
+    color: #f7e1a6;
+}
+
+.search-facet--topic .search-mini:hover:not(:disabled) {
+    background: #10233f;
+}
+
+.search-facet--topic .search-mini.is-pinned {
+    background: #f7e1a6;
+    border-color: #0f2440;
+    color: #0f2440;
+}
+
+.search-facet__preview-more {
+    padding: 0.2rem 0.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--facet-c);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.search-facet__preview-more:hover {
+    text-decoration: underline;
+}
+
+.search-mini:focus-visible,
+.search-facet__preview-more:focus-visible {
+    outline: 3px solid #245bc6;
+    outline-offset: 2px;
+}
+
+/* Book and narrator options: firmer edges, darker ink, a filled count. */
+.search-filters .search-pill.tag-filter-bar__pill {
+    border: 1px solid var(--facet-line-strong);
+    background: linear-gradient(180deg, #ffffff 0%, var(--facet-tint) 100%);
+    color: var(--facet-ink);
+    font-weight: 650;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 3px rgba(16, 35, 63, 0.12);
+}
+
+.search-filters .search-pill.tag-filter-bar__pill:hover:not(:disabled) {
+    border-color: var(--facet-c);
+    background: #fff;
+}
+
+.search-filters .search-pill .search-pill__count {
+    padding: 0.1rem 0.45rem;
+    background: var(--facet-c);
+    color: #fff;
+}
+
+.search-filters .search-pill.is-pinned.tag-filter-bar__pill {
+    border-color: var(--facet-ink);
+    background: linear-gradient(180deg, var(--facet-c) 0%, var(--facet-ink) 100%);
+    color: #fff;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--facet-c), 0 4px 10px rgba(16, 35, 63, 0.18);
+}
+
+.search-filters .search-pill.is-pinned .search-pill__count {
+    background: #fff;
+    color: var(--facet-ink);
+}
+
+/* Crimson leather takes gold lettering when chosen. */
+.search-filters .search-facet--book .search-pill.is-pinned .search-pill__count {
+    background: #f0cf7a;
+    color: #5a1420;
+}
+
+.search-facet--book .search-pill.is-pinned .search-pill__state {
+    color: #f0cf7a;
+}
+
+.search-pill__avatar--book,
+.search-filters .search-pill__avatar--initial {
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    border: 1px solid var(--facet-line-strong);
+    background: #fff;
+    color: var(--facet-c);
+}
+
+.search-pill__avatar--book svg {
+    width: 1.05rem;
+    height: 1.05rem;
+}
+
+.search-pill.is-pinned .search-pill__avatar--book,
+.search-filters .search-pill.is-pinned .search-pill__avatar--initial {
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+.search-facet--book .search-pill.is-pinned .search-pill__avatar--book {
+    color: #f0cf7a;
+}
+
+/* The «Filtered by» chips: each in its section's colour, with its drawn icon. */
+.search-chip__icon {
+    flex: 0 0 auto;
+    width: 1.05rem;
+    height: 1.05rem;
+    color: #6b5a22;
+}
+
+.search-chip--book,
+.search-chip--narrator {
+    border-width: 1px;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(16, 35, 63, 0.1);
+}
+
+.search-chip--book {
+    border-color: rgba(138, 31, 45, 0.5);
+    background: #f4dfe1;
+    color: #5a1420;
+}
+
+.search-chip--narrator {
+    border-color: rgba(15, 103, 102, 0.5);
+    background: #d9eeec;
+    color: #084443;
+}
+
+.search-chip--book .search-chip__remove {
+    background: rgba(138, 31, 45, 0.14);
+    color: #5a1420;
+}
+
+.search-chip--narrator .search-chip__remove {
+    background: rgba(15, 103, 102, 0.14);
+    color: #084443;
+}
+
+.search-chip--book .search-chip__remove:hover {
+    background: #8a1f2d;
+    color: #fff;
+}
+
+.search-chip--narrator .search-chip__remove:hover {
+    background: #0f6766;
+    color: #fff;
+}
+
+/* An open tile keeps its header at the top, level with its closed neighbours. */
+.search-filters .search-facet__head .search-facet__toggle {
+    flex: 0 0 auto;
+}
+
+/* The first pass centred the head's items for a row; in the tile's column they stretch,
+   or a preview short enough not to wrap would sit in the middle. */
+.search-filters .search-facet__head {
+    align-items: stretch;
+}
+
+/* ── Search filters on a phone: a bar and a bottom sheet ─────────────────── */
+
+.search-filterbar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.7rem;
+}
+
+.search-filterbar__open {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid #1e3a5f;
+    border-radius: 999px;
+    background: #1e3a5f;
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(16, 35, 63, 0.2);
+}
+
+.search-filterbar__count {
+    min-width: 1.35rem;
+    height: 1.35rem;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: #e7c46a;
+    color: #0f2440;
+    font-size: 0.74rem;
+    font-weight: 800;
+    line-height: 1.35rem;
+    text-align: center;
+}
+
+.search-filterbar__chips {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding: 3px 2px;
+    scrollbar-width: none;
+}
+
+.search-filterbar__chips::-webkit-scrollbar {
+    display: none;
+}
+
+.search-chip--compact {
+    flex: 0 0 auto;
+    gap: 0.3rem;
+    padding-inline: 0.55rem 0.25rem;
+    font-size: 0.8rem;
+}
+
+.search-chip--compact .search-chip__name {
+    max-width: 13ch;
+}
+
+.search-filterbar__hint {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.search-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1059;
+    background: rgba(8, 18, 33, 0.5);
+}
+
+body.search-sheet-open {
+    overflow: hidden;
+}
+
+.search-filters.search-filters--sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1060;
+    display: flex;
+    flex-direction: column;
+    max-height: 88vh;
+    max-height: 88dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 18px 18px 0 0;
+    background: #fbfaf7;
+    box-shadow: 0 -10px 40px rgba(8, 18, 33, 0.3);
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.search-filters.search-filters--sheet.is-open {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.25s ease;
+}
+
+.search-filters--sheet .search-filters__grid {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.8rem 1rem 1rem;
+}
+
+.search-filters__sheet-head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1rem 0.65rem;
+    border-bottom: 1px solid rgba(16, 35, 63, 0.1);
+}
+
+.search-filters__grip {
+    position: absolute;
+    top: 0.4rem;
+    left: 50%;
+    width: 2.6rem;
+    height: 0.25rem;
+    border-radius: 999px;
+    background: rgba(16, 35, 63, 0.2);
+    transform: translateX(-50%);
+}
+
+.search-filters__sheet-title {
+    flex: 1 1 auto;
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.search-filters__sheet-close {
+    flex: 0 0 auto;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(16, 35, 63, 0.08);
+    color: var(--primary);
+    font-size: 1.45rem;
+    line-height: 1;
+}
+
+.search-filters__sheet-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid rgba(16, 35, 63, 0.1);
+    background: #fff;
+}
+
+.search-filters__sheet-clear {
+    flex: 0 0 auto;
+    padding: 0.6rem 0.2rem;
+    border: 0;
+    background: transparent;
+    color: #245bc6;
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+.search-filters__sheet-show {
+    flex: 1 1 auto;
+    padding: 0.8rem 1rem;
+    border: 0;
+    border-radius: 12px;
+    background: #1e3a5f;
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.search-filterbar__open:focus-visible,
+.search-filters__sheet-close:focus-visible,
+.search-filters__sheet-show:focus-visible,
+.search-filters__sheet-clear:focus-visible {
+    outline: 3px solid #245bc6;
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    /* The count and the export button on one line. */
+    .results-heading-inline {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .results-heading-inline .results-heading-title {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-size: 1.35rem;
+    }
+
+    .results-heading-inline .export-inline-menu {
+        flex: 0 0 auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .search-filters.search-filters--sheet,
+    .search-filters.search-filters--sheet.is-open {
+        transition: none;
+    }
+}
+
+/* Arabic letters that dip below the line (ي ر و ج) were clipped by the overflow that
+   gives long names their ellipsis. A taller box, pulled back by a negative margin,
+   leaves room for them without moving anything else. */
+.search-chip__name,
+.search-facet .tag-filter-bar__pill-label,
+.search-mini__label,
+.search-facet__summary,
+.search-facet__hint,
+.search-filterbar__hint {
+    line-height: 1.6;
+    padding-block: 0.2em;
+    margin-block: -0.2em;
+}
+
+/* The chip row scrolls sideways; a fade at its end says there is more. */
+.search-filterbar__chips {
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+    mask-image: linear-gradient(to right, #000 88%, transparent);
+    padding-inline-end: 1.2rem;
+}
+
+[dir="rtl"] .search-filterbar__chips {
+    -webkit-mask-image: linear-gradient(to left, #000 88%, transparent);
+    mask-image: linear-gradient(to left, #000 88%, transparent);
+}
+
+/* A section with nothing to choose between stays in its place, quietly: no chevron, no
+   hover, its summary saying why (All in Al-Kāfī). */
+.search-filters .search-facet.is-settled .search-facet__head {
+    background: rgba(255, 255, 255, 0.6);
+    border-style: dashed;
+    border-inline-start-style: solid;
+    box-shadow: none;
+}
+
+.search-filters .search-facet.is-settled .search-facet__toggle {
+    cursor: default;
+    opacity: 1;
+}
+
+.search-filters .search-facet.is-settled .search-facet__toggle:hover {
+    background: transparent;
+}
+
+.search-filters .search-facet.is-settled .search-facet__icon {
+    opacity: 0.55;
+}
+
+.search-filters .search-facet.is-settled .search-facet__summary {
+    color: var(--facet-c);
+    font-weight: 600;
+}
+
+/* Hover, press or focus on a chosen option keeps it chosen-looking (a click leaves the
+   pointer on the option it just chose, and a tap leaves :hover stuck on a phone). The hover rules above lighten the
+   background to white, and a chosen option's text is white too: it vanished under the
+   pointer. Unchosen options lighten; chosen ones deepen a little instead. */
+.search-filters .search-pill.is-pinned.tag-filter-bar__pill:hover,
+.search-filters .search-pill.is-pinned.tag-filter-bar__pill:active,
+.search-filters .search-pill.is-pinned.tag-filter-bar__pill:focus {
+    border-color: var(--facet-ink);
+    background: linear-gradient(180deg, var(--facet-ink) 0%, var(--facet-c) 100%);
+    color: #fff;
+}
+
+.search-mini.is-pinned:hover,
+.search-mini.is-pinned:active,
+.search-mini.is-pinned:focus {
+    border-color: var(--facet-ink);
+    background: var(--facet-ink);
+    color: #fff;
+}
+
+.search-facet--topic .search-mini.is-pinned:hover,
+.search-mini.is-pinned:active,
+.search-mini.is-pinned:focus {
+    border-color: #0f2440;
+    background: #f3d98f;
+    color: #0f2440;
+}
+
+/* The narrator's avatar: the scholar, not a letter. */
+.search-pill__avatar--narrator {
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    border: 1px solid var(--facet-line-strong);
+    background: #fff;
+    color: var(--facet-c);
+}
+
+.search-pill__avatar--narrator svg {
+    width: 1.35rem;
+    height: 1.35rem;
+}
+
+.search-pill.is-pinned .search-pill__avatar--narrator {
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+/* The chapter page's filters (issue #170): the search page's panel, with room before the
+   Export button and the list beneath it. */
+.chapter-filter {
+    margin-bottom: 0.9rem;
+}
+
+.chapter-filter .search-facet__find-row {
+    margin-bottom: 0.6rem;
+}
+
+.chapter-filter__find {
+    max-width: 26rem;
+}
+
+.chapter-filter__none {
+    margin: 1rem 0 2rem;
+}
