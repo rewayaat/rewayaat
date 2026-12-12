@@ -74,11 +74,17 @@
                  15,518 men are never graded by any of the seven, and for them this line and
                  the facts beside it are the whole of what is known. Not on an Imam's page:
                  the note below says the same thing there, and says it at length. -->
+            <!-- The grades we cannot quote are listed on the Tarājim tab, so the line that
+                 points to them is a link to it, not a «below» the overview does not have. -->
             <p class="hub-hero__standing"
-               th:if="${#lists.isEmpty(narrator['said_by']) and narrator['kind'] != 'imam'}"
-               th:text="${narrator['standing_detail'] != null
+               th:if="${#lists.isEmpty(narrator['said_by']) and narrator['kind'] != 'imam'}">
+                <a th:if="${narrator['standing_detail'] == 'graded_unquoted'}" th:href="${booksUrl}"
+                   th:text="#{narrator.standing.unstated.graded_unquoted}">Graded in a book this page
+                    cannot quote</a>
+                <span th:unless="${narrator['standing_detail'] == 'graded_unquoted'}"
+                      th:text="${narrator['standing_detail'] != null
                          ? #messages.msg('narrator.standing.unstated.' + narrator['standing_detail'])
-                         : #messages.msg('narrator.standing.' + narrator.standing)}">No book grades him</p>
+                         : #messages.msg('narrator.standing.' + narrator.standing)}">No book grades him</span></p>
             <!-- A page whose one entry does nothing but send the reader on. al-Khoei heads a
                  man under every form his name takes in the chains, and under the variant he
                  writes «=» and the heading he treats as the man's own. Where that pointer
