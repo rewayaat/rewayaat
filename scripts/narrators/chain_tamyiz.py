@@ -435,6 +435,63 @@ NARRATION_MOVES = [
 ]
 
 
+ANHU = {"عنه", "وعنه"}
+#: A chain-head «عنه» moves only where the man it is linked to has at most ANHU_HELD full-name
+#: chains with the next man, and the other head of the chain before has ANHU_LEAST and five
+#: times as many.
+ANHU_HELD, ANHU_LEAST = 1, 5
+
+
+def _previous(hid):
+    book, _, number = hid.rpartition(":")
+    return f"{book}:{int(number) - 1}" if number.isdigit() else None
+
+
+def anhu_moves(all_chains):
+    """A chain opening «عنه» goes to the head of the chain before it who narrates from the man
+    after it: al-Khoei's own rule. The pronoun's first reading is the man at the head of the
+    previous chain, but where that man «لم تثبت روايته» from the next and the other does, it is
+    the other: «وعنه عن محمد بن الحسين، وهذا الضمير يرجع إلى سهل بن زياد، فإن علي بن محمد لم
+    تثبت روايته عن محمد بن الحسين»; «فالمرجح رجوع الضمير إلى الحسين بن سعيد … لكثرة روايته عن
+    فضالة». al-Kulaynī suspends a chain on the one before it, so after «علي بن إبراهيم عن أبيه»
+    a «عنه عن صفوان» is Ibrāhīm b. Hāshim. Evidence is the chains that print both men in
+    full, never another «عنه» (rijāl audit 2026-12-12)."""
+    by_hid, pairs = {}, Counter()
+    for hid, spans in all_chains:
+        by_hid[hid] = spans
+        for a, b in zip(spans, spans[1:]):
+            if fold(a.get("t")) in ANHU or fold(b.get("t")) in ANHU:
+                continue
+            if a.get("p") and b.get("p") and b.get("joined", True):
+                pairs[(a["p"], b["p"])] += 1
+    out = []
+    for hid, spans in all_chains:
+        # the man after «عنه» must follow it directly: «عنه عن أبيه عن حماد» has an unlinked
+        # «أبيه» between, and judging «عنه» by Ḥammād moved ʿAlī b. Ibrāhīm off a chain that is
+        # his (Kāfī 2:318)
+        if (len(spans) < 2 or fold(spans[0].get("t")) not in ANHU
+                or not spans[1].get("joined", True)):
+            continue
+        linked, after = spans[0].get("p"), spans[1].get("p")
+        before = by_hid.get(_previous(hid)) or []
+        heads = [s["p"] for s in before[:2] if s.get("p") and not s["p"].startswith("i")]
+        if not (linked and after) or linked not in heads:
+            continue
+        held = pairs[(linked, after)]
+        if held > ANHU_HELD:
+            continue
+        other = max((h for h in heads if h != linked), key=lambda h: pairs[(h, after)],
+                    default=None)
+        if not other or pairs[(other, after)] < max(ANHU_LEAST, 5 * held):
+            continue
+        out.append({"narration": hid, "s": spans[0]["s"], "e": spans[0]["e"],
+                    "text": spans[0].get("t"), "name": fold(spans[0].get("t")), "old": linked,
+                    "new": other, "before": None, "after": after,
+                    "evidence": {"rule": "chain-head «عنه» (al-Khoei)", "linked_with_next": held,
+                                 "other_with_next": pairs[(other, after)]}})
+    return out
+
+
 def moves(all_chains):
     """Every bare name the evidence decisively gives to another of the men it may be."""
     took_from, taken_by = profiles(all_chains)
@@ -561,6 +618,8 @@ def moves(all_chains):
                             "after": after, "evidence": {w: c for w, c in score.items() if c}})
     done = {(m["narration"], m["s"]) for m in out}
     out += [m for m in imam_moves(all_chains) if (m["narration"], m["s"]) not in done]
+    done |= {(m["narration"], m["s"]) for m in out}
+    out += [m for m in anhu_moves(all_chains) if (m["narration"], m["s"]) not in done]
     return out, kept
 
 
