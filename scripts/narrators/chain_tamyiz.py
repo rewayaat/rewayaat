@@ -141,6 +141,10 @@ CONTEXT_RULES = [
 # Spans a neighbour shows to be a named other man: (folded name, linked man, the man printed
 # after it, the man it is, why).
 CONTEXT_MOVES = [
+    ("الحسين بن محمد", "n021354", {"open:n001052"}, "n000170",
+     "«الحسين بن محمد» opening a chain of al-Kāfī is al-Kulaynī's shaykh al-Ḥusayn b. Muḥammad b. "
+     "ʿImrān al-Ashʿarī al-Qummī (al-Najāshī: «له كتاب … عنه محمد بن يعقوب»), not the Kufan "
+     "companion of al-Ṣādiq al-Ṭūsī lists, two centuries earlier (rijāl audit 2026-12-12)"),
     ("ابيه محمد بن الحسن", "n000974", {"n000974"}, "n001068",
      "«أحمد بن محمد بن الحسن بن الوليد عن أبيه محمد بن الحسن عن محمد بن الحسن الصفار»: the father "
      "is Ibn al-Walīd, al-Ṣaffār's pupil, not al-Ṣaffār from himself (Amālī al-Mufīd 1; rijāl "
@@ -398,6 +402,39 @@ def imam_moves(all_chains):
     return out
 
 
+#: Single chains read one by one, where the name's place in that chain settles who he is and no
+#: rule over the name could say so without catching others: (narration, linked man, new man or
+#: None to unlink, why). Every row checked against the chain's text.
+_ASHARI = ("al-Kulaynī's shaykh al-Ḥusayn b. Muḥammad al-Ashʿarī, in parallel with his other "
+           "shaykhs or heading the chain, not the Kufan companion of al-Ṣādiq (rijāl audit 2026-12-12)")
+_NOT_KUFAN = ("a man of the late third century or after by his place in the chain; the Kufan "
+              "companion of al-Ṣādiq cannot stand here, and the name alone does not say who does "
+              "(rijāl audit 2026-12-12)")
+NARRATION_MOVES = [
+    ("Al-Kafi-Volume-1-Kulayni:912", "n021354", "n000170", _ASHARI),
+    ("Al-Kafi-Volume-1-Kulayni:737", "n021354", "n000170", _ASHARI),
+    ("Al-Kafi-Volume-8-Kulayni:576", "n021354", "n000170", _ASHARI),
+    ("Al-Kafi-Volume-4-Kulayni:729", "n021354", "n000170", _ASHARI),
+    ("Al-Kafi-Volume-4-Kulayni:732", "n021354", "n000170", _ASHARI),
+    ("Al-Kafi-Volume-4-Kulayni:737", "n021354", "n000170", _ASHARI),
+    ("Al-Kafi-Volume-2-Kulayni:700", "n021354", "n000170",
+     "«عنه» heads the chain and points back to the one before it, headed by «الحسين بن محمد», "
+     "al-Kulaynī's shaykh al-Ashʿarī (rijāl audit 2026-12-12)"),
+    ("Al-Kafi-Volume-2-Kulayni:2089", "n021354", None,
+     "«حميد بن زياد عن الحسين بن محمد»: Ḥumayd (d. 310) cannot hear a companion of al-Ṣādiq; his "
+     "shaykh is most likely Ibn Samāʿa, «الحسن بن محمد» (rijāl audit 2026-12-12)"),
+    ("Al-Kafi-Volume-2-Kulayni:1862", "n021354", None,
+     "«حميد بن زياد عن الحسين بن محمد»: as Kāfī 2:2089 (rijāl audit 2026-12-12)"),
+    ("Al-Kafi-Volume-5-Kulayni:126", "n021354", None,
+     "«حميد بن زياد عن الحسين بن محمد»: as Kāfī 2:2089 (rijāl audit 2026-12-12)"),
+    ("Al-Khisal-Saduq:489", "n021354", None, _NOT_KUFAN),
+    ("Kitab-al-Ghayba-Numani:44", "n021354", None, _NOT_KUFAN),
+    ("Al-Amali-Mufid:49", "n021354", None, _NOT_KUFAN),
+    ("Uyun-akhbar-al-Rida-Volume-1-Saduq:202", "n021354", None, _NOT_KUFAN),
+    ("Thawab-al-Amal-wa-iqab-al-Amal-Saduq:548", "n021354", None, _NOT_KUFAN),
+]
+
+
 def moves(all_chains):
     """Every bare name the evidence decisively gives to another of the men it may be."""
     took_from, taken_by = profiles(all_chains)
@@ -406,6 +443,12 @@ def moves(all_chains):
     for hid, spans in all_chains:
         for i, span in enumerate(spans):
             folded = fold(span.get("t"))
+            one = next((r for r in NARRATION_MOVES if r[0] == hid and span.get("p") == r[1]), None)
+            if one:
+                out.append({"narration": hid, "s": span["s"], "e": span["e"], "text": span.get("t"),
+                            "name": folded, "old": span["p"], "new": one[2],
+                            "before": None, "after": None, "evidence": {"rule": one[3]}})
+                continue
             rule = next((r for r in TEXT_RULES
                          if (folded == r[0] or folded.startswith(r[0] + " ")) and span.get("p") == r[1]),
                         None)
@@ -424,7 +467,7 @@ def moves(all_chains):
             printed_next = (spans[i + 1].get("p") if i + 1 < len(spans)
                             and spans[i + 1].get("joined", True) else None)
             shift = next((r for r in CONTEXT_MOVES if folded == r[0] and span.get("p") == r[1]
-                          and printed_next in r[2]), None)
+                          and (printed_next in r[2] or (opening and opening in r[2]))), None)
             if shift:
                 out.append({"narration": hid, "s": span["s"], "e": span["e"], "text": span.get("t"),
                             "name": folded, "old": span["p"], "new": shift[3], "before": before,
