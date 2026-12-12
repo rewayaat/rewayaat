@@ -28,7 +28,14 @@ SIDES = {"from": ("narrated_from", "chain_from"), "to": ("narrated_to", "chain_t
 # The mark batch 2 puts on a row the chain prints but the dates rule out. Not
 # «unconfirmed»: that only says a book index names the pair and no chain does, and the
 # ṭarīq rows the audit objected to already carry it.
-FLAGS = ("date_doubt",)
+FLAGS = ("date_doubt", "place_doubt", "era_doubt")
+# All three draw the same doubt mark and title on the page (narrator.html, chains__row--doubt).
+# So does an index row the chains here always hold with a man between them (unconfirmed with
+# apart_in), and it is folded away under «a book's index names, not found in the chains here».
+
+
+def is_flagged(row):
+    return any(row.get(f) for f in FLAGS) or bool(row.get("unconfirmed") and row.get("apart_in"))
 
 
 def fetch(es, index, ids):
@@ -80,7 +87,7 @@ def count(rows):
 
 
 def flagged(rows):
-    return rows and all(any(r.get(f) for f in FLAGS) for r in rows)
+    return rows and all(is_flagged(r) for r in rows)
 
 
 def check(ix, a, site):

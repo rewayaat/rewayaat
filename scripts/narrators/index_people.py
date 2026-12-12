@@ -3360,6 +3360,17 @@ def attach_served(doc, beside, by_id):
                 row["narration_ids"] = ids.get(row["person_id"]) or []
                 row["narrations"] = len(row["narration_ids"]) or narrations
                 marked += 1
+        # A man a book's entry names this same way round ‒ al-Fihrist's «روى عنه الحسين بن سعيد»
+        # under Ṣafwān ‒ is printed from the entry, not added again; but the entry's row is
+        # where the chains' count belongs. Left off it, Ṣafwān's page credited al-Ḥusayn b. Saʿīd
+        # with the five chains of his own books and not the 27 that print the pair.
+        book_field = "narrated_from" if field == "chain_from" else "narrated_to"
+        for row in doc.get(book_field) or []:
+            pid = row.get("person_id")
+            if pid and counted.get(pid) and not row.get("narration_ids"):
+                row["narration_ids"] = ids.get(pid) or []
+                row["narrations"] = len(row["narration_ids"]) or counted[pid]
+                marked += 1
         for pid, narrations in sorted(counted.items(), key=lambda s: (-s[1], s[0])):
             man = by_id.get(pid)
             if pid in already or not man:

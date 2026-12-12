@@ -246,3 +246,16 @@ def test_a_name_joined_by_waw_is_found():
            "chain_from": [{"name": "Abd Allah ibn Ghalib"}]}
     rc.arabic_for_english_rows(doc, rc.english_to_arabic([other, doc]))
     assert doc["chain_from"][0]["name_ar"] == "عبد الله بن غالب"
+
+
+def test_a_man_is_not_his_own_teacher():
+    from relations_check import drop_himself
+    doc = {"person_id": "n1", "display_ar": "عبد الله بن بكير بن أعين",
+           "headings_ar": ["عبد الله بن بكير"],
+           "chain_from": [{"name_ar": "عبد الله بن بكير"},
+                          {"name_ar": "أبو نصير", "person_id": "n1"},
+                          {"name_ar": "زرارة بن أعين", "person_id": "n2"}],
+           "chain_to": [{"name_ar": "محمد بن عيسى"}]}
+    drop_himself(doc)
+    assert [r["name_ar"] for r in doc["chain_from"]] == ["زرارة بن أعين"]
+    assert [r["name_ar"] for r in doc["chain_to"]] == ["محمد بن عيسى"]

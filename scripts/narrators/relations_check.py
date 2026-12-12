@@ -552,6 +552,29 @@ def drop_non_names(doc):
         doc[field] = kept
 
 
+def drop_himself(doc):
+    """A man is not his own teacher or pupil. 17 rows across the site named the page's own man:
+    «أحمد بن محمد بن عيسى» under Ibn ʿĪsā, «عبد الله بن بكير» under Ibn Bukayr — an entry's
+    words read as a list, or the reading pairing «Abu Ja'far al-Thani» with al-Bazanṭī's own
+    name. Dropped where the row is linked to him, or prints his own name in full (three words or
+    more, so that a bare «محمد بن عيسى» another man also bears is not taken) — linked or not: the
+    two linked cases were a second page of the same man, al-Bazanṭī's «أبي نصير» (al-Khoei's
+    misprint note) and Ayyūb b. Nūḥ's own kunya «أبو الحسين النخعي»."""
+    pid = doc.get("person_id")
+    own = {_kunya_fold(n) for n in [doc.get("display_ar")] + list(doc.get("headings_ar") or []) if n}
+    own = {n.replace("ابن ", "بن ") for n in own}
+    for field in SIDES:
+        rows = doc.get(field) or []
+        kept = []
+        for row in rows:
+            said = _kunya_fold(row.get("name_ar") or "").replace("ابن ", "بن ")
+            if row.get("person_id") == pid or (len(said.split()) >= 3 and said in own):
+                STATS["rows naming the page's own man, dropped"] += 1
+                continue
+            kept.append(row)
+        doc[field] = kept
+
+
 _VIA = re.compile(r"\([^)]*\bvia\b[^)]*\)", re.I)
 _LATIN_NOTE = re.compile(r"\s*\([^)]*[A-Za-z][^)]*\)")
 
@@ -1407,6 +1430,7 @@ def run(documents, neighbours):
         beside = neighbours.get(doc.get("person_id"))
         remap_retired(doc, moved)
         drop_non_names(doc)
+        drop_himself(doc)
         drop_via_rows(doc)
         clean_notes(doc)
         arabic_for_english_rows(doc, english_words)

@@ -776,9 +776,20 @@ public class NarratorPageController {
                 if (row.get("apart_in") != null && kept.get("apart_in") == null) {
                     kept.put("apart_in", row.get("apart_in"));
                 }
-                if (kept.get("narrations") == null && row.get("narrations") != null) {
-                    kept.put("narrations", row.get("narrations"));
-                    kept.put("narration_ids", row.get("narration_ids"));
+                // The same man from two lists, each with its narrations - al-Ḥusayn b. Saʿīd
+                // under Ṣafwān: the chains that print the pair on the entry's row, his own books'
+                // on the compiler's - is the narrations of both, not whichever came first.
+                if (row.get("narrations") != null) {
+                    if (kept.get("narrations") == null) {
+                        kept.put("narrations", row.get("narrations"));
+                        kept.put("narration_ids", row.get("narration_ids"));
+                    } else if (kept.get("narration_ids") instanceof List<?> a
+                            && row.get("narration_ids") instanceof List<?> b) {
+                        java.util.LinkedHashSet<Object> both = new java.util.LinkedHashSet<>(a);
+                        both.addAll(b);
+                        kept.put("narration_ids", new ArrayList<>(both));
+                        kept.put("narrations", both.size());
+                    }
                 }
             }
         }

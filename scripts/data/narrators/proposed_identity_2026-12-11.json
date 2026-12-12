@@ -1,47 +1,222 @@
 {
  "about": "Identity changes from the rijāl audit of the top 50 (2026-12-10) and a scan of al-Khoei's «=» marks. NOT applied: each waits for the user's approval. Merges then go to reviewed_merges_2026-12-11.json (record_reviewed_merges.py), splits to reviewed_splits_2026-12-11.json.",
  "merges": [
-  {"n": 1, "primary": "n067151", "others": ["n000183", "n066134"], "who": "Isḥāq b. ʿAmmār (al-Sābāṭī = b. Ḥayyān = al-Ṣayrafī)",
-   "quote": "إسحاق بن عمار بن حيان: = إسحاق بن عمار. = إسحاق بن عمار الساباطي … ثم الظاهر اتحاد إسحاق بن عمار الساباطي مع سابقه … إسحاق بن عمار الصيرفي: = إسحاق بن عمار الساباطي", "source": "Khoei 23097-23099",
-   "note": "Joins al-Najāshī's Imāmī thiqa entry with al-Ṭūsī's «فطحي إلا أنه ثقة»; both grades stay on the page."},
-  {"n": 2, "primary": "n001697", "others": ["n029533"], "who": "Muḥammad b. ʿAbd al-Jabbār = Ibn Abī al-Ṣahbān",
-   "quote": "محمد بن عبد الجبار، وهو ابن أبي الصهبان، قمي، ثقة / محمد بن عبد الجبار: = محمد بن أبي الصهبان", "source": "Ṭūsī 5887; Khoei 32949"},
-  {"n": 3, "primary": "n029755", "others": ["n024247"], "who": "ʿAbd Allāh b. al-Ḥasan (al-Ḥusayn) al-Muʾaddib",
-   "quote": "عبد الله بن الحسن: = عبد الله بن الحسين المؤدب … أقول: تقدم عن رجال الشيخ بعنوان عبد الله بن الحسن المؤدب", "source": "Khoei 28735, 28750"},
-  {"n": 4, "primary": "n000922", "others": ["n030345"], "who": "Muḥammad b. ʿĪsā b. ʿUbayd al-Yaqṭīnī (al-Kashshī's notice on him)",
-   "quote": "في أبي جعفر محمد بن عيسى بن عبيد بن يقطين … ان محمد بن عيسى بن عبيد، من صغار من يروي عن ابن محبوب", "source": "Kashshī 546"},
-  {"n": 5, "primary": "n000769", "others": ["n009029"], "who": "al-ʿAbbās b. Mūsā Abū al-Faḍl al-Warrāq = al-ʿAbbās b. Muḥammad al-Warrāq",
-   "quote": "العباس بن موسى: = العباس بن محمد الوراق … العباس بن محمد: = العباس بن محمد الوراق … الظاهر اتحاد هذا مع من بعده", "source": "Khoei 28132, 28136"},
-  {"n": 6, "primary": "n039798", "others": ["n001193"], "who": "Hishām (Hāshim) b. Ibrāhīm al-ʿAbbāsī",
-   "quote": "هاشم بن إبراهيم العباسي: = هشام بن إبراهيم العباسي", "source": "Khoei"},
-  {"n": 7, "primary": "n000083", "others": ["n026042"], "who": "Ismāʿīl b. Abān al-Ḥannāṭ",
-   "quote": "إسماعيل بن أبان: = إسماعيل بن أبان الحناط", "source": "Khoei"},
-  {"n": 8, "primary": "n031541", "others": ["n001331"], "who": "Ibrāhīm al-Aʿjamī = Ibrāhīm b. Isḥāq Abū Isḥāq al-Aḥmarī al-Nahāwandī",
-   "quote": "إبراهيم الأعجمي: = إبراهيم بن إسحاق أبو إسحاق … من أهل نهاوند", "source": "Khoei 21998"},
-  {"n": 9, "primary": "n041110", "others": ["n038633", "n038636"], "who": "Muḥammad b. Ismāʿīl al-Naysābūrī (Bundufar), al-Kulaynī's and al-Kashshī's shaykh",
-   "quote": "محمد بن إسماعيل: روى عن الفضل بن شاذان، وروى عنه محمد بن يعقوب … كثيرة جدا / محمد بن إسماعيل يكنى أبا الحسن: يدعى بندفر … روى عنه الكشي بلا واسطة، وهو يروي عن الفضل بن شاذان", "source": "Khoei 32170, 32173",
-   "note": "Al-Khoei describes; he does not write «=». The identification is the audit's reading of his description. n038635 (the 478-occurrence bare «محمد بن إسماعيل», mostly Ibn Bazīʿ's line) stays apart."}
+  {
+   "n": 1,
+   "primary": "n067151",
+   "others": [
+    "n000183",
+    "n066134"
+   ],
+   "who": "Isḥāq b. ʿAmmār (al-Sābāṭī = b. Ḥayyān = al-Ṣayrafī)",
+   "quote": "إسحاق بن عمار بن حيان: = إسحاق بن عمار. = إسحاق بن عمار الساباطي … ثم الظاهر اتحاد إسحاق بن عمار الساباطي مع سابقه … إسحاق بن عمار الصيرفي: = إسحاق بن عمار الساباطي",
+   "source": "Khoei 23097-23099",
+   "note": "Joins al-Najāshī's Imāmī thiqa entry with al-Ṭūsī's «فطحي إلا أنه ثقة»; both grades stay on the page."
+  },
+  {
+   "n": 2,
+   "primary": "n001697",
+   "others": [
+    "n029533"
+   ],
+   "who": "Muḥammad b. ʿAbd al-Jabbār = Ibn Abī al-Ṣahbān",
+   "quote": "محمد بن عبد الجبار، وهو ابن أبي الصهبان، قمي، ثقة / محمد بن عبد الجبار: = محمد بن أبي الصهبان",
+   "source": "Ṭūsī 5887; Khoei 32949"
+  },
+  {
+   "n": 3,
+   "primary": "n029755",
+   "others": [
+    "n024247"
+   ],
+   "who": "ʿAbd Allāh b. al-Ḥasan (al-Ḥusayn) al-Muʾaddib",
+   "quote": "عبد الله بن الحسن: = عبد الله بن الحسين المؤدب … أقول: تقدم عن رجال الشيخ بعنوان عبد الله بن الحسن المؤدب",
+   "source": "Khoei 28735, 28750"
+  },
+  {
+   "n": 4,
+   "primary": "n000922",
+   "others": [
+    "n030345"
+   ],
+   "who": "Muḥammad b. ʿĪsā b. ʿUbayd al-Yaqṭīnī (al-Kashshī's notice on him)",
+   "quote": "في أبي جعفر محمد بن عيسى بن عبيد بن يقطين … ان محمد بن عيسى بن عبيد، من صغار من يروي عن ابن محبوب",
+   "source": "Kashshī 546"
+  },
+  {
+   "n": 5,
+   "primary": "n000769",
+   "others": [
+    "n009029"
+   ],
+   "who": "al-ʿAbbās b. Mūsā Abū al-Faḍl al-Warrāq = al-ʿAbbās b. Muḥammad al-Warrāq",
+   "quote": "العباس بن موسى: = العباس بن محمد الوراق … العباس بن محمد: = العباس بن محمد الوراق … الظاهر اتحاد هذا مع من بعده",
+   "source": "Khoei 28132, 28136"
+  },
+  {
+   "n": 6,
+   "primary": "n039798",
+   "others": [
+    "n001193"
+   ],
+   "who": "Hishām (Hāshim) b. Ibrāhīm al-ʿAbbāsī",
+   "quote": "هاشم بن إبراهيم العباسي: = هشام بن إبراهيم العباسي",
+   "source": "Khoei"
+  },
+  {
+   "n": 7,
+   "primary": "n000083",
+   "others": [
+    "n026042"
+   ],
+   "who": "Ismāʿīl b. Abān al-Ḥannāṭ",
+   "quote": "إسماعيل بن أبان: = إسماعيل بن أبان الحناط",
+   "source": "Khoei"
+  },
+  {
+   "n": 8,
+   "primary": "n031541",
+   "others": [
+    "n001331"
+   ],
+   "who": "Ibrāhīm al-Aʿjamī = Ibrāhīm b. Isḥāq Abū Isḥāq al-Aḥmarī al-Nahāwandī",
+   "quote": "إبراهيم الأعجمي: = إبراهيم بن إسحاق أبو إسحاق … من أهل نهاوند",
+   "source": "Khoei 21998"
+  },
+  {
+   "n": 9,
+   "primary": "n041110",
+   "others": [
+    "n038633",
+    "n038636"
+   ],
+   "who": "Muḥammad b. Ismāʿīl al-Naysābūrī (Bundufar), al-Kulaynī's and al-Kashshī's shaykh",
+   "quote": "محمد بن إسماعيل: روى عن الفضل بن شاذان، وروى عنه محمد بن يعقوب … كثيرة جدا / محمد بن إسماعيل يكنى أبا الحسن: يدعى بندفر … روى عنه الكشي بلا واسطة، وهو يروي عن الفضل بن شاذان",
+   "source": "Khoei 32170, 32173",
+   "note": "Al-Khoei describes; he does not write «=». The identification is the audit's reading of his description. n038635 (the 478-occurrence bare «محمد بن إسماعيل», mostly Ibn Bazīʿ's line) stays apart."
+  },
+  {
+   "n": 10,
+   "primary": "n000203",
+   "others": [
+    "n066723"
+   ],
+   "who": "Aḥmad b. Muḥammad b. Abī Naṣr al-Bazanṭī = «أحمد بن محمد بن أبي نصير»",
+   "quote": "أحمد بن محمد بن أبي نصير: روى عن عمرو بن شمر، وروى عنه إبراهيم بن هاشم. تفسير القمي … ولكن في الطبعة القديمة وتفسير البرهان: أحمد بن محمد بن أبي نصر",
+   "source": "Khoei 806",
+   "note": "A print variant al-Khoei records; the page's only row put al-Bazanṭī under himself (rijāl audit 2026-12-12)."
+  },
+  {
+   "n": 11,
+   "primary": "n000276",
+   "others": [
+    "n015174"
+   ],
+   "who": "Ayyūb b. Nūḥ al-Nakhaʿī = «أبو الحسن (الحسين) النخعي»",
+   "quote": "أبو الحسن النخعي: روى عن ابن أبي عمير، وروى عنه موسى بن القاسم … في نسخة أخرى من التهذيب: أبو الحسين النخعي، بدل أبي الحسن النخعي، والظاهر أنه الصحيح، لكثرة روايات موسى",
+   "source": "Khoei (أبو الحسن النخعي)",
+   "note": "Abū al-Ḥusayn is Ayyūb b. Nūḥ's kunya; his page listed the duplicate as his own pupil."
+  }
  ],
  "splits": [
-  {"n": 10, "from": "n000912", "entries": ["khoei:31951", "khoei:31955", "khoei:31956"], "to": "new page: محمد بن أبي عمر البزاز بياع السابري",
-   "quote": "ومحمد بن زياد قد أدرك الجواد عليه السلام … فاحتمال الاتحاد - فضلا عن استظهاره - ساقط", "source": "Khoei 31951",
-   "who": "the Sābirī cloth-seller of al-Ṣādiq's and al-Kāẓim's time, filed on Ibn Abī ʿUmayr's page against al-Khoei's own verdict"},
-  {"n": 11, "from": "n000922", "entries": ["khoei:37386"], "to": "n035674",
-   "quote": "والد أبي جعفر: … فقد روى عن أحمد بن النضر، وحفص بن غياث، وزرعة … وروى عنه في جميع ذلك ابنه أبو جعفر", "source": "Khoei 37386",
+  {
+   "n": 10,
+   "from": "n000912",
+   "entries": [
+    "khoei:31951",
+    "khoei:31955",
+    "khoei:31956"
+   ],
+   "to": "new page: محمد بن أبي عمر البزاز بياع السابري",
+   "quote": "ومحمد بن زياد قد أدرك الجواد عليه السلام … فاحتمال الاتحاد - فضلا عن استظهاره - ساقط",
+   "source": "Khoei 31951",
+   "who": "the Sābirī cloth-seller of al-Ṣādiq's and al-Kāẓim's time, filed on Ibn Abī ʿUmayr's page against al-Khoei's own verdict"
+  },
+  {
+   "n": 11,
+   "from": "n000922",
+   "entries": [
+    "khoei:37386"
+   ],
+   "to": "n035674",
+   "quote": "والد أبي جعفر: … فقد روى عن أحمد بن النضر، وحفص بن غياث، وزرعة … وروى عنه في جميع ذلك ابنه أبو جعفر",
+   "source": "Khoei 37386",
    "who": "«the father of Abū Jaʿfar» is Muḥammad b. ʿĪsā b. ʿAbd Allāh al-Ashʿarī, father of Aḥmad b. Muḥammad b. ʿĪsā, not al-Yaqṭīnī",
-   "also": "n035674 is headed «أبو على الأشعري»; head it «محمد بن عيسى بن عبد الله الأشعري» (Najāshī: «محمد بن عيسى بن عبد الله بن سعد بن مالك الأشعري، أبو علي: شيخ القميين»)."},
-  {"n": 12, "from": "n000063", "name": "إسماعيل بن أبي زياد السلمي", "to": "n031791 / n066765",
-   "who": "al-Sulamī's name, listed among al-Sakūnī's", "quote": "", "source": "audit n000063_1"}
+   "also": "n035674 is headed «أبو على الأشعري»; head it «محمد بن عيسى بن عبد الله الأشعري» (Najāshī: «محمد بن عيسى بن عبد الله بن سعد بن مالك الأشعري، أبو علي: شيخ القميين»)."
+  },
+  {
+   "n": 12,
+   "from": "n000063",
+   "name": "إسماعيل بن أبي زياد السلمي",
+   "to": "n031791 / n066765",
+   "who": "al-Sulamī's name, listed among al-Sakūnī's",
+   "quote": "",
+   "source": "audit n000063_1"
+  }
  ],
  "held": [
-  {"pages": ["n013158", "n035674"], "why": "Khoei 33426's man narrates from his father from al-Ṣādiq in one Tahdhīb chain, and al-Khoei discusses an edition variant; not enough to call him al-Ashʿarī."},
-  {"pages": ["n000220", "n067487"], "why": "heading coincidence: n067487 is Khoei's Aḥmad b. Muḥammad b. ʿĪsā who narrates from al-Ṣādiq, a different man."},
-  {"pages": ["n036453", "n000266"], "why": "Aḥmad b. Hawdha is Ibn Abī Harāsa (d. 333); the «أحمد بن النضر» page is al-Khazzāz of al-Riḍā's time."},
-  {"pages": ["n000205", "n024729"], "why": "«البرقي» there is the man Aḥmad narrates from: his father, not Aḥmad."},
-  {"pages": ["n026618", "n004088"], "why": "al-Khoei's «أحمد بن بشر» (Bishr) folded onto «أحمد بن بشير» (Bashīr), a companion of al-Ṣādiq."},
-  {"pages": ["n000088", "n067139"], "why": "two Nawfalīs al-Najāshī may keep apart; needs a reading."},
-  {"pages": ["n007120", "n002429"], "why": "bare «حماد اللحام» heading sits on Ḥammād b. Wāqid's page."},
-  {"pages": ["n067519", "n001967"], "why": "chain of «=» through «الحسن بن بشار», which sits on al-Ḥusayn b. Bashshār's page."},
-  {"pages": ["n000333", "n067310"], "why": "bare «جعفر بن سليمان», no statement."}
+  {
+   "pages": [
+    "n013158",
+    "n035674"
+   ],
+   "why": "Khoei 33426's man narrates from his father from al-Ṣādiq in one Tahdhīb chain, and al-Khoei discusses an edition variant; not enough to call him al-Ashʿarī."
+  },
+  {
+   "pages": [
+    "n000220",
+    "n067487"
+   ],
+   "why": "heading coincidence: n067487 is Khoei's Aḥmad b. Muḥammad b. ʿĪsā who narrates from al-Ṣādiq, a different man."
+  },
+  {
+   "pages": [
+    "n036453",
+    "n000266"
+   ],
+   "why": "Aḥmad b. Hawdha is Ibn Abī Harāsa (d. 333); the «أحمد بن النضر» page is al-Khazzāz of al-Riḍā's time."
+  },
+  {
+   "pages": [
+    "n000205",
+    "n024729"
+   ],
+   "why": "«البرقي» there is the man Aḥmad narrates from: his father, not Aḥmad."
+  },
+  {
+   "pages": [
+    "n026618",
+    "n004088"
+   ],
+   "why": "al-Khoei's «أحمد بن بشر» (Bishr) folded onto «أحمد بن بشير» (Bashīr), a companion of al-Ṣādiq."
+  },
+  {
+   "pages": [
+    "n000088",
+    "n067139"
+   ],
+   "why": "two Nawfalīs al-Najāshī may keep apart; needs a reading."
+  },
+  {
+   "pages": [
+    "n007120",
+    "n002429"
+   ],
+   "why": "bare «حماد اللحام» heading sits on Ḥammād b. Wāqid's page."
+  },
+  {
+   "pages": [
+    "n067519",
+    "n001967"
+   ],
+   "why": "chain of «=» through «الحسن بن بشار», which sits on al-Ḥusayn b. Bashshār's page."
+  },
+  {
+   "pages": [
+    "n000333",
+    "n067310"
+   ],
+   "why": "bare «جعفر بن سليمان», no statement."
+  }
  ]
 }
