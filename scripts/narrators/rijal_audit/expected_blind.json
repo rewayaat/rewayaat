@@ -1,0 +1,695 @@
+[
+{
+"key": "n000048_0",
+"kind": "row",
+"page": "n000048",
+"side": "to",
+"other": "n013766",
+"expect": "absent",
+"flag_ok": false,
+"note": "Najashi's «ولإبراهيم محمد» is his own son, not Ibn al-Mustanir"
+},
+{
+"key": "n000155_0",
+"kind": "row",
+"page": "n000155",
+"side": "from",
+"other": "n000205",
+"expect": "absent",
+"flag_ok": false,
+"note": "al-Barqi is his student (Fihrist tariq)"
+},
+{
+"key": "n000155_1",
+"kind": "row",
+"page": "n000155",
+"side": "to",
+"other": "n036152",
+"expect": "absent",
+"flag_ok": false,
+"note": "Kamil's al-Husayn b. Abd Allah here is al-Husayn b. Ubayd Allah al-Saghir n004071"
+},
+{
+"key": "n000155_1",
+"kind": "row",
+"page": "n000155",
+"side": "to",
+"other": "n004071",
+"expect": "present",
+"flag_ok": false
+},
+{
+"key": "n000165_0",
+"kind": "manual",
+"page": "n000165",
+"note": "Tanqih-only row 'narrated from al-Husayn b. Ali' for a 4th-century man"
+},
+{
+"key": "n000202_1",
+"kind": "row",
+"page": "n000202",
+"side": "from",
+"other": "n000197",
+"expect": "absent",
+"flag_ok": false,
+"note": "«الأشعري» here is Ahmad b. Muhammad b. Isa, his student"
+},
+{
+"key": "n000223_0",
+"kind": "name_absent",
+"page": "n000223",
+"name": "أبو طاهر الزراري"
+},
+{
+"key": "n000223_0",
+"kind": "name_absent",
+"page": "n000223",
+"name": "أبو طاهر محمّد بن سليمان"
+},
+{
+"key": "n000233_0",
+"kind": "unidentified_absent",
+"page": "n000233",
+"names": [
+"الحسن بن حمزة العلوي",
+"الحسين بن سفيان البزوفري"
+]
+},
+{
+"key": "n000308_0",
+"kind": "row",
+"page": "n000308",
+"side": "to",
+"other": "n003515",
+"expect": "absent",
+"flag_ok": false,
+"note": "Malik b. A'yan is Burayd's teacher"
+},
+{
+"key": "n000308_0",
+"kind": "row",
+"page": "n000308",
+"side": "from",
+"other": "n003515",
+"expect": "present",
+"flag_ok": false
+},
+{
+"key": "n000308_1",
+"kind": "row",
+"page": "n000308",
+"side": "to",
+"other": "n001405",
+"expect": "absent",
+"flag_ok": true,
+"note": "Ibn Mahbub reaches Burayd through Ibn Ri'ab / al-Khazzaz"
+},
+{
+"key": "n000308_3",
+"kind": "same_man",
+"pages": [
+"n000308",
+"n031941"
+],
+"note": "Ardabili's own Burayd entry"
+},
+{
+"key": "n000349_0",
+"kind": "row",
+"page": "n000349",
+"side": "to",
+"other": "n001834",
+"expect": "absent",
+"flag_ok": false,
+"note": "Abu Bakr al-Hadrami is Jamil's teacher; Khoei reads the Tahdhib chain as Abu Malik"
+},
+{
+"key": "n000360_2",
+"kind": "same_man",
+"pages": [
+"n000640",
+"n067938"
+],
+"note": "Ubayd Allah b. Ahmad al-Dihqan = Ibn Nuhayk, Humayd's teacher"
+},
+{
+"key": "n000447_0",
+"kind": "row",
+"page": "n000447",
+"side": "to",
+"other": "n000360",
+"expect": "absent",
+"flag_ok": true,
+"note": "tariq names, not Dawud's students"
+},
+{
+"key": "n000447_0",
+"kind": "row",
+"page": "n000447",
+"side": "to",
+"other": "n002761",
+"expect": "absent",
+"flag_ok": true,
+"note": "tariq names, not Dawud's students"
+},
+{
+"key": "n000447_0",
+"kind": "row",
+"page": "n000447",
+"side": "to",
+"other": "n000966",
+"expect": "absent",
+"flag_ok": true,
+"note": "tariq names, not Dawud's students"
+},
+{
+"key": "n000447_0",
+"kind": "row",
+"page": "n000447",
+"side": "to",
+"other": "n000205",
+"expect": "absent",
+"flag_ok": true,
+"note": "tariq names, not Dawud's students"
+},
+{
+"key": "n000447_0",
+"kind": "row",
+"page": "n000447",
+"side": "to",
+"other": "n000220",
+"expect": "absent",
+"flag_ok": true,
+"note": "tariq names, not Dawud's students"
+},
+{
+"key": "n000447_0",
+"kind": "row",
+"page": "n000447",
+"side": "to",
+"other": "n000923",
+"expect": "absent",
+"flag_ok": true,
+"note": "tariq names, not Dawud's students"
+},
+{
+"key": "n000447_0",
+"kind": "row",
+"page": "n000447",
+"side": "to",
+"other": "n000515",
+"expect": "absent",
+"flag_ok": true,
+"note": "tariq names, not Dawud's students"
+},
+{
+"key": "n000447_0",
+"kind": "row",
+"page": "n000447",
+"side": "to",
+"other": "n000967",
+"expect": "absent",
+"flag_ok": true,
+"note": "tariq names, not Dawud's students"
+},
+{
+"key": "n000685_0",
+"kind": "row",
+"page": "n000685",
+"side": "to",
+"other": "n000702",
+"expect": "absent",
+"flag_ok": false,
+"note": "Ibn Faddal here is al-Hasan b. Ali, not the grandson"
+},
+{
+"key": "n000723_0",
+"kind": "entry_absent",
+"page": "n000723",
+"entries": [
+"khoei:30202"
+],
+"note": "Khoei's Ali b. Abd Allah b. Salih is another man"
+},
+{
+"key": "n000743_0",
+"kind": "row",
+"page": "n000743",
+"side": "to",
+"other": "n034836",
+"expect": "absent",
+"flag_ok": true,
+"note": "reach Ibn Hadid through Ibn Isa or al-Barqi"
+},
+{
+"key": "n000743_0",
+"kind": "row",
+"page": "n000743",
+"side": "to",
+"other": "n000250",
+"expect": "absent",
+"flag_ok": true,
+"note": "reach Ibn Hadid through Ibn Isa or al-Barqi"
+},
+{
+"key": "n000743_0",
+"kind": "row",
+"page": "n000743",
+"side": "to",
+"other": "n000597",
+"expect": "absent",
+"flag_ok": true,
+"note": "reach Ibn Hadid through Ibn Isa or al-Barqi"
+},
+{
+"key": "n000792_0",
+"kind": "row",
+"page": "n000792",
+"side": "from",
+"other": "n005580",
+"expect": "absent",
+"flag_ok": false,
+"note": "bare Jabir after al-Baqir is al-Ju'fi"
+},
+{
+"key": "n000804_0",
+"kind": "row",
+"page": "n000804",
+"side": "from",
+"other": "n000325",
+"expect": "absent",
+"flag_ok": false,
+"note": "Ja'far b. Bashir is Amr's student"
+},
+{
+"key": "n000860_0",
+"kind": "row",
+"page": "n000860",
+"side": "to",
+"other": "n001075",
+"expect": "absent",
+"flag_ok": true,
+"note": "Tusi's tariq; only al-Khashshab is adjacent"
+},
+{
+"key": "n000883_0",
+"kind": "same_man",
+"pages": [
+"n000883",
+"n034206"
+],
+"note": "Ardabili: «اتحاده مع السابق محتمل»; the page already holds the Kufan entry"
+},
+{
+"key": "n000917_0",
+"kind": "row",
+"page": "n000917",
+"side": "to",
+"other": "n006583",
+"expect": "absent",
+"flag_ok": false,
+"note": "«الحسين بن الحسن عن محمد بن أورمة» is Ibn Aban n067964"
+},
+{
+"key": "n000938_1",
+"kind": "same_man",
+"pages": [
+"n000938",
+"n015881"
+],
+"note": "Khoei's identification"
+},
+{
+"key": "n000938_1",
+"kind": "same_man",
+"pages": [
+"n000938",
+"n066517"
+],
+"note": "Khoei's identification"
+},
+{
+"key": "n000957_0",
+"kind": "chain_count_at_most",
+"page": "n000957",
+"n": 20,
+"note": "the bare Sadiq-era Muhammad b. Marwan is not al-Anbari"
+},
+{
+"key": "n000971_5",
+"kind": "row",
+"page": "n000971",
+"side": "to",
+"other": "n001044",
+"expect": "present",
+"flag_ok": false,
+"note": "al-Kashshi, his best-known student"
+},
+{
+"key": "n000983_2",
+"kind": "row",
+"page": "n000983",
+"side": "to",
+"other": "n002306",
+"expect": "present",
+"flag_ok": false,
+"note": "Najashi: his son Ja'far narrates his book"
+},
+{
+"key": "n000983_2",
+"kind": "unidentified_absent",
+"page": "n000983",
+"names": [
+"ابنه جعفر",
+"جعفر بن محمد بن حكيم الخثعمي"
+]
+},
+{
+"key": "n001017_0",
+"kind": "same_man",
+"pages": [
+"n001017",
+"n030661"
+],
+"note": "Khoei: Fihrist 666 is the same man, same isnad"
+},
+{
+"key": "n001133_1",
+"kind": "manual",
+"page": "n001133",
+"note": "two Mas'ada b. Sadaqa folded: the 'Ammi/Batri lines belong to the Baqir-list man"
+},
+{
+"key": "n001137_0",
+"kind": "manual",
+"page": "n001137",
+"note": "Kashshi 584's «وكان غاليا» is about Nasr b. al-Sabbah, quoted as al-Mufaddal's ghuluw"
+},
+{
+"key": "n001137_1",
+"kind": "manual",
+"page": "n001137",
+"note": "Khoei shown as 'no passage quoted' though his entries conclude thiqa"
+},
+{
+"key": "n001137_2",
+"kind": "row",
+"page": "n001137",
+"side": "to",
+"other": "n000205",
+"expect": "absent",
+"flag_ok": true,
+"note": "al-Barqi reaches him through intermediaries"
+},
+{
+"key": "n001137_3",
+"kind": "row",
+"page": "n001137",
+"side": "to",
+"other": "n000923",
+"expect": "absent",
+"flag_ok": true,
+"note": "Khoei: the one such case is an error"
+},
+{
+"key": "n001137_3",
+"kind": "row",
+"page": "n001137",
+"side": "from",
+"other": "n026171",
+"expect": "absent",
+"flag_ok": true,
+"note": "al-Husayn b. Sa'id is two links above Yunus b. Zabyan"
+},
+{
+"key": "n001144_0",
+"kind": "same_man",
+"pages": [
+"n001144",
+"n003321"
+],
+"note": "Ardabili's spelling of the father's name"
+},
+{
+"key": "n001236_0",
+"kind": "row",
+"page": "n001236",
+"side": "from",
+"other": "n000583",
+"expect": "absent",
+"flag_ok": false,
+"note": "Ibn Muskan is Ya'qub's student"
+},
+{
+"key": "n001236_1",
+"kind": "same_man",
+"pages": [
+"n001236",
+"n067317"
+],
+"note": "Tusi lists him once more under al-Kazim"
+},
+{
+"key": "n001263_0",
+"kind": "grade_absent",
+"page": "n001263",
+"grade": "daif",
+"note": "Khoei calls Tusi's route weak, not the man"
+},
+{
+"key": "n001936_0",
+"kind": "row",
+"page": "n001936",
+"side": "from",
+"other": "n010088",
+"expect": "absent",
+"flag_ok": false,
+"note": "Uthman b. Affan al-Sadusi is Bashir's student"
+},
+{
+"key": "n002708_0",
+"kind": "chain_count_at_most",
+"page": "n002708",
+"n": 0,
+"note": "Kafi 5:2030 is Khoei 6468 (n037884)"
+},
+{
+"key": "n003365_0",
+"kind": "same_man",
+"pages": [
+"n003365",
+"n039795"
+]
+},
+{
+"key": "n003365_0",
+"kind": "same_man",
+"pages": [
+"n003365",
+"n066750"
+]
+},
+{
+"key": "n003753_0",
+"kind": "row",
+"page": "n003753",
+"side": "to",
+"other": "n000706",
+"expect": "absent",
+"flag_ok": false,
+"note": "«ابنه علي» is his own son"
+},
+{
+"key": "n003753_0",
+"kind": "row",
+"page": "n003753",
+"side": "to",
+"other": "n002767",
+"expect": "absent",
+"flag_ok": false
+},
+{
+"key": "n003753_4",
+"kind": "entry_absent",
+"page": "n003753",
+"entries": [
+"khoei:22181"
+],
+"note": "Khoei's bare «إبراهيم بن محمد» is a shared heading"
+},
+{
+"key": "n004622_0",
+"kind": "name_absent",
+"page": "n004622",
+"name": "أحمد بن أبي عبد الله"
+},
+{
+"key": "n004622_1",
+"kind": "row",
+"page": "n004622",
+"side": "from",
+"other": "n000805",
+"expect": "absent",
+"flag_ok": false,
+"note": "the chain names Amr b. Ziyad"
+},
+{
+"key": "n005984_0",
+"kind": "same_man",
+"pages": [
+"n005984",
+"n077366"
+],
+"note": "Tusi lists him under al-Baqir and al-Sadiq"
+},
+{
+"key": "n010233_0",
+"kind": "same_man",
+"pages": [
+"n010233",
+"n066680"
+],
+"note": "Khoei: «متحد مع من بعده»"
+},
+{
+"key": "n011660_0",
+"kind": "row",
+"page": "n011660",
+"side": "to",
+"other": "n000922",
+"expect": "absent",
+"flag_ok": true,
+"note": "Muhammad b. Isa from his father from Qays"
+},
+{
+"key": "n014709_0",
+"kind": "row",
+"page": "n014709",
+"side": "from",
+"other": "n002561",
+"expect": "present",
+"flag_ok": false
+},
+{
+"key": "n014709_0",
+"kind": "row",
+"page": "n014709",
+"side": "to",
+"other": "n000323",
+"expect": "present",
+"flag_ok": false
+},
+{
+"key": "n016517_0",
+"kind": "row",
+"page": "n016517",
+"side": "to",
+"other": "n000597",
+"expect": "absent",
+"flag_ok": false,
+"note": "al-Himyari is his teacher"
+},
+{
+"key": "n019226_0",
+"kind": "same_man",
+"pages": [
+"n019226",
+"n027343"
+],
+"note": "Tusi 3 and 28, one Kufan Khath'ami"
+},
+{
+"key": "n022112_0",
+"kind": "row",
+"page": "n022112",
+"side": "from",
+"other": "n000024",
+"expect": "absent",
+"flag_ok": true,
+"note": "Tusi's route: his father from Aban from Abu Basir"
+},
+{
+"key": "n039518_1",
+"kind": "same_man",
+"pages": [
+"n039518",
+"n030216"
+],
+"note": "Kashshi 371-372 are about Sudayr"
+},
+{
+"key": "n039735_0",
+"kind": "entry_absent",
+"page": "n039735",
+"entries": [
+"khoei:32025"
+],
+"note": "10112 is the Mosul poet Ibn Hamdan al-Khabbaz"
+},
+{
+"key": "n039735_3",
+"kind": "same_man",
+"pages": [
+"n039735",
+"n013265"
+],
+"note": "manuscript variant of Tusi's entry"
+},
+{
+"key": "n041005_0",
+"kind": "chain_count_at_most",
+"page": "n041005",
+"n": 0,
+"note": "the two narrations are Ibn Qulawayh's shaykh n039734"
+},
+{
+"key": "n067920_0",
+"kind": "same_man",
+"pages": [
+"n067920",
+"n067130"
+],
+"note": "Khoei: apparently one man (or flag)"
+},
+{
+"key": "n000109_0",
+"kind": "manual",
+"page": "n000109",
+"note": "Ardabili 3331 runs on into «الحسين بن الحسن بن محمد روى عنه ابن بابويه» (n006576)"
+},
+{
+"key": "n000123_0",
+"kind": "entry_absent",
+"page": "n000123",
+"entries": [
+"khoei:37070"
+],
+"note": "Ibn Wis is Muhammad b. Ahmad b. Zakariyya"
+},
+{
+"key": "n000123_0",
+"kind": "name_absent",
+"page": "n000123",
+"name": "ابن ويس"
+},
+{
+"key": "n000917_1",
+"kind": "row",
+"page": "n000917",
+"side": "to",
+"other": "n000702",
+"expect": "at_most",
+"flag_ok": false,
+"note": "partly: Tahdhib 9:888 supports it",
+"n": 1
+},
+{
+"key": "n000143_0",
+"kind": "same_man",
+"pages": [
+"n000143",
+"n067353"
+],
+"note": "al-Hasan/al-Husayn b. al-Mubarak, Khoei «=»"
+}
+]

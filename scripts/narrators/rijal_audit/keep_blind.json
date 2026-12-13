@@ -1,0 +1,4797 @@
+[
+{
+"other": "n000010",
+"page": "n000360",
+"side": "to"
+},
+{
+"other": "n000010",
+"page": "n000938",
+"side": "to"
+},
+{
+"other": "n000020",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n000021",
+"page": "n001891",
+"side": "from"
+},
+{
+"other": "n000023",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000024",
+"page": "n000048",
+"side": "from"
+},
+{
+"other": "n000024",
+"page": "n000048",
+"side": "to"
+},
+{
+"other": "n000024",
+"page": "n000202",
+"side": "from"
+},
+{
+"other": "n000024",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000024",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n000024",
+"page": "n001936",
+"side": "to"
+},
+{
+"other": "n000024",
+"page": "n002176",
+"side": "to"
+},
+{
+"other": "n000024",
+"page": "n003365",
+"side": "from"
+},
+{
+"other": "n000024",
+"page": "n067920",
+"side": "to"
+},
+{
+"other": "n000027",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000031",
+"page": "n059060",
+"side": "from"
+},
+{
+"other": "n000034",
+"page": "n000202",
+"side": "to"
+},
+{
+"other": "n000034",
+"page": "n000495",
+"side": "to"
+},
+{
+"other": "n000034",
+"page": "n000590",
+"side": "to"
+},
+{
+"other": "n000034",
+"page": "n000743",
+"side": "to"
+},
+{
+"other": "n000034",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n000034",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000034",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n000034",
+"page": "n001936",
+"side": "to"
+},
+{
+"other": "n000034",
+"page": "n003753",
+"side": "to"
+},
+{
+"other": "n000035",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n000040",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n000041",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000041",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n000041",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000041",
+"page": "n002176",
+"side": "to"
+},
+{
+"other": "n000042",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n000042",
+"page": "n000792",
+"side": "to"
+},
+{
+"other": "n000043",
+"page": "n001236",
+"side": "to"
+},
+{
+"other": "n000047",
+"page": "n000123",
+"side": "from"
+},
+{
+"other": "n000047",
+"page": "n000202",
+"side": "from"
+},
+{
+"other": "n000047",
+"page": "n002176",
+"side": "to"
+},
+{
+"other": "n000048",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n000059",
+"page": "n000098",
+"side": "from"
+},
+{
+"other": "n000063",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000065",
+"page": "n000098",
+"side": "from"
+},
+{
+"other": "n000065",
+"page": "n001144",
+"side": "to"
+},
+{
+"other": "n000065",
+"page": "n001936",
+"side": "to"
+},
+{
+"other": "n000083",
+"page": "n000792",
+"side": "to"
+},
+{
+"other": "n000084",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000084",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n000084",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n000085",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n000085",
+"page": "n000123",
+"side": "to"
+},
+{
+"other": "n000085",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000085",
+"page": "n000446",
+"side": "to"
+},
+{
+"other": "n000085",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000085",
+"page": "n001131",
+"side": "to"
+},
+{
+"other": "n000086",
+"page": "n000917",
+"side": "from"
+},
+{
+"other": "n000093",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000093",
+"page": "n000446",
+"side": "to"
+},
+{
+"other": "n000093",
+"page": "n001131",
+"side": "to"
+},
+{
+"other": "n000096",
+"page": "n000202",
+"side": "to"
+},
+{
+"other": "n000097",
+"page": "n000202",
+"side": "to"
+},
+{
+"other": "n000097",
+"page": "n000360",
+"side": "from"
+},
+{
+"other": "n000097",
+"page": "n000685",
+"side": "to"
+},
+{
+"other": "n000097",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n000098",
+"page": "n000360",
+"side": "from"
+},
+{
+"other": "n000098",
+"page": "n000860",
+"side": "to"
+},
+{
+"other": "n000101",
+"page": "n000971",
+"side": "from"
+},
+{
+"other": "n000105",
+"page": "n000048",
+"side": "to"
+},
+{
+"other": "n000108",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000108",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000123",
+"page": "n000495",
+"side": "from"
+},
+{
+"other": "n000130",
+"page": "n000792",
+"side": "to"
+},
+{
+"other": "n000130",
+"page": "n000804",
+"side": "to"
+},
+{
+"other": "n000135",
+"page": "n000202",
+"side": "from"
+},
+{
+"other": "n000164",
+"page": "n000233",
+"side": "from"
+},
+{
+"other": "n000183",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n000183",
+"page": "n000860",
+"side": "from"
+},
+{
+"other": "n000183",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n000183",
+"page": "n001236",
+"side": "from"
+},
+{
+"other": "n000188",
+"page": "n000743",
+"side": "to"
+},
+{
+"other": "n000188",
+"page": "n000804",
+"side": "to"
+},
+{
+"other": "n000190",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n000192",
+"page": "n000957",
+"side": "from"
+},
+{
+"other": "n000192",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n000194",
+"page": "n006960",
+"side": "from"
+},
+{
+"other": "n000203",
+"page": "n000098",
+"side": "from"
+},
+{
+"other": "n000203",
+"page": "n000202",
+"side": "to"
+},
+{
+"other": "n000203",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000203",
+"page": "n000446",
+"side": "to"
+},
+{
+"other": "n000203",
+"page": "n000447",
+"side": "to"
+},
+{
+"other": "n000203",
+"page": "n000495",
+"side": "from"
+},
+{
+"other": "n000203",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000203",
+"page": "n000983",
+"side": "to"
+},
+{
+"other": "n000203",
+"page": "n001131",
+"side": "to"
+},
+{
+"other": "n000205",
+"page": "n000495",
+"side": "to"
+},
+{
+"other": "n000205",
+"page": "n000590",
+"side": "to"
+},
+{
+"other": "n000205",
+"page": "n000723",
+"side": "to"
+},
+{
+"other": "n000205",
+"page": "n000743",
+"side": "to"
+},
+{
+"other": "n000205",
+"page": "n000764",
+"side": "to"
+},
+{
+"other": "n000205",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000205",
+"page": "n000973",
+"side": "from"
+},
+{
+"other": "n000205",
+"page": "n003753",
+"side": "to"
+},
+{
+"other": "n000205",
+"page": "n004622",
+"side": "from"
+},
+{
+"other": "n000220",
+"page": "n000098",
+"side": "to"
+},
+{
+"other": "n000220",
+"page": "n000202",
+"side": "to"
+},
+{
+"other": "n000220",
+"page": "n000495",
+"side": "to"
+},
+{
+"other": "n000220",
+"page": "n000743",
+"side": "to"
+},
+{
+"other": "n000220",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000220",
+"page": "n003753",
+"side": "to"
+},
+{
+"other": "n000220",
+"page": "n016517",
+"side": "from"
+},
+{
+"other": "n000221",
+"page": "n000973",
+"side": "from"
+},
+{
+"other": "n000221",
+"page": "n004622",
+"side": "from"
+},
+{
+"other": "n000225",
+"page": "n000233",
+"side": "from"
+},
+{
+"other": "n000233",
+"page": "n000223",
+"side": "to"
+},
+{
+"other": "n000233",
+"page": "n000360",
+"side": "to"
+},
+{
+"other": "n000237",
+"page": "n000098",
+"side": "to"
+},
+{
+"other": "n000250",
+"page": "n000155",
+"side": "to"
+},
+{
+"other": "n000250",
+"page": "n000973",
+"side": "from"
+},
+{
+"other": "n000250",
+"page": "n000973",
+"side": "to"
+},
+{
+"other": "n000266",
+"page": "n000792",
+"side": "to"
+},
+{
+"other": "n000266",
+"page": "n000804",
+"side": "to"
+},
+{
+"other": "n000266",
+"page": "n000917",
+"side": "from"
+},
+{
+"other": "n000266",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n000267",
+"page": "n000495",
+"side": "from"
+},
+{
+"other": "n000268",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n000269",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n000276",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000276",
+"page": "n004622",
+"side": "from"
+},
+{
+"other": "n000278",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000281",
+"page": "n000495",
+"side": "from"
+},
+{
+"other": "n000291",
+"page": "n000804",
+"side": "from"
+},
+{
+"other": "n000295",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n000308",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n000308",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n000317",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n000317",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n000317",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000317",
+"page": "n000838",
+"side": "from"
+},
+{
+"other": "n000317",
+"page": "n000957",
+"side": "from"
+},
+{
+"other": "n000317",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n000317",
+"page": "n001137",
+"side": "from"
+},
+{
+"other": "n000317",
+"page": "n056941",
+"side": "to"
+},
+{
+"other": "n000319",
+"page": "n000804",
+"side": "from"
+},
+{
+"other": "n000323",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000323",
+"page": "n001236",
+"side": "to"
+},
+{
+"other": "n000325",
+"page": "n000447",
+"side": "to"
+},
+{
+"other": "n000325",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000325",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n000326",
+"page": "n000202",
+"side": "to"
+},
+{
+"other": "n000326",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000326",
+"page": "n000446",
+"side": "to"
+},
+{
+"other": "n000326",
+"page": "n000685",
+"side": "to"
+},
+{
+"other": "n000326",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000326",
+"page": "n001131",
+"side": "to"
+},
+{
+"other": "n000339",
+"page": "n002135",
+"side": "to"
+},
+{
+"other": "n000339",
+"page": "n039735",
+"side": "to"
+},
+{
+"other": "n000349",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000349",
+"page": "n000743",
+"side": "from"
+},
+{
+"other": "n000349",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n000349",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n000350",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000350",
+"page": "n000743",
+"side": "from"
+},
+{
+"other": "n000350",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n000350",
+"page": "n003365",
+"side": "from"
+},
+{
+"other": "n000350",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n000353",
+"page": "n000792",
+"side": "from"
+},
+{
+"other": "n000353",
+"page": "n000804",
+"side": "from"
+},
+{
+"other": "n000353",
+"page": "n001137",
+"side": "from"
+},
+{
+"other": "n000356",
+"page": "n000883",
+"side": "from"
+},
+{
+"other": "n000360",
+"page": "n000098",
+"side": "to"
+},
+{
+"other": "n000360",
+"page": "n000685",
+"side": "to"
+},
+{
+"other": "n000361",
+"page": "n000743",
+"side": "from"
+},
+{
+"other": "n000361",
+"page": "n001236",
+"side": "to"
+},
+{
+"other": "n000367",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000374",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000374",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000374",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n000377",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000385",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n000387",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000389",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000392",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n000394",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n000394",
+"page": "n000743",
+"side": "from"
+},
+{
+"other": "n000394",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n000395",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000395",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000395",
+"page": "n001236",
+"side": "to"
+},
+{
+"other": "n000395",
+"page": "n032505",
+"side": "to"
+},
+{
+"other": "n000399",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n000399",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000399",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000399",
+"page": "n000590",
+"side": "from"
+},
+{
+"other": "n000402",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n000406",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n000407",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000409",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000412",
+"page": "n003365",
+"side": "from"
+},
+{
+"other": "n000424",
+"page": "n000804",
+"side": "to"
+},
+{
+"other": "n000424",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n000443",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000445",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n000446",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000456",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000456",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000456",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n000457",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n000457",
+"page": "n032505",
+"side": "from"
+},
+{
+"other": "n000466",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000467",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n000473",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n000473",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n000473",
+"page": "n000804",
+"side": "from"
+},
+{
+"other": "n000473",
+"page": "n001137",
+"side": "from"
+},
+{
+"other": "n000475",
+"page": "n032505",
+"side": "to"
+},
+{
+"other": "n000478",
+"page": "n000360",
+"side": "from"
+},
+{
+"other": "n000478",
+"page": "n000917",
+"side": "from"
+},
+{
+"other": "n000482",
+"page": "n000495",
+"side": "from"
+},
+{
+"other": "n000483",
+"page": "n000495",
+"side": "from"
+},
+{
+"other": "n000487",
+"page": "n000048",
+"side": "from"
+},
+{
+"other": "n000487",
+"page": "n000155",
+"side": "from"
+},
+{
+"other": "n000487",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000487",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n000487",
+"page": "n000838",
+"side": "from"
+},
+{
+"other": "n000487",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n000488",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n000488",
+"page": "n000048",
+"side": "from"
+},
+{
+"other": "n000488",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000488",
+"page": "n000446",
+"side": "from"
+},
+{
+"other": "n000488",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n000488",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n000491",
+"page": "n000917",
+"side": "from"
+},
+{
+"other": "n000491",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n000492",
+"page": "n000033",
+"side": "to"
+},
+{
+"other": "n000492",
+"page": "n000098",
+"side": "to"
+},
+{
+"other": "n000492",
+"page": "n000155",
+"side": "to"
+},
+{
+"other": "n000492",
+"page": "n000618",
+"side": "to"
+},
+{
+"other": "n000492",
+"page": "n000743",
+"side": "to"
+},
+{
+"other": "n000492",
+"page": "n016517",
+"side": "from"
+},
+{
+"other": "n000493",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n000493",
+"page": "n000048",
+"side": "from"
+},
+{
+"other": "n000493",
+"page": "n000804",
+"side": "from"
+},
+{
+"other": "n000493",
+"page": "n000957",
+"side": "from"
+},
+{
+"other": "n000495",
+"page": "n001159",
+"side": "to"
+},
+{
+"other": "n000502",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n000503",
+"page": "n003365",
+"side": "from"
+},
+{
+"other": "n000509",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n000509",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000510",
+"page": "n011126",
+"side": "to"
+},
+{
+"other": "n000515",
+"page": "n000098",
+"side": "to"
+},
+{
+"other": "n000515",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000515",
+"page": "n000917",
+"side": "to"
+},
+{
+"other": "n000515",
+"page": "n001131",
+"side": "to"
+},
+{
+"other": "n000515",
+"page": "n003753",
+"side": "to"
+},
+{
+"other": "n000519",
+"page": "n006960",
+"side": "to"
+},
+{
+"other": "n000529",
+"page": "n000743",
+"side": "from"
+},
+{
+"other": "n000529",
+"page": "n000792",
+"side": "to"
+},
+{
+"other": "n000529",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n000529",
+"page": "n001936",
+"side": "to"
+},
+{
+"other": "n000536",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n000542",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n000542",
+"page": "n000743",
+"side": "from"
+},
+{
+"other": "n000545",
+"page": "n000590",
+"side": "from"
+},
+{
+"other": "n000546",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n000549",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n000549",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000549",
+"page": "n000447",
+"side": "to"
+},
+{
+"other": "n000549",
+"page": "n000495",
+"side": "from"
+},
+{
+"other": "n000549",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000549",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n000549",
+"page": "n000983",
+"side": "to"
+},
+{
+"other": "n000549",
+"page": "n001144",
+"side": "to"
+},
+{
+"other": "n000549",
+"page": "n001159",
+"side": "to"
+},
+{
+"other": "n000549",
+"page": "n001936",
+"side": "to"
+},
+{
+"other": "n000549",
+"page": "n002176",
+"side": "to"
+},
+{
+"other": "n000549",
+"page": "n066619",
+"side": "to"
+},
+{
+"other": "n000551",
+"page": "n000685",
+"side": "to"
+},
+{
+"other": "n000551",
+"page": "n000917",
+"side": "to"
+},
+{
+"other": "n000551",
+"page": "n001936",
+"side": "to"
+},
+{
+"other": "n000556",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000556",
+"page": "n000804",
+"side": "to"
+},
+{
+"other": "n000559",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n000570",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000574",
+"page": "n002176",
+"side": "from"
+},
+{
+"other": "n000579",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n000580",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n000580",
+"page": "n000838",
+"side": "from"
+},
+{
+"other": "n000580",
+"page": "n011215",
+"side": "from"
+},
+{
+"other": "n000582",
+"page": "n000618",
+"side": "from"
+},
+{
+"other": "n000583",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n000583",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n000583",
+"page": "n000590",
+"side": "from"
+},
+{
+"other": "n000583",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n000583",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n000583",
+"page": "n001236",
+"side": "to"
+},
+{
+"other": "n000583",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n000584",
+"page": "n000202",
+"side": "from"
+},
+{
+"other": "n000584",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n000585",
+"page": "n000098",
+"side": "to"
+},
+{
+"other": "n000585",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000585",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000585",
+"page": "n000804",
+"side": "to"
+},
+{
+"other": "n000585",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000587",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000587",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000587",
+"page": "n001236",
+"side": "to"
+},
+{
+"other": "n000588",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n000592",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000592",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000592",
+"page": "n000792",
+"side": "to"
+},
+{
+"other": "n000592",
+"page": "n000804",
+"side": "to"
+},
+{
+"other": "n000592",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n000592",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n000596",
+"page": "n000971",
+"side": "from"
+},
+{
+"other": "n000597",
+"page": "n000033",
+"side": "to"
+},
+{
+"other": "n000597",
+"page": "n000098",
+"side": "to"
+},
+{
+"other": "n000597",
+"page": "n002981",
+"side": "to"
+},
+{
+"other": "n000597",
+"page": "n016517",
+"side": "from"
+},
+{
+"other": "n000606",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000606",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000606",
+"page": "n000590",
+"side": "from"
+},
+{
+"other": "n000606",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n000606",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n000606",
+"page": "n000838",
+"side": "from"
+},
+{
+"other": "n000610",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n000620",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000626",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000636",
+"page": "n004622",
+"side": "from"
+},
+{
+"other": "n000640",
+"page": "n000202",
+"side": "to"
+},
+{
+"other": "n000640",
+"page": "n000360",
+"side": "from"
+},
+{
+"other": "n000640",
+"page": "n000446",
+"side": "to"
+},
+{
+"other": "n000642",
+"page": "n000233",
+"side": "from"
+},
+{
+"other": "n000642",
+"page": "n000360",
+"side": "to"
+},
+{
+"other": "n000643",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000643",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n000643",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n000643",
+"page": "n000883",
+"side": "from"
+},
+{
+"other": "n000647",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000647",
+"page": "n000446",
+"side": "to"
+},
+{
+"other": "n000647",
+"page": "n000743",
+"side": "from"
+},
+{
+"other": "n000647",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n000647",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000647",
+"page": "n000938",
+"side": "from"
+},
+{
+"other": "n000647",
+"page": "n001131",
+"side": "to"
+},
+{
+"other": "n000651",
+"page": "n000495",
+"side": "from"
+},
+{
+"other": "n000655",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000655",
+"page": "n000590",
+"side": "from"
+},
+{
+"other": "n000668",
+"page": "n000495",
+"side": "to"
+},
+{
+"other": "n000671",
+"page": "n000590",
+"side": "from"
+},
+{
+"other": "n000671",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n000671",
+"page": "n000983",
+"side": "to"
+},
+{
+"other": "n000671",
+"page": "n056941",
+"side": "to"
+},
+{
+"other": "n000676",
+"page": "n003365",
+"side": "from"
+},
+{
+"other": "n000679",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n000683",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000683",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000683",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n000683",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n000685",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n000685",
+"page": "n000360",
+"side": "from"
+},
+{
+"other": "n000685",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n000685",
+"page": "n001131",
+"side": "to"
+},
+{
+"other": "n000686",
+"page": "n000098",
+"side": "from"
+},
+{
+"other": "n000686",
+"page": "n000917",
+"side": "from"
+},
+{
+"other": "n000688",
+"page": "n004622",
+"side": "from"
+},
+{
+"other": "n000690",
+"page": "n000033",
+"side": "from"
+},
+{
+"other": "n000690",
+"page": "n000743",
+"side": "to"
+},
+{
+"other": "n000690",
+"page": "n003753",
+"side": "to"
+},
+{
+"other": "n000693",
+"page": "n000360",
+"side": "from"
+},
+{
+"other": "n000693",
+"page": "n000446",
+"side": "to"
+},
+{
+"other": "n000702",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000702",
+"page": "n000971",
+"side": "from"
+},
+{
+"other": "n000706",
+"page": "n000033",
+"side": "to"
+},
+{
+"other": "n000706",
+"page": "n000098",
+"side": "to"
+},
+{
+"other": "n000706",
+"page": "n000590",
+"side": "to"
+},
+{
+"other": "n000706",
+"page": "n010233",
+"side": "to"
+},
+{
+"other": "n000709",
+"page": "n000973",
+"side": "to"
+},
+{
+"other": "n000710",
+"page": "n000973",
+"side": "to"
+},
+{
+"other": "n000737",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000739",
+"page": "n000743",
+"side": "from"
+},
+{
+"other": "n000741",
+"page": "n000048",
+"side": "to"
+},
+{
+"other": "n000741",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000741",
+"page": "n032505",
+"side": "from"
+},
+{
+"other": "n000742",
+"page": "n000618",
+"side": "to"
+},
+{
+"other": "n000743",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000744",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n000744",
+"page": "n000109",
+"side": "to"
+},
+{
+"other": "n000744",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000744",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000744",
+"page": "n001131",
+"side": "to"
+},
+{
+"other": "n000744",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n000744",
+"page": "n002176",
+"side": "to"
+},
+{
+"other": "n000745",
+"page": "n000743",
+"side": "from"
+},
+{
+"other": "n000745",
+"page": "n000792",
+"side": "to"
+},
+{
+"other": "n000745",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n000746",
+"page": "n001936",
+"side": "to"
+},
+{
+"other": "n000756",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000756",
+"page": "n000792",
+"side": "to"
+},
+{
+"other": "n000759",
+"page": "n000917",
+"side": "from"
+},
+{
+"other": "n000768",
+"page": "n000983",
+"side": "to"
+},
+{
+"other": "n000770",
+"page": "n000590",
+"side": "to"
+},
+{
+"other": "n000771",
+"page": "n000098",
+"side": "from"
+},
+{
+"other": "n000771",
+"page": "n000447",
+"side": "to"
+},
+{
+"other": "n000779",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000779",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000779",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n000779",
+"page": "n000983",
+"side": "to"
+},
+{
+"other": "n000781",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000786",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n000788",
+"page": "n003753",
+"side": "to"
+},
+{
+"other": "n000793",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n000793",
+"page": "n000792",
+"side": "to"
+},
+{
+"other": "n000807",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n000807",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n000819",
+"page": "n000495",
+"side": "to"
+},
+{
+"other": "n000820",
+"page": "n000804",
+"side": "to"
+},
+{
+"other": "n000821",
+"page": "n001236",
+"side": "from"
+},
+{
+"other": "n000838",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n000844",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n000844",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n000844",
+"page": "n000792",
+"side": "to"
+},
+{
+"other": "n000844",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n000844",
+"page": "n032505",
+"side": "to"
+},
+{
+"other": "n000850",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n000856",
+"page": "n000804",
+"side": "to"
+},
+{
+"other": "n000859",
+"page": "n000098",
+"side": "from"
+},
+{
+"other": "n000860",
+"page": "n000098",
+"side": "from"
+},
+{
+"other": "n000866",
+"page": "n000971",
+"side": "from"
+},
+{
+"other": "n000869",
+"page": "n000447",
+"side": "from"
+},
+{
+"other": "n000869",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n000871",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n000871",
+"page": "n000123",
+"side": "from"
+},
+{
+"other": "n000871",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000871",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n000871",
+"page": "n000957",
+"side": "from"
+},
+{
+"other": "n000875",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000875",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000875",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n000876",
+"page": "n000202",
+"side": "from"
+},
+{
+"other": "n000876",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n000878",
+"page": "n010233",
+"side": "from"
+},
+{
+"other": "n000885",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n000892",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n000896",
+"page": "n000590",
+"side": "from"
+},
+{
+"other": "n000902",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000907",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n000907",
+"page": "n000308",
+"side": "from"
+},
+{
+"other": "n000907",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000907",
+"page": "n000743",
+"side": "from"
+},
+{
+"other": "n000907",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n000907",
+"page": "n000838",
+"side": "from"
+},
+{
+"other": "n000907",
+"page": "n000983",
+"side": "from"
+},
+{
+"other": "n000907",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n000907",
+"page": "n001236",
+"side": "from"
+},
+{
+"other": "n000911",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n000912",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n000912",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000912",
+"page": "n000685",
+"side": "to"
+},
+{
+"other": "n000912",
+"page": "n000743",
+"side": "from"
+},
+{
+"other": "n000912",
+"page": "n000743",
+"side": "to"
+},
+{
+"other": "n000912",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n000912",
+"page": "n000804",
+"side": "to"
+},
+{
+"other": "n000912",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000912",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n000912",
+"page": "n000983",
+"side": "to"
+},
+{
+"other": "n000912",
+"page": "n001131",
+"side": "to"
+},
+{
+"other": "n000912",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n000912",
+"page": "n001263",
+"side": "to"
+},
+{
+"other": "n000912",
+"page": "n002176",
+"side": "to"
+},
+{
+"other": "n000912",
+"page": "n032505",
+"side": "to"
+},
+{
+"other": "n000914",
+"page": "n000446",
+"side": "to"
+},
+{
+"other": "n000914",
+"page": "n000685",
+"side": "to"
+},
+{
+"other": "n000914",
+"page": "n000743",
+"side": "from"
+},
+{
+"other": "n000914",
+"page": "n000804",
+"side": "to"
+},
+{
+"other": "n000914",
+"page": "n000983",
+"side": "to"
+},
+{
+"other": "n000914",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n000914",
+"page": "n001936",
+"side": "to"
+},
+{
+"other": "n000914",
+"page": "n002176",
+"side": "to"
+},
+{
+"other": "n000914",
+"page": "n004622",
+"side": "from"
+},
+{
+"other": "n000914",
+"page": "n011215",
+"side": "to"
+},
+{
+"other": "n000914",
+"page": "n032505",
+"side": "to"
+},
+{
+"other": "n000916",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n000919",
+"page": "n000048",
+"side": "to"
+},
+{
+"other": "n000920",
+"page": "n000973",
+"side": "from"
+},
+{
+"other": "n000922",
+"page": "n000590",
+"side": "to"
+},
+{
+"other": "n000922",
+"page": "n000973",
+"side": "from"
+},
+{
+"other": "n000922",
+"page": "n003753",
+"side": "to"
+},
+{
+"other": "n000923",
+"page": "n000048",
+"side": "to"
+},
+{
+"other": "n000923",
+"page": "n000098",
+"side": "to"
+},
+{
+"other": "n000923",
+"page": "n000155",
+"side": "to"
+},
+{
+"other": "n000923",
+"page": "n000192",
+"side": "to"
+},
+{
+"other": "n000923",
+"page": "n000495",
+"side": "to"
+},
+{
+"other": "n000923",
+"page": "n000590",
+"side": "to"
+},
+{
+"other": "n000923",
+"page": "n000685",
+"side": "to"
+},
+{
+"other": "n000923",
+"page": "n000743",
+"side": "to"
+},
+{
+"other": "n000923",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000923",
+"page": "n003365",
+"side": "to"
+},
+{
+"other": "n000924",
+"page": "n000495",
+"side": "to"
+},
+{
+"other": "n000924",
+"page": "n000618",
+"side": "to"
+},
+{
+"other": "n000924",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000924",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n000925",
+"page": "n000590",
+"side": "to"
+},
+{
+"other": "n000927",
+"page": "n000590",
+"side": "to"
+},
+{
+"other": "n000931",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000943",
+"page": "n000048",
+"side": "to"
+},
+{
+"other": "n000952",
+"page": "n000098",
+"side": "from"
+},
+{
+"other": "n000952",
+"page": "n000202",
+"side": "to"
+},
+{
+"other": "n000955",
+"page": "n000973",
+"side": "from"
+},
+{
+"other": "n000957",
+"page": "n000192",
+"side": "to"
+},
+{
+"other": "n000957",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n000958",
+"page": "n000804",
+"side": "to"
+},
+{
+"other": "n000966",
+"page": "n000033",
+"side": "to"
+},
+{
+"other": "n000966",
+"page": "n000098",
+"side": "to"
+},
+{
+"other": "n000966",
+"page": "n000155",
+"side": "to"
+},
+{
+"other": "n000966",
+"page": "n000685",
+"side": "to"
+},
+{
+"other": "n000966",
+"page": "n000743",
+"side": "to"
+},
+{
+"other": "n000966",
+"page": "n003365",
+"side": "to"
+},
+{
+"other": "n000967",
+"page": "n000033",
+"side": "to"
+},
+{
+"other": "n000967",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n000967",
+"page": "n000098",
+"side": "to"
+},
+{
+"other": "n000967",
+"page": "n000446",
+"side": "to"
+},
+{
+"other": "n000967",
+"page": "n000743",
+"side": "to"
+},
+{
+"other": "n000974",
+"page": "n000098",
+"side": "to"
+},
+{
+"other": "n000974",
+"page": "n003365",
+"side": "to"
+},
+{
+"other": "n000983",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n000987",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n000987",
+"page": "n000590",
+"side": "from"
+},
+{
+"other": "n000987",
+"page": "n001891",
+"side": "to"
+},
+{
+"other": "n000994",
+"page": "n000743",
+"side": "from"
+},
+{
+"other": "n000995",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n000995",
+"page": "n000792",
+"side": "to"
+},
+{
+"other": "n000995",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n000999",
+"page": "n000495",
+"side": "from"
+},
+{
+"other": "n001005",
+"page": "n000202",
+"side": "to"
+},
+{
+"other": "n001022",
+"page": "n000048",
+"side": "to"
+},
+{
+"other": "n001027",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n001052",
+"page": "n000223",
+"side": "from"
+},
+{
+"other": "n001052",
+"page": "n000360",
+"side": "to"
+},
+{
+"other": "n001058",
+"page": "n000360",
+"side": "to"
+},
+{
+"other": "n001068",
+"page": "n000973",
+"side": "to"
+},
+{
+"other": "n001075",
+"page": "n002135",
+"side": "to"
+},
+{
+"other": "n001075",
+"page": "n016517",
+"side": "to"
+},
+{
+"other": "n001092",
+"page": "n000223",
+"side": "to"
+},
+{
+"other": "n001093",
+"page": "n000233",
+"side": "to"
+},
+{
+"other": "n001093",
+"page": "n000971",
+"side": "to"
+},
+{
+"other": "n001093",
+"page": "n016517",
+"side": "to"
+},
+{
+"other": "n001098",
+"page": "n000123",
+"side": "to"
+},
+{
+"other": "n001098",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n001100",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n001101",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n001101",
+"page": "n014419",
+"side": "to"
+},
+{
+"other": "n001106",
+"page": "n000155",
+"side": "from"
+},
+{
+"other": "n001106",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n001106",
+"page": "n000838",
+"side": "from"
+},
+{
+"other": "n001106",
+"page": "n001936",
+"side": "to"
+},
+{
+"other": "n001111",
+"page": "n000447",
+"side": "to"
+},
+{
+"other": "n001121",
+"page": "n000048",
+"side": "from"
+},
+{
+"other": "n001122",
+"page": "n000202",
+"side": "from"
+},
+{
+"other": "n001125",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n001125",
+"page": "n000743",
+"side": "from"
+},
+{
+"other": "n001125",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n001125",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n001125",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n001126",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n001126",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n001126",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n001132",
+"page": "n000447",
+"side": "from"
+},
+{
+"other": "n001137",
+"page": "n015025",
+"side": "to"
+},
+{
+"other": "n001139",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n001139",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n001139",
+"page": "n000883",
+"side": "from"
+},
+{
+"other": "n001139",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n001142",
+"page": "n000917",
+"side": "to"
+},
+{
+"other": "n001142",
+"page": "n004622",
+"side": "to"
+},
+{
+"other": "n001145",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n001145",
+"page": "n001017",
+"side": "to"
+},
+{
+"other": "n001149",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n001149",
+"page": "n000590",
+"side": "from"
+},
+{
+"other": "n001149",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n001149",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n001149",
+"page": "n032505",
+"side": "from"
+},
+{
+"other": "n001160",
+"page": "n000804",
+"side": "to"
+},
+{
+"other": "n001163",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n001163",
+"page": "n000743",
+"side": "from"
+},
+{
+"other": "n001166",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n001186",
+"page": "n000048",
+"side": "from"
+},
+{
+"other": "n001186",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n001190",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n001190",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n001190",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n001190",
+"page": "n000590",
+"side": "from"
+},
+{
+"other": "n001192",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n001192",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n001201",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n001205",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n001205",
+"page": "n000743",
+"side": "to"
+},
+{
+"other": "n001205",
+"page": "n000973",
+"side": "from"
+},
+{
+"other": "n001205",
+"page": "n001133",
+"side": "to"
+},
+{
+"other": "n001205",
+"page": "n001263",
+"side": "to"
+},
+{
+"other": "n001224",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n001224",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n001224",
+"page": "n001131",
+"side": "to"
+},
+{
+"other": "n001231",
+"page": "n000202",
+"side": "from"
+},
+{
+"other": "n001231",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n001231",
+"page": "n011126",
+"side": "to"
+},
+{
+"other": "n001232",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n001232",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n001232",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n001232",
+"page": "n000792",
+"side": "to"
+},
+{
+"other": "n001232",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n001232",
+"page": "n000983",
+"side": "to"
+},
+{
+"other": "n001232",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n001234",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n001234",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n001234",
+"page": "n001137",
+"side": "from"
+},
+{
+"other": "n001235",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n001239",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n001239",
+"page": "n000202",
+"side": "to"
+},
+{
+"other": "n001239",
+"page": "n000743",
+"side": "to"
+},
+{
+"other": "n001239",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n001239",
+"page": "n000860",
+"side": "to"
+},
+{
+"other": "n001239",
+"page": "n003753",
+"side": "to"
+},
+{
+"other": "n001239",
+"page": "n009098",
+"side": "to"
+},
+{
+"other": "n001240",
+"page": "n000202",
+"side": "from"
+},
+{
+"other": "n001240",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n001240",
+"page": "n000447",
+"side": "from"
+},
+{
+"other": "n001249",
+"page": "n000098",
+"side": "from"
+},
+{
+"other": "n001262",
+"page": "n000155",
+"side": "to"
+},
+{
+"other": "n001405",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n001405",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n001405",
+"page": "n000685",
+"side": "to"
+},
+{
+"other": "n001405",
+"page": "n000792",
+"side": "to"
+},
+{
+"other": "n001405",
+"page": "n000804",
+"side": "to"
+},
+{
+"other": "n001405",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n001405",
+"page": "n000983",
+"side": "to"
+},
+{
+"other": "n001405",
+"page": "n001131",
+"side": "to"
+},
+{
+"other": "n001405",
+"page": "n002176",
+"side": "to"
+},
+{
+"other": "n001405",
+"page": "n003809",
+"side": "to"
+},
+{
+"other": "n001405",
+"page": "n032505",
+"side": "to"
+},
+{
+"other": "n001405",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n001446",
+"page": "n000098",
+"side": "to"
+},
+{
+"other": "n001546",
+"page": "n000033",
+"side": "from"
+},
+{
+"other": "n001572",
+"page": "n000360",
+"side": "to"
+},
+{
+"other": "n001640",
+"page": "n000155",
+"side": "from"
+},
+{
+"other": "n001697",
+"page": "n000033",
+"side": "to"
+},
+{
+"other": "n001697",
+"page": "n000685",
+"side": "to"
+},
+{
+"other": "n001697",
+"page": "n000743",
+"side": "to"
+},
+{
+"other": "n001697",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n001697",
+"page": "n066619",
+"side": "to"
+},
+{
+"other": "n001702",
+"page": "n000973",
+"side": "from"
+},
+{
+"other": "n001754",
+"page": "n000192",
+"side": "to"
+},
+{
+"other": "n001754",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n001754",
+"page": "n004622",
+"side": "from"
+},
+{
+"other": "n001758",
+"page": "n000883",
+"side": "to"
+},
+{
+"other": "n001758",
+"page": "n000917",
+"side": "from"
+},
+{
+"other": "n001759",
+"page": "n000792",
+"side": "to"
+},
+{
+"other": "n001811",
+"page": "n000021",
+"side": "from"
+},
+{
+"other": "n001821",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n001821",
+"page": "n001936",
+"side": "from"
+},
+{
+"other": "n001834",
+"page": "n001236",
+"side": "from"
+},
+{
+"other": "n001891",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n001925",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n002004",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n002025",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n002052",
+"page": "n000155",
+"side": "from"
+},
+{
+"other": "n002060",
+"page": "n000590",
+"side": "from"
+},
+{
+"other": "n002106",
+"page": "n000971",
+"side": "from"
+},
+{
+"other": "n002239",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n002252",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n002273",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n002306",
+"page": "n000098",
+"side": "from"
+},
+{
+"other": "n002306",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n002314",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n002316",
+"page": "n000971",
+"side": "to"
+},
+{
+"other": "n002444",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n002446",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n002494",
+"page": "n000202",
+"side": "from"
+},
+{
+"other": "n002561",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n002601",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n002602",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n002660",
+"page": "n000021",
+"side": "from"
+},
+{
+"other": "n002661",
+"page": "n006960",
+"side": "to"
+},
+{
+"other": "n002663",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n002677",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n002677",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n002720",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n002751",
+"page": "n000048",
+"side": "from"
+},
+{
+"other": "n002751",
+"page": "n000202",
+"side": "from"
+},
+{
+"other": "n002751",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n002761",
+"page": "n016517",
+"side": "to"
+},
+{
+"other": "n002767",
+"page": "n000743",
+"side": "to"
+},
+{
+"other": "n002811",
+"page": "n000792",
+"side": "to"
+},
+{
+"other": "n002815",
+"page": "n000360",
+"side": "from"
+},
+{
+"other": "n002838",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n002864",
+"page": "n000685",
+"side": "to"
+},
+{
+"other": "n002909",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n003152",
+"page": "n000495",
+"side": "from"
+},
+{
+"other": "n003230",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n003244",
+"page": "n000098",
+"side": "to"
+},
+{
+"other": "n003339",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n003347",
+"page": "n000983",
+"side": "from"
+},
+{
+"other": "n003420",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n003441",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n003441",
+"page": "n000447",
+"side": "to"
+},
+{
+"other": "n003469",
+"page": "n000360",
+"side": "from"
+},
+{
+"other": "n003515",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n003515",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n003590",
+"page": "n000202",
+"side": "from"
+},
+{
+"other": "n003659",
+"page": "n015831",
+"side": "to"
+},
+{
+"other": "n003683",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n003698",
+"page": "n000723",
+"side": "from"
+},
+{
+"other": "n003954",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n004071",
+"page": "n000155",
+"side": "to"
+},
+{
+"other": "n004072",
+"page": "n000155",
+"side": "from"
+},
+{
+"other": "n004161",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n004276",
+"page": "n000755",
+"side": "to"
+},
+{
+"other": "n004365",
+"page": "n000983",
+"side": "from"
+},
+{
+"other": "n004379",
+"page": "n000838",
+"side": "from"
+},
+{
+"other": "n004471",
+"page": "n004622",
+"side": "from"
+},
+{
+"other": "n004618",
+"page": "n000360",
+"side": "from"
+},
+{
+"other": "n004623",
+"page": "n000202",
+"side": "from"
+},
+{
+"other": "n004752",
+"page": "n000165",
+"side": "from"
+},
+{
+"other": "n004762",
+"page": "n002283",
+"side": "to"
+},
+{
+"other": "n005037",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n005067",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n005436",
+"page": "n001017",
+"side": "to"
+},
+{
+"other": "n005442",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n005542",
+"page": "n000155",
+"side": "to"
+},
+{
+"other": "n005679",
+"page": "n000495",
+"side": "to"
+},
+{
+"other": "n005815",
+"page": "n000447",
+"side": "to"
+},
+{
+"other": "n005836",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n005885",
+"page": "n000021",
+"side": "from"
+},
+{
+"other": "n005890",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n005902",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n005958",
+"page": "n009098",
+"side": "from"
+},
+{
+"other": "n005966",
+"page": "n000804",
+"side": "from"
+},
+{
+"other": "n006079",
+"page": "n014419",
+"side": "from"
+},
+{
+"other": "n006138",
+"page": "n003753",
+"side": "to"
+},
+{
+"other": "n006218",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n006218",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n006220",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n006220",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n006220",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n006314",
+"page": "n022112",
+"side": "to"
+},
+{
+"other": "n006425",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n006428",
+"page": "n000360",
+"side": "to"
+},
+{
+"other": "n006485",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n006525",
+"page": "n000973",
+"side": "from"
+},
+{
+"other": "n006741",
+"page": "n000360",
+"side": "from"
+},
+{
+"other": "n006854",
+"page": "n000033",
+"side": "from"
+},
+{
+"other": "n006907",
+"page": "n000098",
+"side": "to"
+},
+{
+"other": "n006907",
+"page": "n000971",
+"side": "from"
+},
+{
+"other": "n006990",
+"page": "n000048",
+"side": "from"
+},
+{
+"other": "n006990",
+"page": "n000202",
+"side": "from"
+},
+{
+"other": "n007004",
+"page": "n005587",
+"side": "to"
+},
+{
+"other": "n007058",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n007093",
+"page": "n039518",
+"side": "from"
+},
+{
+"other": "n007306",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n007350",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n007383",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n007384",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n007402",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n007424",
+"page": "n000983",
+"side": "to"
+},
+{
+"other": "n007429",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n007438",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n007467",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n007478",
+"page": "n000033",
+"side": "from"
+},
+{
+"other": "n007628",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n007706",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n007729",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n007949",
+"page": "n000838",
+"side": "from"
+},
+{
+"other": "n007976",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n007976",
+"page": "n000447",
+"side": "from"
+},
+{
+"other": "n007976",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n007981",
+"page": "n000446",
+"side": "from"
+},
+{
+"other": "n008100",
+"page": "n000155",
+"side": "to"
+},
+{
+"other": "n008256",
+"page": "n000202",
+"side": "from"
+},
+{
+"other": "n008420",
+"page": "n000098",
+"side": "from"
+},
+{
+"other": "n008453",
+"page": "n005587",
+"side": "to"
+},
+{
+"other": "n008952",
+"page": "n005587",
+"side": "to"
+},
+{
+"other": "n009241",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n009304",
+"page": "n000048",
+"side": "from"
+},
+{
+"other": "n009393",
+"page": "n000233",
+"side": "from"
+},
+{
+"other": "n009485",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n009783",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n009790",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n009871",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n009886",
+"page": "n005587",
+"side": "to"
+},
+{
+"other": "n009887",
+"page": "n005587",
+"side": "to"
+},
+{
+"other": "n010070",
+"page": "n000743",
+"side": "from"
+},
+{
+"other": "n010078",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n010088",
+"page": "n001936",
+"side": "to"
+},
+{
+"other": "n010146",
+"page": "n000804",
+"side": "from"
+},
+{
+"other": "n010518",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n010640",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n011066",
+"page": "n004622",
+"side": "from"
+},
+{
+"other": "n011129",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n011254",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n011381",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n011423",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n011423",
+"page": "n000838",
+"side": "from"
+},
+{
+"other": "n011461",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n011461",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n011524",
+"page": "n000983",
+"side": "to"
+},
+{
+"other": "n011925",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n012112",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n012256",
+"page": "n000223",
+"side": "from"
+},
+{
+"other": "n012256",
+"page": "n003753",
+"side": "to"
+},
+{
+"other": "n012383",
+"page": "n000233",
+"side": "from"
+},
+{
+"other": "n012391",
+"page": "n000155",
+"side": "to"
+},
+{
+"other": "n012551",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n012605",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n012686",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n012760",
+"page": "n000743",
+"side": "to"
+},
+{
+"other": "n012802",
+"page": "n002176",
+"side": "to"
+},
+{
+"other": "n012972",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n013320",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n013418",
+"page": "n000155",
+"side": "from"
+},
+{
+"other": "n013766",
+"page": "n001131",
+"side": "to"
+},
+{
+"other": "n013766",
+"page": "n066619",
+"side": "to"
+},
+{
+"other": "n013927",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n013966",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n014034",
+"page": "n000743",
+"side": "from"
+},
+{
+"other": "n014165",
+"page": "n003351",
+"side": "to"
+},
+{
+"other": "n014545",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n014550",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n014622",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n014622",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n014660",
+"page": "n001936",
+"side": "to"
+},
+{
+"other": "n014709",
+"page": "n001144",
+"side": "from"
+},
+{
+"other": "n014826",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n014827",
+"page": "n001936",
+"side": "to"
+},
+{
+"other": "n014942",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n015025",
+"page": "n001137",
+"side": "from"
+},
+{
+"other": "n015052",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n015052",
+"page": "n000048",
+"side": "from"
+},
+{
+"other": "n015052",
+"page": "n000838",
+"side": "from"
+},
+{
+"other": "n015052",
+"page": "n001236",
+"side": "from"
+},
+{
+"other": "n015069",
+"page": "n000048",
+"side": "from"
+},
+{
+"other": "n015105",
+"page": "n004622",
+"side": "from"
+},
+{
+"other": "n015275",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n015384",
+"page": "n000360",
+"side": "to"
+},
+{
+"other": "n015694",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n015843",
+"page": "n000233",
+"side": "from"
+},
+{
+"other": "n015853",
+"page": "n005587",
+"side": "to"
+},
+{
+"other": "n016098",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n016098",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n016147",
+"page": "n001133",
+"side": "from"
+},
+{
+"other": "n016187",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n016517",
+"page": "n000957",
+"side": "to"
+},
+{
+"other": "n020900",
+"page": "n000202",
+"side": "to"
+},
+{
+"other": "n024243",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n025141",
+"page": "n000202",
+"side": "from"
+},
+{
+"other": "n026191",
+"page": "n003809",
+"side": "to"
+},
+{
+"other": "n026194",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n026272",
+"page": "n000223",
+"side": "to"
+},
+{
+"other": "n026639",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n026830",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n027372",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n027389",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n027389",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n027389",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n027389",
+"page": "n000838",
+"side": "from"
+},
+{
+"other": "n027612",
+"page": "n000123",
+"side": "from"
+},
+{
+"other": "n027612",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n028836",
+"page": "n003365",
+"side": "from"
+},
+{
+"other": "n029066",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n029066",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n029388",
+"page": "n059060",
+"side": "from"
+},
+{
+"other": "n029606",
+"page": "n000685",
+"side": "to"
+},
+{
+"other": "n029623",
+"page": "n000971",
+"side": "from"
+},
+{
+"other": "n029680",
+"page": "n000360",
+"side": "from"
+},
+{
+"other": "n029928",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n030154",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n030154",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n030897",
+"page": "n003753",
+"side": "from"
+},
+{
+"other": "n031481",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n031600",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n031678",
+"page": "n000233",
+"side": "from"
+},
+{
+"other": "n032287",
+"page": "n000041",
+"side": "to"
+},
+{
+"other": "n032349",
+"page": "n000098",
+"side": "from"
+},
+{
+"other": "n032349",
+"page": "n001131",
+"side": "to"
+},
+{
+"other": "n032477",
+"page": "n000109",
+"side": "to"
+},
+{
+"other": "n032505",
+"page": "n039518",
+"side": "to"
+},
+{
+"other": "n033350",
+"page": "n000048",
+"side": "to"
+},
+{
+"other": "n033350",
+"page": "n000349",
+"side": "to"
+},
+{
+"other": "n033569",
+"page": "n000590",
+"side": "from"
+},
+{
+"other": "n033569",
+"page": "n000804",
+"side": "to"
+},
+{
+"other": "n033569",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n034304",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n034480",
+"page": "n002135",
+"side": "from"
+},
+{
+"other": "n034480",
+"page": "n059060",
+"side": "to"
+},
+{
+"other": "n034836",
+"page": "n000098",
+"side": "to"
+},
+{
+"other": "n034836",
+"page": "n000973",
+"side": "to"
+},
+{
+"other": "n034836",
+"page": "n016517",
+"side": "from"
+},
+{
+"other": "n035968",
+"page": "n001236",
+"side": "from"
+},
+{
+"other": "n035968",
+"page": "n001936",
+"side": "to"
+},
+{
+"other": "n036080",
+"page": "n000048",
+"side": "to"
+},
+{
+"other": "n036080",
+"page": "n000098",
+"side": "from"
+},
+{
+"other": "n036080",
+"page": "n000123",
+"side": "to"
+},
+{
+"other": "n036080",
+"page": "n000618",
+"side": "to"
+},
+{
+"other": "n036080",
+"page": "n000804",
+"side": "to"
+},
+{
+"other": "n036080",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n036080",
+"page": "n001236",
+"side": "to"
+},
+{
+"other": "n036344",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n036344",
+"page": "n000838",
+"side": "from"
+},
+{
+"other": "n036525",
+"page": "n001137",
+"side": "from"
+},
+{
+"other": "n036582",
+"page": "n000048",
+"side": "from"
+},
+{
+"other": "n037255",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n037285",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n037374",
+"page": "n001131",
+"side": "from"
+},
+{
+"other": "n038091",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n038136",
+"page": "n000041",
+"side": "from"
+},
+{
+"other": "n038245",
+"page": "n000098",
+"side": "from"
+},
+{
+"other": "n038245",
+"page": "n000685",
+"side": "to"
+},
+{
+"other": "n038333",
+"page": "n000917",
+"side": "from"
+},
+{
+"other": "n038338",
+"page": "n000202",
+"side": "from"
+},
+{
+"other": "n038776",
+"page": "n000155",
+"side": "from"
+},
+{
+"other": "n038860",
+"page": "n000971",
+"side": "from"
+},
+{
+"other": "n039518",
+"page": "n000048",
+"side": "from"
+},
+{
+"other": "n039518",
+"page": "n000838",
+"side": "from"
+},
+{
+"other": "n039634",
+"page": "n001133",
+"side": "to"
+},
+{
+"other": "n039729",
+"page": "n000098",
+"side": "to"
+},
+{
+"other": "n039746",
+"page": "n000917",
+"side": "from"
+},
+{
+"other": "n040732",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n041060",
+"page": "n000971",
+"side": "from"
+},
+{
+"other": "n041414",
+"page": "n000033",
+"side": "from"
+},
+{
+"other": "n042423",
+"page": "n000983",
+"side": "to"
+},
+{
+"other": "n047222",
+"page": "n000804",
+"side": "from"
+},
+{
+"other": "n057350",
+"page": "n000917",
+"side": "from"
+},
+{
+"other": "n057374",
+"page": "n003365",
+"side": "to"
+},
+{
+"other": "n057432",
+"page": "n000223",
+"side": "from"
+},
+{
+"other": "n058299",
+"page": "n000233",
+"side": "from"
+},
+{
+"other": "n066047",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n066047",
+"page": "n000779",
+"side": "from"
+},
+{
+"other": "n066336",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n066567",
+"page": "n000590",
+"side": "from"
+},
+{
+"other": "n066645",
+"page": "n004622",
+"side": "from"
+},
+{
+"other": "n066909",
+"page": "n000685",
+"side": "from"
+},
+{
+"other": "n066955",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n066959",
+"page": "n000021",
+"side": "to"
+},
+{
+"other": "n066980",
+"page": "n000804",
+"side": "from"
+},
+{
+"other": "n067072",
+"page": "n000973",
+"side": "to"
+},
+{
+"other": "n067075",
+"page": "n000192",
+"side": "to"
+},
+{
+"other": "n067140",
+"page": "n000048",
+"side": "to"
+},
+{
+"other": "n067140",
+"page": "n000743",
+"side": "to"
+},
+{
+"other": "n067140",
+"page": "n000779",
+"side": "to"
+},
+{
+"other": "n067140",
+"page": "n000883",
+"side": "to"
+},
+{
+"other": "n067140",
+"page": "n000917",
+"side": "from"
+},
+{
+"other": "n067143",
+"page": "n000098",
+"side": "from"
+},
+{
+"other": "n067167",
+"page": "n000308",
+"side": "to"
+},
+{
+"other": "n067938",
+"page": "n000360",
+"side": "from"
+},
+{
+"other": "n067964",
+"page": "n000917",
+"side": "to"
+},
+{
+"other": "n067966",
+"page": "n000202",
+"side": "to"
+},
+{
+"other": "n068079",
+"page": "n001131",
+"side": "to"
+},
+{
+"other": "n068080",
+"page": "n000048",
+"side": "from"
+},
+{
+"other": "n068080",
+"page": "n000495",
+"side": "from"
+},
+{
+"other": "n068083",
+"page": "n000349",
+"side": "from"
+},
+{
+"other": "n068247",
+"page": "n000838",
+"side": "to"
+},
+{
+"other": "n069343",
+"page": "n001137",
+"side": "to"
+},
+{
+"other": "n070400",
+"page": "n001137",
+"side": "to"
+}
+]

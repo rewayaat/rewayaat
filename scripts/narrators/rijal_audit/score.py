@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Score a narrator index against the rijāl audit of the top 50 (2026-12-10).
+"""Score a narrator index against the rijāl audits: the top 50 (2026-12-10), and with
+`--audit blind` the 100 men outside them read blind on 2026-12-13.
 
 The audit read 2,317 teacher and student rows on the fifty most-cited narrators, and a blind
 second reading confirmed 70 of its serious findings. `expected.json` holds those findings as
@@ -32,6 +33,16 @@ FLAGS = ("date_doubt", "place_doubt", "era_doubt", "chain_doubt")
 # All three draw the same doubt mark and title on the page (narrator.html, chains__row--doubt).
 # So does an index row the chains here always hold with a man between them (unconfirmed with
 # apart_in), and it is folded away under «a book's index names, not found in the chains here».
+
+
+# Which audit to score: its findings, its pages, its frozen right rows. The blind audit's
+# right rows are every linked row its findings do not object to, so a lost one is to be
+# read, not assumed a regression: its first readers doubted about a fifth of rows they
+# could decide, and only the serious findings had a second reading.
+AUDITS = {
+    "top50": ("expected.json", "top50.json", "keep.json"),
+    "blind": ("expected_blind.json", "sample_blind.json", "keep_blind.json"),
+}
 
 
 def is_flagged(row):
@@ -145,6 +156,14 @@ def check(ix, a, site):
         html = urllib.request.urlopen(f"{site}/narrator/{a['page']}", timeout=60).read().decode()
         m = re.search(r'corpus-band__count"[^>]*>([^<]+)<', html)
         return bool(m) and m.group(1).strip() in ("0", "٠"), m.group(1) if m else "no band"
+    if k == "chain_count_at_most":
+        doc = ix.docs.get(ix.where(a["page"])) or {}
+        n = doc.get("chain_count") or 0
+        return n <= a["n"], f"{n} narrations (at most {a['n']})"
+    if k == "grade_absent":
+        doc = ix.docs.get(ix.where(a["page"])) or {}
+        held = [v for v in doc.get("verdicts") or [] if v.get("grade") == a["grade"] and v.get("stated")]
+        return not held, f"still graded by {[v.get('source_key') for v in held]}" if held else "gone"
     if k == "manual":
         return None, a.get("note", "")
     return None, f"unknown kind {k}"
@@ -171,15 +190,18 @@ def main():
     p.add_argument("--site", help="a running app, for the page-level checks")
     p.add_argument("--freeze-keep", action="store_true")
     p.add_argument("-v", "--verbose", action="store_true")
+    p.add_argument("--audit", choices=sorted(AUDITS), default="top50",
+                   help="top50: the 2026-12-10 audit; blind: the 100 men outside it, 2026-12-13")
     args = p.parse_args()
 
-    expected = json.load(open(os.path.join(HERE, "expected.json")))
-    pages = json.load(open(os.path.join(HERE, "top50.json")))
+    expected_file, pages_file, keep_file = AUDITS[args.audit]
+    expected = json.load(open(os.path.join(HERE, expected_file)))
+    pages = json.load(open(os.path.join(HERE, pages_file)))
     ids = set(pages)
     for a in expected:
         ids.update(x for x in (a.get("page"), a.get("other")) if x)
         ids.update(a.get("pages") or [])
-    keep_path = os.path.join(HERE, "keep.json")
+    keep_path = os.path.join(HERE, keep_file)
     keep = [] if args.freeze_keep else json.load(open(keep_path))
     ids.update(k["other"] for k in keep)
     ix = Index(args.es, args.index, ids)
