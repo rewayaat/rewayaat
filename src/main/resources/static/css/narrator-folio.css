@@ -75,6 +75,13 @@
 
 .rijal__names { min-width: 0; flex: 1 1 auto; }
 
+/* The h1 holds both names and is drawn as nothing itself: each line inside keeps the
+   look it had as an h1 and a p, so the element's own size, weight and margin are reset
+   and the two spans are set as the blocks they were. */
+.rijal__h1 { margin: 0; font: inherit; color: inherit; }
+.rijal__h1 > .hub-hero__title,
+.rijal__h1 > .hub-hero__also { display: block; }
+
 .hub-hero--rijal .hub-hero__seal {
     display: block;
     flex: none;

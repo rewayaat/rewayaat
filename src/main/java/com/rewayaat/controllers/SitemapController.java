@@ -90,6 +90,10 @@ public class SitemapController {
     private long expiries;
 
     private volatile List<String> cachedNarratorPaths = List.of();
+
+    /** The index NarratorService reads, so the sitemap lists the men the pages serve. */
+    @Value("${narrator.index:rewayaat_narrators}")
+    private String narratorIndex;
     private volatile Instant narratorsCachedAt = Instant.EPOCH;
 
     private final BookCatalog catalog;
@@ -347,7 +351,8 @@ public class SitemapController {
     }
 
     /**
-     * Every narrator page, as the path its canonical uses.
+     * Every narrator page, as the path its canonical uses, each followed by his Teachers &amp;
+     * students page where that one is indexable.
      *
      * <p>The men moved to the roster of the Fourteen are left out: their pages answer with a
      * 301 to the Imam's own page, and a sitemap full of redirects is a sitemap a crawler
@@ -362,7 +367,7 @@ public class SitemapController {
         try (ESClientProvider provider = new ESClientProvider()) {
             ElasticsearchClient client = provider.client();
             String pitId = client.openPointInTime(p -> p
-                    .index("rewayaat_narrators")
+                    .index(narratorIndex)
                     .keepAlive(t -> t.time(PIT_KEEP_ALIVE))).id();
             try {
                 List<FieldValue> cursor = null;
@@ -378,7 +383,9 @@ public class SitemapController {
                                         .mustNot(m -> m.exists(e -> e.field("moved_to")))
                                         .mustNot(m -> m.term(t -> t.field("kind")
                                                 .value("scholar")))))
-                                .source(src -> src.filter(f -> f.includes("person_id", "slug")))
+                                .source(src -> src.filter(f -> f.includes("person_id", "slug",
+                                        "kind", "teacher_count", "student_count",
+                                        "chain_only_count")))
                                 .sort(so -> so.field(f -> f.field("_shard_doc")
                                         .order(SortOrder.Asc)));
                         if (after != null) {
@@ -402,8 +409,17 @@ public class SitemapController {
                         if (person.isEmpty() || "null".equals(person)) {
                             continue;
                         }
-                        paths.add("/narrator/" + person
-                                + (slug.isEmpty() || "null".equals(slug) ? "" : "/" + slug));
+                        String page = "/narrator/" + person
+                                + (slug.isEmpty() || "null".equals(slug) ? "" : "/" + slug);
+                        paths.add(page);
+                        // His Teachers & students page, where it lists enough men to be a
+                        // page: the same predicate that leaves the others noindex, so the
+                        // sitemap never offers a URL that asks not to be indexed. Only with a
+                        // slug, because the path hangs off one.
+                        boolean hasSlug = !slug.isEmpty() && !"null".equals(slug);
+                        if (hasSlug && NarratorPageController.teachersPageIndexable(row)) {
+                            paths.add(page + NarratorPageController.TEACHERS_PATH);
+                        }
                     }
                     cursor = hits.get(hits.size() - 1).sort();
                 }
