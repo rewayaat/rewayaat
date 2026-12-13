@@ -1,30 +1,33 @@
 /*
  * How far readers get down a list of narrations, sent to GA4 as two anonymous counts:
  *
- *   list_view      a list of at least 6 narrations was shown;
- *   list_depth_5   the reader scrolled past the 5th narration of that list.
+ *   list_view      a list long enough to carry the support line was shown: 6 or more
+ *                  narrations in a chapter or narrator list, 11 or more search results;
+ *   list_depth_5   the reader scrolled past the 5th narration of a chapter or narrator list;
+ *   list_depth_10  the reader scrolled past the 10th search result.
  *
- * list_depth_5 / list_view is the share of readers who see the gap after the 5th card, where
- * support-nudge.js puts its line on rewayaat.info. A list of 5 or fewer has nothing after its
- * 5th card, so it is not counted at all. Each event fires at most once per page load and
- * carries list_type: search, chapter or narrator (a reader's own collections are left out).
- * Nothing about the reader is stored or sent beyond what GA4's page view already carries.
+ * Those are where support-nudge.js puts its line on rewayaat.info, so
+ * (list_depth_5 + list_depth_10) / list_view is the share of readers who reach it. Each event
+ * fires at most once per page load and carries list_type: search, chapter or narrator (a
+ * reader's own collections are left out). Nothing about the reader is stored or sent beyond
+ * what GA4's page view already carries.
  *
- * "Past" means the bottom of the 5th card has come up into the window, whether by scrolling
- * or because the screen is tall, so whatever follows it is on screen. Cards the chapter filter
+ * "Past" means the bottom of the card has come up into the window, whether by scrolling or
+ * because the screen is tall, so whatever follows it is on screen. Cards the chapter filter
  * has hidden are skipped, so the 5th card is the 5th the reader can see. Search results arrive
  * after the page has loaded and are revealed in batches as the reader scrolls, so the list is
  * looked for again on every scroll rather than once.
  */
 (function () {
-  var MIN_LIST = 6;
-  var DEPTHS = [5];
   var path = location.pathname.replace(/^\/ar(?=\/|$)/, '') || '/';
   var collection = /[?&]collection_id=[^&]/.test(location.search);
   var listType = path.indexOf('/books/') === 0 ? 'chapter'
       : path.indexOf('/narrator/') === 0 ? 'narrator'
       : path === '/' && !collection ? 'search' : null;
   if (!listType) { return; }
+  // The line sits after the 10th search result and the 5th card anywhere else.
+  var DEPTHS = listType === 'search' ? [10] : [5];
+  var MIN_LIST = DEPTHS[0] + 1;
 
   var viewed = false, reached = {}, pending = false;
 
