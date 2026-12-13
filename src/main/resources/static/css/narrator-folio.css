@@ -1350,3 +1350,26 @@ html[lang="ar"] .narrator-page .folio-colophon p {
     border-radius: 3px;
     padding: 0 0.12em;
 }
+
+/* ── The rijal hub: the seven books and what a page shows ──────────────────────
+   The rows reuse the verdict table's lines and type; inside a row the author is the
+   quiet half and what the book is the readable one. */
+.rijal-books { margin-top: 2rem; }
+.rijal-books__author {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+.rijal-books__about {
+    display: block;
+    margin-top: 0.2rem;
+    line-height: 1.55;
+}
+p.rijal-books__about { max-width: 52rem; margin: 0.6rem 0 0; }
+/* The base th pads its right side and aligns left, which in Arabic put the book's name
+   flush against its author. Logical sides, so either direction keeps the gap. */
+.rijal-books .narrator-stands__table th {
+    width: 15rem;
+    padding-inline: 0 1.25rem;
+    text-align: start;
+}

@@ -296,6 +296,7 @@ the blurb. The h1 holds both names; it held only the Arabic.
 | `/books/{book}/{chapter}` | yes — **unless it holds one narration**, then canonical to `/hadith/{id}` | Server |
 | `/books/{book}/{chapter}?tag=` | **no** — `noindex, follow`, and the links are `rel="nofollow"` | Server |
 | `/hadith/{id}` | yes | Server |
+| `/narrators` | yes — the rijal hub: its title and h1 say «Shia Rijal», and it explains the seven books. A typed name is `noindex, follow` | Server |
 | `/narrator/{id}/{slug}` | yes — overview, verdicts and every book's notice | Server |
 | `/narrator/{id}/{slug}/teachers-and-students` | yes — **unless it lists fewer than five men**, then `noindex, follow` | Server |
 | `/narrator/{id}/{slug}?tab=…` | **no** — blocked in robots.txt; `books` and `chains` 301 to the two above | Server |
