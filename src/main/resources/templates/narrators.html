@@ -7,6 +7,16 @@
 <main class="container py-3">
     <nav th:replace="~{fragments/site :: crumbtrail}"></nav>
 
+    <!-- The hub's own head, as /books has. The page answered «shia rijal» with an h1 reading
+         «Most Narrated From», a title without the word «rijal» in it, and 680 words that were
+         mostly a list: the one page on the site that should rank for the subject did not name
+         it. The head says what rijal is and what is here, in the words people search with. -->
+    <header class="hub-hero" th:if="${#strings.isEmpty(query)}">
+        <div class="hub-hero__eyebrow" th:text="#{narrators.eyebrow}">Rijāl</div>
+        <h1 class="hub-hero__title" th:text="#{narrators.heading}">Shia Rijal</h1>
+        <p class="hub-hero__lede" th:text="#{narrators.lead}">What rijal is, and what is here.</p>
+    </header>
+
     <!-- The page has no search field of its own any more, so it has to say where the one
          is — and say it with something a reader can press. A sentence reading "search
          above" is skimmed past; a control that puts the cursor in the real field is not.
@@ -29,7 +39,7 @@
              th:if="${#strings.isEmpty(query) and !#lists.isEmpty(prominentNarrators)}">
         <div class="home-section-header">
             <div>
-                <h1 class="home-section-title" th:text="#{narrators.browseHeading}">Most Narrated From</h1>
+                <h2 class="home-section-title" th:text="#{narrators.browseHeading}">Most Narrated From</h2>
                 <p class="home-section-subtitle" th:text="#{narrators.browseSubtitle}">The men these
                     books lean on most, by the narrations they carry.</p>
             </div>
@@ -39,6 +49,37 @@
             <th:block th:replace="~{fragments/narrator-card :: card(${man}, ${it.count})}"></th:block>
         </th:block>
     </div>
+    </section>
+
+    <!-- The books every page is read from, each with what kind of book it is. A reader
+         weighing «al-Najāshī says thiqa» against «al-Khoei says thiqa» needs to know one
+         wrote within reach of the man and the other nine centuries later, reading the first.
+         Names and dates are the ones the narrator pages print (scripts/narrators/
+         index_people.py BOOKS). -->
+    <section class="narrator-stands rijal-books" th:if="${#strings.isEmpty(query)}">
+        <h2 class="hub-group__label" th:text="#{rijal.books.heading}">The seven rijal books</h2>
+        <table class="narrator-stands__table">
+            <tbody>
+            <tr th:each="key : ${ {'najashi', 'fihrist', 'tusi', 'kashshi', 'duafa', 'ardabili', 'khoei'} }">
+                <th scope="row" th:text="#{'rijal.book.' + ${key} + '.title'}">Rijāl al-Najāshī</th>
+                <td>
+                    <span class="rijal-books__author" th:text="#{'rijal.book.' + ${key} + '.author'}">Aḥmad b. ʿAlī al-Najāshī (d. 450)</span>
+                    <span class="rijal-books__about" th:text="#{'rijal.book.' + ${key} + '.about'}">What the book is.</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- What a narrator's page holds, said once here rather than discovered by clicking,
+         with one page to see it on. -->
+    <section class="narrator-stands rijal-books" th:if="${#strings.isEmpty(query)}">
+        <h2 class="hub-group__label" th:text="#{rijal.page.heading}">What each narrator's page shows</h2>
+        <p class="rijal-books__about" th:text="#{rijal.page.body}">What a page holds.</p>
+        <p class="rijal-books__about">
+            <a th:href="${arPrefix} + '/narrator/n000488/zurarah-ibn-ayan'"
+               th:text="#{rijal.page.example}">See Zurārah ibn Aʿyan's page</a>
+        </p>
     </section>
 
     <th:block th:if="${!#strings.isEmpty(query)}">

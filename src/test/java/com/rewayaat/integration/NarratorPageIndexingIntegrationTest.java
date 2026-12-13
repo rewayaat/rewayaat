@@ -145,6 +145,31 @@ class NarratorPageIndexingIntegrationTest extends SearchFacetsSeed {
                 "a page asking not to be indexed is not offered");
     }
 
+    @Test
+    void theHubNamesTheSubjectItShouldRankFor() {
+        String html = get("/narrators");
+        assertTrue(title(html).startsWith("Shia Rijal"), title(html));
+        Matcher h1 = Pattern.compile("<h1[^>]*>(.*?)</h1>", Pattern.DOTALL).matcher(html);
+        assertTrue(h1.find() && h1.group(1).contains("Shia Rijal"), "the hub's h1 names it");
+        assertFalse(h1.find(), "one h1: «Most Narrated From» is a section of the page, not its title");
+        for (String book : List.of("Rijāl al-Najāshī", "Al-Fihrist", "Rijāl al-Ṭūsī",
+                "Ikhtiyār Maʿrifat al-Rijāl", "Kitāb al-Ḍuʿafāʾ", "Jāmiʿ al-Ruwāt",
+                "Muʿjam Rijāl al-Ḥadīth")) {
+            assertTrue(html.contains(book), () -> "the hub lists " + book);
+        }
+        assertTrue(html.contains("What each narrator&#39;s page shows"),
+                "a message with no arguments prints its apostrophe once");
+        assertEquals(null, meta(html, "robots"));
+        assertTrue(title(get("/ar/narrators")).startsWith("كتب الرجال الشيعية"));
+    }
+
+    @Test
+    void aSearchOnTheHubKeepsItsOwnHeadingAndStaysUnindexed() {
+        String html = get("/narrators?q=zurara");
+        assertEquals("noindex, follow", meta(html, "robots"));
+        assertFalse(html.contains("rijal-books"), "the hub's prose is the hub's, not every search's");
+    }
+
     private void assertMoved(String from, String to) {
         ResponseEntity<String> response = rest.getForEntity(from, String.class);
         assertEquals(HttpStatus.MOVED_PERMANENTLY, response.getStatusCode(), from);
