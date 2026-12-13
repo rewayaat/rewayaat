@@ -1,0 +1,23 @@
+[
+ {
+  "record": "n037176",
+  "keep": ["tusi:337", "ardabili:3568", "khoei:25809"],
+  "apart": ["tusi:2376", "khoei:25810"],
+  "why": "Two men in al-Ṭūsī: al-Ḥakam b. ʿUmayr among the Prophet's Companions, and al-Ḥakam b. ʿUmayr al-Hamdānī, a Kufan client, among al-Ṣādiq's companions. al-Khoei gives each its own entry; a Companion of the Prophet cannot be a companion of al-Ṣādiq.",
+  "quote": "الحكم بن عمير: الهمداني: مولى، كوفي، يكنى أبا الصباح، من أصحاب الصادق عليه السلام، رجال الشيخ (111)."
+ },
+ {
+  "record": "n002699",
+  "keep": ["tusi:3957", "ardabili:723", "ardabili:724", "khoei:29142"],
+  "apart": ["tusi:860", "khoei:29143"],
+  "why": "ʿAbd Allāh b. Wahb al-Rāsibī, the head of the Khawārij killed in ʿAlī's time, was on one page with ʿAbd Allāh b. Wahb who narrated from al-Ṣādiq. al-Khoei gives them separate entries. The chains are the narrator's, so he keeps the record.",
+  "quote": "عبد الله بن وهب الراسبي: رأس الخوارج ملعون، من أصحاب علي (عليه السلام)"
+ },
+ {
+  "record": "n000759",
+  "keep": ["najashi:767", "fihrist:1125", "tusi:5697", "ardabili:6077", "ardabili:6078", "khoei:30476", "khoei:30477"],
+  "apart": ["tusi:3522"],
+  "why": "al-Khoei joins the al-Jawād listing ʿAlī b. Maysar with ʿAlī b. Maysara al-Baṣrī; al-Ṭūsī's ʿAlī b. Maysar b. ʿAbd Allāh al-Nakhaʿī, a Kufan client among al-Ṣādiq's companions, is the son of Maysar b. ʿAbd Allāh al-Nakhaʿī, another man of another generation.",
+  "quote": "ميسر بن عبد الله النخعي، روى عنهما عليهما السلام، وابناه محمد وعلي."
+ }
+]
