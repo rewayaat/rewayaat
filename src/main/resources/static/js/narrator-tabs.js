@@ -1,7 +1,8 @@
 /*
  * Switching tabs on a narrator's page without fetching his page again.
  *
- * The tabs are ordinary links to ordinary URLs — «?tab=books» — and they must stay that
+ * The tabs are ordinary links to ordinary URLs — «/teachers-and-students», «?tab=narrations»
+ * — and they must stay that
  * way: a crawler follows them, a reader shares them, and a reader without script needs
  * them to work. But the whole page was being rebuilt to change the half of it below the
  * tab strip, so his name, his standing, the ledger and the chronology were thrown away and
@@ -40,6 +41,19 @@
         });
     }
 
+    /* Each element matched in the page fetched, laid over its twin here, where the two
+       pages hold the same number of them. */
+    function follow(parsed, selector, copy) {
+        var mine = document.querySelectorAll(selector);
+        var theirs = parsed.querySelectorAll(selector);
+        if (mine.length !== theirs.length) {
+            return;
+        }
+        for (var i = 0; i < mine.length; i++) {
+            copy(mine[i], theirs[i]);
+        }
+    }
+
     function swap(html, url) {
         var parsed = new DOMParser().parseFromString(html, "text/html");
         var incoming = parsed.getElementById(REGION);
@@ -47,6 +61,15 @@
             return false;
         }
         region.innerHTML = incoming.innerHTML;
+        // Teachers & students is a page of its own, one crumb deeper than the overview, and
+        // its Arabic twin is a different address: the trail and the language toggle above
+        // the region have to follow the tab, or they name the page the reader just left.
+        follow(parsed, ".hub-crumbs", function (here, there) {
+            here.innerHTML = there.innerHTML;
+        });
+        follow(parsed, "a[hreflang]", function (here, there) {
+            here.setAttribute("href", there.getAttribute("href"));
+        });
         if (parsed.title) {
             document.title = parsed.title;
         }

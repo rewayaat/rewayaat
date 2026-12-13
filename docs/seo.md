@@ -258,8 +258,8 @@ robots.txt disallows `/narrator/*?` since the 2026-11-12 outage, when a crawler 
 the Narrations tab's book and topic filters took the site down. **Keep that rule.** What it
 also hid was the tabs: the notices from the rijāl books lived at `?tab=books` and the
 teachers and students at `?tab=chains`, so Zurāra's page showed a crawler 421 words while the
-Tarājim tab held 19,000 — the books' own entries, which no other site publishes with English
-summaries — and the only links from one narrator to another were behind the same block.
+Tarājim tab held 19,000 — the books' own entries with English summaries, which we have found
+nowhere else online — and the only links from one narrator to another were behind the same block.
 
 So:
 

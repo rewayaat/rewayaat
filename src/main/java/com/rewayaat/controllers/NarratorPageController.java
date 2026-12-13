@@ -294,7 +294,8 @@ public class NarratorPageController {
             if (roster != null) {
                 String rosterSlug = text(roster.get("slug"));
                 RedirectView moved = new RedirectView(locale.prefix() + "/narrator/" + movedTo
-                        + (rosterSlug.isEmpty() ? "" : "/" + rosterSlug));
+                        + (rosterSlug.isEmpty() ? "" : "/" + rosterSlug
+                           + (teachersPath ? TEACHERS_PATH : "")));
                 moved.setStatusCode(HttpStatus.MOVED_PERMANENTLY);
                 return moved;
             }
@@ -460,7 +461,6 @@ public class NarratorPageController {
         model.addAttribute("alsoNamesConjectureAr", conjectureAr);
         model.addAttribute("alsoNamesAr", alsoAr);
         model.addAttribute("alsoNamesEn", alsoEn);
-        model.addAttribute("alsoNameTotal", alsoAr.size());
 
         // Two tabs, because the page had become a scroll: what the books say of him, and the
         // narrations he stands in. The tab is in the URL, so each is a page that can be sent to
