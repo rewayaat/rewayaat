@@ -173,5 +173,11 @@
   "person": "n025488",
   "en": "al-Hakam ibn 'Umayr al-Hamdani",
   "why": "lower-case article, as every other heading"
+ },
+ {
+  "person": "n002699",
+  "from": "عبد الله بن وهب الراسبي",
+  "to": "عبد الله بن وهب",
+  "why": "Jāmiʿ al-Ruwāt heads ardabili:723 «عبد الله بن وهب», a second copy of 724's text; «الراسبي» was the extraction's guess, and al-Rāsibī the Khārijī is n077456"
  }
 ]

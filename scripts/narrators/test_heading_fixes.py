@@ -51,6 +51,7 @@ class ApplyTest(unittest.TestCase):
         self.assertEqual(man["blurb_ar"], "محمد بن أحمد من الكوفة.")
         self.assertEqual(man["blurb"], "Muhammad ibn Ahmad was from Kufa.")
         self.assertEqual(man["slug"], "muhammad-ibn-ahmad")
+        self.assertEqual(man["names_ar"], ["محمد بن أحمد"])
         self.assertIn("محمد بن أحمتد", man["search_ar"])    # the printed form still finds him
         self.assertIn("محمد بن أحمد", man["search_ar"])
         row = other["students"][0]

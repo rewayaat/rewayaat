@@ -106,6 +106,10 @@ def apply(documents, slugify):
         if doc.get("headings_ar"):
             doc["headings_ar"] = list(dict.fromkeys(
                 _fixed(h, fixes, tokens) for h in doc["headings_ar"]))
+        if fixes and doc.get("names_ar"):
+            # A read slip is no name of his; the printed form stays only in search_ar.
+            doc["names_ar"] = list(dict.fromkeys(
+                _fixed(n, fixes, tokens) for n in doc["names_ar"]))
         for name in (doc.get("also_named") or {}).get("names") or []:
             if name.get("ar"):
                 name["ar"] = _fixed(name["ar"], fixes, tokens)
