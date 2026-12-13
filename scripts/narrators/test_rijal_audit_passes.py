@@ -320,3 +320,45 @@ def test_the_extractions_hedges_are_not_names():
         assert rc.not_a_name({"name": note}), note
     for name in ("His son Muhammad", "Kulayb ibn Muawiya", "His father (Sa'id)"):
         assert not rc.not_a_name({"name": name}), name
+
+
+def _routed(text, display, field, name, **row):
+    doc = {"person_id": "n1", "display_ar": display, "entries": [{"text_ar": text}],
+           field: [dict({"person_id": "n2", "name_ar": name, "stated": False}, **row)]}
+    rc.route_only_rows(doc)
+    return [r["name_ar"] for r in doc[field]]
+
+
+def test_a_route_name_with_a_man_between_is_not_his_pupil():
+    # Dāwūd b. al-Ḥuṣayn: the Fihrist route, quoted again by al-Khoei
+    text = "داود بن الحصين. له كتاب، ورواه حميد بن زياد، عن القاسم بن إسماعيل القرشي، عنه."
+    assert _routed(text, "داود بن الحصين", "chain_to", "حميد بن زياد") == []
+    assert _routed(text, "داود بن الحصين", "chain_to", "القاسم بن إسماعيل القرشي") == [
+        "القاسم بن إسماعيل القرشي"]
+
+
+def test_a_teacher_two_links_up_his_own_line_is_not_his_teacher():
+    text = "خليفة بن الصباح، روى عن أبيه، عن أبان بن عثمان الأحمر، عن أبي بصير، روى عنه الحسن بن علي."
+    assert _routed(text, "خليفة بن الصباح", "chain_from", "أبان بن عثمان الأحمر") == []
+
+
+def test_a_line_through_his_father_reaches_him():
+    # «علي بن إبراهيم، عن أبيه، عن سيف»: «أبيه» is the page's man, so Sayf is beside him,
+    # and nothing in the line says otherwise
+    text = "روى الشيخ بسنده، عن علي بن إبراهيم، عن أبيه، عن سيف بن عميرة، عن سعد بن طريف. التهذيب"
+    assert _routed(text, "إبراهيم بن هاشم", "chain_from", "سيف بن عميرة") == ["سيف بن عميرة"]
+
+
+def test_a_line_that_never_reaches_him_says_nothing():
+    text = "حدثني محمد بن عيسى، عن الحسن بن علي بن يقطين، عن إبراهيم بن أبي البلاد، قال: كنت أقود أبي"
+    assert _routed(text, "أبان بن عثمان", "chain_to", "إبراهيم بن أبي البلاد") == ["إبراهيم بن أبي البلاد"]
+
+
+def test_a_name_in_his_list_keeps_the_row():
+    text = "روى عن أبي عبد الله، وروى عنه حميد بن زياد. ورواه حميد بن زياد، عن القاسم، عنه."
+    assert _routed(text, "داود بن الحصين", "chain_to", "حميد بن زياد") == ["حميد بن زياد"]
+
+
+def test_a_row_the_chains_confirm_is_not_read_against_the_entry():
+    text = "ورواه حميد بن زياد، عن القاسم بن إسماعيل القرشي، عنه."
+    assert _routed(text, "داود بن الحصين", "chain_to", "حميد بن زياد", narrations=3) == ["حميد بن زياد"]
