@@ -628,42 +628,6 @@
         </th:block>
     </section>
 
-    <!-- Grades we hold for him that we cannot tie to a passage. They are not counted among
-         the books' positions above, and they do not set the standing in the hero: a verdict a
-         reader cannot open is not evidence, and half the stated grades in the corpus are of
-         this kind. Shown because withholding them would hide what the record contains, named
-         for exactly what they are. -->
-    <section class="narrator-stands narrator-stands--unsourced"
-             th:if="${!#lists.isEmpty(narrator.reported_without_a_passage)}">
-        <h2 class="hub-group__label" th:text="#{narrator.unsourced.heading}">
-            Attributed, not quoted</h2>
-        <!-- This said «these grades are in our records, but there is no passage here to read
-             them against», which tells a rijālī about our database and nothing about the
-             books. What he needs is the attribution, the book it is made to, and the fact
-             that no text of that book is quoted for it; whether we hold the entry is our
-             business. One line, in the books' terms, and the table carries the rest. -->
-        <p class="narrator-stands__note narrator-stands__note--short"
-           th:text="#{narrator.unsourced.short}">
-            Attributed to these books, with no passage of them quoted here, and so not
-            counted among the positions above.
-        </p>
-        <table class="narrator-stands__table">
-            <tbody>
-            <tr th:each="stand : ${narrator.reported_without_a_passage}">
-                <th scope="row" th:text="${stand.book_title}">Tanqīḥ al-Maqāl</th>
-                <td><span class="narrator-stands__position narrator-stands__position--unsourced"
-                          th:each="said : ${stand.grades}" th:text="${said}">thiqa</span>
-                    <!-- which of the two it is: a book with no entry of his that we hold, or
-                         an entry we hold that does not say it. The second is the stronger
-                         admission and the reader is owed the difference. -->
-                    <span class="narrator-stands__why"
-                          th:if="${stand.reason != null}"
-                          th:text="#{'narrator.unsourced.reason.' + ${stand.reason}}">
-                        not in the entry we hold</span></td>
-            </tr>
-            </tbody>
-        </table>
-    </section>
 
     </div>
 
