@@ -17049,6 +17049,9 @@ html[lang="ar"] .support-line__text { line-height: 1.9; }
 .support-line__close:hover,
 .support-line__close:focus-visible { color: #0a1830; }
 .support-line__short { display: none; }
+/* In search results the line takes the place of the 10th result's ornament divider. */
+.hadith-entry:has(.support-slot--search .support-line) > .hadith-divider { display: none; }
+.support-slot--search .support-line { margin: 1.1rem 0 1.4rem; }
 /* A phone gets the short wording, a smaller size and no side rules, so it fits two lines. */
 @media (max-width: 600px) {
     .support-line { margin: 0.2rem 0 0.7rem; padding: 0 1.8rem; }

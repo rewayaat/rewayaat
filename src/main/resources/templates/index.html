@@ -1273,6 +1273,9 @@
                     <span class="hadith-divider__motif">۞</span>
                     <span class="hadith-divider__line"></span>
                 </div>
+                <!-- Empty in the markup on every host. support-nudge.js fills it on rewayaat.info only. -->
+                <div class="support-slot support-slot--search" data-support-slot="search"
+                     v-if="index === 9 && narrations.length > 10 && !collectionMode"></div>
             </div>
         </div>
 
