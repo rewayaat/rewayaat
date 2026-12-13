@@ -792,6 +792,7 @@ def route_only_rows(doc, beside=None):
         return
     names = _his_names(doc)
     shared = (beside or {}).get("beside") or {}
+    together = (beside or {}).get("together") or {}
     for field, side in SIDES.items():
         if field.startswith("narrated"):
             continue
@@ -802,8 +803,12 @@ def route_only_rows(doc, beside=None):
                     or row.get("narrations") or shared.get(row["person_id"]) or len(name) < 2):
                 kept.append(row)
                 continue
-            if row.get("apart_in"):
-                kept.append(row)   # already shown apart, with the count of lines between
+            # Shown apart, with the count of lines between: already, on a served page, or
+            # later in this run, where weigh_index_rows marks it. Reading only the mark made
+            # the dry run on served pages skip rows the build then dropped: Ibrāhīm b. Hāshim
+            # under Muʿāwiya b. ʿAmmār, apart in 224 chains, which the audit read as right.
+            if row.get("apart_in") or together.get(row["person_id"], 0) >= APART_MARK:
+                kept.append(row)
                 continue
             seen = {_reading(tokens, s, e, side, names) for s, e in _places(tokens, name)} - {None}
             if seen == {"apart"}:

@@ -369,3 +369,13 @@ def test_sahabi_before_an_imam_is_his_companion_not_the_prophets():
     assert imam_generations("صحابي الباقر (Companion of al-Baqir)") == {5}
     assert imam_generations("صحابي") == {0}
     assert imam_generations("صحابي، من أصحاب الحسين") == {0, 3}
+
+
+def test_a_route_row_the_chains_hold_apart_stays_to_be_shown_apart():
+    # The chains hold the two together, never side by side: weigh_index_rows will show the
+    # row apart with its count, so the route rule must not drop it first.
+    text = "داود بن الحصين. له كتاب، ورواه حميد بن زياد، عن القاسم بن إسماعيل القرشي، عنه."
+    doc = {"person_id": "n1", "display_ar": "داود بن الحصين", "entries": [{"text_ar": text}],
+           "chain_to": [{"person_id": "n2", "name_ar": "حميد بن زياد", "stated": False}]}
+    rc.route_only_rows(doc, {"together": {"n2": rc.APART_MARK}})
+    assert [r["name_ar"] for r in doc["chain_to"]] == ["حميد بن زياد"]
