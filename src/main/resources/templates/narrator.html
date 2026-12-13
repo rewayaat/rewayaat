@@ -410,14 +410,20 @@
 
     <!-- Where he came from and when he lived, each statement under the book that makes it.
          Two books often disagree here too, and both are shown. -->
+    <!-- An Arabic page shows only the facts it can say in Arabic, so a label with nothing under
+         it is not shown either («الطبقة» alone, 2026-12-14). -->
+    <th:block th:with="generationsShown=${isArabic ? narrator.generations?.?[#this['value_ar'] != null]
+                                                  : narrator.generations},
+                       placesShown=${isArabic ? narrator.cities_or_tribes?.?[#this['value_ar'] != null]
+                                             : narrator.cities_or_tribes}">
     <section class="narrator-facts"
-             th:if="${!#lists.isEmpty(narrator.cities_or_tribes) or !#lists.isEmpty(narrator.death_years)
-                     or !#lists.isEmpty(narrator.generations)}">
+             th:if="${!#lists.isEmpty(placesShown) or !#lists.isEmpty(narrator.death_years)
+                     or !#lists.isEmpty(generationsShown)}">
         <h2 class="hub-group__label" th:text="#{narrator.facts.heading}">What the books state about him</h2>
         <dl class="narrator-facts__list">
-            <th:block th:if="${!#lists.isEmpty(narrator.generations)}">
+            <th:block th:if="${!#lists.isEmpty(generationsShown)}">
                 <dt th:text="#{narrator.facts.generation}">Generation</dt>
-                <dd th:each="fact : ${narrator.generations}" th:if="${!isArabic or fact['value_ar'] != null}">
+                <dd th:each="fact : ${generationsShown}">
                     <span th:text="${isArabic and fact['value_ar'] != null
                                      ? fact['value_ar'] : fact.value}">a companion of al-Sadiq</span>
                     <span class="narrator-facts__source"
@@ -430,9 +436,9 @@
                         and also in another book</span>
                 </dd>
             </th:block>
-            <th:block th:if="${!#lists.isEmpty(narrator.cities_or_tribes)}">
+            <th:block th:if="${!#lists.isEmpty(placesShown)}">
                 <dt th:text="#{narrator.facts.cityOrTribe}">City or tribe</dt>
-                <dd th:each="fact : ${narrator.cities_or_tribes}" th:if="${!isArabic or fact['value_ar'] != null}">
+                <dd th:each="fact : ${placesShown}">
                     <span th:text="${isArabic and fact['value_ar'] != null
                                      ? fact['value_ar'] : fact.value}">Kufa</span>
                     <span class="narrator-facts__source"
@@ -461,6 +467,7 @@
             </th:block>
         </dl>
     </section>
+    </th:block>
 
     </div>
 

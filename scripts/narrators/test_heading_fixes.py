@@ -41,7 +41,10 @@ class ApplyTest(unittest.TestCase):
 
     def test_the_page_its_rows_elsewhere_and_its_slug_follow(self):
         man = doc("n1", "محمد بن أحمتد", "Muhammad ibn Ahmtad",
-                  blurb="Muhammad ibn Ahmtad was from Kufa.", blurb_ar="محمد بن أحمتد من الكوفة.")
+                  blurb="Muhammad ibn Ahmtad was from Kufa.", blurb_ar="محمد بن أحمتد من الكوفة.",
+                  also_named={"names": [{"ar": "محمد بن أحمتد", "en": "Muhammad ibn Ahmtad"},
+                                        {"ar": "محمد بن أحمد", "en": "Muhammad ibn Ahmad"},
+                                        {"ar": "حمدان", "en": "Hamdan"}]})
         other = doc("n2", "سهل بن زياد", "Sahl ibn Ziyad",
                     students=[{"person_id": "n1", "display_ar": "محمد بن أحمتد",
                                "display_en": "Muhammad ibn Ahmtad", "slug": "muhammad-ibn-ahmtad"}])
@@ -52,6 +55,9 @@ class ApplyTest(unittest.TestCase):
         self.assertEqual(man["blurb"], "Muhammad ibn Ahmad was from Kufa.")
         self.assertEqual(man["slug"], "muhammad-ibn-ahmad")
         self.assertEqual(man["names_ar"], ["محمد بن أحمد"])
+        self.assertEqual(man["also_named"]["names"],
+                         [{"ar": "محمد بن أحمد", "en": "Muhammad ibn Ahmad"},
+                          {"ar": "حمدان", "en": "Hamdan"}])
         self.assertIn("محمد بن أحمتد", man["search_ar"])    # the printed form still finds him
         self.assertIn("محمد بن أحمد", man["search_ar"])
         row = other["students"][0]

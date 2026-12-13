@@ -110,10 +110,20 @@ def apply(documents, slugify):
             # A read slip is no name of his; the printed form stays only in search_ar.
             doc["names_ar"] = list(dict.fromkeys(
                 _fixed(n, fixes, tokens) for n in doc["names_ar"]))
-        for name in (doc.get("also_named") or {}).get("names") or []:
+        also = doc.get("also_named") or {}
+        for name in also.get("names") or []:
             if name.get("ar"):
                 name["ar"] = _fixed(name["ar"], fixes, tokens)
+        if also.get("names"):
+            seen = set()
+            also["names"] = [n for n in also["names"]
+                             if not (n.get("ar") in seen or seen.add(n.get("ar")))]
         english = next((f["en"] for f in fixes if f.get("en")), None)
+        if english:
+            # His heading is one of the chips, and carries the corrected English with it.
+            for name in also.get("names") or []:
+                if name.get("ar") == after:
+                    name["en"] = english
         if english and english != doc.get("display_en"):
             old_en = doc.get("display_en")
             doc["display_en"] = english
