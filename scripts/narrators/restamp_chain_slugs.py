@@ -97,6 +97,45 @@ def restamp(value, slug_of, counter, moved=None):
         restamp(item, slug_of, counter, moved)
 
 
+def settle_merged_candidates(source, slug_of):
+    """An undecided step whose candidates a merge has made one man is decided: it is him.
+
+    «محمد بن سليمان الديلمي» was undecided between n001013 and n067301 until the second was
+    merged into the first; left alone, the page offered «one of 2 men» and both links opened
+    the same page. The step takes his id and slug and joins the chain's links. Returns how
+    many steps were settled; `source` is changed in place.
+    """
+    settled = 0
+    people = source.get("chain_people") or []
+    links = source.get("chain_links")
+    for step in people:
+        candidates = step.get("c")
+        if not candidates or step.get("p"):
+            continue
+        unique = []
+        for candidate in candidates:
+            if candidate.get("p") and candidate["p"] not in {c["p"] for c in unique}:
+                unique.append(candidate)
+        if len(unique) == len(candidates):
+            continue
+        if len(unique) > 1:
+            step["c"] = unique
+            settled += 1
+            continue
+        man = unique[0]["p"] if unique else None
+        if not man:
+            continue
+        step["p"], step["g"], step["o"] = man, slug_of.get(man, unique[0].get("g", "")), "merged"
+        step.pop("c", None)
+        step.pop("rf", None)
+        if links is not None and not any(link.get("s") == step["s"] for link in links):
+            links.append({"p": man, "s": step["s"], "t": step.get("t", ""), "e": step["e"],
+                          "g": step["g"]})
+            links.sort(key=lambda link: link["s"])
+        settled += 1
+    return settled
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--es-host", default="http://localhost:9200")
@@ -136,6 +175,12 @@ def main():
                     if counter[0]:
                         changed[field] = links
                         spans += counter[0]
+                settled = settle_merged_candidates(hit["_source"], slug_of)
+                if settled:
+                    for field in ("chain_people", "chain_links"):
+                        if hit["_source"].get(field) is not None:
+                            changed[field] = hit["_source"][field]
+                    spans += settled
                 if changed:
                     touched += 1
                     pending += [{"update": {"_index": HADITH, "_id": hit["_id"]}},

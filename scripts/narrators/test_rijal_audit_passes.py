@@ -379,3 +379,16 @@ def test_a_route_row_the_chains_hold_apart_stays_to_be_shown_apart():
            "chain_to": [{"person_id": "n2", "name_ar": "حميد بن زياد", "stated": False}]}
     rc.route_only_rows(doc, {"together": {"n2": rc.APART_MARK}})
     assert [r["name_ar"] for r in doc["chain_to"]] == ["حميد بن زياد"]
+
+
+def test_candidates_a_merge_made_one_man_decide_the_step():
+    from restamp_chain_slugs import settle_merged_candidates
+    source = {"chain_links": [],
+              "chain_people": [{"p": "", "s": 5, "e": 9, "t": "x", "g": "", "o": "several",
+                                "c": [{"p": "n1", "g": "a"}, {"p": "n1", "g": "a"}]},
+                               {"p": "", "s": 20, "e": 25, "t": "y", "g": "", "o": "several",
+                                "c": [{"p": "n2"}, {"p": "n3"}]}]}
+    assert settle_merged_candidates(source, {"n1": "a"}) == 1
+    first, second = source["chain_people"]
+    assert first["p"] == "n1" and "c" not in first and source["chain_links"][0]["p"] == "n1"
+    assert second["p"] == "" and len(second["c"]) == 2
