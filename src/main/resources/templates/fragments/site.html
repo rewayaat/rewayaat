@@ -211,7 +211,7 @@
                 <img th:if="${academyHost}" src="/img/ali_icon.png" th:src="@{/img/ali_icon.png}" class="brand-logo--icon d-md-none" alt="ALI"/>
                 <img th:unless="${academyHost}" src="/img/hdb-emblem.webp"
                      th:src="@{/img/hdb-emblem.webp}" class="brand-logo--emblem"
-                     width="300" height="304" alt="The Hadith Database"/>
+                     width="300" height="304" alt="The Hadith Database" th:alt="#{site.name}"/>
             </a>
             <div th:replace="~{fragments/site :: navlinks(${navCurrent} ?: 'books')}"></div>
             <div th:replace="~{fragments/site :: navsearch}"></div>

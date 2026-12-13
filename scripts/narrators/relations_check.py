@@ -663,6 +663,161 @@ def drop_via_rows(doc):
         doc[field] = kept
 
 
+#: The words that make a man in an entry's text one link of a printed line.
+_AN = "عن"
+_HIM = {"عنه", "عنهما"}
+_TOLD = {"روى", "روي", "يروي", "وروى", "وروي", "ويروي"}
+
+
+def _tokens(text):
+    return [normalize_arabic(w).strip() for w in re.findall(r"[ء-يٱ-ۓ]+", text or "")]
+
+
+def _bare(word):
+    return word[1:] if word.startswith("و") and len(word) > 2 else word
+
+
+def _places(tokens, name):
+    """Where the name stands in the tokens: (start, end) of each time it is printed whole."""
+    n = len(name)
+    for at in range(len(tokens) - n + 1):
+        if _bare(tokens[at]) == name[0] and tokens[at + 1:at + n] == name[1:]:
+            yield at, at + n
+
+
+def _his_names(doc):
+    out = []
+    for n in [doc.get("display_ar")] + list(doc.get("headings_ar") or []):
+        t = _tokens(n)
+        if len(t) >= 2:
+            out.append(t[:3] if len(t) >= 3 else t)
+    return out
+
+
+def _names_him(tokens, at, names, backward=False):
+    """Does the text name the page's man starting at `at` (or ending there, backward)?"""
+    for n in names:
+        piece = tokens[at - len(n):at] if backward else tokens[at:at + len(n)]
+        if piece and [_bare(piece[0])] + piece[1:] == n:
+            return True
+    return False
+
+
+#: How many words one link of a line may run to before the line is taken to have ended.
+_LINK_WORDS = 9
+#: Words that end a printed line or open a new one: a narration's text, a book reference.
+_LINE_ENDS = {"قال", "قالا", "قالوا", "حدثنا", "حدثني", "اخبرنا", "اخبرني", "الكافي", "التهذيب",
+              "الاستبصار", "الفقيه", "الجزء", "باب", "الحديث", "."}
+
+
+def _next_link(tokens, at):
+    """From a «عن» at `at`, the link after it: (start, end), or None where the line ends."""
+    if at >= len(tokens) or tokens[at] != _AN:
+        return None
+    for j in range(at + 1, min(len(tokens), at + 1 + _LINK_WORDS)):
+        if tokens[j] == _AN or tokens[j] in _HIM:
+            return at + 1, j
+        if tokens[j] in _LINE_ENDS:
+            return None
+    return None
+
+
+def _prev_link(tokens, at):
+    """Before a «عن» at `at`, the link ending there: (start, end), or None."""
+    if at < 1 or tokens[at] != _AN:
+        return None
+    for j in range(at - 1, max(-1, at - 1 - _LINK_WORDS), -1):
+        if tokens[j] == _AN or tokens[j] in _TOLD or tokens[j] in _HIM or tokens[j] in _LINE_ENDS:
+            return j + 1, at
+    return None
+
+
+def _reading(tokens, start, end, side, names):
+    """One place a name stands in his entry, read for the side the row puts him on. Only a
+    printed line that reaches the page's man counts: by his name, by «عنه», or, for a teacher,
+    a line his own entry opens with «روى عن». Returns 'beside' (no one between), 'apart' (a man
+    or more between), 'list' (named outside any line), or None (a line that never reaches him,
+    which says nothing about the pair: a Kashshī report about another man)."""
+    if side == "to":
+        if end < len(tokens) and tokens[end] in _HIM:
+            return "beside"
+        if end >= len(tokens) or tokens[end] != _AN:
+            return "list" if not (start and tokens[start - 1] == _AN) else None
+        between, at = 0, end
+        while True:
+            link = _next_link(tokens, at)
+            if not link:
+                return None
+            s, e = link
+            if _names_him(tokens, s, names):
+                return "beside" if not between else "apart"
+            if e < len(tokens) and tokens[e] in _HIM:
+                # the next link narrates «عنه»: from him, so this man is one place further off
+                return "apart"
+            between += 1
+            at = e
+    if not start or tokens[start - 1] != _AN:
+        return "list" if not (end < len(tokens) and tokens[end] == _AN) else None
+    between, at = 0, start - 1
+    while True:
+        before = tokens[at - 1] if at else ""
+        if before in _TOLD or before in _HIM:
+            # «روى عن X» opening a line in his own entry, «… عنه، عن X»: the page's man
+            return "beside" if not between else "apart"
+        link = _prev_link(tokens, at)
+        if not link:
+            return None
+        s, e = link
+        if _names_him(tokens, s, names):
+            return "beside" if not between else "apart"
+        if s and tokens[s - 1] in _TOLD | _HIM:
+            return None    # «روى محمد بن يحيى عن …», «روى عنه فلان عن …»: another man's line
+        between += 1
+        at = s - 1
+        if at < 0 or tokens[at] != _AN:
+            return None
+
+
+def route_only_rows(doc, beside=None):
+    """An index row no chain here confirms, whose man his own entries print only as a link in a
+    line with someone between: a ṭarīq or a quoted isnād, not a hearing. Dāwūd b. al-Ḥuṣayn's
+    Fihrist route «ورواه حميد بن زياد، عن القاسم بن إسماعيل القرشي، عنه», quoted again by al-Khoei,
+    had made Ḥumayd his pupil; al-Ṭūsī's «روى عن أبيه، عن أبان بن عثمان، عن أبي بصير» made Abān
+    and Abū Baṣīr teachers of Khalīfa b. al-Ṣabbāḥ. The row stays where the entries also name
+    the man in a list or next to him."""
+    tokens = []
+    for e in doc.get("entries") or []:
+        tokens += _tokens(e.get("text_ar")) + ["."]
+    if not tokens:
+        return
+    names = _his_names(doc)
+    shared = (beside or {}).get("beside") or {}
+    together = (beside or {}).get("together") or {}
+    for field, side in SIDES.items():
+        if field.startswith("narrated"):
+            continue
+        kept = []
+        for row in doc.get(field) or []:
+            name = _tokens(row.get("name_ar"))
+            if (not row.get("person_id") or row.get("stated") or row.get("narration_ids")
+                    or row.get("narrations") or shared.get(row["person_id"]) or len(name) < 2):
+                kept.append(row)
+                continue
+            # Shown apart, with the count of lines between: already, on a served page, or
+            # later in this run, where weigh_index_rows marks it. Reading only the mark made
+            # the dry run on served pages skip rows the build then dropped: Ibrāhīm b. Hāshim
+            # under Muʿāwiya b. ʿAmmār, apart in 224 chains, which the audit read as right.
+            if row.get("apart_in") or together.get(row["person_id"], 0) >= APART_MARK:
+                kept.append(row)
+                continue
+            seen = {_reading(tokens, s, e, side, names) for s, e in _places(tokens, name)} - {None}
+            if seen == {"apart"}:
+                STATS["index rows his entries print only with a man between, dropped"] += 1
+                continue
+            kept.append(row)
+        doc[field] = kept
+
+
 def clean_notes(doc):
     """An English note never belongs in an Arabic name («أحمد بن أبي عبد الله (his nephew?)»,
     shown on the Arabic page), and a linked row's man is the link, not the reader's guess."""
@@ -1537,6 +1692,7 @@ def run(documents, neighbours):
         drop_non_names(doc)
         drop_himself(doc)
         drop_via_rows(doc)
+        route_only_rows(doc, beside)
         clean_notes(doc)
         arabic_for_english_rows(doc, english_words)
         place_short_names(doc, beside, by_id, bearers)

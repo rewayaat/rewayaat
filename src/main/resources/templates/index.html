@@ -76,7 +76,7 @@
                 <img th:if="${academyHost}" src="/img/ali_icon.png" th:src="@{/img/ali_icon.png}" class="brand-logo--icon d-md-none" alt="ALI"/>
                 <img th:unless="${academyHost}" src="/img/hdb-emblem.webp"
                      th:src="@{/img/hdb-emblem.webp}" class="brand-logo--emblem"
-                     width="300" height="304" alt="The Hadith Database"/>
+                     width="300" height="304" alt="The Hadith Database" th:alt="#{site.name}"/>
             </a>
             <div class="d-none d-md-flex home-nav-links">
                 <!-- No Search link. On this page the field is the page; everywhere else
@@ -254,7 +254,8 @@
                                     <li>
                                         <button class="dropdown-item"
                                                 type="button"
-                                                v-on:click="exportNarrationsPdf">
+                                                v-on:click="exportNarrationsPdf"
+                                                th:text="#{chapter.exportPdf}">
                                             Export PDF
                                         </button>
                                     </li>
@@ -281,7 +282,8 @@
                                 <li>
                                     <button class="dropdown-item"
                                             type="button"
-                                            v-on:click="exportNarrationsPdf">
+                                            v-on:click="exportNarrationsPdf"
+                                            th:text="#{chapter.exportPdf}">
                                         Export PDF
                                     </button>
                                 </li>
@@ -962,7 +964,7 @@
                                                 <button type="button" class="hadith-sidecar__show-more"
                                                         v-if="narration.quranicInsightsItems.length > 10 && !narration.quranShowAll"
                                                         v-on:click="$set(narration, 'quranShowAll', true)">
-                                                    Show all {{ narration.quranicInsightsItems.length }} verses <i class="fa fa-chevron-down" aria-hidden="true"></i>
+                                                    {{ tr('js.showAllVerses', 'Show all {0} verses').replace('{0}', num(narration.quranicInsightsItems.length)) }} <i class="fa fa-chevron-down" aria-hidden="true"></i>
                                                 </button>
                                             </div>
                                         </div>
@@ -1214,13 +1216,13 @@
                                             <button class="icon-action icon-action--edit" type="button"
                                                     v-if="canEditNarrations()"
                                                     v-on:click.stop.prevent="openNarrationEditor(narration)"
-                                                    aria-label="Edit hadith" title="Edit hadith">
+                                                    aria-label="Edit hadith" title="Edit hadith" th:attr="aria-label=#{js.editHadith},title=#{js.editHadith}">
                                                 <i class="fa fa-pencil" aria-hidden="true"></i>
                                             </button>
                                             <button class="icon-action icon-action--remove" type="button"
                                                     v-if="collectionMode"
                                                     v-on:click="removeNarrationFromCurrentCollection(narration)"
-                                                    aria-label="Remove from collection" title="Remove from collection">
+                                                    aria-label="Remove from collection" title="Remove from collection" th:attr="aria-label=#{js.removeFromCollection},title=#{js.removeFromCollection}">
                                                 <i class="fa fa-trash-can" aria-hidden="true"></i>
                                             </button>
                                             <a class="icon-action icon-action--report" target="_blank"

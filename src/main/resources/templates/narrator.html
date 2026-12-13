@@ -79,18 +79,15 @@
                  15,518 men are never graded by any of the seven, and for them this line and
                  the facts beside it are the whole of what is known. Not on an Imam's page:
                  the note below says the same thing there, and says it at length. -->
-            <!-- The grades we cannot quote are listed under «Attributed, not quoted», below the
-                 notices. A link rather than a «below»: on the Teachers & students page there
-                 is no below, and the link takes the reader back to the section itself. -->
+            <!-- A grade a book is reported to give but whose words we cannot show gets no line
+                 here, and no section anywhere: a pointer to it read as a riddle (decided
+                 2026-12-13). -->
             <p class="hub-hero__standing"
-               th:if="${#lists.isEmpty(narrator['said_by']) and narrator['kind'] != 'imam'}">
-                <a th:if="${narrator['standing_detail'] == 'graded_unquoted'}" th:href="${overviewUrl} + '#attributed'"
-                   th:text="#{narrator.standing.unstated.graded_unquoted}">Graded in a book this page
-                    cannot quote</a>
-                <span th:unless="${narrator['standing_detail'] == 'graded_unquoted'}"
-                      th:text="${narrator['standing_detail'] != null
+               th:if="${#lists.isEmpty(narrator['said_by']) and narrator['kind'] != 'imam'
+                       and narrator['standing_detail'] != 'graded_unquoted'}"
+               th:text="${narrator['standing_detail'] != null
                          ? #messages.msg('narrator.standing.unstated.' + narrator['standing_detail'])
-                         : #messages.msg('narrator.standing.' + narrator.standing)}">No book grades him</span></p>
+                         : #messages.msg('narrator.standing.' + narrator.standing)}">No book grades him</p>
             <!-- A page whose one entry does nothing but send the reader on. al-Khoei heads a
                  man under every form his name takes in the chains, and under the variant he
                  writes «=» and the heading he treats as the man's own. Where that pointer
@@ -420,7 +417,7 @@
         <dl class="narrator-facts__list">
             <th:block th:if="${!#lists.isEmpty(narrator.generations)}">
                 <dt th:text="#{narrator.facts.generation}">Generation</dt>
-                <dd th:each="fact : ${narrator.generations}">
+                <dd th:each="fact : ${narrator.generations}" th:if="${!isArabic or fact['value_ar'] != null}">
                     <span th:text="${isArabic and fact['value_ar'] != null
                                      ? fact['value_ar'] : fact.value}">a companion of al-Sadiq</span>
                     <span class="narrator-facts__source"
@@ -435,7 +432,7 @@
             </th:block>
             <th:block th:if="${!#lists.isEmpty(narrator.cities_or_tribes)}">
                 <dt th:text="#{narrator.facts.cityOrTribe}">City or tribe</dt>
-                <dd th:each="fact : ${narrator.cities_or_tribes}">
+                <dd th:each="fact : ${narrator.cities_or_tribes}" th:if="${!isArabic or fact['value_ar'] != null}">
                     <span th:text="${isArabic and fact['value_ar'] != null
                                      ? fact['value_ar'] : fact.value}">Kufa</span>
                     <span class="narrator-facts__source"
@@ -550,9 +547,10 @@
                        or !#strings.startsWith(entry.text_ar, entry.heading_ar))}"
                th:text="${entry.heading_ar}">الاسم كما يذكره الكتاب</p>
 
+            <!-- The note is the page's, not the book's, so it is in the page's language. -->
             <p class="narrator-entry__note" th:if="${entry.book_note != null}"
-               th:attr="lang=${isArabic} ? 'en' : null, dir=${isArabic} ? 'ltr' : null"
-               th:text="${entry.book_note}">A note about this book.</p>
+               th:with="noteKey='narrator.bookNote.' + ${#strings.substringBefore(entry.source_key, ':')}"
+               th:text="${#messages.msgOrNull(noteKey) ?: entry.book_note}">A note about this book.</p>
 
             <!-- Al-Kashshī's Ikhtiyār is not a biographical notice; it is every report he
                  could find about the man. Zurāra's runs to 38 printed pages, and al-Khoei's
@@ -694,42 +692,6 @@
         </th:block>
     </section>
 
-    <!-- Grades we hold for him that we cannot tie to a passage. They are not counted among
-         the books' positions above, and they do not set the standing in the hero: a verdict a
-         reader cannot open is not evidence, and half the stated grades in the corpus are of
-         this kind. Shown because withholding them would hide what the record contains, named
-         for exactly what they are. -->
-    <section class="narrator-stands narrator-stands--unsourced" id="attributed"
-             th:if="${!#lists.isEmpty(narrator.reported_without_a_passage)}">
-        <h2 class="hub-group__label" th:text="#{narrator.unsourced.heading}">
-            Attributed, not quoted</h2>
-        <!-- This said «these grades are in our records, but there is no passage here to read
-             them against», which tells a rijālī about our database and nothing about the
-             books. What he needs is the attribution, the book it is made to, and the fact
-             that no text of that book is quoted for it; whether we hold the entry is our
-             business. One line, in the books' terms, and the table carries the rest. -->
-        <p class="narrator-stands__note narrator-stands__note--short"
-           th:text="#{narrator.unsourced.short}">
-            Attributed to these books, with no passage of them quoted here, and so not
-            counted among the positions above.
-        </p>
-        <table class="narrator-stands__table">
-            <tbody>
-            <tr th:each="stand : ${narrator.reported_without_a_passage}">
-                <th scope="row" th:text="${stand.book_title}">Tanqīḥ al-Maqāl</th>
-                <td><span class="narrator-stands__position narrator-stands__position--unsourced"
-                          th:each="said : ${stand.grades}" th:text="${said}">thiqa</span>
-                    <!-- which of the two it is: a book with no entry of his that we hold, or
-                         an entry we hold that does not say it. The second is the stronger
-                         admission and the reader is owed the difference. -->
-                    <span class="narrator-stands__why"
-                          th:if="${stand.reason != null}"
-                          th:text="#{'narrator.unsourced.reason.' + ${stand.reason}}">
-                        not in the entry we hold</span></td>
-            </tr>
-            </tbody>
-        </table>
-    </section>
 
     </div>
 
@@ -939,7 +901,7 @@
             </ul>
         </section>
         <div id="chains-strings" hidden
-             th:attr="data-loading=#{narrator.chains.loading},data-more=#{narrator.chains.more},data-failed=#{narrator.chains.failed},data-prefix=${arPrefix} ?: '',data-arabic=${isArabic}"></div>
+             th:attr="data-loading=#{narrator.chains.loading},data-more=#{narrator.chains.more},data-volume=#{narrator.narrations.volume('{0}')},data-failed=#{narrator.chains.failed},data-prefix=${arPrefix} ?: '',data-arabic=${isArabic}"></div>
     </div>
 
     <!-- The narrations that name him, in the same card the search results and chapter pages

@@ -320,3 +320,75 @@ def test_the_extractions_hedges_are_not_names():
         assert rc.not_a_name({"name": note}), note
     for name in ("His son Muhammad", "Kulayb ibn Muawiya", "His father (Sa'id)"):
         assert not rc.not_a_name({"name": name}), name
+
+
+def _routed(text, display, field, name, **row):
+    doc = {"person_id": "n1", "display_ar": display, "entries": [{"text_ar": text}],
+           field: [dict({"person_id": "n2", "name_ar": name, "stated": False}, **row)]}
+    rc.route_only_rows(doc)
+    return [r["name_ar"] for r in doc[field]]
+
+
+def test_a_route_name_with_a_man_between_is_not_his_pupil():
+    # Dāwūd b. al-Ḥuṣayn: the Fihrist route, quoted again by al-Khoei
+    text = "داود بن الحصين. له كتاب، ورواه حميد بن زياد، عن القاسم بن إسماعيل القرشي، عنه."
+    assert _routed(text, "داود بن الحصين", "chain_to", "حميد بن زياد") == []
+    assert _routed(text, "داود بن الحصين", "chain_to", "القاسم بن إسماعيل القرشي") == [
+        "القاسم بن إسماعيل القرشي"]
+
+
+def test_a_teacher_two_links_up_his_own_line_is_not_his_teacher():
+    text = "خليفة بن الصباح، روى عن أبيه، عن أبان بن عثمان الأحمر، عن أبي بصير، روى عنه الحسن بن علي."
+    assert _routed(text, "خليفة بن الصباح", "chain_from", "أبان بن عثمان الأحمر") == []
+
+
+def test_a_line_through_his_father_reaches_him():
+    # «علي بن إبراهيم، عن أبيه، عن سيف»: «أبيه» is the page's man, so Sayf is beside him,
+    # and nothing in the line says otherwise
+    text = "روى الشيخ بسنده، عن علي بن إبراهيم، عن أبيه، عن سيف بن عميرة، عن سعد بن طريف. التهذيب"
+    assert _routed(text, "إبراهيم بن هاشم", "chain_from", "سيف بن عميرة") == ["سيف بن عميرة"]
+
+
+def test_a_line_that_never_reaches_him_says_nothing():
+    text = "حدثني محمد بن عيسى، عن الحسن بن علي بن يقطين، عن إبراهيم بن أبي البلاد، قال: كنت أقود أبي"
+    assert _routed(text, "أبان بن عثمان", "chain_to", "إبراهيم بن أبي البلاد") == ["إبراهيم بن أبي البلاد"]
+
+
+def test_a_name_in_his_list_keeps_the_row():
+    text = "روى عن أبي عبد الله، وروى عنه حميد بن زياد. ورواه حميد بن زياد، عن القاسم، عنه."
+    assert _routed(text, "داود بن الحصين", "chain_to", "حميد بن زياد") == ["حميد بن زياد"]
+
+
+def test_a_row_the_chains_confirm_is_not_read_against_the_entry():
+    text = "ورواه حميد بن زياد، عن القاسم بن إسماعيل القرشي، عنه."
+    assert _routed(text, "داود بن الحصين", "chain_to", "حميد بن زياد", narrations=3) == ["حميد بن زياد"]
+
+
+def test_sahabi_before_an_imam_is_his_companion_not_the_prophets():
+    from narrator_schema import imam_generations
+    assert imam_generations("صحابي الباقر (Companion of al-Baqir)") == {5}
+    assert imam_generations("صحابي") == {0}
+    assert imam_generations("صحابي، من أصحاب الحسين") == {0, 3}
+
+
+def test_a_route_row_the_chains_hold_apart_stays_to_be_shown_apart():
+    # The chains hold the two together, never side by side: weigh_index_rows will show the
+    # row apart with its count, so the route rule must not drop it first.
+    text = "داود بن الحصين. له كتاب، ورواه حميد بن زياد، عن القاسم بن إسماعيل القرشي، عنه."
+    doc = {"person_id": "n1", "display_ar": "داود بن الحصين", "entries": [{"text_ar": text}],
+           "chain_to": [{"person_id": "n2", "name_ar": "حميد بن زياد", "stated": False}]}
+    rc.route_only_rows(doc, {"together": {"n2": rc.APART_MARK}})
+    assert [r["name_ar"] for r in doc["chain_to"]] == ["حميد بن زياد"]
+
+
+def test_candidates_a_merge_made_one_man_decide_the_step():
+    from restamp_chain_slugs import settle_merged_candidates
+    source = {"chain_links": [],
+              "chain_people": [{"p": "", "s": 5, "e": 9, "t": "x", "g": "", "o": "several",
+                                "c": [{"p": "n1", "g": "a"}, {"p": "n1", "g": "a"}]},
+                               {"p": "", "s": 20, "e": 25, "t": "y", "g": "", "o": "several",
+                                "c": [{"p": "n2"}, {"p": "n3"}]}]}
+    assert settle_merged_candidates(source, {"n1": "a"}) == 1
+    first, second = source["chain_people"]
+    assert first["p"] == "n1" and "c" not in first and source["chain_links"][0]["p"] == "n1"
+    assert second["p"] == "" and len(second["c"]) == 2

@@ -293,6 +293,11 @@ public class NarrationRepository {
 
     /** Bulk id lookup, preserving the order of {@code ids} and skipping any that are missing. */
     public List<Narration> getAll(List<String> ids) throws Exception {
+        return getAll(ids, false);
+    }
+
+    /** The same, with the resolved chain when the caller is going to show who stands where. */
+    public List<Narration> getAll(List<String> ids, boolean withChain) throws Exception {
         if (ids == null || ids.isEmpty()) {
             return List.of();
         }
@@ -300,7 +305,7 @@ public class NarrationRepository {
             MgetResponse<Map> response = provider.client().mget(m -> m
                     .index(ESClientProvider.INDEX)
                     .ids(ids)
-                    .sourceIncludes(SUMMARY_FIELDS), Map.class);
+                    .sourceIncludes(fields(withChain)), Map.class);
             Map<String, Narration> found = new LinkedHashMap<>();
             for (MultiGetResponseItem<Map> item : response.docs()) {
                 if (item.isFailure() || item.result() == null || !item.result().found()) {

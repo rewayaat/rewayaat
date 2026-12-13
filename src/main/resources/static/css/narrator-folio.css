@@ -1340,3 +1340,13 @@ html[lang="ar"] .narrator-page .folio-colophon p {
         padding-inline-end: 4.5rem;
     }
 }
+
+/* The two men of a teachers & students row, marked where the opened narration's chain names
+   them: the reader opened the row to see them side by side, so they should not have to hunt
+   for them in a line of names. */
+#narrator-view .chains__narration-text mark.chains__man {
+    background: color-mix(in srgb, var(--accent-gold, #c8a23d) 22%, transparent);
+    color: inherit;
+    border-radius: 3px;
+    padding: 0 0.12em;
+}

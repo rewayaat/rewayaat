@@ -106,6 +106,14 @@ GRADE_WORDS_AR = {"thiqa": "ثقة", "saduq": "صدوق", "hasan": "حسن", "qa
                   "mukhtalaf_fih": "مختلف فيه", "daif": "ضعيف", "very_weak": "ضعيف جدا",
                   "kadhdhab": "كذاب", "non_existent": "لا وجود له", "muhmal": "مهمل"}
 # the Imams, in order, as a page names them
+
+#: Imam ordinals a reading may skip between two of the Imams it names: al-Ṣādiq and al-Riḍā
+#: (one between) is a long life; al-Ṣādiq and al-Jawād (two) is a misreading.
+PROSE_IMAM_GAP = 2
+
+#: positions whose «quoting» list lost books that grade the man the other way, by how many
+RELAYS_DROPPED = Counter()
+
 IMAM_NAMES = ["the Prophet", "ʿAlī", "al-Ḥasan", "al-Ḥusayn", "al-Sajjād", "al-Bāqir",
               "al-Ṣādiq", "al-Kāẓim", "al-Riḍā", "al-Jawād", "al-Hādī", "al-ʿAskarī",
               "the Mahdī"]
@@ -2644,7 +2652,25 @@ def document(person, source, headless):
         held["positions"].append({"grade": verdict["grade"], "said": word,
                                   "said_ar": word_ar,
                                   "leaning": leaning, "pages": list(verdict["pages"] or []),
-                                  "relays": relays, "relays_ar": relays_ar})
+                                  "relays": relays, "relays_ar": relays_ar,
+                                  "relay_codes": quoted if book in LATE_BOOKS else []})
+    # A compiler names every earlier book he weighs, the ones he rejects too. al-Khoei's
+    # «ثقة» for Ḥamdān al-Qalānisī was printed «quoting Kitāb al-Ḍuʿafāʾ, Ikhtiyār, Rijāl
+    # al-Najāshī» beside al-Najāshī's «مضطرب» and the Ḍuʿafāʾ's «ضعيف»: two of the three
+    # say the opposite. A book shown here on the other side is not what he is quoting.
+    for held in stands.values():
+        for position in held["positions"]:
+            codes = position.pop("relay_codes", [])
+            if position["leaning"] not in ("for", "against"):
+                continue
+            opposed = {c for c in codes if stands.get(c) and all(
+                p["leaning"] in ("for", "against") and p["leaning"] != position["leaning"]
+                for p in stands[c]["positions"])}
+            if opposed:
+                RELAYS_DROPPED[len(opposed)] += 1
+                position["relays"] = [BOOK_TITLE.get(c, c) for c in codes if c not in opposed]
+                position["relays_ar"] = [BOOK_TITLE_AR[c] for c in codes
+                                         if c not in opposed and BOOK_TITLE_AR.get(c)]
     where_books_stand = []
     for book, *_rest in BOOKS:
         held = stands.get(book)
@@ -2671,6 +2697,7 @@ def document(person, source, headless):
     # says so instead of leaving a silence for a guess to fill. Prose answers only where no
     # book speaks at all, and never when it is hedged.
     from_books, from_prose, no_imam_books = set(), set(), []
+    books_naming = set()   # the books whose own words name his Imams
     for statement in values(person, "generations"):
         said = statement.get("value")
         if not said:
@@ -2678,12 +2705,22 @@ def document(person, source, headless):
         if ARABIC_RANGE.search(str(said)):
             if says_no_imam(said):
                 no_imam_books.append(statement.get("source_book"))
-            from_books |= imam_generations(said)
+            named_here = imam_generations(said)
+            from_books |= named_here
+            if named_here and statement.get("source_book"):
+                books_naming.add(statement["source_book"])
         elif not is_reasoned(said):
             from_prose |= imam_generations(said)
     if from_books:
         imams = set(from_books)
     elif no_imam_books:
+        imams = set()
+    elif from_prose and max([b - a for a, b in zip(sorted(from_prose), sorted(from_prose)[1:])],
+                            default=0) > PROSE_IMAM_GAP:
+        # A reading no book's words back that skips two Imams or more is a misreading, not
+        # a long life: the Tanqīḥ reading put Ḥamdān al-Qalānisī with al-Ṣādiq and al-Jawād,
+        # and Muḥammad b. Yaḥyā al-ʿAṭṭār heard him (al-Najāshī's route), so the page drew
+        # his life from 114 to 220. 24 pages; the page says nothing rather than that.
         imams = set()
     else:
         imams = set(from_prose)
@@ -2691,6 +2728,13 @@ def document(person, source, headless):
     # Who he was, in the terms the books use: the Imams he kept company with place a man in time
     # better than a date, and most men have no date at all. The city is the one the books name
     # most often; where two books name different cities both are listed under the facts below.
+    # Imams two or more apart are not one span of a life the page can state: they are a book
+    # filing the name under each (al-Ṭūsī lists Abū Mikhnaf under ʿAlī and under al-Ṣādiq),
+    # sometimes rightly, sometimes of two men. The page says who files him where.
+    far_apart = bool(from_books) and max(
+        [b - a for a, b in zip(sorted(imams), sorted(imams)[1:])], default=0) > PROSE_IMAM_GAP
+    filed_by = [BOOK_TITLE.get(b, b) for b, *_r in BOOKS if b in books_naming]
+    filed_by_ar = [BOOK_TITLE_AR[b] for b, *_r in BOOKS if b in books_naming and BOOK_TITLE_AR.get(b)]
     imams_named = [IMAM_NAMES[n] for n in sorted(imams) if n < len(IMAM_NAMES)]
     imams_named_ar = [IMAM_NAMES_AR[n] for n in sorted(imams) if n < len(IMAM_NAMES_AR)]
     spans = [YEARS[n] for n in sorted(imams) if n in (YEARS or {})]
@@ -3171,10 +3215,16 @@ def document(person, source, headless):
     # books leave him. It is assembled from the statements below it and says nothing they do
     # not — the books are named, so a reader can see whose judgment each clause carries.
     said = []
-    if imams_named:
+    filed = ""
+    if imams_named and far_apart and filed_by:
+        filed = (join_names(filed_by) + (" list " if len(filed_by) > 1 else " lists ") + "{who}"
+                 + " among the companions of " + " and of ".join(
+                     [", of ".join(imams_named[:-1]), imams_named[-1]] if len(imams_named) > 1
+                     else imams_named) + ". ")
+    elif imams_named:
         said.append(f"{display} kept company with " + join_names(imams_named))
     city_en = city_phrase(place_parts) if life["city"] else None
-    if imams_named and city_en:
+    if said and imams_named and city_en:
         said.append(f"and was {city_en}")
     elif city_en:
         said.append(f"{display} was {city_en}")
@@ -3193,14 +3243,20 @@ def document(person, source, headless):
     elif standing == "weakened":
         where = join_names(sorted(against_him)) + (" weaken" if len(against_him) > 1 else " weakens") + \
             " him."
-    blurb = ((" ".join(said) + ". ") if said else "") + where
+    # «him» once the sentence before has named him
+    filed = filed.replace("{who}", "him" if said else display)
+    blurb = ((" ".join(said) + ". ") if said else "") + filed + where
 
     said_ar = []
-    if imams_named_ar:
+    filed_ar = ""
+    if imams_named_ar and far_apart and filed_by_ar:
+        filed_ar = ("في " + join_names_ar(filed_by_ar) + ": "
+                    + "، و".join("من أصحاب " + n for n in imams_named_ar) + ". ")
+    elif imams_named_ar:
         said_ar.append((display_ar + " " if display_ar else "") + "من أصحاب "
                        + join_names_ar(imams_named_ar))
     city_said_ar = city_phrase(place_parts, arabic=True) if life["city_ar"] else None
-    if imams_named_ar and city_said_ar:
+    if said_ar and imams_named_ar and city_said_ar:
         said_ar.append("وكان " + city_said_ar)
     elif city_said_ar:
         said_ar.append((display_ar + " " if display_ar else "") + city_said_ar)
@@ -3216,7 +3272,7 @@ def document(person, source, headless):
         where_ar = "يوثّقه " + join_names_ar(for_him_ar) + "."
     elif standing == "weakened" and against_him_ar:
         where_ar = "يضعّفه " + join_names_ar(against_him_ar) + "."
-    blurb_ar = (("، ".join(said_ar) + ". ") if said_ar else "") + where_ar
+    blurb_ar = (("، ".join(said_ar) + ". ") if said_ar else "") + filed_ar + where_ar
 
     # Each entry's heading as the page prints it — «filed under …», the short list of his
     # names — is the name, not the citation it ran into. Done last, so every choice above
@@ -3784,6 +3840,8 @@ def main():
             lambda arabic: distinct_names.english(arabic, TRANSLITERATION))
     for label, n in counts.most_common():
         print(f"  {n:7d}  {label}")
+    print(f"  «quoting» lists that lost books grading him the other way: "
+          f"{sum(RELAYS_DROPPED.values())}")
     for label, n in REREAD.most_common():
         print(f"  {n:>7}  {label}")
     for label, n in HANDED_ON.most_common():
