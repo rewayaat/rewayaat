@@ -3217,7 +3217,7 @@ def document(person, source, headless):
     said = []
     filed = ""
     if imams_named and far_apart and filed_by:
-        filed = (join_names(filed_by) + (" list " if len(filed_by) > 1 else " lists ") + display
+        filed = (join_names(filed_by) + (" list " if len(filed_by) > 1 else " lists ") + "{who}"
                  + " among the companions of " + " and of ".join(
                      [", of ".join(imams_named[:-1]), imams_named[-1]] if len(imams_named) > 1
                      else imams_named) + ". ")
@@ -3243,6 +3243,8 @@ def document(person, source, headless):
     elif standing == "weakened":
         where = join_names(sorted(against_him)) + (" weaken" if len(against_him) > 1 else " weakens") + \
             " him."
+    # «him» once the sentence before has named him
+    filed = filed.replace("{who}", "him" if said else display)
     blurb = ((" ".join(said) + ". ") if said else "") + filed + where
 
     said_ar = []
