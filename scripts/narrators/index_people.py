@@ -106,6 +106,11 @@ GRADE_WORDS_AR = {"thiqa": "ثقة", "saduq": "صدوق", "hasan": "حسن", "qa
                   "mukhtalaf_fih": "مختلف فيه", "daif": "ضعيف", "very_weak": "ضعيف جدا",
                   "kadhdhab": "كذاب", "non_existent": "لا وجود له", "muhmal": "مهمل"}
 # the Imams, in order, as a page names them
+
+#: Imam ordinals a reading may skip between two of the Imams it names: al-Ṣādiq and al-Riḍā
+#: (one between) is a long life; al-Ṣādiq and al-Jawād (two) is a misreading.
+PROSE_IMAM_GAP = 2
+
 IMAM_NAMES = ["the Prophet", "ʿAlī", "al-Ḥasan", "al-Ḥusayn", "al-Sajjād", "al-Bāqir",
               "al-Ṣādiq", "al-Kāẓim", "al-Riḍā", "al-Jawād", "al-Hādī", "al-ʿAskarī",
               "the Mahdī"]
@@ -2684,6 +2689,13 @@ def document(person, source, headless):
     if from_books:
         imams = set(from_books)
     elif no_imam_books:
+        imams = set()
+    elif from_prose and max([b - a for a, b in zip(sorted(from_prose), sorted(from_prose)[1:])],
+                            default=0) > PROSE_IMAM_GAP:
+        # A reading no book's words back that skips two Imams or more is a misreading, not
+        # a long life: the Tanqīḥ reading put Ḥamdān al-Qalānisī with al-Ṣādiq and al-Jawād,
+        # and Muḥammad b. Yaḥyā al-ʿAṭṭār heard him (al-Najāshī's route), so the page drew
+        # his life from 114 to 220. 24 pages; the page says nothing rather than that.
         imams = set()
     else:
         imams = set(from_prose)
