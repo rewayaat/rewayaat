@@ -3250,8 +3250,8 @@ def document(person, source, headless):
     said_ar = []
     filed_ar = ""
     if imams_named_ar and far_apart and filed_by_ar:
-        filed_ar = ("ذكره " + join_names_ar(filed_by_ar) + " في "
-                    + " وفي ".join("أصحاب " + n for n in imams_named_ar) + ". ")
+        filed_ar = ("في " + join_names_ar(filed_by_ar) + ": "
+                    + "، و".join("من أصحاب " + n for n in imams_named_ar) + ". ")
     elif imams_named_ar:
         said_ar.append((display_ar + " " if display_ar else "") + "من أصحاب "
                        + join_names_ar(imams_named_ar))
