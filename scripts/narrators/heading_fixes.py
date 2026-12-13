@@ -77,7 +77,8 @@ def _fixed(text, fixes, tokens):
     if not text:
         return text
     for fix in fixes:
-        text = text.replace(fix["from"], fix["to"])
+        if fix.get("from"):
+            text = text.replace(fix["from"], fix["to"])
     return tidy(text, tokens)
 
 
