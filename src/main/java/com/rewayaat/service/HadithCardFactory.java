@@ -290,7 +290,9 @@ public class HadithCardFactory {
             Map<String, String> candidate = new LinkedHashMap<>();
             candidate.put("person", person);
             candidate.put("name", name.isBlank() ? person : name);
-            candidate.put("title", str(raw.get("h")));
+            // The epithet is stored in English only; the Arabic name already carries the
+            // nisba it is taken from, so the Arabic page shows the name alone.
+            candidate.put("title", locale.isArabic() ? "" : str(raw.get("h")));
             candidate.put("href", locale.prefix() + "/narrator/" + person
                     + (slug.isBlank() ? "" : "/" + slug));
             found.add(candidate);

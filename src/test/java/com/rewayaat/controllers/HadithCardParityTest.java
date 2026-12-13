@@ -123,7 +123,7 @@ class HadithCardParityTest {
      * a PDF is a page-level action on the hub pages, reached from the chapter toolbar
      * rather than from a narration's copy menu.
      */
-    private static final Set<String> SEARCH_ONLY_MENU_ITEMS = Set.of("Export PDF");
+    private static final Set<String> SEARCH_ONLY_MENU_ITEMS = Set.of("Export PDF", "chapter.exportPdf");
 
     @Test
     void serverCardCarriesEveryStructuralClassTheSearchCardDoes() throws IOException {

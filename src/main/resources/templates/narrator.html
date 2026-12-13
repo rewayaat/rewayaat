@@ -484,9 +484,10 @@
                        or !#strings.startsWith(entry.text_ar, entry.heading_ar))}"
                th:text="${entry.heading_ar}">الاسم كما يذكره الكتاب</p>
 
+            <!-- The note is the page's, not the book's, so it is in the page's language. -->
             <p class="narrator-entry__note" th:if="${entry.book_note != null}"
-               th:attr="lang=${isArabic} ? 'en' : null, dir=${isArabic} ? 'ltr' : null"
-               th:text="${entry.book_note}">A note about this book.</p>
+               th:with="noteKey='narrator.bookNote.' + ${#strings.substringBefore(entry.source_key, ':')}"
+               th:text="${#messages.msgOrNull(noteKey) ?: entry.book_note}">A note about this book.</p>
 
             <!-- Al-Kashshī's Ikhtiyār is not a biographical notice; it is every report he
                  could find about the man. Zurāra's runs to 38 printed pages, and al-Khoei's
@@ -676,7 +677,7 @@
         <dl class="narrator-facts__list">
             <th:block th:if="${!#lists.isEmpty(narrator.generations)}">
                 <dt th:text="#{narrator.facts.generation}">Generation</dt>
-                <dd th:each="fact : ${narrator.generations}">
+                <dd th:each="fact : ${narrator.generations}" th:if="${!isArabic or fact['value_ar'] != null}">
                     <span th:text="${isArabic and fact['value_ar'] != null
                                      ? fact['value_ar'] : fact.value}">a companion of al-Sadiq</span>
                     <span class="narrator-facts__source"
@@ -691,7 +692,7 @@
             </th:block>
             <th:block th:if="${!#lists.isEmpty(narrator.cities_or_tribes)}">
                 <dt th:text="#{narrator.facts.cityOrTribe}">City or tribe</dt>
-                <dd th:each="fact : ${narrator.cities_or_tribes}">
+                <dd th:each="fact : ${narrator.cities_or_tribes}" th:if="${!isArabic or fact['value_ar'] != null}">
                     <span th:text="${isArabic and fact['value_ar'] != null
                                      ? fact['value_ar'] : fact.value}">Kufa</span>
                     <span class="narrator-facts__source"
@@ -948,7 +949,7 @@
             </ul>
         </section>
         <div id="chains-strings" hidden
-             th:attr="data-loading=#{narrator.chains.loading},data-more=#{narrator.chains.more},data-failed=#{narrator.chains.failed},data-prefix=${arPrefix} ?: '',data-arabic=${isArabic}"></div>
+             th:attr="data-loading=#{narrator.chains.loading},data-more=#{narrator.chains.more},data-volume=#{narrator.narrations.volume('{0}')},data-failed=#{narrator.chains.failed},data-prefix=${arPrefix} ?: '',data-arabic=${isArabic}"></div>
     </div>
 
     <!-- The narrations that name him, in the same card the search results and chapter pages

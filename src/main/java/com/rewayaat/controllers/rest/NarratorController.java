@@ -1,6 +1,7 @@
 package com.rewayaat.controllers.rest;
 
 import com.rewayaat.mcp.NarrationRepository;
+import com.rewayaat.service.ArabicNames;
 import com.rewayaat.service.NarratorService;
 import com.rewayaat.service.UiMessages;
 import io.swagger.v3.oas.annotations.Operation;
@@ -119,14 +120,30 @@ public class NarratorController {
         List<String> slice = all.subList(from, Math.min(from + PAIR_PAGE, all.size()));
         List<Map<String, Object>> out = new ArrayList<>();
         try {
-            for (NarrationRepository.Narration n : narrations.getAll(slice)) {
+            for (NarrationRepository.Narration n : narrations.getAll(slice, true)) {
                 Map<String, Object> source = n.source();
                 Map<String, Object> item = new LinkedHashMap<>();
                 item.put("id", n.id());
                 item.put("book", source.get("book"));
+                // The Arabic page names the book in Arabic: «الكافي ٢», not «Al-Kafi-Volume-2».
+                item.put("book_ar", source.get("book") instanceof String book
+                        ? ArabicNames.book(book) : null);
                 item.put("number", source.get("number"));
-                item.put("arabic", clip(source.get("arabic")));
-                item.put("english", clip(source.get("english")));
+                item.put("volume", source.get("volume"));
+                // Where the two men stand in the Arabic chain, so the page can mark them; the
+                // text is cut after the later of them, at a word, never inside one.
+                List<int[]> marks = marks(source.get("chain_people"), id, other);
+                int reach = marks.stream().mapToInt(m -> m[1]).max().orElse(0);
+                String arabic = clip(source.get("arabic"), reach);
+                List<List<Integer>> shown = new ArrayList<>();
+                for (int[] m : marks) {
+                    if (m[1] <= arabic.length()) {
+                        shown.add(List.of(m[0], m[1]));
+                    }
+                }
+                item.put("arabic", arabic);
+                item.put("marks", shown);
+                item.put("english", clip(source.get("english"), 0));
                 out.add(item);
             }
         } catch (Exception e) {
@@ -141,9 +158,38 @@ public class NarratorController {
         return new ResponseEntity<>(payload, HttpStatus.OK);
     }
 
-    private static String clip(Object text) {
-        String value = text == null ? "" : String.valueOf(text).strip();
-        return value.length() <= SNIPPET ? value : value.substring(0, SNIPPET).strip() + "…";
+    /**
+     * The opening of a narration: at least {@code SNIPPET} characters, or past {@code reach}
+     * (the end of the later of the two men) by a little, and cut at a space, not mid-word.
+     * Not stripped first: the chain offsets count from the text's first character.
+     */
+    static String clip(Object text, int reach) {
+        String value = text == null ? "" : String.valueOf(text);
+        int want = Math.min(Math.max(SNIPPET, reach + 60), SNIPPET * 3);
+        if (value.length() <= want) {
+            return value;
+        }
+        int cut = value.lastIndexOf(' ', want);
+        if (cut <= Math.max(reach, want / 2)) {
+            cut = want;
+        }
+        return value.substring(0, cut) + " …";
+    }
+
+    /** The spans of the two men in a narration's resolved chain, in order. */
+    static List<int[]> marks(Object chain, String id, String other) {
+        List<int[]> out = new ArrayList<>();
+        if (!(chain instanceof List<?> spans)) {
+            return out;
+        }
+        for (Object span : spans) {
+            if (span instanceof Map<?, ?> m && (id.equals(m.get("p")) || other.equals(m.get("p")))
+                    && m.get("s") instanceof Number s && m.get("e") instanceof Number e) {
+                out.add(new int[] {s.intValue(), e.intValue()});
+            }
+        }
+        out.sort((a, b) -> Integer.compare(a[0], b[0]));
+        return out;
     }
 
     // Which of the Fourteen an id names, for the two client surfaces that would otherwise

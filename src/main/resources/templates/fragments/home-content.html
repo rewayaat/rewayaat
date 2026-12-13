@@ -16,7 +16,7 @@
                    th:with="academy=|<a href=&quot;https://academyofislam.com&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>${#messages.msg('home.academyName')}</a>|"
                    th:utext="#{home.presentedBy(${academy})}">Presented by the <a href="https://academyofislam.com" target="_blank" rel="noopener noreferrer">Academy for Learning Islam</a></p>
                 <div class="home-hero__brand">
-                    <img src="/img/mainlogo-transparent.webp" th:src="@{/img/mainlogo-transparent.webp}" class="home-hero__logo" width="780" height="780" alt="The Hadith Database logo" />
+                    <img src="/img/mainlogo-transparent.webp" th:src="@{/img/mainlogo-transparent.webp}" class="home-hero__logo" width="780" height="780" alt="The Hadith Database logo" th:alt="#{site.name}" />
                 </div>
                 <!-- Real prose on the home page, which previously carried none a crawler
                      could read. It is also the only place the phrase the site is trying
