@@ -73,6 +73,9 @@ public class NarratorPageController {
     @Autowired
     private MessageSource messages;
 
+    @Autowired
+    private LocaleDigits localeDigits;
+
     /**
      * The way in: a name, and the men the books head under it.
      *
@@ -194,6 +197,37 @@ public class NarratorPageController {
     private static final java.util.Set<String> NARRATOR_TABS =
             java.util.Set.of("overview", "names", "books", "chains", "narrations");
 
+    /**
+     * The last segment of a man's Teachers &amp; students page.
+     *
+     * <p>A path, not «?tab=chains». robots.txt disallows every narrator URL with a query
+     * (the 2026-11-12 outage), and the tab was the only page linking one narrator to the
+     * men he narrated from and to: 13,500 pages with no way between them a crawler could
+     * walk. One path per man is a bounded set, which the filters never were.
+     */
+    static final String TEACHERS_PATH = "/teachers-and-students";
+
+    /**
+     * Fewer men than this and the Teachers &amp; students page is a heading and a line or two:
+     * {@code noindex, follow}, and left out of the sitemap. One predicate, read by both.
+     */
+    static final int TEACHERS_PAGE_MIN_MEN = 5;
+
+    /** The men the Teachers &amp; students tab counts: the figure on the tab itself. */
+    static long menListed(Map<?, ?> narrator) {
+        return number(narrator.get("teacher_count")) + number(narrator.get("student_count"))
+                + number(narrator.get("chain_only_count"));
+    }
+
+    /** Whether a man's Teachers &amp; students page is one a search engine should hold. */
+    static boolean teachersPageIndexable(Map<?, ?> narrator) {
+        return !"imam".equals(narrator.get("kind")) && menListed(narrator) >= TEACHERS_PAGE_MIN_MEN;
+    }
+
+    private static long number(Object value) {
+        return value instanceof Number n ? n.longValue() : 0L;
+    }
+
     @GetMapping({"/narrator/{id}", "/narrator/{id}/{slug}"})
     public Object narratorPage(@PathVariable("id") String id,
                                @PathVariable(value = "slug", required = false) String slug,
@@ -204,6 +238,22 @@ public class NarratorPageController {
                                @RequestParam(value = "layout", required = false) String layout,
                                Model model, HttpServletRequest request,
                                HttpServletResponse response) throws IOException {
+        return render(id, slug, tab, tag, book, page, layout, false, model, request, response);
+    }
+
+    /** Whom he narrated from and who narrated from him, at a path of its own. */
+    @GetMapping("/narrator/{id}/{slug}" + TEACHERS_PATH)
+    public Object teachersPage(@PathVariable("id") String id,
+                               @PathVariable("slug") String slug,
+                               Model model, HttpServletRequest request,
+                               HttpServletResponse response) throws IOException {
+        return render(id, slug, "chains", null, null, 1, null, true, model, request, response);
+    }
+
+    private Object render(String id, String slug, String tab, String tag, String book, int page,
+                          String layout, boolean teachersPath, Model model,
+                          HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
         PageLocale locale = PageLocale.of(request);
         // A narrator page is one page per man, with a tab and the narrations' page number. The
         // book and topic filters made every combination a URL of its own that ran fresh queries,
@@ -244,7 +294,8 @@ public class NarratorPageController {
             if (roster != null) {
                 String rosterSlug = text(roster.get("slug"));
                 RedirectView moved = new RedirectView(locale.prefix() + "/narrator/" + movedTo
-                        + (rosterSlug.isEmpty() ? "" : "/" + rosterSlug));
+                        + (rosterSlug.isEmpty() ? "" : "/" + rosterSlug
+                           + (teachersPath ? TEACHERS_PATH : "")));
                 moved.setStatusCode(HttpStatus.MOVED_PERMANENTLY);
                 return moved;
             }
@@ -257,9 +308,17 @@ public class NarratorPageController {
             // It keeps the prefix: the forward that selects Arabic has already stripped it from
             // the URI, so a redirect built without it drops an Arabic reader onto English.
             RedirectView moved = new RedirectView(locale.prefix() + "/narrator/" + id + "/"
-                    + canonicalSlug + (query == null || query.isBlank() ? "" : "?" + query));
+                    + canonicalSlug + (teachersPath ? TEACHERS_PATH : "")
+                    + (query == null || query.isBlank() ? "" : "?" + query));
             moved.setStatusCode(HttpStatus.MOVED_PERMANENTLY);
             return moved;
+        }
+
+        // A man with no slug has no Teachers & students path; his stays in the query.
+        if (teachersPath && canonicalSlug.isEmpty()) {
+            RedirectView tabbed = new RedirectView(locale.prefix() + "/narrator/" + id + "?tab=chains");
+            tabbed.setStatusCode(HttpStatus.MOVED_PERMANENTLY);
+            return tabbed;
         }
 
         // The Arabic twin of every field whose value is words, moved into the field the
@@ -314,18 +373,31 @@ public class NarratorPageController {
         // The Arabic page leads with the Arabic name, which is the name the books print; the
         // English one leads with the transliteration, which is what an English reader can type.
         String heading = locale.isArabic() && !arabic.isEmpty() ? arabic : title;
-        model.addAttribute("seoTitle", msg(locale, "seo.narrator.title", heading));
-        model.addAttribute("seoDescription", summary(locale, heading, narrator));
-        locale.applyTo(model, path);
-        List<Map<String, String>> crumbs = List.of(
+        String description = description(locale, heading, narrator);
+        List<Map<String, String>> crumbs = new ArrayList<>(List.of(
                 Map.of("name", msg(locale, "crumb.home"), "url", locale.prefix() + "/"),
                 Map.of("name", msg(locale, "crumb.narrators"),
                         "url", locale.prefix() + "/narrators"),
-                Map.of("name", heading, "url", base));
+                Map.of("name", heading, "url", base)));
+        if (teachersPath) {
+            // A page of its own, so it is its own canonical, with its own Arabic twin.
+            model.addAttribute("seoTitle", msg(locale, "seo.narrator.teachers.title", heading));
+            model.addAttribute("seoDescription", msg(locale, "seo.narrator.teachers.description",
+                    heading, localeDigits.grouped(menListed(narrator))));
+            locale.applyTo(model, path + TEACHERS_PATH);
+            crumbs.add(Map.of("name", msg(locale, "narrator.tab.chains"),
+                    "url", base + TEACHERS_PATH));
+            model.addAttribute("robotsDirective",
+                    teachersPageIndexable(narrator) ? null : "noindex, follow");
+        } else {
+            model.addAttribute("seoTitle", pageTitle(locale, heading, narrator));
+            model.addAttribute("seoDescription", description);
+            locale.applyTo(model, path);
+        }
         model.addAttribute("breadcrumbs", crumbs);
         model.addAttribute("breadcrumbJsonLd", StructuredData.breadcrumbs(crumbs));
-        model.addAttribute("jsonLd", personJsonLd(narrator, heading, base,
-                summary(locale, heading, narrator)));
+        model.addAttribute("jsonLd", personJsonLd(narrator, heading, base, description,
+                !teachersPath));
 
         // The narrations that name him, as the same card the rest of the site renders. They
         // are found by his name, not by a resolved chain, so the section says so plainly.
@@ -389,7 +461,6 @@ public class NarratorPageController {
         model.addAttribute("alsoNamesConjectureAr", conjectureAr);
         model.addAttribute("alsoNamesAr", alsoAr);
         model.addAttribute("alsoNamesEn", alsoEn);
-        model.addAttribute("alsoNameTotal", alsoAr.size());
 
         // Two tabs, because the page had become a scroll: what the books say of him, and the
         // narrations he stands in. The tab is in the URL, so each is a page that can be sent to
@@ -407,8 +478,22 @@ public class NarratorPageController {
             renamed.setStatusCode(HttpStatus.MOVED_PERMANENTLY);
             return renamed;
         }
+        // The same for the two tabs that moved out of the query string: the notices onto the
+        // man's own page, and his teachers and students onto a path of their own.
+        if ("books".equals(tab)) {
+            RedirectView moved = new RedirectView(base + "#tarajim");
+            moved.setStatusCode(HttpStatus.MOVED_PERMANENTLY);
+            return moved;
+        }
+        // Only a man with a slug: the path hangs off it, and «/narrator/n1/teachers-and-students»
+        // would read as a slug. The few without one keep the tab in the query.
+        if ("chains".equals(tab) && !teachersPath && !canonicalSlug.isEmpty()) {
+            RedirectView moved = new RedirectView(base + TEACHERS_PATH);
+            moved.setStatusCode(HttpStatus.MOVED_PERMANENTLY);
+            return moved;
+        }
         String view = switch (tab == null ? "" : tab) {
-            case "books", "chains", "narrations" -> tab;
+            case "chains", "narrations" -> tab;
             default -> "overview";
         };
         // The card by default, and «?layout=index» for the compact list.
@@ -477,8 +562,9 @@ public class NarratorPageController {
                 + (book == null || book.isBlank() ? "" : "&book=" + encode(book));
         model.addAttribute("view", view);
         model.addAttribute("overviewUrl", base);
-        model.addAttribute("booksUrl", base + "?tab=books");
-        model.addAttribute("chainsUrl", base + "?tab=chains");
+        model.addAttribute("booksUrl", base + "#tarajim");
+        model.addAttribute("chainsUrl", canonicalSlug.isEmpty() ? base + "?tab=chains"
+                : base + TEACHERS_PATH);
         model.addAttribute("narrationsUrl", narrationsUrl);
         model.addAttribute("cardLayout", cardLayout);
         // From the cards the toggle offers the index, and from the index the cards.
@@ -681,7 +767,7 @@ public class NarratorPageController {
      * the form the book states it.
      */
     private String personJsonLd(Map<String, Object> narrator, String heading, String path,
-                                String fallbackDescription) {
+                                String description, boolean pageIsAboutHim) {
         Map<String, Object> ld = new LinkedHashMap<>();
         ld.put("@context", "https://schema.org");
         ld.put("@type", "Person");
@@ -702,26 +788,81 @@ public class NarratorPageController {
                     ? also.subList(0, MAX_ALTERNATE_NAMES) : also);
         }
 
-        // The blurb is what the entry actually says of him; the SEO sentence names the books
-        // and is the fallback for the men who have no blurb.
-        String blurb = text(narrator.get("blurb")).trim();
-        ld.put("description", blurb.isEmpty() ? fallbackDescription : blurb);
+        ld.put("description", description);
         ld.put("url", BASE_URL + path);
-        ld.put("mainEntityOfPage", BASE_URL + path);
+        // His Teachers & students page is about him but is not his page: the Person is the
+        // same, and only the page that is his says it is the main entity of it.
+        if (pageIsAboutHim) {
+            ld.put("mainEntityOfPage", BASE_URL + path);
+        }
         return StructuredData.write(ld);
     }
 
-    /** His other-language name, his kunyas, and the names the books head entries with. */
+    /**
+     * His other-language name, the English spellings an English reader types, his kunyas,
+     * and the names the books head entries with.
+     *
+     * <p>The English come from the index's own list of distinct names, one rendering each
+     * («Zurara», «Abd Rabbih»), not from {@code names_en}, which holds every spelling the
+     * sources printed and would spend the twelve on «Zurara b. A`yan» and «Zurara b. A’yan».
+     * They come before the Arabic headings so the cap does not cut them: the Arabic is on
+     * the page several times over and the English nowhere else a crawler reads as a name.
+     */
     private List<Object> alternateNames(Map<String, Object> narrator) {
         List<Object> names = new ArrayList<>();
         names.add(narrator.get("display_ar"));
         names.add(narrator.get("display_en"));
+        if (narrator.get("also_named") instanceof Map<?, ?> distinct
+                && distinct.get("names") instanceof List<?> rows) {
+            for (Object row : rows) {
+                if (row instanceof Map<?, ?> name && name.get("en") != null) {
+                    names.add(name.get("en"));
+                }
+            }
+        }
         for (String field : List.of("kunyahs_ar", "headings_ar")) {
             if (narrator.get(field) instanceof List<?> list) {
                 names.addAll(list);
             }
         }
         return names;
+    }
+
+    /**
+     * The title a search result shows: his name, and where the books leave him.
+     *
+     * <p>«Zurarah ibn A'yan — a narrator in the Shia Rijāl books» answered nothing a reader
+     * searches a narrator's name to find out. The question is nearly always «is he reliable»,
+     * so the title gives the page's own reading of the books - the {@code standing} the
+     * verdict table and the blurb already rest on, never a judgement made here. «rijal» is
+     * plain because that is how it is typed; the page keeps its macrons.
+     *
+     * <p>A man no book here has an entry on is known only from the chains, so he gets no
+     * «biography»; and the Imams are not graded by the rijāl books at all.
+     */
+    private String pageTitle(PageLocale locale, String heading, Map<String, Object> narrator) {
+        if ("imam".equals(narrator.get("kind"))) {
+            return msg(locale, "seo.narrator.title.imam", heading);
+        }
+        if ("no_entry".equals(narrator.get("standing_detail"))) {
+            return msg(locale, "seo.narrator.title.noEntry", heading);
+        }
+        String standing = text(narrator.get("standing"));
+        return switch (standing) {
+            case "trusted", "weakened", "disputed" ->
+                    msg(locale, "seo.narrator.title." + standing, heading);
+            default -> msg(locale, "seo.narrator.title", heading);
+        };
+    }
+
+    /**
+     * The meta description, and the Person's: the blurb, which is what the entries amount
+     * to - the Imams he took from, his city, his death, the books that grade him - and the
+     * sentence naming the books for the men who have none.
+     */
+    private String description(PageLocale locale, String heading, Map<String, Object> narrator) {
+        String blurb = text(narrator.get("blurb")).trim();
+        return blurb.isEmpty() ? summary(locale, heading, narrator) : blurb;
     }
 
     private String summary(PageLocale locale, String title, Map<String, Object> narrator) {

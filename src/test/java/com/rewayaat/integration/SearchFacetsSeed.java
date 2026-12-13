@@ -81,6 +81,12 @@ abstract class SearchFacetsSeed extends ElasticsearchTestSupport {
 
     /** A narrator document with every field the page and the name lookup read. */
     private void narrator(String id, String ar, String en, String slug, String movedTo) throws Exception {
+        narrator(id, ar, en, slug, movedTo, java.util.Map.of());
+    }
+
+    /** The same, with fields a test needs set otherwise laid over the defaults. */
+    protected void narrator(String id, String ar, String en, String slug, String movedTo,
+                            java.util.Map<String, Object> overrides) throws Exception {
         java.util.Map<String, Object> doc = new java.util.LinkedHashMap<>();
         doc.put("person_id", id);
         doc.put("display_ar", ar);
@@ -147,6 +153,7 @@ abstract class SearchFacetsSeed extends ElasticsearchTestSupport {
         if (movedTo != null) {
             doc.put("moved_to", movedTo);
         }
+        doc.putAll(overrides);
         String json = new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(doc);
         client.index(i -> i.index(NARRATORS).id(id).withJson(new StringReader(json)).refresh(Refresh.True));
     }
