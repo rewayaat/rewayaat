@@ -44,6 +44,7 @@ import isnad_neighbours  # noqa: E402
 import relations_check  # noqa: E402
 import madhhab  # noqa: E402
 import distinct_names  # noqa: E402
+import heading_fixes  # noqa: E402
 from narrator_schema import (imam_generations, is_reasoned, normalize_arabic,  # noqa: E402
                              normalize_english, says_no_imam)
 import transliterate  # noqa: E402
@@ -3838,6 +3839,10 @@ def main():
         doc["also_named"] = distinct_names.distinct(
             doc.get("names_ar") or [], doc.get("display_ar"), reviewed.get(doc.get("person_id")),
             lambda arabic: distinct_names.english(arabic, TRANSLITERATION))
+    # The digitisation's slips cleared from the headings, last, so nothing above keys on the
+    # corrected form (heading_fixes).
+    for label, n in heading_fixes.apply(documents, slugify).most_common():
+        counts[label] = n
     for label, n in counts.most_common():
         print(f"  {n:7d}  {label}")
     print(f"  «quoting» lists that lost books grading him the other way: "

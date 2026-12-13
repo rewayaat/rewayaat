@@ -1,0 +1,162 @@
+[
+ {
+  "person": "n000939",
+  "from": "أحمتد",
+  "to": "أحمد",
+  "why": "al-Khoei quotes al-Najāshī's entry: «محمد بن أحمد بن خاقان النهدي»"
+ },
+ {
+  "person": "n028242",
+  "from": "عبيد بمحمد",
+  "to": "عبيد بن محمد",
+  "why": "al-Ṭūsī: «عبيد بن محمد بن قيس الكوفي البجلي»"
+ },
+ {
+  "person": "n038005",
+  "from": "عيد الله",
+  "to": "عبد الله",
+  "why": "ʿAbd Allāh b. Ṭāwūs, son of Ṭāwūs al-Yamānī; «عيد» is a printing slip in al-Khoei's text",
+  "en": "Abd Allah ibn Tawus"
+ },
+ {
+  "person": "n005220",
+  "from": "الخضرمي",
+  "to": "الحضرمي",
+  "why": "Ardabīlī and al-Khoei: «الحضرمي الكوفي»"
+ },
+ {
+  "person": "n013760",
+  "from": "البكر ي",
+  "to": "البكري",
+  "why": "Ardabīlī: «مزيد بن المهلهل البكري الكوفي»",
+  "en": "Mazid ibn al-Muhalhil al-Bakri"
+ },
+ {
+  "person": "n003037",
+  "from": "الجلا ب",
+  "to": "الجلاب",
+  "why": "Ardabīlī: «محمد بن الحباب الجلاب كوفي»"
+ },
+ {
+  "person": "n000653",
+  "from": "الرزمي",
+  "to": "العرزمي",
+  "why": "al-Ṭūsī: «الفزاري العرزمي»; al-Fihrist: «عبد الرحمان بن محمد العرزمي»",
+  "en": "Abd al-Rahman ibn Muhammad ibn 'Ubayd Allah al-'Arzami al-Fazari"
+ },
+ {
+  "person": "n015627",
+  "from": "الدهلي",
+  "to": "الذهلي",
+  "why": "al-Khoei: «أبو محمد الذهلي»",
+  "en": "Abu Muhammad al-Dhuhli"
+ },
+ {
+  "person": "n002300",
+  "from": "الحنطلي",
+  "to": "الحنظلي",
+  "why": "Ardabīlī and al-Khoei: «الحنظلي التميمي»",
+  "en": "Tha'labah ibn Zahdam al-Hanzali al-Tamimi"
+ },
+ {
+  "person": "n000821",
+  "from": "جداعة",
+  "to": "جذاعة",
+  "why": "al-Ṭūsī: «عامر بن عبد الله بن جذاعة الأزدي»",
+  "en": "Amir ibn Abd Allah ibn Judha'ah al-Azdi"
+ },
+ {
+  "person": "n008656",
+  "from": "ابن الوارد",
+  "to": "ابن الورد",
+  "why": "al-Khoei: «شعبة بن الحجاج: ابن الورد أبو بسطام»"
+ },
+ {
+  "person": "n003170",
+  "from": "السامي",
+  "to": "الشامي",
+  "why": "Ardabīlī and al-Khoei: «محمد بن غياث الشامي»"
+ },
+ {
+  "person": "n031958",
+  "from": "سواد",
+  "to": "سوار",
+  "why": "Ardabīlī: «بشار بن سوار الأحمري»; al-Khoei: «بشار بن سوار (سواد)»",
+  "en": "Bashshar ibn Sawwar al-Ahmari"
+ },
+ {
+  "person": "n001912",
+  "from": "الحارثه",
+  "to": "الحارثة",
+  "why": "al-Khoei: «شريح بن سعد: ابن الحارثة»"
+ },
+ {
+  "person": "n028639",
+  "from": "بزيد",
+  "to": "بريد",
+  "why": "al-Qāsim, son of Burayd b. Muʿāwiya al-ʿIjlī",
+  "en": "al-Qasim ibn Burayd ibn Mu'awiyah al-'Ijli"
+ },
+ {
+  "person": "n027346",
+  "from": "عليهم اسلام",
+  "to": "عليهم السلام",
+  "why": "the formula; a dropped letter",
+  "en": "Ja'far ibn Muhammad ibn Ali ibn al-Husayn"
+ },
+ {
+  "person": "n009915",
+  "from": "الاعلي",
+  "to": "الأعلى",
+  "why": "ʿAbd al-Aʿlā"
+ },
+ {
+  "person": "n010572",
+  "from": "الاعلي",
+  "to": "الأعلى",
+  "why": "ʿAbd al-Aʿlā"
+ },
+ {
+  "person": "n002008",
+  "from": "العلاء، المدني",
+  "to": "العلاء المدني",
+  "why": "a comma before the nisba"
+ },
+ {
+  "person": "n002018",
+  "from": "تميم، القرشي",
+  "to": "تميم القرشي",
+  "why": "a comma before the nisba"
+ },
+ {
+  "person": "n002067",
+  "from": "أيوب، القمي",
+  "to": "أيوب القمي",
+  "why": "a comma before the nisba"
+ },
+ {
+  "person": "n002134",
+  "from": "المنذر، القمي",
+  "to": "المنذر القمي",
+  "why": "a comma before the nisba"
+ },
+ {
+  "person": "n002136",
+  "from": "الوليد، الصيرفي",
+  "to": "الوليد الصيرفي",
+  "why": "a comma before the nisba"
+ },
+ {
+  "person": "n011711",
+  "from": "[] كعب بن اسود المدني، كوفي.",
+  "to": "كعب بن أسود المدني، كوفي",
+  "why": "an empty bracket and a full stop carried into the heading"
+ },
+ {
+  "person": "n033586",
+  "from": " عندي فيه توقف",
+  "to": "",
+  "why": "al-ʿAllāma's remark «عندي فيه توقف» carried into the heading",
+  "en": "Abd Allah ibn Muhammad al-Dimashqi"
+ }
+]
