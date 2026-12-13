@@ -362,3 +362,10 @@ def test_a_name_in_his_list_keeps_the_row():
 def test_a_row_the_chains_confirm_is_not_read_against_the_entry():
     text = "ورواه حميد بن زياد، عن القاسم بن إسماعيل القرشي، عنه."
     assert _routed(text, "داود بن الحصين", "chain_to", "حميد بن زياد", narrations=3) == ["حميد بن زياد"]
+
+
+def test_sahabi_before_an_imam_is_his_companion_not_the_prophets():
+    from narrator_schema import imam_generations
+    assert imam_generations("صحابي الباقر (Companion of al-Baqir)") == {5}
+    assert imam_generations("صحابي") == {0}
+    assert imam_generations("صحابي، من أصحاب الحسين") == {0, 3}

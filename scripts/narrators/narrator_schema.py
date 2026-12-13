@@ -661,6 +661,9 @@ def _named(working, arabic):
     return found
 
 
+_SAHABI = re.compile(normalize_arabic_raw_fold("صحابي"))
+
+
 def imam_generations(raw):
     """The Imams a generation statement names, as ordinals; empty when it names none."""
     if not raw:
@@ -675,7 +678,21 @@ def imam_generations(raw):
     if _NO_IMAM.search(text):
         return frozenset()
     if arabic:
-        return frozenset(o for _s, o in _named(_AMBIGUOUS_KUNYA.sub(" ", text), True))
+        text = _AMBIGUOUS_KUNYA.sub(" ", text)
+        found = frozenset(o for _s, o in _named(text, True))
+        # «صحابي» alone is a Companion of the Prophet; «صحابي الباقر» is a companion of
+        # al-Bāqir, as the Tanqīḥ reading wrote it for four men, whose timelines then ran from
+        # the Prophet to their own Imam. Where the Prophet is found only by that word, directly
+        # before another Imam's name, he is not counted.
+        if 0 in found and len(found) > 1:
+            def of_an_imam(match):
+                # the next words, up to any punctuation
+                after = re.split(r"[،,؛;.()\[\]]", text[match.end():], maxsplit=1)[0]
+                named = {o for _s, o in _named(" ".join(after.split()[:3]), True)}
+                return " " if named and 0 not in named else match.group(0)
+            if 0 not in {o for _s, o in _named(_SAHABI.sub(of_an_imam, text), True)}:
+                found = found - {0}
+        return found
     result, role = set(), None
     for clause in _clauses(text):
         head = _ROLE_HEAD.match(clause)
