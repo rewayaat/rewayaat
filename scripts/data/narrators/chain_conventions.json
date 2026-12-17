@@ -903,7 +903,8 @@
    "applied": true,
    "display": "محمد بن محمد بن النعمان (الشيخ المفيد)",
    "by_hand": true,
-   "basis": "al-Ṭūsī names his teacher al-Mufīd so; the book is his commentary on al-Mufīd's al-Muqniʿa; al-Ṭūsī's practice in Tahdhīb, agreed by the user 2026-12-17"
+   "basis": "al-Ṭūsī names his teacher al-Mufīd so; the book is his commentary on al-Mufīd's al-Muqniʿa; al-Ṭūsī's practice in Tahdhīb, agreed by the user 2026-12-17",
+   "title": true
   },
   "Tahdhīb al-Aḥkām\tابي القاسم جعفر بن محمد": {
    "person_id": "n000339",
