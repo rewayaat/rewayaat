@@ -560,6 +560,9 @@ def prepare_batches_mode(args):
     batch_num = 0
     total_uncached = 0
     total_pre_cached = 0
+    # A pair is cached under one key whichever side it came from, so queue it once: when
+    # both narrations are new, each lists the other.
+    queued = set()
 
     for i in range(0, len(unprocessed), batch_size):
         batch = unprocessed[i:i + batch_size]
@@ -596,7 +599,8 @@ def prepare_batches_mode(args):
                             "match_type": cache[pair_key].get("match_type", ""),
                             "reason": cache[pair_key].get("reason", "")
                         })
-                else:
+                elif pair_key not in queued:
+                    queued.add(pair_key)
                     uncached.append({
                         "id": cand_id,
                         "arabic": cand.get("arabic", "")[:600],
