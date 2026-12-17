@@ -209,10 +209,15 @@ def main():
                         help="the people index the resolution was made against")
     parser.add_argument("--resolved", default=RESOLVED,
                         help="check a candidate run before it replaces the live file")
+    parser.add_argument("--chains", default=None,
+                        help="the exported chains the resolution was made from (a new book's own export)")
     args = parser.parse_args()
     if args.people:
         global PEOPLE
         PEOPLE = args.people
+    if args.chains:
+        global CHAINS
+        CHAINS = args.chains
 
     names, teachers, students, display, tabaqa, died = people()
     printed = chains()
