@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tahdhib translation review</title>
-<meta name="claude:search" content="A review of an English translation of Tahdhib al-Ahkam checked against the Arabic, narration by narration. Each finding shows the Arabic words, the published English, a proposed correction and the reason, filterable by volume, severity and error type with a text search. Set in crimson and gold like a bound hadith volume; an errata list or translation audit.">
+<meta name="claude:search" content="A review of English translations of Tahdhib al-Ahkam and Man La Yahduruh al-Faqih checked against the Arabic, narration by narration. Each finding shows the Arabic words, the published English, a proposed correction and the reason, filterable by volume, severity and error type with a text search. Set in crimson and gold like a bound hadith volume; an errata list or translation audit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Spectral:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -57,12 +57,16 @@ details .grid{background:var(--card);padding:14px;border-radius:6px}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
 button:disabled{opacity:.4;cursor:default}
 a{color:var(--crim2)}
+.books{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.books button{font:inherit;font-size:13px;padding:5px 12px;border:1px solid rgba(214,177,94,.55);background:transparent;color:inherit;border-radius:999px;cursor:pointer}
+.books button[aria-current="true"]{background:#d6b15e;color:#3a0610;border-color:#d6b15e;font-weight:600}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap top">
   <div>
-    <h1 id="headline">Checking the Bab Ul Qaim English of Tahdhīb al-Aḥkām against the Arabic</h1>
+    <nav class="books" id="books" aria-label="Book"></nav>
+    <h1 id="headline">Checking English translations against the Arabic</h1>
     <p id="lede">Loading the findings…</p>
     <div class="figs" id="figs"></div>
   </div>
@@ -70,7 +74,7 @@ a{color:var(--crim2)}
     <div class="key"><span><i class="c"></i>critical</span><span><i class="m"></i>major</span><span><i class="n"></i>minor</span></div></div>
 </div></header>
 <main class="band"><div class="wrap">
-  <p class="note">Each narration's English (Haydar Ali Shaykh, Bab Ul Qaim Publications, 1st edition 2025) was read against the Arabic by one Sonnet reviewer, on the scale of our October 2026 trial. <b>Critical</b>: changes a ruling or doctrine, reverses a statement, or gives words to the wrong speaker. <b>Major</b>: distorts meaning without changing the ruling, or adds, drops or swaps a narrator. <b>Minor</b>: loose wording. The corrections are proposals for the publisher. Under their licence, substantive changes are agreed with them, so nothing here has been applied to the site. Treat each finding as one reader's view and check it before sending. Every quoted span was checked to occur verbatim in the text.</p>
+  <p class="note">Each narration's English (<span id="tr"></span>) was read against the Arabic by one Sonnet reviewer, on the scale of our October 2026 trial. <b>Critical</b>: changes a ruling or doctrine, reverses a statement, or gives words to the wrong speaker. <b>Major</b>: distorts meaning without changing the ruling, or adds, drops or swaps a narrator. <b>Minor</b>: loose wording. <span id="bknote"></span> Treat each finding as one reader's view and check it before sending. Every quoted span was checked to occur verbatim in the text.</p>
   <div class="controls">
     <select id="fv" aria-label="Volume"><option value="">All volumes</option></select>
     <select id="fs" aria-label="Severity"><option value="">All severities</option><option>critical</option><option>major</option><option>minor</option></select>
@@ -86,32 +90,43 @@ a{color:var(--crim2)}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SEV={critical:0,major:1,minor:2};
-let D,rows=[],page=0;const PER=40;
+let D,B,F=[],rows=[],page=0;const PER=40;
 const state=(()=>{try{return JSON.parse(localStorage.getItem('tahdhib-review')||'{}')}catch(e){return{}}})();
 fetch('findings.json').then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$('lede').textContent='The findings file did not load.'});
 function init(){
-  const F=D.findings,cnt=s=>F.filter(f=>f.sev===s).length;
-  const c=cnt('critical'),m=cnt('major'),n=cnt('minor'),per=x=>(100*x/D.reviewed).toFixed(1);
-  const part=D.reviewed<D.total?`${D.reviewed.toLocaleString()} of ${D.total.toLocaleString()} narrations reviewed so far`:`All ${D.total.toLocaleString()} narrations of volumes 1–5 reviewed`;
-  $('headline').textContent=`${per(c)} critical and ${per(m)} major errors per 100 narrations in the Bab Ul Qaim Tahdhīb`;
-  $('lede').textContent=`${part}. ${c} critical, ${m} major and ${n} minor findings, each with the Arabic, the published English and a proposed correction.`;
-  $('figs').innerHTML=[[c,'critical'],[m,'major'],[n,'minor'],[new Set(F.map(f=>f.uid)).size,'narrations with a finding']].map(([v,l])=>`<div class="fig"><b>${v.toLocaleString()}</b><span>${l}</span></div>`).join('');
-  const vols=[...new Set(F.map(f=>f.v))].sort();
-  const reviewedBy={};for(const u of Object.keys(D.texts)){}
-  const per100=v=>{const fs=F.filter(f=>f.v===v),k=D.reviewedByVol?.[v]||D.reviewed;return['critical','major','minor'].map(s=>100*fs.filter(f=>f.sev===s).length/k)};
-  const maxT=Math.max(1,...vols.map(v=>per100(v).reduce((a,b)=>a+b,0)));
-  $('bars').innerHTML=vols.map(v=>{const [a,b,cc]=per100(v),t=a+b+cc;return`<div class="row"><span>Volume ${v}</span><div class="bar"><i class="c" style="width:${100*a/maxT}%"></i><i class="m" style="width:${100*b/maxT}%"></i><i class="n" style="width:${100*cc/maxT}%"></i></div><span>${t.toFixed(1)}</span></div>`}).join('');
-  $('fv').innerHTML+=vols.map(v=>`<option value="${v}">Volume ${v}</option>`).join('');
-  $('ft').innerHTML+=[...new Set(F.map(f=>f.type))].sort().map(t=>`<option>${esc(t)}</option>`).join('');
+  if(!D.books.some(b=>b.key===state.bk))state.bk=D.books[0].key;
+  $('books').innerHTML=D.books.map(b=>`<button data-k="${esc(b.key)}">${esc(b.name)}</button>`).join('');
+  for(const el of $('books').children)el.onclick=()=>{state.bk=el.dataset.k;$('fv').value='';page=0;save();book()};
   for(const id of['fv','fs','ft','q']){if(state[id]!=null)$(id).value=state[id];$(id).addEventListener('input',()=>{page=0;save();filter()})}
   $('prev').onclick=()=>{page--;render();scrollTo({top:$('count').offsetTop-20})};
   $('next').onclick=()=>{page++;render();scrollTo({top:$('count').offsetTop-20})};
+  book();
+}
+function book(){
+  B=D.books.find(b=>b.key===state.bk);F=D.findings.filter(f=>f.bk===B.key);
+  for(const el of $('books').children)el.setAttribute('aria-current',el.dataset.k===B.key?'true':'false');
+  $('tr').textContent=B.translation;$('bknote').textContent=B.note;
+  if(!B.reviewed){$('headline').textContent=`${B.name}: review not started`;$('lede').textContent=`0 of ${B.total.toLocaleString()} narrations reviewed so far.`;$('figs').innerHTML='';$('bars').innerHTML='';$('fv').innerHTML='<option value="">All volumes</option>';$('ft').innerHTML='<option value="">All types</option>';filter();return}
+  const cnt=s=>F.filter(f=>f.sev===s).length;
+  const c=cnt('critical'),m=cnt('major'),n=cnt('minor'),per=x=>(100*x/B.reviewed).toFixed(1);
+  const part=B.reviewed<B.total?`${B.reviewed.toLocaleString()} of ${B.total.toLocaleString()} narrations reviewed so far`:`All ${B.total.toLocaleString()} narrations reviewed`;
+  $('headline').textContent=`${per(c)} critical and ${per(m)} major errors per 100 narrations in ${B.short}`;
+  $('lede').textContent=`${part}. ${c} critical, ${m} major and ${n} minor findings, each with the Arabic, the published English and a proposed correction.`;
+  $('figs').innerHTML=[[c,'critical'],[m,'major'],[n,'minor'],[new Set(F.map(f=>f.uid)).size,'narrations with a finding']].map(([v,l])=>`<div class="fig"><b>${v.toLocaleString()}</b><span>${l}</span></div>`).join('');
+  const vols=[...new Set(F.map(f=>f.v))].sort();
+  const per100=v=>{const fs=F.filter(f=>f.v===v),k=B.byVol?.[v]||B.reviewed;return['critical','major','minor'].map(s=>100*fs.filter(f=>f.sev===s).length/k)};
+  const maxT=Math.max(1,...vols.map(v=>per100(v).reduce((a,b)=>a+b,0)));
+  $('bars').innerHTML=vols.map(v=>{const [a,b,cc]=per100(v),t=a+b+cc;return`<div class="row"><span>Volume ${v}</span><div class="bar"><i class="c" style="width:${100*a/maxT}%"></i><i class="m" style="width:${100*b/maxT}%"></i><i class="n" style="width:${100*cc/maxT}%"></i></div><span>${t.toFixed(1)}</span></div>`}).join('');
+  const fv=$('fv').value,ft=$('ft').value;
+  $('fv').innerHTML='<option value="">All volumes</option>'+vols.map(v=>`<option value="${v}">Volume ${v}</option>`).join('');
+  $('ft').innerHTML='<option value="">All types</option>'+[...new Set(F.map(f=>f.type))].sort().map(t=>`<option>${esc(t)}</option>`).join('');
+  $('fv').value=vols.some(v=>String(v)===fv)?fv:'';$('ft').value=[...$('ft').options].some(o=>o.value===ft)?ft:'';
   filter();
 }
-function save(){try{localStorage.setItem('tahdhib-review',JSON.stringify({fv:$('fv').value,fs:$('fs').value,ft:$('ft').value,q:$('q').value}))}catch(e){}}
+function save(){try{localStorage.setItem('tahdhib-review',JSON.stringify({bk:state.bk,fv:$('fv').value,fs:$('fs').value,ft:$('ft').value,q:$('q').value}))}catch(e){}}
 function filter(){
   const v=$('fv').value,s=$('fs').value,t=$('ft').value,q=$('q').value.trim().toLowerCase();
-  rows=D.findings.filter(f=>(!v||f.v==v)&&(!s||f.sev===s)&&(!t||f.type===t)&&(!q||[f.ar,f.en,f.fix,f.why,f.ch,`v${f.v} #${f.n}`,`${f.v}:${f.n}`].join(' ').toLowerCase().includes(q)))
+  rows=F.filter(f=>(!v||f.v==v)&&(!s||f.sev===s)&&(!t||f.type===t)&&(!q||[f.ar,f.en,f.fix,f.why,f.ch,`v${f.v} #${f.n}`,`${f.v}:${f.n}`].join(' ').toLowerCase().includes(q)))
     .sort((a,b)=>SEV[a.sev]-SEV[b.sev]||a.v-b.v||a.n-b.n);
   $('count').textContent=`${rows.length.toLocaleString()} findings`;render();
 }
