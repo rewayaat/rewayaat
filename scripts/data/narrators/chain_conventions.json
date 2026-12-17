@@ -896,6 +896,38 @@
    "by_hand": true,
    "display": "الخليل بن أحمد القاضي",
    "note": "In al-Khiṣāl «الخليل بن أحمد» is al-Qāḍī al-Sijzī, a shaykh of al-Ṣadūq (Khoei, Mu‘jam, entry on Khiṣāl #116). The resolver gave it to the grammarian of Ardabīlī (d. ~170), who could not have taught al-Ṣadūq. Reported by a reader 2026-10-29 on Al-Khiṣāl #105."
+  },
+  "Tahdhīb al-Aḥkām\tالشيخ ايده الله": {
+   "person_id": "n001092",
+   "voices": 1,
+   "applied": true,
+   "display": "محمد بن محمد بن النعمان (الشيخ المفيد)",
+   "by_hand": true,
+   "basis": "al-Ṭūsī names his teacher al-Mufīd so; the book is his commentary on al-Mufīd's al-Muqniʿa; al-Ṭūsī's practice in Tahdhīb, agreed by the user 2026-12-17"
+  },
+  "Tahdhīb al-Aḥkām\tابي القاسم جعفر بن محمد": {
+   "person_id": "n000339",
+   "voices": 1,
+   "applied": true,
+   "display": "جعفر بن محمد بن جعفر بن موسى بن قولويه",
+   "by_hand": true,
+   "basis": "Ibn Qūlawayh, between al-Mufīd and al-Kulaynī in al-Ṭūsī's chains; al-Ṭūsī's practice in Tahdhīb, agreed by the user 2026-12-17"
+  },
+  "Tahdhīb al-Aḥkām\tاخيه موسي بن جعفر": {
+   "person_id": "i07",
+   "voices": 1,
+   "applied": true,
+   "display": "موسى بن جعفر الكاظم",
+   "by_hand": true,
+   "basis": "ʿAlī b. Jaʿfar from his brother, the seventh Imam; al-Ṭūsī's practice in Tahdhīb, agreed by the user 2026-12-17"
+  },
+  "Tahdhīb al-Aḥkām\tاخيه موسي": {
+   "person_id": "i07",
+   "voices": 1,
+   "applied": true,
+   "display": "موسى بن جعفر الكاظم",
+   "by_hand": true,
+   "basis": "ʿAlī b. Jaʿfar from his brother, the seventh Imam; al-Ṭūsī's practice in Tahdhīb, agreed by the user 2026-12-17"
   }
  },
  "corrects": {
