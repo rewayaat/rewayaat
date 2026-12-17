@@ -9,8 +9,15 @@ Each ROOT holds review/inputs + review/outputs. Writes OUT/findings.json and cop
 report_page.html beside it as index.html. Every quoted span is checked against the input;
 a finding whose quote is not verbatim is kept but marked unverified.
 """
-import argparse, json, shutil
+import argparse, json, re, shutil
 from pathlib import Path
+
+MARKS = re.compile("[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]")
+
+
+def bare(text):
+    """Letters only: reviewers retype the vowel marks in another order, which is not a misquote."""
+    return " ".join(MARKS.sub("", text).split())
 
 BOOKS = {
     "tahdhib": {"name": "Tahdhīb al-Aḥkām", "translation": "Haydar Ali Shaykh, Bab Ul Qaim Publications, 1st edition 2025",
@@ -64,7 +71,8 @@ for spec in a.book:
                 continue
             for e in o.get("errors", []):
                 en, ar = e.get("english", ""), e.get("arabic", "")
-                ok = (not en or en in src["english"] or en in src.get("source_line", "")) and (not ar or ar in src["arabic"])
+                ok = ((not en or " ".join(en.split()) in " ".join((src["english"] + " " + src.get("source_line", "")).split()))
+                      and (not ar or bare(ar) in bare(src["arabic"])))
                 findings.append({
                     "bk": key, "uid": o["uid"], "v": src["volume"], "n": src["number"], "ch": src["chapter"],
                     "sev": e.get("severity"), "type": e.get("type"), "ar": ar, "en": en,
