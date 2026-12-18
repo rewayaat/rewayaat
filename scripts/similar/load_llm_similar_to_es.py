@@ -27,7 +27,7 @@ from elasticsearch import Elasticsearch, helpers
 
 # --- Config ---
 CACHE_FILE = os.environ.get("LLM_SIMILAR_CACHE", "tmp/pairs_cache.json")
-CHECKPOINT_FILE = "tmp/llm_similar_load_progress.json"
+CHECKPOINT_FILE = os.environ.get("LLM_SIMILAR_CHECKPOINT", "tmp/llm_similar_load_progress.json")
 ES_INDEX = os.environ.get("REWAYAAT_INDEX", "rewayaat_hadith")
 BATCH_SIZE = 500
 DRY_RUN_VALIDATE_SAMPLE = 100
