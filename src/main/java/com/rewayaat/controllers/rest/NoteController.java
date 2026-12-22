@@ -1,0 +1,150 @@
+package com.rewayaat.controllers.rest;
+
+import com.rewayaat.core.data.UserAccount;
+import com.rewayaat.service.AuthService;
+import com.rewayaat.service.NoteMarkdown;
+import com.rewayaat.service.UiMessages;
+import com.rewayaat.service.UserNoteService;
+import io.swagger.v3.oas.annotations.Hidden;
+import org.springframework.http.CacheControl;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CookieValue;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * A signed-in reader's private notes.
+ *
+ * <p>Every answer is {@code no-store}, and unlike the collections API there is no
+ * {@code @CrossOrigin} here: no other site has a reason to call this.
+ */
+@Hidden
+@RestController
+@RequestMapping(value = "/v1/notes", produces = MediaType.APPLICATION_JSON_VALUE)
+public class NoteController {
+
+    private final AuthService auth;
+    private final UserNoteService notes;
+    private final NoteMarkdown markdown;
+    private final UiMessages ui;
+
+    public NoteController(AuthService auth, UserNoteService notes, NoteMarkdown markdown, UiMessages ui) {
+        this.auth = auth;
+        this.notes = notes;
+        this.markdown = markdown;
+        this.ui = ui;
+    }
+
+    record LookupRequest(List<String> hadithIds) {
+    }
+
+    record SaveRequest(String hadithId, String body, String version) {
+    }
+
+    record PreviewRequest(String body) {
+    }
+
+    /** The reader's notes on the narrations of one page. A POST because a chapter can hold hundreds. */
+    @PostMapping("/lookup")
+    public ResponseEntity<Map<String, Object>> lookup(
+            @CookieValue(value = AuthService.AUTH_COOKIE, required = false) String session,
+            @RequestBody LookupRequest request) throws Exception {
+        UserAccount user = auth.authenticatedUser(session);
+        if (user == null) {
+            return unauthorized();
+        }
+        List<String> ids = request.hadithIds() == null ? List.of() : request.hadithIds();
+        return answer(HttpStatus.OK, Map.of("ok", true, "notes",
+                notes.find(user.getEmail(), ids).stream().map(this::view).toList()));
+    }
+
+    @PutMapping
+    public ResponseEntity<Map<String, Object>> save(
+            @CookieValue(value = AuthService.AUTH_COOKIE, required = false) String session,
+            @RequestBody SaveRequest request) throws Exception {
+        UserAccount user = auth.authenticatedUser(session);
+        if (user == null) {
+            return unauthorized();
+        }
+        if (request.hadithId() == null || request.hadithId().isBlank()
+                || request.body() == null || request.body().isBlank()) {
+            return refused(HttpStatus.BAD_REQUEST, "api.note.empty");
+        }
+        if (request.body().length() > UserNoteService.MAX_BODY_CHARS) {
+            return refused(HttpStatus.BAD_REQUEST, "api.note.tooLong");
+        }
+        try {
+            UserNoteService.Stored saved = notes.save(user.getEmail(), request.hadithId(),
+                    request.body(), request.version());
+            if (saved == null) {
+                return refused(HttpStatus.NOT_FOUND, "api.note.noHadith");
+            }
+            return answer(HttpStatus.OK, Map.of("ok", true, "note", view(saved)));
+        } catch (UserNoteService.ConflictException ex) {
+            Map<String, Object> payload = new LinkedHashMap<>();
+            payload.put("ok", false);
+            payload.put("message", ui.say("api.note.conflict"));
+            payload.put("current", ex.current() == null ? null : view(ex.current()));
+            return answer(HttpStatus.CONFLICT, payload);
+        }
+    }
+
+    @DeleteMapping
+    public ResponseEntity<Map<String, Object>> delete(
+            @CookieValue(value = AuthService.AUTH_COOKIE, required = false) String session,
+            @RequestParam("hadith_id") String hadithId) throws Exception {
+        UserAccount user = auth.authenticatedUser(session);
+        if (user == null) {
+            return unauthorized();
+        }
+        // Already gone is what the reader asked for, so it is not an error.
+        notes.delete(user.getEmail(), hadithId);
+        return answer(HttpStatus.OK, Map.of("ok", true));
+    }
+
+    @PostMapping("/preview")
+    public ResponseEntity<Map<String, Object>> preview(
+            @CookieValue(value = AuthService.AUTH_COOKIE, required = false) String session,
+            @RequestBody PreviewRequest request) throws Exception {
+        if (auth.authenticatedUser(session) == null) {
+            return unauthorized();
+        }
+        if (request.body() != null && request.body().length() > UserNoteService.MAX_BODY_CHARS) {
+            return refused(HttpStatus.BAD_REQUEST, "api.note.tooLong");
+        }
+        return answer(HttpStatus.OK, Map.of("ok", true, "html", markdown.toHtml(request.body())));
+    }
+
+    private Map<String, Object> view(UserNoteService.Stored stored) {
+        Map<String, Object> view = new LinkedHashMap<>();
+        view.put("hadithId", stored.note().hadithId());
+        view.put("body", stored.note().body());
+        view.put("html", markdown.toHtml(stored.note().body()));
+        view.put("version", stored.version());
+        view.put("updatedAt", stored.note().updatedAt());
+        return view;
+    }
+
+    private ResponseEntity<Map<String, Object>> unauthorized() {
+        return refused(HttpStatus.UNAUTHORIZED, "api.auth.required");
+    }
+
+    private ResponseEntity<Map<String, Object>> refused(HttpStatus status, String messageKey) {
+        return answer(status, Map.of("ok", false, "message", ui.say(messageKey)));
+    }
+
+    private static ResponseEntity<Map<String, Object>> answer(HttpStatus status, Map<String, Object> payload) {
+        return ResponseEntity.status(status).cacheControl(CacheControl.noStore()).body(payload);
+    }
+}

@@ -483,10 +483,6 @@ $(document).ready(function() {
     changeCardWidth();
     // configure raven
     Raven.config('https://b0e8263fd0ca4b88b2c51043a51df738@sentry.io/289790').install()
-    Raven.setDataCallback(function(data) {
-        data.extra.sessionURL = LogRocket.sessionURL;
-        return data;
-    });
     setupGlobalSearchSubmit();
     setupSearchHelpHint();
     initAuthUI();
@@ -1402,6 +1398,9 @@ function refreshAuthState() {
 
 function applyAuthState() {
     var isAuthed = !!authState.authenticated;
+    // my-notes.js is shared with the other card renderer and has no auth state of its own.
+    window.RWY_AUTH = { authenticated: isAuthed, email: (authState.user && authState.user.email) || '' };
+    document.dispatchEvent(new CustomEvent('rewayaat:auth'));
     // The phone menu's sign-in item reads this rather than authState, so it cannot
     // disagree with the chip at the other end of the row about who is signed in.
     document.body.classList.toggle('is-authed', isAuthed);

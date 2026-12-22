@@ -1025,7 +1025,7 @@
                                          above the similar/tafsir panels which are separate corpora. -->
                                     <div class="hadith-notes mt-3" v-if="notesFor(narration)">
                                         <div class="hadith-notes__head">
-                                            <span class="hadith-notes__label" th:text="#{sidecar.notes}">Notes</span>
+                                            <span class="hadith-notes__label" th:text="#{sidecar.notes}">Footnotes</span>
                                         </div>
                                         <div class="hadith-notes__body"
                                              v-bind:id="narrationDomId(narration) + '-notes'"
@@ -1043,6 +1043,9 @@
                                                aria-hidden="true"></i>
                                         </button>
                                     </div>
+                                    <!-- Filled by my-notes.js. Vue must see no children here, or it
+                                         would patch the editor away on the next render. -->
+                                    <div class="my-note" v-bind:data-my-note="narration._id || narration.id"></div>
                                     <div class="hadith-inline-context hadith-inline-context--similar"
                                          v-if="activeNarrationSidecarTab(narration) === 'similar' && activeSimilar(narration)">
                                         <div class="hadith-inline-context__meta-band hadith-inline-context__meta-band--compact">
@@ -1213,6 +1216,11 @@
                                                     aria-label="Save hadith" th:aria-label="#{card.save}" title="Save to collection" th:title="#{card.saveToCollection}">
                                                 <i class="fa fa-bookmark" aria-hidden="true"></i>
                                             </button>
+                                            <button class="icon-action icon-action--note" type="button" aria-pressed="false"
+                                                    v-bind:data-note-hadith="narration._id || narration.id"
+                                                    aria-label="My note" th:aria-label="#{note.mine}" title="My note" th:title="#{note.mine}">
+                                                <i class="fa fa-note-sticky" aria-hidden="true"></i>
+                                            </button>
                                             <button class="icon-action icon-action--edit" type="button"
                                                     v-if="canEditNarrations()"
                                                     v-on:click.stop.prevent="openNarrationEditor(narration)"
@@ -1345,8 +1353,8 @@
 <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
 <script crossorigin="anonymous" src="https://cdn.ravenjs.com/3.22.3/raven.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/noty/3.1.4/noty.min.js"></script>
-<script crossorigin="anonymous" src="https://cdn.lr-ingest.io/LogRocket.min.js"></script>
 <script src="/js/share-card-modal.js" th:src="@{/js/share-card-modal.js}"></script>
+<script src="/js/my-notes.js" th:src="@{/js/my-notes.js}" defer></script>
 <!-- Must precede the application scripts: they read window.I18N as they initialise. -->
 <th:block th:replace="~{fragments/i18n-js :: i18n}"></th:block>
 <script src="/js/vue-components.js" th:src="@{/js/vue-components.js}"></script>
@@ -1522,13 +1530,6 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-3HSRTQD7GM');
-</script>
-<script type="text/javascript">
-    if (location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-        // <![CDATA[
-        window.LogRocket && window.LogRocket.init('ctebns/rewyaat');
-        // ]]>
-    }
 </script>
 </body>
 </html>

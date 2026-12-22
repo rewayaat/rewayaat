@@ -1,0 +1,149 @@
+package com.rewayaat.integration;
+
+import co.elastic.clients.elasticsearch._types.Refresh;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.rewayaat.core.data.UserAccount;
+import com.rewayaat.service.AuthService;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.SpyBean;
+import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/** Private notes against a real index: whose they are, and what a stale save does. */
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+class PrivateNotesIntegrationTest extends ElasticsearchTestSupport {
+
+    private static final String NOTES = "rewayaat_user_notes";
+    private static final String HADITH = "Al-Kafi:1";
+
+    @Autowired
+    private TestRestTemplate rest;
+
+    @SpyBean
+    private AuthService auth;
+
+    @BeforeEach
+    void seed() throws Exception {
+        if (client.indices().exists(e -> e.index(NOTES)).value()) {
+            client.indices().delete(d -> d.index(NOTES));
+        }
+        client.index(i -> i.index(INDEX).id(HADITH).refresh(Refresh.True)
+                .document(Map.of("book", "Al-Kāfi", "number", "1", "english", "text")));
+        for (String name : List.of("ali", "zahra")) {
+            UserAccount user = new UserAccount();
+            user.setEmail(name + "@example.test");
+            Mockito.doReturn(user).when(auth).authenticatedUser(name);
+        }
+    }
+
+    @Test
+    void nobodySignedOutGetsAnything() {
+        assertEquals(401, call(null, HttpMethod.POST, "/lookup", Map.of("hadithIds", List.of(HADITH)))
+                .getStatusCode().value());
+        assertEquals(401, save(null, "x", "").getStatusCode().value());
+        assertEquals(401, call(null, HttpMethod.POST, "/preview", Map.of("body", "x")).getStatusCode().value());
+        assertEquals(401, call(null, HttpMethod.DELETE, "?hadith_id=" + HADITH, null).getStatusCode().value());
+    }
+
+    @Test
+    void aLookupBeforeAnyNoteExistsIsEmpty() {
+        assertEquals(0, lookup("ali").size());
+    }
+
+    @Test
+    void aNoteIsItsOwnersAlone() {
+        ResponseEntity<JsonNode> saved = save("ali", "**mine**", "");
+        assertEquals(200, saved.getStatusCode().value(), String.valueOf(saved.getBody()));
+        assertTrue(saved.getHeaders().getCacheControl().contains("no-store"));
+
+        assertEquals("**mine**", lookup("ali").get(0).get("body").asText());
+        assertTrue(lookup("ali").get(0).get("html").asText().contains("<strong>mine</strong>"));
+        assertEquals(0, lookup("zahra").size(), "another reader can see the note");
+
+        // The same narration, a different reader: a second note, not a conflict or an overwrite.
+        assertEquals(200, save("zahra", "hers", "").getStatusCode().value());
+        call("zahra", HttpMethod.DELETE, "?hadith_id=" + HADITH, null);
+        assertEquals("**mine**", lookup("ali").get(0).get("body").asText());
+    }
+
+    @Test
+    void aStaleSaveIsRefusedAndShownWhatIsThere() {
+        String first = save("ali", "one", "").getBody().at("/note/version").asText();
+        String second = save("ali", "two", first).getBody().at("/note/version").asText();
+
+        ResponseEntity<JsonNode> stale = save("ali", "three", first);
+        assertEquals(409, stale.getStatusCode().value());
+        assertEquals("two", stale.getBody().at("/current/body").asText());
+        assertEquals(409, save("ali", "three", "").getStatusCode().value(), "create over an existing note");
+        assertEquals("two", lookup("ali").get(0).get("body").asText());
+        assertEquals(200, save("ali", "three", second).getStatusCode().value());
+    }
+
+    @Test
+    void deletingLeavesNothingAndTwiceIsFine() {
+        save("ali", "one", "");
+        for (int i = 0; i < 2; i++) {
+            assertEquals(200, call("ali", HttpMethod.DELETE, "?hadith_id=" + HADITH, null)
+                    .getStatusCode().value());
+        }
+        assertEquals(0, lookup("ali").size());
+    }
+
+    @Test
+    void badNotesAreTurnedAway() {
+        assertEquals(400, save("ali", "  ", "").getStatusCode().value());
+        assertEquals(400, save("ali", "x".repeat(20_001), "").getStatusCode().value());
+        Map<String, Object> body = Map.of("hadithId", "No-Such:1", "body", "x");
+        assertEquals(404, call("ali", HttpMethod.PUT, "", body).getStatusCode().value());
+    }
+
+    @Test
+    void theNoteNeverReachesThePublicPage() {
+        save("ali", "a-very-private-phrase", "");
+        HttpHeaders headers = cookie("ali");
+        String html = rest.exchange("/hadith/" + HADITH, HttpMethod.GET,
+                new HttpEntity<>(headers), String.class).getBody();
+        assertTrue(html != null && html.contains("data-my-note=\"" + HADITH + "\""), "no mount on the page");
+        assertFalse(html.contains("a-very-private-phrase"));
+    }
+
+    private JsonNode lookup(String session) {
+        return call(session, HttpMethod.POST, "/lookup", Map.of("hadithIds", List.of(HADITH, "Al-Kafi:2")))
+                .getBody().get("notes");
+    }
+
+    private ResponseEntity<JsonNode> save(String session, String body, String version) {
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("hadithId", HADITH);
+        payload.put("body", body);
+        payload.put("version", version);
+        return call(session, HttpMethod.PUT, "", payload);
+    }
+
+    private ResponseEntity<JsonNode> call(String session, HttpMethod method, String path, Object body) {
+        return rest.exchange("/v1/notes" + path, method, new HttpEntity<>(body, cookie(session)), JsonNode.class);
+    }
+
+    private static HttpHeaders cookie(String session) {
+        HttpHeaders headers = new HttpHeaders();
+        if (session != null) {
+            headers.add(HttpHeaders.COOKIE, AuthService.AUTH_COOKIE + "=" + session);
+        }
+        return headers;
+    }
+}

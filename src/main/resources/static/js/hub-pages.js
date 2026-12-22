@@ -81,6 +81,9 @@ function localeHref(path) {
 
     function applyAuthState() {
         var authed = !!authState.authenticated;
+        // my-notes.js is shared with the other card renderer and has no auth state of its own.
+        window.RWY_AUTH = { authenticated: authed, email: (authState.user && authState.user.email) || '' };
+        document.dispatchEvent(new CustomEvent('rewayaat:auth'));
         var signIn = el('authSignInBtn');
         var shell = el('authProfileShell');
         var name = el('authProfileName');

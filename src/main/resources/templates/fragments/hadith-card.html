@@ -234,13 +234,17 @@
 
                 <div class="hadith-notes mt-3" th:if="${!#strings.isEmpty(narration.notes)}">
                     <div class="hadith-notes__head">
-                        <span class="hadith-notes__label" th:text="#{sidecar.notes}">Notes</span>
+                        <span class="hadith-notes__label" th:text="#{sidecar.notes}">Footnotes</span>
                     </div>
                     <!-- th:utext only. It carried a th:text as well, and two text attributes on one
                          element is what truncated a response mid-render earlier in this project;
                          it was harmless only because no narration had a note to print. -->
                     <div class="hadith-notes__body" th:utext="${narration.notes}">Notes</div>
                 </div>
+
+                <!-- The signed-in reader's own note. Always empty here: my-notes.js fills it in
+                     the browser, so nobody's private text is ever in a page the server sends. -->
+                <div class="my-note" th:attr="data-my-note=${narration.id}"></div>
 
                 <div class="hadith-card__footer">
                     <div class="topic-tag-pills hadith-card__tags"
@@ -286,6 +290,12 @@
                                 th:attr="data-save-hadith=${narration.id}, data-save-label=${narration.label}"
                                 aria-label="Save hadith" th:aria-label="#{card.save}" title="Save to collection" th:title="#{card.saveToCollection}">
                             <i class="fa fa-bookmark" aria-hidden="true"></i>
+                        </button>
+
+                        <button class="icon-action icon-action--note" type="button" aria-pressed="false"
+                                th:attr="data-note-hadith=${narration.id}"
+                                aria-label="My note" th:aria-label="#{note.mine}" title="My note" th:title="#{note.mine}">
+                            <i class="fa fa-note-sticky" aria-hidden="true"></i>
                         </button>
 
                         <!-- No href here on purpose. robots.txt disallows /edit, so a

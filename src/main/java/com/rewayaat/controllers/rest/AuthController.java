@@ -89,6 +89,7 @@ public class AuthController {
         ResponseCookie cookie = ResponseCookie.from(AuthService.AUTH_COOKIE, rawToken)
                 .path("/")
                 .httpOnly(true)
+                .secure(authService.secureCookies())
                 .sameSite("Lax")
                 .maxAge(Duration.ofSeconds(authService.sessionTtlSeconds()))
                 .build();
@@ -107,6 +108,7 @@ public class AuthController {
         ResponseCookie cookie = ResponseCookie.from(AuthService.AUTH_COOKIE, "")
                 .path("/")
                 .httpOnly(true)
+                .secure(authService.secureCookies())
                 .sameSite("Lax")
                 .maxAge(Duration.ZERO)
                 .build();

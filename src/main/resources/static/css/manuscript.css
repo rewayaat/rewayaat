@@ -8064,7 +8064,9 @@ body.is-resizing-sidecar * {
     .hadith-content.sidecar-active--similar .hadith-reading-scroll,
     .hadith-content.sidecar-active--quran .hadith-reading-scroll,
     .hadith-content.sidecar-active--similar .hadith-notes,
-    .hadith-content.sidecar-active--quran .hadith-notes {
+    .hadith-content.sidecar-active--quran .hadith-notes,
+    .hadith-content.sidecar-active--similar .my-note,
+    .hadith-content.sidecar-active--quran .my-note {
         display: none;
     }
     .hadith-content.sidecar-active--similar .hadith-card__ornament,
@@ -19298,3 +19300,95 @@ body.search-sheet-open {
 /* The hero's standing line links to the Tarajim tab where its grades are listed (2026-12-12). */
 .hub-hero__standing a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .hub-hero__standing a:hover { opacity: 0.85; }
+
+/* ── My note: the reader's own, under the footnotes ─────────────────────── */
+/* Gold where the footnotes are teal: theirs, not the book's. */
+.my-note:empty { display: none; }
+.my-note {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem 0.85rem;
+    background: var(--gold-bg);
+    border: 1px solid rgba(200, 162, 61, 0.35);
+    border-inline-start: 3px solid var(--gold);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+.my-note__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+}
+.my-note__label {
+    font-size: 0.64rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #7a5f1a;
+}
+html[lang="ar"] .my-note__label { letter-spacing: 0; font-size: 0.8rem; }
+.my-note__private { font-size: 0.72rem; color: #6b7280; }
+.my-note__spacer { flex: 1 1 auto; }
+.my-note__body { overflow-wrap: anywhere; }
+.my-note__body > :last-child, .my-note__preview > :last-child { margin-bottom: 0; }
+.my-note :is(h1, h2, h3, h4, h5, h6) { font-size: 1.02rem; font-weight: 700; margin: 0.6rem 0 0.3rem; color: var(--text); }
+.my-note blockquote {
+    margin: 0 0 0.75rem;
+    padding-inline-start: 0.8rem;
+    border-inline-start: 2px solid rgba(200, 162, 61, 0.6);
+}
+.my-note__tabs { display: inline-flex; gap: 0.25rem; }
+.my-note__btn {
+    padding: 0.28rem 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.my-note__btn:hover { border-color: var(--primary); color: var(--primary); }
+.my-note__btn[aria-pressed="true"], .my-note__btn--primary, .my-note__btn--primary:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+.my-note__btn--danger { color: var(--danger); }
+.my-note__btn:disabled { opacity: 0.55; cursor: default; }
+.my-note__btn:focus-visible, .my-note__tool:focus-visible, .my-note__input:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 1px;
+}
+.my-note__tools { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 0.4rem; }
+.my-note__tool {
+    width: 34px;
+    height: 34px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+.my-note__tool:hover { background: var(--surface); border-color: var(--border-strong); }
+.my-note__input, .my-note__preview {
+    width: 100%;
+    min-height: 9rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+}
+/* 16px, or iOS zooms the page when the box is focused. */
+.my-note__input { display: block; resize: vertical; font-family: var(--font-ui); font-size: 16px; line-height: 1.6; }
+.my-note__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.55rem; }
+.my-note__status { flex: 1 1 10rem; font-size: 0.78rem; }
+.my-note__status.is-error { color: var(--danger); }
+.icon-action--note:hover, .icon-action--note.has-note { border-color: var(--gold); color: var(--gold-dark); }
+.icon-action--note.has-note { background: var(--gold-bg); }
+@media print { .my-note { display: none !important; } }
