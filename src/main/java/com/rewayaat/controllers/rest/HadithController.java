@@ -355,6 +355,20 @@ public class HadithController {
     }
 
     @CrossOrigin(origins = { "*" }, allowCredentials = "false")
+    @Operation(summary = "Where the text of each narration quotes, cites or names the Qur'an, with the verses and surahs it points at.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Returns quote places per narration id."),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
+    @RequestMapping(value = "/verse_quotes", method = RequestMethod.GET, produces = "application/json")
+    @ResponseBody
+    public Map<String, Object> verseQuotes(
+            @Parameter(name = "ids", description = "Comma-separated narration ids, at most 100.", required = true)
+            @RequestParam(value = "ids") String ids) {
+        return quranicInsightsService.verseQuotes(java.util.Arrays.asList(ids.split(",")));
+    }
+
+    @CrossOrigin(origins = { "*" }, allowCredentials = "false")
     @Operation(summary = "Finds which result page contains a target narration id for a given query and sort.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Returns page information for the target narration."),

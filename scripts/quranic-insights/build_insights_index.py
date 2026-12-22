@@ -129,6 +129,25 @@ def resolve_overlaps(spans, h, stats):
     return sorted(kept, key=lambda x: (x["field"], x["start"]))
 
 
+def with_occurrence(quotes, h):
+    """Which appearance of its text each quote is, and how many there are. The page draws the
+    field differently from the stored string (the chain apart, markup around words), so it
+    finds a quote by its text, not by offset; these say which of several to take."""
+    for q in quotes:
+        text, field = q.get("text") or "", h.get(q.get("field")) or ""
+        n, i, total = 0, -1, 0
+        while text:
+            i = field.find(text, i + 1)
+            if i < 0:
+                break
+            total += 1
+            if i < q["start"]:
+                n += 1
+        q["occurrence"] = n + 1
+        q["occurrences"] = max(total, 1)
+    return quotes
+
+
 def expand_target(target):
     if target.startswith("surah:"):
         return []
@@ -346,7 +365,7 @@ def main():
                 "hadith_chapter": re.sub(r"<[^>]+>", "", h.get("chapter") or ""),
                 "candidate_count": len(candidates),
                 "top_verse_keys": kept_keys,
-                "quotes": spans,
+                "quotes": with_occurrence(spans, h),
                 "candidates": candidates,
                 "generated_at": args.generated_at,
                 "version": "v3" if sp else "v2",
