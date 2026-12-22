@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Turn the extracted Bab Ul Qaim Tahdhib records into hadith-index documents.
+"""
+(notes: superseded by babulqaim_tahdhib_notes.py, which writes notes and notes_ar as HTML.)
+Turn the extracted Bab Ul Qaim Tahdhib records into hadith-index documents.
 
     python3 babulqaim_tahdhib_build_docs.py --root /mnt/share/rewayaat-backup/bab-ul-qaim/tahdhib --date 2026-12-17
 
