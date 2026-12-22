@@ -8,7 +8,7 @@ function t(key, fallback) {
 /** The current language's URL for an internal path. See rewayaat.js. */
 /** The sign-in page, in the language of the page sending the reader there. */
 function signInUrl() {
-    return localeHref('/signin.html') + '?returnTo='
+    return localeHref('/signin.html') + '?return='
         + encodeURIComponent(window.location.pathname);
 }
 
