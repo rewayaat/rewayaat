@@ -107,7 +107,9 @@
     /** Server-rendered and sanitised HTML; each block takes the direction of its own text. */
     function setHtml(node, html) {
         node.innerHTML = html;
-        node.querySelectorAll('p, h1, h2, h3, h4, h5, h6, ul, ol, li, blockquote').forEach(function (block) {
+        // Outermost blocks only: dir=auto ignores text inside a child that has its own dir,
+        // so marking the paragraph in a quote left the quote itself, and its rule, LTR.
+        Array.prototype.forEach.call(node.children, function (block) {
             block.setAttribute('dir', 'auto');
         });
     }
