@@ -19,6 +19,8 @@ import json
 import re
 from pathlib import Path
 
+from babulqaim_tahdhib_clean_english import clean
+
 BOOK, BOOK_AR = "Tahdhīb al-Aḥkām", "تهذيب الأحكام"
 SOURCE, SOURCE_AR = "Shaykh Muḥammad b. al-Ḥasan al-Ṭūsī", "الشيخ محمد بن الحسن الطوسي"
 PUBLISHER = "Bab Ul Qaim Publications"
@@ -68,7 +70,7 @@ def main() -> int:
                     "chapter": t["chapter"],
                     "section": str(t.get("chapterInCategoryId") or ""),
                     "arabic": t["arabicText"],
-                    "english": fmt(r["english"]),
+                    "english": fmt(clean(r["english"])[0]),
                     "notes": "\n\n".join(notes) or None,
                     "gradings": [{"grader": g, "grading": t[k]} for k, g in GRADERS.items() if t.get(k)],
                     "related": [{"title": "Thaqalayn Source", "url": t["URL"]}] if t.get("URL") else [],
