@@ -199,6 +199,9 @@
                     <span class="hadith-card__ornament-line"></span>
                 </div>
 
+                <p class="hadith-kind-note" th:if="${narration['notANarration'] == true}"
+                   th:utext="#{card.mashyakha}">Not a narration: an entry of al-Ṣadūq's mashyakha.</p>
+
                 <div class="hadith-reading-scroll">
                     <div class="row g-4 hadith-reading-row">
                         <!-- The Arabic site is read by people who read Arabic; showing the

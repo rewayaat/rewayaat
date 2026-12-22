@@ -1,6 +1,7 @@
 package com.rewayaat.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.rewayaat.core.CorpusKinds;
 import com.rewayaat.core.ChainLinks;
 import com.rewayaat.core.HadithDisplaySegmenter;
 import com.rewayaat.core.ImamInBody;
@@ -98,6 +99,8 @@ public class HadithCardFactory {
                 chainLinks, locale.prefix()));
         row.put("arabic", firstNonBlank(str(segmented.get("arabicContent")), str(source.get("arabic"))));
         row.put("notes", notesFor(source, locale));
+        // An entry of al-Ṣadūq's mashyakha: part of the book, not a narration.
+        row.put("notANarration", CorpusKinds.MASHYAKHA.equals(source.get(CorpusKinds.FIELD)));
         row.put("metadata", metadataRows(source, number, locale));
         row.put("tags", topicTags(source, tagBase, locale));
         row.put("tagSlugs", tagSlugs(source));

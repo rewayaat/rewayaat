@@ -338,6 +338,9 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
                         LOGGER.debug("Applying {} field scopes", fieldScopes.size());
                         applyFieldScopes(b, fieldScopes);
                     }
+                    if (!pinsAPlace(fieldScopes)) {
+                        b.mustNot(CorpusKinds.notANarration());
+                    }
                     for (String topicTag : topicTags) {
                         List<String> expanded = expandSelectedTag(topicTag);
                         if (expanded.size() == 1) {
@@ -552,6 +555,9 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
                     }
                     if (!fieldScopes.isEmpty()) {
                         applyFieldScopes(b, fieldScopes);
+                    }
+                    if (!pinsAPlace(fieldScopes)) {
+                        b.mustNot(CorpusKinds.notANarration());
                     }
                     // Note: No topic tag filters here - we want the base count
                     return b;
@@ -931,6 +937,15 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
             }
         }
         return String.join(" ", cleaned).trim();
+    }
+
+    /**
+     * A search pinned to a place in a book (a chapter, volume or number) shows whatever is there,
+     * mashyakha entries included; any other search is for narrations and leaves them out.
+     */
+    private static boolean pinsAPlace(List<FieldScope> fieldScopes) {
+        return fieldScopes.stream().anyMatch(scope -> scope.field.equals("chapter") || scope.field.equals("volume")
+                || scope.field.equals("number") || scope.field.equals("part") || scope.field.equals("section"));
     }
 
     private void applyFieldScopes(co.elastic.clients.elasticsearch._types.query_dsl.BoolQuery.Builder boolBuilder,

@@ -2415,6 +2415,19 @@ main.container::before {
     font-variant-ligatures: common-ligatures contextual;
 }
 
+/* A document that is part of the book but not a narration (an entry of al-Ṣadūq's
+   mashyakha): said once, above the text, in the notes' teal so it reads as apparatus. */
+.hadith-kind-note {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin: 0 0 0.9rem;
+    padding: 0.6rem 0.9rem;
+    background: #effaf8;
+    border-inline-start: 3px solid #0d9488;
+    border-radius: var(--radius-sm);
+}
+
 /* Scholarly apparatus: a cool teal panel with a cyan-green rule, so notes
    read as marginalia rather than as a continuation of the narration itself.
    The card grows to fit them, so nothing here competes for the text's height. */
