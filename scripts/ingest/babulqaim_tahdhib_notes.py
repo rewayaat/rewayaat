@@ -21,6 +21,19 @@ from tahdhib_refs import arabic, is_tahdhib  # noqa: E402
 from babulqaim_tahdhib_build_docs import fmt  # noqa: E402
 
 BOOK_ID = "Tahdhib-al-Ahkam-Volume-{v}-Tusi:{n}"
+# The translator's footnotes (five, in volume 1) were printed at the page foot and came out of
+# the PDF as the narration's last line, with their marker glued to a word ("al-qar1").
+FOOTNOTE = re.compile(r"\n(\d{1,2})\s+([A-Z‘“\"'].*)$", re.S)
+
+
+def split_footnote(english):
+    """(english without the footnote or its marker, the footnote) - or (english, None)."""
+    m = FOOTNOTE.search(english or "")
+    if not m:
+        return english, None
+    body = english[:m.start()]
+    body = re.sub(r"(?<=[^\s\d])" + m.group(1) + r"\b", "", body, count=1)
+    return body, m.group(2).strip()
 
 
 def para(text):
@@ -43,6 +56,9 @@ def verified_arabic(root):
 
 def notes_for(r, remark_ar):
     en, ar = [], []
+    _, footnote = split_footnote(r.get("english"))
+    if footnote:
+        en.append(f"<p><strong>Translator's note:</strong> {para(fmt(footnote))}</p>")
     if r.get("tusi_preface_en"):
         en.append(f"<p><strong>Al-Shaykh al-Ṭūsī</strong>, before this narration: {para(fmt(r['tusi_preface_en']))}</p>")
         if remark_ar:
@@ -76,6 +92,10 @@ def main():
         stats["remark_en"] += bool(r.get("tusi_preface_en"))
         stats["remark_ar"] += bool(notes_ar and "الشيخ الطوسي" in notes_ar)
         doc = {"notes": notes, "notes_ar": notes_ar}
+        body, footnote = split_footnote(r.get("english"))
+        if footnote:
+            doc["english"] = fmt(body)
+            stats["footnotes"] = stats.get("footnotes", 0) + 1
         lines.append((BOOK_ID.format(v=r["volume"], n=r["number"]), doc))
     print(stats)
     if a.dry_run:
