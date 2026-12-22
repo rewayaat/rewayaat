@@ -70,7 +70,8 @@ NEVER = {"احدهما"}
 HOLD = {"جعفر بن عثمان"}
 #: A step that opens on a kinsman («أبيه محمد بن الحسن») names the man before it's relative; the
 #: name after it only confirms which — it is never read as a bare name.
-RELATIVE_LED = re.compile(r"^(ابيه|ابي|عمه|عمي|اخيه|اخي|جده|جدي|خاله|خالي|ابنه|ابني)\s")
+#: Third person only: «أبي …» is far more often a kunya («أبي عبد الله», «أبي بصير») than "my father".
+RELATIVE_LED = re.compile(r"^(ابيه|عمه|اخيه|جده|خاله|ابنه)\s")
 COMPILER_DIED = {"n001052": 329, "n001075": 381, "n000339": 368, "n001093": 460, "n067140": 250}
 
 
