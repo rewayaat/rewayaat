@@ -61,6 +61,39 @@ public class BookCatalog {
     private static final Duration CHANGE_CHECK_INTERVAL = Duration.ofSeconds(30);
     private static final int COMPOSITE_PAGE_SIZE = 1000;
 
+    /**
+     * Shelf order. The Four Books come first, in their customary order; every other book
+     * follows by the death year (AH) of its compiler, oldest first, and books by the same
+     * compiler by size. A book not listed here goes last, by size.
+     */
+    private static final List<String> PRIMARY = List.of(
+            "al-kafi", "man-la-yahduruh-al-faqih", "tahdhib-al-ahkam");
+    private static final Map<String, Integer> COMPILER_DIED = Map.ofEntries(
+            Map.entry("risalat-al-huquq", 95),                  // Imam Zayn al-ʿĀbidīn
+            Map.entry("kitab-al-zuhd", 250),                    // al-Ḥusayn b. Saʿīd al-Ahwāzī, 3rd c.
+            Map.entry("kitab-al-mu-min", 250),                  // al-Ḥusayn b. Saʿīd al-Ahwāzī, 3rd c.
+            Map.entry("kamil-al-ziyarat", 368),                 // Ibn Qūlawayh
+            Map.entry("al-amali", 381),                         // al-Shaykh al-Ṣadūq
+            Map.entry("al-khisal", 381),
+            Map.entry("uyun-akhbar-al-rida", 381),
+            Map.entry("al-tawhid", 381),
+            Map.entry("ma-ani-al-akhbar", 381),
+            Map.entry("thawab-al-a-mal-wa-iqab-al-a-mal", 381),
+            Map.entry("sifat-al-shi-a", 381),
+            Map.entry("fada-il-al-shi-a", 381),
+            Map.entry("nahj-al-balagha", 406),                  // al-Sharīf al-Raḍī
+            Map.entry("kitab-al-du-afa", 411),                  // Ibn al-Ghaḍāʾirī, early 5th c.
+            Map.entry("kitab-al-ghayba", 460),                  // al-Shaykh al-Ṭūsī
+            Map.entry("ghurar-al-hikam", 510),                  // al-Āmidī
+            Map.entry("mishkat-al-anwar", 600),                 // ʿAlī b. al-Ḥasan al-Ṭabrisī, 6th-7th c.
+            Map.entry("mu-jam-al-ahadith-al-mu-tabara", 1440),  // Muḥammad Āṣif al-Muḥsinī
+            Map.entry("mizan-al-hikma", 1443));                 // Muḥammad Muḥammadī Rayshahrī
+
+    static final Comparator<Book> SHELF_ORDER = Comparator
+            .comparingInt((Book b) -> PRIMARY.contains(b.slug()) ? PRIMARY.indexOf(b.slug()) : PRIMARY.size())
+            .thenComparingInt(b -> COMPILER_DIED.getOrDefault(b.slug(), Integer.MAX_VALUE))
+            .thenComparing(Comparator.comparingLong(Book::count).reversed());
+
     /** Path segments the book routes claim, which a chapter slug must not collide with. */
     private static final Set<String> RESERVED_SEGMENTS = Set.of("volume", "part");
 
@@ -479,7 +512,7 @@ public class BookCatalog {
                 chapterIndex.put(bookSlug + "/" + chapter.slug(), chapter);
             }
         }
-        loaded.sort(Comparator.comparingLong(Book::count).reversed());
+        loaded.sort(SHELF_ORDER);
 
         this.books = List.copyOf(loaded);
         this.booksBySlug = Map.copyOf(bySlug);
