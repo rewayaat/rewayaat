@@ -172,6 +172,11 @@ def validate(inp_path, out_path):
                                   f"wrong verse, or not a {sp['kind']}")
                 else:
                     proven.update(keys)
+            if sp.get("check_ar"):
+                if len(keys) == 1 and check_ar_matches(keys[0], sp["check_ar"]):
+                    proven.update(keys)
+                else:
+                    errors.append(f"{where}: check_ar does not match {target}")
             targeted.update(keys)
             if sp.get("confidence") == "high" and len(keys) == 1:
                 high.add(keys[0])
@@ -201,7 +206,7 @@ def validate(inp_path, out_path):
         for vk in targeted - set(given):
             if vk not in proven and not check_ar_matches(vk, (links.get(vk) or {}).get("check_ar")):
                 errors.append(f"{hid} {vk}: a verse you added needs an Arabic quote that matches it, "
-                              f"or a new_link with check_ar")
+                              f"or check_ar on its span (or on its new_link)")
         for vk in high:
             if not (given.get(vk) or {}).get("reviewed") and vk not in links:
                 errors.append(f"{hid} {vk}: high-confidence span on an unreviewed verse needs a new_link")

@@ -115,9 +115,12 @@ needs a link for the narration's Qur'an panel, written as the link review wrote 
   verse named in a list of things to recite. The phrase is still marked; the reader just
   is not shown a tafsir link for it. If the narration says something about the recitation
   (its reward, when to recite it), that is `explains`, not `none`.
-- A verse you found yourself, that is not in `verses`, also needs `check_ar`: its opening
+- A verse you found yourself, that is not in `verses`, needs `check_ar`: its opening
   three or four Arabic words, copied from the lookup tool. A script compares them with the
-  Qur'an and throws the verse away if they do not match.
+  Qur'an and throws the verse away if they do not match. Put `check_ar` on the verse's
+  span (one span is enough; the target must be a single verse), or on its new link if it
+  has one. A `medium` echo or story needs no new link: do **not** add a `none` link just to
+  carry `check_ar`, and do not drop a real echo because it has no link.
 
 Look verses up rather than trusting memory:
 
@@ -142,7 +145,8 @@ One JSON object per input line, in the same order, to the output file you are gi
  "new_links": [{"verse_key": "11:114", "kind": "explains", "reason_en": "...", "reason_ar": "..."}]}
 ```
 
-- Lists may be empty, never missing. `also`, `occurrence`, `check_ar` only when needed.
+- Lists may be empty, never missing. `also`, `occurrence`, `check_ar` only when needed
+  (`check_ar` may sit on a span or on a new link).
 - Valid JSONL: one object per line, nothing else in the file.
 
 When the file is written, run the validator and fix everything it reports, then run it
