@@ -30,7 +30,7 @@ EDITION_AR = "ترجمة إنجليزية لحيدر علي شيخ بن محمد
 PART_AR = {
     "Book of Purification": "كتاب الطهارة",
     "Book of Salat": "كتاب الصلاة",
-    "Book of Salat - Part Two": "كتاب الصلاة",
+    "Book of Salat - Part Two": "كتاب الصلاة، الجزء الثاني",
     "Book of Zakat": "كتاب الزكاة",
     "Book of Fasting": "كتاب الصيام",
     "The Book of Hajj": "كتاب الحج",
