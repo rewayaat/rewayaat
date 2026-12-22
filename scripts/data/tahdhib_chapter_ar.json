@@ -1,0 +1,868 @@
+{
+ "_about": "Arabic bāb titles for Tahdhīb al-Aḥkām vols 1-5 (Thaqalayn's chapters), keyed by 'part<TAB>chapter'. Found by scripts/i18n/match_tahdhib_chapters.py in OpenITI 0460ShaykhTusi.TahdhibAhkam.Shia001161Vols-ara1 (cut to the Zaydiyya0000302 wording where it is a prefix); every title read against the English 2026-12-22; 'fixed_by_hand' says why one was corrected.",
+ "titles": {
+  "Book of Purification\tChapter on Causes Requiring Purification": {
+   "chapter_ar": "باب الاحداث الموجبة للطهارة",
+   "votes": "52/53",
+   "narrations": 61
+  },
+  "Book of Purification\tChapter on Etiquettes of Causes Requiring Purification": {
+   "chapter_ar": "باب آداب الاحداث الموجبة للطهارات",
+   "votes": "82/82",
+   "narrations": 90
+  },
+  "Book of Purification\tChapter on the Description of Ablution (Wudu)": {
+   "chapter_ar": "باب صفة الوضوء والفرض منه",
+   "votes": "96/96",
+   "narrations": 117
+  },
+  "Book of Purification\tChapter on Obligatory and Recommended Ritual Washing": {
+   "chapter_ar": "باب الأغسال المفترضات والمسنونات",
+   "votes": "39/39",
+   "narrations": 41
+  },
+  "Book of Purification\tChapter on Rules of Janabah and Methods of Purification": {
+   "chapter_ar": "باب حكم الجنابة وصفة الطهارة منها",
+   "votes": "103/103",
+   "narrations": 119
+  },
+  "Book of Purification\tChapter on the Rules of Menstruation, Istihadah, and Nifas, and Purification From Them": {
+   "chapter_ar": "باب حكم الحيض والاستحاضة والنفاس",
+   "votes": "92/92",
+   "narrations": 98
+  },
+  "Book of Purification\tChapter on Tayammum and Its Rules": {
+   "chapter_ar": "باب التيمم وأحكامه",
+   "votes": "60/60",
+   "narrations": 71
+  },
+  "Book of Purification\tChapter on Description of Tayammum, Its Rules for Those in a State of Impurity, and What They Should Observe About Istibra and Istizhar": {
+   "chapter_ar": "باب صفة التيمم وأحكام المحدثين منه وما ينبغي لهم ان يعملوا عليه من الاستبراء والاستظهار",
+   "votes": "18/18",
+   "narrations": 20
+  },
+  "Book of Purification\tChapter on Water and Its Rules, and What is Permissible and Impermissible for Purification": {
+   "chapter_ar": "باب المياه وأحكامها وما يجوز التطهر به وما لا يجوز",
+   "votes": "46/46",
+   "narrations": 52
+  },
+  "Book of Purification\tChapter on Purifying Water From Impurities": {
+   "chapter_ar": "باب تطهير المياه من النجاسات",
+   "votes": "40/40",
+   "narrations": 44
+  },
+  "Book of Purification\tChapter on Purifying Clothes and Other Items From Impurities": {
+   "chapter_ar": "باب تطهير الثياب وغيرها من النجاسات",
+   "votes": "107/107",
+   "narrations": 119
+  },
+  "Book of Purification\tChapter on Guiding the Dying, Positioning Them at Death, Procedures for Their Final Moments, Washing Them, and Placing Them in Shrouds": {
+   "chapter_ar": "باب تلقين المحتضرين",
+   "votes": "154/155",
+   "narrations": 176
+  },
+  "Book of Purification\tChapter on Acts That Necessitate Purification": {
+   "chapter_ar": "باب الاحداث الموجبة للطهارة",
+   "votes": "26/26",
+   "narrations": 29
+  },
+  "Book of Purification\tChapter on Etiquettes of Acts That Require Purification": {
+   "chapter_ar": "باب آداب الاحداث الموجبة للطهارة",
+   "votes": "26/26",
+   "narrations": 33
+  },
+  "Book of Purification\tChapter on the Description of Ablution and Its Obligations": {
+   "chapter_ar": "باب صفة الوضوء والفرض منه",
+   "votes": "33/33",
+   "narrations": 37
+  },
+  "Book of Purification\tChapter on Ritual Washings (Ghusl) and the Method of Performing Ghusl for Janabah (major impurity)": {
+   "chapter_ar": "باب الأغسال وكيفية الغسل من الجنابة",
+   "votes": "33/33",
+   "narrations": 35
+  },
+  "Book of Purification\tChapter on Entering the Bathhouse, Its Etiquettes, and Recommended Practices": {
+   "chapter_ar": "باب دخول الحمام وآدابه وسننه",
+   "votes": "28/28",
+   "narrations": 35
+  },
+  "Book of Purification\tChapter on Menstruation, Istihada (abnormal bleeding), and Nifas (postpartum bleeding)": {
+   "chapter_ar": "باب الحيض والاستحاضة والنفاس",
+   "votes": "81/81",
+   "narrations": 85
+  },
+  "Book of Purification\tChapter on Tayammum (dry ablution) and Its Rules": {
+   "chapter_ar": "باب التيمم وأحكامه",
+   "votes": "18/18",
+   "narrations": 19
+  },
+  "Book of Purification\tChapter on Water and Its Rules": {
+   "chapter_ar": "باب المياه وأحكامها",
+   "votes": "37/37",
+   "narrations": 46
+  },
+  "Book of Purification\tChapter on Purification of the Body and Clothes From Impurities": {
+   "chapter_ar": "باب تطهير البدن والثياب من النجاسات",
+   "votes": "18/18",
+   "narrations": 28
+  },
+  "Book of Purification\tChapter on Instructing the Dying (Talqin al-Muhtadarin)": {
+   "chapter_ar": "باب تلقين المحتضرين",
+   "votes": "148/148",
+   "narrations": 186
+  },
+  "Book of Salat\tChapter on Recommended (Non-Obligatory) Prayers": {
+   "chapter_ar": "باب المسنون من الصلوات",
+   "votes": "22/22",
+   "narrations": 26
+  },
+  "Book of Salat\tChapter on Obligation of Prayer During Travel": {
+   "chapter_ar": "باب فرض الصلاة في السفر",
+   "votes": "7/7",
+   "narrations": 8
+  },
+  "Book of Salat\tChapter on Recommended (Nafl) Prayers During Travel": {
+   "chapter_ar": "باب نوافل الصلاة في السفر",
+   "votes": "13/13",
+   "narrations": 15
+  },
+  "Book of Salat\tChapter on Times of Prayer and Sign of Each of Its Times": {
+   "chapter_ar": "باب أوقات الصلاة وعلامة كل وقت منها",
+   "votes": "76/76",
+   "narrations": 83
+  },
+  "Book of Salat\tChapter on the Qiblah (Direction of Prayer)": {
+   "chapter_ar": "باب القبلة",
+   "votes": "26/26",
+   "narrations": 28
+  },
+  "Book of Salat\tChapter on the Adhan (Call to Prayer) and the Iqamah": {
+   "chapter_ar": "باب الأذان والإقامة",
+   "votes": "40/40",
+   "narrations": 47
+  },
+  "Book of Salat\tChapter on the Number of Phrases in the Adhan and Iqamah, and Their Description": {
+   "chapter_ar": "باب عدد فصول الأذان والإقامة ووصفهما",
+   "votes": "21/21",
+   "narrations": 25
+  },
+  "Book of Salat\tChapter on the Manner of Prayer, Explanation of the Fifty-One Rak‘ahs; The Order, Recitation, Tasbih in Bowing and Prostration, Qunut, and What is Obligatory and Recommended Therein": {
+   "chapter_ar": "باب كيفية الصلاة وصفتها وشرح الإحدى وخمسين ركعة وترتيبها والقراءة",
+   "votes": "273/273",
+   "narrations": 310
+  },
+  "Book of Salat\tChapter on the Detailed Explanation of Prayer, Including the Obligatory and Recommended, and What is Permissible and Not Permissible.": {
+   "chapter_ar": "باب تفصيل ما تقدم ذكره في الصلاة من المفروض والمسنون وما يجوز فيها",
+   "votes": "136/136",
+   "narrations": 157
+  },
+  "Book of Salat\tChapter on Rulings on Forgetfulness (Sahw) in Prayer and What Requires Repeating of Prayer": {
+   "chapter_ar": "باب أحكام السهو في الصلاة وما يجب منه إعادة الصلاة",
+   "votes": "86/86",
+   "narrations": 93
+  },
+  "Book of Salat\tChapter on What is Permissible to Pray in, from Clothing and Place, and What is Not Permissible to Pray in, from That": {
+   "chapter_ar": "باب ما يجوز الصلاة فيه من اللباس والمكان وما لا يجوز",
+   "votes": "112/112",
+   "narrations": 139
+  },
+  "Book of Salat\tChapter on the Merit of Prayer, and What is Obligatory and Recommended from It": {
+   "chapter_ar": "باب فضل الصلاة والمفروض منها والمسنون",
+   "votes": "27/27",
+   "narrations": 32
+  },
+  "Book of Salat\tChapter on the Prayer Times (Mawaqit)": {
+   "chapter_ar": "باب المواقيت",
+   "votes": "125/125",
+   "narrations": 135
+  },
+  "Book of Salat\tChapter on the Adhan and the Iqamah": {
+   "chapter_ar": "باب الأذان والإقامة",
+   "votes": "43/43",
+   "narrations": 46
+  },
+  "Book of Salat\tChapter on the Manner of Prayer, Its Description and What is Obligatory and Recommended": {
+   "chapter_ar": "باب كيفية الصلاة وصفتها والمفروض من ذلك والمسنون",
+   "votes": "226/226",
+   "narrations": 268
+  },
+  "Book of Salat\tChapter on the Rulings on Forgetfulness (Ahkam al-Sahw)": {
+   "chapter_ar": "باب أحكام السهو",
+   "votes": "49/49",
+   "narrations": 56
+  },
+  "Book of Salat\tChapter on What is Permissible and Impermissible to Pray in - of Clothing and Place": {
+   "chapter_ar": "باب ما يجوز الصلاة فيه من اللباس والمكان وما لا يجوز",
+   "votes": "105/105",
+   "narrations": 115
+  },
+  "Book of Salat\tChapter on the Ages That Children Are Commanded to Pray": {
+   "chapter_ar": "باب الصبيان متى يؤمرون بالصلاة",
+   "votes": "8/8",
+   "narrations": 8
+  },
+  "Book of Salat\tChapter on the Additional Reports": {
+   "chapter_ar": "باب من الزيادات",
+   "votes": "6/6",
+   "narrations": 7
+  },
+  "Book of Salat\tChapter on the Deeds to Be Attained on Night of Friday and Its Day": {
+   "chapter_ar": "باب العمل في ليلة الجمعة ويومها",
+   "votes": "75/75",
+   "narrations": 81
+  },
+  "Book of Salat\tChapter on the Virtue of Congregational Prayer": {
+   "chapter_ar": "باب فضل الجماعة",
+   "votes": "6/6",
+   "narrations": 7
+  },
+  "Book of Salat\tChapter on the Rulings of Congregational Prayer (the Minimum Number for Congregational Prayer, the Description of the Imam, Who Is to Be Followed and Who Is Not to Be Followed, Recitation Behind Both of Them, the Rulings of Those Led in Prayer, and Other Such Rulings Related to It)": {
+   "chapter_ar": "باب أحكام الجماعة وأقل الجماعة وصفة الإمام ومن يقتدى به ومن لا يقتدى به والقراءة خلفهما وأحكام المؤتمين وغير ذلك من أحكامها",
+   "votes": "103/103",
+   "narrations": 109,
+   "fixed_by_hand": "title was cut at «ومن»; full heading from the Shia edition"
+  },
+  "Book of Salat\tChapter on the Virtue of the Month of Ramadan and the Prayers Within It in Addition to the Recommended Prayers Mentioned in the Other Months": {
+   "chapter_ar": "باب فضل شهر رمضان",
+   "votes": "30/30",
+   "narrations": 31
+  },
+  "Book of Salat\tChapter on Supplication Between the Units of Prayer (Rak‘at)": {
+   "chapter_ar": "باب الدعاء بين الركعات",
+   "votes": "34/40",
+   "narrations": 41
+  },
+  "Book of Salat\tChapter on the Prayer of the Two Eids": {
+   "chapter_ar": "باب صلاة العيدين",
+   "votes": "43/43",
+   "narrations": 48
+  },
+  "Book of Salat\tChapter on the Prayer of Ghadir": {
+   "chapter_ar": "باب صلاة الغدير",
+   "votes": "1/1",
+   "narrations": 1
+  },
+  "Book of Salat\tChapter on the Prayer for Seeking Rain": {
+   "chapter_ar": "باب صلاة الاستسقاء",
+   "votes": "11/11",
+   "narrations": 11
+  },
+  "Book of Salat\tChapter on the Prayer of the Eclipse": {
+   "chapter_ar": "باب صلاة الكسوف",
+   "votes": "10/10",
+   "narrations": 11
+  },
+  "Book of Salat\tChapter on the Rulings of Missed Prayers": {
+   "chapter_ar": "باب أحكام فوائت الصلاة",
+   "votes": "32/33",
+   "narrations": 34
+  },
+  "Book of Salat\tChapter on the Prayer in the Ship": {
+   "chapter_ar": "باب صلاة السفينة",
+   "votes": "5/5",
+   "narrations": 5
+  },
+  "Book of Salat\tChapter on the Prayer of Fear": {
+   "chapter_ar": "باب صلاة الخوف",
+   "votes": "4/4",
+   "narrations": 5
+  },
+  "Book of Salat\tChapter on the Prayer During Pursuit and Sword Fighting": {
+   "chapter_ar": "باب صلاة المطاردة والمسايفة",
+   "votes": "4/4",
+   "narrations": 4
+  },
+  "Book of Salat\tChapter on the Prayer of the Drowning Person, the One Who Is Alone, and the One in Necessity, and Other Such Cases": {
+   "chapter_ar": "باب صلاة الغريق والمتوحد والمضطر",
+   "votes": "10/10",
+   "narrations": 15
+  },
+  "Book of Salat\tChapter on the Prayer of the Naked": {
+   "chapter_ar": "باب صلاة العراة",
+   "votes": "3/3",
+   "narrations": 4
+  },
+  "Book of Salat\tChapter on the Prayer of Seeking Guidance": {
+   "chapter_ar": "باب صلاة الاستخارة",
+   "votes": "8/8",
+   "narrations": 8
+  },
+  "Book of Salat\tChapter on the Prayer of Needs": {
+   "chapter_ar": "باب صلاة الحوائج",
+   "votes": "3/3",
+   "narrations": 3
+  },
+  "Book of Salat\tChapter on the Prayer of Gratitude": {
+   "chapter_ar": "باب صلاة الشكر",
+   "votes": "1/1",
+   "narrations": 1
+  },
+  "Book of Salat\tChapter on the Prayer of the Day of Mab‘ath and the Night of the Middle of Sha‘ban": {
+   "chapter_ar": "باب صلاة يوم المبعث وليلة النصف من شعبان",
+   "votes": "1/1",
+   "narrations": 1
+  },
+  "Book of Salat\tChapter on the Prayer of Tasbih and Other Prayers": {
+   "chapter_ar": "باب صلاة التسبيح وغيرها من الصلوات",
+   "votes": "9/9",
+   "narrations": 9
+  },
+  "Book of Salat\tChapter on the Prayer over the Dead": {
+   "chapter_ar": "باب الصلاة على الأموات",
+   "votes": "24/24",
+   "narrations": 25
+  },
+  "Book of Salat\tChapter on the Additions": {
+   "chapter_ar": "باب الزيادات",
+   "votes": "34/35",
+   "narrations": 38
+  },
+  "Book of Salat - Part Two\tChapter on the Prayer During Travel": {
+   "chapter_ar": "باب الصلاة في السفر",
+   "votes": "116/116",
+   "narrations": 127,
+   "fixed_by_hand": "OpenITI marks this al-Ziyādāt sub-heading as a plain line («باب 23 - الصلاة في السفر»), so its narrations fell under باب الزيادات"
+  },
+  "Book of Salat - Part Two\tChapter on the Deeds to Be Attained on Night of Friday and Its Day": {
+   "chapter_ar": "باب العمل في ليلة الجمعة ويومها",
+   "votes": "53/53",
+   "narrations": 62,
+   "fixed_by_hand": "heading printed «باب 24 - العمل…»; the number removed"
+  },
+  "Book of Salat - Part Two\tChapter on the Virtue of Mosques and Prayer Within Them, and the Virtue of Congregational Prayer and Its Rulings": {
+   "chapter_ar": "باب فضل المساجد والصلاة فيها وفضل الجماعة وأحكامها",
+   "votes": "147/147",
+   "narrations": 164
+  },
+  "Book of Salat - Part Two\tChapter on the Prayer of the Two Eids": {
+   "chapter_ar": "باب صلاة العيدين",
+   "votes": "25/25",
+   "narrations": 29,
+   "fixed_by_hand": "al-Ziyādāt sub-heading («# 26 - باب صلاة العيدين») missed, so the chapter before won"
+  },
+  "Book of Salat - Part Two\tChapter on the Prayer of the Eclipse": {
+   "chapter_ar": "باب صلاة الكسوف",
+   "votes": "17/17",
+   "narrations": 19
+  },
+  "Book of Salat - Part Two\tChapter on the Prayer in the Ship": {
+   "chapter_ar": "باب الصلاة في السفينة",
+   "votes": "14/14",
+   "narrations": 17
+  },
+  "Book of Salat - Part Two\tChapter on the Prayer of Fear": {
+   "chapter_ar": "باب صلاة الخوف",
+   "votes": "13/13",
+   "narrations": 13
+  },
+  "Book of Salat - Part Two\tChapter on the Prayer of the One in Necessity": {
+   "chapter_ar": "باب صلاة المضطر",
+   "votes": "26/26",
+   "narrations": 32
+  },
+  "Book of Salat - Part Two\tChapter on the Recommended Prayers": {
+   "chapter_ar": "باب من الصلوات المرغب فيها",
+   "votes": "20/20",
+   "narrations": 20
+  },
+  "Book of Salat - Part Two\tChapter on the Prayer over the Dead": {
+   "chapter_ar": "باب الصلاة على الأموات",
+   "votes": "63/63",
+   "narrations": 72
+  },
+  "Book of Zakat\tChapter on That in Which Zakat Is Obligatory": {
+   "chapter_ar": "باب ما تجب فيه",
+   "votes": "11/11",
+   "narrations": 12
+  },
+  "Book of Zakat\tChapter on Zakat of Gold": {
+   "chapter_ar": "باب زكاة الذهب",
+   "votes": "13/13",
+   "narrations": 17
+  },
+  "Book of Zakat\tChapter on Zakat of Silver": {
+   "chapter_ar": "باب زكاة الفضة",
+   "votes": "3/3",
+   "narrations": 4
+  },
+  "Book of Zakat\tChapter on Zakat of Wheat, Barley, Dates, and Raisins": {
+   "chapter_ar": "باب زكاة الحنطة والشعير والتمر والزبيب",
+   "votes": "17/17",
+   "narrations": 18
+  },
+  "Book of Zakat\tChapter on Zakat of Camels": {
+   "chapter_ar": "باب زكاة الإبل",
+   "votes": "4/4",
+   "narrations": 5
+  },
+  "Book of Zakat\tChapter on Zakat of Cattle": {
+   "chapter_ar": "باب زكاة البقر",
+   "votes": "1/1",
+   "narrations": 1
+  },
+  "Book of Zakat\tChapter on Zakat of Sheep or Goats": {
+   "chapter_ar": "باب زكاة الغنم",
+   "votes": "2/2",
+   "narrations": 2
+  },
+  "Book of Zakat\tChapter on Zakat of the Wealth of Children and the Insane": {
+   "chapter_ar": "باب زكاة أموال الأطفال والمجانين",
+   "votes": "16/16",
+   "narrations": 17
+  },
+  "Book of Zakat\tChapter on Zakat of the Wealth of the Absent Person, Debt, and Loan": {
+   "chapter_ar": "باب زكاة مال الغائب والدين والقرض",
+   "votes": "12/12",
+   "narrations": 12
+  },
+  "Book of Zakat\tChapter on Time of Zakat": {
+   "chapter_ar": "باب وقت الزكاة",
+   "votes": "19/19",
+   "narrations": 21
+  },
+  "Book of Zakat\tChapter on Hastening Zakat and Delaying It Beyond the Times in Which It Becomes Obligatory": {
+   "chapter_ar": "باب تعجيل الزكاة وتأخيرها عما تجب فيه من الأوقات",
+   "votes": "16/16",
+   "narrations": 17
+  },
+  "Book of Zakat\tChapter on Categories of the People of Zakat": {
+   "chapter_ar": "باب أصناف أهل الزكاة",
+   "votes": "3/3",
+   "narrations": 3
+  },
+  "Book of Zakat\tChapter on One Entitled to Zakat Due to Poverty and Destitution from Among the Categories": {
+   "chapter_ar": "باب مستحق الزكاة للفقر والمسكنة من جملة الأصناف",
+   "votes": "12/12",
+   "narrations": 14
+  },
+  "Book of Zakat\tChapter on Relatives for Whom Zakat Is Lawful and for Whom It Is Unlawful": {
+   "chapter_ar": "باب من تحل له من الأهل وتحرم له من الزكاة",
+   "votes": "10/10",
+   "narrations": 10
+  },
+  "Book of Zakat\tChapter on What Is Lawful for Banu Hashim and Unlawful from Zakat": {
+   "chapter_ar": "باب ما يحل لبني هاشم ويحرم من الزكاة",
+   "votes": "13/13",
+   "narrations": 13
+  },
+  "Book of Zakat\tChapter on What Must Be Given Out from Charity and the Least Amount That Is Given": {
+   "chapter_ar": "باب ما يجب ان يخرج من الصدقة وأقل ما يعطى",
+   "votes": "7/7",
+   "narrations": 8
+  },
+  "Book of Zakat\tChapter on Ruling of All Grains in Zakat": {
+   "chapter_ar": "باب حكم الحبوب بأسرها في الزكاة",
+   "votes": "3/3",
+   "narrations": 4
+  },
+  "Book of Zakat\tChapter on Ruling of Vegetables in Zakat": {
+   "chapter_ar": "باب حكم الخضر في الزكاة",
+   "votes": "3/3",
+   "narrations": 4
+  },
+  "Book of Zakat\tChapter on the Ruling Concerning Horses in Zakat": {
+   "chapter_ar": "باب حكم الخيل في الزكاة",
+   "votes": "1/1",
+   "narrations": 2
+  },
+  "Book of Zakat\tChapter on Ruling of Trade Goods in Zakat": {
+   "chapter_ar": "باب حكم أمتعة التجارات في الزكاة",
+   "votes": "8/8",
+   "narrations": 8
+  },
+  "Book of Zakat\tChapter on Zakat al-Fitrah": {
+   "chapter_ar": "باب زكاة الفطرة",
+   "votes": "16/16",
+   "narrations": 19
+  },
+  "Book of Zakat\tChapter on Time of Zakat al-Fitrah": {
+   "chapter_ar": "باب وقت زكاة الفطرة",
+   "votes": "7/7",
+   "narrations": 8
+  },
+  "Book of Zakat\tChapter on Nature of Zakat al-Fitrah": {
+   "chapter_ar": "باب ماهية زكاة الفطرة",
+   "votes": "6/6",
+   "narrations": 6
+  },
+  "Book of Zakat\tChapter on Distinguishing the Fitrah of the People of Cities": {
+   "chapter_ar": "باب تمييز فطرة أهل الأمصار",
+   "votes": "1/1",
+   "narrations": 1
+  },
+  "Book of Zakat\tChapter on Amount of Fitrah": {
+   "chapter_ar": "باب كمية الفطرة",
+   "votes": "18/18",
+   "narrations": 19
+  },
+  "Book of Zakat\tChapter on Best Fitrah and the Amount of the Value": {
+   "chapter_ar": "باب أفضل الفطرة ومقدار القيمة",
+   "votes": "7/7",
+   "narrations": 7
+  },
+  "Book of Zakat\tChapter on One Entitled to Fitrah and the Least Amount of It That Is Given to the Poor Person": {
+   "chapter_ar": "باب مستحق الفطرة وأقل ما يعطى الفقير منها",
+   "votes": "10/10",
+   "narrations": 11
+  },
+  "Book of Zakat\tChapter on Obligation of Giving Out Zakat to the Imam": {
+   "chapter_ar": "باب وجوب إخراج الزكاة إلى الإمام",
+   "votes": "3/3",
+   "narrations": 3,
+   "fixed_by_hand": "heading on a continuation line («~~باب وجوب اخراج الزكاة إلى الإمام»); Zaydiyya edition: باب وجوب اخراج الزكاة إلى الامام"
+  },
+  "Book of Zakat\tChapter on Additions Regarding Zakat": {
+   "chapter_ar": "باب من الزيادات في الزكاة",
+   "votes": "57/57",
+   "narrations": 65
+  },
+  "Book of Zakat\tChapter on Poll Tax; Jizyah": {
+   "chapter_ar": "باب الجزية",
+   "votes": "4/4",
+   "narrations": 4
+  },
+  "Book of Zakat\tChapter on Mentioning the Categories of the People of the Poll Tax; Jizyah": {
+   "chapter_ar": "باب ذكر أصناف أهل الجزية",
+   "votes": "1/1",
+   "narrations": 1
+  },
+  "Book of Zakat\tChapter on Amount of the Poll Tax (Jizyah)": {
+   "chapter_ar": "باب مقدار الجزية",
+   "votes": "2/2",
+   "narrations": 3
+  },
+  "Book of Zakat\tChapter on One Entitled to the Giving of the Poll Tax (Jizyah) Among the Muslims": {
+   "chapter_ar": "باب مستحق عطاء الجزية من المسلمين",
+   "votes": "1/1",
+   "narrations": 1
+  },
+  "Book of Zakat\tChapter on Land Tax (Kharaj) and the Cultivation of Lands": {
+   "chapter_ar": "باب الخراج وعمارة الأرضين",
+   "votes": "3/3",
+   "narrations": 3
+  },
+  "Book of Zakat\tChapter on Khums and Spoils of War (Ghanaim)": {
+   "chapter_ar": "باب الخمس والغنائم",
+   "votes": "12/12",
+   "narrations": 16
+  },
+  "Book of Zakat\tChapter on Distinguishing the People of Khums and Those Entitled to It from Those Whom Allah Mentioned in the Quran": {
+   "chapter_ar": "باب تمييز أهل الخمس ومستحقه ممن ذكر الله في القرآن",
+   "votes": "5/5",
+   "narrations": 5
+  },
+  "Book of Zakat\tChapter on Division of Spoils of War (Ghanaim)": {
+   "chapter_ar": "باب قسمة الغنائم",
+   "votes": "2/2",
+   "narrations": 2
+  },
+  "Book of Zakat\tChapter on Spoils Specially Belonging to the Imam (Anfal)": {
+   "chapter_ar": "باب الأنفال",
+   "votes": "10/10",
+   "narrations": 12
+  },
+  "Book of Zakat\tChapter on Additions": {
+   "chapter_ar": "باب الزيادات",
+   "votes": "36/36",
+   "narrations": 39
+  },
+  "Book of Fasting\tChapter on Obligation of Fasting": {
+   "chapter_ar": "باب فرض الصيام",
+   "votes": "11/11",
+   "narrations": 11
+  },
+  "Book of Fasting\tChapter on Sign of the Beginning of the Month of Ramadan and Its End, and the Proof of Its Entrance": {
+   "chapter_ar": "باب علامة أول شهر رمضان واخره ودليل دخوله",
+   "votes": "64/64",
+   "narrations": 71
+  },
+  "Book of Fasting\tChapter on Merit of Fasting the Day of Doubt and Taking Precaution for Fasting the Month of Ramadan": {
+   "chapter_ar": "باب فضل صيام يوم الشك والاحتياط لصيام شهر رمضان",
+   "votes": "12/12",
+   "narrations": 12
+  },
+  "Book of Fasting\tChapter on Sign of the Time of the Obligation of Fasting, the Days of the Month, and the Proof of the Time of Breaking the Fast": {
+   "chapter_ar": "باب علامة وقت فرض الصيام وأيام الشهر ودليل وقت الافطار",
+   "votes": "6/6",
+   "narrations": 6
+  },
+  "Book of Fasting\tChapter on Intention of Fasting": {
+   "chapter_ar": "باب نية الصيام",
+   "votes": "11/11",
+   "narrations": 16
+  },
+  "Book of Fasting\tChapter on Nature of Fasting": {
+   "chapter_ar": "باب ماهية الصيام",
+   "votes": "3/3",
+   "narrations": 3
+  },
+  "Book of Fasting\tChapter on Reward of Fasting": {
+   "chapter_ar": "باب ثواب الصيام",
+   "votes": "7/7",
+   "narrations": 9
+  },
+  "Book of Fasting\tChapter on Merit of the Month of Ramadan": {
+   "chapter_ar": "باب فضل شهر رمضان",
+   "votes": "7/7",
+   "narrations": 7
+  },
+  "Book of Fasting\tChapter on Sunnahs of Fasting": {
+   "chapter_ar": "باب سنن الصيام",
+   "votes": "7/7",
+   "narrations": 7
+  },
+  "Book of Fasting\tChapter on Sunnahs of the Month of Ramadan": {
+   "chapter_ar": "باب سنن شهر رمضان",
+   "votes": "2/2",
+   "narrations": 2
+  },
+  "Book of Fasting\tChapter on the Supplication upon the Appearance of the Crescent Moon": {
+   "chapter_ar": "باب الدعاء عند طلوع الهلال",
+   "votes": "3/3",
+   "narrations": 3
+  },
+  "Book of Fasting\tChapter on Merit of the Pre-Dawn Meal (Suhur) and What It Is Recommended That the Breaking of the Fast Be upon": {
+   "chapter_ar": "باب فضل السحور وما يستحب أن يكون عليه الافطار",
+   "votes": "8/8",
+   "narrations": 11
+  },
+  "Book of Fasting\tChapter on the Words and Supplication at the Time of Breaking the Fast (Iftar)": {
+   "chapter_ar": "باب القول والدعاء عند الافطار",
+   "votes": "3/3",
+   "narrations": 3
+  },
+  "Book of Fasting\tChapter on Merit of Volunteering in Good Deeds": {
+   "chapter_ar": "باب فضل التطوع بالخيرات",
+   "votes": "5/5",
+   "narrations": 5
+  },
+  "Book of Fasting\tChapter on What Invalidates Fasting, What Impairs the Conditions of Its Obligation, and Nullifies Fasting": {
+   "chapter_ar": "باب ما يفسد الصيام وما يخل بشرائط فرضه وينقض الصيام",
+   "votes": "9/9",
+   "narrations": 10
+  },
+  "Book of Fasting\tChapter on Expiation for Intentionally Breaking the Fast of a Day from the Month of Ramadan": {
+   "chapter_ar": "باب الكفارة في اعتماد افطار يوم من شهر رمضان",
+   "votes": "26/26",
+   "narrations": 30
+  },
+  "Book of Fasting\tChapter on Ruling of One Who Intentionally Breaks the Fast of a Day from the Month of Ramadan and What Punishment Is Obligatory upon Him for Breaking the Fast": {
+   "chapter_ar": "باب حكم من أفطر يوما من شهر رمضان متعمدا وما يجب عليه من العقوبة للافطار",
+   "votes": "2/2",
+   "narrations": 2
+  },
+  "Book of Fasting\tChapter on Ruling of the Traveller and the Sick Person Regarding Fasting": {
+   "chapter_ar": "باب حكم المسافر والمريض في الصيام",
+   "votes": "59/60",
+   "narrations": 68
+  },
+  "Book of Fasting\tChapter on One Incapable of Fasting": {
+   "chapter_ar": "باب العاجز عن الصيام",
+   "votes": "17/17",
+   "narrations": 17
+  },
+  "Book of Fasting\tChapter on Ruling of the Unconscious Person, the One Afflicted with Bile (Sahib al-Mirrah]) and the Insane Person Regarding Prayer and Fasting": {
+   "chapter_ar": "باب حكم المغمى عليه وصاحب المرة والمجنون في الصلاة والصيام",
+   "votes": "8/8",
+   "narrations": 16
+  },
+  "Book of Fasting\tChapter on One Who Becomes Muslim in Month of Ramadan, and the Ruling of One Who Reaches Puberty in It, and One Who Dies after Having Fasted Part of It or Not Having Fasted Anything from It": {
+   "chapter_ar": "باب من أسلم في شهر رمضان وحكم من بلغ الحلم فيه ومن مات وقد صام",
+   "votes": "23/23",
+   "narrations": 23
+  },
+  "Book of Fasting\tChapter on Ruling of the Sick Person Who Breaks the Fast Then Becomes Well during Part of the Day, the Menstruating Woman Who Becomes Pure, and the Traveller Who Arrives/Traveller Returns": {
+   "chapter_ar": "باب حكم المريض يفطر ثم يصح في بعض النهار والحائض تطهر والمسافر يقدم",
+   "votes": "8/8",
+   "narrations": 8,
+   "fixed_by_hand": "heading runs onto the next line («~~يقدم»)"
+  },
+  "Book of Fasting\tChapter on Extent of Illness in Which Breaking the Fast Becomes Obligatory": {
+   "chapter_ar": "باب حد المرض الذي يجب فيه الافطار",
+   "votes": "5/5",
+   "narrations": 5
+  },
+  "Book of Fasting\tChapter on Ruling of Treatment for the Fasting Person, Kohl, Cupping, the Tooth-Stick (Siwak), Entering the Bathhouse, and Other than That": {
+   "chapter_ar": "باب حكم العلاج للصائم والكحل والحجامة والسواك ودخول الحمام وغير",
+   "votes": "39/39",
+   "narrations": 45
+  },
+  "Book of Fasting\tChapter on Ruling of the Forgetful One and the Mistaken One Regarding Fasting": {
+   "chapter_ar": "باب حكم الساهي والغالط في الصيام",
+   "votes": "18/18",
+   "narrations": 20
+  },
+  "Book of Fasting\tChapter on Making Up the Month of Ramadan, and the Ruling of One Who Breaks the Fast in It Intentionally and Forgetfully, and One upon Whom Fasting Two Consecutive Months Is Obligatory and He Breaks the Fast during Them, or upon Whom There Is a Vow Regarding Fasting": {
+   "chapter_ar": "باب قضاء شهر رمضان وحكم من أفطر فيه على التعمد والنسيان ومن وجب",
+   "votes": "37/37",
+   "narrations": 41
+  },
+  "Book of Fasting\tChapter on Itikaf and What Fasting Is Obligatory in It": {
+   "chapter_ar": "باب الاعتكاف وما يجب فيه من الصيام",
+   "votes": "22/22",
+   "narrations": 26
+  },
+  "Book of Fasting\tChapter on Categories of Fasting and the Explanation of All of Them with Clarification": {
+   "chapter_ar": "باب وجوه الصيام وشرح جميعها على البيان",
+   "votes": "14/14",
+   "narrations": 18
+  },
+  "Book of Fasting\tChapter on Fasting Three Days in Every Month and What Has Come Concerning That": {
+   "chapter_ar": "باب صيام ثلاثة أيام في كل شهر وما جاء في ذلك",
+   "votes": "6/6",
+   "narrations": 6
+  },
+  "Book of Fasting\tChapter on Fasting the Four Days in the Year": {
+   "chapter_ar": "باب صوم الأربعة الأيام في السنة",
+   "votes": "4/4",
+   "narrations": 4
+  },
+  "Book of Fasting\tChapter on Fasting Rajab and the Days from It": {
+   "chapter_ar": "باب صيام رجب والأيام منه",
+   "votes": "2/2",
+   "narrations": 2
+  },
+  "Book of Fasting\tChapter on Fasting Shaban": {
+   "chapter_ar": "باب صيام شعبان",
+   "votes": "8/8",
+   "narrations": 8
+  },
+  "Book of Fasting\tChapter on Additions": {
+   "chapter_ar": "باب الزيادات",
+   "votes": "103/103",
+   "narrations": 119
+  },
+  "The Book of Hajj\tChapter on the Obligation of Hajj": {
+   "chapter_ar": "باب وجوب الحج",
+   "votes": "41/41",
+   "narrations": 48
+  },
+  "The Book of Hajj\tChapter on when the Obligation of Hajj Becomes Binding": {
+   "chapter_ar": "باب كيفية لزوم فرض الحج من الزمان",
+   "votes": "6/6",
+   "narrations": 6,
+   "fixed_by_hand": "the Shia edition prints «باب كيفية لزوم فرض» only; Zaydiyya edition completes it"
+  },
+  "The Book of Hajj\tChapter on the Reward of Hajj": {
+   "chapter_ar": "باب ثواب الحج",
+   "votes": "14/14",
+   "narrations": 17
+  },
+  "The Book of Hajj\tChapter on the Types of Hajj": {
+   "chapter_ar": "باب ضروب الحج",
+   "votes": "61/61",
+   "narrations": 66
+  },
+  "The Book of Hajj\tChapter on the Actions and Words to Be Observed when Setting Out": {
+   "chapter_ar": "باب العمل والقول عند الخروج",
+   "votes": "15/15",
+   "narrations": 17
+  },
+  "The Book of Hajj\tChapter on the Miqats": {
+   "chapter_ar": "باب المواقيت",
+   "votes": "34/34",
+   "narrations": 38
+  },
+  "The Book of Hajj\tChapter on the Manner of Ihram": {
+   "chapter_ar": "باب صفة الاحرام",
+   "votes": "109/109",
+   "narrations": 124
+  },
+  "The Book of Hajj\tChapter on Entering Mecca": {
+   "chapter_ar": "باب دخول مكة",
+   "votes": "11/11",
+   "narrations": 12
+  },
+  "The Book of Hajj\tChapter on Tawaf": {
+   "chapter_ar": "باب الطواف",
+   "votes": "137/137",
+   "narrations": 147
+  },
+  "The Book of Hajj\tChapter on Proceeding to al-Safa": {
+   "chapter_ar": "باب الخروج إلى الصفا",
+   "votes": "72/72",
+   "narrations": 79
+  },
+  "The Book of Hajj\tChapter on Entering Ihram for Hajj": {
+   "chapter_ar": "باب الاحرام للحج",
+   "votes": "29/29",
+   "narrations": 32
+  },
+  "The Book of Hajj\tChapter on Staying at Mina": {
+   "chapter_ar": "باب نزول منى",
+   "votes": "9/9",
+   "narrations": 10
+  },
+  "The Book of Hajj\tChapter on Proceeding to Arafat in the Morning": {
+   "chapter_ar": "باب الغدو إلى عرفات",
+   "votes": "19/19",
+   "narrations": 21
+  },
+  "The Book of Hajj\tChapter on Departing From Arafat": {
+   "chapter_ar": "باب الإفاضة من عرفات",
+   "votes": "6/6",
+   "narrations": 6
+  },
+  "The Book of Hajj\tChapter on Staying at al-Muzdalifah": {
+   "chapter_ar": "باب نزول المزدلفة",
+   "votes": "30/30",
+   "narrations": 38
+  },
+  "The Book of Hajj\tChapter on Sacrifice": {
+   "chapter_ar": "باب الذبح",
+   "votes": "124/124",
+   "narrations": 146
+  },
+  "The Book of Hajj\tChapter on Shaving the Head": {
+   "chapter_ar": "باب الحلق",
+   "votes": "25/25",
+   "narrations": 33
+  },
+  "The Book of Hajj\tChapter on Visiting the House (Bayt)": {
+   "chapter_ar": "باب زيارة البيت",
+   "votes": "41/41",
+   "narrations": 47,
+   "fixed_by_hand": "missing in the Shia edition; Zaydiyya edition «باب زيارة البيت»"
+  },
+  "The Book of Hajj\tChapter on Returning to Mina and Stoning the Jamarat": {
+   "chapter_ar": "باب الرجوع إلى منى ورمي الجمار",
+   "votes": "32/32",
+   "narrations": 38
+  },
+  "The Book of Hajj\tChapter on Departing From Mina": {
+   "chapter_ar": "باب النفر من منى",
+   "votes": "16/16",
+   "narrations": 17
+  },
+  "The Book of Hajj\tChapter on Entering the Kaaba": {
+   "chapter_ar": "باب دخول الكعبة",
+   "votes": "13/13",
+   "narrations": 14
+  },
+  "The Book of Hajj\tChapter on Farewell": {
+   "chapter_ar": "باب الوداع",
+   "votes": "7/7",
+   "narrations": 7
+  },
+  "The Book of Hajj\tChapter on the Detailed Obligations of Hajj": {
+   "chapter_ar": "باب تفصيل فرائض الحج",
+   "votes": "38/38",
+   "narrations": 39
+  },
+  "The Book of Hajj\tChapter on What the Muhrim Must Avoid while in Ihram": {
+   "chapter_ar": "باب ما يجب على المحرم اجتنابه في احرامه",
+   "votes": "66/66",
+   "narrations": 85
+  },
+  "The Book of Hajj\tChapter on Expiation for Muhrim's Mistakes and Transgression of Limits": {
+   "chapter_ar": "باب الكفارة عن خطأ المحرم وتعديه الشروط",
+   "votes": "214/214",
+   "narrations": 267
+  },
+  "The Book of Hajj\tChapter on Additional Matters in the Jurisprudence of Hajj": {
+   "chapter_ar": "باب من الزيادات في فقه الحج",
+   "votes": "355/355",
+   "narrations": 417
+  }
+ }
+}
