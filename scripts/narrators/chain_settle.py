@@ -42,6 +42,7 @@ Usage:
     python3 scripts/narrators/chain_settle.py --es-host http://localhost:9202 --live --log settled.json
 """
 import argparse
+import glob
 import json
 import os
 import random
@@ -63,6 +64,13 @@ LEAST_FORM = 5
 #: An Imam's kunya: how often the man before it must name this Imam, and never the others.
 IMAM_LEAST = 5
 NEVER = {"احدهما"}
+#: Names whose readings are two pages that may be one man: settling would only spread a guess.
+#: Ibn Abī ʿUmayr's «جعفر بن عثمان» before Samāʿa is linked to Jaʿfar al-Awdī (n000342) in the
+#: chains that print him, while readers take him for al-Rawāsī b. Sharīk (n000341).
+HOLD = {"جعفر بن عثمان"}
+#: A step that opens on a kinsman («أبيه محمد بن الحسن») names the man before it's relative; the
+#: name after it only confirms which — it is never read as a bare name.
+RELATIVE_LED = re.compile(r"^(ابيه|ابي|عمه|عمي|اخيه|اخي|جده|جدي|خاله|خالي|ابنه|ابني)\s")
 COMPILER_DIED = {"n001052": 329, "n001075": 381, "n000339": 368, "n001093": 460, "n067140": 250}
 
 
@@ -190,6 +198,8 @@ def plan(all_chains, host, narrators):
             if s.get("o") != "several" or bare(s["t"]) in NEVER:
                 continue
             counts[f"{s.get('k')} steps left one of N"] += 1
+            if bare(s["t"]) in HOLD or RELATIVE_LED.match(bare(s["t"])):
+                continue
             men = [p for p in candidates(s, wider) if not (last and death.get(p, 0) > last)]
             if s.get("k") == "imam":
                 before = neighbour(steps, i, -1)
@@ -250,6 +260,52 @@ def plan(all_chains, host, narrators):
     return out, counts
 
 
+# Al-Ṭūsī's shaykh's «أحمد بن محمد عن أبيه»: al-Mufīd (b. 336) and al-Ghaḍāʾirī could not hear
+# Ibn ʿĪsā, whom the «أحمد بن محمد» convention names, so the step is one of the two Qummī sons
+# who narrate from their fathers — Ibn al-Walīd's son or al-ʿAṭṭār's. Where the corpus prints the
+# route in full it is Ibn al-Walīd's son every time (35 chains), and the father's next man
+# confirms it where only Ibn al-Walīd takes from him: al-Ḥusayn b. al-Ḥasan b. Abān (al-Ṭūsī's
+# own route to al-Ḥusayn b. Saʿīd's books), al-Ṣaffār, Saʿd, and Muḥammad b. Yaḥyā — who cannot
+# be «his father» in a chain that then names him. Anything else is left one of the two.
+SHAYKH_BEFORE = re.compile(r"(الشيخ|المفيد|الحسين بن عبيد الله)[^.:]{0,40}$")
+LATE_AHMAD = {"n000220"}
+IBN_WALID_SON, IBN_WALID, ATTAR_SON = "n031678", "n001068", "n016517"
+IBN_WALID_TEACHERS = {"الحسين بن الحسن بن ابان", "سعد بن عبد الله", "محمد بن يحيي",
+                      "محمد بن الحسن الصفار", "الصفار", "محمد بن الحسن"}
+# «محمد بن يحيى عن عبد الله بن محمد [بن عيسى]» is al-Kulaynī's al-ʿAṭṭār, not al-Fārisī.
+ATTAR, FARISI = "n034836", "n002000"
+
+
+def routes(all_chains):
+    """Links that a known route overrules, whatever the resolver said."""
+    out = []
+    for c in all_chains:
+        steps = c["sp"]
+        for i, s in enumerate(steps):
+            name = bare(s["t"])
+            nxt = bare(steps[i + 1]["t"]) if i + 1 < len(steps) else ""
+            if name == "محمد بن يحيي" and s.get("p") == FARISI and nxt.startswith("عبد الله بن محمد"):
+                out.append(dict(_row(c, i, ATTAR, "route", {}), relink=True, old=FARISI))
+                continue
+            if name != "احمد بن محمد" or not nxt.startswith("ابيه"):
+                continue
+            if not (s.get("p") in LATE_AHMAD or s.get("o") in ("several", "none")):
+                continue
+            if not SHAYKH_BEFORE.search(fold(c["text"][max(0, s["s"] - 60):s["s"]])):
+                continue
+            father = steps[i + 1]
+            after = bare(steps[i + 2]["t"]) if i + 2 < len(steps) else ""
+            if nxt == "ابيه محمد بن الحسن" or (nxt == "ابيه" and after in IBN_WALID_TEACHERS):
+                out.append(dict(_row(c, i, IBN_WALID_SON, "route", {}), relink=True, old=s.get("p") or ""))
+                if father.get("p") != IBN_WALID:
+                    out.append(dict(_row(c, i + 1, IBN_WALID, "route", {}), relink=True,
+                                    old=father.get("p") or ""))
+            else:
+                out.append(dict(_row(c, i, None, "route open", {}), relink=True, old=s.get("p") or "",
+                                cands=[IBN_WALID_SON, ATTAR_SON]))
+    return out
+
+
 def _row(chain, i, man, rule, score):
     s = chain["sp"][i]
     return {"narration": chain["id"], "i": i, "s": s["s"], "e": s["e"], "t": s["t"],
@@ -263,18 +319,23 @@ W = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".
 def _english(ids):
     """English chains and resolver mentions for these narrations, for the aligner."""
     english, mentions = {}, {}
-    with open(f"{W}/tmp/narrators_chains/chains_served.jsonl") as handle:
-        for line in handle:
-            row = json.loads(line)
-            if row["id"] in ids and row.get("chain_en"):
-                english[row["id"]] = row["chain_en"]
     from chain_mentions import not_a_man
-    with open(f"{W}/tmp/narrators_chains/resolved.jsonl") as handle:
-        for line in handle:
-            row = json.loads(line)
-            if row["id"] in ids:
-                mentions[row["id"]] = [m for m in row["mentions"]
-                                       if m["kind"] != "text" and not not_a_man(m["text"])]
+    # The 21 books' run, and each book loaded since by its own run (tahdhib/ …).
+    for run in [f"{W}/tmp/narrators_chains"] + sorted(glob.glob(f"{W}/tmp/narrators_chains/*/")):
+        run = run.rstrip("/")
+        if not os.path.exists(f"{run}/chains_served.jsonl") or not os.path.exists(f"{run}/resolved.jsonl"):
+            continue
+        with open(f"{run}/chains_served.jsonl") as handle:
+            for line in handle:
+                row = json.loads(line)
+                if row["id"] in ids and row.get("chain_en"):
+                    english[row["id"]] = row["chain_en"]
+        with open(f"{run}/resolved.jsonl") as handle:
+            for line in handle:
+                row = json.loads(line)
+                if row["id"] in ids:
+                    mentions[row["id"]] = [m for m in row["mentions"]
+                                           if m["kind"] != "text" and not not_a_man(m["text"])]
     return english, mentions
 
 
@@ -283,12 +344,15 @@ def apply(host, index, planned, narrators, live=False, log=None):
     Returns (narrations written, English links placed, failures)."""
     import urllib.request
     from chain_links_en import AGREE, link_chain, slots
-    men = sorted({r["new"] for r in planned})
-    slug_of = {}
+    men = sorted({r["new"] for r in planned if r["new"]} | {p for r in planned for p in r.get("cands") or ()})
+    slug_of, card = {}, {}
     for start in range(0, len(men), 500):
-        for d in post(host, f"/{narrators}/_mget?_source_includes=slug", {"ids": men[start:start + 500]})["docs"]:
+        for d in post(host, f"/{narrators}/_mget?_source_includes=slug,display_en,display_ar",
+                      {"ids": men[start:start + 500]})["docs"]:
             if d.get("found"):
                 slug_of[d["_id"]] = d["_source"].get("slug", "")
+                card[d["_id"]] = {"p": d["_id"], "g": slug_of[d["_id"]], "h": d["_source"].get("display_en", ""),
+                                  "n": d["_source"].get("display_ar", "")}
     by_narration = defaultdict(list)
     for row in planned:
         by_narration[row["narration"]].append(row)
@@ -301,19 +365,37 @@ def apply(host, index, planned, narrators, live=False, log=None):
         steps = sorted(doc.get("chain_people") or [], key=lambda z: z["s"])
         at = {(r["s"], r["e"]): r for r in rows}
         links = list(doc.get("chain_links") or [])
-        taken = {(z["s"], z["e"]) for z in links}
+        # A relink takes the old man's English link away by its place among his links: the
+        # English chain names the men in the Arabic order.
+        unlink_en, seen = [], Counter()
         for step in steps:
             row = at.get((step["s"], step["e"]))
-            if not row or step.get("o") != "several":
+            if row and row.get("relink") and row.get("old"):
+                unlink_en.append((row["old"], seen[row["old"]], sum(1 for z in steps if z.get("p") == row["old"])))
+            if step.get("p"):
+                seen[step["p"]] += 1
+        for step in steps:
+            row = at.get((step["s"], step["e"]))
+            if not row or (step.get("o") != "several" and not row.get("relink")):
+                continue
+            links = [z for z in links if (z["s"], z["e"]) != (step["s"], step["e"])]
+            step.pop("rf", None)
+            if not row["new"]:
+                step.update({"p": "", "g": "", "o": "several",
+                             "c": [card[p] for p in row["cands"] if p in card]})
                 continue
             step.update({"p": row["new"], "g": slug_of.get(row["new"], ""), "o": "chosen"})
             step.pop("c", None)
-            step.pop("rf", None)
-            if (step["s"], step["e"]) not in taken:
-                links.append({"s": step["s"], "e": step["e"], "t": step["t"], "p": row["new"],
-                              "g": step["g"]})
+            links.append({"s": step["s"], "e": step["e"], "t": step["t"], "p": row["new"], "g": step["g"]})
         links.sort(key=lambda z: z["s"])
         changed = {"chain_links": links, "chain_people": steps}
+        have = list(doc.get("chain_links_en") or [])
+        if unlink_en:
+            for old, k, n_ar in unlink_en:
+                olds = sorted((z for z in have if z["p"] == old), key=lambda z: z["s"])
+                if len(olds) == n_ar:
+                    have = [z for z in have if z is not olds[k]]
+            changed["chain_links_en"] = sorted(have, key=lambda z: z["s"])
         # English: the aligner reads the chain against the Arabic names, which line up one to
         # one with the served steps; only the settled man's own name is taken from it.
         chain, said = english.get(hid), mentions.get(hid)
@@ -329,8 +411,7 @@ def apply(host, index, planned, narrators, live=False, log=None):
                 fed.append(m)
             places = slots(chain)
             found = link_chain(chain, places, fed, AGREE, slug_of, Counter()) if places else []
-            have = list(doc.get("chain_links_en") or [])
-            wanted = {(bare(r["t"]), r["new"]) for r in rows}
+            wanted = {(bare(r["t"]), r["new"]) for r in rows if r["new"]}
             for link in found:
                 if (bare(link.get("a", "")), link["p"]) not in wanted:
                     continue
@@ -428,8 +509,23 @@ def main():
     ap.add_argument("--kit")
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--log", default="chain_settle.json")
+    ap.add_argument("--plan-only", action="store_true", help="write the plan and stop")
+    ap.add_argument("--book", help="build the kit from this book's settlements only")
+    ap.add_argument("--routes", action="store_true", help="first relink steps a known route overrules")
     args = ap.parse_args()
     all_chains = chains(args.es_host, args.index)
+    if args.routes:
+        fixed = routes(all_chains)
+        print("  routes:", Counter((r["name"], r["new"]) for r in fixed).most_common())
+        with open(args.log + ".routes", "w") as handle:
+            json.dump(fixed, handle, ensure_ascii=False, indent=0)
+        if not args.plan_only:
+            written, english, failed = apply(args.es_host, args.index, fixed, args.narrators,
+                                             live=args.live, log=args.log + ".routes.before")
+            print(f"  {written:7,}  narrations {'re-routed' if args.live else 'to re-route'}"
+                  f"; English links placed {english}" + (f"; {failed} failed" if failed else ""))
+            if args.live:
+                all_chains = chains(args.es_host, args.index)
     planned, counts = plan(all_chains, args.es_host, args.narrators)
     for label, n in sorted(counts.items()):
         print(f"  {n:7,}  {label}")
@@ -438,7 +534,10 @@ def main():
     with open(args.log, "w") as handle:
         json.dump(planned, handle, ensure_ascii=False, indent=0)
     if args.kit:
-        kit(planned, all_chains, args.es_host, args.narrators, args.kit)
+        chosen = [r for r in planned if not args.book or r["narration"].startswith(args.book)]
+        kit(chosen, all_chains, args.es_host, args.narrators, args.kit)
+    if args.plan_only:
+        return
     written, english, failed = apply(args.es_host, args.index, planned, args.narrators,
                                      live=args.live, log=args.log + ".before")
     print(f"  {written:7,}  narrations {'written' if args.live else 'to write'}"
