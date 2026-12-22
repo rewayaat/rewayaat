@@ -43,6 +43,7 @@ SITE = {
     "ghurar-al-hikam": ("ghurar-al-hikam", "Ghurar al-Ḥikam"),
     "mizan-al-hikma": ("mizan-al-hikma", "Mīzān al-Ḥikma"),
     "mishkat-al-anwar": ("mishkat-al-anwar", "Mishkāt al-Anwār"),
+    "tahdhib-al-ahkam": ("tahdhib-al-ahkam", "Tahdhīb al-Aḥkām"),
 }
 
 
