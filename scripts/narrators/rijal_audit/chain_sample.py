@@ -45,7 +45,7 @@ COMPILER_DIED = {
     "Al-Kāfi": 329, "Al-Amālī": 381, "Al-Khiṣāl": 381, "Thawāb al-Aʿmāl wa ʿiqāb al-Aʿmāl": 381,
     "Maʿānī al-ʾAkhbār": 381, "ʿUyūn akhbār al-Riḍā": 381, "Al-Tawḥīd": 381,
     "Ṣifāt al-Shīʿa": 381, "Faḍaʾil al-Shīʿa": 381, "Man Lā Yaḥḍuruh al-Faqīh": 381,
-    "Kāmil al-Ziyārāt": 368, "Kitāb al-Ghayba": 360, "Kitāb al-Zuhd": 250, "Kitāb al-Muʾmin": 250,
+    "Kāmil al-Ziyārāt": 368, "Tahdhīb al-Aḥkām": 460, "Kitāb al-Ghayba": 360, "Kitāb al-Zuhd": 250, "Kitāb al-Muʾmin": 250,
 }
 PER_PACKET = 40
 CARDS = 6
@@ -122,7 +122,11 @@ def main():
     ap.add_argument("--narrators", default="rewayaat_narrators")
     ap.add_argument("--seed", type=int, default=20261222)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--book", help="sample one book only, by its `book` value")
+    ap.add_argument("--scale", type=float, default=1.0, help="multiply every stratum's size")
     args = ap.parse_args()
+    for name in SIZES:
+        SIZES[name] = max(1, round(SIZES[name] * args.scale))
 
     docs, by_name = {}, defaultdict(set)
     for hit in scroll(args.es_host, args.narrators, {"size": 1000, "query": {"match_all": {}}}):
@@ -137,7 +141,8 @@ def main():
 
     pools = defaultdict(list)
     for hit in scroll(args.es_host, args.hadith, {"size": 500, "_source": ["arabic", "chain_people", "book"],
-                                                  "query": {"exists": {"field": "chain_people"}}}):
+                                                  "query": {"bool": {"filter": [{"exists": {"field": "chain_people"}}]
+                                                                     + ([{"term": {"book": args.book}}] if args.book else [])}}}):
         spans = sorted(hit["_source"]["chain_people"], key=lambda s: s["s"])
         for i, s in enumerate(spans):
             st = stratum(s)

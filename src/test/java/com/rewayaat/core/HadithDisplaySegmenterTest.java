@@ -3371,4 +3371,46 @@ class HadithDisplaySegmenterTest {
         assertNull(source.get("englishChain"),
                 "And an English verb of saying does not make one");
     }
+
+    @Test
+    void englishChainEndsOnANarrativeOpeningAfterThat() {
+        // al-Tawḥīd 341: the chain ran on into al-Aṣbagh's account of ʿAlī at the pulpit.
+        Map<String, Object> source = new HashMap<>();
+        source.put("arabic", "1 - حدثنا أحمد بن الحسن القطان قال: حدثنا أحمد بن يحيى بن زكريا القطان، قال: "
+                + "حدثنا أحمد بن عبد الله بن يونس، عن سعد الكناني، عن الأصبغ بن نباتة، قال: لما جلس علي "
+                + "عليه السلام في الخلافة وبايعه الناس خرج إلى المسجد");
+        source.put("english", "1. Ahmad ibn al-Hasan al-Qittan said: Ahmad ibn Yahya ibn Zakariyya al-Qittan said: "
+                + "Ahmad ibn `abd Allah ibn Yunus said, on the authority Sa`d al-Kinani, on the authority of "
+                + "al-Asbagh ibn Nubatah that When `Ali (AS) assumed the Caliphate, and the people were paying "
+                + "allegiance to him, he left for the Mosque. He went up the pulpit. And he (AS) said: O people!");
+
+        HadithDisplaySegmenter.enrich(source);
+
+        String chain = (String) source.get("englishChain");
+        assertNotNull(chain);
+        assertTrue(chain.contains("al-Asbagh ibn Nubatah"));
+        assertFalse(chain.contains("When `Ali"));
+    }
+
+    @Test
+    void relatedToMeKeepsTheEnglishChainGoing() {
+        // al-Tawḥīd 342: «related to me» was not chain language, and the chain stopped at Ibn Dāhir.
+        Map<String, Object> source = new HashMap<>();
+        source.put("arabic", "2 - حدثنا علي بن أحمد بن محمد بن عمران الدقاق رحمه الله قال: حدثنا محمد بن إسماعيل "
+                + "البرمكي، قال: حدثنا عبد الله بن داهر قال: حدثني الحسين بن يحيى الكوفي، قال: حدثني قثم بن قتادة، "
+                + "عن عبد الله بن يونس، عن أبي عبد الله عليه السلام قال: بينا أمير المؤمنين عليه السلام يخطب على "
+                + "منبر الكوفة إذ قام إليه رجل");
+        source.put("english", "2. `Ali ibn Ahmad ibn Muhammad ibn `Imran al-Daqqaq (RA) said: Muhammad ibn Isma`il "
+                + "al-Barmaki said: `Abd Allah ibn Dahir said al-Husayn ibn Yahya al-Kufi related to me that Qutham "
+                + "ibn Qatadah related to me, on the authority of `Abd Allah ibn Yunus that Abu `Abd Allah al-Sadiq "
+                + "(AS) said: When the Commander of the Faithful (AS) was preaching from the pulpit of al-Kufah, a "
+                + "man stood up to him.");
+
+        HadithDisplaySegmenter.enrich(source);
+
+        String chain = (String) source.get("englishChain");
+        assertNotNull(chain);
+        assertTrue(chain.contains("Abu `Abd Allah al-Sadiq"));
+        assertFalse(chain.contains("Commander of the Faithful"));
+    }
 }
