@@ -141,6 +141,7 @@ def main():
     parser.add_argument("--es-host", default="http://localhost:9200")
     parser.add_argument("--narrators-index", default=NARRATORS,
                         help="the narrator index to read slugs and moves from")
+    parser.add_argument("--index", default=HADITH, help="the hadith index whose chains to restamp")
     parser.add_argument("--apply", action="store_true",
                         help="write the corrected links back; otherwise only count them")
     args = parser.parse_args()
@@ -154,7 +155,7 @@ def main():
             "query": {"bool": {"should": [{"exists": {"field": f}} for f in LINK_FIELDS],
                                "minimum_should_match": 1}}}
     scroll = post(host, "/%s/_search?scroll=5m&filter_path=_scroll_id,hits.hits._id,"
-                  "hits.hits._source" % HADITH, body)
+                  "hits.hits._source" % args.index, body)
     scroll_id = scroll.get("_scroll_id")
     docs = spans = touched = 0
     pending = []
@@ -183,7 +184,7 @@ def main():
                     spans += settled
                 if changed:
                     touched += 1
-                    pending += [{"update": {"_index": HADITH, "_id": hit["_id"]}},
+                    pending += [{"update": {"_index": args.index, "_id": hit["_id"]}},
                                 {"doc": changed}]
                     if args.apply and len(pending) >= PAGE * 2:
                         bulk(host, pending)

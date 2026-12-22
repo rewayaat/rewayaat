@@ -33,6 +33,20 @@ from imams import ROSTER  # noqa: E402
 TMP = f'{W}/tmp/narrators_chains'
 CHAINS = f'{TMP}/chains_served.jsonl'
 RESOLVED = f'{TMP}/resolved.jsonl'
+CONVENTIONS = f'{W}/scripts/data/narrators/chain_conventions.json'
+
+
+def titles():
+    """(book, folded name) a book uses as a title for one man, written by hand as such.
+
+    «الشيخ أيده الله» in Tahdhīb is al-Mufīd, but it is no name he is filed under, so
+    name-not-his would flag every link. Only entries marked `title` are let through."""
+    try:
+        with open(CONVENTIONS) as handle:
+            settles = json.load(handle).get("settles") or {}
+    except FileNotFoundError:
+        return set()
+    return {tuple(k.split("\t", 1)) for k, v in settles.items() if v.get("by_hand") and v.get("title")}
 PEOPLE = f'{TMP}/people_index.json'
 
 # The outcomes that put a link on the page. A mention with any other outcome is drawn as
@@ -209,13 +223,19 @@ def main():
                         help="the people index the resolution was made against")
     parser.add_argument("--resolved", default=RESOLVED,
                         help="check a candidate run before it replaces the live file")
+    parser.add_argument("--chains", default=None,
+                        help="the exported chains the resolution was made from (a new book's own export)")
     args = parser.parse_args()
     if args.people:
         global PEOPLE
         PEOPLE = args.people
+    if args.chains:
+        global CHAINS
+        CHAINS = args.chains
 
     names, teachers, students, display, tabaqa, died = people()
     printed = chains()
+    book_titles = titles()
     limits = compilers()
     holders = holders_of(names)
     # Kept only for --sensitivity: every pair's shared forms as (holders, words), and every
@@ -296,7 +316,8 @@ def main():
                              f"{display.get(mention['person_id'], '')}")
                     # A name mention is linked because the words matched a name the books
                     # file him under. If they do not, the link came from somewhere else.
-                    if mention["kind"] == "name" and person in names:
+                    if mention["kind"] == "name" and person in names \
+                            and (row.get("book"), key(mention["text"])) not in book_titles:
                         if not (his_name(key(mention["text"]), names[person])
                                 or his_name_widened(key(mention["text"]), names[person])):
                             flag("name-not-his", chain_id,

@@ -57,11 +57,16 @@ def main():
     ap.add_argument("--es-host", default="http://localhost:9200")
     ap.add_argument("--out", required=True)
     ap.add_argument("--only", nargs="*", help="names to dump: hadith quran tafsir light")
+    ap.add_argument("--index", action="append", default=[], metavar="NAME=INDEX",
+                    help="read NAME from another index, e.g. hadith=tahdhib_staging light=<stage-1 index> "
+                         "to run a new book on its own")
     args = ap.parse_args()
+    override = dict(spec.split("=", 1) for spec in args.index)
     os.makedirs(args.out, exist_ok=True)
     for name, index, fields in DUMPS:
         if args.only and name not in args.only:
             continue
+        index = override.get(name, index)
         n = dump(args.es_host.rstrip("/"), index, fields, os.path.join(args.out, f"{name}.jsonl"))
         print(f"{name}: {n} docs from {index}")
 

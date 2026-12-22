@@ -1004,6 +1004,30 @@ SHARED_KUNYA = {
 }
 
 
+# Al-Ṭūsī opens a chain with «محمد بن يعقوب» when he copies it out of al-Kāfī: what follows
+# that name is al-Kulaynī's own isnād, written to al-Kulaynī's conventions and bounded by
+# his death, not al-Ṭūsī's. Agreed by the user 2026-12-17 for Tahdhīb alone; the same
+# practice in other books by him is a separate question.
+QUOTES_KAFI = {"Tahdhīb al-Aḥkām"}
+KAFI_BOOK, KAFI_COMPILER = "Al-Kāfi", "Shaykh Muḥammad b. Yaʿqūb al-Kulaynī"
+
+
+def resolve_quoting(row, data, table, seen):
+    """Resolve one chain, reading a quoted al-Kāfī isnād inside it as al-Kāfī's."""
+    mentions, book, compiler = row["mentions"], row["book"], row.get("source", "")
+    if book in QUOTES_KAFI:
+        for position, mention in enumerate(mentions):
+            if mention["kind"] == "name" and key(mention["text"]) in ("محمد بن يعقوب", "محمد بن يعقوب الكليني"):
+                if position + 1 < len(mentions):
+                    head = resolve_chain(mentions[:position + 1], data, book, table, compiler, seen)
+                    tail = resolve_chain(mentions[position + 1:], data, KAFI_BOOK, table, KAFI_COMPILER, seen)
+                    for mention_row in tail:
+                        mention_row["read_in"] = KAFI_BOOK
+                    return head + tail
+                break
+    return resolve_chain(mentions, data, book, table, compiler, seen)
+
+
 def resolve_chain(mentions, data, book="", table=None, compiler="", seen=None):
     """Give each mention in one chain an outcome, in three passes over the same chain.
 
@@ -1548,8 +1572,7 @@ def main():
         for line in handle:
             row = json.loads(line)
             chains += 1
-            resolved = resolve_chain(row["mentions"], data, row["book"], table,
-                                     row.get("source", ""), seen)
+            resolved = resolve_quoting(row, data, table, seen)
             for mention in resolved:
                 outcomes[mention["outcome"]] += 1
                 by_kind[(mention["kind"], mention["outcome"])] += 1

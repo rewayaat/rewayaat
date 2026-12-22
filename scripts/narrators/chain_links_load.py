@@ -119,10 +119,13 @@ def main():
     parser.add_argument("--es-host", default="http://localhost:9200")
     parser.add_argument("--live", action="store_true", help="write the field")
     parser.add_argument("--dry-run", action="store_true", help="count, write nothing")
+    parser.add_argument("--evidence-index", default=None,
+                        help="indexes chain_tamyiz learns from, comma-separated (default: --index). "
+                             "A new book staged alone should learn from the served corpus too.")
     args = parser.parse_args()
 
     chains = served_chains(args.served)
-    numbered = numbers(f'{TMP}/narrators_chains/chains_served.jsonl')
+    numbered = numbers(args.served)
     name_of, title_of = {}, {}
     slug_of = slugs(args.es_host, names=name_of, titles=title_of)
     print(f"  {len(slug_of):7,}  people the links can point at")
@@ -245,8 +248,14 @@ def main():
     # books' full-name chains decisively give to Ḥammād b. ʿUthmān. A reload would undo that,
     # so it runs again here, on what was just written, with its own change log.
     import chain_tamyiz
-    planned, kept = chain_tamyiz.moves(list(chain_tamyiz.chains(args.es_host, args.index)))
-    with open(f'{TMP}/narrators_chains/chain_tamyiz_moves.json', "w") as handle:
+    planned, kept = chain_tamyiz.moves(list(chain_tamyiz.chains(args.es_host, args.evidence_index or args.index)))
+    if args.evidence_index:
+        # learnt from more than this index, but only this index's narrations are written
+        with open(args.resolved) as handle:
+            ours = {json.loads(line)["id"] for line in handle}
+        planned = [move for move in planned if move["narration"] in ours]
+    # Beside the resolution it came from, so a staging load cannot overwrite the served log.
+    with open(os.path.join(os.path.dirname(os.path.abspath(args.resolved)), "chain_tamyiz_moves.json"), "w") as handle:
         json.dump(planned, handle, ensure_ascii=False, indent=0)
     written, _, tamyiz_failed = chain_tamyiz.apply(args.es_host, planned, args.index, live=True)
     print(f"chain_tamyiz: {len(planned)} bare shared names moved by the full-name evidence, "

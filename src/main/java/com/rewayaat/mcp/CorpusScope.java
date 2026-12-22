@@ -15,15 +15,15 @@ package com.rewayaat.mcp;
 public final class CorpusScope {
 
     /** Number of books indexed. Asserted against the live index by the MCP tool tests. */
-    public static final int BOOK_COUNT = 21;
+    public static final int BOOK_COUNT = 22;
 
     /** Number of narrations indexed, for the descriptions that state the corpus size. */
-    public static final int NARRATION_COUNT = 50038;
+    public static final int NARRATION_COUNT = 57046;
 
     /** The books in catalogue order, most narrations first. */
     public static final String SCOPE_SENTENCE =
             "This searches a closed corpus of " + BOOK_COUNT + " Shia hadith books "
-            + "(Al-Kāfi, Ghurar al-Ḥikam, Man Lā Yaḥḍuruh al-Faqīh, Mīzān al-Ḥikma, "
+            + "(Al-Kāfi, Ghurar al-Ḥikam, Tahdhīb al-Aḥkām, Man Lā Yaḥḍuruh al-Faqīh, Mīzān al-Ḥikma, "
             + "Nahj al-Balāgha, Mishkāt al-Anwār, Al-Amālī, Al-Khiṣāl, Kitāb al-Ghayba, "
             + "Thawāb al-Aʿmāl, ʿUyūn akhbār al-Riḍā, Maʿānī al-ʾAkhbār, "
             + "Kāmil al-Ziyārāt, Al-Tawḥīd, Muʿjam al-Aḥādīth al-Muʿtabara, Kitāb al-Zuhd, "
