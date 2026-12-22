@@ -68,6 +68,13 @@
                           th:classappend="${narration.quranCount == 0} ? 'is-zero' : ''"
                           th:text="${narration.quranCount}">0</span>
                 </button>
+                <button type="button" class="hadith-sidecar__rail-btn" data-hub-panel="note"
+                        th:attr="data-note-tab=${narration.id}"
+                        aria-selected="false" title="My note" th:title="#{note.mine}">
+                    <span class="hadith-sidecar__rail-indicator" aria-hidden="true"></span>
+                    <span class="hadith-sidecar__rail-label" th:text="#{sidecar.note}">NOTE</span>
+                    <span class="hadith-sidecar__rail-icon"><i class="fa fa-note-sticky" aria-hidden="true"></i></span>
+                </button>
             </div>
 
             <div class="hadith-sidecar__panel is-metadata" data-hub-panel-host>
@@ -185,6 +192,11 @@
                 </div>
                 <div class="hadith-sidecar__panel-body d-none" data-hub-panel-body="similar"></div>
                 <div class="hadith-sidecar__panel-body d-none" data-hub-panel-body="quran"></div>
+                <!-- The signed-in reader's own note. Always empty here: my-notes.js fills it in
+                     the browser, so nobody's private text is ever in a page the server sends. -->
+                <div class="hadith-sidecar__panel-body d-none" data-hub-panel-body="note">
+                    <div class="my-note" th:attr="data-my-note=${narration.id}"></div>
+                </div>
             </div>
         </aside>
 
@@ -242,10 +254,6 @@
                     <div class="hadith-notes__body" th:utext="${narration.notes}">Notes</div>
                 </div>
 
-                <!-- The signed-in reader's own note. Always empty here: my-notes.js fills it in
-                     the browser, so nobody's private text is ever in a page the server sends. -->
-                <div class="my-note" th:attr="data-my-note=${narration.id}"></div>
-
                 <div class="hadith-card__footer">
                     <div class="topic-tag-pills hadith-card__tags"
                          th:if="${!#lists.isEmpty(narration.tags)}">
@@ -290,12 +298,6 @@
                                 th:attr="data-save-hadith=${narration.id}, data-save-label=${narration.label}"
                                 aria-label="Save hadith" th:aria-label="#{card.save}" title="Save to collection" th:title="#{card.saveToCollection}">
                             <i class="fa fa-bookmark" aria-hidden="true"></i>
-                        </button>
-
-                        <button class="icon-action icon-action--note" type="button" aria-pressed="false"
-                                th:attr="data-note-hadith=${narration.id}"
-                                aria-label="My note" th:aria-label="#{note.mine}" title="My note" th:title="#{note.mine}">
-                            <i class="fa fa-note-sticky" aria-hidden="true"></i>
                         </button>
 
                         <!-- No href here on purpose. robots.txt disallows /edit, so a

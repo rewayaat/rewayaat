@@ -8064,9 +8064,7 @@ body.is-resizing-sidecar * {
     .hadith-content.sidecar-active--similar .hadith-reading-scroll,
     .hadith-content.sidecar-active--quran .hadith-reading-scroll,
     .hadith-content.sidecar-active--similar .hadith-notes,
-    .hadith-content.sidecar-active--quran .hadith-notes,
-    .hadith-content.sidecar-active--similar .my-note,
-    .hadith-content.sidecar-active--quran .my-note {
+    .hadith-content.sidecar-active--quran .hadith-notes {
         display: none;
     }
     .hadith-content.sidecar-active--similar .hadith-card__ornament,
@@ -19301,12 +19299,11 @@ body.search-sheet-open {
 .hub-hero__standing a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .hub-hero__standing a:hover { opacity: 0.85; }
 
-/* ── My note: the reader's own, under the footnotes ─────────────────────── */
-/* Gold where the footnotes are teal: theirs, not the book's. */
+/* ── My note: the reader's own, in a tab of the side panel ──────────────── */
+/* Paper on the panel's navy, and gold where the footnotes are teal: theirs, not the book's. */
 .my-note:empty { display: none; }
 .my-note {
-    margin-top: 1rem;
-    padding: 0.8rem 1rem 0.85rem;
+    padding: 0.7rem 0.8rem 0.8rem;
     background: var(--gold-bg);
     border: 1px solid rgba(200, 162, 61, 0.35);
     border-inline-start: 3px solid var(--gold);
@@ -19389,6 +19386,78 @@ html[lang="ar"] .my-note__label { letter-spacing: 0; font-size: 0.8rem; }
 .my-note__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.55rem; }
 .my-note__status { flex: 1 1 10rem; font-size: 0.78rem; }
 .my-note__status.is-error { color: var(--danger); }
-.icon-action--note:hover, .icon-action--note.has-note { border-color: var(--gold); color: var(--gold-dark); }
-.icon-action--note.has-note { background: var(--gold-bg); }
+.my-note__lede { margin: 0 0 0.7rem; }
+/* Offered only to somebody who can use it. Both auth scripts keep body.is-authed. */
+body:not(.is-authed) .hadith-sidecar__rail-btn[data-note-tab] { display: none; }
+/* Room to write, whatever width the reader last dragged the panel to. Only while writing:
+   the hadith gives up the width, and a narrower hadith is a taller card. */
+.hadith-card--note .card-body:has(.my-note__input) {
+    grid-template-columns: minmax(350px, var(--hadith-sidecar-width, 380px)) 18px minmax(0, 3fr);
+}
+.hadith-card--note .my-note__input { min-height: 15rem; }
+.hadith-sidecar__rail-btn[data-has-note]::after {
+    content: "";
+    position: absolute;
+    left: calc(50% + 0.45rem);
+    bottom: 1.35rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #f0c75e;
+    box-shadow: 0 0 0 2px #14294a;
+}
+
+/* The phone's editor covers the page. my-notes.js keeps it to what the keyboard leaves. */
+body.has-note-sheet { overflow: hidden; }
+.my-note--sheet {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    height: 100dvh;
+    z-index: 2300;
+    display: flex;
+    flex-direction: column;
+    padding: 0.6rem 0.75rem max(0.6rem, env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 0;
+}
+.my-note--sheet .my-note__head { flex: none; }
+.my-note--sheet .my-note__private { display: none; }
+.my-note--sheet .my-note__input, .my-note--sheet .my-note__preview {
+    flex: 1 1 auto;
+    min-height: 0;
+    order: 1;
+    resize: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.my-note--sheet .my-note__tools { order: 2; flex: none; justify-content: space-between; margin: 0.35rem 0 0; }
+.my-note--sheet .my-note__foot { order: 3; flex: none; margin-top: 0.35rem; }
+.my-note--sheet .my-note__status { flex-basis: 6rem; }
+.my-note--sheet .my-note__status:empty { flex-basis: 0; }
+.my-note--sheet .my-note__tool { width: 44px; height: 44px; font-size: 1.05rem; }
+.my-note--sheet .my-note__btn { min-height: 44px; padding-inline: 1.1rem; font-size: 0.9rem; }
+.my-note__hadith { flex: none; max-height: 35%; overflow-y: auto; margin-bottom: 0.5rem; }
+.my-note__hadith summary { min-height: 36px; line-height: 36px; font-weight: 600; cursor: pointer; }
+.my-note__hadith p { margin: 0 0 0.5rem; color: var(--text); }
+@media (max-width: 768px) {
+    .hadith-sidecar__rail-btn { min-width: 54px; }
+    .hadith-sidecar__panel .my-note__body { max-height: 45dvh; overflow-y: auto; }
+    .hadith-sidecar__panel .my-note__btn { min-height: 40px; }
+}
 @media print { .my-note { display: none !important; } }
+
+/* ── Footnotes on the Arabic site ───────────────────────────────────────── */
+/* 0.88rem is a footnote's size in Latin letters. Arabic at that size is two thirds of
+   the height again, beside a narration set at 1.45rem. */
+html[lang="ar"] .hadith-notes__body {
+    font-family: var(--font-arabic);
+    font-size: 1.25rem;
+    line-height: 1.9;
+}
+html[lang="ar"] .hadith-notes__label { font-size: 0.95rem; letter-spacing: 0; }
+html[lang="ar"] .hadith-notes__body--clamped { max-height: 9.5rem; }
+html[lang="ar"] .my-note__body { font-size: 1.1rem; line-height: 1.85; }
+@media (max-width: 768px) {
+    html[lang="ar"] .hadith-notes__body { font-size: 1.125rem; }
+}

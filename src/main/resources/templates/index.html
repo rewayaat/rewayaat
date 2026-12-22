@@ -746,8 +746,25 @@
                                             {{ narrationRailCountLabel(narration, 'quran') }}
                                         </span>
                                     </button>
+                                    <button type="button"
+                                            class="hadith-sidecar__rail-btn"
+                                            v-bind:data-note-tab="narration._id || narration.id"
+                                            v-bind:class="{'is-active': isNarrationSidecarTabActive(narration, 'note')}"
+                                            v-bind:aria-selected="isNarrationSidecarTabActive(narration, 'note') ? 'true' : 'false'"
+                                            title="My note" th:title="#{note.mine}"
+                                            v-on:click="setNarrationSidecarTab(narration, 'note')">
+                                        <span class="hadith-sidecar__rail-indicator" aria-hidden="true"></span>
+                                        <span class="hadith-sidecar__rail-label" th:text="#{sidecar.note}">NOTE</span>
+                                        <span class="hadith-sidecar__rail-icon"><i class="fa fa-note-sticky" aria-hidden="true"></i></span>
+                                    </button>
                                 </div>
                                 <div class="hadith-sidecar__panel" v-bind:class="'is-' + activeNarrationSidecarTab(narration)">
+                                    <!-- Filled by my-notes.js. The key matters: without it Vue would
+                                         recycle this element for the next tab, note and all. -->
+                                    <div class="hadith-sidecar__panel-body" key="note"
+                                         v-if="activeNarrationSidecarTab(narration) === 'note'">
+                                        <div class="my-note" v-bind:data-my-note="narration._id || narration.id"></div>
+                                    </div>
                                     <div class="hadith-sidecar__panel-body"
                                          v-if="activeNarrationSidecarTab(narration) === 'metadata'">
                                         <hadith-details v-bind:narration="narration"
@@ -1043,9 +1060,6 @@
                                                aria-hidden="true"></i>
                                         </button>
                                     </div>
-                                    <!-- Filled by my-notes.js. Vue must see no children here, or it
-                                         would patch the editor away on the next render. -->
-                                    <div class="my-note" v-bind:data-my-note="narration._id || narration.id"></div>
                                     <div class="hadith-inline-context hadith-inline-context--similar"
                                          v-if="activeNarrationSidecarTab(narration) === 'similar' && activeSimilar(narration)">
                                         <div class="hadith-inline-context__meta-band hadith-inline-context__meta-band--compact">
@@ -1215,11 +1229,6 @@
                                                     v-on:click.stop.prevent="saveNarrationToCollection(narration)"
                                                     aria-label="Save hadith" th:aria-label="#{card.save}" title="Save to collection" th:title="#{card.saveToCollection}">
                                                 <i class="fa fa-bookmark" aria-hidden="true"></i>
-                                            </button>
-                                            <button class="icon-action icon-action--note" type="button" aria-pressed="false"
-                                                    v-bind:data-note-hadith="narration._id || narration.id"
-                                                    aria-label="My note" th:aria-label="#{note.mine}" title="My note" th:title="#{note.mine}">
-                                                <i class="fa fa-note-sticky" aria-hidden="true"></i>
                                             </button>
                                             <button class="icon-action icon-action--edit" type="button"
                                                     v-if="canEditNarrations()"

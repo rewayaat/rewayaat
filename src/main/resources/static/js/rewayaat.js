@@ -7200,7 +7200,7 @@ function setupVue(query, page, sortFields) {
                 // The panels this card knows. «rijal» was added when the chain panel came
                 // to the search results, and leaving it out of the list here is what made
                 // the tab light up and the panel stay on metadata.
-                if (['similar', 'quran', 'rijal'].indexOf(activeTab) < 0) {
+                if (['similar', 'quran', 'rijal', 'note'].indexOf(activeTab) < 0) {
                     return 'metadata';
                 }
                 // The rijal tab is not drawn for a narration without an isnad, so it cannot
@@ -7216,7 +7216,7 @@ function setupVue(query, page, sortFields) {
                     return;
                 }
                 var nextTab = String(tab || 'metadata').trim();
-                if (['similar', 'quran', 'rijal'].indexOf(nextTab) < 0) {
+                if (['similar', 'quran', 'rijal', 'note'].indexOf(nextTab) < 0) {
                     nextTab = 'metadata';
                 }
                 if (this.isNarrationSidecarTabDisabled(narration, nextTab)) {
@@ -7240,7 +7240,7 @@ function setupVue(query, page, sortFields) {
                 if (!narration) {
                     return true;
                 }
-                if (tab === 'metadata') {
+                if (tab === 'metadata' || tab === 'note') {
                     return false;
                 }
                 if (tab === 'similar') {

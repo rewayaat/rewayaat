@@ -1,9 +1,10 @@
 /*
  * A signed-in reader's private note on each narration.
  *
- * One file for both card renderers, like share-card-modal.js. Each card carries an empty
- * [data-my-note] and a [data-note-hadith] button; everything inside the former is drawn
- * here. Whoever knows about sign-in (rewayaat.js or hub-pages.js) says so through
+ * One file for both card renderers, like share-card-modal.js. Each card's side panel has a
+ * [data-note-tab] button and an empty [data-my-note]; everything inside the latter is drawn
+ * here. On a phone the editor is a sheet over the page instead, because a box inside a card
+ * is too small to write in once the keyboard is up. Whoever knows about sign-in (rewayaat.js or hub-pages.js) says so through
  * window.RWY_AUTH and the rewayaat:auth event, so signed-out readers cost no request.
  *
  * What the reader is typing is mirrored to localStorage until it is saved. Signing in on
@@ -20,6 +21,10 @@
     var pending = {};
     var failed = false;
     var scanTimer = null;
+    var openWhenKnown = null;   // tab clicked before we knew whether there is a note
+    var focusWanted = null;     // editor to focus once Vue has drawn its panel
+    var sheet = null;
+    var phone = window.matchMedia('(max-width: 768px), (pointer: coarse) and (max-height: 500px)');
 
     function t(key, fallback) {
         var value = (window.I18N || {})[key];
@@ -82,17 +87,90 @@
             mount.textContent = '';
             mount.setAttribute('data-drawn', hadithId);
             if (!auth.authenticated) { return; }
-            if (editing[hadithId]) {
+            if (editing[hadithId] && !phone.matches) {
                 drawEditor(mount, hadithId);
+                if (focusWanted === hadithId) { focusWanted = null; focus(mount); }
             } else if (notes[hadithId]) {
                 drawNote(mount, hadithId);
+            } else if (hadithId in notes) {
+                drawPrompt(mount, t('note.empty', 'Nothing written yet. A note here is private to you.'),
+                    t('note.start', 'Write a note'), function () { open(hadithId); });
+            } else if (failed) {
+                mount.appendChild(make('p', 'my-note__lede', t('note.loadFailed', 'Could not load your notes. Reload the page to try again.')));
             }
         });
-        each('data-note-hadith', id, function (node, hadithId) {
+        each('data-note-tab', id, function (tab, hadithId) {
             var has = auth.authenticated && !!notes[hadithId];
-            node.classList.toggle('has-note', has);
-            node.setAttribute('aria-pressed', has ? 'true' : 'false');
+            // An attribute, not a class: Vue rewrites this button's class list.
+            tab.toggleAttribute('data-has-note', has);
+            tab.setAttribute('aria-label', has ? t('note.has', 'My note (written)') : t('note.mine', 'My note'));
         });
+        renderSheet();
+    }
+
+    function drawPrompt(mount, text, label, onClick) {
+        mount.appendChild(make('p', 'my-note__lede', text));
+        mount.appendChild(button(label, 'my-note__btn--primary', onClick));
+    }
+
+    /* ── The phone's editor ─────────────────────────────────────────────── */
+
+    function renderSheet() {
+        var id = sheet && sheet.id;
+        if (!id) { return; }
+        if (!editing[id] || !phone.matches) { closeSheet(); return; }
+        sheet.node.textContent = '';
+        var reading = readingText(id);
+        if (reading) {
+            var details = make('details', 'my-note__hadith');
+            details.open = sheet.showHadith;
+            details.appendChild(make('summary', '', t('note.showHadith', 'Show the hadith')));
+            reading.forEach(function (text) {
+                var block = make('p', '', text);
+                block.setAttribute('dir', 'auto');
+                details.appendChild(block);
+            });
+            details.addEventListener('toggle', function () { sheet.showHadith = details.open; });
+        }
+        drawEditor(sheet.node, id);
+        if (reading) { sheet.node.insertBefore(details, sheet.node.children[1]); }
+    }
+
+    function readingText(id) {
+        var tab = null;
+        each('data-note-tab', id, function (node) { tab = tab || node; });
+        var card = tab && tab.closest('.hadith-card');
+        if (!card) { return null; }
+        var texts = Array.prototype.map.call(card.querySelectorAll('.hadith-english, .hadith-arabic'),
+            function (node) { return node.textContent.trim(); }).filter(Boolean);
+        return texts.length ? texts : null;
+    }
+
+    function openSheet(id) {
+        if (!sheet) {
+            var node = make('div', 'my-note my-note--sheet');
+            node.setAttribute('role', 'dialog');
+            node.setAttribute('aria-modal', 'true');
+            node.setAttribute('aria-label', t('note.mine', 'My note'));
+            document.body.appendChild(node);
+            document.body.classList.add('has-note-sheet');
+            sheet = { node: node, showHadith: false };
+        }
+        sheet.id = id;
+        fitSheet();
+    }
+
+    function closeSheet() {
+        sheet.node.remove();
+        sheet = null;
+        document.body.classList.remove('has-note-sheet');
+    }
+
+    /** The part of the screen the keyboard has left, which only visualViewport knows. */
+    function fitSheet() {
+        if (!sheet || !window.visualViewport) { return; }
+        sheet.node.style.top = window.visualViewport.offsetTop + 'px';
+        sheet.node.style.height = window.visualViewport.height + 'px';
     }
 
     function head(mount) {
@@ -115,12 +193,14 @@
     }
 
     function drawNote(mount, id) {
-        var row = head(mount);
-        row.appendChild(button(t('note.edit', 'Edit'), '', function () { open(id); }));
-        row.appendChild(button(t('note.delete', 'Delete'), 'my-note__btn--danger', function () { remove(id); }));
+        head(mount);
         var body = make('div', 'my-note__body');
         setHtml(body, notes[id].html);
         mount.appendChild(body);
+        var foot = make('div', 'my-note__foot');
+        foot.appendChild(button(t('note.edit', 'Edit'), '', function () { open(id); }));
+        foot.appendChild(button(t('note.delete', 'Delete'), 'my-note__btn--danger', function () { remove(id); }));
+        mount.appendChild(foot);
     }
 
     var TOOLS = [
@@ -136,7 +216,7 @@
         var edit = editing[id];
         var row = head(mount);
         var tabs = make('span', 'my-note__tabs');
-        var write = button(t('note.write', 'Write'), '', function () { edit.preview = null; render(id); focus(mount); });
+        var write = button(t('note.write', 'Write'), '', function () { edit.preview = null; render(id); focusEditor(id); });
         var preview = button(t('note.preview', 'Preview'), '', function () { showPreview(id); });
         write.setAttribute('aria-pressed', edit.preview === null ? 'true' : 'false');
         preview.setAttribute('aria-pressed', edit.preview === null ? 'false' : 'true');
@@ -158,6 +238,8 @@
                 node.title = label;
                 node.setAttribute('aria-label', label);
                 node.innerHTML = '<i class="fa ' + tool[1] + '" aria-hidden="true"></i>';
+                // Or the box loses focus and a phone puts its keyboard away.
+                node.addEventListener('mousedown', function (event) { event.preventDefault(); });
                 node.addEventListener('click', function () { apply(input, tool[3]); });
                 tools.appendChild(node);
             });
@@ -169,6 +251,7 @@
                 edit.text = input.value;
                 writeDraft(id, edit.text, edit.version);
             });
+            input.addEventListener('beforeinput', function (event) { continueList(event, input); });
             input.addEventListener('keydown', function (event) {
                 if (!(event.ctrlKey || event.metaKey) || event.altKey) { return; }
                 var key = event.key.toLowerCase();
@@ -199,10 +282,19 @@
 
     function focus(mount) {
         var input = mount.querySelector('.my-note__input');
-        if (input) { input.focus(); }
+        if (input) {
+            input.focus({ preventScroll: true });
+            input.setSelectionRange(input.value.length, input.value.length);
+        }
     }
 
-    function focusEditor(id) { each('data-my-note', id, focus); }
+    function focusEditor(id) {
+        if (sheet) { focus(sheet.node); return; }
+        focusWanted = id;
+        each('data-my-note', id, function (mount) {
+            if (mount.querySelector('.my-note__input')) { focusWanted = null; focus(mount); }
+        });
+    }
 
     /* ── Toolbar: each takes {text, start, end} and returns the same ────── */
 
@@ -231,11 +323,40 @@
     }
 
     function apply(input, change) {
-        var next = change({ text: input.value, start: input.selectionStart, end: input.selectionEnd });
-        input.focus();
-        input.value = next.text;
+        var before = input.value;
+        var next = change({ text: before, start: input.selectionStart, end: input.selectionEnd });
+        input.focus({ preventScroll: true });
+        // Replace only what differs, as typing would, so the browser's own undo still works.
+        var from = 0;
+        var tail = 0;
+        while (from < before.length && from < next.text.length && before[from] === next.text[from]) { from++; }
+        while (tail < before.length - from && tail < next.text.length - from
+            && before[before.length - 1 - tail] === next.text[next.text.length - 1 - tail]) { tail++; }
+        var middle = next.text.slice(from, next.text.length - tail);
+        input.setSelectionRange(from, before.length - tail);
+        document.execCommand(middle ? 'insertText' : 'delete', false, middle);
+        if (input.value !== next.text) {
+            input.value = next.text;
+            input.dispatchEvent(new Event('input'));
+        }
         input.setSelectionRange(next.start, next.end);
-        input.dispatchEvent(new Event('input'));
+    }
+
+    /** Enter inside a list or quote starts the next line of it; on an empty one, it ends it. */
+    function continueList(event, input) {
+        if (event.inputType !== 'insertLineBreak' || input.selectionStart !== input.selectionEnd) { return; }
+        var at = input.selectionStart;
+        var from = input.value.lastIndexOf('\n', at - 1) + 1;
+        var line = /^(\s*)([-*]|>|(\d{1,3})\.) (.*)$/.exec(input.value.slice(from, at));
+        if (!line) { return; }
+        event.preventDefault();
+        apply(input, function (s) {
+            if (!line[4].trim()) {
+                return { text: s.text.slice(0, from) + s.text.slice(at), start: from, end: from };
+            }
+            var next = '\n' + line[1] + (line[3] ? (Number(line[3]) + 1) + '.' : line[2]) + ' ';
+            return { text: s.text.slice(0, at) + next + s.text.slice(at), start: at + next.length, end: at + next.length };
+        });
     }
 
     /* ── Actions ────────────────────────────────────────────────────────── */
@@ -255,6 +376,7 @@
                 status: restored ? t('note.draftRestored', 'Your unsaved draft was restored.') : ''
             };
         }
+        if (phone.matches) { openSheet(id); }
         render(id);
         focusEditor(id);
     }
@@ -362,12 +484,17 @@
 
     function scan() {
         scanTimer = null;
+        each('data-my-note', null, function (mount, id) {
+            if (id && auth.authenticated && (mount.getAttribute('data-drawn') !== id || !mount.firstChild)
+                && (id in notes || editing[id] || failed)) { render(id); }
+        });
         if (!auth.authenticated || failed) { return; }
         var wanted = [];
-        each('data-my-note', null, function (mount, id) {
+        // The tabs, not the panels: the search page draws a panel only once it is opened.
+        each('data-note-tab', null, function (tab, id) {
             if (!id) { return; }
             if (id in notes) {
-                if (mount.getAttribute('data-drawn') !== id) { render(id); }
+                if (!!notes[id] !== tab.hasAttribute('data-has-note')) { render(id); }
             } else if (!pending[id]) {
                 pending[id] = true;
                 wanted.push(id);
@@ -381,10 +508,12 @@
         api('POST', '/lookup', { hadithIds: ids }).then(function (resp) {
             ids.forEach(function (id) { delete pending[id]; });
             if (reader !== auth.email) { return; }
-            if (!resp.ok) { failed = true; return; }
+            if (!resp.ok) { failed = true; render(null); return; }
             ids.forEach(function (id) { notes[id] = null; });
             resp.data.notes.forEach(function (note) { notes[note.hadithId] = note; });
             ids.forEach(function (id) { render(id); });
+            if (openWhenKnown && notes[openWhenKnown] === null) { open(openWhenKnown); }
+            openWhenKnown = null;
         });
     }
 
@@ -405,19 +534,34 @@
         schedule();
     }
 
+    // The card switches to the tab by itself. This only saves the reader a second click
+    // when there is nothing to read yet and the one thing to do is write.
     document.addEventListener('click', function (event) {
-        var trigger = event.target.closest('[data-note-hadith]');
-        if (!trigger) { return; }
-        event.preventDefault();
-        if (!auth.authenticated) { signIn(); return; }
-        if (failed) { window.alert(t('note.loadFailed', 'Could not load your notes. Reload the page to try again.')); return; }
-        open(trigger.getAttribute('data-note-hadith'));
+        var tab = event.target.closest('[data-note-tab]');
+        if (!tab || !auth.authenticated || failed) { return; }
+        var id = tab.getAttribute('data-note-tab');
+        if (!(id in notes)) { openWhenKnown = id; return; }
+        if (notes[id] && !editing[id]) { return; }
+        // A phone only raises its keyboard for a focus made during the tap itself. In the
+        // panel it has to wait: this can run before the card has shown the tab.
+        if (phone.matches) { open(id); } else { setTimeout(function () { open(id); }, 0); }
     });
+
+    phone.addEventListener('change', function () {
+        Object.keys(editing).forEach(function (id, index) {
+            if (phone.matches && index === 0) { openSheet(id); }
+        });
+        render(null);
+    });
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', fitSheet);
+        window.visualViewport.addEventListener('scroll', fitSheet);
+    }
 
     document.addEventListener('rewayaat:auth', onAuth);
     onAuth();
     // The search page adds cards as it goes, and Vue may reuse one for another narration.
     new MutationObserver(schedule).observe(document.body, {
-        childList: true, subtree: true, attributes: true, attributeFilter: ['data-my-note']
+        childList: true, subtree: true, attributes: true, attributeFilter: ['data-my-note', 'data-note-tab']
     });
 }());
