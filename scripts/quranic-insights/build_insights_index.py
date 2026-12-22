@@ -93,6 +93,42 @@ def place(text, sp):
     return s, e
 
 
+def resolve_overlaps(spans, h, stats):
+    """A page cannot draw one link inside another, so overlapping spans in a field are settled
+    here (about 0.1% of them). Longer and shown spans win. A span sitting inside a kept one is
+    nearly always a word the narration explains later, given the wrong occurrence: move it to
+    the word's next free occurrence, else drop it. The same range twice is merged."""
+    kept = []
+    for x in sorted(spans, key=lambda x: (not x["shown"], -(x["end"] - x["start"]), x["start"])):
+        same = [k for k in kept if k["field"] == x["field"] and (k["start"], k["end"]) == (x["start"], x["end"])]
+        if same:
+            if x["target"] != same[0]["target"] and x["target"] not in same[0]["also"]:
+                same[0]["also"] = same[0]["also"] + [x["target"]]
+            stats["spans_merged_same_range"] += 1
+            continue
+
+        def free(a, b):
+            return not any(k["field"] == x["field"] and a < k["end"] and k["start"] < b for k in kept)
+
+        if not free(x["start"], x["end"]):
+            text, n, moved = h.get(x["field"]) or "", 1, None
+            while True:
+                pos = place(text, {"text": x["text"], "occurrence": n})
+                if not pos:
+                    break
+                if free(*pos):
+                    moved = pos
+                    break
+                n += 1
+            if not moved:
+                stats["spans_dropped_overlap"] += 1
+                continue
+            x = dict(x, start=moved[0], end=moved[1], text=text[moved[0]:moved[1]])
+            stats["spans_moved_overlap"] += 1
+        kept.append(x)
+    return sorted(kept, key=lambda x: (x["field"], x["start"]))
+
+
 def expand_target(target):
     if target.startswith("surah:"):
         return []
@@ -224,6 +260,7 @@ def main():
                         "shown": shown, "field": x["field"], "start": pos[0], "end": pos[1],
                         "text": (h.get(x["field"]) or "")[pos[0]:pos[1]], "also": x.get("also") or []})
                     stats["spans_shown" if shown else "spans_hidden"] += 1
+            shown_spans = resolve_overlaps(shown_spans, h, stats)
             if not kept and not any(x["shown"] for x in shown_spans):
                 stats["no_links"] += 1
                 continue

@@ -93,7 +93,7 @@ Only `hadith_id`, `hadith_book`, `top_verse_keys`, `candidate_count`, `generated
 rewayaat_quranic_light_filtered` points the app back at the v1 index, which the v2
 code still reads (no reasons or previews; everything else as before).
 
-## v3 — span pass (prepared 2026-11-27, not yet run)
+## v3 — span pass (prepared 2026-11-27, run 2026-12-22)
 
 Makes every phrase in a narration that points at the Qur'an clickable: a quote of any
 length, a citation number in any format, a surah by name or nickname, a named verse
@@ -370,3 +370,29 @@ GET /v1/narrations/quranic_insights?id={hadithId}&count_only=true
 plus the narration's `quotes` spans. `count_only` serves the badge count. The Tafsir
 panel shows the reason with a kind badge, the reader's language first, and each
 passage as its preview with the whole passage behind Show more.
+
+### The 2026-12-22 run
+
+- **Main corpus:** 501 batches, 10,451 narrations, 3 Sonnet agents at a time. Every batch passed the validator, using 48.2M tokens.
+- **Tahdhīb al-Aḥkām:** 74 more batches covering 1,920 narrations, 7.1M tokens. It was loaded the same day by a separate session.
+  - Its inputs were built in a second root, `tmp/qlight-v2-tahdhib`:
+    - `sources/hadith.jsonl` is the main dump plus a fresh dump of the Tahdhīb staging index;
+    - `insights_v2.jsonl` is the main file plus Tahdhīb's own v2 build;
+    - `review/{inputs,outputs}` symlink both review runs, prefixed `main_` and `tahdhib_`;
+    - `light.jsonl` is concatenated.
+  - The span inputs hold the Tahdhīb records only.
+- **The v3 build runs from that combined root**, so Tahdhīb's links are kept:
+
+```
+python3 scripts/quranic-insights/build_insights_index.py --root tmp/qlight-v2-tahdhib --generated-at <date> \
+    --spans tmp/qlight-v2/spans/outputs --spans tmp/qlight-v2-tahdhib/spans/outputs --out insights_v3
+```
+
+- **Check before trusting the build:** run the same command without `--spans`. It must reproduce what prod serves, apart from:
+  - 18 Thawāb narrations, from the Persian-letter fix;
+  - Tahdhīb 3:235, whose offsets on prod were stale after a later English cleanup.
+- **Result:** 10,301 docs and 14,000 links, 1,966 of them added by the span pass. 31,089 phrases are shown and 3,122 hidden. 17,951 verse_link records.
+- **Overlaps:** a page cannot draw a link inside a link. The build settles overlapping spans (0.1% of them):
+  - a nested span moves to the next free occurrence of its text, or is dropped;
+  - two spans with the same range are merged.
+- **Agents' notes:** in `tmp/qlight-v2/spans/agent_notes.json`. They list printed verse numbers in the English that point at the wrong verse, English that belongs to a different narration, and reviewed links on the neighbouring verse. These are the data for a fix list.
