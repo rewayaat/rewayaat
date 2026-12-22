@@ -12,6 +12,8 @@ Rules:
           group is, by al-Kulaynī's own lists as al-ʿAllāma al-Ḥillī reports them.
   mithl   a narration whose text is only «مثله» / «نحوه» / «مثل ذلك»: a link to the narration whose
           wording it borrows, the nearest one before it that is not itself only «مثله».
+  voice   the compiler stepping out of the narration to comment («قال مصنف هذا الكتاب»، «قال
+          محمد بن يعقوب»): where his own words start. The text is left as printed.
 
     python3 scripts/notes/reading_aids.py build --out DIR [--es-host --index]
 """
@@ -120,6 +122,34 @@ def mithl_note(kind, ref, label_en, label_ar):
             f'<b>{word_ar}</b>: ذكر المصنف السند وحده هنا، والمتن {close_ar} <a href="/ar/hadith/{ref}">{label_ar}</a>.')
 
 
+COMPILER = {  # book → (English, Arabic) name of the man whose comment it is
+    "Al-Kāfi": ("al-Kulaynī", "الكليني"), "Tahdhīb al-Aḥkām": ("al-Ṭūsī", "الطوسي"),
+    "Kitāb al-Ghayba": None,               # two books of this name (al-Nuʿmānī's and al-Ṭūsī's): decided by id
+}
+SADUQ = ("al-Ṣadūq", "الصدوق")
+VOICE = re.compile(r"(?:قال|يقول)\s+(?:مصنف|مؤلف)\s+هذا\s+الكتاب|قال\s+محمد\s+بن\s+يعقوب|قال\s+محمد\s+بن\s+علي\s+(?:بن\s+الحسين\s+)?مؤلف")
+
+
+def voice(book, _id, arabic):
+    t = MARKS.sub("", arabic or "")
+    m = VOICE.search(t)
+    if not m or m.start() < 15:
+        return None                                       # at the very start it introduces the book, not a comment
+    who = COMPILER.get(book, SADUQ)
+    if who is None:
+        who = ("al-Ṭūsī", "الطوسي") if "Tusi" in _id else ("al-Nuʿmānī", "النعماني")
+    opening = " ".join(t[m.start():].split()[:5])
+    return who, opening
+
+
+def voice_note(who, opening):
+    said = ("“Muḥammad b. Yaʿqūb says”" if "يعقوب" in opening else
+            "“Muḥammad b. ʿAlī, the author, says”" if "محمد بن علي" in opening else "“The author of this book says”")
+    return (f"<b>The compiler’s own words</b>: from {said} on, {who[0]} is commenting; that part is his, "
+            f"not the narration.",
+            f"<b>كلام المصنف</b>: من قوله «{opening}…» فما بعده كلام {who[1]}، وليس من الحديث.")
+
+
 def wrap(rule, text):
     return f'<p class="aid" data-aid="{rule}">{text}</p>'
 
@@ -135,6 +165,11 @@ def scan(host, index, books):
         r = urllib.request.Request(f"{host}/_search/scroll", data=json.dumps(
             {"scroll": "5m", "scroll_id": page["_scroll_id"]}).encode(), headers={"Content-Type": "application/json"})
         page = json.load(urllib.request.urlopen(r, timeout=300))
+
+
+VOICE_BOOKS = ["Al-Kāfi", "Man Lā Yaḥḍuruh al-Faqīh", "Al-Amālī", "Al-Khiṣāl", "Al-Tawḥīd", "ʿUyūn akhbār al-Riḍā",
+               "Maʿānī al-ʾAkhbār", "Thawāb al-Aʿmāl wa ʿiqāb al-Aʿmāl", "Ṣifāt al-Shīʿa", "Faḍaʾil al-Shīʿa",
+               "Tahdhīb al-Aḥkām"]
 
 
 def fetch_ids(host, index, ids):
@@ -188,6 +223,13 @@ def build(a):
                 out.write(json.dumps({"id": h["_id"], "rule": "idda", "en": wrap("idda", note[0]),
                                       "ar": wrap("idda", note[1])}, ensure_ascii=False) + "\n")
         mithl_rule(a, out, counts)
+        for h in scan(a.es_host, a.index, VOICE_BOOKS):
+            v = voice(h["_source"]["book"], h["_id"], h["_source"]["arabic"])
+            if v:
+                counts["voice"] += 1
+                en, ar = voice_note(*v)
+                out.write(json.dumps({"id": h["_id"], "rule": "voice", "en": wrap("voice", en),
+                                      "ar": wrap("voice", ar)}, ensure_ascii=False) + "\n")
     for k, v in counts.most_common():
         print(f"{v:6} {k}")
 
