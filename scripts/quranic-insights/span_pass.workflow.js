@@ -6,7 +6,8 @@ export const meta = {
 }
 
 // args: a JSON array of batch names (["batch_0001", ...]), or
-// {batches: [...], inputs: "<dir>", outputs: "<dir>"} for an incremental run's folders.
+// {batches: [...], inputs: "<dir>", outputs: "<dir>", concurrency: N} for an incremental run's
+// folders or a gentler run (concurrency defaults to 3; the harness caps it at 6 anyway).
 // The script cannot read the filesystem, so the pending list is computed outside it:
 //   python3 scripts/quranic-insights/validate_spans.py --pending <inputs> <outputs>
 // Rerunning with a fresh pending list picks up exactly the batches with no valid output.
@@ -15,6 +16,7 @@ const opts = Array.isArray(args) ? { batches: args } : (args || {})
 const IN = opts.inputs || 'tmp/qlight-v2/spans/inputs'
 const OUT = opts.outputs || 'tmp/qlight-v2/spans/outputs'
 const batches = opts.batches || []
+const WORKERS = Math.max(1, Math.min(6, opts.concurrency || 3))
 
 if (!batches.length) {
   log('No batches given. Pass the list from validate_spans.py --pending as args.')
@@ -53,9 +55,24 @@ Do not modify any other file. Report the batch name, how many narrations you did
 written, and whether the validator printed OK.`
 
 phase('Mark')
-log(`${batches.length} batches: ${IN} -> ${OUT}`)
-const results = await parallel(batches.map((b) => () =>
-  agent(prompt(b), { label: b, phase: 'Mark', model: 'sonnet', schema: SCHEMA })))
+log(`${batches.length} batches: ${IN} -> ${OUT}, ${WORKERS} at a time`)
+// A small worker pool: each worker takes the next batch when its last one finishes, so at most
+// WORKERS agents run at once (memory on this machine is shared with other sessions).
+const results = new Array(batches.length).fill(null)
+let next = 0
+let finished = 0
+await parallel(Array.from({ length: Math.min(WORKERS, batches.length) }, () => async () => {
+  while (next < batches.length) {
+    const i = next++
+    try {
+      results[i] = await agent(prompt(batches[i]), { label: batches[i], phase: 'Mark', model: 'sonnet', schema: SCHEMA })
+    } catch (e) {
+      results[i] = null
+    }
+    finished++
+    if (finished % 10 === 0) log(`${finished}/${batches.length} batches finished`)
+  }
+}))
 
 const done = results.filter(Boolean)
 const failed = batches.filter((b, i) => !results[i] || !results[i].validator_ok)
