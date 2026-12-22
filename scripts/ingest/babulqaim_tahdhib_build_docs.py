@@ -25,6 +25,8 @@ BOOK, BOOK_AR = "Tahdhīb al-Aḥkām", "تهذيب الأحكام"
 SOURCE, SOURCE_AR = "Shaykh Muḥammad b. al-Ḥasan al-Ṭūsī", "الشيخ محمد بن الحسن الطوسي"
 PUBLISHER = "Bab Ul Qaim Publications"
 EDITION = "English translation by Haydar Ali Shaykh ibn Muhammad, Bab Ul Qaim Publications, 1st edition (2025)"
+PUBLISHER_AR = "منشورات باب القائم"
+EDITION_AR = "ترجمة إنجليزية لحيدر علي شيخ بن محمد، منشورات باب القائم، الطبعة الأولى (٢٠٢٥)"
 PART_AR = {
     "Book of Purification": "كتاب الطهارة",
     "Book of Salat": "كتاب الصلاة",
@@ -64,7 +66,8 @@ def main() -> int:
                 doc = {
                     "book": BOOK, "book_ar": BOOK_AR,
                     "source": SOURCE, "source_ar": SOURCE_AR,
-                    "publisher": PUBLISHER, "publisher_ar": PUBLISHER, "edition": EDITION,
+                    "publisher": PUBLISHER, "publisher_ar": PUBLISHER_AR, "edition": EDITION,
+                    "edition_ar": EDITION_AR,
                     "volume": str(v), "number": str(r["number"]),
                     "part": t["category"], "part_ar": PART_AR.get(t["category"]),
                     "chapter": t["chapter"],

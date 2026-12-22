@@ -46,12 +46,16 @@ def parse(ref):
     return m.group(1).strip(" ,"), m.group(2), m.group(3)
 
 
+INDIC = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+
+
 def arabic(ref):
     title, vol, page = parse(ref)
     name = AR.get(key(title))
     if not name:
         return None
-    return name + (f"، ج{vol}" if vol else "") + (f"، ص{page}" if page else "")
+    out = name + (f"، ج{vol}" if vol else "") + (f"، ص{page}" if page else "")
+    return out.translate(INDIC)
 
 
 def is_tahdhib(ref):

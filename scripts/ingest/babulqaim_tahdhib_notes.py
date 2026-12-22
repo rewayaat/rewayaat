@@ -19,6 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tahdhib_refs import arabic, is_tahdhib  # noqa: E402
 from babulqaim_tahdhib_build_docs import fmt  # noqa: E402
+from babulqaim_tahdhib_clean_english import clean  # noqa: E402
 
 BOOK_ID = "Tahdhib-al-Ahkam-Volume-{v}-Tusi:{n}"
 # The translator's footnotes (five, in volume 1) were printed at the page foot and came out of
@@ -94,7 +95,7 @@ def main():
         doc = {"notes": notes, "notes_ar": notes_ar}
         body, footnote = split_footnote(r.get("english"))
         if footnote:
-            doc["english"] = fmt(body)
+            doc["english"] = fmt(clean(body)[0])
             stats["footnotes"] = stats.get("footnotes", 0) + 1
         lines.append((BOOK_ID.format(v=r["volume"], n=r["number"]), doc))
     print(stats)
