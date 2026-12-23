@@ -76,6 +76,26 @@ def titled_range(title):
     return (min(found), max(found)) if found else None
 
 
+def whole_pages(kept):
+    """
+    English al-Mizan treats a page's verses as a group and heads only some of them. A verse with no
+    heading of its own is filed under its page as a whole, whose range says it is a group.
+    """
+    pages = collections.defaultdict(list)
+    for d in kept:
+        m = re.search(r"verses-(\d+)-(\d+)$", d["source_url"])
+        if d["tafsir_slug"] == "al-mizan" and m:
+            pages[d["source_url"], int(m[1]), int(m[2])].append(d)
+    for (_, lo, hi), parts in pages.items():
+        parts.sort(key=lambda d: d["ayah_start"])
+        surah, headed = parts[0]["surah_number"], {k for d in parts for k in d["verse_keys"]}
+        rest = [f"{surah}:{a}" for a in range(lo, hi + 1) if f"{surah}:{a}" not in headed]
+        if rest:
+            whole = {k: v for k, v in parts[0].items() if k != "verse_starts"}
+            yield {**whole, "ayah_start": lo, "ayah_end": hi, "verse_keys": rest,
+                   "section_title": f"Verses {lo} - {hi}", "text": "\n\n".join(d["text"] for d in parts)}
+
+
 def build(originals, out):
     verses = {h["_id"]: h["_source"] for h in everything("rewayaat_quran")}
     length = collections.Counter(int(v["surah_number"]) for v in verses.values())
@@ -155,6 +175,7 @@ def build(originals, out):
                 doc["verse_starts"] = starts
         kept.append(doc)
 
+    kept += whole_pages(kept)
     with open(out, "w", encoding="utf-8") as f:
         for doc in kept:
             f.write(json.dumps(doc, ensure_ascii=False) + "\n")
