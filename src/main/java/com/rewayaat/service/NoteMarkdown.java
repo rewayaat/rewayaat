@@ -11,6 +11,7 @@ import org.commonmark.renderer.html.HtmlNodeRendererContext;
 import org.commonmark.renderer.html.HtmlRenderer;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Entities;
 import org.jsoup.safety.Safelist;
 import org.springframework.stereotype.Component;
 
@@ -49,7 +50,13 @@ public class NoteMarkdown {
         if (markdown == null || markdown.isBlank()) {
             return "";
         }
-        String html = renderer.render(parser.parse(markdown));
+        String html;
+        try {
+            html = renderer.render(parser.parse(markdown));
+        } catch (StackOverflowError tooDeep) {
+            // Thousands of nested quotes. One such note must not stop a page's others loading.
+            html = "<pre>" + Entities.escape(markdown) + "</pre>";
+        }
         return Jsoup.clean(html, "", ALLOWED, new Document.OutputSettings().prettyPrint(false));
     }
 

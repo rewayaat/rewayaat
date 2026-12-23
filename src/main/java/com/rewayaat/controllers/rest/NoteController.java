@@ -13,13 +13,17 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -35,6 +39,9 @@ import java.util.UUID;
 @RestController
 @RequestMapping(value = "/v1/notes", produces = MediaType.APPLICATION_JSON_VALUE)
 public class NoteController {
+
+    /** The address of the account the calling page was opened for, URL-encoded. */
+    public static final String READER_HEADER = "X-Notes-Reader";
 
     private final AuthService auth;
     private final UserNoteService notes;
@@ -60,15 +67,44 @@ public class NoteController {
     record HighlightRequest(String hadithId, String quote, String prefix, String suffix, List<String> replaces) {
     }
 
+    private static class RefusedException extends Exception {
+        private final HttpStatus status;
+        private final String messageKey;
+
+        RefusedException(HttpStatus status, String messageKey) {
+            super(messageKey);
+            this.status = status;
+            this.messageKey = messageKey;
+        }
+    }
+
+    @ExceptionHandler(RefusedException.class)
+    ResponseEntity<Map<String, Object>> handleRefused(RefusedException ex) {
+        return refused(ex.status, ex.messageKey);
+    }
+
+    /**
+     * Who is asking, provided the page knows it too. The cookie is shared by every tab, so a tab
+     * left open by one reader would otherwise write into the account of whoever signed in since.
+     */
+    private UserAccount reader(String session, String page) throws Exception {
+        UserAccount user = auth.authenticatedUser(session);
+        if (user == null) {
+            throw new RefusedException(HttpStatus.UNAUTHORIZED, "api.auth.required");
+        }
+        if (page == null || !user.getEmail().equals(URLDecoder.decode(page, StandardCharsets.UTF_8))) {
+            throw new RefusedException(HttpStatus.FORBIDDEN, "api.note.otherAccount");
+        }
+        return user;
+    }
+
     /** The reader's notes on the narrations of one page. A POST because a chapter can hold hundreds. */
     @PostMapping("/lookup")
     public ResponseEntity<Map<String, Object>> lookup(
             @CookieValue(value = AuthService.AUTH_COOKIE, required = false) String session,
+            @RequestHeader(value = READER_HEADER, required = false) String page,
             @RequestBody LookupRequest request) throws Exception {
-        UserAccount user = auth.authenticatedUser(session);
-        if (user == null) {
-            return unauthorized();
-        }
+        UserAccount user = reader(session, page);
         List<String> ids = request.hadithIds() == null ? List.of() : request.hadithIds();
         return answer(HttpStatus.OK, Map.of("ok", true, "notes",
                 notes.find(user.getEmail(), ids).stream().map(this::view).toList()));
@@ -77,11 +113,9 @@ public class NoteController {
     @PutMapping
     public ResponseEntity<Map<String, Object>> save(
             @CookieValue(value = AuthService.AUTH_COOKIE, required = false) String session,
+            @RequestHeader(value = READER_HEADER, required = false) String page,
             @RequestBody SaveRequest request) throws Exception {
-        UserAccount user = auth.authenticatedUser(session);
-        if (user == null) {
-            return unauthorized();
-        }
+        UserAccount user = reader(session, page);
         if (request.hadithId() == null || request.hadithId().isBlank()
                 || request.body() == null || request.body().isBlank()) {
             return refused(HttpStatus.BAD_REQUEST, "api.note.empty");
@@ -97,34 +131,30 @@ public class NoteController {
             }
             return answer(HttpStatus.OK, Map.of("ok", true, "note", view(saved)));
         } catch (UserNoteService.ConflictException ex) {
-            Map<String, Object> payload = new LinkedHashMap<>();
-            payload.put("ok", false);
-            payload.put("message", ui.say("api.note.conflict"));
-            payload.put("current", ex.current() == null ? null : view(ex.current()));
-            return answer(HttpStatus.CONFLICT, payload);
+            return conflict(ex);
         }
     }
 
     @DeleteMapping
     public ResponseEntity<Map<String, Object>> delete(
             @CookieValue(value = AuthService.AUTH_COOKIE, required = false) String session,
-            @RequestParam("hadith_id") String hadithId) throws Exception {
-        UserAccount user = auth.authenticatedUser(session);
-        if (user == null) {
-            return unauthorized();
-        }
+            @RequestHeader(value = READER_HEADER, required = false) String page,
+            @RequestParam("hadith_id") String hadithId, @RequestParam("version") String version) throws Exception {
+        UserAccount user = reader(session, page);
         // Already gone is what the reader asked for, so it is not an error.
-        return remaining(notes.deleteBody(user.getEmail(), hadithId));
+        try {
+            return remaining(notes.deleteBody(user.getEmail(), hadithId, version));
+        } catch (UserNoteService.ConflictException ex) {
+            return conflict(ex);
+        }
     }
 
     @PostMapping("/highlights")
     public ResponseEntity<Map<String, Object>> highlight(
             @CookieValue(value = AuthService.AUTH_COOKIE, required = false) String session,
+            @RequestHeader(value = READER_HEADER, required = false) String page,
             @RequestBody HighlightRequest request) throws Exception {
-        UserAccount user = auth.authenticatedUser(session);
-        if (user == null) {
-            return unauthorized();
-        }
+        UserAccount user = reader(session, page);
         if (request.hadithId() == null || request.hadithId().isBlank()
                 || request.quote() == null || request.quote().isBlank()) {
             return refused(HttpStatus.BAD_REQUEST, "api.note.empty");
@@ -143,11 +173,9 @@ public class NoteController {
     @DeleteMapping("/highlights")
     public ResponseEntity<Map<String, Object>> removeHighlight(
             @CookieValue(value = AuthService.AUTH_COOKIE, required = false) String session,
+            @RequestHeader(value = READER_HEADER, required = false) String page,
             @RequestParam("hadith_id") String hadithId, @RequestParam("id") String id) throws Exception {
-        UserAccount user = auth.authenticatedUser(session);
-        if (user == null) {
-            return unauthorized();
-        }
+        UserAccount user = reader(session, page);
         return remaining(notes.removeHighlight(user.getEmail(), hadithId, id));
     }
 
@@ -166,10 +194,9 @@ public class NoteController {
     @PostMapping("/preview")
     public ResponseEntity<Map<String, Object>> preview(
             @CookieValue(value = AuthService.AUTH_COOKIE, required = false) String session,
+            @RequestHeader(value = READER_HEADER, required = false) String page,
             @RequestBody PreviewRequest request) throws Exception {
-        if (auth.authenticatedUser(session) == null) {
-            return unauthorized();
-        }
+        reader(session, page);
         if (request.body() != null && request.body().length() > UserNoteService.MAX_BODY_CHARS) {
             return refused(HttpStatus.BAD_REQUEST, "api.note.tooLong");
         }
@@ -187,8 +214,12 @@ public class NoteController {
         return view;
     }
 
-    private ResponseEntity<Map<String, Object>> unauthorized() {
-        return refused(HttpStatus.UNAUTHORIZED, "api.auth.required");
+    private ResponseEntity<Map<String, Object>> conflict(UserNoteService.ConflictException ex) {
+        Map<String, Object> payload = new LinkedHashMap<>();
+        payload.put("ok", false);
+        payload.put("message", ui.say("api.note.conflict"));
+        payload.put("current", ex.current() == null ? null : view(ex.current()));
+        return answer(HttpStatus.CONFLICT, payload);
     }
 
     private ResponseEntity<Map<String, Object>> refused(HttpStatus status, String messageKey) {

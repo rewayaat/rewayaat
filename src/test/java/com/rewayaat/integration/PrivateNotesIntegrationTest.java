@@ -2,6 +2,7 @@ package com.rewayaat.integration;
 
 import co.elastic.clients.elasticsearch._types.Refresh;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.rewayaat.controllers.rest.NoteController;
 import com.rewayaat.core.data.UserAccount;
 import com.rewayaat.service.AuthService;
 import org.junit.jupiter.api.BeforeEach;
@@ -14,8 +15,10 @@ import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -57,7 +60,7 @@ class PrivateNotesIntegrationTest extends ElasticsearchTestSupport {
                 .getStatusCode().value());
         assertEquals(401, save(null, "x", "").getStatusCode().value());
         assertEquals(401, call(null, HttpMethod.POST, "/preview", Map.of("body", "x")).getStatusCode().value());
-        assertEquals(401, call(null, HttpMethod.DELETE, "?hadith_id=" + HADITH, null).getStatusCode().value());
+        assertEquals(401, call(null, HttpMethod.DELETE, "?version=&hadith_id=" + HADITH, null).getStatusCode().value());
     }
 
     @Test
@@ -77,7 +80,7 @@ class PrivateNotesIntegrationTest extends ElasticsearchTestSupport {
 
         // The same narration, a different reader: a second note, not a conflict or an overwrite.
         assertEquals(200, save("zahra", "hers", "").getStatusCode().value());
-        call("zahra", HttpMethod.DELETE, "?hadith_id=" + HADITH, null);
+        delete("zahra");
         assertEquals("**mine**", lookup("ali").get(0).get("body").asText());
     }
 
@@ -98,8 +101,7 @@ class PrivateNotesIntegrationTest extends ElasticsearchTestSupport {
     void deletingLeavesNothingAndTwiceIsFine() {
         save("ali", "one", "");
         for (int i = 0; i < 2; i++) {
-            assertEquals(200, call("ali", HttpMethod.DELETE, "?hadith_id=" + HADITH, null)
-                    .getStatusCode().value());
+            assertEquals(200, delete("ali").getStatusCode().value());
         }
         assertEquals(0, lookup("ali").size());
     }
@@ -121,7 +123,7 @@ class PrivateNotesIntegrationTest extends ElasticsearchTestSupport {
         assertEquals("a note", wider.get("body").asText());
 
         // Deleting the note leaves the highlight; removing that leaves nothing at all.
-        call("ali", HttpMethod.DELETE, "?hadith_id=" + HADITH, null);
+        delete("ali");
         assertEquals("text", lookup("ali").get(0).at("/highlights/0/quote").asText());
         call("ali", HttpMethod.DELETE, "/highlights?hadith_id=" + HADITH + "&id="
                 + wider.at("/highlights/0/id").asText(), null);
@@ -144,6 +146,59 @@ class PrivateNotesIntegrationTest extends ElasticsearchTestSupport {
         assertEquals(400, save("ali", "x".repeat(20_001), "").getStatusCode().value());
         Map<String, Object> body = Map.of("hadithId", "No-Such:1", "body", "x");
         assertEquals(404, call("ali", HttpMethod.PUT, "", body).getStatusCode().value());
+    }
+
+    @Test
+    void aPageOpenedForAnotherReaderCanDoNothing() {
+        save("zahra", "hers", "");
+        String version = lookup("zahra").get(0).get("version").asText();
+        // Ali's tab, after Zahra signed in: her cookie, his page.
+        for (String page : Arrays.asList("ali%40example.test", null)) {
+            HttpHeaders headers = cookie("zahra");
+            headers.remove(NoteController.READER_HEADER);
+            if (page != null) {
+                headers.add(NoteController.READER_HEADER, page);
+            }
+            Map<String, Object> written = Map.of("hadithId", HADITH, "body", "his", "version", version);
+            for (ResponseEntity<JsonNode> answer : List.of(
+                    send(headers, HttpMethod.PUT, "", written),
+                    send(headers, HttpMethod.POST, "/lookup", Map.of("hadithIds", List.of(HADITH))),
+                    send(headers, HttpMethod.POST, "/highlights", Map.of("hadithId", HADITH, "quote", "text")),
+                    send(headers, HttpMethod.DELETE, "?version=" + version + "&hadith_id=" + HADITH, null))) {
+                assertEquals(403, answer.getStatusCode().value());
+                assertFalse(String.valueOf(answer.getBody()).contains("hers"));
+            }
+        }
+        assertEquals("hers", lookup("zahra").get(0).get("body").asText());
+        assertEquals(0, lookup("zahra").get(0).get("highlights").size());
+    }
+
+    @Test
+    void whoIsSignedInIsNeverCached() {
+        for (String session : Arrays.asList("ali", null)) {
+            assertEquals("no-store", rest.exchange("/v1/auth/me", HttpMethod.GET, new HttpEntity<>(cookie(session)),
+                    JsonNode.class).getHeaders().getCacheControl());
+        }
+    }
+
+    @Test
+    void aStaleDeleteIsRefused() {
+        String first = save("ali", "one", "").getBody().at("/note/version").asText();
+        save("ali", "one and much more", first);
+        ResponseEntity<JsonNode> stale = call("ali", HttpMethod.DELETE,
+                "?version=" + first + "&hadith_id=" + HADITH, null);
+        assertEquals(409, stale.getStatusCode().value());
+        assertEquals("one and much more", stale.getBody().at("/current/body").asText());
+        assertEquals("one and much more", lookup("ali").get(0).get("body").asText());
+    }
+
+    @Test
+    void aBodyThatIsNotJsonIsTheCallersMistake() {
+        HttpHeaders headers = cookie("ali");
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        assertEquals(400, send(headers, HttpMethod.PUT, "", "{\"hadithId\":").getStatusCode().value());
+        headers.setContentType(MediaType.TEXT_PLAIN);
+        assertEquals(415, send(headers, HttpMethod.PUT, "", "x").getStatusCode().value());
     }
 
     @Test
@@ -175,13 +230,25 @@ class PrivateNotesIntegrationTest extends ElasticsearchTestSupport {
     }
 
     private ResponseEntity<JsonNode> call(String session, HttpMethod method, String path, Object body) {
-        return rest.exchange("/v1/notes" + path, method, new HttpEntity<>(body, cookie(session)), JsonNode.class);
+        return send(cookie(session), method, path, body);
+    }
+
+    private ResponseEntity<JsonNode> send(HttpHeaders headers, HttpMethod method, String path, Object body) {
+        return rest.exchange("/v1/notes" + path, method, new HttpEntity<>(body, headers), JsonNode.class);
+    }
+
+    /** As the page does it: the version it is showing, or none when there is nothing. */
+    private ResponseEntity<JsonNode> delete(String session) {
+        JsonNode found = lookup(session);
+        return call(session, HttpMethod.DELETE, "?hadith_id=" + HADITH + "&version="
+                + (found.isEmpty() ? "" : found.get(0).get("version").asText()), null);
     }
 
     private static HttpHeaders cookie(String session) {
         HttpHeaders headers = new HttpHeaders();
         if (session != null) {
             headers.add(HttpHeaders.COOKIE, AuthService.AUTH_COOKIE + "=" + session);
+            headers.add(NoteController.READER_HEADER, session + "%40example.test");
         }
         return headers;
     }

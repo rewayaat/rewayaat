@@ -133,9 +133,28 @@ public class UserNoteService {
         }
     }
 
-    /** Deletes what the reader wrote. Anything they highlighted stays; returns what is left, or null. */
-    public Stored deleteBody(String ownerEmail, String hadithId) throws IOException {
-        return change(ownerEmail, hadithId, note -> note == null ? List.of() : note.highlights(), note -> "");
+    /**
+     * Deletes what the reader wrote. Anything they highlighted stays; returns what is left, or null.
+     *
+     * @throws ConflictException when the note is no longer the one the reader was looking at
+     */
+    public Stored deleteBody(String ownerEmail, String hadithId, String version)
+            throws IOException, ConflictException {
+        Stored existing = get(ownerEmail, hadithId);
+        if (existing == null) {
+            return null;
+        }
+        if (!existing.version().equals(version)) {
+            throw new ConflictException(existing);
+        }
+        try {
+            return write(ownerEmail, hadithId, existing, "", existing.note().highlights());
+        } catch (ElasticsearchException ex) {
+            if (ex.status() == 409) {
+                throw new ConflictException(get(ownerEmail, hadithId));
+            }
+            throw ex;
+        }
     }
 
     /**

@@ -82,7 +82,7 @@ function localeHref(path) {
     function applyAuthState() {
         var authed = !!authState.authenticated;
         // my-notes.js is shared with the other card renderer and has no auth state of its own.
-        window.RWY_AUTH = { authenticated: authed, email: (authState.user && authState.user.email) || '' };
+        window.RWY_AUTH = { authenticated: authed, email: (authState.user && authState.user.email) || '', known: !!authState.known };
         document.dispatchEvent(new CustomEvent('rewayaat:auth'));
         var signIn = el('authSignInBtn');
         var shell = el('authProfileShell');
@@ -1210,6 +1210,7 @@ function localeHref(path) {
         apiJSON('/v1/auth/me', { method: 'GET' })
             .then(function (resp) {
                 var data = resp.data || {};
+                authState.known = resp.ok;
                 authState.authenticated = !!data.authenticated;
                 authState.user = data.user || null;
             })

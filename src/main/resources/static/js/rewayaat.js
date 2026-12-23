@@ -1378,7 +1378,9 @@ if (document.readyState === 'loading') {
 function refreshAuthState() {
     return apiJSON('/v1/auth/me', { method: 'GET' })
         .then(function(resp) {
+            if (!resp.ok) { throw new Error('Sign-in check failed'); }
             var data = resp.data || {};
+            authState.known = true;
             authState.authenticated = !!data.authenticated;
             authState.user = data.user || null;
             applyAuthState();
@@ -1391,7 +1393,8 @@ function refreshAuthState() {
             return authState;
         })
         .catch(function() {
-            authState.authenticated = false;
+            // Not an answer that they are signed out, and saying so would close an open note.
+            if (authState.authenticated) { return authState; }
             authState.user = null;
             userCollectionsCache = [];
             applyAuthState();
@@ -1403,7 +1406,7 @@ function refreshAuthState() {
 function applyAuthState() {
     var isAuthed = !!authState.authenticated;
     // my-notes.js is shared with the other card renderer and has no auth state of its own.
-    window.RWY_AUTH = { authenticated: isAuthed, email: (authState.user && authState.user.email) || '' };
+    window.RWY_AUTH = { authenticated: isAuthed, email: (authState.user && authState.user.email) || '', known: !!authState.known };
     document.dispatchEvent(new CustomEvent('rewayaat:auth'));
     // The phone menu's sign-in item reads this rather than authState, so it cannot
     // disagree with the chip at the other end of the row about who is signed in.
@@ -1666,6 +1669,10 @@ function renderUserProfileMenu(collections) {
         event.preventDefault();
         apiJSON('/v1/auth/logout', { method: 'POST' }).then(function() {
             closeUserProfileMenu();
+            authState.known = true;
+            authState.authenticated = false;
+            authState.user = null;
+            applyAuthState();
             refreshAuthState();
             showToast(t('toast.signedOut', 'You have been signed out.'), 'information');
         });

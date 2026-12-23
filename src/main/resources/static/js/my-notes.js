@@ -16,10 +16,13 @@
 
     var MAX = 20000;
     var DRAFTS = 'rewayaat_note_draft:';
+    var READER = 'rewayaat_reader';   // whose browser this is now, for tabs opened before that changed
     var auth = { authenticated: false, email: '' };
     var notes = {};      // hadith id -> note, or null once we know there is none
     var editing = {};    // hadith id -> {text, base, version, preview, status, error, conflict, signedOut, busy}
     var pending = {};
+    var drafted = {};    // hadith id -> the draft as this tab last wrote or read it
+    var turns = {};      // hadith id -> the last change sent, so answers come back in order
     var expanded = {};   // hadith id -> a long note is shown whole
     var failed = false;
     var scanTimer = null;
@@ -34,16 +37,47 @@
     }
 
     function api(method, path, body) {
+        var reader = auth.email;
+        // The cookie belongs to every tab; this says which reader this page was opened for.
+        var headers = { 'X-Notes-Reader': encodeURIComponent(reader) };
+        if (body) { headers['Content-Type'] = 'application/json'; }
         return fetch('/v1/notes' + path, {
             method: method,
             credentials: 'same-origin',
-            headers: body ? { 'Content-Type': 'application/json' } : {},
+            headers: headers,
             body: body ? JSON.stringify(body) : undefined
         }).then(function (resp) {
             return resp.json().catch(function () { return {}; }).then(function (data) {
                 return { ok: resp.ok, status: resp.status, data: data };
             });
-        }).catch(function () { return { ok: false, status: 0, data: {} }; });
+        }).catch(function () { return { ok: false, status: 0, data: {} }; }).then(function (resp) {
+            if (reader !== auth.email) { return new Promise(function () {}); }   // no longer theirs to see
+            if (resp.status === 403) {
+                if (path !== '/lookup') { window.alert(resp.data.message); }
+                startOver();
+                return new Promise(function () {});
+            }
+            return resp;
+        });
+    }
+
+    /** One change to a narration's record at a time, or a late answer would undo a newer one. */
+    function change(id, method, path, body) {
+        turns[id] = (turns[id] || Promise.resolve()).then(function () { return api(method, path, body); });
+        return turns[id];
+    }
+
+    /** Somebody else has this browser now: take the notes down at once, then load the page as theirs. */
+    function startOver() {
+        window.RWY_AUTH = { authenticated: false, email: '', known: false };
+        onAuth();
+        window.location.reload();
+    }
+
+    function checkReader() {
+        var now = null;
+        try { now = localStorage.getItem(READER); } catch (e) { /* blocked */ }
+        if (auth.authenticated && now !== null && now !== auth.email) { startOver(); }
     }
 
     /* ── Drafts ─────────────────────────────────────────────────────────── */
@@ -51,16 +85,23 @@
     function draftKey(id) { return DRAFTS + auth.email + ':' + id; }
 
     function readDraft(id) {
-        try { return JSON.parse(localStorage.getItem(draftKey(id))); } catch (e) { return null; }
+        try {
+            drafted[id] = localStorage.getItem(draftKey(id));
+            return JSON.parse(drafted[id]);
+        } catch (e) { return null; }
     }
 
     function writeDraft(id) {
         var edit = editing[id];
-        try { localStorage.setItem(draftKey(id), JSON.stringify({ text: edit.text, base: edit.base, version: edit.version })); } catch (e) { /* full or blocked */ }
+        drafted[id] = JSON.stringify({ text: edit.text, base: edit.base, version: edit.version });
+        try { localStorage.setItem(draftKey(id), drafted[id]); } catch (e) { /* full or blocked */ }
     }
 
     function clearDraft(id) {
-        try { localStorage.removeItem(draftKey(id)); } catch (e) { /* blocked */ }
+        // Another tab may be writing about the same narration; what it has typed is not ours to drop.
+        try {
+            if (localStorage.getItem(draftKey(id)) === drafted[id]) { localStorage.removeItem(draftKey(id)); }
+        } catch (e) { /* blocked */ }
     }
 
     /** What the reader has on a narration may be highlights alone. */
@@ -541,7 +582,7 @@
         edit.busy = true;
         edit.preview = null;
         say(id, t('note.saving', 'Saving…'), false);
-        api('PUT', '', { hadithId: id, body: sent, version: edit.version }).then(function (resp) {
+        change(id, 'PUT', '', { hadithId: id, body: sent, version: edit.version }).then(function (resp) {
             edit.busy = false;
             if (editing[id] !== edit) { return; }
             if (resp.ok) {
@@ -598,7 +639,20 @@
 
     function remove(id) {
         if (!window.confirm(t('note.deleteConfirm', 'Delete this note? This cannot be undone.'))) { return; }
-        api('DELETE', '?hadith_id=' + encodeURIComponent(id)).then(function (resp) {
+        erase(id);
+    }
+
+    function erase(id) {
+        var seen = notes[id];
+        change(id, 'DELETE', '?hadith_id=' + encodeURIComponent(id) + '&version=' + encodeURIComponent(seen.version)).then(function (resp) {
+            if (resp.status === 409) {
+                notes[id] = resp.data.current || null;
+                // Only the highlights moved on: it is still the note they meant.
+                if (written(id) === seen.body) { erase(id); return; }
+                render(id);
+                window.alert(t('note.deleteChanged', 'This note was changed somewhere else since you opened it, so it was not deleted. The newer version is shown now.'));
+                return;
+            }
             if (!resp.ok) {
                 window.alert(resp.data.message || t('note.deleteFailed', 'Could not delete the note.'));
                 return;
@@ -666,18 +720,43 @@
 
     function reversed(text) { return text.split('').reverse().join(''); }
 
-    /** Where the words are now. If they occur more than once, the surroundings say which. */
+    var CONTEXT = 32;     // letters kept from either side of a highlight
+    var EDGE = '\u0000';  // stands for the beginning or end of the text, which is context too
+
+    /**
+     * Whether words found in the text are the ones highlighted, not the same words elsewhere.
+     * A correction may have touched a letter right beside them, so a run of either side found
+     * nearby will do.
+     */
+    function belongs(read, spot, before, after) {
+        if (spot.score >= Math.min(8, before.length + after.length)) { return true; }
+        function near(side, text) {
+            for (var i = 0; i + 8 <= side.length; i++) {
+                if (text.indexOf(side.slice(i, i + 8)) >= 0) { return true; }
+            }
+            return false;
+        }
+        return near(before, reversed(read.key.slice(Math.max(0, spot.from - CONTEXT - 8), spot.from)))
+            || near(after, read.key.slice(spot.to, spot.to + CONTEXT + 8));
+    }
+
+    /** Where the words are now, or null. If they occur more than once, the surroundings say which. */
     function locate(columns, highlight) {
         var words = letters(highlight.quote);
         var before = reversed(letters(highlight.prefix));
         var after = letters(highlight.suffix);
+        if (before || after) {
+            if (before.length < CONTEXT) { before += EDGE; }
+            if (after.length < CONTEXT) { after += EDGE; }
+        }
         var best = null;
         columns.forEach(function (read) {
             for (var i = words ? read.key.indexOf(words) : -1; i >= 0; i = read.key.indexOf(words, i + 1)) {
                 var end = i + words.length;
-                var score = alike(reversed(read.key.slice(Math.max(0, i - 64), i)), before)
-                    + alike(read.key.slice(end, end + 64), after);
-                if (!best || score > best.score) { best = { read: read, from: i, to: end, score: score }; }
+                var spot = { read: read, from: i, to: end };
+                spot.score = alike(reversed(read.key.slice(Math.max(0, i - CONTEXT), i)) + EDGE, before)
+                    + alike(read.key.slice(end, end + CONTEXT) + EDGE, after);
+                if ((!best || spot.score > best.score) && belongs(read, spot, before, after)) { best = spot; }
             }
         });
         return best;
@@ -758,7 +837,7 @@
         }
         return {
             id: id, existing: around && around.highlight, range: rangeOf(read, from, to), selected: true,
-            prefix: read.key.slice(Math.max(0, from - 32), from), suffix: read.key.slice(to, to + 32),
+            prefix: read.key.slice(Math.max(0, from - CONTEXT), from), suffix: read.key.slice(to, to + CONTEXT),
             replaces: touching.map(function (one) { return one.highlight.id; })
         };
     }
@@ -823,7 +902,7 @@
         var quote = wordsOf(target.range);
         hidePop();
         window.getSelection().removeAllRanges();
-        api('POST', '/highlights', {
+        change(target.id, 'POST', '/highlights', {
             hadithId: target.id, quote: quote, prefix: target.prefix, suffix: target.suffix, replaces: target.replaces
         }).then(function (resp) { settleHighlight(target.id, resp); });
     }
@@ -831,7 +910,7 @@
     function unhighlight(id, highlightId) {
         hidePop();
         window.getSelection().removeAllRanges();
-        api('DELETE', '/highlights?hadith_id=' + encodeURIComponent(id) + '&id=' + encodeURIComponent(highlightId))
+        change(id, 'DELETE', '/highlights?hadith_id=' + encodeURIComponent(id) + '&id=' + encodeURIComponent(highlightId))
             .then(function (resp) { settleHighlight(id, resp); });
     }
 
@@ -908,10 +987,8 @@
     }
 
     function load(ids) {
-        var reader = auth.email;
         api('POST', '/lookup', { hadithIds: ids }).then(function (resp) {
             ids.forEach(function (id) { delete pending[id]; });
-            if (reader !== auth.email) { return; }
             if (!resp.ok) { failed = true; render(null); return; }
             ids.forEach(function (id) { notes[id] = null; });
             resp.data.notes.forEach(function (note) { notes[note.hadithId] = note; });
@@ -932,6 +1009,8 @@
             notes = {};
             editing = {};
             pending = {};
+            drafted = {};
+            turns = {};
             expanded = {};
             failed = false;
             auth = next;
@@ -939,6 +1018,7 @@
             paint();
             render(null);
         }
+        if (next.known) { try { localStorage.setItem(READER, next.email); } catch (e) { /* blocked */ } }
         schedule();
     }
 
@@ -970,6 +1050,9 @@
     }
 
     document.addEventListener('rewayaat:auth', onAuth);
+    window.addEventListener('storage', function (event) { if (event.key === READER) { checkReader(); } });
+    window.addEventListener('pageshow', function (event) { if (event.persisted) { checkReader(); } });
+    document.addEventListener('visibilitychange', checkReader);
     onAuth();
     // The search page adds cards as it goes, and Vue may reuse one for another narration.
     new MutationObserver(schedule).observe(document.body, {

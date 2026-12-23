@@ -32,6 +32,13 @@ class NoteMarkdownTest {
     }
 
     @Test
+    void absurdNestingStillRenders() {
+        assertFalse(markdown.toHtml(">".repeat(20_000) + " <b>x").contains("<b>"));
+        assertFalse(markdown.toHtml("[".repeat(20_000)).isEmpty());
+        assertFalse(markdown.toHtml("**a ".repeat(3_000) + "b** ".repeat(2_000)).isEmpty());
+    }
+
+    @Test
     void oneEnterIsANewLineAndArabicSurvives() {
         assertEquals("<p>الأول<br>الثاني</p>", markdown.toHtml("الأول\nالثاني").trim());
     }

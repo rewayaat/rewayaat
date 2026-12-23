@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
@@ -126,14 +127,15 @@ public class AuthController {
     public ResponseEntity<Map<String, Object>> me(
             @CookieValue(value = AuthService.AUTH_COOKIE, required = false) String sessionToken) throws Exception {
         UserAccount user = authService.authenticatedUser(sessionToken);
+        // Never kept: Back after signing out would replay it, and the page would think they are still in.
         Map<String, Object> response = new HashMap<>();
         if (user == null) {
             response.put("authenticated", false);
-            return new ResponseEntity<>(response, HttpStatus.OK);
+            return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(response);
         }
         response.put("authenticated", true);
         response.put("user", authService.publicUser(user));
-        return new ResponseEntity<>(response, HttpStatus.OK);
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(response);
     }
 
     @CrossOrigin(origins = {"*"}, allowCredentials = "false")
