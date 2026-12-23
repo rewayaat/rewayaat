@@ -442,8 +442,21 @@ class McpProtocolIntegrationTest {
         // The regression this guards: written as `book:"..."` inside the query string, the
         // clause was OR-ed against the search terms and widened the result set instead.
         Map<String, Object> other = call("search_hadith",
-                Map.of("query", "wept", "book", "Some Other Book"));
+                Map.of("query", "wept", "book", "Kafi"));
+        assertEquals("Al-Kāfi", other.get("book"), "A looser spelling is read as the book it means.");
         assertEquals(0, ((Number) other.get("total_matches")).intValue());
+        assertFalse(String.valueOf(other.get("note")).contains("do not restate"),
+                "Nothing in one book is not a miss across the corpus.");
+    }
+
+    @Test
+    void aBookTheCorpusDoesNotHoldIsAnErrorRatherThanAnEmptyResult() throws Exception {
+        Map<String, Object> result = callRaw("search_hadith",
+                Map.of("query", "wept", "book", "Some Other Book"));
+
+        assertEquals(Boolean.TRUE, result.get("isError"));
+        String text = (String) ((Map<?, ?>) ((List<?>) result.get("content")).get(0)).get("text");
+        assertTrue(text.contains("Test Book"), "The error must list the names that would work.");
     }
 
     @Test

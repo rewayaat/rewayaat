@@ -1,5 +1,6 @@
 package com.rewayaat.mcp.tools;
 
+import com.rewayaat.mcp.BookNames;
 import com.rewayaat.mcp.ChainView;
 import com.rewayaat.mcp.CorpusScope;
 import com.rewayaat.mcp.McpTool;
@@ -41,12 +42,14 @@ public class GetChapterTool implements McpTool {
     private static final int MAX_LIMIT_WITH_ISNAD = 6;
 
     private final NarrationRepository repository;
+    private final BookNames bookNames;
     private final NarratorService narrators;
     private final String baseUrl;
 
-    public GetChapterTool(NarrationRepository repository, NarratorService narrators,
+    public GetChapterTool(NarrationRepository repository, BookNames bookNames, NarratorService narrators,
                           @Value("${rewayaat.canonical-url:https://rewayaat.info}") String baseUrl) {
         this.repository = repository;
+        this.bookNames = bookNames;
         this.narrators = narrators;
         this.baseUrl = baseUrl;
     }
@@ -118,7 +121,7 @@ public class GetChapterTool implements McpTool {
 
     @Override
     public Map<String, Object> call(Map<String, Object> arguments) throws Exception {
-        String book = ToolArguments.requiredString(arguments, "book");
+        String book = bookNames.resolve(ToolArguments.requiredString(arguments, "book"));
         String chapter = ToolArguments.requiredString(arguments, "chapter");
         String volume = ToolArguments.optionalString(arguments, "volume", "");
         boolean withIsnad = ToolArguments.optionalBoolean(arguments, "include_isnad");
@@ -150,7 +153,7 @@ public class GetChapterTool implements McpTool {
         if (page.total() == 0) {
             out.put("note", "No chapter matched that book and title exactly. Titles must be "
                     + "copied verbatim from a search result - this is a failure to match a "
-                    + "title, not evidence about the corpus. " + CorpusScope.NO_RESULTS_NOTE);
+                    + "title, not evidence about the corpus.");
         } else if (page.total() > offset + narrations.size()) {
             out.put("note", "This chapter holds " + page.total() + " narrations; "
                     + narrations.size() + " are shown from offset " + offset

@@ -53,7 +53,7 @@ public class NarrationRepository {
      */
     private static final List<String> SUMMARY_FIELDS = List.of(
             "book", "volume", "part", "section", "chapter", "number",
-            "english", "arabic", "gradings", "topic_tags");
+            "english", "arabic", "gradings", "topic_tags", "kind");
 
     /**
      * The fields a tool search runs over, and what each is worth.
@@ -99,6 +99,7 @@ public class NarrationRepository {
         }
         List<String> all = new ArrayList<>(SUMMARY_FIELDS);
         all.addAll(CHAIN_FIELDS);
+        all.add("notes");
         return all;
     }
 

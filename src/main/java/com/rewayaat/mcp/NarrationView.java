@@ -1,5 +1,6 @@
 package com.rewayaat.mcp;
 
+import com.rewayaat.core.CorpusKinds;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -31,6 +32,9 @@ import java.util.Map;
  */
 public final class NarrationView {
 
+    static final String MASHYAKHA_NOTE = "This is an entry of al-Ṣadūq's mashyakha, not a narration: "
+            + "it gives his chain to a man whose narrations he quotes in the book without one.";
+
     private NarrationView() {
     }
 
@@ -46,6 +50,9 @@ public final class NarrationView {
         putIfPresent(out, "part", str(source.get("part")));
         putIfPresent(out, "chapter", str(source.get("chapter")));
         putIfPresent(out, "number", str(source.get("number")));
+        if (CorpusKinds.MASHYAKHA.equals(source.get(CorpusKinds.FIELD))) {
+            out.put("not_a_narration", MASHYAKHA_NOTE);
+        }
         out.put("english", str(source.get("english")));
         putIfPresent(out, "arabic", str(source.get("arabic")));
         List<String> gradings = gradings(source.get("gradings"));
@@ -73,6 +80,32 @@ public final class NarrationView {
         }
         return number.isEmpty() ? book : book + " #" + number;
     }
+
+    /**
+     * The label with what tells one «#589» from another: the volume, where the numbering starts
+     * again in each, and the compiler for the two titles two men share.
+     */
+    public static String label(String id, Map<String, Object> source) {
+        String book = str(source.get("book"));
+        String number = str(source.get("number"));
+        String volume = str(source.get("volume"));
+        if (book.isEmpty() || number.isEmpty()) {
+            return label(source);
+        }
+        if (id.contains("-Volume-") && !volume.isEmpty()) {
+            return book + ", vol. " + volume + ", #" + number;
+        }
+        for (Map.Entry<String, String> shared : SHARED_TITLES.entrySet()) {
+            if (id.startsWith(shared.getKey())) {
+                return book + " (" + shared.getValue() + ") #" + number;
+            }
+        }
+        return label(source);
+    }
+
+    private static final Map<String, String> SHARED_TITLES = Map.of(
+            "Al-Amali-Saduq", "al-Ṣadūq", "Al-Amali-Mufid", "al-Mufīd",
+            "Kitab-al-Ghayba-Tusi", "al-Ṭūsī", "Kitab-al-Ghayba-Numani", "al-Nuʿmānī");
 
     /** The canonical, user-openable page for a narration - what a client cites. */
     public static String url(String id, String baseUrl) {

@@ -104,7 +104,7 @@ public class SearchTool implements McpTool {
             row.put("id", narration.id());
             // The title has to carry the citation, because this shape has nowhere else to
             // put it - ChatGPT shows the title and cites the url, and drops everything else.
-            row.put("title", NarrationView.label(narration.source()));
+            row.put("title", NarrationView.label(narration.id(), narration.source()));
             row.put("url", NarrationView.url(narration.id(), baseUrl));
             results.add(row);
         }

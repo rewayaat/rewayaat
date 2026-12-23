@@ -97,7 +97,7 @@ public class VersesForHadithTool implements McpTool {
         NarrationRepository.Narration narration = repository.get(id);
         if (narration == null) {
             throw new IllegalArgumentException(
-                    "No narration with id '" + id + "'. " + CorpusScope.NO_RESULTS_NOTE);
+                    "No narration with id '" + id + "'. " + CorpusScope.UNKNOWN_ID_NOTE);
         }
 
         Map<String, Object> overview = insights.insightOverview(id, false, true);
@@ -115,7 +115,7 @@ public class VersesForHadithTool implements McpTool {
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("source", Map.of(
                 "id", id,
-                "citation", NarrationView.label(narration.source()),
+                "citation", NarrationView.label(narration.id(), narration.source()),
                 "url", NarrationView.url(id, baseUrl)));
         out.put("total_verses", overview.getOrDefault("count", 0));
         out.put("returned", verses.size());
