@@ -447,3 +447,35 @@ python3 scripts/quranic-insights/build_insights_index.py --root tmp/qlight-v2-ta
   Every field outside the candidates matched v3, apart from `span_verses` in the 716 narrations
   whose mention verses moved into the candidates. Re-apply the two U+FFFD quote fixes (Kāfī 2:654,
   3:1199) after any rebuild.
+
+## "Same teaching" links re-judged (2026-12-23)
+
+A blind audit of 340 shown links found about 98% right for quoted, explains, mention and surah
+links, about 88% for rulings and about 75% for `theme` ("Same teaching"): loose ties on short
+aphorisms, the right idea under the wrong verse (42:37 for 3:134), one item of a long list. All
+2,470 `theme` links were then re-read by Sonnet readers, 30 a batch, against a rubric with
+three outcomes: keep (with a new reason), move (to the verse that makes the point, giving its
+number and its first Arabic words), or hide. Calibration on the 54 audited links in the first
+300: 43 agreed, and the differences were borderline. Every move's number was checked against
+the Arabic the reader quoted (`quoted_verses.tokens` 3-grams over `quran.jsonl`). Readers saw
+the first 7,000 characters of a narration; verdicts they flagged as resting on the unseen part
+were re-read on the full text.
+
+The verdicts go in through `--link-overrides`, a JSON keyed `"<hadith_id>|<verse_key>"`:
+
+```
+python3 scripts/quranic-insights/build_insights_index.py ... --mentions \
+    --link-overrides tmp/qlight-v2-tahdhib/theme_overrides.json --out insights_v5
+```
+
+- Only `theme` links are touched. A move onto a verse the narration already links is dropped
+  (the existing link stays). The moved link gets the new verse's own tafsir and the reader's
+  reason, never the old verse's.
+- An echo, story or paraphrase phrase pointing at a hidden or moved-away verse is hidden too,
+  or `--mentions` would bring the link back. A quotation or a verse number stays, and shows as
+  a `mention` with the quoted words (Uyūn 1:180 quotes «أُمْطِرَ عَلَيْهِمْ حِجارَةً مِنْ سِجِّيلٍ»).
+- Result (insights_v5): of 2,470 theme links 1,540 kept, 359 moved (58 of them onto a verse
+  already linked, so dropped), 571 hidden; 78 loose phrases hidden with them. 9,766 docs,
+  14,989 links; 535 narrations lost their only links, 9,352 keep at least one candidate (the
+  `verses_for_hadith` coverage line). Re-apply the two U+FFFD quote fixes, then re-run
+  `verse_fields.py`: it clears every narration first, so the 535 lose their verse filter too.
