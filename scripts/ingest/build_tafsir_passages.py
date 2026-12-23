@@ -24,6 +24,13 @@ LEFT_OUT = {
     "ar-tafsir-al-qummi": "filed under the wrong surah",
     "divine-lights": "a running translation, not a commentary",
 }
+# Where a book's own verse numbers slip against the mushaf: (slug, surah) -> (first, last, shift)
+# for passages whose stored first verse lies in first..last. Al-Amthal files al-An'am 2-106 one
+# verse early: each of those 16 passages quotes the verse after its range and never its first
+# (the one on "6:103-106" is about 6:104-107, its title «ليس من واجبك الإكراه» is 6:107); the
+# two that quote too little to tell read the same way ("6:7-9" is the demand for an angel, 6:8;
+# "6:10" is «انظروا», 6:11). From 6:118 on every passage quotes its own first verse.
+RENUMBERED = {("ar-amthal", 6): (2, 106, 1)}
 # Books whose passage titles name the verses; the others are filed by their stored keys.
 TITLED = {"al-mizan", "ar-kanz-al-daqaiq", "enlightening-commentary", "imam-askari", "pooya-mir-ahmad-ali"}
 
@@ -99,6 +106,10 @@ def build(originals, out):
             continue
         surah = int(surah)
         text = (text or "").strip()
+        slip = RENUMBERED.get((slug, surah))
+        if slip and slip[0] <= lo <= slip[1]:
+            lo, hi = lo + slip[2], hi + slip[2]
+            stats[slug]["renumbered"] += 1
         said = titled_range(title) if slug in TITLED else None
         if said and said != (lo, hi):
             if said[0] <= lo and hi <= said[1] and said[1] - said[0] <= 40:
