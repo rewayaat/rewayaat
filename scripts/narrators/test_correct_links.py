@@ -61,3 +61,11 @@ def test_english_that_names_him_another_number_of_times_loses_his_links():
     apply_all([{"from": "n1", "to": "n3", "slug": "three", "ids": ["a:1"], "at": {"a:1": 20}}], sources)
     assert people(sources["a:1"]) == ["n1", "n3"]
     assert people(sources["a:1"], "chain_links_en") == []
+
+
+def test_a_link_moved_to_an_imam_is_marked_as_one():
+    sources = {"a:1": narration([("n1", 0)], [("n1", 0)])}
+    sources["a:1"]["chain_people"][0]["k"] = "name"
+    apply_all([{"from": "n1", "to": "i08", "slug": "ali-al-rida", "ids": ["a:1"]}], sources)
+    assert sources["a:1"]["chain_people"][0]["k"] == "imam"
+    assert "k" not in sources["a:1"]["chain_links"][0]

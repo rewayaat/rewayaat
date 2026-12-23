@@ -38,6 +38,8 @@ def corrected(source, old, new, slug, at=None):
             link.update(p=to or "", g=slug if to else "")
             if not to and "o" in link:
                 link["o"] = "none"
+            if to and to[0] == "i" and "k" in link:
+                link["k"] = "imam"
         out[field] = links if field == "chain_people" else [link for link in links if link["p"]]
     return out
 
