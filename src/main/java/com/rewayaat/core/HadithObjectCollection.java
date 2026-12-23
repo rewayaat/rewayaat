@@ -24,6 +24,10 @@ public class HadithObjectCollection {
     private Map<String, Long> bookCounts = new LinkedHashMap<>();
     @JsonIgnore
     private Map<String, Long> narratorCounts = new LinkedHashMap<>();
+    @JsonIgnore
+    private Map<String, Long> verseCounts = new LinkedHashMap<>();
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private List<Map<String, Object>> verseFacets;
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private List<Map<String, Object>> bookFacets;
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -107,6 +111,23 @@ public class HadithObjectCollection {
 
     public void setNarratorFacets(List<Map<String, Object>> narratorFacets) {
         this.narratorFacets = narratorFacets;
+    }
+
+    @JsonIgnore
+    public Map<String, Long> getVerseCounts() {
+        return verseCounts;
+    }
+
+    public void setVerseCounts(Map<String, Long> verseCounts) {
+        this.verseCounts = verseCounts == null ? new LinkedHashMap<>() : verseCounts;
+    }
+
+    public List<Map<String, Object>> getVerseFacets() {
+        return verseFacets;
+    }
+
+    public void setVerseFacets(List<Map<String, Object>> verseFacets) {
+        this.verseFacets = verseFacets;
     }
 
     public Map<String, Object> getAppliedFilters() {

@@ -1,5 +1,6 @@
 package com.rewayaat.mcp.tools;
 
+import com.rewayaat.mcp.BookNames;
 import com.rewayaat.mcp.ChainView;
 import com.rewayaat.mcp.CorpusScope;
 import com.rewayaat.mcp.McpTool;
@@ -36,15 +37,17 @@ public class SearchHadithTool implements McpTool {
     private static final int MAX_LIMIT_WITH_ISNAD = 6;
 
     private final NarrationRepository repository;
+    private final BookNames bookNames;
     private final HadithQueryService queryService;
     private final NarratorService narrators;
     private final String baseUrl;
 
-    public SearchHadithTool(NarrationRepository repository,
+    public SearchHadithTool(NarrationRepository repository, BookNames bookNames,
                             HadithQueryService queryService,
                             NarratorService narrators,
                             @Value("${rewayaat.canonical-url:https://rewayaat.info}") String baseUrl) {
         this.repository = repository;
+        this.bookNames = bookNames;
         this.queryService = queryService;
         this.narrators = narrators;
         this.baseUrl = baseUrl;
@@ -140,7 +143,7 @@ public class SearchHadithTool implements McpTool {
     public Map<String, Object> call(Map<String, Object> arguments) throws Exception {
         String query = ToolArguments.requiredString(arguments, "query");
         List<String> topicTags = ToolArguments.stringList(arguments, "topic_tags");
-        String book = ToolArguments.optionalString(arguments, "book", "");
+        String book = bookNames.resolve(ToolArguments.optionalString(arguments, "book", ""));
         boolean withIsnad = ToolArguments.optionalBoolean(arguments, "include_isnad");
         String language = ToolArguments.language(arguments);
         int limit = ToolArguments.boundedInt(arguments, "limit", DEFAULT_LIMIT, 1,
@@ -171,7 +174,12 @@ public class SearchHadithTool implements McpTool {
         out.put("returned", results.size());
         out.put("results", results);
         if (results.isEmpty()) {
-            out.put("note", CorpusScope.NO_RESULTS_NOTE
+            boolean narrowed = !book.isEmpty() || !topicTags.isEmpty();
+            out.put("note", (narrowed ? "Nothing matched inside the filters given ("
+                    + (book.isEmpty() ? "" : "book" + (topicTags.isEmpty() ? "" : " and "))
+                    + (topicTags.isEmpty() ? "" : "topic_tags, which must be tags seen in results")
+                    + "). That is not a statement about the whole corpus: search again without them."
+                    : CorpusScope.NO_RESULTS_NOTE)
                     + " Before concluding anything, try the Arabic phrasing - an English "
                     + "gloss often misses a narration this corpus does hold.");
         } else if (page.total() > offset + results.size()) {

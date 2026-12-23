@@ -104,5 +104,9 @@ class NarrationViewTest {
         assertEquals("Al-Kāfi", NarrationView.label(Map.of("book", "Al-Kāfi")));
         assertEquals("#690", NarrationView.label(Map.of("number", "690")));
         assertEquals("", NarrationView.label(Map.of()));
+        Map<String, Object> seven = Map.of("book", "Al-Kāfi", "number", "589", "volume", "7");
+        assertEquals("Al-Kāfi, vol. 7, #589", NarrationView.label("Al-Kafi-Volume-7-Kulayni:589", seven));
+        assertEquals("Al-Amālī (al-Mufīd) #27", NarrationView.label("Al-Amali-Mufid:27",
+                Map.of("book", "Al-Amālī", "number", "27", "volume", "1")));
     }
 }

@@ -113,4 +113,60 @@ class QuranicInsightsServiceTest {
         assertEquals(1, out.get("count"));
         assertFalse(out.containsKey("candidates"));
     }
+
+    private static Map<String, Object> v3Document() {
+        return map(
+                "quotes", List.of(
+                        map("verse_key", "21:52", "target", "21:52-54", "kind", "quote", "shown", true,
+                                "field", "arabic", "start", 10, "end", 20, "text", "ما هذه التماثيل",
+                                "occurrence", 2, "occurrences", 2, "also", List.of("26:70")),
+                        // An echo the pass was unsure of waits for a reviewer; a reader never sees it.
+                        map("verse_key", "3:103", "target", "3:103", "kind", "echo", "shown", false,
+                                "field", "arabic", "start", 30, "end", 40, "text", "حبل الله"),
+                        // A surah named by its opening words has no verse_key, only a target.
+                        map("verse_key", "", "target", "surah:112", "kind", "surah_name", "shown", true,
+                                "field", "english", "start", 0, "end", 10, "text", "Surah Ikhlas")),
+                "candidates", List.of(map("verse_key", "21:52", "surah_number", 21, "ayah_number", 52,
+                        "surah_name_english", "Al-Anbiyaa", "text_arabic", "إِذْ قَالَ لِأَبِيهِ",
+                        "kind", "quoted", "reason", "The Imam recites it.", "reason_ar", "يتلوها الإمام.")),
+                "span_verses", List.of(
+                        map("verse_key", "21:53", "surah_number", 21, "ayah_number", 53, "text_arabic", "قَالُوا۟"),
+                        map("verse_key", "3:103", "surah_number", 3, "ayah_number", 103, "text_arabic", "وَٱعْتَصِمُوا۟")),
+                "surahs", List.of(map("surah_number", 112, "surah_name_english", "Al-Ikhlaas", "ayah_count", 4)));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void verseQuotesKeepWhatAReaderMaySeeAndTheVersesItNeeds() {
+        Map<String, Object> out = service.verseQuotesFromSource(v3Document());
+        List<Map<String, Object>> quotes = (List<Map<String, Object>>) out.get("quotes");
+
+        assertEquals(2, quotes.size());
+        assertEquals("21:52-54", quotes.get(0).get("target"));
+        assertEquals(2, quotes.get(0).get("occurrence"));
+        assertEquals(List.of("26:70"), quotes.get(0).get("also"));
+        assertEquals("surah:112", quotes.get(1).get("target"));
+
+        Map<String, Object> verses = (Map<String, Object>) out.get("verses");
+        // 21:52 is a linked verse and brings its reason; 21:53 comes from the span pass's own
+        // cards; 3:103 belonged only to the hidden echo and is not sent.
+        assertEquals(List.of("21:52", "21:53"), List.copyOf(verses.keySet()));
+        assertEquals("The Imam recites it.", ((Map<String, Object>) verses.get("21:52")).get("reason"));
+        assertEquals(false, ((Map<String, Object>) verses.get("21:53")).get("linked"));
+        assertEquals(4, ((Map<String, Object>) ((Map<String, Object>) out.get("surahs")).get("112")).get("ayah_count"));
+    }
+
+    @Test
+    void aNarrationWithNothingAReaderMaySeeIsLeftOut() {
+        assertEquals(null, service.verseQuotesFromSource(map("quotes", List.of(map(
+                "verse_key", "3:103", "target", "3:103", "shown", false,
+                "field", "arabic", "start", 0, "end", 3, "text", "حبل")))));
+    }
+
+    @Test
+    void aRangeExpandsAndASurahDoesNot() {
+        assertEquals(List.of("21:52", "21:53", "21:54"), QuranicInsightsService.expandTarget("21:52-54"));
+        assertEquals(List.of("2:255"), QuranicInsightsService.expandTarget("2:255"));
+        assertEquals(List.of(), QuranicInsightsService.expandTarget("surah:112"));
+    }
 }

@@ -62,6 +62,10 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
     private List<String> narratorIds = Collections.emptyList();
     /** Book names (the {@code book} keyword values) of which any one may hold the narration. */
     private List<String> bookNames = Collections.emptyList();
+    /** Verse keys ({@code verse_keys}, «2:255») that must all be linked to the narration. */
+    private List<String> verseKeys = Collections.emptyList();
+    /** The verses counted in a result list: the thirty most linked, as with narrators. */
+    private static final int VERSE_FACETS = 30;
     /** False skips the book and narrator counts: the facet kill switch. */
     private boolean facetCounts = true;
     private final ObjectMapper mapper = new ObjectMapper();
@@ -84,6 +88,15 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
      */
     public QueryStringQueryResult withBooks(List<String> names) {
         this.bookNames = names == null ? Collections.emptyList() : List.copyOf(names);
+        return this;
+    }
+
+    /**
+     * Keeps only narrations linked to every one of these verses, as {@code verse_keys} on the
+     * narration holds them (scripts/quranic-insights/verse_fields.py). Validated upstream.
+     */
+    public QueryStringQueryResult withVerses(List<String> keys) {
+        this.verseKeys = keys == null ? Collections.emptyList() : List.copyOf(keys);
         return this;
     }
 
@@ -185,7 +198,8 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
         Highlight highlightBuilder = getHighlightBuilder(this.query);
         SearchRequest searchRequest = buildSearchRequest(query, highlightBuilder);
         boolean hasTopicTags = !topicTags.isEmpty() || !topicTagsAny.isEmpty();
-        boolean hasPins = hasTopicTags || !narratorIds.isEmpty() || !bookNames.isEmpty();
+        boolean hasPins = hasTopicTags || !narratorIds.isEmpty() || !bookNames.isEmpty()
+                || !verseKeys.isEmpty();
         // Only the first page counts; an append page already has its base on screen.
         boolean needsBase = hasPins && page == 0;
 
@@ -222,6 +236,7 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
             collection.setTopicTagFacets(extractTerms(resp, "topic_tag_counts"));
             collection.setBookCounts(extractTerms(resp, "book_counts"));
             collection.setNarratorCounts(narratorCountsOf(extractTerms(resp, "narrator_counts")));
+            collection.setVerseCounts(extractTerms(resp, "verse_counts"));
             return collection;
         }
     }
@@ -370,12 +385,16 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
                         // number here is the number on his page.
                         b.filter(f -> f.term(t -> t.field("chain_links.p.keyword").value(narratorId)));
                     }
+                    for (String verseKey : verseKeys) {
+                        b.filter(f -> f.term(t -> t.field("verse_keys").value(verseKey)));
+                    }
                     return b;
                 }))
                 .source(sourceConfig)
                 .from(from)
                 .size(size);
-        if (!narratorIds.isEmpty() || !bookNames.isEmpty() || !topicTags.isEmpty() || !topicTagsAny.isEmpty()) {
+        if (!narratorIds.isEmpty() || !bookNames.isEmpty() || !verseKeys.isEmpty()
+                || !topicTags.isEmpty() || !topicTagsAny.isEmpty()) {
             // Elasticsearch stops counting at 10,000 unless asked. Al-Kāfī alone is 14,242,
             // and the heading, the window cap and the denominator all need the true figure.
             builder.trackTotalHits(t -> t.enabled(true));
@@ -428,6 +447,7 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
             builder.aggregations("topic_tag_counts", a -> a.terms(t -> t.field("topic_tags").size(200)));
             if (facetCounts) {
                 builder.aggregations("narrator_counts", a -> a.terms(narratorTerms()));
+                builder.aggregations("verse_counts", a -> a.terms(t -> t.field("verse_keys").size(VERSE_FACETS)));
             }
             return;
         }
@@ -435,7 +455,8 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
             var nested = a.filter(bookFilter).aggregations(
                     "topic_tag_counts", sub -> sub.terms(t -> t.field("topic_tags").size(200)));
             if (facetCounts) {
-                nested = nested.aggregations("narrator_counts", sub -> sub.terms(narratorTerms()));
+                nested = nested.aggregations("narrator_counts", sub -> sub.terms(narratorTerms()))
+                        .aggregations("verse_counts", sub -> sub.terms(t -> t.field("verse_keys").size(VERSE_FACETS)));
             }
             return nested;
         });

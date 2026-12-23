@@ -5,10 +5,13 @@ import com.rewayaat.service.NarratorService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * What the Shia Rijal books say about a narrator, in their own words.
@@ -28,6 +31,10 @@ public class LookupNarratorTool implements McpTool {
 
     private static final int MAX_MATCHES = 5;
     private static final int MAX_ENTRIES = 12;
+    /** Zurāra's entries run to 95,000 characters; an answer that size is cut or refused by the client. */
+    private static final int ENTRY_CHARS = 1_800;
+    /** Asked for one book by name, the entry is given at length. */
+    private static final int ONE_BOOK_CHARS = 12_000;
 
     private final NarratorService narrators;
     private final String baseUrl;
@@ -83,6 +90,11 @@ public class LookupNarratorTool implements McpTool {
                                 "type", "string",
                                 "description", "A narrator id from an earlier answer, «n000515». "
                                         + "Give this instead of a name to fetch one man exactly."),
+                        "book", Map.of(
+                                "type", "string",
+                                "description", "Show only this Rijal book's entries, at length, "
+                                        + "named as in the answer: «Rijāl al-Najāshī». Use it when "
+                                        + "an entry came back with `text_cut`."),
                         "limit", Map.of(
                                 "type", "integer",
                                 "description", "How many matching narrators to return when "
@@ -95,6 +107,7 @@ public class LookupNarratorTool implements McpTool {
         String id = ToolArguments.optionalString(arguments, "id", "");
         String name = ToolArguments.optionalString(arguments, "name", "");
         int limit = ToolArguments.boundedInt(arguments, "limit", 3, 1, MAX_MATCHES);
+        String book = ToolArguments.optionalString(arguments, "book", "");
 
         if (!id.isEmpty()) {
             Map<String, Object> narrator = narrators.getNarrator(id);
@@ -102,7 +115,7 @@ public class LookupNarratorTool implements McpTool {
                 throw new IllegalArgumentException("No narrator with id '" + id + "'.");
             }
             Map<String, Object> out = new LinkedHashMap<>();
-            out.put("narrator", full(narrator));
+            out.put("narrator", full(narrator, book));
             return out;
         }
         if (name.isEmpty()) {
@@ -139,7 +152,12 @@ public class LookupNarratorTool implements McpTool {
         Map<String, Object> best = narrators.getNarrator(String.valueOf(rows.get(0).get("person_id")));
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("query", name);
-        out.put("narrator", best == null ? rows.get(0) : full(best));
+        out.put("narrator", best == null ? rows.get(0) : full(best, book));
+        if (best != null && !bears(best, name)) {
+            out.put("match_note", "None of this man's names contains what was typed. He is only the "
+                    + "nearest spelling the search found and is probably not the man meant. Do not "
+                    + "report him as '" + name + "'; try another spelling, or the Arabic.");
+        }
         if (!others.isEmpty()) {
             out.put("others_of_similar_name", others);
             out.put("note", "Several narrators answer to this name. Check the entries below "
@@ -149,7 +167,7 @@ public class LookupNarratorTool implements McpTool {
     }
 
     /** One narrator as an answer should carry him: his verdicts, and the entries behind them. */
-    private Map<String, Object> full(Map<String, Object> narrator) {
+    private Map<String, Object> full(Map<String, Object> narrator, String book) {
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("id", narrator.get("person_id"));
         out.put("name_ar", narrator.get("display_ar"));
@@ -175,7 +193,11 @@ public class LookupNarratorTool implements McpTool {
         out.put("verdicts", verdicts);
 
         List<Map<String, Object>> entries = new ArrayList<>();
+        int room = book.isEmpty() ? ENTRY_CHARS : ONE_BOOK_CHARS;
         for (Map<String, Object> entry : rows(narrator.get("entries"))) {
+            if (!book.isEmpty() && !plain(entry.get("book_title")).contains(plain(book))) {
+                continue;
+            }
             if (entries.size() >= MAX_ENTRIES) {
                 break;
             }
@@ -184,9 +206,13 @@ public class LookupNarratorTool implements McpTool {
             shown.put("author", entry.get("book_author"));
             shown.put("page", entry.get("page_first"));
             shown.put("heading_ar", entry.get("heading_ar"));
-            shown.put("text_ar", entry.get("text_ar"));
+            boolean cut = put(shown, "text_ar", entry.get("text_ar"), room);
             if (entry.get("text_en") != null) {
-                shown.put("text_en", entry.get("text_en"));
+                cut |= put(shown, "text_en", entry.get("text_en"), room);
+            }
+            if (cut) {
+                shown.put("text_cut", "This entry is longer than shown. The rest is on his page"
+                        + (book.isEmpty() ? ", or ask again with his id and this `book`." : "."));
             }
             if (entry.get("generation") != null) {
                 shown.put("kept_company_with", entry.get("generation"));
@@ -201,6 +227,38 @@ public class LookupNarratorTool implements McpTool {
         out.put("generations", narrator.get("generations"));
         out.put("cities_or_tribes", narrator.get("cities_or_tribes"));
         return out;
+    }
+
+    /** Puts the text, no longer than {@code room}; true when some was left out. */
+    private static boolean put(Map<String, Object> shown, String key, Object text, int room) {
+        String all = text == null ? "" : text.toString();
+        boolean cut = all.length() > room;
+        int end = cut ? Math.max(all.lastIndexOf(' ', room), room / 2) : 0;
+        shown.put(key, cut ? all.substring(0, end) + " …" : text);
+        return cut;
+    }
+
+    /** Whether any of his names holds a word of what was asked for. */
+    private static boolean bears(Map<String, Object> narrator, String asked) {
+        StringBuilder names = new StringBuilder(plain(narrator.get("display_en")))
+                .append(' ').append(plain(narrator.get("display_ar")));
+        for (String field : List.of("names_ar", "names_en", "search_ar", "titles")) {
+            names.append(' ').append(plain(narrator.get(field)));
+        }
+        for (String word : plain(asked).split(" ")) {
+            if (word.length() > 2 && !COMMON.contains(word) && names.indexOf(word) >= 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static final Set<String> COMMON = Set.of("ibn", "bin", "abu", "abi", "بن", "ابن", "ابو", "ابي");
+
+    private static String plain(Object value) {
+        return Normalizer.normalize(value == null ? "" : value.toString(), Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "").toLowerCase(Locale.ROOT)
+                .replaceAll("[ʿʾ'‘’`ـ]", "").replaceAll("[^\\p{L}]+", " ").trim();
     }
 
     @SuppressWarnings("unchecked")

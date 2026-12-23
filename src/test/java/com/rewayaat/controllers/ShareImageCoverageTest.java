@@ -181,8 +181,10 @@ class ShareImageCoverageTest {
                 "notesFor still falls back to the English note on the Arabic card");
 
         // And the query has to fetch the twin, or the card asks for a field it never got.
+        // The field list lives with the card (HadithCardFactory.CARD_FIELDS); the chapter
+        // page and the verse page both fetch it.
         String pages = Files.readString(
-                Path.of("src/main/java/com/rewayaat/controllers/BookPageController.java"),
+                Path.of("src/main/java/com/rewayaat/service/HadithCardFactory.java"),
                 StandardCharsets.UTF_8);
         String fields = pages.substring(pages.indexOf("buildCardFields()"));
         fields = fields.substring(0, fields.indexOf("return List.copyOf"));

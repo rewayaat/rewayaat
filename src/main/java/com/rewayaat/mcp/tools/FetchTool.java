@@ -1,13 +1,14 @@
 package com.rewayaat.mcp.tools;
 
-import com.rewayaat.mcp.ChainView;
 import com.rewayaat.mcp.CorpusScope;
+import com.rewayaat.mcp.ChainView;
 import com.rewayaat.mcp.McpTool;
 import com.rewayaat.mcp.NarrationRepository;
 import com.rewayaat.mcp.NarrationView;
 import com.rewayaat.service.NarratorService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import org.springframework.web.util.HtmlUtils;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -61,7 +62,7 @@ public class FetchTool implements McpTool {
     @Override
     public String description() {
         return "Retrieves the full Arabic and English text of one narration by its id, along "
-                + "with its book, chapter, number and any scholarly gradings, and its chain of "
+                + "with its book, chapter, number, footnotes and any scholarly gradings, and its chain of "
                 + "transmission (`metadata.isnad`, in English with the Arabic beside it): each step as printed, the narrator it was "
                 + "resolved to with a link to his page, and an explicit status where a step "
                 + "could not be named. Ids come from the `search` tool. Cite the returned url, not the number on "
@@ -72,7 +73,9 @@ public class FetchTool implements McpTool {
                 + "chosen from the neighbouring names) or `convention` (a bare name taken to "
                 + "mean a particular man in this author's chains) - say which when it matters. "
                 + "Steps marked `unidentified`, `ambiguous` or `group` are unanswered on "
-                + "purpose: do not fill them in. Steps are in printed order, compiler's source "
+                + "purpose: do not fill them in. A `group` with `members` is the exception: "
+                + "al-Kulayni himself said who they are. Footnotes are the editors' and are not "
+                + "part of the narration. Steps are in printed order, compiler's source "
                 + "first, Imam last. A narration with no steps may simply have no analysed "
                 + "chain, which is not the same as having none. Narrator pages and the "
                 + "`lookup_narrator` tool tell you what the Rijal books say about each man; "
@@ -109,7 +112,7 @@ public class FetchTool implements McpTool {
         NarrationRepository.Narration narration = repository.get(id, true);
         if (narration == null) {
             throw new IllegalArgumentException(
-                    "No narration with id '" + id + "'. " + CorpusScope.NO_RESULTS_NOTE
+                    "No narration with id '" + id + "'. " + CorpusScope.UNKNOWN_ID_NOTE
                     + " Ids come from the `search` tool and look like "
                     + "'Al-Kafi-Volume-4-Kulayni:690'.");
         }
@@ -117,7 +120,7 @@ public class FetchTool implements McpTool {
         Map<String, Object> source = narration.source();
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("id", narration.id());
-        out.put("title", NarrationView.label(source));
+        out.put("title", NarrationView.label(narration.id(), source));
         out.put("text", text(source));
         out.put("url", NarrationView.url(narration.id(), baseUrl));
         Map<String, Object> metadata = metadata(source);
@@ -153,6 +156,14 @@ public class FetchTool implements McpTool {
             }
         }
         Map<String, Object> shaped = NarrationView.summary("", source, "");
+        if (shaped.containsKey("not_a_narration")) {
+            metadata.put("not_a_narration", shaped.get("not_a_narration"));
+        }
+        String notes = NarrationView.str(source.get("notes"));
+        if (!notes.isEmpty()) {
+            metadata.put("footnotes", HtmlUtils.htmlUnescape(notes.replaceAll("(?i)</p>|<br\\s*/?>", "\n")
+                    .replaceAll("<[^>]+>", "")).trim());
+        }
         if (shaped.containsKey("gradings")) {
             metadata.put("gradings", shaped.get("gradings"));
         }

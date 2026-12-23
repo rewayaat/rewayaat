@@ -1,6 +1,8 @@
 package com.rewayaat.mcp.tools;
 
+import com.rewayaat.mcp.BookNames;
 import com.rewayaat.mcp.ChainView;
+import com.rewayaat.mcp.CorpusScope;
 import com.rewayaat.mcp.McpTool;
 import com.rewayaat.mcp.NarrationRepository;
 import com.rewayaat.mcp.NarrationView;
@@ -45,13 +47,15 @@ public class HadithOfNarratorTool implements McpTool {
     private static final Pattern PERSON_ID = Pattern.compile("^(?:n\\d{6}|i\\d{2})$");
 
     private final NarrationRepository repository;
+    private final BookNames bookNames;
     private final NarratorService narrators;
     private final String baseUrl;
 
-    public HadithOfNarratorTool(NarrationRepository repository, NarratorService narrators,
+    public HadithOfNarratorTool(NarrationRepository repository, BookNames bookNames, NarratorService narrators,
                                 @Value("${rewayaat.canonical-url:https://rewayaat.info}")
                                 String baseUrl) {
         this.repository = repository;
+        this.bookNames = bookNames;
         this.narrators = narrators;
         this.baseUrl = baseUrl;
     }
@@ -73,14 +77,14 @@ public class HadithOfNarratorTool implements McpTool {
                 + "the chain he is (`his_place`: the step, the words printed, and how he was "
                 + "identified there). Get the id from `lookup_narrator`, or from a step of the "
                 + "`isnad` that `fetch` returns. Imams have ids too, and the same call lists "
-                + "the narrations that name them in a chain.\\n\\n"
+                + "the narrations that name them in a chain.\n\n"
                 + "This matches the man, not his name, so it does not drown in other men who "
                 + "bear the same name the way a keyword search does. The price is that it "
                 + "counts only steps the books let us name. A step left unanswered - a name "
                 + "several men hold, a man no Rijal entry covers - is linked to nobody, so "
                 + "`total_narrations` is a floor, not a census, and a narration he did "
                 + "transmit may be missing. A low count or a zero is not evidence he narrated "
-                + "little.\\n\\n"
+                + "little.\n\n"
                 + "Read `basis` on every row before saying he narrated something. `sole_name` "
                 + "is a plain match; `context` and `convention` are inferences, the second "
                 + "resting on how this author's chains are conventionally read. Results are "
@@ -123,7 +127,7 @@ public class HadithOfNarratorTool implements McpTool {
     @Override
     public Map<String, Object> call(Map<String, Object> arguments) throws Exception {
         String id = ToolArguments.requiredString(arguments, "id");
-        String book = ToolArguments.optionalString(arguments, "book", "");
+        String book = bookNames.resolve(ToolArguments.optionalString(arguments, "book", ""));
         String language = ToolArguments.language(arguments);
         int limit = ToolArguments.boundedInt(arguments, "limit", DEFAULT_LIMIT, 1, MAX_LIMIT);
         int offset = ToolArguments.boundedInt(arguments, "offset", 0, 0, 9_000);
@@ -171,7 +175,7 @@ public class HadithOfNarratorTool implements McpTool {
         String floor = "This counts narrations where a chain step was linked to him; steps left "
                 + "unanswered are not counted, so it is a lower bound.";
         if (page.total() == 0) {
-            out.put("note", "No narration in these 18 books has a chain step linked to this "
+            out.put("note", "No narration in these " + CorpusScope.BOOK_COUNT + " books has a chain step linked to this "
                     + "man" + (book.isEmpty() ? "" : " in that book") + ". " + floor
                     + " A man the books mention only in a chain, or only under a name several "
                     + "men share, can stand in many chains and show none here."

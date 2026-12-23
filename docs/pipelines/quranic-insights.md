@@ -93,6 +93,92 @@ Only `hadith_id`, `hadith_book`, `top_verse_keys`, `candidate_count`, `generated
 rewayaat_quranic_light_filtered` points the app back at the v1 index, which the v2
 code still reads (no reasons or previews; everything else as before).
 
+## v3 — span pass (prepared 2026-11-27, run 2026-12-22)
+
+Makes every phrase in a narration that points at the Qur'an clickable: a quote of any
+length, a citation number in any format, a surah by name or nickname, a named verse
+(«آية الكرسي»), a recited passage, a high-confidence echo or story. It also links verses the
+review never saw, and writes one record per verse and narration for a future verse page.
+
+**Why agents.** Measured per book before the design (2026-11-27). The detectors miss short
+quotes after a lead-in (~565, «في قول الله عز وجل «إن الحسنات يذهبن السيئات»»). English
+placement depends on the translator: ʿUyūn, al-Tawḥīd and al-Khiṣāl almost never cite
+numbers, al-Tawḥīd often uses no quotation marks. Echoes need a reader. A blind Opus read of
+375 narrations no detector flagged found no missed quotes, numbers or names, but echoes in
+about 4% of them, and phrases in about 12% of linked narrations that share no wording with
+their verse. Thawāb al-Aʿmāl's Arabic is typed with Persian ی/ک, which quoted_verses.py now
+folds (15 → 74 quoting narrations).
+
+| # | Step | Script | Agents |
+|---|------|--------|--------|
+| 1 | Quotes and citations (Persian letters folded) | `quoted_verses.py` | — |
+| 2 | Lead-in quotes, surahs, named verses, spelled-out references, chapter titles, echoes | `verse_mentions.py` | — |
+| 3 | Batches: every narration any detector, the link review or a Qur'an marker flags (10,451), by text size | `prepare_span_batches.py` | — |
+| 4 | Mark the phrases, both languages and the chapter title; new links with reasons | `SPAN_INSTRUCTIONS.md`, `validate_spans.py`, `span_pass.workflow.js` | Sonnet, 501 batches |
+| 5 | Build: spans into `quotes`, new links into `candidates`, `verse_links` records | `build_insights_index.py --spans` | — |
+| 6 | Load both, dated; move the aliases | `load_insights_index.py` | — |
+
+Pilot (69 narrations, all 21 books, every detector): 244 phrases, none wrong on audit;
+the fixes were rules (`kind: none` for verses only used in a supplication, a ziyara or a
+recited passage; a chapter heading run into the text is not marked; verse words in someone's
+own speech are an echo). Pilot outputs are in `spans/pilot-outputs/` (older instructions,
+so the full run redoes them). Projected cost of the full run: about 45–52M tokens.
+
+```bash
+cd ~/git/rewayaat-tafsir-links
+python3 scripts/quranic-insights/quoted_verses.py --hadith tmp/qlight-v2/sources/hadith.jsonl \
+    --quran tmp/qlight-v2/sources/quran.jsonl --out tmp/qlight-v2/quoted_verses.jsonl
+python3 scripts/quranic-insights/verse_mentions.py --root tmp/qlight-v2
+python3 scripts/quranic-insights/prepare_span_batches.py --root tmp/qlight-v2      # -> spans/inputs (done)
+python3 scripts/quranic-insights/validate_spans.py --pending tmp/qlight-v2/spans/inputs tmp/qlight-v2/spans/outputs > pending.json
+# Workflow({scriptPath: "scripts/quranic-insights/span_pass.workflow.js", args: <the list in pending.json>})
+# repeat the two lines above until nothing is pending (each rerun takes only failed or missing batches)
+python3 scripts/quranic-insights/validate_spans.py --all tmp/qlight-v2/spans/inputs tmp/qlight-v2/spans/outputs
+python3 scripts/quranic-insights/build_insights_index.py --generated-at <ISO time> \
+    --spans tmp/qlight-v2/spans/outputs --out insights_v3
+python3 scripts/quranic-insights/load_insights_index.py --es-host <host> --index rewayaat_quranic_insights_<date> \
+    --docs tmp/qlight-v2/insights_v3.jsonl --mapping tmp/qlight-v2/insights_v3_mapping.json
+python3 scripts/quranic-insights/load_insights_index.py --es-host <host> --alias rewayaat_verse_links \
+    --index rewayaat_verse_links_<date> --docs tmp/qlight-v2/verse_links_v3.jsonl \
+    --mapping tmp/qlight-v2/verse_links_v3_mapping.json --alias-to rewayaat_verse_links_<date>
+python3 scripts/quranic-insights/load_insights_index.py --es-host <host> --alias-to rewayaat_quranic_insights_<date>
+```
+
+**Later runs only read what changed.** Every output carries the narration's `text_hash`
+(Arabic, English and chapter). `prepare_span_batches.py --skip-done spans/outputs --out
+spans/inputs-<date>` leaves out narrations already done with the same text; the build
+ignores a span output whose hash no longer matches the narration (`spans_stale_text_changed`).
+Spans are stored as exact text plus occurrence, and placed again at build time.
+
+**Echoes.** An echo, story or paraphrase marked `medium` is stored with `shown: false`; the
+page must show only `shown` spans. A separate Opus read of Mīzān al-Ḥikma, Nahj al-Balāgha
+and al-Khiṣāl (about 6,500 short narrations not in the pass, ~60% of the estimated missed
+echoes) was considered and left optional: Sonnet found 44% of the echoes Opus found on the
+blind set.
+
+### v3 document additions
+
+```
+quotes: [{verse_key, target: "2:255" | "21:52-58" | "surah:112", surah, source: "span",
+          kind: quote|partial_quote|variant|paraphrase|number|surah_name|named_verse|echo|story,
+          confidence: high|medium, shown, field: arabic|english|chapter, start, end, text, also}]
+span_verse_keys, span_surahs                # mapped: every verse / surah a shown phrase points at
+span_verses: [{verse_key, surah_number, ayah_number, surah names, text_arabic, text_english}]
+                                            # verses a phrase points at that are not candidates
+surahs: [{surah_number, surah_name_english, surah_name_arabic, ayah_count,
+          opening_arabic, opening_english}]
+text_hash, version: "v3"
+```
+
+A narration whose only references are phrases (a surah named, a verse used in a prayer) now
+has a document with `candidate_count: 0`. The current `readQuotes` keeps only Arabic and
+English spans with a verse key, and ignores `shown`; the clickable-text UI must read `shown`,
+`target` and the chapter field.
+
+`verse_links` (alias `rewayaat_verse_links`), id `<verse_key or surah:N>|<hadith_id>`:
+`verse_key, surah_number, ayah_number, hadith_id, hadith_book, link_kind, reason, reason_ar,
+span_kinds, phrases[{field, text, kind, confidence, shown}], shown, generated_at`.
+
 ## Stage Status
 
 | # | Stage | Script | State |
@@ -284,3 +370,50 @@ GET /v1/narrations/quranic_insights?id={hadithId}&count_only=true
 plus the narration's `quotes` spans. `count_only` serves the badge count. The Tafsir
 panel shows the reason with a kind badge, the reader's language first, and each
 passage as its preview with the whole passage behind Show more.
+
+### The 2026-12-22 run
+
+- **Main corpus:** 501 batches, 10,451 narrations, 3 Sonnet agents at a time. Every batch passed the validator, using 48.2M tokens.
+- **Tahdhīb al-Aḥkām:** 74 more batches covering 1,920 narrations, 7.1M tokens. It was loaded the same day by a separate session.
+  - Its inputs were built in a second root, `tmp/qlight-v2-tahdhib`:
+    - `sources/hadith.jsonl` is the main dump plus a fresh dump of the Tahdhīb staging index;
+    - `insights_v2.jsonl` is the main file plus Tahdhīb's own v2 build;
+    - `review/{inputs,outputs}` symlink both review runs, prefixed `main_` and `tahdhib_`;
+    - `light.jsonl` is concatenated.
+  - The span inputs hold the Tahdhīb records only.
+- **The v3 build runs from that combined root**, so Tahdhīb's links are kept:
+
+```
+python3 scripts/quranic-insights/build_insights_index.py --root tmp/qlight-v2-tahdhib --generated-at <date> \
+    --spans tmp/qlight-v2/spans/outputs --spans tmp/qlight-v2-tahdhib/spans/outputs --out insights_v3
+```
+
+- **Check before trusting the build:** run the same command without `--spans`. It must reproduce what prod serves, apart from:
+  - 18 Thawāb narrations, from the Persian-letter fix;
+  - Tahdhīb 3:235, whose offsets on prod were stale after a later English cleanup.
+- **Result:** 10,301 docs and 14,000 links, 1,966 of them added by the span pass. 31,089 phrases are shown and 3,122 hidden. 17,951 verse_link records.
+- **Overlaps:** a page cannot draw a link inside a link. The build settles overlapping spans (0.1% of them):
+  - a nested span moves to the next free occurrence of its text, or is dropped;
+  - two spans with the same range are merged.
+- **Agents' notes:** in `tmp/qlight-v2/spans/agent_notes.json`. They list printed verse numbers in the English that point at the wrong verse, English that belongs to a different narration, and reviewed links on the neighbouring verse. These are the data for a fix list.
+
+**Checked against prod's text before loading (2026-12-23).** The page finds each phrase by its
+words, so what matters is that the words are still in prod's text, which kept changing after the
+pass read it (the corpus repairs on master, the Tahdhīb English cleanup). All 30,460 shown phrases
+in 5,487 narrations were looked up in `rewayaat_hadith` on prod: 30,451 found as they are, 9 found
+once spaces are ignored (the page does the same), 2 missing. Those two (al-Kāfī 2:654 and 3:1199)
+had been read with a broken character, «رَق��يبٌ», that the repair has since mended; their text and
+offsets were set to prod's in `insights_v3.jsonl` (the file before is kept as
+`insights_v3.before-fffd.jsonl`). After that, none missing. Rerun the check before any later load.
+
+### Verse fields on the narrations (2026-12-23)
+
+The search's Verse filter and the unlisted `/quran` pages count by `verse_keys` and
+`verse_surahs` on the narration index, written from `verse_links_v3.jsonl` by
+`scripts/quranic-insights/verse_fields.py` (shown links only; a surah a narration names counts
+in `verse_surahs` alone). They live only on the narration documents, so **every rebuild or copy
+of the narration index must run the script again**, as it does chain_links, or the filter goes
+empty. On prod they were written in place on `rewayaat_hadith_20261222` (10,301 narrations;
+snapshot `before-verse-links-20261223`). `--clear-only` takes them away again.
+
+Why each narration is linked (the verse page's reasons) is read from `rewayaat_verse_links`.

@@ -17,8 +17,9 @@ public final class CorpusScope {
     /** Number of books indexed. Asserted against the live index by the MCP tool tests. */
     public static final int BOOK_COUNT = 22;
 
-    /** Number of narrations indexed, for the descriptions that state the corpus size. */
-    public static final int NARRATION_COUNT = 57046;
+    /** Number of narrations, for the descriptions that state the corpus size: the index less the 395
+     * entries of al-Ṣadūq's mashyakha (see CorpusKinds), which search does not return either. */
+    public static final int NARRATION_COUNT = 56651;
 
     /** The books in catalogue order, most narrations first. */
     public static final String SCOPE_SENTENCE =
@@ -31,6 +32,10 @@ public final class CorpusScope {
             + "Faḍaʾil al-Shīʿa). A narration that is absent is absent FROM THESE BOOKS; "
             + "that is not evidence it does not exist elsewhere in the tradition, and must "
             + "not be reported as such.";
+
+    /** For an id that matches nothing: a mistyped id is no finding about the books, either way. */
+    public static final String UNKNOWN_ID_NOTE = "That is a wrong id, not a finding: do not restate it "
+            + "as a narration missing from these " + BOOK_COUNT + " books. Search for its words instead.";
 
     /** The note attached to an empty result set, where the distinction actually bites. */
     public static final String NO_RESULTS_NOTE =

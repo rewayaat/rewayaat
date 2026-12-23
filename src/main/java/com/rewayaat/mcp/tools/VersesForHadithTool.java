@@ -36,7 +36,7 @@ public class VersesForHadithTool implements McpTool {
 
     /** Measured when the index was built; see docs/pipelines/quranic-insights.md. */
     private static final String COVERAGE =
-            "9,076 of the 57,046 narrations have at least one.";
+            "9,620 of the 56,651 narrations have at least one.";
 
     private final QuranicInsightsService insights;
     private final NarrationRepository repository;
@@ -97,7 +97,7 @@ public class VersesForHadithTool implements McpTool {
         NarrationRepository.Narration narration = repository.get(id);
         if (narration == null) {
             throw new IllegalArgumentException(
-                    "No narration with id '" + id + "'. " + CorpusScope.NO_RESULTS_NOTE);
+                    "No narration with id '" + id + "'. " + CorpusScope.UNKNOWN_ID_NOTE);
         }
 
         Map<String, Object> overview = insights.insightOverview(id, false, true);
@@ -115,7 +115,7 @@ public class VersesForHadithTool implements McpTool {
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("source", Map.of(
                 "id", id,
-                "citation", NarrationView.label(narration.source()),
+                "citation", NarrationView.label(narration.id(), narration.source()),
                 "url", NarrationView.url(id, baseUrl)));
         out.put("total_verses", overview.getOrDefault("count", 0));
         out.put("returned", verses.size());

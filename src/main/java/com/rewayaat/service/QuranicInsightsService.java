@@ -176,26 +176,184 @@ public class QuranicInsightsService {
         );
     }
 
-    /** Quote spans, kept only when they name a verse and a field the page can find. */
+    /**
+     * Quote spans, kept only when they point at a verse or a surah, in a field the page draws.
+     *
+     * <p>Since v3 the span pass stores the uncertain ones too (an echo it was not sure of), with
+     * {@code shown: false}: they wait for a reviewer and are never given to a reader. A v2 span
+     * has no {@code shown} and no {@code target}, and is a verse quote.
+     */
     private List<Map<String, Object>> readQuotes(Object raw) {
         List<Map<String, Object>> quotes = new ArrayList<>();
         for (Map<String, Object> q : readMapList(raw)) {
+            if (Boolean.FALSE.equals(q.get("shown"))) {
+                continue;
+            }
             String verseKey = safeText(q.get("verse_key"));
+            String target = safeText(q.get("target"));
+            if (target.isBlank()) {
+                target = verseKey;
+            }
+            boolean surah = target.startsWith("surah:");
             String field = safeText(q.get("field"));
             String text = safeText(q.get("text"));
-            if (verseKey.isBlank() || text.isBlank() || !(field.equals("arabic") || field.equals("english"))) {
+            if ((verseKey.isBlank() && !surah) || text.isBlank()
+                    || !(field.equals("arabic") || field.equals("english"))) {
                 continue;
             }
             Map<String, Object> quote = new LinkedHashMap<>();
             quote.put("verse_key", verseKey);
+            quote.put("target", target);
+            quote.put("kind", safeText(q.get("kind")));
             quote.put("source", safeText(q.get("source")));
             quote.put("field", field);
             quote.put("start", intValue(q.get("start")));
             quote.put("end", intValue(q.get("end")));
             quote.put("text", text);
+            quote.put("occurrence", Math.max(1, intValue(q.get("occurrence"))));
+            quote.put("occurrences", Math.max(1, intValue(q.get("occurrences"))));
+            quote.put("also", readStringList(q.get("also")));
             quotes.add(quote);
         }
         return quotes;
+    }
+
+    /** "2:255" → [2:255]; "21:52-58" → [21:52 … 21:58], at most twelve; a surah → []. */
+    static List<String> expandTarget(String target) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("(\\d+):(\\d+)(?:-(\\d+))?")
+                .matcher(target == null ? "" : target.trim());
+        if (!m.matches()) {
+            return List.of();
+        }
+        int from = Integer.parseInt(m.group(2));
+        int to = m.group(3) == null ? from : Integer.parseInt(m.group(3));
+        List<String> keys = new ArrayList<>();
+        for (int a = from; a <= Math.min(to, from + 11); a++) {
+            keys.add(m.group(1) + ":" + a);
+        }
+        return keys;
+    }
+
+    private static final List<String> VERSE_QUOTE_FIELDS = List.of(
+            "quotes", "span_verses", "surahs",
+            "candidates.verse_key", "candidates.kind", "candidates.reason", "candidates.reason_ar",
+            "candidates.text_arabic", "candidates.text_english", "candidates.surah_name_english",
+            "candidates.surah_name_arabic", "candidates.surah_number", "candidates.ayah_number");
+
+    /**
+     * Where the text of each narration quotes, cites or names the Qur'an, for many narrations
+     * at once, with the verses and surahs those places point at.
+     *
+     * <p>The page makes each place a link that opens the verse in place. A chapter page draws
+     * twenty cards and a search page ten, so this is one multi-get for the page, and only the
+     * fields that card needs: the tafsir passages stay behind for the Qur'an panel. A narration
+     * with nothing to mark is left out.
+     */
+    public Map<String, Object> verseQuotes(List<String> hadithIds) {
+        List<String> ids = hadithIds == null ? List.of() : hadithIds.stream()
+                .map(this::safeText)
+                .filter(id -> !id.isBlank())
+                .distinct()
+                .limit(100)
+                .toList();
+        Map<String, Object> narrations = new LinkedHashMap<>();
+        if (enabled && !ids.isEmpty()) {
+            try (ESClientProvider provider = new ESClientProvider()) {
+                MgetResponse<Map> response = provider.client().mget(
+                        r -> r.index(indexName).ids(ids).sourceIncludes(VERSE_QUOTE_FIELDS), Map.class);
+                for (MultiGetResponseItem<Map> item : response.docs()) {
+                    if (item.result() == null || !item.result().found() || item.result().source() == null) {
+                        continue;
+                    }
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> source = item.result().source();
+                    Map<String, Object> entry = verseQuotesFromSource(source);
+                    if (entry != null) {
+                        narrations.put(item.result().id(), entry);
+                    }
+                }
+            } catch (Exception e) {
+                // Plain text is the page as it was before; nothing is lost but the links.
+                LOGGER.warn("Could not load verse quotes", e);
+            }
+        }
+        Map<String, Object> payload = new LinkedHashMap<>();
+        payload.put("narrations", narrations);
+        return payload;
+    }
+
+    /** One narration's quotes and the verses and surahs they need; package-visible for tests. */
+    Map<String, Object> verseQuotesFromSource(Map<String, Object> source) {
+        List<Map<String, Object>> quotes = readQuotes(source.get("quotes"));
+        if (quotes.isEmpty()) {
+            return null;
+        }
+        LinkedHashSet<String> wanted = new LinkedHashSet<>();
+        LinkedHashSet<Integer> wantedSurahs = new LinkedHashSet<>();
+        for (Map<String, Object> q : quotes) {
+            String target = (String) q.get("target");
+            if (target.startsWith("surah:")) {
+                wantedSurahs.add(intValue(target.substring(6)));
+                continue;
+            }
+            wanted.addAll(expandTarget(target));
+            @SuppressWarnings("unchecked")
+            List<String> also = (List<String>) q.get("also");
+            for (String a : also) {
+                wanted.addAll(expandTarget(a));
+            }
+        }
+        Map<String, Object> verses = new LinkedHashMap<>();
+        for (Map<String, Object> c : readMapList(source.get("candidates"))) {
+            String key = safeText(c.get("verse_key"));
+            if (wanted.contains(key) && !verses.containsKey(key)) {
+                verses.put(key, verseCard(c, true));
+            }
+        }
+        for (Map<String, Object> v : readMapList(source.get("span_verses"))) {
+            String key = safeText(v.get("verse_key"));
+            if (wanted.contains(key) && !verses.containsKey(key)) {
+                verses.put(key, verseCard(v, false));
+            }
+        }
+        Map<String, Object> surahs = new LinkedHashMap<>();
+        for (Map<String, Object> s : readMapList(source.get("surahs"))) {
+            int n = intValue(s.get("surah_number"));
+            if (wantedSurahs.contains(n)) {
+                Map<String, Object> card = new LinkedHashMap<>();
+                card.put("surah_number", n);
+                card.put("surah_name_english", safeText(s.get("surah_name_english")));
+                card.put("surah_name_arabic", safeText(s.get("surah_name_arabic")));
+                card.put("ayah_count", intValue(s.get("ayah_count")));
+                card.put("opening_arabic", safeText(s.get("opening_arabic")));
+                card.put("opening_english", safeText(s.get("opening_english")));
+                surahs.put(String.valueOf(n), card);
+            }
+        }
+        Map<String, Object> entry = new LinkedHashMap<>();
+        entry.put("quotes", quotes);
+        entry.put("verses", verses);
+        entry.put("surahs", surahs);
+        return entry;
+    }
+
+    /** A verse as the popover shows it; a linked verse brings the reason it is linked. */
+    private Map<String, Object> verseCard(Map<String, Object> raw, boolean linked) {
+        Map<String, Object> card = new LinkedHashMap<>();
+        card.put("verse_key", safeText(raw.get("verse_key")));
+        card.put("surah_number", intValue(raw.get("surah_number")));
+        card.put("ayah_number", intValue(raw.get("ayah_number")));
+        card.put("surah_name_english", safeText(raw.get("surah_name_english")));
+        card.put("surah_name_arabic", safeText(raw.get("surah_name_arabic")));
+        card.put("text_arabic", safeText(raw.get("text_arabic")));
+        card.put("text_english", safeText(raw.get("text_english")));
+        card.put("linked", linked);
+        if (linked) {
+            card.put("kind", safeText(raw.get("kind")));
+            card.put("reason", safeText(raw.get("reason")));
+            card.put("reason_ar", safeText(raw.get("reason_ar")));
+        }
+        return card;
     }
 
     private TafsirSnippet parseSnippet(Map<String, Object> source) {
