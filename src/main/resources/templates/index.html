@@ -715,6 +715,7 @@
                                     </button>
                                     <button type="button"
                                             class="hadith-sidecar__rail-btn"
+                                            v-if="isNarrationSidecarTabShown(narration, 'similar')"
                                             v-bind:class="{'is-active': isNarrationSidecarTabActive(narration, 'similar')}"
                                             v-bind:aria-selected="isNarrationSidecarTabActive(narration, 'similar') ? 'true' : 'false'"
                                             aria-label="Open similar hadith panel" th:aria-label="#{sidecar.openSimilar}"
@@ -732,6 +733,7 @@
                                     <!-- Both languages: each site shows only tafsir in its own language. -->
                                     <button type="button"
                                             class="hadith-sidecar__rail-btn"
+                                            v-if="isNarrationSidecarTabShown(narration, 'quran')"
                                             v-bind:class="{'is-active': isNarrationSidecarTabActive(narration, 'quran')}"
                                             v-bind:aria-selected="isNarrationSidecarTabActive(narration, 'quran') ? 'true' : 'false'"
                                             aria-label="Open Quranic insights panel" th:aria-label="#{sidecar.openQuranic}"

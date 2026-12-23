@@ -19321,18 +19321,36 @@ body.search-sheet-open {
     margin-bottom: 0.3rem;
 }
 .my-note__label {
-    font-size: 0.64rem;
+    font-size: 0.7rem;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     color: #7a5f1a;
 }
-html[lang="ar"] .my-note__label { letter-spacing: 0; font-size: 0.8rem; }
-.my-note__private { font-size: 0.72rem; color: #6b7280; }
+html[lang="ar"] .my-note__label { letter-spacing: 0; font-size: 0.92rem; }
+.my-note__private { font-size: 0.8rem; color: #6b7280; }
 .my-note__spacer { flex: 1 1 auto; }
 .my-note__body { overflow-wrap: anywhere; }
+/* A note is read in the faces of the narration it is about, a step smaller, and looks the
+   same while it is being written. Scheherazade is drawn small, hence 22px beside 16px.
+   Never under 16px, or iOS zooms the page when the box is focused. */
+.my-note :is(.my-note__body, .my-note__preview, .my-note__input) {
+    font-family: "Manrope", "Scheherazade New", "Amiri", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+}
+/* Words cannot be enlarged one by one in here, so mixed text needs a face drawn larger. */
+.my-note .my-note__input { font-family: "Manrope", "Noto Naskh Arabic", sans-serif; }
+.my-note :is(.my-note__body, .my-note__preview) > :dir(rtl), .my-note .my-note__input:dir(rtl) {
+    font-family: "Scheherazade New", "Amiri", serif;
+    font-size: 22px;
+    line-height: 1.7;
+}
+.my-note__ar { font-size: 1.32em; line-height: 1; }
+:dir(rtl) > .my-note__ar { font-size: 1em; line-height: inherit; }
 .my-note__body > :last-child, .my-note__preview > :last-child { margin-bottom: 0; }
-.my-note :is(h1, h2, h3, h4, h5, h6) { font-size: 1.02rem; font-weight: 700; margin: 0.6rem 0 0.3rem; color: var(--text); }
+.my-note :is(h1, h2, h3, h4, h5, h6) { font-size: 1.12em; font-weight: 700; margin: 0.6rem 0 0.3rem; color: var(--text); }
 .my-note blockquote {
     margin: 0 0 0.75rem;
     padding-inline-start: 0.8rem;
@@ -19349,7 +19367,7 @@ html[lang="ar"] .my-note__label { letter-spacing: 0; font-size: 0.8rem; }
     background: var(--surface);
     color: var(--text-secondary);
     font-family: var(--font-ui);
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 600;
     cursor: pointer;
 }
@@ -19384,10 +19402,9 @@ html[lang="ar"] .my-note__label { letter-spacing: 0; font-size: 0.8rem; }
     background: var(--surface);
     color: var(--text);
 }
-/* 16px, or iOS zooms the page when the box is focused. */
-.my-note__input { display: block; resize: vertical; font-family: var(--font-ui); font-size: 16px; line-height: 1.6; }
+.my-note__input { display: block; resize: vertical; }
 .my-note__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.4rem; }
-.my-note__status { flex: 1 1 10rem; font-size: 0.78rem; }
+.my-note__status { flex: 1 1 10rem; font-size: 0.8rem; }
 .my-note__status.is-error { color: var(--danger); }
 .my-note__lede { margin: 0 0 0.5rem; }
 .my-note :is(p, ul, ol, blockquote) { margin-bottom: 0.45rem; }
@@ -19522,7 +19539,8 @@ html[lang="ar"] .hadith-notes__body {
 }
 html[lang="ar"] .hadith-notes__label { font-size: 0.95rem; letter-spacing: 0; }
 html[lang="ar"] .hadith-notes__body--clamped { max-height: 9.5rem; }
-html[lang="ar"] .my-note__body { font-size: 1.1rem; line-height: 1.85; }
+html[lang="ar"] :is(.my-note__btn, .note-pop__btn) { font-size: 0.92rem; }
+html[lang="ar"] :is(.my-note__private, .my-note__status) { font-size: 0.86rem; }
 @media (max-width: 768px) {
     html[lang="ar"] .hadith-notes__body { font-size: 1.125rem; }
 }

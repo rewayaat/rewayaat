@@ -458,6 +458,19 @@ class HadithCardParityTest {
                         + "\nA panel added to one is invisible on the other's pages.");
     }
 
+    /** A tab with nothing behind it only takes up room, on either card. */
+    @Test
+    void emptyTabsAreLeftOutOnBothCards() throws IOException {
+        String server = read(SERVER_CARD);
+        String search = readSearchCard();
+        for (var tab : java.util.Map.of("similar", "similarCount", "quran", "quranCount").entrySet()) {
+            assertTrue(Pattern.compile("data-hub-panel=\"" + tab.getKey() + "\"\\s+th:if=\"\\$\\{narration\\."
+                    + tab.getValue() + " > 0}\"").matcher(server).find(), tab.getKey() + " on the server card");
+            assertTrue(search.contains("v-if=\"isNarrationSidecarTabShown(narration, '" + tab.getKey() + "')\""),
+                    tab.getKey() + " on the search card");
+        }
+    }
+
     /**
      * A rule about language has to hold on both cards or on neither.
      *

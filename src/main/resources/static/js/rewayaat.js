@@ -7236,6 +7236,12 @@ function setupVue(query, page, sortFields) {
             isNarrationSidecarTabActive: function(narration, tab) {
                 return this.activeNarrationSidecarTab(narration) === tab;
             },
+            // A tab with nothing behind it only takes up room. It appears once its count is
+            // known, and stays while it is open, where a failed load says so.
+            isNarrationSidecarTabShown: function(narration, tab) {
+                return this.isNarrationSidecarTabActive(narration, tab)
+                    || this.resolvedNarrationRailCount(narration, tab) > 0;
+            },
             isNarrationSidecarTabDisabled: function(narration, tab) {
                 if (!narration) {
                     return true;

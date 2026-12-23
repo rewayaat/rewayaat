@@ -198,6 +198,18 @@
         Array.prototype.forEach.call(node.children, function (block) {
             block.setAttribute('dir', 'auto');
         });
+        // The Arabic face is drawn much smaller than the English one at the same size. A whole
+        // Arabic paragraph is enlarged by CSS; a few words inside an English one need marking.
+        var walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+        var texts = [];
+        while (walker.nextNode()) { texts.push(walker.currentNode); }
+        texts.forEach(function (text) {
+            var parts = text.nodeValue.split(/(\p{Script=Arabic}[\p{Script=Arabic}\p{M}\s،؛؟]*)/u);
+            if (parts.length < 2) { return; }
+            text.replaceWith.apply(text, parts.map(function (part, i) {
+                return i % 2 ? make('span', 'my-note__ar', part) : part;
+            }));
+        });
     }
 
     function drawNote(mount, id) {
