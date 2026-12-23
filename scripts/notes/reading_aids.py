@@ -107,6 +107,18 @@ def only_mithl(arabic):
     return "nahw" if "نحوه" in m.group(0) else "mithl"
 
 
+CHAIN_VERB = re.compile(r"(?:قالوا|قالا|قال)?\s*:?\s*(?:و)?(?:حدثنا|حدثني|أخبرنا|أخبرني|أنبأنا)")
+SPEECH = re.compile(r"(?:^|[\s:،.])(?:و|ف)?(?:قال|قالت|قلت|قالوا|سألت|سألته|سئل|سأل|يقول|تقول|كتبت|كتب|دخلت|سمعت|سمعته|كان|رأيت|كنت|ذكر)(?=[\s:،.])")
+
+
+def has_own_text(arabic):
+    """True when the narration gives its wording and then a second chain ending «مثله»: the
+    wording meant is the one above it, in the same narration, and not an earlier narration's."""
+    t = re.sub(r"[\s.:\"»«)]+$", "", MARKS.sub("", arabic or ""))
+    t = MITHL.sub("", t)
+    return bool(SPEECH.search(CHAIN_VERB.sub(" ", t)))
+
+
 def split_id(_id):
     head, _, num = _id.rpartition(":")
     return head, int(num) if num.isdigit() else None
@@ -130,24 +142,30 @@ SADUQ = ("al-Ṣadūq", "الصدوق")
 VOICE = re.compile(r"(?:قال|يقول)\s+(?:مصنف|مؤلف)\s+هذا\s+الكتاب|قال\s+محمد\s+بن\s+يعقوب|قال\s+محمد\s+بن\s+علي\s+(?:بن\s+الحسين\s+)?مؤلف")
 
 
-def voice(book, _id, arabic):
+# «قال مصنف هذا الكتاب: حدثنا أبي …» opens another chain; it is not a comment
+NEXT_CHAIN = re.compile(r"^[^:]{0,60}:?\s*(?:و)?(?:حدثنا|حدثني|أخبرنا|أخبرني|روى|روي)")
+VOICE_EN = re.compile(r"(?:the\s+)?(?:author|compiler|writer|composer)\s+of\s+(?:this|the)\s+book(?:\s*[,(\-–][^).:“\"]{0,60}[),\-–]?)?"
+                      r"\s*(?:says|said|adds|states|stated|comments|:)", re.I)
+
+
+def voice(book, _id, arabic, english):
     t = MARKS.sub("", arabic or "")
-    m = VOICE.search(t)
-    if not m or m.start() < 15:
-        return None                                       # at the very start it introduces the book, not a comment
+    m = next((m for m in VOICE.finditer(t) if m.start() >= 15 and not NEXT_CHAIN.match(t[m.end():])), None)
+    if not m:
+        return None
     who = COMPILER.get(book, SADUQ)
     if who is None:
         who = ("al-Ṭūsī", "الطوسي") if "Tusi" in _id else ("al-Nuʿmānī", "النعماني")
-    opening = " ".join(t[m.start():].split()[:5])
-    return who, opening
+    said = [x for x in VOICE_EN.finditer(english or "") if x.start() >= 15]
+    phrase = re.sub(r"\s+", " ", said[0].group(0)).strip(" :") if len(said) == 1 else None
+    return who, m.group(0), phrase
 
 
-def voice_note(who, opening):
-    said = ("“Muḥammad b. Yaʿqūb says”" if "يعقوب" in opening else
-            "“Muḥammad b. ʿAlī, the author, says”" if "محمد بن علي" in opening else "“The author of this book says”")
-    return (f"<b>The compiler’s own words</b>: from {said} on, {who[0]} is commenting; that part is his, "
-            f"not the narration.",
-            f"<b>كلام المصنف</b>: من قوله «{opening}…» فما بعده كلام {who[1]}، وليس من الحديث.")
+def voice_note(who, opening, phrase):
+    en = (f"from “{html.escape(phrase)}” on, {who[0]} is commenting. That part is his, not the narration."
+          if phrase else f"part of this text is {who[0]}’s own comment, not the narration.")
+    return (f"<b>The compiler’s own words</b>: {en}",
+            f"<b>كلام المصنف</b>: من قوله «{opening}» يبدأ تعليق {who[1]}، وليس من الحديث.")
 
 
 def wrap(rule, text):
@@ -155,7 +173,7 @@ def wrap(rule, text):
 
 
 def scan(host, index, books):
-    body = {"size": 1000, "_source": ["arabic", "book", "chain_people"],
+    body = {"size": 1000, "_source": ["arabic", "english", "book"],
             "query": {"terms": {"book": books}}, "sort": ["_doc"]}
     r = urllib.request.Request(f"{host}/{index}/_search?scroll=5m", data=json.dumps(body).encode(),
                                headers={"Content-Type": "application/json"})
@@ -179,13 +197,32 @@ def fetch_ids(host, index, ids):
     return {h["_id"]: h["_source"] for h in json.load(urllib.request.urlopen(r, timeout=300))["hits"]["hits"]}
 
 
+def own_text_note(kind):
+    word_en, word_ar = ("“Something like it” (<i>naḥwahu</i>)", "«نحوه»") if kind == "nahw" else \
+                       ("“The like of it” (<i>mithlahu</i>)", "«مثله»")
+    like_en, like_ar = ("much the same wording", "بمتن قريب مما تقدم") if kind == "nahw" else \
+                       ("the same wording", "بالمتن المتقدم نفسه")
+    return (f"<b>{word_en}</b>: the last chain here is a second route for the narration above, with {like_en}.",
+            f"<b>{word_ar}</b>: السند الأخير طريق آخر للحديث المذكور أعلاه، {like_ar}.")
+
+
 def mithl_rule(a, out, counts):
     books = ["Al-Kāfi", "Tahdhīb al-Aḥkām", "Kāmil al-Ziyārāt", "Man Lā Yaḥḍuruh al-Faqīh", "Al-Amālī", "Al-Khiṣāl",
              "Al-Tawḥīd", "ʿUyūn akhbār al-Riḍā", "Maʿānī al-ʾAkhbār", "Thawāb al-Aʿmāl wa ʿiqāb al-Aʿmāl",
              "Kitāb al-Ghayba"]
-    found = [(h["_id"], only_mithl(h["_source"]["arabic"])) for h in scan(a.es_host, a.index, books)]
+    found, own = [], set()
+    for h in scan(a.es_host, a.index, books):
+        found.append((h["_id"], only_mithl(h["_source"]["arabic"])))
+        if found[-1][1] and has_own_text(h["_source"]["arabic"]):
+            own.add(h["_id"])
     found = [(i, k) for i, k in found if k]
     for _id, kind in found:
+        if _id in own:
+            counts[f"mithl:{kind}, own text above"] += 1
+            en, ar = own_text_note(kind)
+            out.write(json.dumps({"id": _id, "rule": "mithl", "en": wrap("mithl", en), "ar": wrap("mithl", ar)},
+                                 ensure_ascii=False) + "\n")
+            continue
         head, num = split_id(_id)
         if num is None:
             continue
@@ -224,9 +261,9 @@ def build(a):
                                       "ar": wrap("idda", note[1])}, ensure_ascii=False) + "\n")
         mithl_rule(a, out, counts)
         for h in scan(a.es_host, a.index, VOICE_BOOKS):
-            v = voice(h["_source"]["book"], h["_id"], h["_source"]["arabic"])
+            v = voice(h["_source"]["book"], h["_id"], h["_source"]["arabic"], h["_source"].get("english"))
             if v:
-                counts["voice"] += 1
+                counts["voice, English phrase quoted" if v[2] else "voice, no phrase to quote"] += 1
                 en, ar = voice_note(*v)
                 out.write(json.dumps({"id": h["_id"], "rule": "voice", "en": wrap("voice", en),
                                       "ar": wrap("voice", ar)}, ensure_ascii=False) + "\n")
