@@ -1,0 +1,69 @@
+<!doctype html>
+<html th:lang="${htmlLang} ?: 'en'" th:dir="${htmlDir} ?: 'ltr'" lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/site :: sitehead}"></head>
+<body>
+<th:block th:replace="~{fragments/facet-icons :: sprite}"></th:block>
+<nav th:replace="~{fragments/site :: sitenav}"></nav>
+
+<!-- Explore by verse: unlisted and noindex (VerseExplorePageController). -->
+<main class="container py-3 quran-explore">
+    <nav th:replace="~{fragments/site :: crumbtrail}"></nav>
+
+    <header class="hub-hero quran-hero">
+        <a class="hub-hero__eyebrow" th:href="${surah.url}">
+            <bdi th:text="${surah.name}">Al-Baqara</bdi> · <span th:text="#{quran.explore.surah}">Surah</span> <span th:text="${surah.numberLabel}">2</span>
+        </a>
+        <h1 class="hub-hero__title" th:text="${verseRef}">Al-Baqara 2:255</h1>
+        <blockquote class="quran-verse" th:if="${verse != null}">
+            <p class="quran-verse-text" lang="ar" dir="rtl">
+                <span th:text="${verse.text_arabic}">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ</span>
+                <span class="quran-verse__mark" th:text="'﴿' + ${ayahLabel} + '﴾'">﴿٢٥٥﴾</span>
+            </p>
+            <p class="quran-verse__english" lang="en" th:unless="${isArabic}" th:text="${verse.text_english}">Allah - there is no deity except Him</p>
+        </blockquote>
+        <div class="quran-hero__actions">
+            <a class="quran-hero__search" th:href="${searchUrl}" th:if="${total > 0}">
+                <i class="fa fa-search" aria-hidden="true"></i>
+                <span th:text="#{quran.explore.search}">Search within these narrations</span>
+            </a>
+            <a class="quran-hero__read" th:href="${readUrl}"
+               target="_blank" rel="noopener" th:text="#{verse.read}">Read on al-Islam.org</a>
+        </div>
+    </header>
+
+    <nav class="hub-pager quran-pager" th:if="${prevUrl != null or nextUrl != null}" th:aria-label="#{quran.explore.verseNav}">
+        <a class="hub-pager__link hub-pager__link--prev" th:if="${prevUrl != null}" th:href="${prevUrl}">
+            <i class="fa fa-arrow-left" aria-hidden="true"></i>
+            <span class="hub-pager__meta"><span class="hub-pager__eyebrow" th:text="#{quran.explore.prevVerse}">Previous verse</span></span>
+        </a>
+        <a class="hub-pager__link hub-pager__link--next" th:if="${nextUrl != null}" th:href="${nextUrl}">
+            <span class="hub-pager__meta"><span class="hub-pager__eyebrow" th:text="#{quran.explore.nextVerse}">Next verse</span></span>
+            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    </nav>
+
+    <div th:replace="~{fragments/site :: ornament}"></div>
+
+    <section class="hub-group">
+        <h2 class="hub-group__label">
+            <span th:text="#{quran.explore.linked}">Narrations linked to this verse</span>
+            <span class="quran-explore__total" th:text="${totalLabel}">121</span>
+        </h2>
+        <p class="quran-explore__hint" th:if="${total == 0}" th:text="#{quran.explore.none}">No narration is linked to this verse yet.</p>
+        <ul class="quran-kinds" th:if="${#lists.size(kinds) > 1}">
+            <li th:each="k : ${kinds}" th:classappend="'quran-kind--' + ${k.kind}">
+                <span th:text="${k.label}">Quoted</span> <span class="quran-kinds__n" th:text="${k.count}">60</span>
+            </li>
+        </ul>
+        <div th:replace="~{fragments/quran-explore :: narrations}"></div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/site :: sitefooter}"></footer>
+<script src="/js/narration-collapse.js" th:src="@{/js/narration-collapse.js}"></script>
+<script src="/js/narrator-preview.js" th:src="@{/js/narrator-preview.js}" defer></script>
+<script src="/js/verse-links.js" th:src="@{/js/verse-links.js}" defer></script>
+<script src="/js/rijal-chain.js" th:src="@{/js/rijal-chain.js}" defer></script>
+<th:block th:replace="~{fragments/site :: analytics}"></th:block>
+</body>
+</html>

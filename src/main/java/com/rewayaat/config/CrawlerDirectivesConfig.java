@@ -43,9 +43,12 @@ public class CrawlerDirectivesConfig {
     // query: a page for the person who just gave, never one to be found. The Arabic half is
     // listed too, since the prefix filter forwards it and a REQUEST-only pattern on the
     // English path never sees /ar/about/thanks.
+    // /quran is explore-by-verse, unlisted while it is judged: the header as well as the
+    // page's own meta tag, both languages, and still crawlable so the noindex is read.
     private static final List<String> NOINDEX_PATHS = List.of(
             "/error/*", "/edit", "/signin.html", "/auth/verify", "/auth/reset",
-            "/about/thanks", "/ar/about/thanks");
+            "/about/thanks", "/ar/about/thanks",
+            "/quran", "/quran/*", "/ar/quran", "/ar/quran/*");
 
     /** While the Arabic site is being released, its whole tree joins that list. */
     private static final List<String> ARABIC_PATHS = List.of("/ar", "/ar/*");

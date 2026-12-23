@@ -14,7 +14,9 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyCollection;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
 
 /** Pin validation and labels: issue #170, sections 3.1, 4.2 and 10.2. */
@@ -195,6 +197,49 @@ class SearchFacetsTest {
         assertTrue(off.resolveNarrators(List.of("n000394")).dropped().isEmpty());
         assertTrue(off.resolveBooks(List.of("al-kafi")).names().isEmpty());
         assertTrue(off.narratorFacets(Map.of("n000394", 1L)).isEmpty());
+    }
+
+    /** The real catalog's rules over a short Qur'an: al-Fatiha (7), al-Baqara (286), Ali Imran (200). */
+    private SearchFacets withQuran() {
+        QuranCatalog quran = spy(new QuranCatalog());
+        List<QuranCatalog.Surah> surahs = new ArrayList<>(List.of(
+                new QuranCatalog.Surah(1, "Al-Fatiha", "الفاتحة", "The Opening", 7, "Meccan"),
+                new QuranCatalog.Surah(2, "Al-Baqara", "البقرة", "The Cow", 286, "Medinan"),
+                new QuranCatalog.Surah(3, "Ali 'Imran", "آل عمران", "Family of Imran", 200, "Medinan")));
+        doReturn(surahs).when(quran).surahs();
+        return new SearchFacets(narrators, catalog, quran, true);
+    }
+
+    @Test
+    void aVersePinMustNameAVerseThatExists() {
+        var r = withQuran().resolveVerses(List.of(" 2:255 ", "2:287", "4:1", "02:007", "2:0", "255", "a:b"));
+        assertEquals(List.of("2:255", "2:7"), r.keys());
+        assertEquals("Al-Baqara", r.labels().get(0).get("surahEn"));
+        assertEquals("البقرة", r.labels().get(0).get("surahAr"));
+        assertEquals(255, r.labels().get(0).get("ayah"));
+    }
+
+    @Test
+    void versePinsAreDeduplicatedAndCappedAtThree() {
+        var r = withQuran().resolveVerses(List.of("1:1", "1:1", "1:2", "1:3", "1:4"));
+        assertEquals(List.of("1:1", "1:2", "1:3"), r.keys());
+    }
+
+    @Test
+    void verseCountsAreLabelledAndAStrayKeyIsLeftOut() {
+        Map<String, Long> counts = new LinkedHashMap<>();
+        counts.put("2:255", 121L);
+        counts.put("9:999", 3L);
+        var out = withQuran().verseFacets(counts);
+        assertEquals(1, out.size());
+        assertEquals("2:255", out.get(0).get("key"));
+        assertEquals(121L, out.get(0).get("count"));
+    }
+
+    @Test
+    void withoutTheQuranCatalogThereAreNoVersePins() {
+        assertTrue(facets.resolveVerses(List.of("2:255")).keys().isEmpty());
+        assertTrue(facets.verseFacets(Map.of("2:255", 1L)).isEmpty());
     }
 
     private void doc(String id, String ar, String en, String slug, String movedTo) {

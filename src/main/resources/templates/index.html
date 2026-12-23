@@ -329,7 +329,7 @@
                  site's navy and gold, books are the covers' crimson leather, narrators teal. -->
             <!-- Phones: one row - a Filter button and the chips in force - and the panel below
                  becomes a bottom sheet the button opens. The first narration stays in view. -->
-            <div class="search-filterbar" v-if="mobileViewport && (topicFacetVisible || bookFacetVisible || narratorFacetVisible)">
+            <div class="search-filterbar" v-if="mobileViewport && (topicFacetVisible || bookFacetVisible || narratorFacetVisible || verseFacetVisible)">
                 <button type="button" class="search-filterbar__open" ref="filterOpen"
                         aria-controls="search-filters" aria-haspopup="dialog"
                         v-bind:aria-expanded="filterSheetOpen ? 'true' : 'false'"
@@ -351,13 +351,13 @@
                         </button>
                     </span>
                 </div>
-                <span class="search-filterbar__hint" v-else>{{ tr('js.facets.filterHintShort', 'Topic, book or narrator') }}</span>
+                <span class="search-filterbar__hint" v-else>{{ verseFacetVisible ? tr('js.facets.filterHintShortVerse', 'Topic, book, narrator or verse') : tr('js.facets.filterHintShort', 'Topic, book or narrator') }}</span>
             </div>
             <div class="search-sheet-backdrop" v-if="mobileViewport && filterSheetOpen"
                  v-on:click="closeFilterSheet" aria-hidden="true"></div>
 
             <div class="search-filters" id="search-filters" ref="filterSheet"
-                 v-if="topicFacetVisible || bookFacetVisible || narratorFacetVisible"
+                 v-if="topicFacetVisible || bookFacetVisible || narratorFacetVisible || verseFacetVisible"
                  v-bind:class="{'search-filters--sheet': mobileViewport, 'is-open': mobileViewport && filterSheetOpen}"
                  v-bind:style="{'--facet-cols': visibleFacetCount}"
                  v-bind:role="mobileViewport ? 'dialog' : null"
@@ -378,7 +378,7 @@
                 <div class="search-filters__intro" v-if="!mobileViewport">
                     <i class="fa fa-sliders search-filters__intro-icon" aria-hidden="true"></i>
                     <span class="search-filters__intro-title">{{ tr('js.facets.filterTitle', 'Filter results') }}</span>
-                    <span class="search-filters__intro-hint">{{ tr('js.facets.filterHint', 'Narrow these results by topic, book or narrator') }}</span>
+                    <span class="search-filters__intro-hint">{{ verseFacetVisible ? tr('js.facets.filterHintVerse', 'Narrow these results by topic, book, narrator or verse') : tr('js.facets.filterHint', 'Narrow these results by topic, book or narrator') }}</span>
                 </div>
                 <div class="search-filters__grid">
 
@@ -575,6 +575,67 @@
                     <button type="button" class="tag-filter-bar__toggle search-facet__more"
                             v-if="hasCollapsedNarratorFilters" v-on:click="toggleNarratorFilterExpansion">
                         {{ narratorFilterExpanded ? tr('js.showFewer', 'Show fewer') : tr('js.showMore', 'Show more') }}
+                    </button>
+                </div>
+            </section>
+
+            <!-- Verse: every pinned verse must be linked to the narration. -->
+            <section class="search-facet search-facet--verse" v-if="verseFacetVisible" v-bind:class="{'is-open': facetOpen.verse && !facetSettled.verse, 'is-settled': facetSettled.verse}">
+                <div class="search-facet__head">
+                    <button type="button" class="search-facet__toggle" id="facet-head-verse"
+                            aria-controls="facet-body-verse"
+                            v-bind:aria-expanded="facetOpen.verse && !facetSettled.verse ? 'true' : 'false'"
+                            v-bind:disabled="facetSettled.verse"
+                            v-on:click="toggleFacet('verse')">
+                        <span class="search-facet__icon" aria-hidden="true"><svg><use href="#ico-verse"></use></svg></span>
+                        <span class="search-facet__label">
+                            <span class="search-facet__title-row">
+                                <span class="search-facet__title">{{ tr('js.facets.verse', 'Verse') }}</span>
+                                <span class="search-facet__available" v-if="facetAvailable.verse">{{ facetAvailable.verse }}</span>
+                            </span>
+                            <span class="search-facet__summary" v-bind:class="{'is-set': activeVerses.length}"><bdi>{{ facetSummary.verse }}</bdi></span>
+                        </span>
+                        <span class="search-facet__badge" v-if="activeVerses.length">{{ num(activeVerses.length) }}</span>
+                        <i class="fa fa-angle-down search-facet__chevron" aria-hidden="true" v-if="!facetSettled.verse"></i>
+                    </button>
+                    <div class="search-facet__preview" v-if="!facetOpen.verse && facetPreview.verse.items.length">
+                        <button type="button" class="search-mini"
+                                v-for="item in facetPreview.verse.items" v-bind:key="'verse-preview-' + item.key"
+                                v-bind:class="{'is-pinned': item.pinned}"
+                                v-bind:aria-pressed="item.pinned ? 'true' : 'false'"
+                                v-bind:disabled="item.disabled"
+                                v-bind:title="item.title"
+                                v-on:click="pickPreview('verse', item.key)">
+                            <i class="fa fa-check search-mini__tick" v-if="item.pinned" aria-hidden="true"></i>
+                            <span class="search-mini__label"><bdi>{{ item.label }}</bdi></span>
+                            <span class="search-mini__count" v-if="item.count !== null">{{ num(item.count) }}</span>
+                        </button>
+                        <button type="button" class="search-facet__preview-more" v-if="facetPreview.verse.more > 0"
+                                v-on:click="toggleFacet('verse')">{{ tr('js.facets.moreCount', '+{0} more').replace('{0}', num(facetPreview.verse.more)) }}</button>
+                    </div>
+                </div>
+                <div class="search-facet__body" id="facet-body-verse" role="group"
+                     aria-labelledby="facet-head-verse" v-show="facetOpen.verse && !facetSettled.verse">
+                    <p class="search-facet__help-text search-facet__help-text--verse" role="note">{{ tr('js.facets.verseHelp', 'Verses a narration quotes, cites, explains, draws a ruling from or shares a teaching with.') }}</p>
+                    <div class="tag-filter-bar__pills">
+                        <button type="button"
+                                v-for="option in visibleVerseFilterOptions"
+                                v-bind:key="'verse-option-' + option.key"
+                                class="search-pill search-pill--verse tag-filter-bar__pill"
+                                v-bind:class="{'is-pinned': option.pinned}"
+                                v-bind:aria-pressed="option.pinned ? 'true' : 'false'"
+                                v-bind:disabled="verseCapReached && !option.pinned"
+                                v-bind:title="verseCapReached && !option.pinned ? tr('js.facets.versesCap', 'Up to 3 verses') : option.title"
+                                v-on:click="toggleVerse(option.key)">
+                            <span class="search-pill__avatar search-pill__avatar--verse" aria-hidden="true"><svg><use href="#ico-verse"></use></svg></span>
+                            <span class="tag-filter-bar__pill-label"><bdi>{{ option.label }}</bdi></span>
+                            <span class="search-pill__count" v-if="option.count !== null">{{ num(option.count) }}</span>
+                            <i class="fa fa-check search-pill__state" v-if="option.pinned" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <button type="button" class="tag-filter-bar__toggle search-facet__more"
+                            v-if="hasCollapsedVerseFilters" v-on:click="toggleVerseFilterExpansion">
+                        {{ verseFilterExpanded ? tr('js.showFewer', 'Show fewer') : tr('js.showMore', 'Show more') }}
                     </button>
                 </div>
             </section>

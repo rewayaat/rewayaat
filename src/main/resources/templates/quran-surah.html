@@ -1,0 +1,74 @@
+<!doctype html>
+<html th:lang="${htmlLang} ?: 'en'" th:dir="${htmlDir} ?: 'ltr'" lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/site :: sitehead}"></head>
+<body>
+<th:block th:replace="~{fragments/facet-icons :: sprite}"></th:block>
+<nav th:replace="~{fragments/site :: sitenav}"></nav>
+
+<!-- Explore by verse: unlisted and noindex (VerseExplorePageController). -->
+<main class="container py-3 quran-explore">
+    <nav th:replace="~{fragments/site :: crumbtrail}"></nav>
+
+    <header class="hub-hero hub-hero--split">
+        <div class="hub-hero__identity">
+            <a class="hub-hero__eyebrow" th:href="${isArabic} ? '/ar/quran' : '/quran'" th:text="#{quran.explore.eyebrow}">Explore by verse</a>
+            <h1 class="hub-hero__title">
+                <bdi th:text="${surah.name}">Al-Baqara</bdi>
+                <span class="quran-hero__other" th:text="${surah.other}">البقرة</span>
+            </h1>
+            <div class="hub-hero__stats">
+                <span class="hub-stat">
+                    <span class="hub-stat__value" th:text="${surah.numberLabel}">2</span>
+                    <span th:text="#{quran.explore.surah}">Surah</span>
+                </span>
+                <span class="hub-stat">
+                    <span class="hub-stat__value" th:text="${surah.ayahCountLabel}">286</span>
+                    <span th:text="#{quran.explore.ayahs}">verses</span>
+                </span>
+                <span class="hub-stat">
+                    <span class="hub-stat__value" th:text="${@localeDigits.of(linkedAyahs)}">200</span>
+                    <span th:text="#{quran.explore.withNarrations}">with narrations</span>
+                </span>
+            </div>
+        </div>
+        <div class="hub-hero__intro" th:if="${opening != null}">
+            <p class="quran-verse-text" lang="ar" dir="rtl" th:text="${opening.text_arabic}">بسم الله</p>
+            <p class="hub-hero__intro-text" th:unless="${isArabic}" th:text="${opening.text_english}">In the name of Allah</p>
+        </div>
+    </header>
+
+    <div th:replace="~{fragments/site :: ornament}"></div>
+
+    <section class="hub-group">
+        <h2 class="hub-group__label" th:text="#{quran.explore.verses}">Verses</h2>
+        <p class="quran-explore__hint" th:text="#{quran.explore.versesHint}">The number under each verse is how many narrations are linked to it.</p>
+        <ol class="quran-ayahs">
+            <li th:each="a : ${ayahs}" th:classappend="${a.count == 0} ? 'is-empty' : ''">
+                <a th:if="${a.count > 0}" class="quran-ayah" th:href="${a.url}">
+                    <span class="quran-ayah__n" th:text="${a.label}">255</span>
+                    <span class="quran-ayah__count" th:text="${@localeDigits.of(a.count)}">121</span>
+                </a>
+                <span th:if="${a.count == 0}" class="quran-ayah">
+                    <span class="quran-ayah__n" th:text="${a.label}">3</span>
+                </span>
+            </li>
+        </ol>
+    </section>
+
+    <section class="hub-group" th:if="${total > 0}">
+        <h2 class="hub-group__label">
+            <span th:text="#{quran.explore.namesSurah}">Narrations that name the surah</span>
+            <span class="quran-explore__total" th:text="${totalLabel}">12</span>
+        </h2>
+        <div th:replace="~{fragments/quran-explore :: narrations}"></div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/site :: sitefooter}"></footer>
+<script src="/js/narration-collapse.js" th:src="@{/js/narration-collapse.js}"></script>
+<script src="/js/narrator-preview.js" th:src="@{/js/narrator-preview.js}" defer></script>
+<script src="/js/verse-links.js" th:src="@{/js/verse-links.js}" defer></script>
+<script src="/js/rijal-chain.js" th:src="@{/js/rijal-chain.js}" defer></script>
+<th:block th:replace="~{fragments/site :: analytics}"></th:block>
+</body>
+</html>

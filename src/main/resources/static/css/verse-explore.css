@@ -1,0 +1,262 @@
+/* ──────────────────────────────────────────────────────────────────────────────
+   Explore by verse: /quran, /quran/{surah}, /quran/{surah}/{ayah}
+   (VerseExplorePageController). Built on the hub pages' classes; only what they
+   lack is here. Green for the Qur'an, the colour the search's Verse tile uses too.
+   ────────────────────────────────────────────────────────────────────────────── */
+
+.quran-explore {
+    --quran-c: #1d5b45;
+    --quran-ink: #123d2e;
+    --quran-tint: #eef6f1;
+    --quran-line: rgba(29, 91, 69, 0.24);
+}
+
+/* The surah list: a surah no narration is linked to stays listed, quietly. */
+.quran-surahs .is-empty .hub-chapter {
+    opacity: 0.5;
+}
+
+.quran-surahs__other {
+    margin-inline-start: 0.5rem;
+    color: var(--quran-c);
+    font-family: "Scheherazade New", "Noto Naskh Arabic", serif;
+    font-size: 1.1em;
+}
+
+[dir="rtl"] .quran-surahs__other {
+    font-family: inherit;
+    font-size: 0.85em;
+}
+
+.quran-hero__other {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--quran-c);
+    font-family: "Scheherazade New", "Noto Naskh Arabic", serif;
+    font-size: 0.75em;
+}
+
+.quran-explore__hint {
+    color: #5b6575;
+    font-size: 0.92rem;
+    margin: -0.25rem 0 0.8rem;
+}
+
+.quran-explore__total {
+    display: inline-block;
+    margin-inline-start: 0.4rem;
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    background: var(--quran-tint);
+    color: var(--quran-ink);
+    font-size: 0.8em;
+    vertical-align: middle;
+}
+
+/* A surah's verses: one tile per verse, its number and its count. */
+.quran-ayahs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr));
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.quran-ayah {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.2rem;
+    border: 1px solid var(--quran-line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--quran-ink);
+    text-decoration: none;
+    line-height: 1.15;
+}
+
+a.quran-ayah:hover,
+a.quran-ayah:focus-visible {
+    border-color: var(--quran-c);
+    background: var(--quran-tint);
+    color: var(--quran-ink);
+}
+
+.quran-ayah__n {
+    font-weight: 700;
+}
+
+.quran-ayah__count {
+    margin-top: 0.15rem;
+    color: var(--quran-c);
+    font-size: 0.78rem;
+}
+
+.quran-ayahs .is-empty .quran-ayah {
+    border-style: dashed;
+    color: #9aa3b0;
+    background: transparent;
+}
+
+/* The verse itself, at the head of its page. */
+.quran-hero {
+    text-align: center;
+}
+
+.quran-verse {
+    max-width: 52rem;
+    margin: 0.9rem auto 0.4rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--quran-line);
+    border-radius: 14px;
+    background: var(--quran-tint);
+}
+
+.quran-verse-text {
+    margin: 0;
+    font-family: "Scheherazade New", "Noto Naskh Arabic", serif;
+    font-size: 1.7rem;
+    line-height: 2.1;
+    color: #10233d;
+}
+
+.quran-verse__mark {
+    color: var(--quran-c);
+    white-space: nowrap;
+}
+
+.quran-verse__english {
+    margin: 0.6rem 0 0;
+    color: #34414f;
+    font-size: 1.02rem;
+    line-height: 1.6;
+}
+
+.hub-hero__intro .quran-verse-text {
+    font-size: 1.35rem;
+    line-height: 1.9;
+}
+
+.quran-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    margin-top: 0.6rem;
+}
+
+.quran-hero__search {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    background: var(--quran-c);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.quran-hero__search:hover,
+.quran-hero__search:focus-visible {
+    background: var(--quran-ink);
+    color: #fff;
+}
+
+.quran-hero__read {
+    align-self: center;
+    color: var(--quran-c);
+}
+
+/* What the verse's narrations are, by kind of link. */
+.quran-kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0 0 0.9rem;
+    padding: 0;
+}
+
+.quran-kinds li {
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--quran-line);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 0.88rem;
+}
+
+.quran-kinds__n {
+    color: var(--quran-c);
+    font-weight: 700;
+}
+
+.quran-kind-heading {
+    margin: 1.4rem 0 0.6rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--quran-line);
+    color: var(--quran-ink);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* Why this narration is linked: the reviewer's sentence, above its card. */
+.quran-reason {
+    margin: 0 0 0.45rem;
+    padding: 0.45rem 0.8rem;
+    border-inline-start: 3px solid var(--quran-c);
+    border-radius: 6px;
+    background: var(--quran-tint);
+    color: #263445;
+    font-size: 0.92rem;
+}
+
+.quran-reason__label {
+    margin-inline-end: 0.3rem;
+    color: var(--quran-ink);
+    font-weight: 700;
+}
+
+.quran-pager {
+    align-items: center;
+}
+
+.quran-pager__where {
+    color: #5b6575;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+    .quran-verse-text {
+        font-size: 1.4rem;
+    }
+
+    .quran-ayahs {
+        grid-template-columns: repeat(auto-fill, minmax(3.1rem, 1fr));
+    }
+}
+
+/* On the hero's navy: light text, gold for the surah's Arabic name and the links. */
+.hub-hero .quran-hero__other {
+    color: #e7c46a;
+}
+
+.hub-hero__intro .quran-verse-text {
+    color: #f6efdc;
+}
+
+.quran-hero__read {
+    color: #e7c46a;
+}
+
+.quran-hero__read:hover,
+.quran-hero__read:focus-visible {
+    color: #fff;
+}
+
+/* The verse's high marks sit above its first line; give them room inside the box. */
+.quran-verse {
+    padding-top: 2.75rem;
+}
