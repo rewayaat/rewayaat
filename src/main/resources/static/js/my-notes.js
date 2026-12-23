@@ -65,6 +65,35 @@
     /** What the reader has on a narration may be highlights alone. */
     function written(id) { return notes[id] ? notes[id].body : ''; }
 
+    /* ── Icons ──────────────────────────────────────────────────────────── */
+
+    // Lucide (ISC licence), one line weight throughout. Drawn here because the site's icon
+    // font only has solid shapes, which are heavy at the size of a toolbar.
+    var ICONS = {
+        note: 'M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8ZM15 3v4a2 2 0 0 0 2 2h4',
+        lock: 'M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM7 11V7a5 5 0 0 1 10 0v4',
+        bold: 'M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8',
+        italic: 'M19 4h-9M14 20H5M15 4 9 20',
+        heading: 'M6 12h12M6 20V4M18 20V4',
+        highlight: 'm9 11-6 6v3h9l3-3M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4',
+        list: 'M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13',
+        numbers: 'M11 5h10M11 12h10M11 19h10M4 4h1v5M4 9h2M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02',
+        quote: 'M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2ZM5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2Z',
+        link: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+        edit: 'M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497ZM15 5l4 4',
+        trash: 'M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2',
+        eye: 'M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+        close: 'M18 6 6 18M6 6l12 12',
+        check: 'M20 6 9 17l-5-5',
+        signIn: 'M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3',
+        undo: 'M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5',
+        eraser: 'M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21M5.082 11.09l8.828 8.828'
+    };
+
+    function svg(name) {
+        return '<svg class="note-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICONS[name] + '"/></svg>';
+    }
+
     /* ── Drawing ────────────────────────────────────────────────────────── */
 
     function make(tag, className, text) {
@@ -77,7 +106,7 @@
     function button(name, label, className, onClick) {
         var node = make('button', 'my-note__btn' + (className ? ' ' + className : ''));
         node.type = 'button';
-        node.innerHTML = '<i class="fa ' + name + '" aria-hidden="true"></i>';
+        node.innerHTML = svg(name);
         node.appendChild(make('span', '', label));
         node.addEventListener('click', onClick);
         return node;
@@ -118,7 +147,7 @@
     function drawPrompt(mount, text, label, onClick) {
         drawUnplaced(mount, mount.getAttribute('data-my-note'));
         mount.appendChild(make('p', 'my-note__lede', text));
-        mount.appendChild(button('fa-pen', label, 'my-note__btn--primary', onClick));
+        mount.appendChild(button('edit', label, 'my-note__btn--primary', onClick));
     }
 
     /* ── The phone's editor ─────────────────────────────────────────────── */
@@ -183,8 +212,13 @@
 
     function head(mount) {
         var row = make('div', 'my-note__head');
-        row.appendChild(make('span', 'my-note__label', t('note.mine', 'My note')));
-        row.appendChild(make('span', 'my-note__private', t('note.private', 'Only you can see this')));
+        [['my-note__label', 'note', t('note.mine', 'My note')],
+            ['my-note__private', 'lock', t('note.private', 'Only you can see this')]].forEach(function (part) {
+            var node = make('span', part[0]);
+            node.innerHTML = svg(part[1]);
+            node.appendChild(make('span', '', part[2]));
+            row.appendChild(node);
+        });
         row.appendChild(make('span', 'my-note__spacer'));
         mount.appendChild(row);
         return row;
@@ -214,8 +248,8 @@
 
     function drawNote(mount, id) {
         var row = head(mount);
-        row.appendChild(icon('fa-pen', t('note.edit', 'Edit'), function () { open(id); }));
-        row.appendChild(icon('fa-trash-can', t('note.delete', 'Delete'), function () { remove(id); }));
+        row.appendChild(icon('edit', t('note.edit', 'Edit'), function () { open(id); }));
+        row.appendChild(icon('trash', t('note.delete', 'Delete'), function () { remove(id); }));
         var body = make('div', 'my-note__body');
         setHtml(body, notes[id].html);
         // The text itself is the obvious thing to click. Not when following a link in it, or
@@ -234,20 +268,20 @@
         node.type = 'button';
         node.title = label;
         node.setAttribute('aria-label', label);
-        node.innerHTML = '<i class="fa ' + name + '" aria-hidden="true"></i>';
+        node.innerHTML = svg(name);
         node.addEventListener('click', onClick);
         return node;
     }
 
     var TOOLS = [
-        ['bold', 'fa-bold', 'Bold', function (s) { return wrap(s, '**'); }],
-        ['italic', 'fa-italic', 'Italic', function (s) { return wrap(s, '*'); }],
-        ['heading', 'fa-heading', 'Heading', function (s) { return prefix(s, function () { return '## '; }); }],
-        ['highlight', 'fa-highlighter', 'Highlight', function (s) { return wrap(s, '=='); }],
-        ['list', 'fa-list-ul', 'Bulleted list', function (s) { return prefix(s, function () { return '- '; }); }],
-        ['numbers', 'fa-list-ol', 'Numbered list', function (s) { return prefix(s, function (i) { return (i + 1) + '. '; }); }],
-        ['quote', 'fa-quote-left', 'Quote', function (s) { return prefix(s, function () { return '> '; }); }],
-        ['link', 'fa-link', 'Link', link]
+        ['bold', 'Bold', function (s) { return wrap(s, '**'); }],
+        ['italic', 'Italic', function (s) { return wrap(s, '*'); }],
+        ['highlight', 'Highlight', function (s) { return wrap(s, '=='); }],
+        ['link', 'Link', link],
+        ['heading', 'Heading', function (s) { return prefix(s, function () { return '## '; }); }],
+        ['list', 'Bulleted list', function (s) { return prefix(s, function () { return '- '; }); }],
+        ['numbers', 'Numbered list', function (s) { return prefix(s, function (i) { return (i + 1) + '. '; }); }],
+        ['quote', 'Quote', function (s) { return prefix(s, function () { return '> '; }); }]
     ];
 
     function drawEditor(mount, id) {
@@ -255,8 +289,8 @@
         var row = head(mount);
         var asking = edit.signedOut || edit.conflict !== undefined;
         var flip = edit.preview === null
-            ? button('fa-eye', t('note.preview', 'Preview'), '', function () { showPreview(id); })
-            : button('fa-pen', t('note.edit', 'Edit'), '', function () { edit.preview = null; render(id); focusEditor(id); });
+            ? button('eye', t('note.preview', 'Preview'), '', function () { showPreview(id); })
+            : button('edit', t('note.edit', 'Edit'), '', function () { edit.preview = null; render(id); focusEditor(id); });
 
         if (edit.preview !== null) {
             var shown = make('div', 'my-note__preview');
@@ -265,8 +299,10 @@
         } else {
             var input = make('textarea', 'my-note__input');
             var tools = make('div', 'my-note__tools');
-            TOOLS.forEach(function (tool) {
-                var node = icon(tool[1], t('note.tool.' + tool[0], tool[2]), function () { apply(input, tool[3]); });
+            TOOLS.forEach(function (tool, i) {
+                // Marks on words, then shapes of a paragraph.
+                if (i === 4) { tools.appendChild(make('span', 'my-note__divider')); }
+                var node = icon(tool[0], t('note.tool.' + tool[0], tool[1]), function () { apply(input, tool[2]); });
                 // Or the box loses focus and a phone puts its keyboard away.
                 node.addEventListener('mousedown', function (event) { event.preventDefault(); });
                 tools.appendChild(node);
@@ -286,8 +322,8 @@
             input.addEventListener('keydown', function (event) {
                 if (!(event.ctrlKey || event.metaKey) || event.altKey) { return; }
                 var key = event.key.toLowerCase();
-                if (key === 'b') { event.preventDefault(); apply(input, TOOLS[0][3]); }
-                if (key === 'i') { event.preventDefault(); apply(input, TOOLS[1][3]); }
+                if (key === 'b') { event.preventDefault(); apply(input, TOOLS[0][2]); }
+                if (key === 'i') { event.preventDefault(); apply(input, TOOLS[1][2]); }
                 if (key === 'enter') { event.preventDefault(); save(id); }
             });
             // In the title row where there is width for it, above the keyboard on a phone.
@@ -301,17 +337,17 @@
         status.setAttribute('role', 'status');
         foot.appendChild(status);
         if (edit.signedOut) {
-            foot.appendChild(button('fa-right-to-bracket', t('note.signIn', 'Sign in'), 'my-note__btn--primary', signIn));
+            foot.appendChild(button('signIn', t('note.signIn', 'Sign in'), 'my-note__btn--primary', signIn));
         } else if (edit.conflict !== undefined) {
-            foot.appendChild(button('fa-rotate-left', t('note.useOther', 'Use the other version'), '', function () { settle(id, false); }));
-            foot.appendChild(button('fa-check', t('note.keepMine', 'Keep mine'), 'my-note__btn--primary', function () { settle(id, true); }));
+            foot.appendChild(button('undo', t('note.useOther', 'Use the other version'), '', function () { settle(id, false); }));
+            foot.appendChild(button('check', t('note.keepMine', 'Keep mine'), 'my-note__btn--primary', function () { settle(id, true); }));
         } else {
             // A phone's title row has the room for these; a row of their own would come out of
             // the little the keyboard has left.
             var actions = mount.classList.contains('my-note--sheet') ? row : foot;
-            actions.appendChild(button('fa-xmark', t('note.cancel', 'Cancel'), '', function () { cancel(id); }));
+            actions.appendChild(button('close', t('note.cancel', 'Cancel'), '', function () { cancel(id); }));
             actions.appendChild(flip);
-            actions.appendChild(button('fa-check', t('note.save', 'Save'), 'my-note__btn--primary', function () { save(id); }));
+            actions.appendChild(button('check', t('note.save', 'Save'), 'my-note__btn--primary', function () { save(id); }));
             actions.querySelectorAll('.my-note__btn').forEach(function (node) { node.disabled = !!edit.busy; });
         }
         if (asking) { row.appendChild(flip); }
@@ -660,7 +696,7 @@
             var words = make('span', '', highlight.quote);
             words.setAttribute('dir', 'auto');
             row.appendChild(words);
-            row.appendChild(icon('fa-xmark', t('note.unhighlight', 'Remove highlight'), function () { unhighlight(id, highlight.id); }));
+            row.appendChild(icon('close', t('note.unhighlight', 'Remove highlight'), function () { unhighlight(id, highlight.id); }));
             box.appendChild(row);
         });
         mount.appendChild(box);
@@ -717,17 +753,17 @@
         function item(name, label, act) {
             var choice = make('button', 'note-pop__btn');
             choice.type = 'button';
-            choice.innerHTML = '<i class="fa ' + name + '" aria-hidden="true"></i>';
+            choice.innerHTML = svg(name);
             choice.appendChild(make('span', '', label));
             choice.addEventListener('click', act);
             node.appendChild(choice);
         }
         if (target.existing) {
-            item('fa-eraser', t('note.unhighlight', 'Remove highlight'), function () { unhighlight(target.id, target.existing.id); });
+            item('eraser', t('note.unhighlight', 'Remove highlight'), function () { unhighlight(target.id, target.existing.id); });
         } else {
-            item('fa-highlighter', t('note.tool.highlight', 'Highlight'), function () { highlight(target); });
+            item('highlight', t('note.tool.highlight', 'Highlight'), function () { highlight(target); });
         }
-        item('fa-quote-left', t('note.quote', 'Quote in note'), function () { quoteInNote(target); });
+        item('quote', t('note.quote', 'Quote in note'), function () { quoteInNote(target); });
         document.body.appendChild(node);
         pop = { node: node, target: target };
         placePop();

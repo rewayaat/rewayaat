@@ -19331,36 +19331,50 @@ body.search-sheet-open {
 .hub-hero__standing a:hover { opacity: 0.85; }
 
 /* ── My note: the reader's own, opened by a tab of the side panel ───────── */
-/* Gold where the footnotes are teal: theirs, not the book's. */
+/* A small window: an ink title bar holding the tools, white paper edge to edge, a footer.
+   Its own colour, so it is not mistaken for the book's gold or the footnotes' teal. */
+:root {
+    --note: #4a3a86;
+    --note-bar: linear-gradient(180deg, #56459a 0%, #41327a 100%);
+    --note-soft: #f6f5fb;
+    --note-line: #dcd7ec;
+}
+.note-icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .my-note:empty { display: none; }
 .my-note {
-    padding: 0.5rem 0.7rem 0.6rem;
-    background: var(--gold-bg);
-    border: 1px solid rgba(200, 162, 61, 0.35);
-    border-inline-start: 3px solid var(--gold);
-    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #b9b0d8;
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(38, 28, 80, 0.1), 0 10px 28px -8px rgba(38, 28, 80, 0.28);
     font-size: 0.9rem;
     line-height: 1.7;
     color: var(--text-secondary);
+    transition: box-shadow 160ms ease-out, border-color 160ms ease-out;
+}
+.my-note:not(:has(.my-note__head)) { padding: 0.75rem 1rem 0.9rem; }
+.my-note:has(.my-note__input:focus) {
+    border-color: var(--note);
+    box-shadow: 0 0 0 3px rgba(86, 69, 154, 0.2), 0 14px 34px -10px rgba(38, 28, 80, 0.36);
 }
 .my-note__head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.3rem 0.5rem;
-    margin-bottom: 0.3rem;
+    gap: 0.25rem 0.75rem;
+    min-height: 46px;
+    padding-block: 0.35rem;
+    padding-inline: 1rem 0.5rem;
+    background: var(--note-bar);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    color: #fff;
 }
-.my-note__label {
-    font-size: 0.7rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: #7a5f1a;
-}
-html[lang="ar"] .my-note__label { letter-spacing: 0; font-size: 0.92rem; }
-.my-note__private { font-size: 0.8rem; color: #6b7280; }
+.my-note__label { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-ui); font-size: 0.92rem; font-weight: 600; }
+html[lang="ar"] .my-note__label { font-size: 1rem; }
+.my-note__private { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: rgba(255, 255, 255, 0.82); }
+.my-note__private .note-icon { width: 13px; height: 13px; }
 .my-note__spacer { flex: 1 1 auto; }
-.my-note__body { overflow-wrap: anywhere; }
+.my-note__body { padding: 0.85rem 1rem 0.95rem; overflow-wrap: anywhere; }
 /* A note is read in the faces of the narration it is about, a step smaller, and looks the
    same while it is being written. Scheherazade is drawn small, hence 22px beside 16px.
    Never under 16px, or iOS zooms the page when the box is focused. */
@@ -19384,63 +19398,82 @@ html[lang="ar"] .my-note__label { letter-spacing: 0; font-size: 0.92rem; }
 .my-note blockquote {
     margin: 0 0 0.75rem;
     padding-inline-start: 0.8rem;
-    border-inline-start: 2px solid rgba(200, 162, 61, 0.6);
+    border-inline-start: 3px solid var(--note);
 }
 .my-note__btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
-    padding: 0.28rem 0.75rem;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    color: var(--text-secondary);
+    min-height: 34px;
+    padding: 0 0.85rem;
+    border: 1px solid var(--note-line);
+    border-radius: 9px;
+    background: #fff;
+    color: #3a3357;
     font-family: var(--font-ui);
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     font-weight: 600;
     cursor: pointer;
+    transition: background 150ms ease-out, border-color 150ms ease-out, filter 150ms ease-out;
 }
-.my-note__btn:hover { border-color: var(--primary); color: var(--primary); }
+.my-note__btn .note-icon { width: 16px; height: 16px; }
+.my-note__btn:hover { background: #ece9f7; border-color: #b9b0d8; }
+.my-note__btn:active, .my-note__tool:active { filter: brightness(0.93); }
 .my-note__btn--primary, .my-note__btn--primary:hover {
-    background: var(--primary);
-    border-color: var(--primary);
+    background: var(--note-bar);
+    border-color: #392b6d;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(38, 28, 80, 0.3);
     color: #fff;
 }
+.my-note__btn--primary:hover { filter: brightness(1.15); }
 .my-note__btn:disabled { opacity: 0.55; cursor: default; }
-.my-note__btn:focus-visible, .my-note__tool:focus-visible, .my-note__input:focus-visible {
-    outline: 2px solid var(--border-focus);
-    outline-offset: 1px;
-}
-.my-note__tools { display: flex; flex-wrap: wrap; }
+.my-note__btn:focus-visible { outline: 2px solid var(--note); outline-offset: 2px; }
+.my-note__tool:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.my-note__tools { display: flex; align-items: center; gap: 2px; padding: 2px; border-radius: 10px; background: rgba(255, 255, 255, 0.12); }
+.my-note__divider { width: 1px; height: 18px; margin-inline: 4px; background: currentColor; opacity: 0.3; }
 .my-note__tool {
-    width: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
     height: 30px;
-    border: 1px solid transparent;
-    border-radius: var(--radius-sm);
+    border: 0;
+    border-radius: 8px;
     background: transparent;
-    color: var(--text-secondary);
+    color: inherit;
     cursor: pointer;
+    transition: background 150ms ease-out;
 }
-.my-note__tool:hover { background: var(--surface); border-color: var(--border-strong); }
+.my-note__tool:hover { background: rgba(255, 255, 255, 0.22); }
+:is(.my-note__quote, .my-note--sheet .my-note__tools) .my-note__tool:hover { background: var(--note-line); }
 .my-note__input, .my-note__preview {
     width: 100%;
     min-height: 9rem;
-    padding: 0.45rem 0.65rem;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
+    padding: 0.85rem 1rem;
+    border: 0;
+    background: #fff;
     color: var(--text);
 }
+.my-note__input:focus { outline: 0; }   /* the whole card shows it */
 .my-note__input { display: block; resize: vertical; }
-.my-note__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.4rem; }
+.my-note__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.6rem;
+    padding-inline-start: 1rem;
+    background: var(--note-soft);
+    border-top: 1px solid var(--note-line);
+}
 .my-note__status { flex: 1 1 10rem; font-size: 0.8rem; }
 .my-note__status.is-error { color: var(--danger); }
 .my-note__lede { margin: 0 0 0.5rem; }
 .my-note :is(p, ul, ol, blockquote) { margin-bottom: 0.45rem; }
 .my-note :is(ul, ol) { padding-inline-start: 1.4rem; }
 .my-note mark { padding: 0 0.1em; background: var(--my-highlight); color: inherit; }
-.my-note__unplaced { margin-top: 0.4rem; }
+.my-note__unplaced { padding: 0.5rem 1rem 0.6rem; background: var(--note-soft); border-top: 1px solid var(--note-line); }
 .my-note__quote { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
 
 /* The reader's highlighter: over the narration, and == == inside a note. */
@@ -19453,9 +19486,9 @@ html[lang="ar"] .my-note__label { letter-spacing: 0; font-size: 0.92rem; }
     z-index: 2250;
     display: flex;
     padding: 0.2rem;
-    border-radius: var(--radius-sm);
-    background: #14294a;
-    box-shadow: 0 6px 20px rgba(10, 22, 44, 0.32);
+    border-radius: 11px;
+    background: var(--note-bar);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 28px -6px rgba(38, 28, 80, 0.5);
 }
 .note-pop__btn {
     display: inline-flex;
@@ -19463,7 +19496,7 @@ html[lang="ar"] .my-note__label { letter-spacing: 0; font-size: 0.92rem; }
     gap: 0.4rem;
     padding: 0.35rem 0.65rem;
     border: 0;
-    border-radius: 6px;
+    border-radius: 8px;
     background: transparent;
     color: #fff;
     font-family: var(--font-ui);
@@ -19473,7 +19506,7 @@ html[lang="ar"] .my-note__label { letter-spacing: 0; font-size: 0.92rem; }
     cursor: pointer;
 }
 .note-pop__btn:hover, .note-pop__btn:focus-visible { background: rgba(255, 255, 255, 0.16); }
-.note-pop__btn .fa { color: #f0c75e; }
+.note-pop__btn .note-icon { width: 16px; height: 16px; }
 @media (pointer: coarse) {
     .note-pop {
         inset-inline: 0;
@@ -19492,17 +19525,6 @@ body:not(.is-authed) .hadith-sidecar__rail-btn[data-note-tab] { display: none; }
 .hadith-content .my-note__body { cursor: text; }
 /* Grows with the text where the browser can; the drag handle does it elsewhere. */
 .hadith-content :is(.my-note__input, .my-note__preview) { min-height: 7rem; max-height: 36vh; overflow-y: auto; field-sizing: content; }
-@media (min-width: 769px) {
-    /* While writing, a long narration scrolls in its own space, so that it and the note
-       share one screen. Only then: a scroll region traps the wheel of somebody reading. */
-    .hadith-card--note .hadith-content:has(.my-note__input, .my-note__preview) .hadith-reading-scroll {
-        max-height: min(42vh, 26rem);
-        overflow-y: auto;
-        -webkit-mask-image: none;
-        mask-image: none;
-    }
-    .hadith-card--note .hadith-content:has(.my-note__input, .my-note__preview) .hadith-reading-scroll + .text-toggle { display: none; }
-}
 .hadith-sidecar__rail-btn[data-has-note]::after {
     content: "";
     position: absolute;
@@ -19525,11 +19547,14 @@ body.has-note-sheet { overflow: hidden; }
     z-index: 2300;
     display: flex;
     flex-direction: column;
-    padding: 0.6rem 0.75rem max(0.6rem, env(safe-area-inset-bottom));
+    padding: 0 0 env(safe-area-inset-bottom);
     border: 0;
     border-radius: 0;
 }
-.my-note--sheet .my-note__head { flex: none; }
+.my-note--sheet .my-note__head { flex: none; flex-wrap: nowrap; padding: 0.4rem 0.6rem; }
+/* On the coloured bar: outlines for the lesser two, and Save the one solid thing. */
+.my-note--sheet .my-note__head .my-note__btn { background: transparent; border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+.my-note--sheet .my-note__head .my-note__btn--primary { background: #fff; border-color: #fff; box-shadow: none; color: var(--note); }
 .my-note--sheet :is(.my-note__private, .my-note__label) { display: none; }
 .my-note--sheet .my-note__head { gap: 0.4rem; }
 .my-note--sheet .my-note__spacer { flex: 0 1 0; }
@@ -19542,21 +19567,28 @@ body.has-note-sheet { overflow: hidden; }
     overflow-y: auto;
     overscroll-behavior: contain;
 }
-.my-note--sheet .my-note__tools { order: 2; flex: none; flex-wrap: nowrap; margin: 0.3rem 0 0; }
-.my-note--sheet .my-note__foot { order: 3; flex: none; margin-top: 0.35rem; }
+.my-note--sheet .my-note__tools { order: 2; flex: none; flex-wrap: nowrap; gap: 0; padding: 0.15rem 0.4rem; border-radius: 0; background: var(--note-soft); border-top: 1px solid var(--note-line); color: var(--note); }
+.my-note--sheet .my-note__foot { order: 3; flex: none; }
 .my-note--sheet .my-note__status { flex-basis: 6rem; }
 /* Nothing to say but the tip, and no room to say it in. */
 .my-note--sheet .my-note__foot:not(:has(button)):not(:has(.is-told)) { display: none; }
 .my-note--sheet .my-note__tool { flex: 1 1 0; min-width: 0; height: 44px; font-size: 1.05rem; }
-.my-note--sheet .my-note__btn { min-height: 42px; padding-inline: 1rem; font-size: 0.9rem; }
-.my-note__hadith { flex: none; max-height: 35%; overflow-y: auto; margin-bottom: 0.5rem; }
+.my-note--sheet .my-note__btn { min-height: 44px; padding-inline: 1rem; font-size: 0.9rem; }
+.my-note__hadith { flex: none; max-height: 35%; overflow-y: auto; padding-inline: 0.9rem; background: var(--note-soft); border-bottom: 1px solid var(--note-line); }
 .my-note__hadith summary { min-height: 36px; line-height: 36px; font-weight: 600; cursor: pointer; }
 .my-note__hadith p { margin: 0 0 0.5rem; color: var(--text); }
 @media (max-width: 768px) {
     .hadith-sidecar__rail-btn { min-width: 54px; }
-    .hadith-content .my-note__btn { min-height: 40px; }
-    .hadith-content .my-note__tool { width: 42px; height: 40px; }
+    .hadith-content .my-note__btn { min-height: 44px; }
+    .hadith-content .my-note__tool { width: 44px; height: 44px; }
+    /* One row, whatever the width: the words give way, not the buttons. */
+    .hadith-content .my-note__head { flex-wrap: nowrap; column-gap: 0.4rem; padding-block: 0; }
+    .hadith-content .my-note__label { flex: none; }
+    .hadith-content .my-note__private { min-width: 0; }
+    .hadith-content .my-note__private span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hadith-content .my-note__tool { flex: none; }
 }
+@media (prefers-reduced-motion: reduce) { .my-note, .my-note__btn, .my-note__tool { transition: none; } }
 @media print { .my-note { display: none !important; } }
 
 /* ── Footnotes on the Arabic site ───────────────────────────────────────── */
