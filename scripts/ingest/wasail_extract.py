@@ -27,7 +27,8 @@ def tidy(s):
     s = re.sub(r"\s*ms\d+\s*", " ", s)
     s = re.sub(r"\((?:\d{1,2}|\*)\)", " ", s)
     s = re.sub(r"\s+", " ", s)
-    return re.sub(r" ([،.؛:؟])", r"\1", s).strip(" -")
+    s = re.sub(r"[ (\[]*\(\d{2,5}\)[ -]*$", "", s)       # the next narration's running number, left behind
+    return re.sub(r" ([،.؛:؟])", r"\1", s).strip(" -*")
 
 
 def rising(marks):
@@ -96,6 +97,9 @@ def main():
         key = (int(bits[i]), int(bits[i + 1]))
         body, _, foot = bits[i + 2].partition("\n# ---\n")
         body = re.sub(r"\s*\n(?:~~|# ?)?", " ", body)
+        # On some pages the notes follow the text without a rule, after "* (هامش)": they are notes, not text.
+        body, _, more = re.sub(r"\*? ?\(? ?هامش ?\)(?! المخطوط)", "\0", body, count=1).partition("\0")
+        foot += more
         starts.append((pos, key))
         notes[key] = re.sub(r"\s*\n(?:~~|# ?)?", " ", foot)
         text.append(body)
