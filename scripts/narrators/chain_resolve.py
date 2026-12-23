@@ -1028,12 +1028,35 @@ AFTER_TEACHER = {
 }
 
 
+def settle(row, person, why):
+    """Give a mention its man (or its Imam), or nobody where `person` is empty."""
+    for field in ("candidates", "imam_id", "person_id", "also", "refused", "target"):
+        row.pop(field, None)
+    if not person:
+        row.update(outcome="none", because=why)
+    elif person.startswith("i"):
+        row.update(outcome="chosen", imam_id=person, target="imam", because=why)
+    else:
+        row.update(outcome="chosen", person_id=person, target="narrator", because=why)
+
+
+#: Muḥammad b. Aḥmad b. Yaḥyā and al-Ḥasan b. Samāʿa, a century after him: their «جعفر عن أبيه» is another man.
+TOO_LATE_FOR_HIM = {"n000966", "n000097"}
+
+
+def sadiq_from_his_father(rows):
+    """«السكوني عن جعفر عن أبيه عن علي»: the sixth Imam's own chain, printed without his kunya or a blessing."""
+    for before, man, father in zip([{}] + rows, rows, rows[1:]):
+        if before.get("person_id") in TOO_LATE_FOR_HIM:
+            continue
+        if key(man["text"]) == "جعفر" and key(father["text"]) == "ابيه" and not man.get("person_id"):
+            settle(man, "i06", "Jaʿfar from his father: the sixth Imam from the fifth")
+            settle(father, "i05", "his father")
+    return rows
+
+
 def tusi_teachers(rows):
     """Settle the man after al-Ṭūsī's teacher, and «أبيه» after him, by who the teacher is."""
-    def settle(row, person, why):
-        for field in ("candidates", "imam_id", "also", "refused"):
-            row.pop(field, None)
-        row.update(outcome="chosen", person_id=person, target="narrator", because=why)
     for teacher, man, father in zip(rows, rows[1:], rows[2:] + [{}]):
         found = AFTER_TEACHER.get(teacher.get("person_id"), {}).get(key(man["text"]))
         if not found or "احمد" in key(man["text"]).split()[:1] and key(father.get("text", "")).split()[:1] != ["ابيه"]:
@@ -1574,6 +1597,7 @@ def follow_backrefs(rows, by_id, table=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--adopt", help="{chain id: {start: person}}: links taken from the same chain in another book")
     parser.add_argument("--mentions", default=MENTIONS)
     parser.add_argument("--people", default=PEOPLE)
     parser.add_argument("--out", default=f'{TMP}/narrators_chains/resolved.jsonl')
@@ -1610,8 +1634,6 @@ def main():
             row = json.loads(line)
             chains += 1
             resolved = resolve_quoting(row, data, table, seen)
-            if row["book"] in QUOTES_KAFI:
-                resolved = tusi_teachers(resolved)
             for mention in resolved:
                 outcomes[mention["outcome"]] += 1
                 by_kind[(mention["kind"], mention["outcome"])] += 1
@@ -1628,6 +1650,15 @@ def main():
                          "mentions": resolved})
 
     pointed = follow_backrefs(rows, by_id, table)
+
+    # After the pointers: «وعنه عن أحمد بن محمد عن أبيه» opens with al-Mufīd only once «عنه» is answered.
+    adopted = json.load(open(args.adopt)) if args.adopt else {}
+    for row in rows:
+        if row["book"] in QUOTES_KAFI:
+            sadiq_from_his_father(tusi_teachers(row["mentions"]))
+        for mention in row["mentions"]:
+            if str(mention["start"]) in adopted.get(row["id"], {}):
+                settle(mention, adopted[row["id"]][str(mention["start"])], "the same chain in Tahdhīb, read there")
 
     names = sum(outcomes[k] for k in ("one", "chosen", "convention", "several", "none"))
     print(f"\n  {chains:7,}  chains, {sum(outcomes.values()):,} mentions, {names:,} of them names")
