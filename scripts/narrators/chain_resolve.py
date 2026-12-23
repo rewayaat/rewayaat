@@ -85,6 +85,10 @@ def key(name):
         return ""
     folded = normalize_arabic(_PUNCT.sub(" ", name).translate(_PERSIAN))
     split = [part for word in folded.split() for part in _unglue(word)]
+    # «محمد ابن مسلم»: the alif a line break leaves inside a name. At the head it is a name of its own.
+    if "ابن" in split[1:]:
+        split = split[:1] + ["بن" if word == "ابن" else word for word in split[1:]]
+        folded = " ".join(split)
     return folded if bare_kunya(split) else " ".join(split)
 
 
@@ -1012,6 +1016,39 @@ QUOTES_KAFI = {"Tahdhīb al-Aḥkām", "Al-Istibṣār"}
 KAFI_BOOK, KAFI_COMPILER = "Al-Kāfi", "Shaykh Muḥammad b. Yaʿqūb al-Kulaynī"
 
 
+# The men al-Ṭūsī received from directly, whose own teachers he names short. «أحمد بن محمد عن أبيه» is
+# Ibn al-Walīd's son after al-Mufīd and al-ʿAṭṭār's son after al-Ghaḍāʾirī, never Ibn ʿĪsā, who died
+# two centuries before; and «أبي جعفر محمد بن علي» after al-Mufīd is al-Ṣadūq, not the fifth Imam.
+# Tahdhīb's links say the same where both books print the chain.
+MUFID, GHADAIRI = "n001092", "n032442"
+AFTER_TEACHER = {
+    MUFID: {"احمد بن محمد": ("n031678", "n001068"), "ابي جعفر محمد بن علي": ("n001075", None),
+            "ابي جعفر محمد بن علي بن الحسين": ("n001075", None)},
+    GHADAIRI: {"احمد بن محمد": ("n016517", "n034836")},
+}
+
+
+def tusi_teachers(rows):
+    """Settle the man after al-Ṭūsī's teacher, and «أبيه» after him, by who the teacher is."""
+    def settle(row, person, why):
+        for field in ("candidates", "imam_id", "also", "refused"):
+            row.pop(field, None)
+        row.update(outcome="chosen", person_id=person, target="narrator", because=why)
+    for teacher, man, father in zip(rows, rows[1:], rows[2:] + [{}]):
+        found = AFTER_TEACHER.get(teacher.get("person_id"), {}).get(key(man["text"]))
+        if not found or "احمد" in key(man["text"]).split()[:1] and key(father.get("text", "")).split()[:1] != ["ابيه"]:
+            continue
+        settle(man, found[0], "whom al-Ṭūsī's teacher received from")
+        if key(father.get("text", "")) == "ابيه":
+            if found[1]:
+                settle(father, found[1], "his father")
+            else:
+                for field in ("person_id", "imam_id"):
+                    father.pop(field, None)
+                father["outcome"] = "relative"
+    return rows
+
+
 def resolve_quoting(row, data, table, seen):
     """Resolve one chain, reading a quoted al-Kāfī isnād inside it as al-Kāfī's."""
     mentions, book, compiler = row["mentions"], row["book"], row.get("source", "")
@@ -1573,6 +1610,8 @@ def main():
             row = json.loads(line)
             chains += 1
             resolved = resolve_quoting(row, data, table, seen)
+            if row["book"] in QUOTES_KAFI:
+                resolved = tusi_teachers(resolved)
             for mention in resolved:
                 outcomes[mention["outcome"]] += 1
                 by_kind[(mention["kind"], mention["outcome"])] += 1
