@@ -405,3 +405,15 @@ once spaces are ignored (the page does the same), 2 missing. Those two (al-Kāf�
 had been read with a broken character, «رَق��يبٌ», that the repair has since mended; their text and
 offsets were set to prod's in `insights_v3.jsonl` (the file before is kept as
 `insights_v3.before-fffd.jsonl`). After that, none missing. Rerun the check before any later load.
+
+### Verse fields on the narrations (2026-12-23)
+
+The search's Verse filter and the unlisted `/quran` pages count by `verse_keys` and
+`verse_surahs` on the narration index, written from `verse_links_v3.jsonl` by
+`scripts/quranic-insights/verse_fields.py` (shown links only; a surah a narration names counts
+in `verse_surahs` alone). They live only on the narration documents, so **every rebuild or copy
+of the narration index must run the script again**, as it does chain_links, or the filter goes
+empty. On prod they were written in place on `rewayaat_hadith_20261222` (10,301 narrations;
+snapshot `before-verse-links-20261223`). `--clear-only` takes them away again.
+
+Why each narration is linked (the verse page's reasons) is read from `rewayaat_verse_links`.
