@@ -237,3 +237,26 @@ a.quran-ayah:focus-visible {
         grid-template-columns: repeat(auto-fill, minmax(3.1rem, 1fr));
     }
 }
+
+/* On the hero's navy: light text, gold for the surah's Arabic name and the links. */
+.hub-hero .quran-hero__other {
+    color: #e7c46a;
+}
+
+.hub-hero__intro .quran-verse-text {
+    color: #f6efdc;
+}
+
+.quran-hero__read {
+    color: #e7c46a;
+}
+
+.quran-hero__read:hover,
+.quran-hero__read:focus-visible {
+    color: #fff;
+}
+
+/* The verse's high marks sit above its first line; give them room inside the box. */
+.quran-verse {
+    padding-top: 1.5rem;
+}
