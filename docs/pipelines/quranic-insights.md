@@ -474,3 +474,8 @@ python3 scripts/quranic-insights/build_insights_index.py ... --mentions \
 - An echo, story or paraphrase phrase pointing at a hidden or moved-away verse is hidden too,
   or `--mentions` would bring the link back. A quotation or a verse number stays, and shows as
   a `mention` with the quoted words (Uyūn 1:180 quotes «أُمْطِرَ عَلَيْهِمْ حِجارَةً مِنْ سِجِّيلٍ»).
+- Result (insights_v5): of 2,470 theme links 1,540 kept, 359 moved (58 of them onto a verse
+  already linked, so dropped), 571 hidden; 78 loose phrases hidden with them. 9,766 docs,
+  14,989 links; 535 narrations lost their only links, 9,352 keep at least one candidate (the
+  `verses_for_hadith` coverage line). Re-apply the two U+FFFD quote fixes, then re-run
+  `verse_fields.py`: it clears every narration first, so the 535 lose their verse filter too.
