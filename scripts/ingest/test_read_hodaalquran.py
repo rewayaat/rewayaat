@@ -23,6 +23,22 @@ class RangeCheck(unittest.TestCase):
         self.assertFalse(r.same(shown[2], WORDS("الحمد لله الذي خلق السماوات والأرض وجعل الظلمات والنور")))
         self.assertFalse(r.same(shown[3], WORDS(SECOND)))
 
+    def test_the_basmala_our_text_puts_before_a_first_verse_is_set_aside(self):
+        basmala = "بسم الله الرحمن الرحيم "
+        self.assertTrue(r.same(WORDS("إذا جاء نصر الله والفتح"), WORDS(basmala + "إذا جاء نصر الله والفتح")))
+        self.assertFalse(r.same(WORDS(basmala + "قل أعوذ برب الناس"), WORDS(basmala + "إذا جاء نصر الله والفتح")))
+        self.assertTrue(r.same(WORDS(basmala), WORDS(basmala)))
+
+    def test_every_verse_left_out_is_named(self):
+        verses = dict.fromkeys(["1:1", "1:2", "1:3", "2:1", "2:2"])
+        self.assertEqual(["1:1-2", "2:2"], r.runs({"1:3", "2:1"}, verses))
+
+    def test_a_number_left_blank_is_read_only_between_its_neighbours(self):
+        shown, _ = r.printed(["والقمر ﴿2﴾ والنهار ﴿﴾ والليل ﴿4﴾"])
+        self.assertEqual({2: WORDS("والقمر"), 3: WORDS("والنهار"), 4: WORDS("والليل")}, shown)
+        shown, _ = r.printed(["والقمر ﴿2﴾ والنهار ﴿﴾ والليل ﴿5﴾"])
+        self.assertEqual([2, 5], sorted(shown))
+
 
 if __name__ == "__main__":
     unittest.main()

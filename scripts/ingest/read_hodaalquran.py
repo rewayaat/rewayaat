@@ -27,25 +27,58 @@ def paragraphs(page):
     return [part for part in clean if part]
 
 
+def blank(marks, j):
+    """The number of a mark printed empty («﴿﴾»), where the marks beside it leave only one."""
+    if 0 < j < len(marks) - 1 and marks[j - 1][1] and marks[j + 1][1]:
+        before, following = int(marks[j - 1][1]), int(marks[j + 1][1])
+        if following == before + 2:
+            return before + 1
+    return None
+
+
 def printed(parts):
     """({verse: its words}, index of the paragraph after them). The verses come numbered: ... ﴿12﴾."""
     verses, after, text = {}, 0, ""
     for i, part in enumerate(parts):
-        marks = list(re.finditer(r"[﴿﴾(]\s*([0-9٠-٩]+)\s*[﴿﴾)]", part))
-        if not marks:
+        marks = list(re.finditer(r"[﴿﴾(]\s*([0-9٠-٩]+)\s*[﴿﴾)]|﴿\s*﴾", part))
+        if not any(m[1] for m in marks):
             if verses:
                 break
             continue
         text, at = part, 0
-        for m in marks:
-            verses.setdefault(int(m[1]), [w for w, _ in words(text[at:m.start()])])
+        for j, m in enumerate(marks):
+            number = int(m[1]) if m[1] else blank(marks, j)
+            if number is None:
+                continue
+            verses.setdefault(number, [w for w, _ in words(text[at:m.start()])])
             at = m.end()
         after = i + 1
     return verses, after
 
 
+BASMALA = [w for w, _ in words("بسم الله الرحمن الرحيم")]
+
+
+def without_basmala(verse):
+    """Our text opens a surah's first verse with the basmala; the print leaves it out. Al-Fatiha's
+    first verse is the basmala and nothing else, and stays."""
+    return verse[4:] if verse[:4] == BASMALA and len(verse) > 4 else verse
+
+
+def runs(keys, verses):
+    """The verses not in `keys`, as ranges: ["3:1-9", "3:12"]."""
+    out = []
+    for surah, ayah in sorted(tuple(map(int, k.split(":"))) for k in verses if k not in keys):
+        if out and out[-1][0] == surah and out[-1][2] == ayah - 1:
+            out[-1][2] = ayah
+        else:
+            out.append([surah, ayah, ayah])
+    return [f"{s}:{a}" + (f"-{b}" if b > a else "") for s, a, b in out]
+
+
 def same(said, true):
     """Whether these are the verse's words; spelling differs between the prints, so most must agree."""
+    said, true = without_basmala(said or []), without_basmala(true or [])
     if not said or not true:
         return False
     if len(true) <= 2:
@@ -102,6 +135,8 @@ if __name__ == "__main__":
           f"{sum(d.pop('_title_differs') for d in kept)} whose title named other verses")
     for where, why in refused:
         print("  refused", where, "|", why)
+    missing = runs(have, verses)
+    print(f"{len(verses) - len(have)} verses without a passage, in {len(missing)} runs: {' '.join(missing)}")
     with open(a.out, "w", encoding="utf-8") as f:
         for d in kept:
             f.write(json.dumps(d, ensure_ascii=False) + "\n")
