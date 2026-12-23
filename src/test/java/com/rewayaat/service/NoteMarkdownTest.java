@@ -24,6 +24,14 @@ class NoteMarkdownTest {
     }
 
     @Test
+    void numbersAndHighlights() {
+        assertEquals("<ol><li>one</li><li>two</li></ol>", markdown.toHtml("1. one\n2. two").replace("\n", ""));
+        assertEquals("<p>a <mark>b <strong>c</strong></mark> d</p>", markdown.toHtml("a ==b **c**== d").trim());
+        assertEquals("<p>a = b == c</p>", markdown.toHtml("a = b == c").trim());
+        assertEquals("<p><mark>&lt;b&gt;</mark></p>", markdown.toHtml("==<b>==").trim());
+    }
+
+    @Test
     void oneEnterIsANewLineAndArabicSurvives() {
         assertEquals("<p>الأول<br>الثاني</p>", markdown.toHtml("الأول\nالثاني").trim());
     }

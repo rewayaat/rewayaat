@@ -4,13 +4,13 @@ import co.elastic.clients.elasticsearch.ElasticsearchClient;
 import co.elastic.clients.elasticsearch._types.ElasticsearchException;
 import co.elastic.clients.elasticsearch._types.OpType;
 import co.elastic.clients.elasticsearch._types.Refresh;
-import co.elastic.clients.elasticsearch._types.Result;
 import co.elastic.clients.elasticsearch.core.GetResponse;
 import co.elastic.clients.elasticsearch.core.IndexResponse;
 import co.elastic.clients.elasticsearch.core.MgetResponse;
 import co.elastic.clients.elasticsearch.core.get.GetResult;
 import com.rewayaat.config.ESClientProvider;
 import com.rewayaat.core.data.UserNote;
+import com.rewayaat.core.data.UserNote.Highlight;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -38,6 +39,8 @@ public class UserNoteService {
 
     public static final int MAX_BODY_CHARS = 20_000;
     public static final int MAX_LOOKUP = 500;
+    public static final int MAX_HIGHLIGHTS = 100;
+    public static final int MAX_HIGHLIGHTED_CHARS = 60_000;
 
     private static final Pattern VERSION = Pattern.compile("(\\d{1,18})-(\\d{1,18})");
 
@@ -120,33 +123,8 @@ public class UserNoteService {
             throw new ConflictException(existing);
         }
 
-        long now = System.currentTimeMillis();
-        UserNote note;
-        if (existing == null) {
-            Map<?, ?> hadith = hadith(hadithId);
-            if (hadith == null) {
-                return null;
-            }
-            ensureIndex();
-            note = new UserNote(ownerEmail, hadithId, text(hadith.get("book")),
-                    text(hadith.get("number")), body, now, now);
-        } else {
-            UserNote old = existing.note();
-            note = new UserNote(ownerEmail, hadithId, old.book(), old.number(), body, old.createdAt(), now);
-        }
-
         try {
-            IndexResponse response = client().index(i -> {
-                i.index(notesIndex).id(documentId(ownerEmail, hadithId)).document(note).refresh(Refresh.WaitFor);
-                Matcher at = VERSION.matcher(quoted);
-                if (at.matches()) {
-                    i.ifSeqNo(Long.parseLong(at.group(1))).ifPrimaryTerm(Long.parseLong(at.group(2)));
-                } else {
-                    i.opType(OpType.Create);
-                }
-                return i;
-            });
-            return new Stored(note, version(response.seqNo(), response.primaryTerm()));
+            return write(ownerEmail, hadithId, existing, body, existing == null ? List.of() : existing.note().highlights());
         } catch (ElasticsearchException ex) {
             if (ex.status() == 409) {
                 throw new ConflictException(get(ownerEmail, hadithId));
@@ -155,18 +133,91 @@ public class UserNoteService {
         }
     }
 
-    public boolean delete(String ownerEmail, String hadithId) throws IOException {
-        try {
-            return client().delete(d -> d
-                    .index(notesIndex)
-                    .id(documentId(ownerEmail, hadithId))
-                    .refresh(Refresh.WaitFor)).result() == Result.Deleted;
-        } catch (ElasticsearchException ex) {
-            if (isMissingIndex(ex)) {
-                return false;
+    /** Deletes what the reader wrote. Anything they highlighted stays; returns what is left, or null. */
+    public Stored deleteBody(String ownerEmail, String hadithId) throws IOException {
+        return change(ownerEmail, hadithId, note -> note == null ? List.of() : note.highlights(), note -> "");
+    }
+
+    /**
+     * Highlights some words, in place of any earlier highlights they overlap.
+     *
+     * @return the note as it now is, or null when there is no such narration
+     * @throws IllegalArgumentException when the reader has highlighted too much of this narration
+     */
+    public Stored highlight(String ownerEmail, String hadithId, Highlight added, Collection<String> replaces)
+            throws IOException {
+        return change(ownerEmail, hadithId, note -> {
+            List<Highlight> all = new ArrayList<>(note == null ? List.of() : note.highlights());
+            all.removeIf(old -> replaces.contains(old.id()));
+            all.add(added);
+            if (all.size() > MAX_HIGHLIGHTS
+                    || all.stream().mapToInt(one -> one.quote().length()).sum() > MAX_HIGHLIGHTED_CHARS) {
+                throw new IllegalArgumentException("Too many highlights");
             }
-            throw ex;
+            return all;
+        }, note -> note == null ? "" : note.body());
+    }
+
+    public Stored removeHighlight(String ownerEmail, String hadithId, String highlightId) throws IOException {
+        return change(ownerEmail, hadithId, note -> note == null ? List.of()
+                : note.highlights().stream().filter(one -> !one.id().equals(highlightId)).toList(),
+                note -> note == null ? "" : note.body());
+    }
+
+    /** Applies a change that makes sense whatever else has been saved meanwhile, so it retries. */
+    private Stored change(String ownerEmail, String hadithId, Function<UserNote, List<Highlight>> highlights,
+                          Function<UserNote, String> body) throws IOException {
+        for (int attempt = 1; ; attempt++) {
+            Stored existing = get(ownerEmail, hadithId);
+            UserNote note = existing == null ? null : existing.note();
+            try {
+                return write(ownerEmail, hadithId, existing, body.apply(note), highlights.apply(note));
+            } catch (ElasticsearchException ex) {
+                if (ex.status() != 409 || attempt == 4) {
+                    throw ex;
+                }
+            }
         }
+    }
+
+    /** Replaces exactly the version given; a note with nothing left in it is deleted. */
+    private Stored write(String ownerEmail, String hadithId, Stored existing, String body,
+                         List<Highlight> highlights) throws IOException {
+        long now = System.currentTimeMillis();
+        String id = documentId(ownerEmail, hadithId);
+        if (existing == null) {
+            if (body.isBlank() && highlights.isEmpty()) {
+                return null;
+            }
+            Map<?, ?> hadith = hadith(hadithId);
+            if (hadith == null) {
+                return null;
+            }
+            ensureIndex();
+            UserNote note = new UserNote(ownerEmail, hadithId, text(hadith.get("book")),
+                    text(hadith.get("number")), body, highlights, now, now);
+            IndexResponse created = client().index(i -> i.index(notesIndex).id(id).document(note)
+                    .opType(OpType.Create).refresh(Refresh.WaitFor));
+            return new Stored(note, version(created.seqNo(), created.primaryTerm()));
+        }
+
+        UserNote old = existing.note();
+        UserNote note = new UserNote(ownerEmail, hadithId, old.book(), old.number(), body, highlights,
+                old.createdAt(), now);
+        Matcher at = VERSION.matcher(existing.version());
+        if (!at.matches()) {
+            throw new IllegalStateException("Unreadable note version " + existing.version());
+        }
+        long seqNo = Long.parseLong(at.group(1));
+        long primaryTerm = Long.parseLong(at.group(2));
+        if (note.isBlank()) {
+            client().delete(d -> d.index(notesIndex).id(id).ifSeqNo(seqNo).ifPrimaryTerm(primaryTerm)
+                    .refresh(Refresh.WaitFor));
+            return null;
+        }
+        IndexResponse saved = client().index(i -> i.index(notesIndex).id(id).document(note)
+                .ifSeqNo(seqNo).ifPrimaryTerm(primaryTerm).refresh(Refresh.WaitFor));
+        return new Stored(note, version(saved.seqNo(), saved.primaryTerm()));
     }
 
     private Map<?, ?> hadith(String hadithId) throws IOException {
@@ -193,6 +244,8 @@ public class UserNoteService {
                     .properties("book", p -> p.keyword(k -> k))
                     .properties("number", p -> p.keyword(k -> k))
                     .properties("body", p -> p.text(t -> t))
+                    .properties("highlights", p -> p.object(o -> o
+                            .properties("quote", q -> q.text(t -> t))))
                     .properties("created_at", p -> p.date(d -> d.format("epoch_millis")))
                     .properties("updated_at", p -> p.date(d -> d.format("epoch_millis")))));
         } catch (ElasticsearchException ex) {

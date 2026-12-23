@@ -1,11 +1,12 @@
 /*
- * A signed-in reader's private note on each narration.
+ * A signed-in reader's private note on each narration, and the words of it they highlight.
  *
  * One file for both card renderers, like share-card-modal.js. Each card has a
  * [data-note-tab] button in its side panel and an empty [data-my-note] under the narration;
- * everything inside the latter is drawn here. On a phone the editor is a sheet over the page instead, because a box inside a card
- * is too small to write in once the keyboard is up. Whoever knows about sign-in (rewayaat.js or hub-pages.js) says so through
- * window.RWY_AUTH and the rewayaat:auth event, so signed-out readers cost no request.
+ * everything inside the latter is drawn here. On a phone the editor is a sheet over the page
+ * instead, because a box inside a card is too small to write in once the keyboard is up.
+ * Whoever knows about sign-in (rewayaat.js or hub-pages.js) says so through window.RWY_AUTH
+ * and the rewayaat:auth event, so signed-out readers cost no request.
  *
  * What the reader is typing is mirrored to localStorage until it is saved. Signing in on
  * one device signs out the others, so a save can meet an ended session at any time.
@@ -17,7 +18,7 @@
     var DRAFTS = 'rewayaat_note_draft:';
     var auth = { authenticated: false, email: '' };
     var notes = {};      // hadith id -> note, or null once we know there is none
-    var editing = {};    // hadith id -> {text, version, preview, status, error, conflict, signedOut, busy}
+    var editing = {};    // hadith id -> {text, base, version, preview, status, error, conflict, signedOut, busy}
     var pending = {};
     var failed = false;
     var scanTimer = null;
@@ -52,13 +53,17 @@
         try { return JSON.parse(localStorage.getItem(draftKey(id))); } catch (e) { return null; }
     }
 
-    function writeDraft(id, text, version) {
-        try { localStorage.setItem(draftKey(id), JSON.stringify({ text: text, version: version })); } catch (e) { /* full or blocked */ }
+    function writeDraft(id) {
+        var edit = editing[id];
+        try { localStorage.setItem(draftKey(id), JSON.stringify({ text: edit.text, base: edit.base, version: edit.version })); } catch (e) { /* full or blocked */ }
     }
 
     function clearDraft(id) {
         try { localStorage.removeItem(draftKey(id)); } catch (e) { /* blocked */ }
     }
+
+    /** What the reader has on a narration may be highlights alone. */
+    function written(id) { return notes[id] ? notes[id].body : ''; }
 
     /* ── Drawing ────────────────────────────────────────────────────────── */
 
@@ -90,7 +95,7 @@
             if (editing[hadithId] && !phone.matches) {
                 drawEditor(mount, hadithId);
                 if (focusWanted === hadithId) { focusWanted = null; focus(mount); }
-            } else if (notes[hadithId]) {
+            } else if (written(hadithId)) {
                 drawNote(mount, hadithId);
             } else if (hadithId in notes) {
                 drawPrompt(mount, t('note.empty', 'Nothing written yet. A note here is private to you.'),
@@ -100,7 +105,7 @@
             }
         });
         each('data-note-tab', id, function (tab, hadithId) {
-            var has = auth.authenticated && !!notes[hadithId];
+            var has = auth.authenticated && !!written(hadithId);
             // An attribute, not a class: Vue rewrites this button's class list.
             tab.toggleAttribute('data-has-note', has);
             tab.setAttribute('aria-label', has ? t('note.has', 'My note (written)') : t('note.mine', 'My note'));
@@ -109,6 +114,7 @@
     }
 
     function drawPrompt(mount, text, label, onClick) {
+        drawUnplaced(mount, mount.getAttribute('data-my-note'));
         mount.appendChild(make('p', 'my-note__lede', text));
         mount.appendChild(button(label, 'my-note__btn--primary', onClick));
     }
@@ -193,7 +199,9 @@
     }
 
     function drawNote(mount, id) {
-        head(mount);
+        var row = head(mount);
+        row.appendChild(icon('fa-pen', t('note.edit', 'Edit'), function () { open(id); }));
+        row.appendChild(icon('fa-trash-can', t('note.delete', 'Delete'), function () { remove(id); }));
         var body = make('div', 'my-note__body');
         setHtml(body, notes[id].html);
         // The text itself is the obvious thing to click. Not when following a link in it, or
@@ -204,32 +212,37 @@
             open(id);
         });
         mount.appendChild(body);
-        var foot = make('div', 'my-note__foot');
-        foot.appendChild(button(t('note.edit', 'Edit'), '', function () { open(id); }));
-        foot.appendChild(button(t('note.delete', 'Delete'), 'my-note__btn--danger', function () { remove(id); }));
-        mount.appendChild(foot);
+        drawUnplaced(mount, id);
+    }
+
+    function icon(name, label, onClick) {
+        var node = make('button', 'my-note__tool');
+        node.type = 'button';
+        node.title = label;
+        node.setAttribute('aria-label', label);
+        node.innerHTML = '<i class="fa ' + name + '" aria-hidden="true"></i>';
+        node.addEventListener('click', onClick);
+        return node;
     }
 
     var TOOLS = [
         ['bold', 'fa-bold', 'Bold', function (s) { return wrap(s, '**'); }],
         ['italic', 'fa-italic', 'Italic', function (s) { return wrap(s, '*'); }],
-        ['heading', 'fa-heading', 'Heading', function (s) { return prefix(s, '## '); }],
-        ['list', 'fa-list-ul', 'List', function (s) { return prefix(s, '- '); }],
-        ['quote', 'fa-quote-left', 'Quote', function (s) { return prefix(s, '> '); }],
+        ['heading', 'fa-heading', 'Heading', function (s) { return prefix(s, function () { return '## '; }); }],
+        ['highlight', 'fa-highlighter', 'Highlight', function (s) { return wrap(s, '=='); }],
+        ['list', 'fa-list-ul', 'Bulleted list', function (s) { return prefix(s, function () { return '- '; }); }],
+        ['numbers', 'fa-list-ol', 'Numbered list', function (s) { return prefix(s, function (i) { return (i + 1) + '. '; }); }],
+        ['quote', 'fa-quote-left', 'Quote', function (s) { return prefix(s, function () { return '> '; }); }],
         ['link', 'fa-link', 'Link', link]
     ];
 
     function drawEditor(mount, id) {
         var edit = editing[id];
         var row = head(mount);
-        var tabs = make('span', 'my-note__tabs');
-        var write = button(t('note.write', 'Write'), '', function () { edit.preview = null; render(id); focusEditor(id); });
-        var preview = button(t('note.preview', 'Preview'), '', function () { showPreview(id); });
-        write.setAttribute('aria-pressed', edit.preview === null ? 'true' : 'false');
-        preview.setAttribute('aria-pressed', edit.preview === null ? 'false' : 'true');
-        tabs.appendChild(write);
-        tabs.appendChild(preview);
-        row.appendChild(tabs);
+        var asking = edit.signedOut || edit.conflict !== undefined;
+        var flip = edit.preview === null
+            ? button(t('note.preview', 'Preview'), '', function () { showPreview(id); })
+            : button(t('note.write', 'Write'), '', function () { edit.preview = null; render(id); focusEditor(id); });
 
         if (edit.preview !== null) {
             var shown = make('div', 'my-note__preview');
@@ -239,24 +252,21 @@
             var input = make('textarea', 'my-note__input');
             var tools = make('div', 'my-note__tools');
             TOOLS.forEach(function (tool) {
-                var label = t('note.tool.' + tool[0], tool[2]);
-                var node = make('button', 'my-note__tool');
-                node.type = 'button';
-                node.title = label;
-                node.setAttribute('aria-label', label);
-                node.innerHTML = '<i class="fa ' + tool[1] + '" aria-hidden="true"></i>';
+                var node = icon(tool[1], t('note.tool.' + tool[0], tool[2]), function () { apply(input, tool[3]); });
                 // Or the box loses focus and a phone puts its keyboard away.
                 node.addEventListener('mousedown', function (event) { event.preventDefault(); });
-                node.addEventListener('click', function () { apply(input, tool[3]); });
                 tools.appendChild(node);
             });
             input.value = edit.text;
-            input.setAttribute('dir', 'auto');
+            // An empty box takes the page's direction; 'auto' would make its prompt LTR.
+            input.dir = edit.text ? 'auto' : '';
             input.setAttribute('aria-label', t('note.mine', 'My note'));
             input.placeholder = t('note.placeholder', 'Write your note…');
             input.addEventListener('input', function () {
                 edit.text = input.value;
-                writeDraft(id, edit.text, edit.version);
+                input.dir = edit.text ? 'auto' : '';
+                reveal(mount);   // it grows as it is written in, and Save is below it
+                writeDraft(id);
             });
             input.addEventListener('beforeinput', function (event) { continueList(event, input); });
             input.addEventListener('keydown', function (event) {
@@ -266,12 +276,14 @@
                 if (key === 'i') { event.preventDefault(); apply(input, TOOLS[1][3]); }
                 if (key === 'enter') { event.preventDefault(); save(id); }
             });
-            mount.appendChild(tools);
+            // In the title row where there is width for it, above the keyboard on a phone.
+            if (mount.classList.contains('my-note--sheet')) { mount.appendChild(tools); } else { row.appendChild(tools); }
             mount.appendChild(input);
         }
 
         var foot = make('div', 'my-note__foot');
-        var status = make('span', 'my-note__status' + (edit.error ? ' is-error' : ''), edit.status);
+        var status = make('span', 'my-note__status' + (edit.error ? ' is-error' : '') + (edit.status ? ' is-told' : ''),
+            edit.status || t('note.hint', 'Tip: select words of the hadith to highlight or quote them.'));
         status.setAttribute('role', 'status');
         foot.appendChild(status);
         if (edit.signedOut) {
@@ -280,11 +292,18 @@
             foot.appendChild(button(t('note.useOther', 'Use the other version'), '', function () { settle(id, false); }));
             foot.appendChild(button(t('note.keepMine', 'Keep mine'), 'my-note__btn--primary', function () { settle(id, true); }));
         } else {
-            foot.appendChild(button(t('note.cancel', 'Cancel'), '', function () { cancel(id); }));
-            foot.appendChild(button(t('note.save', 'Save'), 'my-note__btn--primary', function () { save(id); }));
+            // A phone's title row has the room for these; a row of their own would come out of
+            // the little the keyboard has left.
+            var actions = mount.classList.contains('my-note--sheet') ? row : foot;
+            actions.appendChild(button(t('note.cancel', 'Cancel'), '', function () { cancel(id); }));
+            actions.appendChild(flip);
+            actions.appendChild(button(t('note.save', 'Save'), 'my-note__btn--primary', function () { save(id); }));
+            actions.querySelectorAll('.my-note__btn').forEach(function (node) { node.disabled = !!edit.busy; });
         }
+        if (asking) { row.appendChild(flip); }
         foot.querySelectorAll('button').forEach(function (node) { node.disabled = !!edit.busy; });
         mount.appendChild(foot);
+        if (!mount.classList.contains('my-note--sheet')) { drawUnplaced(mount, id); }
     }
 
     function focus(mount) {
@@ -310,7 +329,7 @@
 
     /** With nothing written there is nothing to show under the tab, so go back to Details. */
     function leaveTab(id) {
-        if (notes[id]) { return; }
+        if (written(id)) { return; }
         each('data-note-tab', id, function (tab) {
             var first = tab.classList.contains('is-active') && tab.parentElement.querySelector('.hadith-sidecar__rail-btn');
             if (first) { first.click(); }
@@ -329,7 +348,7 @@
 
     function prefix(s, mark) {
         var from = s.text.lastIndexOf('\n', s.start - 1) + 1;
-        var lines = s.text.slice(from, s.end).split('\n').map(function (line) { return mark + line; }).join('\n');
+        var lines = s.text.slice(from, s.end).split('\n').map(function (line, i) { return mark(i) + line; }).join('\n');
         var end = from + lines.length;
         return { text: s.text.slice(0, from) + lines + s.text.slice(s.end), start: end, end: end };
     }
@@ -382,14 +401,14 @@
 
     /* ── Actions ────────────────────────────────────────────────────────── */
 
-    function open(id) {
-        if (!(id in notes)) { return; }
+    function begin(id) {
         if (!editing[id]) {
             var note = notes[id];
             var draft = readDraft(id);
-            var restored = !!draft && typeof draft.text === 'string' && draft.text !== (note ? note.body : '');
+            var restored = !!draft && typeof draft.text === 'string' && draft.text !== written(id);
             editing[id] = {
-                text: restored ? draft.text : (note ? note.body : ''),
+                text: restored ? draft.text : written(id),
+                base: restored ? draft.base : written(id),
                 // The version the draft began from, so an older draft meets the conflict
                 // question instead of quietly replacing something newer.
                 version: restored ? (draft.version || '') : (note ? note.version : ''),
@@ -397,6 +416,11 @@
                 status: restored ? t('note.draftRestored', 'Your unsaved draft was restored.') : ''
             };
         }
+    }
+
+    function open(id) {
+        if (!(id in notes)) { return; }
+        begin(id);
         if (phone.matches) { openSheet(id); }
         render(id);
         focusEditor(id);
@@ -435,7 +459,7 @@
             return;
         }
         var sent = edit.text;
-        writeDraft(id, sent, edit.version);
+        writeDraft(id);
         edit.busy = true;
         edit.preview = null;
         say(id, t('note.saving', 'Saving…'), false);
@@ -448,16 +472,26 @@
                     delete editing[id];
                     clearDraft(id);
                     render(id);
+                    each('data-my-note', id, reveal);
                 } else {
                     // Typed on while it was saving: keep going from the saved version.
                     edit.version = resp.data.note.version;
-                    writeDraft(id, edit.text, edit.version);
+                    edit.base = sent;
+                    writeDraft(id);
                     say(id, '', false);
                     focusEditor(id);
                 }
                 return;
             }
             if (resp.status === 401) { lostSession(id); return; }
+            var current = resp.data.current;
+            if (resp.status === 409 && edit.base === (current ? current.body : '')) {
+                // Only the highlights moved on; the words this was written over are the same.
+                notes[id] = current || null;
+                edit.version = current ? current.version : '';
+                save(id);
+                return;
+            }
             if (resp.status === 409) { edit.conflict = resp.data.current || null; }
             say(id, resp.data.message || t('note.saveFailed', 'Could not save. Your text is kept in this browser.'), true);
         });
@@ -467,6 +501,7 @@
         var edit = editing[id];
         notes[id] = edit.conflict;
         edit.version = edit.conflict ? edit.conflict.version : '';
+        edit.base = written(id);
         delete edit.conflict;
         if (keepMine) { save(id); return; }
         delete editing[id];
@@ -475,8 +510,7 @@
     }
 
     function cancel(id) {
-        var saved = notes[id] ? notes[id].body : '';
-        if (editing[id].text !== saved
+        if (editing[id].text !== written(id)
             && !window.confirm(t('note.discardConfirm', 'Discard your unsaved changes?'))) { return; }
         delete editing[id];
         clearDraft(id);
@@ -491,7 +525,7 @@
                 window.alert(resp.data.message || t('note.deleteFailed', 'Could not delete the note.'));
                 return;
             }
-            notes[id] = null;
+            notes[id] = resp.data.note;   // whatever is highlighted stays
             clearDraft(id);
             render(id);
             leaveTab(id);
@@ -503,10 +537,279 @@
         window.location.href = (window.I18N_LOCALE === 'ar' ? '/ar' : '') + '/signin.html?return=' + encodeURIComponent(here);
     }
 
+    /* ── Highlighted words of the narration ─────────────────────────────── */
+
+    // Painted over the text by the browser, not wrapped in tags: the search page's text is
+    // Vue's to redraw, and names in a chain are links that must keep working.
+    var ink = (window.CSS && CSS.highlights && window.Highlight) ? new window.Highlight() : null;
+    if (ink) { CSS.highlights.set('my-highlight', ink); }
+    var placed = [];      // {id, highlight, column, from, to, range}
+    var unplaced = {};    // hadith id -> highlights that are not painted
+    var pop = null;       // the small menu over a selection or a highlight
+    var dragging = false;
+    var popTimer = null;
+
+    /** Spacing, vowel marks and tatweel are what a corrected text changes, so matching ignores them. */
+    var IGNORED = /[\s\u0640\p{M}]/u;
+
+    function letters(text) {
+        return Array.prototype.filter.call(text || '', function (c) { return !IGNORED.test(c); }).join('');
+    }
+
+    /** One language's text: its letters, and where on the page each of them stands. */
+    function readColumn(column) {
+        var walker = document.createTreeWalker(column, NodeFilter.SHOW_TEXT);
+        var read = { column: column, key: '', at: [] };
+        for (var node = walker.nextNode(); node; node = walker.nextNode()) {
+            var text = node.nodeValue;
+            for (var i = 0; i < text.length; i++) {
+                if (!IGNORED.test(text[i])) { read.key += text[i]; read.at.push([node, i]); }
+            }
+        }
+        return read;
+    }
+
+    function rangeOf(read, from, to) {
+        var first = read.at[from];
+        var last = read.at[to - 1];
+        var end = last[1] + 1;
+        while (end < last[0].nodeValue.length && /[\u0640\p{M}]/u.test(last[0].nodeValue[end])) { end++; }
+        var range = document.createRange();
+        range.setStart(first[0], first[1]);
+        range.setEnd(last[0], end);
+        return range;
+    }
+
+    function alike(a, b) {
+        var n = 0;
+        while (n < a.length && n < b.length && a[n] === b[n]) { n++; }
+        return n;
+    }
+
+    function reversed(text) { return text.split('').reverse().join(''); }
+
+    /** Where the words are now. If they occur more than once, the surroundings say which. */
+    function locate(columns, highlight) {
+        var words = letters(highlight.quote);
+        var before = reversed(letters(highlight.prefix));
+        var after = letters(highlight.suffix);
+        var best = null;
+        columns.forEach(function (read) {
+            for (var i = words ? read.key.indexOf(words) : -1; i >= 0; i = read.key.indexOf(words, i + 1)) {
+                var end = i + words.length;
+                var score = alike(reversed(read.key.slice(Math.max(0, i - 64), i)), before)
+                    + alike(read.key.slice(end, end + 64), after);
+                if (!best || score > best.score) { best = { read: read, from: i, to: end, score: score }; }
+            }
+        });
+        return best;
+    }
+
+    function columnsOf(card) {
+        return Array.prototype.slice.call(card.querySelectorAll('.hadith-reading-scroll .hadith-text-block'));
+    }
+
+    function paint() {
+        if (ink) { ink.clear(); }
+        placed = [];
+        var missing = {};
+        each('data-note-tab', null, function (tab, id) {
+            var mine = auth.authenticated && notes[id] ? notes[id].highlights : [];
+            var card = mine.length ? tab.closest('.hadith-card') : null;
+            if (!card) { return; }
+            var columns = columnsOf(card).map(readColumn);
+            missing[id] = mine.filter(function (highlight) {
+                var spot = ink && locate(columns, highlight);
+                if (!spot) { return true; }
+                var range = rangeOf(spot.read, spot.from, spot.to);
+                ink.add(range);
+                placed.push({ id: id, highlight: highlight, column: spot.read.column, from: spot.from, to: spot.to, range: range });
+                return false;
+            });
+        });
+        var changed = Object.keys(Object.assign({}, missing, unplaced)).filter(function (id) {
+            return (missing[id] || []).length !== (unplaced[id] || []).length;
+        });
+        unplaced = missing;
+        changed.forEach(function (id) { if (!editing[id]) { render(id); } });
+    }
+
+    /** Words the text no longer has, or that this browser cannot paint. Never lost silently. */
+    function drawUnplaced(mount, id) {
+        var list = unplaced[id] || [];
+        if (!list.length) { return; }
+        var box = make('div', 'my-note__unplaced');
+        box.appendChild(make('span', 'my-note__label', t('note.highlights', 'Highlighted')));
+        list.forEach(function (highlight) {
+            var row = make('div', 'my-note__quote');
+            var words = make('span', '', highlight.quote);
+            words.setAttribute('dir', 'auto');
+            row.appendChild(words);
+            row.appendChild(icon('fa-xmark', t('note.unhighlight', 'Remove highlight'), function () { unhighlight(id, highlight.id); }));
+            box.appendChild(row);
+        });
+        mount.appendChild(box);
+    }
+
+    /** The selected words, kept to the language the reader began in. */
+    function picked() {
+        var selection = window.getSelection();
+        if (!auth.authenticated || !selection.rangeCount || selection.isCollapsed || !selection.anchorNode) { return null; }
+        var anchor = selection.anchorNode;
+        var column = (anchor.nodeType === 1 ? anchor : anchor.parentElement).closest('.hadith-reading-scroll .hadith-text-block');
+        var card = column && column.closest('.hadith-card');
+        var tab = card && card.querySelector('[data-note-tab]');
+        var id = tab && tab.getAttribute('data-note-tab');
+        if (!id || !(id in notes)) { return null; }
+        var chosen = selection.getRangeAt(0);
+        var read = readColumn(column);
+        var from = -1;
+        var to = -1;
+        read.at.forEach(function (spot, i) {
+            if (chosen.comparePoint(spot[0], spot[1]) >= 0 && chosen.comparePoint(spot[0], spot[1] + 1) <= 0
+                && chosen.isPointInRange(spot[0], spot[1])) {
+                if (from < 0) { from = i; }
+                to = i + 1;
+            }
+        });
+        if (from < 0) { return null; }
+        var touching = placed.filter(function (one) { return one.column === column && one.from < to && one.to > from; });
+        var around = touching.filter(function (one) { return one.from <= from && one.to >= to; })[0];
+        if (!around) {
+            touching.forEach(function (one) { from = Math.min(from, one.from); to = Math.max(to, one.to); });
+        }
+        return {
+            id: id, existing: around && around.highlight, range: rangeOf(read, from, to), selected: true,
+            prefix: read.key.slice(Math.max(0, from - 32), from), suffix: read.key.slice(to, to + 32),
+            replaces: touching.map(function (one) { return one.highlight.id; })
+        };
+    }
+
+    function wordsOf(range) {
+        var copy = range.cloneContents();
+        // The chain and the text are separate blocks with nothing between them.
+        copy.querySelectorAll('.hadith-chain, p, div, br').forEach(function (node) { node.after(' '); });
+        return copy.textContent.replace(/\s+/g, ' ').trim();
+    }
+
+    function showPop(target) {
+        hidePop();
+        var node = make('div', 'note-pop');
+        node.setAttribute('role', 'toolbar');
+        node.setAttribute('aria-label', t('note.highlights', 'Highlighted'));
+        // Or pressing a button would drop the selection it is about.
+        node.addEventListener('mousedown', function (event) { event.preventDefault(); });
+        function item(name, label, act) {
+            var choice = make('button', 'note-pop__btn');
+            choice.type = 'button';
+            choice.innerHTML = '<i class="fa ' + name + '" aria-hidden="true"></i>';
+            choice.appendChild(make('span', '', label));
+            choice.addEventListener('click', act);
+            node.appendChild(choice);
+        }
+        if (target.existing) {
+            item('fa-eraser', t('note.unhighlight', 'Remove highlight'), function () { unhighlight(target.id, target.existing.id); });
+        } else {
+            item('fa-highlighter', t('note.tool.highlight', 'Highlight'), function () { highlight(target); });
+        }
+        item('fa-quote-left', t('note.quote', 'Quote in note'), function () { quoteInNote(target); });
+        document.body.appendChild(node);
+        pop = { node: node, target: target };
+        placePop();
+    }
+
+    function hidePop() {
+        if (pop) { pop.node.remove(); pop = null; }
+    }
+
+    function placePop() {
+        // On touch screens CSS keeps it at the bottom, clear of the phone's own copy menu.
+        if (!pop || window.matchMedia('(pointer: coarse)').matches) { return; }
+        var words = pop.target.range.getBoundingClientRect();
+        var size = pop.node.getBoundingClientRect();
+        var above = words.top - size.height - 8;
+        pop.node.style.top = (above > 72 ? above : Math.min(words.bottom + 8, window.innerHeight - size.height - 8)) + 'px';
+        pop.node.style.left = Math.max(8, Math.min(words.left + (words.width - size.width) / 2, window.innerWidth - size.width - 8)) + 'px';
+    }
+
+    function settleHighlight(id, resp) {
+        if (!resp.ok) {
+            window.alert(resp.data.message || t('note.highlightFailed', 'Could not save the highlight.'));
+            return;
+        }
+        notes[id] = resp.data.note;
+        paint();
+    }
+
+    function highlight(target) {
+        var quote = wordsOf(target.range);
+        hidePop();
+        window.getSelection().removeAllRanges();
+        api('POST', '/highlights', {
+            hadithId: target.id, quote: quote, prefix: target.prefix, suffix: target.suffix, replaces: target.replaces
+        }).then(function (resp) { settleHighlight(target.id, resp); });
+    }
+
+    function unhighlight(id, highlightId) {
+        hidePop();
+        window.getSelection().removeAllRanges();
+        api('DELETE', '/highlights?hadith_id=' + encodeURIComponent(id) + '&id=' + encodeURIComponent(highlightId))
+            .then(function (resp) { settleHighlight(id, resp); });
+    }
+
+    function quoteInNote(target) {
+        var id = target.id;
+        // Escaped, or a hadith that starts with its number would become a list.
+        var quote = wordsOf(target.range).replace(/[\\`*_<=]/g, '\\$&').replace(/^(\d+)([.)])/, '$1\\$2').replace(/^[-+#>]/, '\\$&');
+        hidePop();
+        window.getSelection().removeAllRanges();
+        begin(id);
+        var edit = editing[id];
+        edit.preview = null;
+        edit.text = (edit.text.trim() ? edit.text.trimEnd() + '\n\n' : '') + '> ' + quote + '\n\n';
+        writeDraft(id);
+        var tab = document.querySelector('[data-note-tab="' + CSS.escape(id) + '"]');
+        if (tab && !tab.classList.contains('is-active')) { tab.click(); }
+        // After the card has shown the tab, except on a phone, whose keyboard needs the tap itself.
+        if (phone.matches) { open(id); } else { setTimeout(function () { open(id); }, 0); }
+    }
+
+    function onSelection() {
+        clearTimeout(popTimer);
+        popTimer = setTimeout(function () {
+            if (dragging) { return; }
+            var target = picked();
+            if (target) { showPop(target); } else if (pop && pop.target.selected) { hidePop(); }
+        }, 200);
+    }
+
+    document.addEventListener('selectionchange', onSelection);
+    document.addEventListener('pointerdown', function (event) {
+        if (pop && pop.node.contains(event.target)) { return; }
+        dragging = event.pointerType === 'mouse';
+        if (pop && !pop.target.selected) { hidePop(); }
+    });
+    ['pointerup', 'pointercancel'].forEach(function (name) {
+        document.addEventListener(name, function () { if (dragging) { dragging = false; onSelection(); } });
+    });
+    document.addEventListener('click', function (event) {
+        if (!placed.length || !window.getSelection().isCollapsed || event.target.closest('a, button')) { return; }
+        var hit = placed.filter(function (one) {
+            return Array.prototype.some.call(one.range.getClientRects(), function (box) {
+                return event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+            }) && one.column.contains(event.target);
+        })[0];
+        if (hit) { showPop({ id: hit.id, existing: hit.highlight, range: hit.range }); }
+    });
+    document.addEventListener('keydown', function (event) { if (event.key === 'Escape') { hidePop(); } });
+    window.addEventListener('scroll', placePop, { passive: true, capture: true });
+    window.addEventListener('resize', placePop);
+
     /* ── Keeping up with the page ───────────────────────────────────────── */
 
     function scan() {
         scanTimer = null;
+        paint();
         each('data-my-note', null, function (mount, id) {
             if (id && auth.authenticated && (mount.getAttribute('data-drawn') !== id || !mount.firstChild)
                 && (id in notes || editing[id] || failed)) { render(id); }
@@ -517,7 +820,7 @@
         each('data-note-tab', null, function (tab, id) {
             if (!id) { return; }
             if (id in notes) {
-                if (!!notes[id] !== tab.hasAttribute('data-has-note')) { render(id); }
+                if (!!written(id) !== tab.hasAttribute('data-has-note')) { render(id); }
             } else if (!pending[id]) {
                 pending[id] = true;
                 wanted.push(id);
@@ -534,8 +837,9 @@
             if (!resp.ok) { failed = true; render(null); return; }
             ids.forEach(function (id) { notes[id] = null; });
             resp.data.notes.forEach(function (note) { notes[note.hadithId] = note; });
+            paint();
             ids.forEach(function (id) { render(id); });
-            if (openWhenKnown && notes[openWhenKnown] === null) { open(openWhenKnown); }
+            if (openWhenKnown && !written(openWhenKnown)) { open(openWhenKnown); }
             openWhenKnown = null;
         });
     }
@@ -552,6 +856,8 @@
             pending = {};
             failed = false;
             auth = next;
+            hidePop();
+            paint();
             render(null);
         }
         schedule();
@@ -564,7 +870,7 @@
         if (!tab || !auth.authenticated || failed) { return; }
         var id = tab.getAttribute('data-note-tab');
         if (!(id in notes)) { openWhenKnown = id; return; }
-        if (notes[id] && !editing[id]) {
+        if (written(id) && !editing[id]) {
             setTimeout(function () { each('data-my-note', id, reveal); }, 0);
             return;
         }

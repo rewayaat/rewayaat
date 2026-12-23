@@ -1,6 +1,7 @@
 package com.rewayaat.controllers.rest;
 
 import com.rewayaat.core.data.UserAccount;
+import com.rewayaat.core.data.UserNote;
 import com.rewayaat.service.AuthService;
 import com.rewayaat.service.NoteMarkdown;
 import com.rewayaat.service.UiMessages;
@@ -22,6 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * A signed-in reader's private notes.
@@ -53,6 +55,9 @@ public class NoteController {
     }
 
     record PreviewRequest(String body) {
+    }
+
+    record HighlightRequest(String hadithId, String quote, String prefix, String suffix, List<String> replaces) {
     }
 
     /** The reader's notes on the narrations of one page. A POST because a chapter can hold hundreds. */
@@ -109,8 +114,53 @@ public class NoteController {
             return unauthorized();
         }
         // Already gone is what the reader asked for, so it is not an error.
-        notes.delete(user.getEmail(), hadithId);
-        return answer(HttpStatus.OK, Map.of("ok", true));
+        return remaining(notes.deleteBody(user.getEmail(), hadithId));
+    }
+
+    @PostMapping("/highlights")
+    public ResponseEntity<Map<String, Object>> highlight(
+            @CookieValue(value = AuthService.AUTH_COOKIE, required = false) String session,
+            @RequestBody HighlightRequest request) throws Exception {
+        UserAccount user = auth.authenticatedUser(session);
+        if (user == null) {
+            return unauthorized();
+        }
+        if (request.hadithId() == null || request.hadithId().isBlank()
+                || request.quote() == null || request.quote().isBlank()) {
+            return refused(HttpStatus.BAD_REQUEST, "api.note.empty");
+        }
+        UserNote.Highlight added = new UserNote.Highlight(UUID.randomUUID().toString(), request.quote(),
+                context(request.prefix()), context(request.suffix()));
+        try {
+            UserNoteService.Stored saved = notes.highlight(user.getEmail(), request.hadithId(), added,
+                    request.replaces() == null ? List.of() : request.replaces());
+            return saved == null ? refused(HttpStatus.NOT_FOUND, "api.note.noHadith") : remaining(saved);
+        } catch (IllegalArgumentException ex) {
+            return refused(HttpStatus.BAD_REQUEST, "api.note.tooManyHighlights");
+        }
+    }
+
+    @DeleteMapping("/highlights")
+    public ResponseEntity<Map<String, Object>> removeHighlight(
+            @CookieValue(value = AuthService.AUTH_COOKIE, required = false) String session,
+            @RequestParam("hadith_id") String hadithId, @RequestParam("id") String id) throws Exception {
+        UserAccount user = auth.authenticatedUser(session);
+        if (user == null) {
+            return unauthorized();
+        }
+        return remaining(notes.removeHighlight(user.getEmail(), hadithId, id));
+    }
+
+    private static String context(String text) {
+        return text == null ? "" : text.substring(0, Math.min(text.length(), 64));
+    }
+
+    /** What the reader has on the narration now, which may be nothing. */
+    private ResponseEntity<Map<String, Object>> remaining(UserNoteService.Stored stored) {
+        Map<String, Object> payload = new LinkedHashMap<>();
+        payload.put("ok", true);
+        payload.put("note", stored == null ? null : view(stored));
+        return answer(HttpStatus.OK, payload);
     }
 
     @PostMapping("/preview")
@@ -131,6 +181,7 @@ public class NoteController {
         view.put("hadithId", stored.note().hadithId());
         view.put("body", stored.note().body());
         view.put("html", markdown.toHtml(stored.note().body()));
+        view.put("highlights", stored.note().highlights());
         view.put("version", stored.version());
         view.put("updatedAt", stored.note().updatedAt());
         return view;

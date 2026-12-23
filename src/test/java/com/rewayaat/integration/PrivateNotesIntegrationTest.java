@@ -105,6 +105,40 @@ class PrivateNotesIntegrationTest extends ElasticsearchTestSupport {
     }
 
     @Test
+    void highlightsAndTheNoteDoNotDisturbEachOther() {
+        JsonNode first = highlight("ali", "te", List.of()).getBody().get("note");
+        assertEquals("", first.get("body").asText());
+        String id = first.at("/highlights/0/id").asText();
+
+        // Written beside the highlight, from the version it left behind.
+        assertEquals(200, save("ali", "a note", first.get("version").asText()).getStatusCode().value());
+        assertEquals("te", lookup("ali").get(0).at("/highlights/0/quote").asText());
+        assertEquals(0, lookup("zahra").size(), "another reader can see the highlight");
+
+        // A wider one takes the place of the one it overlaps, and the note stays.
+        JsonNode wider = highlight("ali", "text", List.of(id)).getBody().get("note");
+        assertEquals(1, wider.get("highlights").size());
+        assertEquals("a note", wider.get("body").asText());
+
+        // Deleting the note leaves the highlight; removing that leaves nothing at all.
+        call("ali", HttpMethod.DELETE, "?hadith_id=" + HADITH, null);
+        assertEquals("text", lookup("ali").get(0).at("/highlights/0/quote").asText());
+        call("ali", HttpMethod.DELETE, "/highlights?hadith_id=" + HADITH + "&id="
+                + wider.at("/highlights/0/id").asText(), null);
+        assertEquals(0, lookup("ali").size());
+    }
+
+    @Test
+    void badHighlightsAreTurnedAway() {
+        assertEquals(401, highlight(null, "text", List.of()).getStatusCode().value());
+        assertEquals(400, highlight("ali", " ", List.of()).getStatusCode().value());
+        assertEquals(400, highlight("ali", "x".repeat(60_001), List.of()).getStatusCode().value());
+        assertEquals(404, call("ali", HttpMethod.POST, "/highlights",
+                Map.of("hadithId", "No-Such:1", "quote", "x")).getStatusCode().value());
+        assertEquals(0, lookup("ali").size());
+    }
+
+    @Test
     void badNotesAreTurnedAway() {
         assertEquals(400, save("ali", "  ", "").getStatusCode().value());
         assertEquals(400, save("ali", "x".repeat(20_001), "").getStatusCode().value());
@@ -125,6 +159,11 @@ class PrivateNotesIntegrationTest extends ElasticsearchTestSupport {
     private JsonNode lookup(String session) {
         return call(session, HttpMethod.POST, "/lookup", Map.of("hadithIds", List.of(HADITH, "Al-Kafi:2")))
                 .getBody().get("notes");
+    }
+
+    private ResponseEntity<JsonNode> highlight(String session, String quote, List<String> replaces) {
+        return call(session, HttpMethod.POST, "/highlights",
+                Map.of("hadithId", HADITH, "quote", quote, "prefix", "", "suffix", "", "replaces", replaces));
     }
 
     private ResponseEntity<JsonNode> save(String session, String body, String version) {
