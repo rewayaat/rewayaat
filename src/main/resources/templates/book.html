@@ -34,7 +34,7 @@
            into a grid of "Volume 1..8" assumes the reader already knows the book; most
            people arriving from a search do not. -->
       <div class="hub-hero__intro" th:if="${bookSummary != null}">
-        <p class="hub-hero__intro-text" th:text="${bookSummary}">An introduction.</p>
+        <p class="hub-hero__intro-text" th:utext="${bookSummary}">An introduction.</p>
       </div>
     </header>
 
