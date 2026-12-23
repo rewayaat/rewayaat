@@ -1,6 +1,6 @@
 """Copy the rendered covers into the site, with the gilding of each pulled out on its own.
 
-Usage: python3 export.py   (after covers.py)
+Usage: python3 export.py [slug ...]   (after covers.py)
 
 Writes, under src/main/resources/static/img/books/:
   covers/<site slug>.webp       600 x 900, for 2x screens and the enlarged chosen book
@@ -10,6 +10,7 @@ Writes, under src/main/resources/static/img/books/:
                                 brightens it when a book is chosen, and masks the
                                 passing light with it so only the gold catches it
 """
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -44,6 +45,7 @@ SITE = {
     "mizan-al-hikma": ("mizan-al-hikma", "Mīzān al-Ḥikma"),
     "mishkat-al-anwar": ("mishkat-al-anwar", "Mishkāt al-Anwār"),
     "tahdhib-al-ahkam": ("tahdhib-al-ahkam", "Tahdhīb al-Aḥkām"),
+    "al-istibsar": ("al-istibsar", "Al-Istibṣār"),
 }
 
 
@@ -62,7 +64,10 @@ def gilt(cover):
 if __name__ == "__main__":
     (STATIC / "covers").mkdir(parents=True, exist_ok=True)
     (STATIC / "gilt").mkdir(parents=True, exist_ok=True)
+    only = set(sys.argv[1:])
     for slug, *_ in BOOKS:
+        if only and slug not in only:
+            continue
         site = SITE[slug][0]
         cover = Image.open(HERE / "build" / f"{slug}.png")
         cover.resize((600, 900), Image.LANCZOS).save(STATIC / "covers" / f"{site}.webp", quality=88, method=6)
