@@ -140,7 +140,7 @@ def restructure(records, english, tags, twins, fix):
     return out
 
 
-OPEN_END = re.compile(r"(?:[:,;]|(?<=\w))\s*</p>(?=(?:<p><strong>On the translation:.*)?$)")
+OPEN_END = re.compile(r"(?:[:,;]|(?<=\w))\s*</p>$")
 
 
 def point_to_next(docs):
@@ -154,13 +154,14 @@ def point_to_next(docs):
     for doc, after in zip(docs, docs[1:]):
         if after["volume"] != doc["volume"] or 'class="next-narration"' in doc.get("notes", ""):
             continue
-        if not OPEN_END.search(doc.get("notes", "")) or not doc.get("notes_ar", "").endswith("</p>"):
+        said, mark, ours = doc.get("notes", "").partition("<p><strong>On the translation:")
+        if not OPEN_END.search(said) or not doc.get("notes_ar", "").endswith("</p>"):
             continue
         link = '<a class="next-narration" href="{}/hadith/{}">{}</a>'
         en = link.format("", after["_id"], f"see the next narration, no. {after['number']}")
         number = after["number"].translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
         ar = link.format("/ar", after["_id"], f"انظر الرواية التالية، رقم {number}")
-        doc["notes"] = OPEN_END.sub(lambda m: f": [{en}]</p>", doc["notes"])
+        doc["notes"] = OPEN_END.sub(lambda m: f": [{en}]</p>", said) + mark + ours
         doc["notes_ar"] = re.sub(r"\s*[:.،]?\s*</p>$", lambda m: f": [{ar}]</p>", doc["notes_ar"])
         pointed += 1
     return pointed
