@@ -1597,7 +1597,7 @@ def follow_backrefs(rows, by_id, table=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--adopt", help="{chain id: {start: person}}: links taken from the same chain in another book")
+    parser.add_argument("--adopt", help="{chain id: {start: person}}: links read by hand or taken from the same chain in another book")
     parser.add_argument("--mentions", default=MENTIONS)
     parser.add_argument("--people", default=PEOPLE)
     parser.add_argument("--out", default=f'{TMP}/narrators_chains/resolved.jsonl')
@@ -1658,7 +1658,7 @@ def main():
             sadiq_from_his_father(tusi_teachers(row["mentions"]))
         for mention in row["mentions"]:
             if str(mention["start"]) in adopted.get(row["id"], {}):
-                settle(mention, adopted[row["id"]][str(mention["start"])], "the same chain in Tahdhīb, read there")
+                settle(mention, adopted[row["id"]][str(mention["start"])], "read by hand, or taken from the same chain in Tahdhīb")
 
     names = sum(outcomes[k] for k in ("one", "chosen", "convention", "several", "none"))
     print(f"\n  {chains:7,}  chains, {sum(outcomes.values()):,} mentions, {names:,} of them names")
