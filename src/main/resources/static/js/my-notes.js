@@ -2,7 +2,7 @@
  * A signed-in reader's private note on each narration, and the words of it they highlight.
  *
  * One file for both card renderers, like share-card-modal.js. Each card has a
- * [data-note-toggle] button in its corner and an empty [data-my-note] under the narration;
+ * [data-note-toggle] button in its row of actions and an empty [data-my-note] under the narration;
  * everything inside the latter is drawn here. On a phone the editor is a sheet over the page
  * instead, because a box inside a card is too small to write in once the keyboard is up.
  * Whoever knows about sign-in (rewayaat.js or hub-pages.js) says so through window.RWY_AUTH
@@ -127,7 +127,6 @@
     // Lucide (ISC licence), one line weight throughout. Drawn here because the site's icon
     // font only has solid shapes, which are heavy at the size of a toolbar.
     var ICONS = {
-        note: 'M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8ZM15 3v4a2 2 0 0 0 2 2h4',
         lock: 'M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM7 11V7a5 5 0 0 1 10 0v4',
         bold: 'M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8',
         italic: 'M19 4h-9M14 20H5M15 4 9 20',
@@ -279,7 +278,7 @@
         }
     }
 
-    // Before the page's own listeners (narrator-tabs.js), for which this is no change of view.
+    // The page's own listeners run too, some of them first; for them this is no change of view.
     window.addEventListener('popstate', function (event) {
         if (!closing && !sheet) { return; }
         event.stopImmediatePropagation();
@@ -306,7 +305,8 @@
         [['my-note__label', 'note', t('note.mine', 'My note')],
             ['my-note__private', 'lock', t('note.private', 'Only you can see this')]].forEach(function (part) {
             var node = make('span', part[0]);
-            node.innerHTML = svg(part[1]);
+            // The quill of the button that opens it.
+            node.innerHTML = part[1] === 'note' ? '<i class="fa fa-feather-pointed" aria-hidden="true"></i>' : svg(part[1]);
             node.appendChild(make('span', '', part[2]));
             row.appendChild(node);
         });
@@ -341,6 +341,8 @@
         var row = head(mount);
         row.appendChild(icon('edit', t('note.edit', 'Edit'), function () { open(id); }));
         row.appendChild(icon('trash', t('note.delete', 'Delete'), function () { remove(id); }));
+        // The button that opened it can be below the window by now.
+        row.appendChild(icon('close', t('prompt.close', 'Close'), function () { shut(id); focusNote(id); }));
         var body = make('div', 'my-note__body');
         setHtml(body, notes[id].html);
         // The text itself is the obvious thing to click. Not when following a link in it, or
@@ -517,6 +519,7 @@
     /**
      * The note waits at the foot of the window over the narration, which stays where it was. Low on
      * the page that would cover the very words it is about, so there the page moves up just enough.
+     * Opened from the foot of a long narration, most of it has gone by, so the page moves back.
      */
     function showBoth(mount) {
         reveal(mount);
@@ -525,12 +528,18 @@
         if (!reading || window.getComputedStyle(mount).position !== 'sticky') { return; }
         var top = 90;   // clear of the site's bar
         var text = reading.getBoundingClientRect();
-        var seen = mount.getBoundingClientRect().top - 12 - Math.max(text.top, top);
+        var note = mount.getBoundingClientRect();
+        var seen = note.top - 12 - Math.max(text.top, top);
         // All of a short narration; of a long one, enough lines to know where one is.
         var wanted = window.innerHeight * 0.2;
         if (text.height < window.innerHeight * 0.4) { wanted = text.height; }
         var by = Math.min(text.top - top, wanted - seen);
         if (by > 0) { window.scrollBy({ top: by, behavior: 'instant' }); }
+        if (text.top < top) {
+            var back = Math.min(Math.min(text.height, window.innerHeight * 0.4) - (Math.min(text.bottom, note.top) - top),
+                top - text.top, window.innerHeight - 16 - note.bottom);
+            if (back > 0) { window.scrollBy({ top: -back, behavior: 'instant' }); }
+        }
     }
 
     /** With nothing written there is nothing to keep open. */

@@ -1058,14 +1058,6 @@
                                         <span class="hadith-card__ornament-mark">۞</span>
                                         <span class="hadith-card__ornament-line"></span>
                                     </div>
-                                    <!-- For everybody: signed out, it says what an account is for (sign-in-prompt.js). Its
-                                         state is my-notes.js's to set. The chip shows until the date in that file. -->
-                                    <button type="button" class="note-toggle" v-bind:data-note-toggle="narration._id || narration.id"
-                                            aria-expanded="false" aria-label="My note" th:aria-label="#{note.mine}"
-                                            title="My note" th:title="#{note.mine}">
-                                        <svg class="note-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8ZM15 3v4a2 2 0 0 0 2 2h4"/></svg>
-                                        <span class="note-toggle__new" th:text="#{note.new}">New</span>
-                                    </button>
                                     <div class="hadith-reading-scroll"
                                          v-bind:class="{'hadith-reading-scroll--clamped': isNarrationCollapsible(narration) && !isNarrationExpanded(narration)}">
                                         <div class="row g-4 hadith-reading-row">
@@ -1103,8 +1095,8 @@
                                         </button>
                                     </div>
 
-                                    <!-- The reader's own note, filled by my-notes.js and shown once the
-                                         button above opens it. Always drawn, with a key, so that Vue neither
+                                    <!-- The reader's own note, filled by my-notes.js and shown once its
+                                         button in the row below is pressed. Always drawn, with a key, so that Vue neither
                                          recycles nor discards what is being typed. -->
                                     <div class="my-note" key="my-note" v-bind:data-my-note="narration._id || narration.id"></div>
                                     <!-- Notes gloss the narration itself, so they sit with the text,
@@ -1349,6 +1341,14 @@
                                                     </li>
                                                 </ul>
                                             </div>
+                                            <!-- For everybody: signed out, it says what an account is for (sign-in-prompt.js). Its
+                                                 state is my-notes.js's to set. The chip shows until the date in that file. -->
+                                            <button type="button" class="icon-action icon-action--note note-toggle" v-bind:data-note-toggle="narration._id || narration.id"
+                                                    aria-expanded="false" aria-label="My note" th:aria-label="#{note.mine}"
+                                                    title="My note" th:title="#{note.mine}">
+                                                <i class="fa fa-feather-pointed" aria-hidden="true"></i>
+                                                <span class="note-toggle__new" th:text="#{note.new}">New</span>
+                                            </button>
                                         </div>
                                     </div>
                                 </div>

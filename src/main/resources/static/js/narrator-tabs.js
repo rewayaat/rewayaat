@@ -73,12 +73,14 @@
         if (parsed.title) {
             document.title = parsed.title;
         }
+        showing = url;
         mark(url);
         announce();
         return true;
     }
 
     var inFlight = null;
+    var showing = window.location.pathname + window.location.search;
 
     function go(url, push) {
         if (inFlight) {
@@ -145,7 +147,8 @@
                                  + window.location.search}, "");
 
     window.addEventListener("popstate", function (event) {
-        if (event.state && event.state.narratorView) {
+        // Not for an entry that never changed the view, such as the phone's note editor.
+        if (event.state && event.state.narratorView && event.state.narratorView !== showing) {
             go(event.state.narratorView, false);
         }
     });

@@ -19368,6 +19368,7 @@ body.search-sheet-open {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
     color: #fff;
 }
+.my-note__label .fa { font-size: 0.95rem; }
 .my-note__label { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-ui); font-size: 0.92rem; font-weight: 600; }
 html[lang="ar"] .my-note__label { font-size: 1rem; }
 .my-note__private { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: rgba(255, 255, 255, 0.82); }
@@ -19522,35 +19523,16 @@ html[lang="ar"] .my-note__label { font-size: 1rem; }
     }
     .note-pop__btn { min-height: 44px; padding-inline: 0.9rem; font-size: 0.92rem; }
 }
-/* Opens it: in the corner of the narration, where it is there from the first line. Solid once
-   there is something written. */
-.hadith-content { position: relative; }
-.note-toggle {
-    position: absolute;
-    top: 0.35rem;
-    inset-inline-end: 0.7rem;
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    height: 32px;
-    min-width: 32px;
-    padding: 0 0.42rem;
-    border: 1px solid var(--note-line);
-    border-radius: 10px;
-    background: #fff;
-    color: var(--note);
-    cursor: pointer;
-    transition: background 150ms ease-out, border-color 150ms ease-out;
-}
+/* Opens it: one more button in the card's row, like the rest until something is written. */
+.note-toggle { position: relative; }
 /* A finger's worth, without the size. */
-.note-toggle::after { content: ""; position: absolute; inset: -6px; }
-.note-toggle:hover, .note-toggle[aria-expanded="true"] { background: #ece9f7; border-color: var(--note); }
+.note-toggle::after { content: ""; position: absolute; inset: -5px -3px; }
+.note-toggle[aria-expanded="true"] { border-color: var(--note); color: var(--note); }
+.note-toggle[data-has-note], .note-toggle[data-has-note]:hover { background: var(--note-bar); border-color: #392b6d; color: #fff; }
 .note-toggle:focus-visible { outline: 2px solid var(--note); outline-offset: 2px; }
-.note-toggle[data-has-note] { background: var(--note-bar); border-color: #392b6d; color: #fff; }
-.note-toggle__new { display: none; padding: 0.1rem 0.4rem; border-radius: 6px; background: var(--note); color: #fff; font-family: var(--font-ui); font-size: 0.68rem; font-weight: 700; line-height: 1.45; letter-spacing: 0.03em; text-transform: uppercase; }
-html[lang="ar"] .note-toggle__new { font-size: 0.78rem; letter-spacing: 0; }
-.notes-are-new .note-toggle__new { display: inline; }
+.note-toggle__new { position: absolute; top: -7px; inset-inline-end: -9px; z-index: 1; display: none; padding: 0 4px; border-radius: 5px; background: var(--note); box-shadow: 0 0 0 1.5px #fff; color: #fff; font-family: var(--font-ui); font-size: 9px; font-weight: 700; line-height: 13px; letter-spacing: 0.02em; text-transform: uppercase; pointer-events: none; }
+html[lang="ar"] .note-toggle__new { font-size: 10px; line-height: 15px; letter-spacing: 0; }
+.notes-are-new .note-toggle__new { display: block; }
 /* Under the narration, and only once opened: a note never lengthens a card nobody asked to
    see it on. */
 .hadith-content .my-note { display: none; scroll-margin: 5.5rem 0 1rem; }
@@ -19619,8 +19601,11 @@ body.has-note-sheet { overflow: hidden; }
 .my-note__hadith[open] .my-note__lines, .my-note__hadith:not([open]) .my-note__close { display: none; }
 .my-note__hadith p { margin: 0 0 0.5rem; color: var(--text); }
 @media (max-width: 768px) {
-    .note-toggle { height: 36px; min-width: 36px; }
-    .hadith-card__ornament { margin-bottom: 1rem; }
+    /* The tags on their own line, so that the buttons keep to one. */
+    .hadith-card__footer { flex-wrap: wrap; }
+    /* Its hover sweep waits off the left edge, which widens a right-to-left page. */
+    .hadith-card__tags::before { display: none; }
+    .hadith-card__actions { flex-wrap: nowrap !important; }
     /* These panels take the narration's place here, so its note goes with it. */
     .hadith-content:is(.sidecar-active--similar, .sidecar-active--quran) :is(.note-toggle, .my-note) { display: none !important; }
     .hadith-content .my-note__btn { min-height: 44px; }

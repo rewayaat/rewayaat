@@ -211,15 +211,6 @@
                     <span class="hadith-card__ornament-line"></span>
                 </div>
 
-                <!-- For everybody: signed out, it says what an account is for (sign-in-prompt.js). Its
-                     state is my-notes.js's to set. The chip shows until the date in that file. -->
-                <button type="button" class="note-toggle" th:attr="data-note-toggle=${narration.id}"
-                        aria-expanded="false" aria-label="My note" th:aria-label="#{note.mine}"
-                        title="My note" th:title="#{note.mine}">
-                    <svg class="note-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8ZM15 3v4a2 2 0 0 0 2 2h4"/></svg>
-                    <span class="note-toggle__new" th:text="#{note.new}">New</span>
-                </button>
-
                 <p class="hadith-kind-note" th:if="${narration['notANarration'] == true}"
                    th:utext="#{card.mashyakha}">Not a narration: an entry of al-Ṣadūq's mashyakha.</p>
 
@@ -247,7 +238,7 @@
                     </div>
                 </div>
 
-                <!-- The signed-in reader's own note, shown once the button above opens it. Always empty
+                <!-- The signed-in reader's own note, shown once the button in the row below opens it. Always empty
                      here: my-notes.js fills it in the browser, so nobody's private text is ever
                      in a page the server sends. -->
                 <div class="my-note" th:attr="data-my-note=${narration.id}"></div>
@@ -367,6 +358,14 @@
                            aria-label="Open this narration" th:aria-label="#{card.open}" title="Open this narration" th:title="#{card.open}">
                             <i class="fa fa-arrow-up-right-from-square" aria-hidden="true"></i>
                         </a>
+                        <!-- For everybody: signed out, it says what an account is for (sign-in-prompt.js). Its
+                             state is my-notes.js's to set. The chip shows until the date in that file. -->
+                        <button type="button" class="icon-action icon-action--note note-toggle" th:attr="data-note-toggle=${narration.id}"
+                                aria-expanded="false" aria-label="My note" th:aria-label="#{note.mine}"
+                                title="My note" th:title="#{note.mine}">
+                            <i class="fa fa-feather-pointed" aria-hidden="true"></i>
+                            <span class="note-toggle__new" th:text="#{note.new}">New</span>
+                        </button>
                     </div>
                 </div>
             </div>
