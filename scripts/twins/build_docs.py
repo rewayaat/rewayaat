@@ -140,6 +140,32 @@ def restructure(records, english, tags, twins, fix):
     return out
 
 
+OPEN_END = re.compile(r":\s*</p>(?=(?:<p><strong>On the translation:.*)?$)")
+
+
+def point_to_next(docs):
+    """End a comment that introduces the next narration with a link to it.
+
+    The compiler argues by quoting: «what indicates this is:», then the narration that does. Each
+    narration has a page of its own here, so there the comment would stop at the colon. The Arabic
+    prints a full stop as often as a colon in that place, so the English decides for both.
+    """
+    pointed = 0
+    for doc, after in zip(docs, docs[1:]):
+        if after["volume"] != doc["volume"] or 'class="next-narration"' in doc.get("notes", ""):
+            continue
+        if not OPEN_END.search(doc.get("notes", "")) or not doc.get("notes_ar", "").endswith("</p>"):
+            continue
+        link = '<a class="next-narration" href="{}/hadith/{}">{}</a>'
+        en = link.format("", after["_id"], f"see the next narration, no. {after['number']}")
+        number = after["number"].translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
+        ar = link.format("/ar", after["_id"], f"انظر الرواية التالية، رقم {number}")
+        doc["notes"] = OPEN_END.sub(lambda m: f": [{en}]</p>", doc["notes"])
+        doc["notes_ar"] = re.sub(r"\s*[:.،]?\s*</p>$", lambda m: f": [{ar}]</p>", doc["notes_ar"])
+        pointed += 1
+    return pointed
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--book", choices=BOOKS, required=True)
@@ -195,7 +221,7 @@ def main():
             count[r["volume"]] += 1
             new_id[r["id"]] = f"{r['id'].rpartition(':')[0].rstrip('+<')}:{count[r['volume']]}"
     heading = was = None                                   # a chapter heading the edition's text ran into a narration
-    out = open(root / "build/docs.jsonl", "w")
+    docs = []
     ins = open(root / "build/insights.jsonl", "w")
     for r in records:
         en = english.get(r["id"])
@@ -272,7 +298,7 @@ def main():
                "arabic": r["arabic"], "english": en["english"] if en else "", "ai_generated": True,
                "topic_tags": mine or tags.get(r["id"]) or [],
                "notes": "".join(notes), "notes_ar": "".join(notes_ar), "tags": ["source:openiti", "translation:ai"]}
-        out.write(json.dumps({k: v for k, v in doc.items() if v not in ("", [])}, ensure_ascii=False) + "\n")
+        docs.append({k: v for k, v in doc.items() if v not in ("", [])})
         linked = next((insights[t] for t in twins[r["id"]] if t in insights), None)
         if linked:
             place, quotes = folded(r["arabic"]), []
@@ -287,6 +313,9 @@ def main():
             ins.write(json.dumps({**linked, "hadith_id": new_id[r["id"]], "hadith_book": b["book"], "hadith_chapter": doc["chapter"],
                                   "quotes": quotes, "copied_from": linked["hadith_id"]}, ensure_ascii=False) + "\n")
             tally["verse links copied"] += 1
+    tally["notes that lead to the next narration"] = point_to_next(docs)
+    with open(root / "build/docs.jsonl", "w") as out:
+        out.writelines(json.dumps(d, ensure_ascii=False) + "\n" for d in docs)
     json.dump(new_id, open(root / "build/ids.json", "w"), indent=0)
     near = collections.defaultdict(list)
     for k, v in json.load(open(a.pairs)).items():
