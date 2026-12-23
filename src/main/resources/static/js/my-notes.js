@@ -2,7 +2,7 @@
  * A signed-in reader's private note on each narration, and the words of it they highlight.
  *
  * One file for both card renderers, like share-card-modal.js. Each card has a
- * [data-note-tab] button in its side panel and an empty [data-my-note] under the narration;
+ * [data-note-toggle] button in its corner and an empty [data-my-note] under the narration;
  * everything inside the latter is drawn here. On a phone the editor is a sheet over the page
  * instead, because a box inside a card is too small to write in once the keyboard is up.
  * Whoever knows about sign-in (rewayaat.js or hub-pages.js) says so through window.RWY_AUTH
@@ -26,8 +26,12 @@
     var expanded = {};   // hadith id -> a long note is shown whole
     var failed = false;
     var scanTimer = null;
-    var openWhenKnown = null;   // tab clicked before we knew whether there is a note
-    var focusWanted = null;     // editor to focus once Vue has drawn its panel
+    var shown = {};             // hadith id -> its note is open on the card
+    var openWhenKnown = null;   // pressed before we knew whether there is a note
+    var pressedEarly = null;    // or even whether they are signed in
+    var resume = null;          // what they were after when they went to sign in
+    var NEW_UNTIL = Date.UTC(2027, 3, 1);   // the "New" chip goes on 1 April 2027
+    var USED = 'rewayaat_notes_used';
     var sheet = null;
     var closing = false;        // the Back we are about to see is our own
     var leaving = false;
@@ -176,10 +180,10 @@
         each('data-my-note', id, function (mount, hadithId) {
             mount.textContent = '';
             mount.setAttribute('data-drawn', hadithId);
+            mount.toggleAttribute('data-open', auth.authenticated && !!shown[hadithId]);
             if (!auth.authenticated) { return; }
             if (editing[hadithId] && !phone.matches) {
                 drawEditor(mount, hadithId);
-                if (focusWanted === hadithId) { focusWanted = null; focus(mount); showBoth(mount); }
             } else if (written(hadithId)) {
                 drawNote(mount, hadithId);
             } else if (hadithId in notes) {
@@ -189,10 +193,11 @@
                 mount.appendChild(make('p', 'my-note__lede', t('note.loadFailed', 'Could not load your notes. Reload the page to try again.')));
             }
         });
-        each('data-note-tab', id, function (tab, hadithId) {
+        each('data-note-toggle', id, function (tab, hadithId) {
             var has = auth.authenticated && (!!written(hadithId) || unsaved(hadithId));
             // An attribute, not a class: Vue rewrites this button's class list.
             tab.toggleAttribute('data-has-note', has);
+            tab.setAttribute('aria-expanded', auth.authenticated && shown[hadithId] ? 'true' : 'false');
             tab.setAttribute('aria-label', has ? t('note.has', 'My note (written)') : t('note.mine', 'My note'));
         });
         renderSheet();
@@ -237,7 +242,7 @@
 
     function readingText(id) {
         var tab = null;
-        each('data-note-tab', id, function (node) { tab = tab || node; });
+        each('data-note-toggle', id, function (node) { tab = tab || node; });
         var card = tab && tab.closest('.hadith-card');
         if (!card) { return null; }
         // The language of the site first.
@@ -284,7 +289,7 @@
             var id = sheet.id;
             delete editing[id];
             render(id);
-            leaveTab(id);
+            shutIfEmpty(id);
         }
         closing = false;
     }, true);
@@ -336,12 +341,6 @@
         var row = head(mount);
         row.appendChild(icon('edit', t('note.edit', 'Edit'), function () { open(id); }));
         row.appendChild(icon('trash', t('note.delete', 'Delete'), function () { remove(id); }));
-        if (unsaved(id)) {
-            var waiting = make('div', 'my-note__waiting');
-            waiting.appendChild(make('span', '', t('note.unsaved', 'You have changes here that were not saved.')));
-            waiting.appendChild(button('edit', t('note.continue', 'Continue editing'), 'my-note__btn--primary', function () { open(id); }));
-            mount.appendChild(waiting);
-        }
         var body = make('div', 'my-note__body');
         setHtml(body, notes[id].html);
         // The text itself is the obvious thing to click. Not when following a link in it, or
@@ -494,9 +493,8 @@
 
     function focusEditor(id) {
         if (sheet) { focus(sheet.node); return; }
-        focusWanted = id;
         each('data-my-note', id, function (mount) {
-            if (mount.querySelector('.my-note__input')) { focusWanted = null; focus(mount); showBoth(mount); }
+            if (mount.querySelector('.my-note__input')) { focus(mount); showBoth(mount); }
         });
     }
 
@@ -506,7 +504,7 @@
         each('data-my-note', id, function (mount) {
             if (written(id) && mount.offsetParent) { target = target || mount.querySelector('.my-note__head .my-note__tool'); }
         });
-        each('data-note-tab', id, function (tab) { target = target || tab; });
+        each('data-note-toggle', id, function (tab) { target = target || tab; });
         if (target) { target.focus({ preventScroll: true }); }
     }
 
@@ -535,13 +533,16 @@
         if (by > 0) { window.scrollBy({ top: by, behavior: 'instant' }); }
     }
 
-    /** With nothing written there is nothing to show under the tab, so go back to Details. */
-    function leaveTab(id) {
-        if (written(id)) { return; }
-        each('data-note-tab', id, function (tab) {
-            var first = tab.classList.contains('is-active') && tab.parentElement.querySelector('.hadith-sidecar__rail-btn');
-            if (first) { first.click(); }
-        });
+    /** With nothing written there is nothing to keep open. */
+    function shutIfEmpty(id) {
+        if (!written(id)) { shut(id); }
+    }
+
+    function shut(id) {
+        // What was typed stays as a draft, and is there again when it is opened.
+        delete editing[id];
+        delete shown[id];
+        render(id);
     }
 
     /* ── Toolbar: each takes {text, start, end} and returns the same ────── */
@@ -660,6 +661,7 @@
 
     function open(id) {
         if (!(id in notes)) { return; }
+        shown[id] = true;
         begin(id);
         if (phone.matches) { openSheet(id); }
         render(id);
@@ -759,7 +761,7 @@
         delete editing[id];
         clearDraft(id);
         render(id);
-        leaveTab(id);
+        shutIfEmpty(id);
         focusNote(id);
     }
 
@@ -786,7 +788,7 @@
             notes[id] = resp.data.note;   // whatever is highlighted stays
             clearDraft(id);
             render(id);
-            leaveTab(id);
+            shutIfEmpty(id);
             focusNote(id);
         });
     }
@@ -897,7 +899,7 @@
         if (ink) { ink.clear(); }
         placed = [];
         var missing = {};
-        each('data-note-tab', null, function (tab, id) {
+        each('data-note-toggle', null, function (tab, id) {
             var mine = auth.authenticated && notes[id] ? notes[id].highlights : [];
             var card = mine.length ? tab.closest('.hadith-card') : null;
             if (!card) { return; }
@@ -942,8 +944,8 @@
         var anchor = selection.anchorNode;
         var column = (anchor.nodeType === 1 ? anchor : anchor.parentElement).closest('.hadith-reading-scroll .hadith-text-block');
         var card = column && column.closest('.hadith-card');
-        var tab = card && card.querySelector('[data-note-tab]');
-        var id = tab && tab.getAttribute('data-note-tab');
+        var tab = card && card.querySelector('[data-note-toggle]');
+        var id = tab && tab.getAttribute('data-note-toggle');
         if (!id || !(id in notes)) { return null; }
         var chosen = selection.getRangeAt(0);
         var read = readColumn(column);
@@ -1052,10 +1054,7 @@
         edit.preview = null;
         edit.text = (edit.text.trim() ? edit.text.trimEnd() + '\n\n' : '') + '> ' + quote + '\n\n';
         writeDraft(id);
-        var tab = document.querySelector('[data-note-tab="' + CSS.escape(id) + '"]');
-        if (tab && !tab.classList.contains('is-active')) { tab.click(); }
-        // After the card has shown the tab, except on a phone, whose keyboard needs the tap itself.
-        if (phone.matches) { open(id); } else { setTimeout(function () { open(id); }, 0); }
+        open(id);
     }
 
     function onSelection() {
@@ -1101,7 +1100,7 @@
         if (!auth.authenticated || failed) { return; }
         var wanted = [];
         // The tabs, not the panels: the search page draws a panel only once it is opened.
-        each('data-note-tab', null, function (tab, id) {
+        each('data-note-toggle', null, function (tab, id) {
             if (!id) { return; }
             if (id in notes) {
                 if ((!!written(id) || unsaved(id)) !== tab.hasAttribute('data-has-note')) { render(id); }
@@ -1121,8 +1120,10 @@
             resp.data.notes.forEach(function (note) { notes[note.hadithId] = note; });
             paint();
             ids.forEach(function (id) { render(id); });
-            if (openWhenKnown && !written(openWhenKnown)) { open(openWhenKnown); }
+            var asked = openWhenKnown;
             openWhenKnown = null;
+            if (asked) { show(asked); }
+            carryOn();
         });
     }
 
@@ -1135,6 +1136,7 @@
         if (next.email !== auth.email || next.authenticated !== auth.authenticated) {
             notes = {};
             editing = {};
+            shown = {};
             pending = {};
             drafted = {};
             turns = {};
@@ -1144,28 +1146,67 @@
             hidePop();
             paint();
             render(null);
+            if (auth.authenticated) { resume = window.rwySignInResume(); }
+        }
+        if (window.RWY_AUTH && pressedEarly) {
+            var early = pressedEarly;
+            pressedEarly = null;
+            press(early);
         }
         if (next.known) { try { localStorage.setItem(READER, next.email); } catch (e) { /* blocked */ } }
         schedule();
     }
 
-    // The card switches to the tab by itself. This only saves the reader a second click
-    // when there is nothing to read yet and the one thing to do is write.
-    document.addEventListener('click', function (event) {
-        var tab = event.target.closest('[data-note-tab]');
-        if (!tab || !auth.authenticated || failed) { return; }
-        var id = tab.getAttribute('data-note-tab');
+    /** The written note, or straight to writing when there is none or some of it was never saved. */
+    function show(id, byKey) {
+        if (failed) { shown[id] = true; render(id); each('data-my-note', id, reveal); return; }
         if (!(id in notes)) { openWhenKnown = id; return; }
-        if (written(id) && !editing[id]) {
-            // detail is 0 for the keyboard, which would otherwise be left behind on the tab.
-            var byKey = event.detail === 0;
-            setTimeout(function () { each('data-my-note', id, showBoth); if (byKey) { focusNote(id); } }, 0);
+        try { localStorage.setItem(USED, '1'); } catch (e) { /* blocked */ }
+        showChip();
+        if (!written(id) || unsaved(id)) { open(id); return; }
+        shown[id] = true;
+        render(id);
+        each('data-my-note', id, showBoth);
+        // The keyboard would otherwise be left behind on the button.
+        if (byKey) { focusNote(id); }
+    }
+
+    function press(id, button, byKey) {
+        if (!window.RWY_AUTH) { pressedEarly = id; return; }
+        if (!auth.authenticated) {
+            window.rwySignInPrompt(t('note.signInFirst', 'Sign in to write notes on hadith and see the ones you have written. Only you can see them.'),
+                { id: id, what: 'note' }, button);
             return;
         }
-        // A phone only raises its keyboard for a focus made during the tap itself. In the
-        // panel it has to wait: this can run before the card has shown the tab.
-        if (phone.matches) { open(id); } else { setTimeout(function () { open(id); }, 0); }
+        if (shown[id]) { shut(id); } else { show(id, byKey); }
+    }
+
+    document.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-note-toggle]');
+        if (button) { press(button.getAttribute('data-note-toggle'), button, event.detail === 0); }
     });
+
+    /** Until the date above, or until this reader has opened a note. */
+    function showChip() {
+        var used = false;
+        try { used = !!localStorage.getItem(USED); } catch (e) { /* blocked */ }
+        document.documentElement.classList.toggle('notes-are-new', !used && Date.now() < NEW_UNTIL);
+    }
+    showChip();
+
+    /** Back from signing in: to the narration they were on, with what they asked for open. */
+    function carryOn() {
+        if (!resume || !auth.authenticated || !(resume.id in notes)) { return; }
+        var wanted = resume;
+        var button = document.querySelector('[data-note-toggle="' + CSS.escape(wanted.id) + '"]');
+        var card = button && button.closest('.hadith-card');
+        if (!card) { return; }
+        resume = null;
+        window.scrollBy({ top: card.getBoundingClientRect().top - 90, behavior: 'instant' });
+        if (wanted.what === 'note') { show(wanted.id); return; }
+        var save = card.querySelector('.icon-action--save');
+        if (save) { save.click(); }
+    }
 
     phone.addEventListener('change', function () {
         Object.keys(editing).forEach(function (id, index) {
@@ -1185,6 +1226,6 @@
     onAuth();
     // The search page adds cards as it goes, and Vue may reuse one for another narration.
     new MutationObserver(schedule).observe(document.body, {
-        childList: true, subtree: true, attributes: true, attributeFilter: ['data-my-note', 'data-note-tab']
+        childList: true, subtree: true, attributes: true, attributeFilter: ['data-my-note', 'data-note-toggle']
     });
 }());

@@ -458,6 +458,16 @@ class HadithCardParityTest {
                         + "\nA panel added to one is invisible on the other's pages.");
     }
 
+    /** A note opens from the narration itself, signed in or not, and is no panel of the sidecar. */
+    @Test
+    void bothCardsOpenANoteFromTheNarration() throws IOException {
+        for (String card : List.of(read(SERVER_CARD), readSearchCard())) {
+            assertTrue(card.contains("data-note-toggle"), "no note button");
+            assertTrue(card.contains("note-toggle__new"), "no New chip");
+            assertTrue(card.contains("data-my-note"), "nowhere to draw the note");
+        }
+    }
+
     /** A tab with nothing behind it only takes up room, on either card. */
     @Test
     void emptyTabsAreLeftOutOnBothCards() throws IOException {

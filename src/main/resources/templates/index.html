@@ -810,21 +810,10 @@
                                             {{ narrationRailCountLabel(narration, 'quran') }}
                                         </span>
                                     </button>
-                                    <button type="button"
-                                            class="hadith-sidecar__rail-btn"
-                                            v-bind:data-note-tab="narration._id || narration.id"
-                                            v-bind:class="{'is-active': isNarrationSidecarTabActive(narration, 'note')}"
-                                            v-bind:aria-selected="isNarrationSidecarTabActive(narration, 'note') ? 'true' : 'false'"
-                                            title="My note" th:title="#{note.mine}"
-                                            v-on:click="setNarrationSidecarTab(narration, 'note')">
-                                        <span class="hadith-sidecar__rail-indicator" aria-hidden="true"></span>
-                                        <span class="hadith-sidecar__rail-label" th:text="#{sidecar.note}">NOTE</span>
-                                        <span class="hadith-sidecar__rail-icon"><i class="fa fa-note-sticky" aria-hidden="true"></i></span>
-                                    </button>
                                 </div>
                                 <div class="hadith-sidecar__panel" v-bind:class="'is-' + activeNarrationSidecarTab(narration)">
                                     <div class="hadith-sidecar__panel-body"
-                                         v-if="['metadata', 'note'].indexOf(activeNarrationSidecarTab(narration)) >= 0">
+                                         v-if="activeNarrationSidecarTab(narration) === 'metadata'">
                                         <hadith-details v-bind:narration="narration"
                                                         v-bind:hadith-number="narration.number"></hadith-details>
                                     </div>
@@ -1069,6 +1058,14 @@
                                         <span class="hadith-card__ornament-mark">۞</span>
                                         <span class="hadith-card__ornament-line"></span>
                                     </div>
+                                    <!-- For everybody: signed out, it says what an account is for (sign-in-prompt.js). Its
+                                         state is my-notes.js's to set. The chip shows until the date in that file. -->
+                                    <button type="button" class="note-toggle" v-bind:data-note-toggle="narration._id || narration.id"
+                                            aria-expanded="false" aria-label="My note" th:aria-label="#{note.mine}"
+                                            title="My note" th:title="#{note.mine}">
+                                        <svg class="note-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8ZM15 3v4a2 2 0 0 0 2 2h4"/></svg>
+                                        <span class="note-toggle__new" th:text="#{note.new}">New</span>
+                                    </button>
                                     <div class="hadith-reading-scroll"
                                          v-bind:class="{'hadith-reading-scroll--clamped': isNarrationCollapsible(narration) && !isNarrationExpanded(narration)}">
                                         <div class="row g-4 hadith-reading-row">
@@ -1106,8 +1103,8 @@
                                         </button>
                                     </div>
 
-                                    <!-- The reader's own note, filled by my-notes.js and shown by CSS while
-                                         its tab is chosen. Always drawn, with a key, so that Vue neither
+                                    <!-- The reader's own note, filled by my-notes.js and shown once the
+                                         button above opens it. Always drawn, with a key, so that Vue neither
                                          recycles nor discards what is being typed. -->
                                     <div class="my-note" key="my-note" v-bind:data-my-note="narration._id || narration.id"></div>
                                     <!-- Notes gloss the narration itself, so they sit with the text,
@@ -1435,6 +1432,7 @@
 <script crossorigin="anonymous" src="https://cdn.ravenjs.com/3.22.3/raven.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/noty/3.1.4/noty.min.js"></script>
 <script src="/js/share-card-modal.js" th:src="@{/js/share-card-modal.js}"></script>
+<script src="/js/sign-in-prompt.js" th:src="@{/js/sign-in-prompt.js}"></script>
 <script src="/js/my-notes.js" th:src="@{/js/my-notes.js}" defer></script>
 <!-- Must precede the application scripts: they read window.I18N as they initialise. -->
 <th:block th:replace="~{fragments/i18n-js :: i18n}"></th:block>

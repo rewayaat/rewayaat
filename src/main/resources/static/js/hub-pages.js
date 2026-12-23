@@ -269,7 +269,8 @@ function localeHref(path) {
             if (!trigger) { return; }
             event.preventDefault();
             if (!authState.authenticated) {
-                window.location.href = signInUrl();
+                window.rwySignInPrompt(t('toast.signInToSave', 'Sign in to save hadith to your collections.'),
+                    { id: trigger.getAttribute('data-save-hadith'), what: 'save' }, trigger);
                 return;
             }
             openSaveModal(trigger.getAttribute('data-save-hadith'), trigger.getAttribute('data-save-label'));
@@ -969,18 +970,16 @@ function localeHref(path) {
                 b.setAttribute('aria-selected', active ? 'true' : 'false');
             });
             card.querySelectorAll('[data-hub-panel-body]').forEach(function (body) {
-                body.classList.toggle('d-none', body.getAttribute('data-hub-panel-body')
-                    // The note is written in the main column; the side panel keeps the details.
-                    !== (wanted === 'note' ? 'metadata' : wanted));
+                body.classList.toggle('d-none', body.getAttribute('data-hub-panel-body') !== wanted);
             });
             // The card's own class drives the sidecar's width and colouring.
-            card.className = card.className.replace(/hadith-card--(metadata|rijal|similar|quran|note)/, 'hadith-card--' + wanted);
+            card.className = card.className.replace(/hadith-card--(metadata|rijal|similar|quran)/, 'hadith-card--' + wanted);
             // The sidecar panel's own class drives its layout per tab, as it does in Vue.
             var panel = card.querySelector('.hadith-sidecar__panel');
             if (panel) {
-                panel.className = panel.className.replace(/is-(metadata|rijal|similar|quran|note)/, 'is-' + wanted);
+                panel.className = panel.className.replace(/is-(metadata|rijal|similar|quran)/, 'is-' + wanted);
             }
-            if (wanted === 'metadata' || wanted === 'note') {
+            if (wanted === 'metadata') {
                 card.querySelectorAll('[data-hub-inline]').forEach(function (h) { h.classList.add('d-none'); });
             } else {
                 showInline(card, wanted, currentIndex(card, wanted));

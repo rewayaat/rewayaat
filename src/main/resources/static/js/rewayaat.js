@@ -2089,7 +2089,7 @@ function openUserProfileModal() {
 
 function openCreateCollectionModal() {
     if (!authState.authenticated) {
-        openLoginModal();
+        rwySignInPrompt(t('toast.signInToCollections', 'Sign in to make collections and see them.'), null, document.activeElement);
         return;
     }
     openCollectionNameModal({
@@ -2135,8 +2135,8 @@ function openCreateCollectionModal() {
 
 function openSaveHadithModal(hadithId) {
     if (!authState.authenticated) {
-        showToast(t('toast.signInToSave', 'Sign in to save hadith to your collections.'), 'information');
-        openLoginModal();
+        rwySignInPrompt(t('toast.signInToSave', 'Sign in to save hadith to your collections.'),
+            { id: hadithId, what: 'save' }, document.activeElement);
         return;
     }
     ensureCollectionsLoaded().then(function(collections) {
@@ -2149,7 +2149,7 @@ function openSaveHadithModal(hadithId) {
 
 function openCollectionManageModal() {
     if (!authState.authenticated) {
-        openLoginModal();
+        rwySignInPrompt(t('toast.signInToCollections', 'Sign in to make collections and see them.'), null, document.activeElement);
         return;
     }
     ensureCollectionsLoaded().then(function(collections) {
@@ -7100,8 +7100,7 @@ function setupVue(query, page, sortFields) {
                     apiJSON('/v1/collections/' + encodeURIComponent(this.collectionId), { method: 'GET' })
                         .then(function(metaResp) {
                             if (metaResp.status === 401) {
-                                showToast(t('toast.signInToView', 'Sign in to view your collection.'), 'information');
-                                openLoginModal();
+                                rwySignInPrompt(t('toast.signInToView', 'Sign in to view your collection.'));
                                 return null;
                             }
                             if (!metaResp.ok || !metaResp.data || !metaResp.data.ok) {
@@ -7320,7 +7319,7 @@ function setupVue(query, page, sortFields) {
                 // The panels this card knows. «rijal» was added when the chain panel came
                 // to the search results, and leaving it out of the list here is what made
                 // the tab light up and the panel stay on metadata.
-                if (['similar', 'quran', 'rijal', 'note'].indexOf(activeTab) < 0) {
+                if (['similar', 'quran', 'rijal'].indexOf(activeTab) < 0) {
                     return 'metadata';
                 }
                 // The rijal tab is not drawn for a narration without an isnad, so it cannot
@@ -7336,7 +7335,7 @@ function setupVue(query, page, sortFields) {
                     return;
                 }
                 var nextTab = String(tab || 'metadata').trim();
-                if (['similar', 'quran', 'rijal', 'note'].indexOf(nextTab) < 0) {
+                if (['similar', 'quran', 'rijal'].indexOf(nextTab) < 0) {
                     nextTab = 'metadata';
                 }
                 if (this.isNarrationSidecarTabDisabled(narration, nextTab)) {
@@ -7366,7 +7365,7 @@ function setupVue(query, page, sortFields) {
                 if (!narration) {
                     return true;
                 }
-                if (tab === 'metadata' || tab === 'note') {
+                if (tab === 'metadata') {
                     return false;
                 }
                 if (tab === 'similar') {

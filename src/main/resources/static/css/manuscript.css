@@ -6224,7 +6224,6 @@ main.container {
     position: relative;
 }
 
-.hadith-card--note,
 .hadith-card--metadata {
     --hadith-content-min-height: 0px;
 }
@@ -19397,7 +19396,6 @@ html[lang="ar"] .my-note__label { font-size: 1rem; }
 /* About twelve lines, then a button. */
 .my-note__body:not(.is-whole) { max-height: 20rem; overflow: hidden; }
 .my-note__body.is-long:not(.is-whole) { -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 100%); mask-image: linear-gradient(180deg, #000 76%, transparent 100%); }
-.my-note__waiting { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 0.75rem; padding: 0.5rem 0.75rem 0.5rem 1rem; background: var(--note-soft); border-bottom: 1px solid var(--note-line); font-size: 0.86rem; color: #3a3357; }
 .my-note__more { display: none; width: 100%; min-height: 40px; border: 0; border-top: 1px solid var(--note-line); background: var(--note-soft); color: var(--note); font-family: var(--font-ui); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
 .my-note__body.is-long + .my-note__more { display: block; }
 .my-note__more:hover { background: #ece9f7; }
@@ -19524,20 +19522,47 @@ html[lang="ar"] .my-note__label { font-size: 1rem; }
     }
     .note-pop__btn { min-height: 44px; padding-inline: 0.9rem; font-size: 0.92rem; }
 }
-/* Offered only to somebody who can use it. Both auth scripts keep body.is-authed. */
-body:not(.is-authed) .hadith-sidecar__rail-btn[data-note-tab] { display: none; }
-/* Under the narration, and only while its tab is chosen: a note never lengthens a card
-   nobody asked to see it on. */
+/* Opens it: in the corner of the narration, where it is there from the first line. Solid once
+   there is something written. */
+.hadith-content { position: relative; }
+.note-toggle {
+    position: absolute;
+    top: 0.35rem;
+    inset-inline-end: 0.7rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 32px;
+    min-width: 32px;
+    padding: 0 0.42rem;
+    border: 1px solid var(--note-line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--note);
+    cursor: pointer;
+    transition: background 150ms ease-out, border-color 150ms ease-out;
+}
+/* A finger's worth, without the size. */
+.note-toggle::after { content: ""; position: absolute; inset: -6px; }
+.note-toggle:hover, .note-toggle[aria-expanded="true"] { background: #ece9f7; border-color: var(--note); }
+.note-toggle:focus-visible { outline: 2px solid var(--note); outline-offset: 2px; }
+.note-toggle[data-has-note] { background: var(--note-bar); border-color: #392b6d; color: #fff; }
+.note-toggle__new { display: none; padding: 0.1rem 0.4rem; border-radius: 6px; background: var(--note); color: #fff; font-family: var(--font-ui); font-size: 0.68rem; font-weight: 700; line-height: 1.45; letter-spacing: 0.03em; text-transform: uppercase; }
+html[lang="ar"] .note-toggle__new { font-size: 0.78rem; letter-spacing: 0; }
+.notes-are-new .note-toggle__new { display: inline; }
+/* Under the narration, and only once opened: a note never lengthens a card nobody asked to
+   see it on. */
 .hadith-content .my-note { display: none; scroll-margin: 5.5rem 0 1rem; }
-.hadith-card--note .hadith-content .my-note:not(:empty) { display: block; }
+.hadith-content .my-note[data-open]:not(:empty) { display: block; }
 .hadith-content .my-note__body { cursor: text; }
 /* At a computer it waits at the foot of the window until the page reaches its place, so
    opening it does not move the narration and all of that can be read beside it. Not on touch
    screens, whose keyboard would cover it, nor once a long note is shown whole. */
 @media (min-width: 769px) and (pointer: fine) {
-    .hadith-card--note .hadith-content .my-note:not(:has(.is-whole)) { position: sticky; bottom: 1rem; z-index: 3; }
+    .hadith-content .my-note:not(:has(.is-whole)) { position: sticky; bottom: 1rem; z-index: 3; }
     /* It scrolls nothing at this width, but as a scroll box it would hold the note back. */
-    .hadith-card--note .hadith-card__main { overflow: visible; max-height: none; }
+    .hadith-card .hadith-card__main:has(.my-note[data-open]) { overflow: visible; max-height: none; }
 }
 /* Grows with the text where the browser can; the drag handle does it elsewhere. */
 .hadith-content :is(.my-note__input, .my-note__preview) { min-height: 7rem; max-height: 36vh; overflow-y: auto; field-sizing: content; }
@@ -19545,17 +19570,6 @@ body:not(.is-authed) .hadith-sidecar__rail-btn[data-note-tab] { display: none; }
 @media (min-width: 769px) and (pointer: fine) {
     .hadith-content :is(.my-note__input, .my-note__preview) { max-height: 28vh; }
     .hadith-content .my-note__body:not(.is-whole) { max-height: min(20rem, 34vh); }
-}
-.hadith-sidecar__rail-btn[data-has-note]::after {
-    content: "";
-    position: absolute;
-    left: calc(50% + 0.45rem);
-    bottom: 1.35rem;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: #f0c75e;
-    box-shadow: 0 0 0 2px #14294a;
 }
 
 /* The phone's editor covers the page. my-notes.js keeps it to what the keyboard leaves. */
@@ -19605,7 +19619,10 @@ body.has-note-sheet { overflow: hidden; }
 .my-note__hadith[open] .my-note__lines, .my-note__hadith:not([open]) .my-note__close { display: none; }
 .my-note__hadith p { margin: 0 0 0.5rem; color: var(--text); }
 @media (max-width: 768px) {
-    .hadith-sidecar__rail-btn { min-width: 54px; }
+    .note-toggle { height: 36px; min-width: 36px; }
+    .hadith-card__ornament { margin-bottom: 1rem; }
+    /* These panels take the narration's place here, so its note goes with it. */
+    .hadith-content:is(.sidecar-active--similar, .sidecar-active--quran) :is(.note-toggle, .my-note) { display: none !important; }
     .hadith-content .my-note__btn { min-height: 44px; }
     .hadith-content .my-note__tool { width: 44px; height: 44px; }
     /* One row, whatever the width: the words give way, not the buttons. */
@@ -19616,7 +19633,7 @@ body.has-note-sheet { overflow: hidden; }
     .hadith-content .my-note__tool { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { .my-note, .my-note__btn, .my-note__tool, .my-note__hadith .note-icon { transition: none; } }
-@media print { .my-note { display: none !important; } }
+@media print { .my-note, .note-toggle, .signin-prompt { display: none !important; } }
 
 /* ── Footnotes on the Arabic site ───────────────────────────────────────── */
 /* 0.88rem is a footnote's size in Latin letters. Arabic at that size is two thirds of
@@ -19633,6 +19650,34 @@ html[lang="ar"] :is(.my-note__private, .my-note__status) { font-size: 0.86rem; }
 @media (max-width: 768px) {
     html[lang="ar"] .hadith-notes__body { font-size: 1.125rem; }
 }
+
+/* Why an account is needed, before anybody is sent to make one (sign-in-prompt.js). */
+.signin-prompt {
+    position: fixed;
+    inset-inline: 0;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    z-index: 2400;
+    width: min(27rem, calc(100vw - 2rem));
+    margin-inline: auto;
+    padding: 1rem 2.9rem 1rem 1.15rem;
+    border: 1px solid rgba(233, 196, 106, 0.55);
+    border-radius: 14px;
+    background: #0a1830;
+    box-shadow: 0 14px 40px rgba(4, 10, 24, 0.45);
+    color: #fff;
+    font-family: var(--font-ui);
+}
+[dir="rtl"] .signin-prompt { padding: 1rem 1.15rem 1rem 2.9rem; }
+.signin-prompt__text { margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.5; }
+html[lang="ar"] .signin-prompt__text { font-size: 1.05rem; line-height: 1.7; }
+.signin-prompt__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; }
+.signin-prompt a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.92rem; font-weight: 700; text-decoration: none; }
+.signin-prompt__go, .signin-prompt__go:visited { padding: 0 1.3rem; border-radius: 10px; background: #f5d98f; color: #0a1830; }
+.signin-prompt__go:hover { background: #ffe9b3; color: #0a1830; }
+.signin-prompt__new, .signin-prompt__new:visited { color: #ffe2a0; }
+.signin-prompt__new:hover { color: #fff; text-decoration: underline; }
+.signin-prompt__close { position: absolute; top: 0; inset-inline-end: 0; width: 44px; height: 44px; border: 0; background: none; color: rgba(255, 255, 255, 0.75); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.signin-prompt :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* ── Search filters, fourth section: Verse ────────────────────────────────────
    New rules, not edits (the duplicate-block convention). The Qur'an's green, the colour
