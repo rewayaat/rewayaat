@@ -192,11 +192,6 @@
                 </div>
                 <div class="hadith-sidecar__panel-body d-none" data-hub-panel-body="similar"></div>
                 <div class="hadith-sidecar__panel-body d-none" data-hub-panel-body="quran"></div>
-                <!-- The signed-in reader's own note. Always empty here: my-notes.js fills it in
-                     the browser, so nobody's private text is ever in a page the server sends. -->
-                <div class="hadith-sidecar__panel-body d-none" data-hub-panel-body="note">
-                    <div class="my-note" th:attr="data-my-note=${narration.id}"></div>
-                </div>
             </div>
         </aside>
 
@@ -234,6 +229,11 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- The signed-in reader's own note, shown while its tab is chosen. Always empty
+                     here: my-notes.js fills it in the browser, so nobody's private text is ever
+                     in a page the server sends. -->
+                <div class="my-note" th:attr="data-my-note=${narration.id}"></div>
 
                 <!-- Where the selected Related narration or Quranic verse is read. The
                      sidecar list is a chooser; on the search card the chosen item opens

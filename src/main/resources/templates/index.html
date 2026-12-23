@@ -759,14 +759,8 @@
                                     </button>
                                 </div>
                                 <div class="hadith-sidecar__panel" v-bind:class="'is-' + activeNarrationSidecarTab(narration)">
-                                    <!-- Filled by my-notes.js. The key matters: without it Vue would
-                                         recycle this element for the next tab, note and all. -->
-                                    <div class="hadith-sidecar__panel-body" key="note"
-                                         v-if="activeNarrationSidecarTab(narration) === 'note'">
-                                        <div class="my-note" v-bind:data-my-note="narration._id || narration.id"></div>
-                                    </div>
                                     <div class="hadith-sidecar__panel-body"
-                                         v-if="activeNarrationSidecarTab(narration) === 'metadata'">
+                                         v-if="['metadata', 'note'].indexOf(activeNarrationSidecarTab(narration)) >= 0">
                                         <hadith-details v-bind:narration="narration"
                                                         v-bind:hadith-number="narration.number"></hadith-details>
                                     </div>
@@ -1038,6 +1032,10 @@
                                         </button>
                                     </div>
 
+                                    <!-- The reader's own note, filled by my-notes.js and shown by CSS while
+                                         its tab is chosen. Always drawn, with a key, so that Vue neither
+                                         recycles nor discards what is being typed. -->
+                                    <div class="my-note" key="my-note" v-bind:data-my-note="narration._id || narration.id"></div>
                                     <!-- Notes gloss the narration itself, so they sit with the text,
                                          above the similar/tafsir panels which are separate corpora. -->
                                     <div class="hadith-notes mt-3" v-if="notesFor(narration)">

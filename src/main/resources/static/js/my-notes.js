@@ -1,9 +1,9 @@
 /*
  * A signed-in reader's private note on each narration.
  *
- * One file for both card renderers, like share-card-modal.js. Each card's side panel has a
- * [data-note-tab] button and an empty [data-my-note]; everything inside the latter is drawn
- * here. On a phone the editor is a sheet over the page instead, because a box inside a card
+ * One file for both card renderers, like share-card-modal.js. Each card has a
+ * [data-note-tab] button in its side panel and an empty [data-my-note] under the narration;
+ * everything inside the latter is drawn here. On a phone the editor is a sheet over the page instead, because a box inside a card
  * is too small to write in once the keyboard is up. Whoever knows about sign-in (rewayaat.js or hub-pages.js) says so through
  * window.RWY_AUTH and the rewayaat:auth event, so signed-out readers cost no request.
  *
@@ -196,6 +196,13 @@
         head(mount);
         var body = make('div', 'my-note__body');
         setHtml(body, notes[id].html);
+        // The text itself is the obvious thing to click. Not when following a link in it, or
+        // when selecting some to copy; the Edit button is there for the keyboard.
+        body.title = t('note.edit', 'Edit');
+        body.addEventListener('click', function (event) {
+            if (event.target.closest('a') || String(window.getSelection())) { return; }
+            open(id);
+        });
         mount.appendChild(body);
         var foot = make('div', 'my-note__foot');
         foot.appendChild(button(t('note.edit', 'Edit'), '', function () { open(id); }));
@@ -292,7 +299,21 @@
         if (sheet) { focus(sheet.node); return; }
         focusWanted = id;
         each('data-my-note', id, function (mount) {
-            if (mount.querySelector('.my-note__input')) { focusWanted = null; focus(mount); }
+            if (mount.querySelector('.my-note__input')) { focusWanted = null; focus(mount); reveal(mount); }
+        });
+    }
+
+    function reveal(mount) {
+        // 'nearest' does nothing when it is already in view, so the page is never yanked.
+        if (mount.offsetParent) { mount.scrollIntoView({ block: 'nearest' }); }
+    }
+
+    /** With nothing written there is nothing to show under the tab, so go back to Details. */
+    function leaveTab(id) {
+        if (notes[id]) { return; }
+        each('data-note-tab', id, function (tab) {
+            var first = tab.classList.contains('is-active') && tab.parentElement.querySelector('.hadith-sidecar__rail-btn');
+            if (first) { first.click(); }
         });
     }
 
@@ -460,6 +481,7 @@
         delete editing[id];
         clearDraft(id);
         render(id);
+        leaveTab(id);
     }
 
     function remove(id) {
@@ -472,6 +494,7 @@
             notes[id] = null;
             clearDraft(id);
             render(id);
+            leaveTab(id);
         });
     }
 
@@ -541,7 +564,10 @@
         if (!tab || !auth.authenticated || failed) { return; }
         var id = tab.getAttribute('data-note-tab');
         if (!(id in notes)) { openWhenKnown = id; return; }
-        if (notes[id] && !editing[id]) { return; }
+        if (notes[id] && !editing[id]) {
+            setTimeout(function () { each('data-my-note', id, reveal); }, 0);
+            return;
+        }
         // A phone only raises its keyboard for a focus made during the tap itself. In the
         // panel it has to wait: this can run before the card has shown the tab.
         if (phone.matches) { open(id); } else { setTimeout(function () { open(id); }, 0); }

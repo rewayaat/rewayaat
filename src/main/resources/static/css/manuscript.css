@@ -6211,6 +6211,7 @@ main.container {
     position: relative;
 }
 
+.hadith-card--note,
 .hadith-card--metadata {
     --hadith-content-min-height: 0px;
 }
@@ -19299,8 +19300,8 @@ body.search-sheet-open {
 .hub-hero__standing a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .hub-hero__standing a:hover { opacity: 0.85; }
 
-/* ── My note: the reader's own, in a tab of the side panel ──────────────── */
-/* Paper on the panel's navy, and gold where the footnotes are teal: theirs, not the book's. */
+/* ── My note: the reader's own, opened by a tab of the side panel ───────── */
+/* Gold where the footnotes are teal: theirs, not the book's. */
 .my-note:empty { display: none; }
 .my-note {
     padding: 0.7rem 0.8rem 0.8rem;
@@ -19389,12 +19390,24 @@ html[lang="ar"] .my-note__label { letter-spacing: 0; font-size: 0.8rem; }
 .my-note__lede { margin: 0 0 0.7rem; }
 /* Offered only to somebody who can use it. Both auth scripts keep body.is-authed. */
 body:not(.is-authed) .hadith-sidecar__rail-btn[data-note-tab] { display: none; }
-/* Room to write, whatever width the reader last dragged the panel to. Only while writing:
-   the hadith gives up the width, and a narrower hadith is a taller card. */
-.hadith-card--note .card-body:has(.my-note__input) {
-    grid-template-columns: minmax(350px, var(--hadith-sidecar-width, 380px)) 18px minmax(0, 3fr);
+/* Under the narration, and only while its tab is chosen: a note never lengthens a card
+   nobody asked to see it on. */
+.hadith-content .my-note { display: none; scroll-margin: 5.5rem 0 1rem; }
+.hadith-card--note .hadith-content .my-note:not(:empty) { display: block; }
+.hadith-content .my-note__body { cursor: text; }
+/* Grows with the text where the browser can; the drag handle does it elsewhere. */
+.hadith-content .my-note__input { min-height: 11rem; max-height: 50vh; field-sizing: content; }
+@media (min-width: 769px) {
+    /* While writing, a long narration scrolls in its own space, so that it and the note
+       share one screen. Only then: a scroll region traps the wheel of somebody reading. */
+    .hadith-card--note .hadith-content:has(.my-note__input) .hadith-reading-scroll {
+        max-height: min(42vh, 26rem);
+        overflow-y: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+    .hadith-card--note .hadith-content:has(.my-note__input) .hadith-reading-scroll + .text-toggle { display: none; }
 }
-.hadith-card--note .my-note__input { min-height: 15rem; }
 .hadith-sidecar__rail-btn[data-has-note]::after {
     content: "";
     position: absolute;
@@ -19442,8 +19455,9 @@ body.has-note-sheet { overflow: hidden; }
 .my-note__hadith p { margin: 0 0 0.5rem; color: var(--text); }
 @media (max-width: 768px) {
     .hadith-sidecar__rail-btn { min-width: 54px; }
-    .hadith-sidecar__panel .my-note__body { max-height: 45dvh; overflow-y: auto; }
-    .hadith-sidecar__panel .my-note__btn { min-height: 40px; }
+    /* First, beside the tab that opened it, rather than below the whole narration. */
+    .hadith-card--note .hadith-content .my-note { order: -1; }
+    .hadith-content .my-note__btn { min-height: 40px; }
 }
 @media print { .my-note { display: none !important; } }
 

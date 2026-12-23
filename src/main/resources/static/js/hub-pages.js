@@ -969,7 +969,9 @@ function localeHref(path) {
                 b.setAttribute('aria-selected', active ? 'true' : 'false');
             });
             card.querySelectorAll('[data-hub-panel-body]').forEach(function (body) {
-                body.classList.toggle('d-none', body.getAttribute('data-hub-panel-body') !== wanted);
+                body.classList.toggle('d-none', body.getAttribute('data-hub-panel-body')
+                    // The note is written in the main column; the side panel keeps the details.
+                    !== (wanted === 'note' ? 'metadata' : wanted));
             });
             // The card's own class drives the sidecar's width and colouring.
             card.className = card.className.replace(/hadith-card--(metadata|rijal|similar|quran|note)/, 'hadith-card--' + wanted);
@@ -978,7 +980,7 @@ function localeHref(path) {
             if (panel) {
                 panel.className = panel.className.replace(/is-(metadata|rijal|similar|quran|note)/, 'is-' + wanted);
             }
-            if (wanted === 'metadata') {
+            if (wanted === 'metadata' || wanted === 'note') {
                 card.querySelectorAll('[data-hub-inline]').forEach(function (h) { h.classList.add('d-none'); });
             } else {
                 showInline(card, wanted, currentIndex(card, wanted));
