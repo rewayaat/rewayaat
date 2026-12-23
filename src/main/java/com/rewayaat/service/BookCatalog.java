@@ -8,6 +8,7 @@ import co.elastic.clients.elasticsearch._types.aggregations.CompositeBucket;
 import co.elastic.clients.elasticsearch.core.SearchResponse;
 import co.elastic.clients.util.NamedValue;
 import com.rewayaat.config.ESClientProvider;
+import com.rewayaat.core.CorpusKinds;
 import com.rewayaat.core.Slugs;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -470,7 +471,9 @@ public class BookCatalog {
             String bookSlug = slugify(bookName);
             String title = text(key.get("chapter"));
             long count = bucket.docCount();
-            bookCounts.merge(bookSlug, count, Long::sum);
+            // A book's count is of its narrations: al-Faqih's mashyakha entries are in its
+            // contents (each its own chapter), but not counted as narrations.
+            bookCounts.merge(bookSlug, count - notNarrations(bucket), Long::sum);
 
             if (title.isBlank()) {
                 // Narrations with no chapter still count towards the book, but there is
@@ -523,6 +526,13 @@ public class BookCatalog {
                 books.size(), chaptersBySlug.size(), System.currentTimeMillis() - startedAt);
     }
 
+    private static final String NOT_NARRATIONS = "not_narrations";
+
+    private static long notNarrations(CompositeBucket bucket) {
+        var agg = bucket.aggregations().get(NOT_NARRATIONS);
+        return agg == null ? 0L : agg.filter().docCount();
+    }
+
     /**
      * Walks every distinct (book, volume, part, section, chapter) tuple.
      *
@@ -553,7 +563,8 @@ public class BookCatalog {
                                 // split a chapter in two wherever some of its narrations
                                 // lack the Arabic title.
                                 .aggregations("chapter_ar", t -> t.terms(f -> f.field("chapter_ar").size(1)))
-                                .aggregations("part_ar", t -> t.terms(f -> f.field("part_ar").size(1)))),
+                                .aggregations("part_ar", t -> t.terms(f -> f.field("part_ar").size(1)))
+                                .aggregations(NOT_NARRATIONS, t -> t.filter(CorpusKinds.notANarration()))),
                         Void.class);
 
                 CompositeAggregate aggregate = response.aggregations().get("chapters").composite();

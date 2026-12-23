@@ -2415,6 +2415,19 @@ main.container::before {
     font-variant-ligatures: common-ligatures contextual;
 }
 
+/* A document that is part of the book but not a narration (an entry of al-Ṣadūq's
+   mashyakha): said once, above the text, in the notes' teal so it reads as apparatus. */
+.hadith-kind-note {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin: 0 0 0.9rem;
+    padding: 0.6rem 0.9rem;
+    background: #effaf8;
+    border-inline-start: 3px solid #0d9488;
+    border-radius: var(--radius-sm);
+}
+
 /* Scholarly apparatus: a cool teal panel with a cyan-green rule, so notes
    read as marginalia rather than as a continuation of the narration itself.
    The card grows to fit them, so nothing here competes for the text's height. */
@@ -14768,6 +14781,23 @@ a.ledger__cell:hover .ledger__note {
     height: 1.1rem;
     clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
     box-shadow: none;
+}
+
+/* «عدة من أصحابنا» where al-Kulaynī said who they are: the group's shape, filled in. */
+.rijal-link--group .rijal-link__mark {
+    background: var(--gold, #c8a23d);
+    border: 0;
+    border-radius: 0;
+    transform: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
+    box-shadow: none;
+}
+
+.rijal-link__member {
+    color: #eef3fa;
+    font-size: 0.95rem;
 }
 
 .rijal-link--imam .rijal-link__mark {

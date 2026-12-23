@@ -10,6 +10,7 @@ import co.elastic.clients.elasticsearch._types.query_dsl.TextQueryType;
 import co.elastic.clients.elasticsearch.core.GetResponse;
 import co.elastic.clients.elasticsearch.core.SearchResponse;
 import co.elastic.clients.elasticsearch.core.search.Hit;
+import com.rewayaat.core.CorpusKinds;
 import com.rewayaat.core.data.HadithObject;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
@@ -576,6 +577,8 @@ public class NarratorService {
                             "topic_tags", "llm_similar", "*_ar", "chain_links",
                             "chain_links_en", "chain_people")))
                     .query(q -> q.bool(b -> {
+                        // al-Ṣadūq's mashyakha names men too, but its entries are not their narrations
+                        b.mustNot(CorpusKinds.notANarration());
                         if (!byId.isEmpty()) {
                             b.filter(f -> f.term(t -> t.field("chain_links.p.keyword").value(byId)));
                         } else {
@@ -665,6 +668,7 @@ public class NarratorService {
                     .index(ESClientProvider.INDEX)
                     .size(0)
                     .query(q -> q.bool(b -> {
+                        b.mustNot(CorpusKinds.notANarration());
                         if (!byId.isEmpty()) {
                             return b.filter(f -> f.term(t ->
                                     t.field("chain_links.p.keyword").value(byId)));

@@ -776,6 +776,10 @@
                                                 <span class="rijal__dot" aria-hidden="true">&middot;</span>
                                                 <span>{{ narratorCount(severalInChain(narration), 'rijal.summary.several') }}</span>
                                             </template>
+                                            <template v-if="namedGroupsInChain(narration) > 0">
+                                                <span class="rijal__dot" aria-hidden="true">&middot;</span>
+                                                <span>{{ narratorCount(namedGroupsInChain(narration), 'rijal.summary.namedGroups') }}</span>
+                                            </template>
                                             <template v-if="groupsInChain(narration) > 0">
                                                 <span class="rijal__dot" aria-hidden="true">&middot;</span>
                                                 <span>{{ narratorCount(groupsInChain(narration), 'rijal.summary.groups') }}</span>
@@ -812,7 +816,13 @@
                                                            v-bind:href="c.href"><span>{{ c.name }}</span><span
                                                               class="rijal-link__candidate-title" v-if="c.title">{{ c.title }}</span></a>
                                                     </p>
-                                                    <p class="rijal-link__note" v-if="link.kind === 'collective'">{{ t('rijal.collective', '') }}</p>
+                                                    <p class="rijal-link__note" v-if="link.kind === 'collective' || link.either">{{ t(link.either ? 'rijal.group.either' : 'rijal.collective', '') }}</p>
+                                                    <p class="rijal-link__candidates" v-if="link.members && link.members.length">
+                                                        <span class="rijal-link__candidates-lede">{{ t('rijal.group.lede', '') }}</span>
+                                                        <template v-for="m in link.members"><a class="rijal-link__candidate"
+                                                           v-if="m.href" v-bind:href="m.href">{{ m.name }}</a><span
+                                                           class="rijal-link__member" v-else>{{ m.name }}</span></template>
+                                                    </p>
                                                     <p class="rijal-link__note" v-if="link.kind === 'backref'">
                                                         <span v-if="link.quotedFrom">{{ t('rijal.backref.quoted', '') }}
                                                             <bdi lang="ar">{{ link.quotedFrom }}</bdi></span>

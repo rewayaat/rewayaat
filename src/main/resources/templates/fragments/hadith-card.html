@@ -113,6 +113,10 @@
                             <span class="rijal__dot" aria-hidden="true">&middot;</span>
                             <span th:text="${@counts.of(narration.chainSeveral, 'rijal.summary.several')}">1 undecided</span>
                         </th:block>
+                        <th:block th:if="${narration.chainNamedGroups > 0}">
+                            <span class="rijal__dot" aria-hidden="true">&middot;</span>
+                            <span th:text="${@counts.of(narration.chainNamedGroups, 'rijal.summary.namedGroups')}">1 named group</span>
+                        </th:block>
                         <th:block th:if="${narration.chainGroups > 0}">
                             <span class="rijal__dot" aria-hidden="true">&middot;</span>
                             <span th:text="${@counts.of(narration.chainGroups, 'rijal.summary.groups')}">1 unnamed group</span>
@@ -155,8 +159,15 @@
                                        th:href="${c['href']}"><span th:text="${c['name']}">name</span><span class="rijal-link__candidate-title"
                                           th:if="${!#strings.isEmpty(c['title'])}" th:text="${c['title']}">epithet</span></a>
                                 </p>
-                                <p class="rijal-link__note" th:if="${link.kind == 'collective'}"
-                                   th:text="#{rijal.collective}">A step the compiler did not name</p>
+                                <p class="rijal-link__note" th:if="${link.kind == 'collective' or link['either'] == true}"
+                                   th:text="${link['either'] == true} ? #{rijal.group.either} : #{rijal.collective}">Not named in the chain</p>
+                                <!-- «عدة من أصحابنا»: al-Kulaynī said who they are. -->
+                                <p class="rijal-link__candidates" th:if="${link['members'] != null}">
+                                    <span class="rijal-link__candidates-lede" th:text="#{rijal.group.lede}">Al-Kulaynī said who this group is:</span>
+                                    <th:block th:each="m : ${link['members']}"><a class="rijal-link__candidate"
+                                       th:if="${!#strings.isEmpty(m['href'])}" th:href="${m['href']}" th:text="${m['name']}">name</a><span
+                                       class="rijal-link__member" th:if="${#strings.isEmpty(m['href'])}" th:text="${m['name']}">name</span></th:block>
+                                </p>
                                 <!-- A step that points at another narration rather than at
                                      a man. The note names it and links to it, because
                                      «by this chain» is unreadable without the chain. -->
@@ -198,6 +209,9 @@
                     <span class="hadith-card__ornament-mark">&#1758;</span>
                     <span class="hadith-card__ornament-line"></span>
                 </div>
+
+                <p class="hadith-kind-note" th:if="${narration['notANarration'] == true}"
+                   th:utext="#{card.mashyakha}">Not a narration: an entry of al-Ṣadūq's mashyakha.</p>
 
                 <div class="hadith-reading-scroll">
                     <div class="row g-4 hadith-reading-row">

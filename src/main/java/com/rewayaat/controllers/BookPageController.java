@@ -444,7 +444,7 @@ public class BookPageController {
         List<String> translated = List.of("book", "part", "section", "chapter", "source",
                 "edition", "publisher", "notes");
         List<String> fields = new ArrayList<>(List.of(
-                "number", "english", "arabic", "volume", "topic_tags", "llm_similar",
+                "number", "english", "arabic", "volume", "topic_tags", "llm_similar", "kind",
                 // chain_links / chain_links_en are the spans that turn the names inside the
                 // printed isnad into links. Without them the card still draws its RIJAL
                 // panel from chain_people, so the omission read as "the panel works, the
