@@ -168,6 +168,22 @@
         return out.replace(/ $/, "");
     }
 
+    /* The same text with its spaces taken out, and where each character came from. */
+    function tightIndex(index) {
+        if (!index.tight) {
+            var chars = [];
+            var from = [];
+            for (var i = 0; i < index.text.length; i++) {
+                if (index.text.charAt(i) !== " ") {
+                    chars.push(index.text.charAt(i));
+                    from.push(i);
+                }
+            }
+            index.tight = {text: chars.join(""), from: from};
+        }
+        return index.tight;
+    }
+
     function findAll(haystack, needle) {
         var found = [];
         var i = -1;
@@ -236,11 +252,23 @@
                     return;
                 }
                 var hits = findAll(index.text, words);
-                if (!hits.length) {
-                    return;
+                var at, end;
+                if (hits.length) {
+                    at = hits[Math.min(quote.occurrence || 1, hits.length) - 1];
+                    end = at + words.length;
+                } else {
+                    // A space the text gained or lost since the pass read it («ليلةقال» mended
+                    // to «ليلة قال») should not cost the link: look again without spaces.
+                    var bare = words.replace(/ /g, "");
+                    var tight = tightIndex(index);
+                    var loose = findAll(tight.text, bare);
+                    if (!loose.length) {
+                        return;
+                    }
+                    var k = loose[Math.min(quote.occurrence || 1, loose.length) - 1];
+                    at = tight.from[k];
+                    end = tight.from[k + bare.length - 1] + 1;
                 }
-                var at = hits[Math.min(quote.occurrence || 1, hits.length) - 1];
-                var end = at + words.length;
                 for (var j = 0; j < taken.length; j++) {
                     if (at < taken[j][1] && taken[j][0] < end) {
                         return;
