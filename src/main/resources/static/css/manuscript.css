@@ -19531,8 +19531,21 @@ body:not(.is-authed) .hadith-sidecar__rail-btn[data-note-tab] { display: none; }
 .hadith-content .my-note { display: none; scroll-margin: 5.5rem 0 1rem; }
 .hadith-card--note .hadith-content .my-note:not(:empty) { display: block; }
 .hadith-content .my-note__body { cursor: text; }
+/* At a computer it waits at the foot of the window until the page reaches its place, so
+   opening it does not move the narration and all of that can be read beside it. Not on touch
+   screens, whose keyboard would cover it, nor once a long note is shown whole. */
+@media (min-width: 769px) and (pointer: fine) {
+    .hadith-card--note .hadith-content .my-note:not(:has(.is-whole)) { position: sticky; bottom: 1rem; z-index: 3; }
+    /* It scrolls nothing at this width, but as a scroll box it would hold the note back. */
+    .hadith-card--note .hadith-card__main { overflow: visible; max-height: none; }
+}
 /* Grows with the text where the browser can; the drag handle does it elsewhere. */
 .hadith-content :is(.my-note__input, .my-note__preview) { min-height: 7rem; max-height: 36vh; overflow-y: auto; field-sizing: content; }
+/* Pinned, it leaves the narration the larger part of the window. */
+@media (min-width: 769px) and (pointer: fine) {
+    .hadith-content :is(.my-note__input, .my-note__preview) { max-height: 28vh; }
+    .hadith-content .my-note__body:not(.is-whole) { max-height: min(20rem, 34vh); }
+}
 .hadith-sidecar__rail-btn[data-has-note]::after {
     content: "";
     position: absolute;
@@ -19583,7 +19596,13 @@ body.has-note-sheet { overflow: hidden; }
 .my-note--sheet .my-note__tool { flex: 1 1 0; min-width: 0; height: 44px; font-size: 1.05rem; }
 .my-note--sheet .my-note__btn { min-height: 44px; padding-inline: 1rem; font-size: 0.9rem; }
 .my-note__hadith { flex: none; max-height: 35%; overflow-y: auto; padding-inline: 0.9rem; background: var(--note-soft); border-bottom: 1px solid var(--note-line); }
-.my-note__hadith summary { min-height: 36px; line-height: 36px; font-weight: 600; cursor: pointer; }
+.my-note__hadith summary { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; padding-block: 0.35rem; list-style: none; font-weight: 600; cursor: pointer; }
+.my-note__hadith summary::-webkit-details-marker { display: none; }
+.my-note__hadith summary .note-icon { transition: transform 160ms ease-out; }
+.my-note__hadith[open] summary .note-icon { transform: rotate(180deg); }
+.my-note__lines { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; flex: 1 1 auto; font-weight: 400; line-height: 1.5; color: var(--text); }
+.my-note__lines:dir(rtl) { font-family: "Scheherazade New", "Amiri", serif; font-size: 1.25rem; }
+.my-note__hadith[open] .my-note__lines, .my-note__hadith:not([open]) .my-note__close { display: none; }
 .my-note__hadith p { margin: 0 0 0.5rem; color: var(--text); }
 @media (max-width: 768px) {
     .hadith-sidecar__rail-btn { min-width: 54px; }
@@ -19596,7 +19615,7 @@ body.has-note-sheet { overflow: hidden; }
     .hadith-content .my-note__private span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .hadith-content .my-note__tool { flex: none; }
 }
-@media (prefers-reduced-motion: reduce) { .my-note, .my-note__btn, .my-note__tool { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .my-note, .my-note__btn, .my-note__tool, .my-note__hadith .note-icon { transition: none; } }
 @media print { .my-note { display: none !important; } }
 
 /* ── Footnotes on the Arabic site ───────────────────────────────────────── */

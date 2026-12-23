@@ -136,6 +136,7 @@
         edit: 'M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497ZM15 5l4 4',
         trash: 'M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2',
         eye: 'M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+        down: 'm6 9 6 6 6-6',
         close: 'M18 6 6 18M6 6l12 12',
         check: 'M20 6 9 17l-5-5',
         signIn: 'M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3',
@@ -178,7 +179,7 @@
             if (!auth.authenticated) { return; }
             if (editing[hadithId] && !phone.matches) {
                 drawEditor(mount, hadithId);
-                if (focusWanted === hadithId) { focusWanted = null; focus(mount); }
+                if (focusWanted === hadithId) { focusWanted = null; focus(mount); showBoth(mount); }
             } else if (written(hadithId)) {
                 drawNote(mount, hadithId);
             } else if (hadithId in notes) {
@@ -214,7 +215,15 @@
         if (reading) {
             var details = make('details', 'my-note__hadith');
             details.open = sheet.showHadith;
-            details.appendChild(make('summary', '', t('note.showHadith', 'Show the hadith')));
+            // Its first lines, so there is something to write about; a tap shows the rest.
+            var summary = make('summary');
+            var lines = make('span', 'my-note__lines', reading[0]);
+            lines.setAttribute('dir', 'auto');
+            summary.title = t('note.showHadith', 'Show the hadith');
+            summary.appendChild(lines);
+            summary.appendChild(make('span', 'my-note__close', t('js.showLess', 'Show less')));
+            summary.insertAdjacentHTML('beforeend', svg('down'));
+            details.appendChild(summary);
             reading.forEach(function (text) {
                 var block = make('p', '', text);
                 block.setAttribute('dir', 'auto');
@@ -231,7 +240,9 @@
         each('data-note-tab', id, function (node) { tab = tab || node; });
         var card = tab && tab.closest('.hadith-card');
         if (!card) { return null; }
-        var texts = Array.prototype.map.call(card.querySelectorAll('.hadith-english, .hadith-arabic'),
+        // The language of the site first.
+        var order = window.I18N_LOCALE === 'ar' ? ['.hadith-arabic', '.hadith-english'] : ['.hadith-english', '.hadith-arabic'];
+        var texts = order.map(function (one) { return card.querySelector(one); }).filter(Boolean).map(
             function (node) { return node.textContent.trim(); }).filter(Boolean);
         return texts.length ? texts : null;
     }
@@ -432,7 +443,7 @@
                     told.textContent = hint();
                 }
                 input.dir = edit.text ? 'auto' : '';
-                reveal(mount);   // it grows as it is written in, and Save is below it
+                showBoth(mount);   // it grows as it is written in
                 writeDraft(id);
             });
             input.addEventListener('beforeinput', function (event) { continueList(event, input); });
@@ -485,7 +496,7 @@
         if (sheet) { focus(sheet.node); return; }
         focusWanted = id;
         each('data-my-note', id, function (mount) {
-            if (mount.querySelector('.my-note__input')) { focusWanted = null; focus(mount); reveal(mount); }
+            if (mount.querySelector('.my-note__input')) { focusWanted = null; focus(mount); showBoth(mount); }
         });
     }
 
@@ -503,6 +514,25 @@
         // 'nearest' does nothing when it is already in view, so the page is never yanked. Instant,
         // because the site scrolls smoothly and each key typed would cut the last scroll short.
         if (mount.offsetParent) { mount.scrollIntoView({ block: 'nearest', behavior: 'instant' }); }
+    }
+
+    /**
+     * The note waits at the foot of the window over the narration, which stays where it was. Low on
+     * the page that would cover the very words it is about, so there the page moves up just enough.
+     */
+    function showBoth(mount) {
+        reveal(mount);
+        var card = mount.offsetParent && mount.closest('.hadith-card');
+        var reading = card && card.querySelector('.hadith-reading-scroll');
+        if (!reading || window.getComputedStyle(mount).position !== 'sticky') { return; }
+        var top = 90;   // clear of the site's bar
+        var text = reading.getBoundingClientRect();
+        var seen = mount.getBoundingClientRect().top - 12 - Math.max(text.top, top);
+        // All of a short narration; of a long one, enough lines to know where one is.
+        var wanted = window.innerHeight * 0.2;
+        if (text.height < window.innerHeight * 0.4) { wanted = text.height; }
+        var by = Math.min(text.top - top, wanted - seen);
+        if (by > 0) { window.scrollBy({ top: by, behavior: 'instant' }); }
     }
 
     /** With nothing written there is nothing to show under the tab, so go back to Details. */
@@ -1129,7 +1159,7 @@
         if (written(id) && !editing[id]) {
             // detail is 0 for the keyboard, which would otherwise be left behind on the tab.
             var byKey = event.detail === 0;
-            setTimeout(function () { each('data-my-note', id, reveal); if (byKey) { focusNote(id); } }, 0);
+            setTimeout(function () { each('data-my-note', id, showBoth); if (byKey) { focusNote(id); } }, 0);
             return;
         }
         // A phone only raises its keyboard for a focus made during the tap itself. In the
