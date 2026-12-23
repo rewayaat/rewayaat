@@ -1,7 +1,24 @@
 # Al-Istibṣār and Wasāʾil al-Shīʿa, in our own AI translation
 
-**Status (2026-12-23): plan, waiting for approval. Nothing built or loaded.**
-Order: al-Istibṣār first, start to finish; then Wasāʾil, which reuses its results.
+**Status (2026-12-23): al-Istibṣār is finished on staging and waits for approval to go live. Wasāʾil is on hold.**
+
+| al-Istibṣār | |
+|---|---|
+| Narrations | 5,551 in 928 chapters, every one with an English translation, an AI chip and tags |
+| Al-Ṭūsī's own remarks | shown as notes on 2,044 narrations |
+| Similar | 5,061 have at least one; every link stands in both directions |
+| Verses | 1,592 linked to a verse |
+| Narrators | about 88% of names linked; 99.5% agree with the same report in Tahdhīb |
+| Left out | al-Ṭūsī's preface, which the site has no place for |
+
+What a later book should know:
+
+- «عنه» after a full chain is often a man in the middle of it, not the shaykh who opens it. The test is
+  whether he is ever seen by name narrating from the next man. Corrections are in
+  `scripts/data/istibsar/chain_adopt.json`.
+- `chain_tamyiz.py` works on the whole index. Loading one book with it moves links in the others; put
+  those back from live before a release.
+- Restamp narrator page addresses after `chain_links_en.py`, not before it.
 
 ## Rules
 
