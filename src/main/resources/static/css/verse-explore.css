@@ -258,5 +258,5 @@ a.quran-ayah:focus-visible {
 
 /* The verse's high marks sit above its first line; give them room inside the box. */
 .quran-verse {
-    padding-top: 1.5rem;
+    padding-top: 2.75rem;
 }
