@@ -77,9 +77,69 @@ def reader_note(note):
     keep = [x for x in re.split(r"(?<=[.;]) ", note or "")
             if not re.search(r"(?i)\bremarks\b.*\b(is|are|narration)\b|\bitems? (under|in) remarks|(first )?remarks? (is|contains|runs|repeats|only)|"
                              r"printed as the (first )?remark|belongs to the narration|run (together|into)|stray|title page|PageV|holds two|contains two|"
-                             r"printed (inside|together)|words begin with|one passage", x)]
+                             r"printed (inside|together)|words begin with|one passage|^Translated in place|^Omitted|^Both translated|^The heading is translated|"
+                             r"^Only its last sentence|only the third is al-Ṭūsī|Faḍḍāl.s words|^Mahziyār$|^It may stand for|^Continues the last sentence|^The second begins at|"
+                             r"last sentence runs on into|discussion begins inside|start of al-Ṭūsī.s discussion|introduces the next narration|^It repeats", x)]
     text = " ".join(keep).strip(" ;")
     return text[:1].upper() + text[1:]
+
+
+PAGE_MARK = re.compile(r"\s*PageV\d+P\d+\s*")
+PRINT_NO = re.compile(r"(?:[\s\]\[(]*\d{1,4}\)?(?:\s*[-–]\s*\d*)?\s*[\]\-–.]*)+\s*$")
+CITED = re.compile(r"(?<!\[)\bV?([1-4]):(\d{2,4})\b(?!\])|(?<![\d:\[])\b(\d{3,4})\b(?![\d:])")
+
+
+def renumber(note, volume, new_id):
+    """A translator's note cites other narrations by the number they had before the book was numbered again."""
+    if "Tahdhīb" in note:
+        return note
+    def new(m):
+        v, n = (m[1], m[2]) if m[1] else (volume, m[3])
+        got = new_id.get(f"Al-Istibsar-Volume-{v}-Tusi:{n}")
+        return m[0] if not got or m[1] and int(n) < 200 and not m[0].startswith("V") else (f"{v}:" if m[1] else "") + got.rpartition(":")[2]
+    return CITED.sub(new, note)
+
+
+def restructure(records, english, tags, twins, fix):
+    """Mend entries the edition's file cut in the wrong place, and number the book again without gaps.
+
+    A second narration run into the first gets the key "ID+", a restored one "ID<" (before ID).
+    """
+    records, out = list(records), []
+    by_id = {r["id"]: r for r in records}
+    for r in records:
+        i = r["id"]
+        if i in fix.get("join", {}).values():
+            continue
+        if i in fix.get("insert", {}):
+            new = fix["insert"][i]
+            out.append({**r, "id": i + "<", "arabic": new["arabic"], "remarks_ar": []})
+            english[i + "<"] = {"id": i + "<", "english": new["english"], "remarks_en": [], "note": new["note"]}
+            tags[i + "<"], twins[i + "<"] = tags.get(i, []), []
+        if i in fix.get("join", {}):
+            j = fix["join"][i]
+            r = {**r, "arabic": r["arabic"] + " " + by_id[j]["arabic"], "remarks_ar": r["remarks_ar"] + by_id[j]["remarks_ar"]}
+            gap = "" if english[j]["english"].startswith("(") else " "
+            first = re.sub(r", who said:$", ", who said:", english[i]["english"])
+            second = re.sub(r"^He said: ", "", english[j]["english"]) if first.endswith("who said:") or not gap == "" else english[j]["english"]
+            if gap and not first.endswith(":"):
+                first += ", who said:"
+            english[i] = {**english[i], "english": first + (gap or " ") + second, "note": "",
+                          "remarks_en": english[i]["remarks_en"] + english[j]["remarks_en"]}
+            twins[i] = twins[i] + [t for t in twins[j] if t not in twins[i]]
+        if i in fix.get("split", {}):
+            ar, en = fix["split"][i]
+            a, e = r["arabic"].index(ar), english[i]["english"].index(en)
+            first = {**r, "arabic": PRINT_NO.sub("", r["arabic"][:a]).rstrip("] "), "remarks_ar": []}
+            out.append(first)
+            r = {**r, "id": i + "+", "arabic": r["arabic"][a:]}
+            t = english[i]
+            english[i + "+"] = {**t, "id": i + "+", "english": t["english"][e:], "note": ""}
+            english[i] = {**t, "english": PRINT_NO.sub("", t["english"][:e]).strip(), "remarks_en": [], "note": ""}
+            tags[i + "+"], twins[i + "+"] = tags.get(i, []), []
+        out.append(r)
+    twins.update(fix.get("twins", {}))
+    return out
 
 
 def main():
@@ -128,10 +188,18 @@ def main():
     parts = json.load(open(root / "translate/parts_en.json")) if (root / "translate/parts_en.json").exists() else {}
     fixes = json.load(open(root / "remark_fixes.json")) if (root / "remark_fixes.json").exists() else {}
     tally, opened = collections.Counter(), set()
+    mend = json.load(open(root / "entry_fixes.json")) if (root / "entry_fixes.json").exists() else {}
+    records = restructure(rows(root / "extracted" / f"{a.book}.jsonl"), english, tags, twins, mend)
+    count, new_id = collections.Counter(), {}
+    dropped = {i for i, f in fixes.items() if "chapter" in f and not f["chapter"]["from"]}
+    for r in records:
+        if r["id"] not in dropped and (r["id"] in english or a.partial):
+            count[r["volume"]] += 1
+            new_id[r["id"]] = f"{r['id'].rpartition(':')[0].rstrip('+<')}:{count[r['volume']]}"
     heading = was = None                                   # a chapter heading the edition's text ran into a narration
     out = open(root / "build/docs.jsonl", "w")
     ins = open(root / "build/insights.jsonl", "w")
-    for r in rows(root / "extracted" / f"{a.book}.jsonl"):
+    for r in records:
         en = english.get(r["id"])
         if not en:
             tally["no english"] += 1
@@ -159,28 +227,47 @@ def main():
             r["arabic"] = r["arabic"][r["arabic"].index(heading["from"][0]):]
             if en:
                 en["english"] = en["english"][en["english"].index(heading["from"][1]):]
-        title = {"title_ar": heading["ar"], "title_en": heading["en"]} if heading else chapters.get(key, {})
+        if cut := mend.get("comments", {}).get(r["id"]):   # the compiler's comment, printed inside the narration
+            (r["arabic"], ar), (en["english"], text) = ([t[:t.index(c)].strip(), t[t.index(c):]] for t, c in zip((r["arabic"], en["english"]), cut))
+            if r["id"] in mend["joined_comment"]:          # it runs on into the remarks, mid-sentence
+                r["remarks_ar"], en["remarks_en"] = [" ".join([ar, *r["remarks_ar"]])], [" ".join([text, *en["remarks_en"]])]
+            else:
+                r["remarks_ar"], en["remarks_en"] = [ar, *r["remarks_ar"][own:]], [text, *en["remarks_en"][own:]]
+                drop = {k - own + 1 for k in drop if k >= own}
+                fix = {**fix, "plain": [k - own + 1 for k in fix.get("plain", [])]}
+            tally["comments moved to notes"] += 1
+        r["arabic"] = PAGE_MARK.sub(" ", r["arabic"]).strip()
+        r["remarks_ar"] = [PAGE_MARK.sub(" ", x) for x in r["remarks_ar"]]
+        title = {"title_ar": heading["ar"], "title_en": heading["en"]} if heading else mend.get("chapters", {}).get("|".join(map(str, key))) or chapters.get(key, {})
         notes, notes_ar = [], []
         if title.get("rest_ar") and key not in opened and len(title["rest_ar"].split()) > 6:
             notes.append(f"<p><strong>{b['who']}</strong>, opening this chapter: {html.escape(title['rest_en'])}</p>")
             notes_ar.append(f"<p><strong>{b['who_ar']}</strong> في أول الباب: {html.escape(title['rest_ar'])}</p>")
         opened.add(key)
+        said = []                                          # [plain, Arabic, English] a paragraph
         for i, remark in enumerate(r["remarks_ar"]):
             if i in drop:
                 continue
             plain = i in fix.get("plain", [])              # a narrator's words, not the compiler's
+            text = re.sub(r"^\[Al-Ṭūsī[^\]]*\]:? ?", "", en["remarks_en"][i]) if en else ""
+            if said and said[-1][0] == plain and (text[:1].islower() or not re.search(r"[.؟!]\s*$", said[-1][1])):   # a page break fell inside the sentence
+                said[-1][1:] = said[-1][1] + " " + remark, said[-1][2] + " " + text
+            else:
+                said.append([plain, remark, text])
+        for k, (plain, ar, text) in enumerate(said):
+            again = k and said[k - 1][0] == plain          # the speaker is named once
+            lead = "" if again else "<strong>After this narration:</strong> " if plain else f"<strong>{b['who']}</strong>, after this narration: "
+            lead_ar = "" if again else "<strong>بعد هذه الرواية</strong>: " if plain else f"<strong>{b['who_ar']}</strong> بعد هذه الرواية: "
             if en:
-                text = re.sub(r"^\[Al-Ṭūsī(?: says)?:\] ", "", en["remarks_en"][i])
-                notes.append(f"<p><strong>{'After this narration' if plain else b['who'] + '</strong>, after this narration'}{'</strong>' if plain else ''}: "
-                             f"{html.escape(text)}</p>")
-            notes_ar.append(f"<p><strong>{'بعد هذه الرواية</strong>' if plain else b['who_ar'] + '</strong> بعد هذه الرواية'}: {html.escape(remark)}</p>")
+                notes.append(f"<p>{lead}{html.escape(text)}</p>")
+            notes_ar.append(f"<p>{lead_ar}{html.escape(ar)}</p>")
         if en and reader_note(en.get("note")):
-            notes.append(f"<p><strong>On the translation:</strong> {html.escape(reader_note(en['note']))}</p>")
+            notes.append(f"<p><strong>On the translation:</strong> {html.escape(renumber(reader_note(en['note']), r['volume'], new_id))}</p>")
             tally["translation notes"] += 1
         mine = next((old_tags[t] for t in twins[r["id"]] if old_tags.get(t)), None)
         tally["tags from twin" if mine else "tags from pass" if tags.get(r["id"]) else "no tags"] += 1
-        doc = {"_id": r["id"], "book": b["book"], "book_ar": b["book_ar"], "source": b["source"], "source_ar": b["source_ar"],
-               "volume": str(r["volume"]), "number": str(r["number"]),
+        doc = {"_id": new_id[r["id"]], "book": b["book"], "book_ar": b["book_ar"], "source": b["source"], "source_ar": b["source_ar"],
+               "volume": str(r["volume"]), "number": new_id[r["id"]].rpartition(":")[2],
                "part": parts.get(r["part_ar"], ""), "part_ar": r["part_ar"],
                "section": parts.get(r["sub_ar"], ""), "section_ar": r["sub_ar"],
                "chapter": title.get("title_en", ""), "chapter_ar": re.sub(r"^\d+ ?-? ?", "", title.get("title_ar") or r["chapter_ar"]),
@@ -199,9 +286,10 @@ def main():
                 tally["arabic quotes placed" if at else "arabic quotes not found"] += 1
                 if at:
                     quotes.append({**q, "start": at[0], "end": at[1], "text": r["arabic"][at[0]:at[1]], "occurrence": 1, "occurrences": 1})
-            ins.write(json.dumps({**linked, "hadith_id": r["id"], "hadith_book": b["book"], "hadith_chapter": doc["chapter"],
+            ins.write(json.dumps({**linked, "hadith_id": new_id[r["id"]], "hadith_book": b["book"], "hadith_chapter": doc["chapter"],
                                   "quotes": quotes, "copied_from": linked["hadith_id"]}, ensure_ascii=False) + "\n")
             tally["verse links copied"] += 1
+    json.dump(new_id, open(root / "build/ids.json", "w"), indent=0)
     near = collections.defaultdict(list)
     for k, v in json.load(open(a.pairs)).items():
         if isinstance(v, dict) and v.get("verdict") == "similar":   # a few old entries are bare strings
@@ -209,7 +297,10 @@ def main():
             near[x].append((y, v))
             near[y].append((x, v))
     with open(root / "build/pairs.jsonl", "w") as f:
-        for i, ts in twins.items():
+        for old, ts in twins.items():
+            if old not in new_id:
+                continue
+            i = new_id[old]
             seen = {i}
             for t in ts:
                 if t not in seen:
@@ -217,6 +308,10 @@ def main():
                     f.write(json.dumps({"pair": "||".join(sorted((i, t))), "verdict": "similar", "match_type": "wording",
                                         "reason": "The same report, given in both books.", "source": "twin"}, ensure_ascii=False) + "\n")
                     tally["pairs with twins"] += 1
+            for t in mend.get("near", {}).get(old, []):
+                seen.add(t)
+                f.write(json.dumps({"pair": "||".join(sorted((i, t))), "verdict": "similar", "match_type": "wording",
+                                    "reason": "Largely the same report in other words.", "source": "reader"}, ensure_ascii=False) + "\n")
             for t in ts:
                 for y, v in near[t]:
                     if y not in seen:
