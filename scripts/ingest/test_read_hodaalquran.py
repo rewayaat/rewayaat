@@ -39,6 +39,10 @@ class RangeCheck(unittest.TestCase):
         shown, _ = r.printed(["والقمر ﴿2﴾ والنهار ﴿﴾ والليل ﴿5﴾"])
         self.assertEqual([2, 5], sorted(shown))
 
+    def test_the_two_spellings_of_a_short_verse_are_the_same(self):
+        self.assertTrue(r.same(WORDS("والليل إذا يغشاها"), WORDS("وَٱلَّيْلِ إِذَا يَغْشَىٰهَا")))
+        self.assertFalse(r.same(WORDS("والنهار إذا جلاها"), WORDS("وَٱلَّيْلِ إِذَا يَغْشَىٰهَا")))
+
 
 if __name__ == "__main__":
     unittest.main()

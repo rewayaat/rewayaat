@@ -76,6 +76,12 @@ def runs(keys, verses):
     return [f"{s}:{a}" + (f"-{b}" if b > a else "") for s, a, b in out]
 
 
+def letters(verse):
+    """The verse's letters without the ones the Uthmani and the modern spelling differ over: the long
+    vowels, and a letter written twice («واليل», «والليل»; «يغشىها», «يغشاها»)."""
+    return re.sub(r"(.)\1+", r"\1", re.sub("[ويىا]", "", "".join(verse)))
+
+
 def same(said, true):
     """Whether these are the verse's words; spelling differs between the prints, so most must agree."""
     said, true = without_basmala(said or []), without_basmala(true or [])
@@ -83,6 +89,8 @@ def same(said, true):
         return False
     if len(true) <= 2:
         return "".join(true)[:4] in "".join(said) or bool(set(said) & set(true))
+    if letters(said) == letters(true) != "":
+        return True
     pool = collections.Counter(said)
     return sum((pool & collections.Counter(true)).values()) >= 0.6 * len(true)
 
