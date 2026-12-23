@@ -1007,8 +1007,8 @@ SHARED_KUNYA = {
 # Al-Ṭūsī opens a chain with «محمد بن يعقوب» when he copies it out of al-Kāfī: what follows
 # that name is al-Kulaynī's own isnād, written to al-Kulaynī's conventions and bounded by
 # his death, not al-Ṭūsī's. Agreed by the user 2026-12-17 for Tahdhīb alone; the same
-# practice in other books by him is a separate question.
-QUOTES_KAFI = {"Tahdhīb al-Aḥkām"}
+# practice in al-Istibṣār, drawn from the same sources, since 2026-12-23.
+QUOTES_KAFI = {"Tahdhīb al-Aḥkām", "Al-Istibṣār"}
 KAFI_BOOK, KAFI_COMPILER = "Al-Kāfi", "Shaykh Muḥammad b. Yaʿqūb al-Kulaynī"
 
 

@@ -122,12 +122,14 @@ def main():
     parser.add_argument("--evidence-index", default=None,
                         help="indexes chain_tamyiz learns from, comma-separated (default: --index). "
                              "A new book staged alone should learn from the served corpus too.")
+    parser.add_argument("--narrators-index", default="rewayaat_narrators",
+                        help="the people the links point at (a staging host's alias can be an old one)")
     args = parser.parse_args()
 
     chains = served_chains(args.served)
     numbered = numbers(args.served)
     name_of, title_of = {}, {}
-    slug_of = slugs(args.es_host, names=name_of, titles=title_of)
+    slug_of = slugs(args.es_host, names=name_of, titles=title_of, index=args.narrators_index)
     print(f"  {len(slug_of):7,}  people the links can point at")
     print(f"  {len(chains):7,}  narrations in the index the site reads")
 
@@ -248,6 +250,7 @@ def main():
     # books' full-name chains decisively give to Ḥammād b. ʿUthmān. A reload would undo that,
     # so it runs again here, on what was just written, with its own change log.
     import chain_tamyiz
+    chain_tamyiz.NARRATORS = args.narrators_index
     planned, kept = chain_tamyiz.moves(list(chain_tamyiz.chains(args.es_host, args.evidence_index or args.index)))
     if args.evidence_index:
         # learnt from more than this index, but only this index's narrations are written
@@ -264,11 +267,11 @@ def main():
     # chain_tamyiz, whose links are evidence here.
     import chain_settle
     settled, _ = chain_settle.plan(chain_settle.chains(args.es_host, args.index), args.es_host,
-                                   "rewayaat_narrators")
+                                   args.narrators_index)
     with open(f'{TMP}/narrators_chains/chain_settle.json', "w") as handle:
         json.dump(settled, handle, ensure_ascii=False, indent=0)
     written, english, settle_failed = chain_settle.apply(args.es_host, args.index, settled,
-                                                         "rewayaat_narrators", live=True)
+                                                         args.narrators_index, live=True)
     print(f"chain_settle: {len(settled)} one-of-N steps settled, {written} narrations, "
           f"{english} English links" + (f"; {settle_failed} failed" if settle_failed else ""))
 

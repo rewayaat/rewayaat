@@ -929,6 +929,75 @@
    "display": "موسى بن جعفر الكاظم",
    "by_hand": true,
    "basis": "ʿAlī b. Jaʿfar from his brother, the seventh Imam; al-Ṭūsī's practice in Tahdhīb, agreed by the user 2026-12-17"
+  },
+  "Al-Istibṣār\tابي القاسم جعفر بن محمد": {
+   "person_id": "n000339",
+   "voices": 1,
+   "applied": true,
+   "display": "جعفر بن محمد بن جعفر بن موسى بن قولويه",
+   "by_hand": true,
+   "basis": "Ibn Qūlawayh, between al-Mufīd and al-Kulaynī in al-Ṭūsī's chains; al-Ṭūsī's practice in Tahdhīb, agreed by the user 2026-12-17; al-Istibṣār is the same compiler's, drawn from the same sources"
+  },
+  "Al-Istibṣār\tاخيه موسي بن جعفر": {
+   "person_id": "i07",
+   "voices": 1,
+   "applied": true,
+   "display": "موسى بن جعفر الكاظم",
+   "by_hand": true,
+   "basis": "ʿAlī b. Jaʿfar from his brother, the seventh Imam; al-Ṭūsī's practice in Tahdhīb, agreed by the user 2026-12-17; al-Istibṣār is the same compiler's, drawn from the same sources"
+  },
+  "Al-Istibṣār\tاخيه موسي": {
+   "person_id": "i07",
+   "voices": 1,
+   "applied": true,
+   "display": "موسى بن جعفر الكاظم",
+   "by_hand": true,
+   "basis": "ʿAlī b. Jaʿfar from his brother, the seventh Imam; al-Ṭūsī's practice in Tahdhīb, agreed by the user 2026-12-17; al-Istibṣār is the same compiler's, drawn from the same sources"
+  },
+  "Al-Istibṣār\tالشيخ": {
+   "person_id": "n001092",
+   "voices": 1,
+   "applied": true,
+   "display": "محمد بن محمد بن النعمان (الشيخ المفيد)",
+   "by_hand": true,
+   "basis": "al-Ṭūsī names his teacher al-Mufīd so; al-Ṭūsī's practice in Tahdhīb, agreed by the user 2026-12-17; al-Istibṣār is the same compiler's, drawn from the same sources",
+   "title": true
+  },
+  "Al-Istibṣār\tالشيخ رحمه الله": {
+   "person_id": "n001092",
+   "voices": 1,
+   "applied": true,
+   "display": "محمد بن محمد بن النعمان (الشيخ المفيد)",
+   "by_hand": true,
+   "basis": "al-Ṭūsī names his teacher al-Mufīd so; al-Ṭūsī's practice in Tahdhīb, agreed by the user 2026-12-17; al-Istibṣār is the same compiler's, drawn from the same sources",
+   "title": true
+  },
+  "Al-Istibṣār\tالشيخ رض": {
+   "person_id": "n001092",
+   "voices": 1,
+   "applied": true,
+   "display": "محمد بن محمد بن النعمان (الشيخ المفيد)",
+   "by_hand": true,
+   "basis": "al-Ṭūsī names his teacher al-Mufīd so; al-Ṭūsī's practice in Tahdhīb, agreed by the user 2026-12-17; al-Istibṣār is the same compiler's, drawn from the same sources",
+   "title": true
+  },
+  "Al-Istibṣār\tالشيخ ره": {
+   "person_id": "n001092",
+   "voices": 1,
+   "applied": true,
+   "display": "محمد بن محمد بن النعمان (الشيخ المفيد)",
+   "by_hand": true,
+   "basis": "al-Ṭūsī names his teacher al-Mufīd so; al-Ṭūsī's practice in Tahdhīb, agreed by the user 2026-12-17; al-Istibṣār is the same compiler's, drawn from the same sources",
+   "title": true
+  },
+  "Al-Istibṣār\tالشيخ ابي عبد الله": {
+   "person_id": "n001092",
+   "voices": 1,
+   "applied": true,
+   "display": "محمد بن محمد بن النعمان (الشيخ المفيد)",
+   "by_hand": true,
+   "basis": "al-Ṭūsī names his teacher al-Mufīd so; al-Ṭūsī's practice in Tahdhīb, agreed by the user 2026-12-17; al-Istibṣār is the same compiler's, drawn from the same sources",
+   "title": true
   }
  },
  "corrects": {
