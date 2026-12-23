@@ -87,5 +87,13 @@
   "fada-il-al-shi-a": {
     "en": "A brief collection by Shaykh al-Ṣadūq (d. 381/991) on the merits promised to the Shīʿa — forgiveness, intercession, the standing of their dead, and recompense for the hardship that adherence brought in the periods when it was dangerous to profess, which is the setting most of this material comes from. It is the companion piece to Ṣifāt al-Shīʿa: where that book sets out the conduct expected, this one sets out what is promised in return, and the two are ordinarily read and printed together. Its brevity is part of its character — no argument, no commentary, simply the reports on one subject gathered in one place.",
     "ar": "مجموع وجيز للشيخ الصدوق (ت ٣٨١هـ) في ما وُعدت به الشيعة — من المغفرة والشفاعة ومنزلة موتاهم، والعوض عمّا لحقهم من الشدّة في الأزمنة التي كان إظهار المذهب فيها خطراً، وهو الموضع الذي جاء منه أكثر هذه المادّة. وهو قرين صفات الشيعة: ذاك يبيّن السيرة المطلوبة، وهذا يبيّن الموعود في مقابلها، والعادة قراءتهما وطبعهما معاً. ووجازته من طبعه — لا احتجاج ولا شرح، بل أخبار باب واحد مجموعة في موضع واحد."
+  },
+  "al-istibsar": {
+    "en": "Compiled by Shaykh al-Ṭūsī (d. 460/1067), the last of the Four Books. It gathers the narrations that seem to conflict and explains how they can be reconciled; his explanations are shown here in the notes. The English is an AI translation, not reviewed by a scholar.",
+    "ar": "ألّفه الشيخ الطوسي (ت ٤٦٠هـ)، وهو آخر الكتب الأربعة. جمع فيه الأخبار التي يبدو بينها تعارض وبيّن وجوه الجمع بينها، وتظهر تعليقاته هنا في الحواشي. والترجمة الإنجليزية بالذكاء الاصطناعي ولم يراجعها أحد من أهل العلم."
+  },
+  "wasa-il-al-shi-a": {
+    "en": "Compiled by al-Ḥurr al-ʿĀmilī (d. 1104/1693), who arranged the legal narrations of the Four Books and many other works by topic, naming the source of each. The chapter titles state the ruling he draws from them. The English is an AI translation, not reviewed by a scholar.",
+    "ar": "جمعه الحر العاملي (ت ١١٠٤هـ) من الكتب الأربعة وكتب كثيرة غيرها، ورتّب أحاديث الأحكام على الأبواب مع ذكر مصدر كل رواية، وفي عناوين الأبواب الأحكام التي يستفيدها منها. والترجمة الإنجليزية بالذكاء الاصطناعي ولم يراجعها أحد من أهل العلم."
   }
 }
