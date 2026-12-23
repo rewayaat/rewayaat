@@ -140,7 +140,7 @@ def restructure(records, english, tags, twins, fix):
     return out
 
 
-OPEN_END = re.compile(r":\s*</p>(?=(?:<p><strong>On the translation:.*)?$)")
+OPEN_END = re.compile(r"(?:[:,;]|(?<=\w))\s*</p>(?=(?:<p><strong>On the translation:.*)?$)")
 
 
 def point_to_next(docs):
