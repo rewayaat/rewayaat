@@ -53,6 +53,35 @@ def find_quote(quote, folded_text):
     return None if i < 0 or text.find(q, i + 1) >= 0 else (at[i], at[i + len(q) - 1] + 1)
 
 
+OWN = re.compile(r"(?i)(?:not al-Ṭūsī.s(?: words)?|rest of the narration|end of the narration|belongs? to the narration|text of the narration|"
+                 r"continuation of the narration|the Imām.s answer, not|end of the Imām.s sentence)")
+
+
+def tail(note, count):
+    """How many of the first remarks are really the end of the narration, by the translator's note."""
+    for line in re.split(r"(?<=[.;]) ", note or ""):
+        if not re.search(r"(?i)\b(remarks?|item|items)\b", line) or not OWN.search(line):
+            continue
+        if re.search(r"(?i)\bbegins with\b|preceding narration|title page|narrator's comment|words; only|Zurāra", line):
+            return 0
+        if re.search(r"(?i)first two", line):
+            return 2
+        if re.search(r"(?i)\bfirst\b", line):
+            return 1
+        return count
+    return 0
+
+
+def reader_note(note):
+    """The translator's note without what only describes how the source file is divided."""
+    keep = [x for x in re.split(r"(?<=[.;]) ", note or "")
+            if not re.search(r"(?i)\bremarks\b.*\b(is|are|narration)\b|\bitems? (under|in) remarks|(first )?remarks? (is|contains|runs|repeats|only)|"
+                             r"printed as the (first )?remark|belongs to the narration|run (together|into)|stray|title page|PageV|holds two|contains two|"
+                             r"printed (inside|together)|words begin with|one passage", x)]
+    text = " ".join(keep).strip(" ;")
+    return text[:1].upper() + text[1:]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--book", choices=BOOKS, required=True)
@@ -97,6 +126,7 @@ def main():
         for c in source:
             chapters[(c["volume"], c["part_ar"], c["sub_ar"], c["chapter_ar"])] = titles.get(c["n"], {})
     parts = json.load(open(root / "translate/parts_en.json")) if (root / "translate/parts_en.json").exists() else {}
+    fixes = json.load(open(root / "remark_fixes.json")) if (root / "remark_fixes.json").exists() else {}
     tally, opened = collections.Counter(), set()
     out = open(root / "build/docs.jsonl", "w")
     ins = open(root / "build/insights.jsonl", "w")
@@ -106,6 +136,17 @@ def main():
             tally["no english"] += 1
             if not a.partial:
                 continue
+        fix = fixes.get(r["id"], {})
+        if en and "split" in fix:                          # the answer and the compiler's comment in one remark
+            (ar1, ar2), (en1, en2) = (t.split(m, 1) for t, m in zip((r["remarks_ar"][0], en["remarks_en"][0]), fix["split"]))
+            r["remarks_ar"][:1], en["remarks_en"][:1] = [ar1.strip(), fix["split"][0] + ar2], [en1.strip(), fix["split"][1] + en2]
+            fix = {**fix, "tail": 1}
+        own = fix.get("tail", tail(en.get("note"), len(r["remarks_ar"])) if en else 0)
+        if own:                                            # the end of the narration was set apart as a remark
+            r["arabic"] = " ".join([r["arabic"], *r["remarks_ar"][:own]])
+            en["english"] = " ".join([en["english"], *en["remarks_en"][:own]])
+            tally["narrations rejoined"] += 1
+        drop = {*range(own), *fix.get("drop", [])}
         key = (r["volume"], r["part_ar"], r["sub_ar"], r["chapter_ar"])
         title = chapters.get(key, {})
         notes, notes_ar = [], []
@@ -114,9 +155,17 @@ def main():
             notes_ar.append(f"<p><strong>{b['who_ar']}</strong> في أول الباب: {html.escape(title['rest_ar'])}</p>")
         opened.add(key)
         for i, remark in enumerate(r["remarks_ar"]):
+            if i in drop:
+                continue
+            plain = i in fix.get("plain", [])              # a narrator's words, not the compiler's
             if en:
-                notes.append(f"<p><strong>{b['who']}</strong>, after this narration: {html.escape(en['remarks_en'][i])}</p>")
-            notes_ar.append(f"<p><strong>{b['who_ar']}</strong> بعد هذه الرواية: {html.escape(remark)}</p>")
+                text = re.sub(r"^\[Al-Ṭūsī(?: says)?:\] ", "", en["remarks_en"][i])
+                notes.append(f"<p><strong>{'After this narration' if plain else b['who'] + '</strong>, after this narration'}{'</strong>' if plain else ''}: "
+                             f"{html.escape(text)}</p>")
+            notes_ar.append(f"<p><strong>{'بعد هذه الرواية</strong>' if plain else b['who_ar'] + '</strong> بعد هذه الرواية'}: {html.escape(remark)}</p>")
+        if en and reader_note(en.get("note")):
+            notes.append(f"<p><strong>On the translation:</strong> {html.escape(reader_note(en['note']))}</p>")
+            tally["translation notes"] += 1
         mine = next((old_tags[t] for t in twins[r["id"]] if old_tags.get(t)), None)
         tally["tags from twin" if mine else "tags from pass" if tags.get(r["id"]) else "no tags"] += 1
         doc = {"_id": r["id"], "book": b["book"], "book_ar": b["book_ar"], "source": b["source"], "source_ar": b["source_ar"],
