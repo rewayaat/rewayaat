@@ -19605,6 +19605,7 @@ html[lang="ar"] :is(.my-note__btn, .note-pop__btn) { font-size: 0.92rem; }
 html[lang="ar"] :is(.my-note__private, .my-note__status) { font-size: 0.86rem; }
 @media (max-width: 768px) {
     html[lang="ar"] .hadith-notes__body { font-size: 1.125rem; }
+}
 
 /* ── Search filters, fourth section: Verse ────────────────────────────────────
    New rules, not edits (the duplicate-block convention). The Qur'an's green, the colour

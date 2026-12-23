@@ -844,7 +844,7 @@
         document.addEventListener(name, function () { if (dragging) { dragging = false; onSelection(); } });
     });
     document.addEventListener('click', function (event) {
-        if (!placed.length || !window.getSelection().isCollapsed || event.target.closest('a, button')) { return; }
+        if (!placed.length || !window.getSelection().isCollapsed || event.target.closest('a, button, .verse-ref')) { return; }
         var hit = placed.filter(function (one) {
             return Array.prototype.some.call(one.range.getClientRects(), function (box) {
                 return event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
