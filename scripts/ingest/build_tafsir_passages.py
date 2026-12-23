@@ -115,16 +115,17 @@ def build(originals, out):
             continue
         seen.add((slug, text))
 
-        quoted, first = collections.Counter(), {}
+        quoted, first, opens = collections.Counter(), {}, {}
         for run, at in runs(words(text)):
             for s, a in where.get(run, ()):
                 quoted[s, a] += 1
+                opens.setdefault((s, a), at)
                 if s == surah and lo <= a <= hi and len(where[run]) == 1:
                     first.setdefault(a, at)
         own = sum(n for (s, a), n in quoted.items() if s == surah and lo <= a <= hi)
         near = max((n for (s, a), n in quoted.items()
-                    if s == surah and not lo <= a <= hi and (n >= 15 or min(abs(a - lo), abs(a - hi)) <= 15)),
-                   default=0)
+                    if s == surah and not lo <= a <= hi
+                    and (min(abs(a - lo), abs(a - hi)) <= 15 or n >= 15 and opens[s, a] < 100)), default=0)
         testable = any(len(words(verses[f"{surah}:{a}"]["text_arabic"])) >= 4 for a in range(lo, hi + 1))
         if not own and near >= 4 and testable:
             dropped[f"{slug}: quotes another verse of the surah and never its own"] += 1
