@@ -128,6 +128,7 @@ def main():
     parts = json.load(open(root / "translate/parts_en.json")) if (root / "translate/parts_en.json").exists() else {}
     fixes = json.load(open(root / "remark_fixes.json")) if (root / "remark_fixes.json").exists() else {}
     tally, opened = collections.Counter(), set()
+    heading = was = None                                   # a chapter heading the edition's text ran into a narration
     out = open(root / "build/docs.jsonl", "w")
     ins = open(root / "build/insights.jsonl", "w")
     for r in rows(root / "extracted" / f"{a.book}.jsonl"):
@@ -148,7 +149,17 @@ def main():
             tally["narrations rejoined"] += 1
         drop = {*range(own), *fix.get("drop", [])}
         key = (r["volume"], r["part_ar"], r["sub_ar"], r["chapter_ar"])
-        title = chapters.get(key, {})
+        if key != was:
+            was, heading = key, None
+        if "chapter" in fix:
+            heading = fix["chapter"]
+            if not heading["from"]:                        # only a heading, no narration
+                tally["headings, not narrations"] += 1
+                continue
+            r["arabic"] = r["arabic"][r["arabic"].index(heading["from"][0]):]
+            if en:
+                en["english"] = en["english"][en["english"].index(heading["from"][1]):]
+        title = {"title_ar": heading["ar"], "title_en": heading["en"]} if heading else chapters.get(key, {})
         notes, notes_ar = [], []
         if title.get("rest_ar") and key not in opened and len(title["rest_ar"].split()) > 6:
             notes.append(f"<p><strong>{b['who']}</strong>, opening this chapter: {html.escape(title['rest_en'])}</p>")
