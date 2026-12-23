@@ -1,0 +1,37 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- The narrations of an explore-by-verse page: the site's own card, a heading where the
+     kind of link changes, the reason each one is linked, and a pager. -->
+<th:block th:fragment="narrations">
+    <section id="hadithView" class="hadith-static-list" th:if="${!#lists.isEmpty(entries)}">
+        <div class="hadith-layout">
+            <div class="hadith-content">
+                <th:block th:each="entry : ${entries}">
+                    <h3 class="quran-kind-heading" th:if="${entry.kindHeading != null}"
+                        th:classappend="'quran-kind--' + ${entry.kind}" th:text="${entry.kindHeading}">Quoted</h3>
+                    <div class="hadith-entry">
+                        <p class="quran-reason" th:if="${entry.reason != null}">
+                            <span class="quran-reason__label" th:text="#{verse.why}">Why it is linked</span>
+                            <span th:text="${entry.reason}">The Imam cites this verse.</span>
+                        </p>
+                        <div th:replace="~{fragments/hadith-card :: card(${entry.card}, ${entry.card.number})}"></div>
+                    </div>
+                </th:block>
+            </div>
+        </div>
+    </section>
+    <nav class="hub-pager quran-pager" th:if="${pages > 1}" th:aria-label="#{quran.explore.pageNav}">
+        <a class="hub-pager__link hub-pager__link--prev" th:if="${prevPageUrl != null}" th:href="${prevPageUrl}">
+            <i class="fa fa-arrow-left" aria-hidden="true"></i>
+            <span class="hub-pager__meta"><span class="hub-pager__eyebrow" th:text="#{chapter.previous}">Previous</span></span>
+        </a>
+        <span class="quran-pager__where" th:text="${pageLabel}">Page 1 of 4</span>
+        <a class="hub-pager__link hub-pager__link--next" th:if="${nextPageUrl != null}" th:href="${nextPageUrl}">
+            <span class="hub-pager__meta"><span class="hub-pager__eyebrow" th:text="#{chapter.next}">Next</span></span>
+            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    </nav>
+</th:block>
+</body>
+</html>

@@ -190,6 +190,9 @@ public enum PageLocale {
                 // The narrator tree. Every string on these pages is in the bundles and every
                 // field whose value is words has an Arabic twin in the index, so they render
                 // whole rather than half-translated - which is the bar this allowlist keeps.
+                // Explore by verse: unlisted and noindex for now, but whole in both languages.
+                || strippedPath.equals("/quran")
+                || strippedPath.startsWith("/quran/")
                 || strippedPath.equals("/narrators")
                 || strippedPath.startsWith("/narrator/")
                 || strippedPath.equals("/privacy")

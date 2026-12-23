@@ -1,0 +1,54 @@
+<!doctype html>
+<html th:lang="${htmlLang} ?: 'en'" th:dir="${htmlDir} ?: 'ltr'" lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/site :: sitehead}"></head>
+<body>
+<nav th:replace="~{fragments/site :: sitenav}"></nav>
+
+<!-- Explore by verse: unlisted and noindex (VerseExplorePageController). -->
+<main class="container py-3 quran-explore">
+    <nav th:replace="~{fragments/site :: crumbtrail}"></nav>
+
+    <header class="hub-hero">
+        <div class="hub-hero__identity">
+            <span class="hub-hero__eyebrow" th:text="#{quran.explore.eyebrow}">Explore by verse</span>
+            <h1 class="hub-hero__title" th:text="#{quran.explore.title}">The Qur'an in the narrations</h1>
+            <div class="hub-hero__stats">
+                <span class="hub-stat">
+                    <span class="hub-stat__value" th:text="${@localeDigits.of(#numbers.formatInteger(linkedVerses, 0, 'COMMA'))}">2,934</span>
+                    <span th:text="#{quran.explore.linkedVerses}">verses linked to narrations</span>
+                </span>
+            </div>
+        </div>
+        <div class="hub-hero__intro">
+            <p class="hub-hero__intro-text" th:text="#{quran.explore.intro}">Every verse a narration quotes, cites, explains or rules from.</p>
+        </div>
+    </header>
+
+    <div th:replace="~{fragments/site :: ornament}"></div>
+
+    <section class="hub-group">
+        <h2 class="hub-group__label" th:text="#{quran.explore.surahs}">Surahs</h2>
+        <div th:replace="~{fragments/site :: hubfilter('surahs', ${#lists.size(surahs)})}"></div>
+        <ul class="hub-chapters quran-surahs">
+            <li class="hub-chapter-row" th:each="s : ${surahs}" th:classappend="${s.narrations == 0} ? 'is-empty' : ''">
+                <a class="hub-chapter" th:href="${s.url}">
+                    <span class="hub-chapter__index" th:text="${s.numberLabel}">2</span>
+                    <span class="hub-chapter__title">
+                        <bdi th:text="${s.name}">Al-Baqara</bdi>
+                        <span class="quran-surahs__other" th:text="${s.other}">البقرة</span>
+                    </span>
+                    <span class="hub-chapter__count">
+                        <span th:text="${@localeDigits.of(s.narrations)}">400</span>
+                        <span class="hub-chapter__count-unit" th:text="#{common.hadith}">hadith</span>
+                    </span>
+                </a>
+            </li>
+        </ul>
+    </section>
+</main>
+
+<script src="/js/hub-filter.js" th:src="@{/js/hub-filter.js}" defer></script>
+<footer th:replace="~{fragments/site :: sitefooter}"></footer>
+<th:block th:replace="~{fragments/site :: analytics}"></th:block>
+</body>
+</html>
