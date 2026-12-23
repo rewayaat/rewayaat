@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Words that quote the Qur'an, and the verse they open (verse-links.js)
+
+   A quote is underlined in the gold the site keeps for the Qur'an: thin, below the
+   letters, so it marks the words without competing with them, and Arabic's descenders
+   and dots still read. An echo (words used without saying they are the Qur'an's) is
+   dotted: the narration does not claim it. Both darken when hovered and while their
+   verse is open.
+
+   The card that opens is the Qur'an panel's verse in small: navy ground, gold rule,
+   the Arabic large, the translation beneath on the English site.
+   ========================================================================== */
+
+.verse-ref {
+    cursor: pointer;
+    text-decoration-line: underline;
+    text-decoration-color: rgba(176, 138, 40, 0.75);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.32em;
+    text-decoration-skip-ink: auto;
+    border-radius: 2px;
+    -webkit-tap-highlight-color: rgba(200, 162, 61, 0.22);
+    transition: background-color 0.12s ease, text-decoration-color 0.12s ease;
+}
+
+.arabic-text .verse-ref,
+.hadith-arabic .verse-ref {
+    text-underline-offset: 0.5em;
+}
+
+.verse-ref--echo {
+    text-decoration-style: dotted;
+    text-decoration-thickness: 2px;
+    text-decoration-color: rgba(176, 138, 40, 0.65);
+}
+
+.verse-ref:hover,
+.verse-ref.is-active {
+    background-color: rgba(200, 162, 61, 0.14);
+    text-decoration-color: #9a7416;
+}
+
+.verse-ref:focus-visible {
+    outline: 2px solid var(--border-focus, #2563eb);
+    outline-offset: 2px;
+}
+
+/* ── The verse card ──────────────────────────────────────────────────────── */
+.verse-preview {
+    position: absolute;
+    z-index: 1090;
+    width: min(25rem, calc(100vw - 2rem));
+    max-height: min(32rem, 80vh);
+    overflow-y: auto;
+    background: linear-gradient(170deg, #1b3354 0%, #12233b 100%);
+    color: #f8efd6;
+    border: 1px solid rgba(200, 162, 61, 0.55);
+    border-radius: 10px;
+    box-shadow: 0 18px 40px -12px rgba(15, 36, 64, 0.55),
+                0 4px 12px -4px rgba(15, 36, 64, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px) scale(0.985);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
+}
+
+.verse-preview.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s;
+}
+
+.verse-preview .vp__shut {
+    position: absolute;
+    top: 0.3rem;
+    inset-inline-end: 0.45rem;
+    z-index: 1;
+    padding: 0.1rem 0.35rem;
+    font-size: 1.3rem;
+    line-height: 1;
+    color: #bccadf;
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.verse-preview .vp__shut:hover { color: #fffdf8; }
+.verse-preview .vp__shut:focus-visible,
+.verse-preview .vp__go:focus-visible {
+    outline: 2px solid #d9b35c;
+    outline-offset: 2px;
+}
+
+.verse-preview .vp__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.8rem 2.4rem 0.65rem 1rem;
+    border-bottom: 1px solid rgba(200, 162, 61, 0.45);
+}
+
+[dir="rtl"] .verse-preview .vp__head {
+    padding: 0.8rem 1rem 0.65rem 2.4rem;
+}
+
+.verse-preview .vp__eyebrow {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #d9b35c;
+}
+
+[dir="rtl"] .verse-preview .vp__eyebrow {
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.8rem;
+}
+
+.verse-preview .vp__ref {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #fffdf8;
+}
+
+.verse-preview .vp__rest {
+    padding: 0.75rem 1rem 0.95rem;
+}
+
+.verse-preview .vp__verse + .vp__verse {
+    margin-top: 0.65rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(200, 162, 61, 0.22);
+}
+
+.verse-preview .vp__verse--bare {
+    color: #bccadf;
+    font-size: 0.9rem;
+}
+
+.verse-preview .vp__arabic {
+    margin: 0;
+    font-family: var(--font-arabic, "Amiri", serif);
+    font-size: 1.45rem;
+    line-height: 2;
+    text-align: right;
+    color: #f8efd6;
+}
+
+.verse-preview .vp__ayah {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.7em;
+    height: 1.7em;
+    margin-inline-start: 0.3em;
+    border-radius: 50%;
+    border: 1.5px solid #c8a23d;
+    color: #e5c77a;
+    font-size: 0.55em;
+    line-height: 1;
+    vertical-align: 0.35em;
+}
+
+.verse-preview .vp__english {
+    margin: 0.35rem 0 0;
+    font-family: "Literata", Georgia, serif;
+    font-style: italic;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #e6dcc0;
+}
+
+.verse-preview .vp__why {
+    margin: 0.8rem 0 0;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(200, 162, 61, 0.3);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #e6dcc0;
+}
+
+.verse-preview .vp__why-label {
+    font-weight: 600;
+    color: #d9b35c;
+}
+
+.verse-preview .vp__note {
+    margin: 0.55rem 0 0;
+    font-size: 0.82rem;
+    color: #bccadf;
+}
+
+.verse-preview .vp__go {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #d9b35c;
+    text-decoration: none;
+}
+
+.verse-preview .vp__go:hover {
+    color: #f0d08a;
+    text-decoration: underline;
+}
+
+/* A phone: a sheet from the bottom edge, where a card anchored to a word in a line of
+   Arabic has nowhere to go. */
+.verse-preview.is-sheet {
+    position: fixed;
+    top: auto !important;
+    left: 0 !important;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 72vh;
+    border: 0;
+    border-top: 2px solid #c8a23d;
+    border-radius: 14px 14px 0 0;
+    transform: translateY(100%);
+}
+
+.verse-preview.is-sheet.is-open {
+    transform: none;
+}
+
+.verse-preview.is-sheet .vp__rest {
+    padding-bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .verse-preview,
+    .verse-preview.is-open,
+    .verse-ref {
+        transition: none;
+    }
+}

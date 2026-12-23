@@ -673,7 +673,8 @@
                 <article class="hadith-card"
                          v-bind:class="'hadith-card--' + activeNarrationSidecarTab(narration)"
                          v-bind:style="sidecarStyleVars"
-                         v-bind:id="narrationDomId(narration)">
+                         v-bind:id="narrationDomId(narration)"
+                         v-bind:data-hadith-id="narration._id || narration.id">
                     <div class="hadith-card__result-num">{{ collectionMode ? tr('js.hadith', 'Hadith') : tr('js.result', 'Result') }} {{ num(resultOrdinal(narration, index)) }}/{{ num(totalHits) }}</div>
                     <div class="card-body">
                         <div class="row g-4 hadith-card__layout">
@@ -1362,6 +1363,7 @@
 <script src="/js/vue-components.js" th:src="@{/js/vue-components.js}"></script>
 <script src="/js/rewayaat.js" th:src="@{/js/rewayaat.js}"></script>
 <script src="/js/narrator-preview.js" th:src="@{/js/narrator-preview.js}" defer></script>
+<script src="/js/verse-links.js" th:src="@{/js/verse-links.js}" defer></script>
 <script src="/js/narrator-drawer.js" th:src="@{/js/narrator-drawer.js}" defer></script>
 <!-- The chain panel on a search result is drawn by Vue from chain_people; this is
      what fills it with what the books say of each man, the same as on a hadith page. -->
