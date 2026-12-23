@@ -83,12 +83,10 @@ def idda_note(keys):
     lists = [IDDA[k] for k in keys if k in IDDA]
     if not lists:
         return None
-    en = " ".join(f"When the group narrates from {d['from_en']}, it is {', '.join(d['en'][:-1])} and {d['en'][-1]}."
-                  for d in lists)
-    ar = " ".join(f"وإذا روت العدة عن {d['from_ar']} فهم {d['ar']}." for d in lists)
-    return (f"<b>“A group of our companions”</b> (<i>ʿidda min aṣḥābinā</i>): al-Kulaynī said whom he meant. "
-            f"{en} ({KHULASA[0]})",
-            f"<b>«عدة من أصحابنا»</b>: بيّن الكليني من أراد بهم. {ar} ({KHULASA[1]})")
+    en = "; ".join(f"narrating from {d['from_en']}, they are {', '.join(d['en'][:-1])} and {d['en'][-1]}" for d in lists)
+    ar = "، ".join(f"عن {d['from_ar']} هم {d['ar']}" for d in lists)
+    return (f"<b>“A group of our companions”</b>: {en} (al-Kulaynī, reported in al-Ḥillī’s <i>Khulāṣat al-aqwāl</i>).",
+            f"<b>«عدة من أصحابنا»</b> {ar} (الكليني، نقله العلامة الحلي في خلاصة الأقوال).")
 
 
 INDIC = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
@@ -264,11 +262,43 @@ def build(a):
             v = voice(h["_source"]["book"], h["_id"], h["_source"]["arabic"], h["_source"].get("english"))
             if v:
                 counts["voice, English phrase quoted" if v[2] else "voice, no phrase to quote"] += 1
+                if not v[2]:
+                    continue            # held back: the translation may leave the comment out
                 en, ar = voice_note(*v)
                 out.write(json.dumps({"id": h["_id"], "rule": "voice", "en": wrap("voice", en),
                                       "ar": wrap("voice", ar)}, ensure_ascii=False) + "\n")
     for k, v in counts.most_common():
         print(f"{v:6} {k}")
+
+
+AID = re.compile(r'<p class="aid" data-aid="[a-z]+">.*?</p>', re.S)
+
+
+def load(a):
+    """Append the notes after each narration's editorial notes, replacing any earlier run's."""
+    aids = collections.defaultdict(list)
+    for line in open(f"{a.out}/aids.jsonl", encoding="utf-8"):
+        r = json.loads(line)
+        aids[r["id"]].append(r)
+    ids, done = list(aids), 0
+    for i in range(0, len(ids), 500):
+        part = ids[i:i + 500]
+        q = {"size": 500, "_source": ["notes", "notes_ar"], "query": {"ids": {"values": part}}}
+        r = urllib.request.Request(f"{a.es_host}/{a.index}/_search", data=json.dumps(q).encode(),
+                                   headers={"Content-Type": "application/json"})
+        lines = []
+        for h in json.load(urllib.request.urlopen(r, timeout=60))["hits"]["hits"]:
+            doc = {f: AID.sub("", h["_source"].get(f) or "") + "".join(x[k] for x in aids[h["_id"]])
+                   for f, k in (("notes", "en"), ("notes_ar", "ar"))}
+            lines += [json.dumps({"update": {"_id": h["_id"]}}), json.dumps({"doc": doc}, ensure_ascii=False)]
+        if a.apply and lines:
+            r = urllib.request.Request(f"{a.es_host}/{a.index}/_bulk", data=("\n".join(lines) + "\n").encode(),
+                                       headers={"Content-Type": "application/x-ndjson"})
+            answer = json.load(urllib.request.urlopen(r, timeout=120))
+            if answer["errors"]:
+                raise SystemExit([x for x in answer["items"] if x["update"].get("error")][:3])
+        done += len(lines) // 2
+    print(f"{done} of {len(ids)} narrations", "written" if a.apply else "found (dry run)")
 
 
 def main():
@@ -278,8 +308,13 @@ def main():
     b.add_argument("--out", required=True)
     b.add_argument("--es-host", default="http://localhost:9202")
     b.add_argument("--index", default="rewayaat_hadith_tahdhib_20261217")
+    w = sub.add_parser("load")
+    w.add_argument("--out", required=True)
+    w.add_argument("--es-host", default="http://localhost:9202")
+    w.add_argument("--index", required=True)
+    w.add_argument("--apply", action="store_true")
     a = ap.parse_args()
-    {"build": build}[a.cmd](a)
+    {"build": build, "load": load}[a.cmd](a)
 
 
 if __name__ == "__main__":
