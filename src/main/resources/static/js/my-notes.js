@@ -29,6 +29,8 @@
     var openWhenKnown = null;   // tab clicked before we knew whether there is a note
     var focusWanted = null;     // editor to focus once Vue has drawn its panel
     var sheet = null;
+    var closing = false;        // the Back we are about to see is our own
+    var leaving = false;
     var phone = window.matchMedia('(max-width: 768px), (pointer: coarse) and (max-height: 500px)');
 
     function t(key, fallback) {
@@ -69,6 +71,7 @@
 
     /** Somebody else has this browser now: take the notes down at once, then load the page as theirs. */
     function startOver() {
+        leaving = true;
         window.RWY_AUTH = { authenticated: false, email: '', known: false };
         onAuth();
         window.location.reload();
@@ -102,6 +105,14 @@
         try {
             if (localStorage.getItem(draftKey(id)) === drafted[id]) { localStorage.removeItem(draftKey(id)); }
         } catch (e) { /* blocked */ }
+    }
+
+    /** Whether something typed here was never saved, whichever tab it was typed in. */
+    function unsaved(id) {
+        try {
+            var draft = !editing[id] && JSON.parse(localStorage.getItem(draftKey(id)));
+            return !!draft && typeof draft.text === 'string' && draft.text !== written(id);
+        } catch (e) { return false; }
     }
 
     /** What the reader has on a narration may be highlights alone. */
@@ -178,7 +189,7 @@
             }
         });
         each('data-note-tab', id, function (tab, hadithId) {
-            var has = auth.authenticated && !!written(hadithId);
+            var has = auth.authenticated && (!!written(hadithId) || unsaved(hadithId));
             // An attribute, not a class: Vue rewrites this button's class list.
             tab.toggleAttribute('data-has-note', has);
             tab.setAttribute('aria-label', has ? t('note.has', 'My note (written)') : t('note.mine', 'My note'));
@@ -234,6 +245,9 @@
             document.body.appendChild(node);
             document.body.classList.add('has-note-sheet');
             sheet = { node: node, showHadith: false };
+            // It covers the page, so Back has to close it, not leave the narration.
+            window.history.scrollRestoration = 'manual';
+            window.history.pushState(Object.assign({}, window.history.state, { noteSheet: true }), '');
         }
         sheet.id = id;
         fitSheet();
@@ -243,7 +257,26 @@
         sheet.node.remove();
         sheet = null;
         document.body.classList.remove('has-note-sheet');
+        if (!leaving && window.history.state && window.history.state.noteSheet) {
+            closing = true;
+            window.history.back();
+        }
     }
+
+    // Before the page's own listeners (narrator-tabs.js), for which this is no change of view.
+    window.addEventListener('popstate', function (event) {
+        if (!closing && !sheet) { return; }
+        event.stopImmediatePropagation();
+        window.history.scrollRestoration = 'auto';
+        if (!closing) {
+            // What was typed stays as a draft, and the note says so.
+            var id = sheet.id;
+            delete editing[id];
+            render(id);
+            leaveTab(id);
+        }
+        closing = false;
+    }, true);
 
     /** The part of the screen the keyboard has left, which only visualViewport knows. */
     function fitSheet() {
@@ -292,6 +325,12 @@
         var row = head(mount);
         row.appendChild(icon('edit', t('note.edit', 'Edit'), function () { open(id); }));
         row.appendChild(icon('trash', t('note.delete', 'Delete'), function () { remove(id); }));
+        if (unsaved(id)) {
+            var waiting = make('div', 'my-note__waiting');
+            waiting.appendChild(make('span', '', t('note.unsaved', 'You have changes here that were not saved.')));
+            waiting.appendChild(button('edit', t('note.continue', 'Continue editing'), 'my-note__btn--primary', function () { open(id); }));
+            mount.appendChild(waiting);
+        }
         var body = make('div', 'my-note__body');
         setHtml(body, notes[id].html);
         // The text itself is the obvious thing to click. Not when following a link in it, or
@@ -351,6 +390,8 @@
         ['quote', 'Quote', function (s) { return prefix(s, function () { return '> '; }); }]
     ];
 
+    function hint() { return t('note.hint', 'Markdown supported · Select hadith text to highlight or quote it'); }
+
     function drawEditor(mount, id) {
         var edit = editing[id];
         var row = head(mount);
@@ -378,9 +419,18 @@
             // An empty box takes the page's direction; 'auto' would make its prompt LTR.
             input.dir = edit.text ? 'auto' : '';
             input.setAttribute('aria-label', t('note.mine', 'My note'));
-            input.placeholder = t('note.placeholder', 'Write your note…\nUse the buttons, or type Markdown: **bold**, - list, > quote');
+            input.placeholder = t('note.placeholder', 'Write your note…\nUse the buttons, or type Markdown: **bold**, - list, > quote\nThe symbols turn into formatting when you save.')
+                + (mount.classList.contains('my-note--sheet')
+                    ? '\n\n' + t('note.hintPhone', 'Only you can see this. To highlight, press and hold words of the hadith.') : '');
             input.addEventListener('input', function () {
                 edit.text = input.value;
+                if (edit.error && !asking) {
+                    edit.error = false;
+                    edit.status = '';
+                    var told = mount.querySelector('.my-note__status');
+                    told.className = 'my-note__status';
+                    told.textContent = hint();
+                }
                 input.dir = edit.text ? 'auto' : '';
                 reveal(mount);   // it grows as it is written in, and Save is below it
                 writeDraft(id);
@@ -400,7 +450,7 @@
 
         var foot = make('div', 'my-note__foot');
         var status = make('span', 'my-note__status' + (edit.error ? ' is-error' : '') + (edit.status ? ' is-told' : ''),
-            edit.status || t('note.hint', 'Markdown supported · Select hadith text to highlight or quote it'));
+            edit.status || hint());
         status.setAttribute('role', 'status');
         foot.appendChild(status);
         if (edit.signedOut) {
@@ -439,6 +489,16 @@
         });
     }
 
+    /** After the editor closes, to the note's Edit button, or to the tab when there is no note. */
+    function focusNote(id) {
+        var target = null;
+        each('data-my-note', id, function (mount) {
+            if (written(id) && mount.offsetParent) { target = target || mount.querySelector('.my-note__head .my-note__tool'); }
+        });
+        each('data-note-tab', id, function (tab) { target = target || tab; });
+        if (target) { target.focus({ preventScroll: true }); }
+    }
+
     function reveal(mount) {
         // 'nearest' does nothing when it is already in view, so the page is never yanked. Instant,
         // because the site scrolls smoothly and each key typed would cut the last scroll short.
@@ -456,11 +516,41 @@
 
     /* ── Toolbar: each takes {text, start, end} and returns the same ────── */
 
+    /** Puts the mark round the selection, or takes it off again. With nothing selected it opens the mark, then steps out of it. */
     function wrap(s, mark) {
-        var picked = s.text.slice(s.start, s.end);
+        var text = s.text;
+        var start = s.start;
+        var end = s.end;
+        var n = mark.length;
+        // One asterisk is italic, two bold, three both.
+        function has(run) { return n === 1 ? run % 2 === 1 : run >= 2; }
+        function runBefore(where, at) { var k = 0; while (at - k > 0 && where[at - k - 1] === mark[0]) { k++; } return k; }
+        function runAfter(where, at) { var k = 0; while (where[at + k] === mark[0]) { k++; } return k; }
+
+        // A mark beside a space is not read as one, and a double click often takes the space too.
+        while (start < end && /\s/.test(text[start])) { start++; }
+        while (end > start && /\s/.test(text[end - 1])) { end--; }
+        var picked = text.slice(start, end);
+        var around = has(runBefore(text, start)) && has(runAfter(text, end));
+        if (around) {
+            return { text: text.slice(0, start - n) + picked + text.slice(end + n), start: start - n, end: end - n };
+        }
+        if (picked.length > 2 * n && has(runAfter(picked, 0)) && has(runBefore(picked, picked.length))) {
+            return { text: text.slice(0, start) + picked.slice(n, -n) + text.slice(end), start: start, end: end - 2 * n };
+        }
+        if (!picked && has(runAfter(text, start))) {
+            var line = text.slice(text.lastIndexOf('\n', start - 1) + 1, start);
+            var opened = (line.match(new RegExp('\\' + mark[0] + '+', 'g')) || []).filter(function (run) { return has(run.length); }).length;
+            if (opened % 2) {
+                var words = text.slice(0, start).replace(/[ \t]+$/, '');
+                var gap = text.slice(words.length, start);
+                var at = start + n;
+                return { text: words + mark + gap + text.slice(at), start: at, end: at };
+            }
+        }
         return {
-            text: s.text.slice(0, s.start) + mark + picked + mark + s.text.slice(s.end),
-            start: s.start + mark.length, end: s.end + mark.length
+            text: text.slice(0, start) + mark + picked + mark + text.slice(end),
+            start: start + n, end: end + n
         };
     }
 
@@ -510,7 +600,9 @@
         event.preventDefault();
         apply(input, function (s) {
             if (!line[4].trim()) {
-                return { text: s.text.slice(0, from) + s.text.slice(at), start: from, end: from };
+                // A blank line, or Markdown takes what comes next as more of the quote or list.
+                var gap = from ? '\n' : '';
+                return { text: s.text.slice(0, from) + gap + s.text.slice(at), start: from + gap.length, end: from + gap.length };
             }
             var next = '\n' + line[1] + (line[3] ? (Number(line[3]) + 1) + '.' : line[2]) + ' ';
             return { text: s.text.slice(0, at) + next + s.text.slice(at), start: at + next.length, end: at + next.length };
@@ -571,10 +663,11 @@
     function save(id) {
         var edit = editing[id];
         if (!edit || edit.busy) { return; }
-        if (!edit.text.trim()) { say(id, t('api.note.empty', 'Write something before saving.'), true); return; }
+        if (!edit.text.trim()) { say(id, t('api.note.empty', 'Write something before saving.'), true); focusEditor(id); return; }
         if (edit.text.length > MAX) {
             say(id, t('note.tooLong', 'This note is too long. The limit is {0} characters.')
                 .replace('{0}', MAX.toLocaleString(window.I18N_LOCALE || 'en')), true);
+            focusEditor(id);
             return;
         }
         var sent = edit.text;
@@ -592,6 +685,7 @@
                     clearDraft(id);
                     render(id);
                     each('data-my-note', id, reveal);
+                    focusNote(id);
                 } else {
                     // Typed on while it was saving: keep going from the saved version.
                     edit.version = resp.data.note.version;
@@ -613,6 +707,7 @@
             }
             if (resp.status === 409) { edit.conflict = resp.data.current || null; }
             say(id, resp.data.message || t('note.saveFailed', 'Could not save. Your text is kept in this browser.'), true);
+            focusEditor(id);
         });
     }
 
@@ -635,6 +730,7 @@
         clearDraft(id);
         render(id);
         leaveTab(id);
+        focusNote(id);
     }
 
     function remove(id) {
@@ -661,6 +757,7 @@
             clearDraft(id);
             render(id);
             leaveTab(id);
+            focusNote(id);
         });
     }
 
@@ -977,7 +1074,7 @@
         each('data-note-tab', null, function (tab, id) {
             if (!id) { return; }
             if (id in notes) {
-                if (!!written(id) !== tab.hasAttribute('data-has-note')) { render(id); }
+                if ((!!written(id) || unsaved(id)) !== tab.hasAttribute('data-has-note')) { render(id); }
             } else if (!pending[id]) {
                 pending[id] = true;
                 wanted.push(id);
@@ -1030,7 +1127,9 @@
         var id = tab.getAttribute('data-note-tab');
         if (!(id in notes)) { openWhenKnown = id; return; }
         if (written(id) && !editing[id]) {
-            setTimeout(function () { each('data-my-note', id, reveal); }, 0);
+            // detail is 0 for the keyboard, which would otherwise be left behind on the tab.
+            var byKey = event.detail === 0;
+            setTimeout(function () { each('data-my-note', id, reveal); if (byKey) { focusNote(id); } }, 0);
             return;
         }
         // A phone only raises its keyboard for a focus made during the tap itself. In the
