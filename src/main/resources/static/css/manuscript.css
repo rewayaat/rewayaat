@@ -19523,13 +19523,34 @@ html[lang="ar"] .my-note__label { font-size: 1rem; }
     }
     .note-pop__btn { min-height: 44px; padding-inline: 0.9rem; font-size: 0.92rem; }
 }
-/* Opens it: one more button in the card's row, like the rest until something is written. */
+/* The row of actions on a card: filled, each in a colour of its own. */
+.hadith-card__actions .icon-action {
+    --from: #2f5282; --to: #1a3560;
+    background: linear-gradient(180deg, var(--from) 0%, var(--to) 100%);
+    border-color: var(--to);
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(10, 25, 50, 0.2);
+}
+.hadith-card__actions .icon-action--copy { --from: #61728a; --to: #435268; }
+.hadith-card__actions .icon-action--save { --from: #1d8560; --to: #116146; }
+.hadith-card__actions .icon-action--edit { --from: #a86c15; --to: #7f4f0b; }
+.hadith-card__actions .icon-action--remove { --from: #9a4a2c; --to: #74331b; }
+.hadith-card__actions .icon-action--report { --from: #cf3d43; --to: #a3242a; }
+.hadith-card__actions .icon-action--share { --from: #2f78c4; --to: #1c5596; }
+.hadith-card__actions .icon-action--note { --from: #7560c4; --to: #523fa0; }
+.hadith-card__actions .icon-action:is(:hover, .show, [aria-expanded="true"]) {
+    background: linear-gradient(180deg, var(--from) 0%, var(--to) 100%);
+    border-color: var(--to);
+    color: #fff;
+    filter: brightness(1.15);
+}
+.hadith-card__actions .icon-action:focus-visible { outline: 2px solid var(--to); outline-offset: 2px; }
+/* Opens it: one more button in the card's row, ticked once something is written. */
 .note-toggle { position: relative; }
 /* A finger's worth, without the size. */
 .note-toggle::after { content: ""; position: absolute; inset: -5px -3px; }
-.note-toggle[aria-expanded="true"] { border-color: var(--note); color: var(--note); }
-.note-toggle[data-has-note], .note-toggle[data-has-note]:hover { background: var(--note-bar); border-color: #392b6d; color: #fff; }
-.note-toggle:focus-visible { outline: 2px solid var(--note); outline-offset: 2px; }
+.note-toggle[data-has-note]::before { content: "\2713"; position: absolute; top: -6px; inset-inline-end: -6px; z-index: 1; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #523fa0; color: #47358c; font: 700 10px/16px var(--font-ui); text-align: center; pointer-events: none; }
+.notes-are-new .note-toggle[data-has-note]::before { display: none; }
 .note-toggle__new { position: absolute; top: -7px; inset-inline-end: -9px; z-index: 1; display: none; padding: 0 4px; border-radius: 5px; background: var(--note); box-shadow: 0 0 0 1.5px #fff; color: #fff; font-family: var(--font-ui); font-size: 9px; font-weight: 700; line-height: 13px; letter-spacing: 0.02em; text-transform: uppercase; pointer-events: none; }
 html[lang="ar"] .note-toggle__new { font-size: 10px; line-height: 15px; letter-spacing: 0; }
 .notes-are-new .note-toggle__new { display: block; }
