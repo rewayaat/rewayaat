@@ -396,3 +396,12 @@ python3 scripts/quranic-insights/build_insights_index.py --root tmp/qlight-v2-ta
   - a nested span moves to the next free occurrence of its text, or is dropped;
   - two spans with the same range are merged.
 - **Agents' notes:** in `tmp/qlight-v2/spans/agent_notes.json`. They list printed verse numbers in the English that point at the wrong verse, English that belongs to a different narration, and reviewed links on the neighbouring verse. These are the data for a fix list.
+
+**Checked against prod's text before loading (2026-12-23).** The page finds each phrase by its
+words, so what matters is that the words are still in prod's text, which kept changing after the
+pass read it (the corpus repairs on master, the Tahdhīb English cleanup). All 30,460 shown phrases
+in 5,487 narrations were looked up in `rewayaat_hadith` on prod: 30,451 found as they are, 9 found
+once spaces are ignored (the page does the same), 2 missing. Those two (al-Kāfī 2:654 and 3:1199)
+had been read with a broken character, «رَق��يبٌ», that the repair has since mended; their text and
+offsets were set to prod's in `insights_v3.jsonl` (the file before is kept as
+`insights_v3.before-fffd.jsonl`). After that, none missing. Rerun the check before any later load.
