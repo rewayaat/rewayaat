@@ -19444,17 +19444,17 @@ body:not(.is-authed) .hadith-sidecar__rail-btn[data-note-tab] { display: none; }
 .hadith-card--note .hadith-content .my-note:not(:empty) { display: block; }
 .hadith-content .my-note__body { cursor: text; }
 /* Grows with the text where the browser can; the drag handle does it elsewhere. */
-.hadith-content .my-note__input { min-height: 7rem; max-height: 36vh; field-sizing: content; }
+.hadith-content :is(.my-note__input, .my-note__preview) { min-height: 7rem; max-height: 36vh; overflow-y: auto; field-sizing: content; }
 @media (min-width: 769px) {
     /* While writing, a long narration scrolls in its own space, so that it and the note
        share one screen. Only then: a scroll region traps the wheel of somebody reading. */
-    .hadith-card--note .hadith-content:has(.my-note__input) .hadith-reading-scroll {
+    .hadith-card--note .hadith-content:has(.my-note__input, .my-note__preview) .hadith-reading-scroll {
         max-height: min(42vh, 26rem);
         overflow-y: auto;
         -webkit-mask-image: none;
         mask-image: none;
     }
-    .hadith-card--note .hadith-content:has(.my-note__input) .hadith-reading-scroll + .text-toggle { display: none; }
+    .hadith-card--note .hadith-content:has(.my-note__input, .my-note__preview) .hadith-reading-scroll + .text-toggle { display: none; }
 }
 .hadith-sidecar__rail-btn[data-has-note]::after {
     content: "";

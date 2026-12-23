@@ -448,6 +448,7 @@
             if (!resp.ok) { say(id, resp.data.message || t('sidecar.loadFailed', 'Could not load this panel.'), true); return; }
             edit.preview = resp.data.html;
             render(id);
+            each('data-my-note', id, reveal);
         });
     }
 
