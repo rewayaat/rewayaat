@@ -35,7 +35,7 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import snippets as S  # noqa: E402
 
-KIND_ORDER = {"quoted": 0, "explains": 1, "ruling": 2, "theme": 3}
+KIND_ORDER = {"quoted": 0, "explains": 1, "ruling": 2, "theme": 3, "mention": 4}
 # A medium-confidence echo, story or paraphrase is kept in the data but not shown: two
 # careful readers agreed on fewer than half of them in the 2026-11-27 blind read.
 HIDDEN_WHEN_MEDIUM = {"echo", "story", "paraphrase"}
@@ -158,6 +158,33 @@ def expand_target(target):
     return [f"{m[1]}:{i}" for i in range(a, min(b, a + 9) + 1)]
 
 
+MENTION_WORDING = {
+    "quote": ("The narration quotes this verse", "تقتبس الرواية هذه الآية"),
+    "partial_quote": ("The narration quotes this verse", "تقتبس الرواية هذه الآية"),
+    "number": ("The narration cites this verse", "تذكر الرواية هذه الآية"),
+    "named_verse": ("The narration cites this verse", "تذكر الرواية هذه الآية"),
+}
+ECHO_WORDING = ("The narration echoes this verse's words", "تردّد الرواية ألفاظ هذه الآية")
+
+
+def mention_reason(vk, spans):
+    """A reason for a link that only a phrase in the text makes: what the phrase does, and the
+    phrase itself, in the reader's language where the narration has one."""
+    mine = [x for x in spans if x["shown"] and vk in expand_target(x["target"])]
+    kinds = [x.get("kind") for x in mine]
+    en, ar = next((MENTION_WORDING[k] for k in kinds if k in MENTION_WORDING), ECHO_WORDING)
+
+    def quoted(field, opening, closing):
+        x = next((x for x in mine if x["field"] == field), None)
+        if not x:
+            return ""
+        t = re.sub(r"\s+", " ", x["text"]).strip()
+        t = t if len(t) <= 90 else t[:90].rsplit(" ", 1)[0] + " …"
+        return f": {opening}{t}{closing}"
+    return {"reason_en": en + (quoted("english", "“", "”") or quoted("arabic", "«", "»")) + ".",
+            "reason_ar": ar + (quoted("arabic", "«", "»") or quoted("english", "“", "”")) + "."}
+
+
 def verse_card(v):
     return {"verse_key": v["_id"], "surah_number": v.get("surah_number"), "ayah_number": v.get("ayah_number"),
             "surah_name_english": v.get("surah_name_english") or "", "surah_name_arabic": v.get("surah_name_arabic") or "",
@@ -205,11 +232,14 @@ def main():
     ap.add_argument("--spans", action="append", default=[],
                     help="span-pass output folder; repeat for several, a later one wins per narration")
     ap.add_argument("--out", default="insights_v2", help="output name under --root")
+    ap.add_argument("--tafsir", help="tafsir records by verse (passage_sources.py); default <root>/sources/tafsir.jsonl")
+    ap.add_argument("--mentions", action="store_true",
+                    help="give every verse a shown phrase points at a place in the Tafsir tab, as kind 'mention'")
     args = ap.parse_args()
     root = args.root
 
     verses = {v["_id"]: v for v in jsonl(f"{root}/sources/quran.jsonl")}
-    tafsir = tafsir_by_verse(f"{root}/sources/tafsir.jsonl")
+    tafsir = tafsir_by_verse(args.tafsir or f"{root}/sources/tafsir.jsonl")
     hadith = {d["_id"]: d for d in jsonl(f"{root}/sources/hadith.jsonl")}
     live = {}
     for d in jsonl(f"{root}/sources/light.jsonl"):
@@ -280,6 +310,20 @@ def main():
                         "text": (h.get(x["field"]) or "")[pos[0]:pos[1]], "also": x.get("also") or []})
                     stats["spans_shown" if shown else "spans_hidden"] += 1
             shown_spans = resolve_overlaps(shown_spans, h, stats)
+            if args.mentions:
+                # A verse the narration visibly quotes, cites or echoes, which no reviewed link
+                # covers, still belongs in the Tafsir tab: underlined, filterable, and then
+                # absent from the tab was a contradiction (266 narrations showed Tafsir 0).
+                have = {ln["verse_key"] for ln in kept}
+                for x in shown_spans:
+                    if not x["shown"] or x.get("surah"):
+                        continue
+                    for k in expand_target(x["target"]):
+                        if k in verses and k not in have:
+                            kept.append(dict(mention_reason(k, shown_spans), verse_key=k, keep=True,
+                                             kind="mention", added=True))
+                            have.add(k)
+                            stats["links_added_as_mentions"] += 1
             if not kept and not any(x["shown"] for x in shown_spans):
                 stats["no_links"] += 1
                 continue

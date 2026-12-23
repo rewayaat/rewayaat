@@ -122,8 +122,11 @@ def clean(slug, text, highlighted=None):
 
 def anchored(doc, verse_key, verse_arabic):
     """A passage split out of a multi-verse section must show it is about this verse."""
+    cut = doc.get("cut")
+    if cut in ("single", "verse_start", "quoted", "reference"):
+        return True                     # passage_sources.py found the verse's own part
     m = SPLIT_TITLE.search(doc.get("section_title") or "")
-    if not m:
+    if not m and cut != "opening":
         return True
     text = doc.get("commentary_text") or ""
     ayah = verse_key.split(":")[1]
@@ -133,6 +136,19 @@ def anchored(doc, verse_key, verse_arabic):
     tw = [t[0] for t in tokens(text)]
     grams = {tuple(vw[i:i + 3]) for i in range(len(vw) - 2)}
     return any(tuple(tw[i:i + 3]) in grams for i in range(len(tw) - 2))
+
+
+def carry_highlight(body, spans):
+    """The passage this link highlighted before, found again in a newly cut text: the same
+    words, spacing aside, wrapped in <em> where they now stand. None when none is found."""
+    for span in spans:
+        words = re.findall(r"\S+", span)
+        if len(words) < 3:
+            continue
+        m = re.search(r"\s+".join(map(re.escape, words)), body)
+        if m:
+            return body[:m.start()] + "<em>" + m.group(0) + "</em>" + body[m.end():]
+    return None
 
 
 def norm_key(text):
@@ -145,11 +161,13 @@ def choose(verse_key, verse_arabic, docs, live_snippets=None):
     docs: tafsir docs covering the verse. live_snippets: what the live index shows for this
     link now, with any <em> highlight chosen for this hadith; their highlight is reused
     when the same passage is chosen again."""
-    live_hl = {}
+    live_hl, live_spans = {}, {}
     for s in live_snippets or []:
         h = s.get("commentary_text_highlighted")
         if h and "<em>" in h:
             live_hl[norm_key(s.get("commentary_text"))] = h
+            for m in re.finditer(r"<em>(.+?)</em>", h, re.S):
+                live_spans.setdefault(s.get("tafsir_slug"), []).append(m.group(1))
 
     scored = []
     for d in docs:
@@ -158,6 +176,8 @@ def choose(verse_key, verse_arabic, docs, live_snippets=None):
             continue
         raw = d.get("commentary_text") or ""
         body, hl = clean(slug, raw, live_hl.get(norm_key(raw)))
+        if not hl:
+            hl = carry_highlight(body, live_spans.get(slug, []))
         if len(body) < MIN_CLEAN_CHARS:
             continue
         is_anchored = anchored(d, verse_key, verse_arabic)

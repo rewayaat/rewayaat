@@ -417,3 +417,33 @@ empty. On prod they were written in place on `rewayaat_hadith_20261222` (10,301 
 snapshot `before-verse-links-20261223`). `--clear-only` takes them away again.
 
 Why each narration is linked (the verse page's reasons) is read from `rewayaat_verse_links`.
+
+## Tafsir extracts from whole passages (v4, 2026-12-23)
+
+`rewayaat_tafsir` turned out to be damaged (lost first pieces, split pieces filed under a
+neighbouring verse, al-Qummī under wrong surahs, Kanz under a section's first verse). 24% of
+the live extracts came from those pieces. v4 cuts every extract from the whole-passage file
+built by `scripts/ingest/build_tafsir_passages.py` (PR #194) instead:
+
+```
+python3 scripts/quranic-insights/passage_sources.py --passages <passages.jsonl> \
+    --quran tmp/qlight-v2-tahdhib/sources/quran.jsonl --out tmp/qlight-v4/tafsir_passages.jsonl
+python3 scripts/quranic-insights/build_insights_index.py --root tmp/qlight-v2-tahdhib --generated-at <date> \
+    --spans tmp/qlight-v2/spans/outputs --spans tmp/qlight-v2-tahdhib/spans/outputs \
+    --tafsir tmp/qlight-v4/tafsir_passages.jsonl --mentions --out insights_v4
+```
+
+- `passage_sources.py` gives each verse of a passage its own part: the whole passage for one
+  verse; else from where the passage (past the verses quoted together at its top) quotes the
+  verse's words or its numbered translation, or names it, to where another verse starts. Kanz
+  starts at its word-by-word gloss, not the ﴿﴾ line. 1,996 of 14,574 cuts find no such place
+  and keep the opening (mostly Pooya, which discusses its verses together); `snippets.anchored()`
+  still asks those to name or quote the verse.
+- `--mentions` puts every verse a shown phrase points at into the Tafsir tab as kind `mention`,
+  with a reason quoting the phrase. Before, 1,612 such links were underlined and filterable but
+  missing from the tab (266 narrations showed Tafsir 0).
+- A live highlight is kept where its words recur in the new cut (5,026 extracts).
+- Result: 10,301 docs, 15,612 links, 34,443 extracts; links without English tafsir 1,221 → 725.
+  Every field outside the candidates matched v3, apart from `span_verses` in the 716 narrations
+  whose mention verses moved into the candidates. Re-apply the two U+FFFD quote fixes (Kāfī 2:654,
+  3:1199) after any rebuild.
