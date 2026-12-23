@@ -1,5 +1,6 @@
 package com.rewayaat.mcp;
 
+import com.rewayaat.core.KulayniGroups;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -66,7 +67,7 @@ public final class ChainView {
     /** One step of a chain before it is given names. */
     record Step(int index, String person, String slug, String kind, String outcome,
                 String arabic, String english, String refersTo, String refNumber,
-                String quotedFrom, int alsoAnswering) {
+                String quotedFrom, int alsoAnswering, Object members, boolean either) {
 
         /** The five things a step can be, decided only from what the resolver stored. */
         String status() {
@@ -170,6 +171,13 @@ public final class ChainView {
                 unanswered.merge(status, 1, Integer::sum);
                 legend.add(status);
             }
+            if (step.members() instanceof List<?> men) {
+                row.put("members", men.stream().map(man -> member((Map<?, ?>) man, baseUrl)).toList());
+                row.put("members_from", MEMBERS_FROM);
+            } else if (step.either()) {
+                row.put("members_note", "Al-Kulayni said who this group is, but his list depends on "
+                        + "which Ahmad b. Muhammad comes next, and that is undecided here.");
+            }
             if (!step.refersTo().isEmpty()) {
                 Map<String, Object> refers = new LinkedHashMap<>();
                 refers.put("id", step.refersTo());
@@ -199,6 +207,20 @@ public final class ChainView {
                     + "linked name - a name the translator dropped, or one the books leave "
                     + "unanswered. The English words are aligned to the Arabic, not resolved "
                     + "separately.");
+        }
+        return out;
+    }
+
+    private static final String MEMBERS_FROM = "Al-Kulayni's own list for this source, reported by "
+            + "al-Allama al-Hilli in Khulasat al-aqwal.";
+
+    private static Map<String, Object> member(Map<?, ?> man, String baseUrl) {
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("name", man.get("name"));
+        String href = NarrationView.str(man.get("href"));
+        if (!href.isEmpty()) {
+            out.put("id", href.split("/")[2]);
+            out.put("url", baseUrl + href);
         }
         return out;
     }
@@ -341,7 +363,8 @@ public final class ChainView {
 
     /** Parses {@code chain_people} into steps, in printed order, with English aligned to them. */
     static List<Step> steps(Map<String, Object> source) {
-        List<Map<?, ?>> people = rows(source.get("chain_people"));
+        List<Map<?, ?>> people = rows(KulayniGroups.name(source.get("chain_people"),
+                NarrationView.str(source.get("book")), String.valueOf(source.get("arabic")), ""));
         if (people.isEmpty()) {
             return List.of();
         }
@@ -374,7 +397,8 @@ public final class ChainView {
                     NarrationView.str(row.get("k")), NarrationView.str(row.get("o")),
                     words, englishWords, NarrationView.str(row.get("r")),
                     NarrationView.str(row.get("rn")), NarrationView.str(row.get("qf")),
-                    count(row.get("a"))));
+                    count(row.get("a")), row.get(KulayniGroups.MEMBERS),
+                    row.get(KulayniGroups.EITHER) != null));
         }
         return steps;
     }
