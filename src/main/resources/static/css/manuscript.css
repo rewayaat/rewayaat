@@ -19394,6 +19394,13 @@ html[lang="ar"] .my-note__label { font-size: 1rem; }
 .my-note__ar { font-size: 1.32em; line-height: 1; }
 :dir(rtl) > .my-note__ar { font-size: 1em; line-height: inherit; }
 .my-note__body > :last-child, .my-note__preview > :last-child { margin-bottom: 0; }
+/* About twelve lines, then a button. */
+.my-note__body:not(.is-whole) { max-height: 20rem; overflow: hidden; }
+.my-note__body.is-long:not(.is-whole) { -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 100%); mask-image: linear-gradient(180deg, #000 76%, transparent 100%); }
+.my-note__more { display: none; width: 100%; min-height: 40px; border: 0; border-top: 1px solid var(--note-line); background: var(--note-soft); color: var(--note); font-family: var(--font-ui); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+.my-note__body.is-long + .my-note__more { display: block; }
+.my-note__more:hover { background: #ece9f7; }
+.my-note__more:focus-visible { outline: 2px solid var(--note); outline-offset: -3px; }
 .my-note :is(h1, h2, h3, h4, h5, h6) { font-size: 1.12em; font-weight: 700; margin: 0.6rem 0 0.3rem; color: var(--text); }
 .my-note blockquote {
     margin: 0 0 0.75rem;

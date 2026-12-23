@@ -20,6 +20,7 @@
     var notes = {};      // hadith id -> note, or null once we know there is none
     var editing = {};    // hadith id -> {text, base, version, preview, status, error, conflict, signedOut, busy}
     var pending = {};
+    var expanded = {};   // hadith id -> a long note is shown whole
     var failed = false;
     var scanTimer = null;
     var openWhenKnown = null;   // tab clicked before we knew whether there is a note
@@ -260,7 +261,32 @@
             open(id);
         });
         mount.appendChild(body);
+        drawMore(mount, body, id);
         drawUnplaced(mount, id);
+    }
+
+    /** A long note is cut short, as a long narration is, with a button to see the rest. */
+    function drawMore(mount, body, id) {
+        var more = make('button', 'my-note__more');
+        more.type = 'button';
+        function show() {
+            body.classList.toggle('is-whole', !!expanded[id]);
+            more.textContent = expanded[id] ? t('js.showLess', 'Show less') : t('js.showMore', 'Show more');
+            more.setAttribute('aria-expanded', expanded[id] ? 'true' : 'false');
+        }
+        more.addEventListener('click', function () {
+            expanded[id] = !expanded[id];
+            show();
+            if (!expanded[id]) { reveal(mount); }
+        });
+        show();
+        mount.appendChild(more);
+        // Its height is only known once the tab is open, and changes with the width.
+        new ResizeObserver(function () {
+            if (!expanded[id] && body.clientHeight) {
+                body.classList.toggle('is-long', body.scrollHeight > body.clientHeight + 2);
+            }
+        }).observe(body);
     }
 
     function icon(name, label, onClick) {
@@ -311,7 +337,7 @@
             // An empty box takes the page's direction; 'auto' would make its prompt LTR.
             input.dir = edit.text ? 'auto' : '';
             input.setAttribute('aria-label', t('note.mine', 'My note'));
-            input.placeholder = t('note.placeholder', 'Write your note…');
+            input.placeholder = t('note.placeholder', 'Write your note…\nUse the buttons, or type Markdown: **bold**, - list, > quote');
             input.addEventListener('input', function () {
                 edit.text = input.value;
                 input.dir = edit.text ? 'auto' : '';
@@ -333,7 +359,7 @@
 
         var foot = make('div', 'my-note__foot');
         var status = make('span', 'my-note__status' + (edit.error ? ' is-error' : '') + (edit.status ? ' is-told' : ''),
-            edit.status || t('note.hint', 'Tip: select words of the hadith to highlight or quote them.'));
+            edit.status || t('note.hint', 'Markdown supported · Select hadith text to highlight or quote it'));
         status.setAttribute('role', 'status');
         foot.appendChild(status);
         if (edit.signedOut) {
@@ -373,8 +399,9 @@
     }
 
     function reveal(mount) {
-        // 'nearest' does nothing when it is already in view, so the page is never yanked.
-        if (mount.offsetParent) { mount.scrollIntoView({ block: 'nearest' }); }
+        // 'nearest' does nothing when it is already in view, so the page is never yanked. Instant,
+        // because the site scrolls smoothly and each key typed would cut the last scroll short.
+        if (mount.offsetParent) { mount.scrollIntoView({ block: 'nearest', behavior: 'instant' }); }
     }
 
     /** With nothing written there is nothing to show under the tab, so go back to Details. */
@@ -905,6 +932,7 @@
             notes = {};
             editing = {};
             pending = {};
+            expanded = {};
             failed = false;
             auth = next;
             hidePop();
