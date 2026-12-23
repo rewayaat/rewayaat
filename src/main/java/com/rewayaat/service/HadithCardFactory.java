@@ -5,6 +5,7 @@ import com.rewayaat.core.CorpusKinds;
 import com.rewayaat.core.ChainLinks;
 import com.rewayaat.core.HadithDisplaySegmenter;
 import com.rewayaat.core.ImamInBody;
+import com.rewayaat.core.KulayniGroups;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.MessageSource;
@@ -106,7 +107,8 @@ public class HadithCardFactory {
         row.put("tagSlugs", tagSlugs(source));
         row.put("similarCount", source.get("llm_similar") instanceof List<?> l ? l.size() : 0);
         row.put("shareUrl", baseUrl + "/hadith/" + id);
-        addChain(row, source.get("chain_people"), str(row.get("arabic")), locale);
+        addChain(row, KulayniGroups.name(source.get("chain_people"), str(source.get("book")),
+                str(source.get("arabic")), locale.prefix()), str(row.get("arabic")), locale);
         // The generated share card, in the two themes the share menu offers. Dark is the
         // default and is what og:image points at; light exists for the newsletter, whose
         // templates are white.
@@ -142,6 +144,7 @@ public class HadithCardFactory {
         int identified = 0;
         int notFound = 0;
         int groups = 0;
+        int namedGroups = 0;
         int several = 0;
         int imams = 0;
         int named = 0;
@@ -190,7 +193,10 @@ public class HadithCardFactory {
                     links.add(back);
                     continue;
                 }
-                if ("collective".equals(declared)) {
+                if (raw.get(KulayniGroups.MEMBERS) != null || raw.get(KulayniGroups.EITHER) != null) {
+                    kind = "group";
+                    namedGroups++;
+                } else if ("collective".equals(declared)) {
                     kind = "collective";
                     groups++;
                 } else if ("imam".equals(declared) && !person.isBlank()) {
@@ -218,7 +224,7 @@ public class HadithCardFactory {
                 }
                 // An undecided step is open like an unidentified one: the joint is not known.
                 boolean open = "collective".equals(kind) || "unknown".equals(kind)
-                        || "several".equals(kind);
+                        || "several".equals(kind) || raw.get(KulayniGroups.EITHER) != null;
                 Map<String, Object> link = new LinkedHashMap<>();
                 link.put("words", words);
                 link.put("kind", kind);
@@ -228,6 +234,11 @@ public class HadithCardFactory {
                     link.put("href", locale.prefix() + "/narrator/" + person
                             + (slug.isBlank() ? "" : "/" + slug));
                 }
+                if (raw.get(KulayniGroups.MEMBERS) != null) {
+                    link.put("members", raw.get(KulayniGroups.MEMBERS));
+                }
+                boolean either = raw.get(KulayniGroups.EITHER) != null;
+                link.put("either", either);
                 if ("several".equals(kind)) {
                     link.put("candidates", candidates);
                     String refused = str(raw.get("rf"));
@@ -263,6 +274,7 @@ public class HadithCardFactory {
         row.put("chainIdentified", identified);
         row.put("chainNotFound", notFound);
         row.put("chainGroups", groups);
+        row.put("chainNamedGroups", namedGroups);
         row.put("chainSeveral", several);
         row.put("chainImams", imams);
         row.put("chainIds", links.stream().map(l -> str(l.get("person")))

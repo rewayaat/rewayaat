@@ -150,7 +150,7 @@ class ChainViewTest {
         @SuppressWarnings("unchecked")
         Map<String, String> legend = (Map<String, String>) isnad.get("legend");
         assertTrue(legend.get("ambiguous").contains("rather than guessed"));
-        assertTrue(legend.get("group").contains("Nobody can be named"));
+        assertTrue(legend.get("group").contains("al-Kulayni said who he meant"));
     }
 
     @Test

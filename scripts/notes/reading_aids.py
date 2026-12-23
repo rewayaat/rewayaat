@@ -79,14 +79,53 @@ def idda_from(arabic):
     return list(dict.fromkeys(found)) or None
 
 
-def idda_note(keys):
+# Each man's page. «محمد بن الحسن» (from Sahl) has none: scholars differ on who he is, and the
+# site's own chains leave him undecided. Same list as KulayniGroups.java.
+PAGES = {
+    "Muḥammad b. Yaḥyā": ("محمد بن يحيى", "n034836/muhammad-ibn-yahya-al-attar"),
+    "ʿAlī b. Mūsā al-Kumandānī": ("علي بن موسى الكمنداني", "n002882/ali-ibn-musa-al-kamandani"),
+    "Dāwūd b. Kūra": ("داود بن كورة", "n000442/dawud-ibn-kawra"),
+    "Aḥmad b. Idrīs": ("أحمد بن إدريس", "n000250/ahmad-ibn-idris-ibn-ahmad"),
+    "ʿAlī b. Ibrāhīm b. Hāshim": ("علي بن إبراهيم بن هاشم", "n000706/ali-ibn-ibrahim-ibn-hashim"),
+    "ʿAlī b. Ibrāhīm": ("علي بن إبراهيم", "n000706/ali-ibn-ibrahim-ibn-hashim"),
+    "ʿAlī b. Muḥammad b. ʿAbd Allāh b. Udhayna": ("علي بن محمد بن عبد الله ابن أذينة", "n000709/ali-ibn-abi-al-qasim-abd-allah"),
+    "Aḥmad b. ʿAbd Allāh b. Umayya": ("أحمد بن عبد الله بن أمية", "n017847/ahmad-ibn-abd-allah-ibn-ahmad"),
+    "ʿAlī b. al-Ḥasan": ("علي بن الحسن", "n057432/ali-ibn-al-husayn-al-sadabadi"),
+    "ʿAlī b. Muḥammad b. ʿAllān": ("علي بن محمد بن علان", "n000708/ali-ibn-muhammad-ibn-ibrahim"),
+    "Muḥammad b. Abī ʿAbd Allāh": ("محمد بن أبي عبد الله", "n034480/muhammad-ibn-jafar-ibn-muhammad-ibn-awn"),
+    "Muḥammad b. al-Ḥasan": ("محمد بن الحسن", None),
+    "Muḥammad b. ʿAqīl al-Kulaynī": ("محمد بن عقيل الكليني", "n003129/muhammad-b-aqil-al-kulayni"),
+    "Aḥmad b. Muḥammad b. ʿĪsā": ("أحمد بن محمد بن عيسى", "n000220/ahmad-ibn-muhammad-ibn-isa-al-ashari"),
+    "Aḥmad b. Muḥammad b. Khālid al-Barqī": ("أحمد بن محمد بن خالد البرقي", "n000205/ahmad-ibn-muhammad-ibn-khalid-al-barqi"),
+    "Sahl b. Ziyād": ("سهل بن زياد", "n000515/sahl-ibn-ziyad"),
+    "al-Kulaynī": ("الكليني", "n001052/muhammad-ibn-yaqub-ibn-ishaq"),
+    "al-Ṣadūq": ("الصدوق", "n001075/muhammad-ibn-ali-ibn-al-husayn-ibn-babawayh"),
+}
+GROUP_EN = re.compile(r"\b(?:a (?:number|group)|several|some)(?: of persons)? (?:of|from) our (?:people|companions)", re.I)
+
+
+def man(en):
+    ar, page = PAGES[en]
+    if not page:
+        return en, ar
+    return f'<a href="/narrator/{page}">{en}</a>', f'<a href="/ar/narrator/{page}">{ar}</a>'
+
+
+def idda_note(keys, english):
     lists = [IDDA[k] for k in keys if k in IDDA]
     if not lists:
         return None
-    en = "; ".join(f"narrating from {d['from_en']}, they are {', '.join(d['en'][:-1])} and {d['en'][-1]}" for d in lists)
-    ar = "، ".join(f"عن {d['from_ar']} هم {d['ar']}" for d in lists)
-    return (f"<b>“A group of our companions”</b>: {en} (al-Kulaynī, reported in al-Ḥillī’s <i>Khulāṣat al-aqwāl</i>).",
-            f"<b>«عدة من أصحابنا»</b> {ar} (الكليني، نقله العلامة الحلي في خلاصة الأقوال).")
+    en, ar = [], []
+    for d in lists:
+        men = [man(x) for x in d["en"]]
+        frm = man(d["from_en"])
+        en.append(f"narrating from {frm[0]}, they are {', '.join(m[0] for m in men[:-1])} and {men[-1][0]}")
+        ar.append(f"عن {frm[1]} هم {' و'.join(m[1] for m in men)}")
+    who = man("al-Kulaynī")
+    m = GROUP_EN.search(re.sub(r"\s+", " ", english or ""))
+    words = f"“{m.group(0)[0].upper() + m.group(0)[1:]}” (<i>ʿidda min aṣḥābinā</i>)" if m else "<i>ʿIdda min aṣḥābinā</i>, “a group of our companions”"
+    return (f"<b>{words}</b>: {'; '.join(en)} ({who[0]}, reported in al-Ḥillī’s <i>Khulāṣat al-aqwāl</i>).",
+            f"<b>«عدة من أصحابنا»</b> {'، '.join(ar)} ({who[1]}، نقله العلامة الحلي في خلاصة الأقوال).")
 
 
 INDIC = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
@@ -160,6 +199,8 @@ def voice(book, _id, arabic, english):
 
 
 def voice_note(who, opening, phrase):
+    linked = man(who[0]) if who[0] in PAGES else who
+    who = linked
     en = (f"from “{html.escape(phrase)}” on, {who[0]} is commenting. That part is his, not the narration."
           if phrase else f"part of this text is {who[0]}’s own comment, not the narration.")
     return (f"<b>The compiler’s own words</b>: {en}",
@@ -253,7 +294,7 @@ def build(a):
             counts["idda:" + "+".join(keys)] += 1
             if "bare" in keys:
                 bare.write(json.dumps({"id": h["_id"], "keys": keys}, ensure_ascii=False) + "\n")
-            note = idda_note(keys)
+            note = idda_note(keys, src.get("english"))
             if note:
                 out.write(json.dumps({"id": h["_id"], "rule": "idda", "en": wrap("idda", note[0]),
                                       "ar": wrap("idda", note[1])}, ensure_ascii=False) + "\n")
@@ -299,6 +340,20 @@ def load(a):
                 raise SystemExit([x for x in answer["items"] if x["update"].get("error")][:3])
         done += len(lines) // 2
     print(f"{done} of {len(ids)} narrations", "written" if a.apply else "found (dry run)")
+    if not a.apply:
+        return
+    # An index can have refreshing switched off: search then goes on serving the old notes.
+    urllib.request.urlopen(urllib.request.Request(f"{a.es_host}/{a.index}/_refresh", data=b"", method="POST"), timeout=120)
+    wrong = []
+    for i in range(0, len(ids), 500):
+        q = {"size": 500, "_source": ["notes", "notes_ar"], "query": {"ids": {"values": ids[i:i + 500]}}}
+        r = urllib.request.Request(f"{a.es_host}/{a.index}/_search", data=json.dumps(q).encode(),
+                                   headers={"Content-Type": "application/json"})
+        for h in json.load(urllib.request.urlopen(r, timeout=60))["hits"]["hits"]:
+            if any(x["en"] not in (h["_source"].get("notes") or "") or x["ar"] not in (h["_source"].get("notes_ar") or "")
+                   for x in aids[h["_id"]]):
+                wrong.append(h["_id"])
+    print("checked:", "every note is served as built" if not wrong else f"{len(wrong)} differ, e.g. {wrong[:5]}")
 
 
 def main():

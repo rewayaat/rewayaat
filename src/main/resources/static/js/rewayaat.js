@@ -5648,13 +5648,15 @@ function setupVue(query, page, sortFields) {
                        between them. That is not «not found» — it knows exactly who they
                        are — so the step names them and lets the reader settle it. */
                     var several = !person && (one.c || []).length > 0;
-                    var kind = one.k === 'collective' ? 'collective'
+                    var kind = one.m || one.me ? 'group'
+                        : one.k === 'collective' ? 'collective'
                         : (one.k === 'imam' && person) ? 'imam'
                         : person ? 'man'
                         : several ? 'several' : 'unknown';
-                    var weak = kind === 'collective' || kind === 'unknown' || several;
+                    var weak = kind === 'collective' || !!one.me || kind === 'unknown' || several;
                     links.push({
                         words: words, kind: kind, person: person, weak: weak, open: weak,
+                        members: one.m || [], either: !!one.me,
                         candidates: (one.c || []).map(function(c) {
                             return {
                                 person: c.p || '', name: c.n || '', title: c.h || '',
@@ -5698,6 +5700,9 @@ function setupVue(query, page, sortFields) {
             },
             notFoundInChain: function(narration) {
                 return this.countInChain(narration, 'unknown');
+            },
+            namedGroupsInChain: function(narration) {
+                return this.countInChain(narration, 'group');
             },
             groupsInChain: function(narration) {
                 return this.countInChain(narration, 'collective');

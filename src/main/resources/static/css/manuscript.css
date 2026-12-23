@@ -14783,6 +14783,23 @@ a.ledger__cell:hover .ledger__note {
     box-shadow: none;
 }
 
+/* «عدة من أصحابنا» where al-Kulaynī said who they are: the group's shape, filled in. */
+.rijal-link--group .rijal-link__mark {
+    background: var(--gold, #c8a23d);
+    border: 0;
+    border-radius: 0;
+    transform: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
+    box-shadow: none;
+}
+
+.rijal-link__member {
+    color: #eef3fa;
+    font-size: 0.95rem;
+}
+
 .rijal-link--imam .rijal-link__mark {
     background: var(--gold, #c8a23d);
     border: 0;
