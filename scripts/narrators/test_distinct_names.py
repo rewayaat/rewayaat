@@ -47,3 +47,23 @@ def test_reviewed_names_are_sorted_out():
     assert [x["ar"] for x in r["names"]] == ["محمد بن أبي عمير"]
     assert [x["ar"] for x in r["variant"]] == ["محمد بن أبي عمر"]
     assert [x["ar"] for x in r["conjecture"]] == ["ابن زياد"]
+
+
+def test_the_end_of_his_name_is_not_a_name():
+    out = shown(["بن أيوب", "فضالة بن أيوب", "فضالة بن أيوب الأزدي"], "فضالة بن أيوب الأزدي")
+    assert out == ["فضالة بن أيوب الأزدي"]
+    assert "ابن أبي عمير" in shown(["ابن أبي عمير", "محمد بن زياد"], "محمد بن زياد")
+
+
+def test_one_name_spelled_two_ways_is_shown_once():
+    for best, other in (("بكر بن صالح الرازي", "بكر بن صالح، الرازي"), ("إبراهيم بن رجاء", "إبراهيم بن رجا"),
+                        ("محمد بن عبيد الله", "محمد بن عبيدالله"), ("نوفل بن معاوية", "نوفل بن معوية")):
+        for heading in (best, other):
+            assert shown([best, other], heading) == [best]
+    assert len(shown(["أحمد بن عبد الله", "أحمد بن عبيد الله"], "أحمد بن عبد الله")) == 2
+
+
+def test_two_readings_with_one_english_spelling_share_a_line():
+    rows = dn.distinct(["سلامة القلانسي", "سلمة القلانسي"], "سلامة القلانسي", None, lambda a: "Salama al-Qalanisi")
+    assert rows["names"] == [{"ar": "سلامة القلانسي / سلمة القلانسي", "en": "Salama al-Qalanisi"}] or \
+        rows["names"] == [{"ar": "سلمة القلانسي / سلامة القلانسي", "en": "Salama al-Qalanisi"}]
