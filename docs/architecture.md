@@ -218,6 +218,7 @@ rather than as pages. It runs in this application: the chatbot calls
 | `get_chapter` | A chapter in order **plus `chapter_size`** |
 | `find_similar` | Judged similarity links, with the written reason |
 | `verses_for_hadith`, `hadith_for_verse` | The Qurʾānic connections, both directions |
+| `tafsir_for_verse` | What the commentaries say of a verse |
 
 The counts are the point rather than decoration: a model reading ten results with no
 denominator cannot tell whether it has seen a subject or a tenth of it.
