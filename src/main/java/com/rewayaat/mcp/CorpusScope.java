@@ -33,6 +33,10 @@ public final class CorpusScope {
             + "that is not evidence it does not exist elsewhere in the tradition, and must "
             + "not be reported as such.";
 
+    /** For an id that matches nothing: a mistyped id is no finding about the books, either way. */
+    public static final String UNKNOWN_ID_NOTE = "That is a wrong id, not a finding: do not restate it "
+            + "as a narration missing from these " + BOOK_COUNT + " books. Search for its words instead.";
+
     /** The note attached to an empty result set, where the distinction actually bites. */
     public static final String NO_RESULTS_NOTE =
             "No match in these " + BOOK_COUNT + " books. This is an authoritative negative "

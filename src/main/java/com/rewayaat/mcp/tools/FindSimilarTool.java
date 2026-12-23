@@ -1,5 +1,6 @@
 package com.rewayaat.mcp.tools;
 
+import com.rewayaat.mcp.CorpusScope;
 import com.rewayaat.mcp.McpTool;
 import com.rewayaat.mcp.NarrationRepository;
 import com.rewayaat.mcp.NarrationView;
@@ -92,7 +93,7 @@ public class FindSimilarTool implements McpTool {
         NarrationRepository.Narration source = repository.get(id);
         if (source == null) {
             throw new IllegalArgumentException(
-                    "No narration with id '" + id + "'. The id is wrong; this says nothing about what the corpus holds.");
+                    "No narration with id '" + id + "'. " + CorpusScope.UNKNOWN_ID_NOTE);
         }
 
         List<Map<String, Object>> links = repository.similarLinks(id);

@@ -1,5 +1,6 @@
 package com.rewayaat.mcp.tools;
 
+import com.rewayaat.mcp.CorpusScope;
 import com.rewayaat.mcp.McpTool;
 import com.rewayaat.mcp.NarrationRepository;
 import com.rewayaat.mcp.NarrationView;
@@ -96,7 +97,7 @@ public class VersesForHadithTool implements McpTool {
         NarrationRepository.Narration narration = repository.get(id);
         if (narration == null) {
             throw new IllegalArgumentException(
-                    "No narration with id '" + id + "'. The id is wrong; this says nothing about what the corpus holds.");
+                    "No narration with id '" + id + "'. " + CorpusScope.UNKNOWN_ID_NOTE);
         }
 
         Map<String, Object> overview = insights.insightOverview(id, false, true);

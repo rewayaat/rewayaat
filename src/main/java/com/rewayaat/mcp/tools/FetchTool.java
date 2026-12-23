@@ -1,5 +1,6 @@
 package com.rewayaat.mcp.tools;
 
+import com.rewayaat.mcp.CorpusScope;
 import com.rewayaat.mcp.ChainView;
 import com.rewayaat.mcp.McpTool;
 import com.rewayaat.mcp.NarrationRepository;
@@ -111,7 +112,7 @@ public class FetchTool implements McpTool {
         NarrationRepository.Narration narration = repository.get(id, true);
         if (narration == null) {
             throw new IllegalArgumentException(
-                    "No narration with id '" + id + "'. The id is wrong; this says nothing about what the corpus holds."
+                    "No narration with id '" + id + "'. " + CorpusScope.UNKNOWN_ID_NOTE
                     + " Ids come from the `search` tool and look like "
                     + "'Al-Kafi-Volume-4-Kulayni:690'.");
         }
