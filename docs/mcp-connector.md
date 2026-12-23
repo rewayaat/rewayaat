@@ -85,6 +85,7 @@ shape; the rest are for Claude and for ChatGPT's developer mode.
 | `find_similar` | `id`, `match_type?`, `limit?` | Judged links with the written reason |
 | `verses_for_hadith` | `id`, `limit?` | Qur'anic verses with tafsīr extracts |
 | `hadith_for_verse` | `verse`, `limit?`, `offset?` | Narrations judged to bear on a verse **plus `total_matches`** |
+| `tafsir_for_verse` | `verse`, `tafsir?`, `language?` | An extract from each commentary covering the verse, **with the verses it covers**. Reads `rewayaat_tafsir_passages`, built by `scripts/ingest/build_tafsir_passages.py`; `rewayaat_tafsir` is not fit for this (see that script) |
 
 Every tool is annotated `readOnlyHint: true`, which ChatGPT requires before it will treat one
 as a knowledge source.

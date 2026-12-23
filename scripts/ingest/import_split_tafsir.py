@@ -163,12 +163,16 @@ def main():
     total_indexed = 0
     total_errors = 0
     original_ids = []
+    indexed_ids = set()
 
     for i, filename in enumerate(files, 1):
         filepath = os.path.join(INPUT_DIR, filename)
         try:
             count, original_id = import_file(filepath)
             total_indexed += count
+            with open(filepath, encoding="utf-8") as f:
+                indexed_ids |= {f"{d.get('tafsirSlug', '')}_{d.get('verseKey', '')}"
+                                for d in json.load(f).get("splitDocuments", [])}
             if original_id:
                 original_ids.append(original_id)
 
@@ -183,7 +187,9 @@ def main():
 
     # Delete original multi-verse documents
     if original_ids and not DRY_RUN:
-        unique_ids = list(set(original_ids))
+        # A passage's first piece takes the id the original had. Deleting that id lost the first
+        # piece of every passage (about 2,660) when this was run in 2026.
+        unique_ids = list(set(original_ids) - indexed_ids)
         print(f"Deleting {len(unique_ids)} original multi-verse documents...")
         deleted = delete_original_docs(unique_ids)
         print(f"Deleted {deleted} original documents")

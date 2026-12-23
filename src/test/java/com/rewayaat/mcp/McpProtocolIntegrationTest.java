@@ -52,6 +52,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         properties = {
                 "quranic.insights.index=" + McpProtocolIntegrationTest.INSIGHTS_INDEX,
                 "quran.index=" + McpProtocolIntegrationTest.QURAN_INDEX,
+                "tafsir.passages.index=" + McpProtocolIntegrationTest.TAFSIR_INDEX,
                 "narrator.index=" + McpProtocolIntegrationTest.NARRATOR_INDEX
         })
 // The two index properties above give this class a different @SpringBootTest signature from
@@ -82,6 +83,7 @@ class McpProtocolIntegrationTest {
     private static final String INDEX = "rewayaat_mcp_test";
     static final String INSIGHTS_INDEX = "rewayaat_mcp_test_insights";
     static final String QURAN_INDEX = "rewayaat_mcp_test_quran";
+    static final String TAFSIR_INDEX = "rewayaat_mcp_test_tafsir_passages";
     static final String NARRATOR_INDEX = "rewayaat_mcp_test_narrators";
     private static final String MCP = "/mcp";
 
@@ -243,7 +245,7 @@ class McpProtocolIntegrationTest {
      * and the term filter matches nothing.
      */
     private void seedVerseIndices() throws Exception {
-        for (String index : List.of(INSIGHTS_INDEX, QURAN_INDEX)) {
+        for (String index : List.of(INSIGHTS_INDEX, QURAN_INDEX, TAFSIR_INDEX)) {
             if (client.indices().exists(ExistsRequest.of(b -> b.index(index))).value()) {
                 client.indices().delete(DeleteIndexRequest.of(b -> b.index(index)));
             }
@@ -277,11 +279,27 @@ class McpProtocolIntegrationTest {
 
         client.indices().refresh(r -> r.index(INSIGHTS_INDEX));
         client.indices().refresh(r -> r.index(QURAN_INDEX));
+
+        client.indices().create(CreateIndexRequest.of(b -> b.index(TAFSIR_INDEX)
+                .withJson(new StringReader("""
+                        {"mappings":{"properties":{
+                          "verse_keys":{"type":"keyword"},
+                          "verse_starts":{"type":"object","enabled":false}}}}"""))));
+        // One commentary on the verse alone, and one that reaches it part way through a long passage.
+        index(TAFSIR_INDEX, "pooya", """
+                {"tafsir_slug":"pooya-mir-ahmad-ali","language":"en","surah_number":2,"ayah_start":255,
+                 "ayah_end":255,"verse_keys":["2:255"],"source_url":"https://al-islam.org/pooya",
+                 "text":"This verse is called Ayatul Kursi. %s"}""".formatted("word ".repeat(1500)));
+        index(TAFSIR_INDEX, "amthal", """
+                {"tafsir_slug":"ar-amthal","language":"ar","surah_number":2,"ayah_start":254,"ayah_end":256,
+                 "verse_keys":["2:254","2:255","2:256"],"verse_starts":{"255":11},
+                 "source_url":"https://www.hodaalquran.com/x","text":"قبل الآية\\n\\nتبدأ الآية"}""");
+        client.indices().refresh(r -> r.index(TAFSIR_INDEX));
     }
 
     @AfterEach
     void cleanup() throws Exception {
-        for (String index : List.of(INDEX, INSIGHTS_INDEX, QURAN_INDEX, NARRATOR_INDEX)) {
+        for (String index : List.of(INDEX, INSIGHTS_INDEX, QURAN_INDEX, TAFSIR_INDEX, NARRATOR_INDEX)) {
             if (client != null
                     && client.indices().exists(ExistsRequest.of(b -> b.index(index))).value()) {
                 client.indices().delete(DeleteIndexRequest.of(b -> b.index(index)));
@@ -621,6 +639,48 @@ class McpProtocolIntegrationTest {
     }
 
     // ---- the corpus boundary ----
+
+    @Test
+    void tafsirForVerseSaysWhichVersesEachPassageCoversAndLinksToIt() throws Exception {
+        Map<String, Object> out = call("tafsir_for_verse", Map.of("verse", "2:255"));
+
+        List<?> rows = (List<?>) out.get("commentaries");
+        assertEquals(2, rows.size());
+        Map<?, ?> alone = (Map<?, ?>) rows.get(0);
+        assertEquals("2:255", alone.get("covers"));
+        assertEquals("https://al-islam.org/pooya", alone.get("url"));
+        String extract = (String) alone.get("extract");
+        assertTrue(extract.startsWith("This verse is called") && extract.endsWith("…") && extract.length() < 1_900,
+                "A long commentary is an extract, and shows that it is one.");
+        Map<?, ?> shared = (Map<?, ?>) rows.get(1);
+        assertEquals("2:254-256", shared.get("covers"), "Commentary on neighbours must not pass as this verse's.");
+        assertEquals("… تبدأ الآية ".trim(), String.valueOf(shared.get("extract")).trim(),
+                "The extract opens where the passage reaches the verse.");
+    }
+
+    @Test
+    void tafsirForVerseGivesOneCommentaryAtLengthAndFiltersByLanguage() throws Exception {
+        List<?> one = (List<?>) call("tafsir_for_verse",
+                Map.of("verse", "2:255", "tafsir", "pooya-mir-ahmad-ali")).get("commentaries");
+        assertEquals(1, one.size());
+        assertTrue(((String) ((Map<?, ?>) one.get(0)).get("extract")).length() > 5_000);
+
+        List<?> arabic = (List<?>) call("tafsir_for_verse",
+                Map.of("verse", "2:255", "language", "ar")).get("commentaries");
+        assertEquals("ar-amthal", ((Map<?, ?>) arabic.get(0)).get("id"));
+        assertEquals(1, arabic.size());
+    }
+
+    @Test
+    void tafsirForVerseTellsAGapFromAnUnknownVerse() throws Exception {
+        Map<String, Object> none = call("tafsir_for_verse", Map.of("verse", "19:12"));
+        assertEquals(0, ((Number) none.get("returned")).intValue());
+        assertTrue(String.valueOf(none.get("note")).contains("gap in this collection"));
+
+        assertEquals(Boolean.TRUE, callRaw("tafsir_for_verse", Map.of("verse", "999:1")).get("isError"));
+        assertEquals(Boolean.TRUE, callRaw("tafsir_for_verse",
+                Map.of("verse", "2:255", "tafsir", "ibn-kathir")).get("isError"));
+    }
 
     @Test
     void anEmptySearchSaysWhatWasSearchedRatherThanThatNothingExists() throws Exception {
