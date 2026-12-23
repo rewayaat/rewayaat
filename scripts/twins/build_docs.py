@@ -77,6 +77,8 @@ def main():
                 t["remarks_en"][int(i)] = new
             else:
                 t["english"] = new
+    for t in english.values():                             # «أخبرني به»: some batches left out the "it"
+        t["english"] = re.sub(r"\b((?:informed|narrated) (?:to )?(?:me|us)) of, ", r"\1 of it, ", t["english"])
     tags = {r["id"]: r["tags"] for r in rows(root / "tags/out/*.jsonl")}
     twins = {}
     for r in rows(root / "twins/twins.jsonl"):
