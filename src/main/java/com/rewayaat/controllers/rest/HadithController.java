@@ -148,6 +148,7 @@ public class HadithController {
             @Parameter(name = "topic_tags_any", description = "Controlled topic tags where any may match.", required = false) @RequestParam(value = "topic_tags_any", required = false) List<String> topicTagsAny,
             @Parameter(name = "book", description = "Book slug (as in /books/<slug>). Repeatable, at most 5; any one of them may hold the narration.", required = false) @RequestParam(value = "book", required = false) List<String> books,
             @Parameter(name = "narrator", description = "Narrator id (n followed by six digits). Repeatable, at most 3; every one of them must be in the isnad.", required = false) @RequestParam(value = "narrator", required = false) List<String> narrators,
+            @Parameter(name = "verse", description = "Qur'an verse, surah:ayah as in 2:255. Repeatable, at most 3; the narration must be linked to every one of them.", required = false) @RequestParam(value = "verse", required = false) List<String> verses,
             HttpServletRequest request)
             throws Exception {
         if (perPage < 1) {
@@ -157,20 +158,24 @@ public class HadithController {
                 query, page, perPage, sortFields, topicTags, topicTagsAny);
         SearchFacets.Narrators pinnedNarrators = searchFacets.resolveNarrators(narrators);
         SearchFacets.Books pinnedBooks = searchFacets.resolveBooks(books);
+        SearchFacets.Verses pinnedVerses = searchFacets.resolveVerses(verses);
         // No words and nothing to filter by - every pin was invalid, or the kill switch
         // dropped them - would otherwise sort the whole corpus by script for nobody: the
         // page shows the welcome content in that case, so this is only ever a bot's request.
         // Answered without touching Elasticsearch.
         if (query.isBlank() && sortFields.isEmpty() && !anyValue(topicTags) && !anyValue(topicTagsAny)
-                && pinnedNarrators.ids().isEmpty() && pinnedBooks.names().isEmpty()) {
+                && pinnedNarrators.ids().isEmpty() && pinnedBooks.names().isEmpty()
+                && pinnedVerses.keys().isEmpty()) {
             HadithObjectCollection nothing = new HadithObjectCollection(new java.util.LinkedList<>(), 0, 0);
             if (searchFacets.enabled()) {
                 nothing.setBookFacets(List.of());
                 nothing.setNarratorFacets(List.of());
+                nothing.setVerseFacets(List.of());
             }
             Map<String, Object> applied = new LinkedHashMap<>();
             applied.put("books", List.of());
             applied.put("narrators", List.of());
+            applied.put("verses", List.of());
             applied.put("droppedNarrators", pinnedNarrators.dropped());
             nothing.setAppliedFilters(applied);
             return nothing;
@@ -203,6 +208,7 @@ public class HadithController {
                 .withPhrase(queryMode == QueryMode.SEARCH ? hadithQueryService.phraseOf(query) : null)
                 .withNarrators(pinnedNarrators.ids())
                 .withBooks(pinnedBooks.names())
+                .withVerses(pinnedVerses.keys())
                 .withFacetCounts(searchFacets.enabled())
                 .result();
         // Labels for the counts, first page only: an append page ran no aggregation and the
@@ -211,11 +217,13 @@ public class HadithController {
             if (page <= 1) {
                 results.setBookFacets(searchFacets.bookFacets(results.getBookCounts()));
                 results.setNarratorFacets(searchFacets.narratorFacets(results.getNarratorCounts()));
+                results.setVerseFacets(searchFacets.verseFacets(results.getVerseCounts()));
             }
         }
         Map<String, Object> applied = new LinkedHashMap<>();
         applied.put("books", pinnedBooks.labels());
         applied.put("narrators", pinnedNarrators.labels());
+        applied.put("verses", pinnedVerses.labels());
         applied.put("droppedNarrators", pinnedNarrators.dropped());
         results.setAppliedFilters(applied);
         // Recorded after the answer exists, so the result count is part of the row and a

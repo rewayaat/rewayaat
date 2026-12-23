@@ -432,30 +432,7 @@ public class BookPageController {
      * <p>Filtered on the same tuple the catalog is keyed by — a chapter title alone is
      * not unique, the same title recurs across volumes of the same book.
      */
-    /**
-     * What a narration card needs, in both languages.
-     *
-     * <p>Built rather than listed so the Arabic twin of a field cannot be forgotten when
-     * a field is added.
-     */
-    private static final List<String> CARD_FIELDS = buildCardFields();
-
-    private static List<String> buildCardFields() {
-        List<String> translated = List.of("book", "part", "section", "chapter", "source",
-                "edition", "publisher", "notes");
-        List<String> fields = new ArrayList<>(List.of(
-                "number", "english", "arabic", "volume", "topic_tags", "llm_similar", "kind",
-                // chain_links / chain_links_en are the spans that turn the names inside the
-                // printed isnad into links. Without them the card still draws its RIJAL
-                // panel from chain_people, so the omission read as "the panel works, the
-                // chain is plain text" rather than as a missing field.
-                "chain_people", "chain_links", "chain_links_en"));
-        for (String field : translated) {
-            fields.add(field);
-            fields.add(field + "_ar");
-        }
-        return List.copyOf(fields);
-    }
+    private static final List<String> CARD_FIELDS = HadithCardFactory.CARD_FIELDS;
 
     private List<Map<String, Object>> narrationsIn(BookCatalog.Chapter chapter, PageLocale locale)
             throws IOException {

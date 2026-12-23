@@ -19328,3 +19328,69 @@ body.search-sheet-open {
 /* The hero's standing line links to the Tarajim tab where its grades are listed (2026-12-12). */
 .hub-hero__standing a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .hub-hero__standing a:hover { opacity: 0.85; }
+
+/* ── Search filters, fourth section: Verse ────────────────────────────────────
+   New rules, not edits (the duplicate-block convention). The Qur'an's green, the colour
+   the explore-by-verse pages use; everything inside the tile reads these variables. */
+.search-facet--verse {
+    --facet-c: #1d5b45;
+    --facet-icon: #f0d98a;
+    --facet-tint: #eef6f1;
+    --facet-line: rgba(29, 91, 69, 0.24);
+    --facet-ink: #123d2e;
+    --facet-tint-strong: #d8ebe0;
+    --facet-line-strong: rgba(29, 91, 69, 0.45);
+}
+
+.search-facet--verse .search-pill.is-pinned .search-pill__state {
+    color: #f0d98a;
+}
+
+.search-pill__avatar--verse {
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    border: 1px solid var(--facet-line-strong);
+    background: #fff;
+    color: var(--facet-c);
+}
+
+.search-pill__avatar--verse svg {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.search-pill.is-pinned .search-pill__avatar--verse {
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.16);
+    color: #f0d98a;
+}
+
+.search-facet__help-text--verse {
+    display: block;
+    margin: 0 0 0.6rem;
+}
+
+.search-chip--verse {
+    border-width: 1px;
+    border-color: rgba(29, 91, 69, 0.5);
+    background: #d8ebe0;
+    color: #123d2e;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(16, 35, 63, 0.1);
+}
+
+.search-chip--verse .search-chip__type,
+.search-chip--verse .search-chip__icon {
+    color: #1d5b45;
+}
+
+.search-chip--verse .search-chip__remove {
+    background: rgba(29, 91, 69, 0.14);
+    color: #123d2e;
+}
+
+.search-chip--verse .search-chip__remove:hover {
+    background: #1d5b45;
+    color: #fff;
+}

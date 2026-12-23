@@ -36,6 +36,7 @@ public class SearchFacets {
 
     public static final int MAX_NARRATORS = 3;
     public static final int MAX_BOOKS = 5;
+    public static final int MAX_VERSES = 3;
     /** How many raw values are looked at; past this the rest are noise and are not even read. */
     private static final int MAX_RAW = 10;
     private static final Pattern NARRATOR_ID = Pattern.compile("^n\\d{6}$");
@@ -52,16 +53,29 @@ public class SearchFacets {
         }
     }
 
+    public record Verses(List<String> keys, List<Map<String, Object>> labels) {
+        public static Verses none() {
+            return new Verses(List.of(), List.of());
+        }
+    }
+
     private final NarratorService narrators;
     private final BookCatalog catalog;
+    private final QuranCatalog quran;
     private final boolean enabled;
 
     @Autowired
-    public SearchFacets(NarratorService narrators, BookCatalog catalog,
+    public SearchFacets(NarratorService narrators, BookCatalog catalog, QuranCatalog quran,
             @Value("${rewayaat.search.facet-filters.enabled:true}") boolean enabled) {
         this.narrators = narrators;
         this.catalog = catalog;
+        this.quran = quran;
         this.enabled = enabled;
+    }
+
+    /** Without the Qur'an catalog: no verse pins, no verse counts. */
+    public SearchFacets(NarratorService narrators, BookCatalog catalog, boolean enabled) {
+        this(narrators, catalog, null, enabled);
     }
 
     /** The kill switch: false means narrator and book filters and counts are off. */
@@ -176,6 +190,68 @@ public class SearchFacets {
             }
         }
         return new Books(names, labels);
+    }
+
+    /**
+     * Normalises verse pins: «2:255», a verse that exists, de-duplicated, order kept, three
+     * at most. Every pinned verse must be linked to the narration, as with narrators.
+     */
+    public Verses resolveVerses(List<String> raw) {
+        if (!enabled || quran == null || raw == null || raw.isEmpty()) {
+            return Verses.none();
+        }
+        Set<String> keys = new LinkedHashSet<>();
+        int seen = 0;
+        for (String value : raw) {
+            if (value == null || value.isBlank()) {
+                continue;
+            }
+            if (++seen > MAX_RAW || keys.size() >= MAX_VERSES) {
+                break;
+            }
+            quran.verseKey(value).ifPresent(keys::add);
+        }
+        List<Map<String, Object>> labels = new ArrayList<>();
+        for (String key : keys) {
+            labels.add(verseLabel(key));
+        }
+        return new Verses(new ArrayList<>(keys), labels);
+    }
+
+    /** Verse counts as labelled facets, in count order. */
+    public List<Map<String, Object>> verseFacets(Map<String, Long> counts) {
+        List<Map<String, Object>> facets = new ArrayList<>();
+        if (!enabled || quran == null || counts == null) {
+            return facets;
+        }
+        try {
+            for (Map.Entry<String, Long> entry : counts.entrySet()) {
+                if (quran.verseKey(entry.getKey()).isEmpty()) {
+                    continue;
+                }
+                Map<String, Object> facet = verseLabel(entry.getKey());
+                facet.put("count", entry.getValue());
+                facets.add(facet);
+            }
+        } catch (RuntimeException e) {
+            LOGGER.warn("Could not label the verse facets: {}", e.getMessage());
+            return new ArrayList<>();
+        }
+        return facets;
+    }
+
+    private Map<String, Object> verseLabel(String key) {
+        Map<String, Object> label = new LinkedHashMap<>();
+        String[] parts = key.split(":");
+        int surah = Integer.parseInt(parts[0]);
+        label.put("key", key);
+        label.put("surah", surah);
+        label.put("ayah", Integer.parseInt(parts[1]));
+        quran.surah(surah).ifPresent(s -> {
+            label.put("surahEn", s.nameEn());
+            label.put("surahAr", s.nameAr());
+        });
+        return label;
     }
 
     /**
