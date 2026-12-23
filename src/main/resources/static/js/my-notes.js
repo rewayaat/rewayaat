@@ -74,9 +74,11 @@
         return node;
     }
 
-    function button(label, className, onClick) {
-        var node = make('button', 'my-note__btn' + (className ? ' ' + className : ''), label);
+    function button(name, label, className, onClick) {
+        var node = make('button', 'my-note__btn' + (className ? ' ' + className : ''));
         node.type = 'button';
+        node.innerHTML = '<i class="fa ' + name + '" aria-hidden="true"></i>';
+        node.appendChild(make('span', '', label));
         node.addEventListener('click', onClick);
         return node;
     }
@@ -116,7 +118,7 @@
     function drawPrompt(mount, text, label, onClick) {
         drawUnplaced(mount, mount.getAttribute('data-my-note'));
         mount.appendChild(make('p', 'my-note__lede', text));
-        mount.appendChild(button(label, 'my-note__btn--primary', onClick));
+        mount.appendChild(button('fa-pen', label, 'my-note__btn--primary', onClick));
     }
 
     /* ── The phone's editor ─────────────────────────────────────────────── */
@@ -241,8 +243,8 @@
         var row = head(mount);
         var asking = edit.signedOut || edit.conflict !== undefined;
         var flip = edit.preview === null
-            ? button(t('note.preview', 'Preview'), '', function () { showPreview(id); })
-            : button(t('note.write', 'Write'), '', function () { edit.preview = null; render(id); focusEditor(id); });
+            ? button('fa-eye', t('note.preview', 'Preview'), '', function () { showPreview(id); })
+            : button('fa-pen', t('note.edit', 'Edit'), '', function () { edit.preview = null; render(id); focusEditor(id); });
 
         if (edit.preview !== null) {
             var shown = make('div', 'my-note__preview');
@@ -287,17 +289,17 @@
         status.setAttribute('role', 'status');
         foot.appendChild(status);
         if (edit.signedOut) {
-            foot.appendChild(button(t('note.signIn', 'Sign in'), 'my-note__btn--primary', signIn));
+            foot.appendChild(button('fa-right-to-bracket', t('note.signIn', 'Sign in'), 'my-note__btn--primary', signIn));
         } else if (edit.conflict !== undefined) {
-            foot.appendChild(button(t('note.useOther', 'Use the other version'), '', function () { settle(id, false); }));
-            foot.appendChild(button(t('note.keepMine', 'Keep mine'), 'my-note__btn--primary', function () { settle(id, true); }));
+            foot.appendChild(button('fa-rotate-left', t('note.useOther', 'Use the other version'), '', function () { settle(id, false); }));
+            foot.appendChild(button('fa-check', t('note.keepMine', 'Keep mine'), 'my-note__btn--primary', function () { settle(id, true); }));
         } else {
             // A phone's title row has the room for these; a row of their own would come out of
             // the little the keyboard has left.
             var actions = mount.classList.contains('my-note--sheet') ? row : foot;
-            actions.appendChild(button(t('note.cancel', 'Cancel'), '', function () { cancel(id); }));
+            actions.appendChild(button('fa-xmark', t('note.cancel', 'Cancel'), '', function () { cancel(id); }));
             actions.appendChild(flip);
-            actions.appendChild(button(t('note.save', 'Save'), 'my-note__btn--primary', function () { save(id); }));
+            actions.appendChild(button('fa-check', t('note.save', 'Save'), 'my-note__btn--primary', function () { save(id); }));
             actions.querySelectorAll('.my-note__btn').forEach(function (node) { node.disabled = !!edit.busy; });
         }
         if (asking) { row.appendChild(flip); }

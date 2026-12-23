@@ -19339,6 +19339,10 @@ html[lang="ar"] .my-note__label { letter-spacing: 0; font-size: 0.8rem; }
     border-inline-start: 2px solid rgba(200, 162, 61, 0.6);
 }
 .my-note__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
     padding: 0.28rem 0.75rem;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
