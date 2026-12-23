@@ -72,6 +72,11 @@ public final class HadithDisplaySegmenter {
             " that ‘",
             " that: ",
             " that a man ",
+            // A narrative opening straight after the last name — «on the authority of
+            // al-Aṣbagh ibn Nubātah that When ʿAlī assumed the Caliphate» (al-Tawḥīd 341). The
+            // cut is after «that», as with «that a man».
+            " that when ",
+            " that once ",
             " the following is narrated: ",
             " who said:",
             " who said,",
@@ -160,6 +165,11 @@ public final class HadithDisplaySegmenter {
             " were told by ",
             " was told by ",
             " told by ",
+            // «al-Ḥusayn ibn Yaḥyā al-Kūfī related to me that Qutham …»: without it the three
+            // names after «ʿAbd Allāh ibn Dāhir said» read as matn, and al-Tawḥīd 342's English
+            // chain stopped three men short of the Imam.
+            " related to me",
+            " related to us",
             " quoted ",
             " from "
     };
@@ -587,12 +597,16 @@ public final class HadithDisplaySegmenter {
         for (String marker : ENGLISH_SPLIT_MARKERS) {
             int index = lower.indexOf(marker);
             while (index >= 0 && index <= MAX_SCAN_CHARS) {
+                if (!narrativeThatFits(lower, index, marker, arabicChainChars)) {
+                    index = lower.indexOf(marker, index + marker.length());
+                    continue;
+                }
                 String prefix = lower.substring(0, index);
                 int score = englishChainSignalScore(prefix);
                 if (score >= minEnglishChainScore(prefix)) {
                     int split = index + marker.length();
                     int maxTailSignals = maxEnglishTailSignals(marker);
-                    if (" that a man ".equals(marker)) {
+                    if (cutsAfterThat(marker)) {
                         split = index + " that ".length();
                     }
                     if (isLikelyMatnBoundary(lower, split, ENGLISH_CHAIN_CUES, maxTailSignals)) {
@@ -682,6 +696,38 @@ public final class HadithDisplaySegmenter {
         return bestSplit;
     }
 
+    /** A marker whose «that» closes the chain, so the cut is after it and not after the marker. */
+    private static boolean cutsAfterThat(String marker) {
+        return " that a man ".equals(marker) || " that when ".equals(marker) || " that once ".equals(marker);
+    }
+
+    /**
+     * Whether «that when» / «that once» here closes a chain. It is the commonest way an English
+     * narration begins its story, inside the matn as much as after the isnād — «the [early]
+     * Muslims were such that when they went on conquests», «talaq al-sunnah … is that when a
+     * man intends» — so it is taken only where the Arabic has a chain, the English chain it
+     * gives stays within twice the Arabic one, no quotation has opened before it, and no
+     * other «that» stands between it and the last word of transmission.
+     */
+    private static boolean narrativeThatFits(String lower, int index, String marker, int arabicChainChars) {
+        if (!" that when ".equals(marker) && !" that once ".equals(marker)) {
+            return true;
+        }
+        int split = index + " that ".length();
+        if (arabicChainChars <= 0 || split > 2 * arabicChainChars) {
+            return false;
+        }
+        String prefix = lower.substring(0, index);
+        if (prefix.indexOf('\u2018') >= 0 || prefix.indexOf('\u201c') >= 0 || prefix.indexOf('"') >= 0) {
+            return false;
+        }
+        int lastCue = -1;
+        for (String cue : ENGLISH_CHAIN_CUES) {
+            lastCue = Math.max(lastCue, prefix.lastIndexOf(cue));
+        }
+        return lastCue >= 0 && !prefix.substring(lastCue + 1).contains(" that ");
+    }
+
     /** Whether the words before a boundary are packed close enough to be a list of names. */
     private static boolean readsLikeAChain(String lower, int boundary) {
         int cues = chainSignalScore(lower.substring(0, boundary), ENGLISH_CHAIN_CUES);
@@ -757,8 +803,12 @@ public final class HadithDisplaySegmenter {
         for (String marker : ENGLISH_SPLIT_MARKERS) {
             int index = lower.indexOf(marker);
             while (index >= 0 && index <= MAX_SCAN_CHARS) {
+                if (!narrativeThatFits(lower, index, marker, arabicChainChars)) {
+                    index = lower.indexOf(marker, index + marker.length());
+                    continue;
+                }
                 String prefix = lower.substring(0, index);
-                int split = " that a man ".equals(marker)
+                int split = cutsAfterThat(marker)
                         ? index + " that ".length() : index + marker.length();
                 boolean scored = !gated
                         || englishChainSignalScore(prefix) >= minEnglishChainScore(prefix);

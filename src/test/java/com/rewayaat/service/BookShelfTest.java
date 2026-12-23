@@ -15,11 +15,13 @@ class BookShelfTest {
     }
 
     @Test
-    void largestCollectionStandsFirst() {
+    void booksStandInTheCatalogsOrder() {
+        // The catalog decides the order (the Four Books, then by the compiler's death);
+        // the shelf must not re-sort it by size, which put Ghurar before al-Faqih.
         List<BookShelf.Shelved> shelf = BookShelf.arrange(List.of(
                 book("al-amali", 1469), book("al-kafi", 14242), book("fada-il-al-shi-a", 45)));
 
-        assertEquals(List.of("al-kafi", "al-amali", "fada-il-al-shi-a"),
+        assertEquals(List.of("al-amali", "al-kafi", "fada-il-al-shi-a"),
                 shelf.stream().map(s -> s.book().slug()).toList());
     }
 

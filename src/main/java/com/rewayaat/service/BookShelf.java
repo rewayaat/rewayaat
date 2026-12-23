@@ -2,7 +2,6 @@ package com.rewayaat.service;
 
 import org.springframework.core.io.ClassPathResource;
 
-import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -73,10 +72,10 @@ public final class BookShelf {
     private BookShelf() {
     }
 
+    /** Books in the order given: the catalog's shelf order (the Four Books, then by the compiler's death). */
     public static List<Shelved> arrange(List<BookCatalog.Book> books) {
         long largest = books.stream().mapToLong(BookCatalog.Book::count).max().orElse(1);
         return books.stream()
-                .sorted(Comparator.comparingLong(BookCatalog.Book::count).reversed())
                 .map(book -> new Shelved(book, hasCover(book.slug()), style(book, largest)))
                 .toList();
     }

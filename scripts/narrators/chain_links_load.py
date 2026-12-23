@@ -260,6 +260,17 @@ def main():
     written, _, tamyiz_failed = chain_tamyiz.apply(args.es_host, planned, args.index, live=True)
     print(f"chain_tamyiz: {len(planned)} bare shared names moved by the full-name evidence, "
           f"{written} narrations" + (f"; {tamyiz_failed} failed" if tamyiz_failed else ""))
+    # The steps left «one of N» that the chains naming their men in full settle. Read after
+    # chain_tamyiz, whose links are evidence here.
+    import chain_settle
+    settled, _ = chain_settle.plan(chain_settle.chains(args.es_host, args.index), args.es_host,
+                                   "rewayaat_narrators")
+    with open(f'{TMP}/narrators_chains/chain_settle.json', "w") as handle:
+        json.dump(settled, handle, ensure_ascii=False, indent=0)
+    written, english, settle_failed = chain_settle.apply(args.es_host, args.index, settled,
+                                                         "rewayaat_narrators", live=True)
+    print(f"chain_settle: {len(settled)} one-of-N steps settled, {written} narrations, "
+          f"{english} English links" + (f"; {settle_failed} failed" if settle_failed else ""))
 
 
 if __name__ == "__main__":

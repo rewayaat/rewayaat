@@ -263,6 +263,9 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
         // And the names the English links place outside the chain block: a translation with
         // no chain the segmenter reads, and the Imam named in the report.
         ChainLinks.linkEnglishBody(result, source.get("english"), linkPrefix);
+        // Who al-Kulaynī's «عدة من أصحابنا» are, worked out here for the same reason as below.
+        result.computeIfPresent("chain_people", (key, steps) -> KulayniGroups.name(steps,
+                text(source.get("book")), text(source.get("arabic")), linkPrefix));
         // Where the isnād names no Imam and the narration does, say where the chain ends.
         // Computed here rather than in the browser so that the roster of the fourteen
         // stays in one place: the search card draws its chain from chain_people in JS,
@@ -337,6 +340,9 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
                     if (!fieldScopes.isEmpty()) {
                         LOGGER.debug("Applying {} field scopes", fieldScopes.size());
                         applyFieldScopes(b, fieldScopes);
+                    }
+                    if (!pinsAPlace(fieldScopes)) {
+                        b.mustNot(CorpusKinds.notANarration());
                     }
                     for (String topicTag : topicTags) {
                         List<String> expanded = expandSelectedTag(topicTag);
@@ -552,6 +558,9 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
                     }
                     if (!fieldScopes.isEmpty()) {
                         applyFieldScopes(b, fieldScopes);
+                    }
+                    if (!pinsAPlace(fieldScopes)) {
+                        b.mustNot(CorpusKinds.notANarration());
                     }
                     // Note: No topic tag filters here - we want the base count
                     return b;
@@ -931,6 +940,15 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
             }
         }
         return String.join(" ", cleaned).trim();
+    }
+
+    /**
+     * A search pinned to a place in a book (a chapter, volume or number) shows whatever is there,
+     * mashyakha entries included; any other search is for narrations and leaves them out.
+     */
+    private static boolean pinsAPlace(List<FieldScope> fieldScopes) {
+        return fieldScopes.stream().anyMatch(scope -> scope.field.equals("chapter") || scope.field.equals("volume")
+                || scope.field.equals("number") || scope.field.equals("part") || scope.field.equals("section"));
     }
 
     private void applyFieldScopes(co.elastic.clients.elasticsearch._types.query_dsl.BoolQuery.Builder boolBuilder,

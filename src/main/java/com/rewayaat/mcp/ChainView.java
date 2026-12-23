@@ -268,8 +268,9 @@ public final class ChainView {
                     + "these words. Left unanswered on purpose; not a missing record.",
             "ambiguous", "Several men bear this name and nothing in the books chooses between "
                     + "them. Left unanswered rather than guessed.",
-            "group", "A group, not a man (for example 'some of our companions'). Nobody can be "
-                    + "named behind it.",
+            "group", "A group or a person the chain does not name (for example 'some of our "
+                    + "companions'). One exception: al-Kulayni said who he meant by 'a number of "
+                    + "our companions' (ʿidda min aṣḥābinā) in al-Kafi, by the man they narrate from.",
             "reference", "Points to an earlier chain (for example 'by this chain') or to a "
                     + "chain in another book; it is not a man.");
 

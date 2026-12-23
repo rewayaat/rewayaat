@@ -37,6 +37,15 @@ def split_footnote(english):
     return body, m.group(2).strip()
 
 
+# The printed text (OpenITI) wraps some verses in links to another site; escaped, the tags showed
+# up as text in the note.
+TAG = re.compile(r"</?[a-zA-Z][^>]*>")
+
+
+def untag(text):
+    return re.sub(r"[ \t]{2,}", " ", TAG.sub("", text)).strip()
+
+
 def para(text):
     return "<br>".join(html.escape(line.strip()) for line in text.strip().splitlines() if line.strip())
 
@@ -63,11 +72,10 @@ def notes_for(r, remark_ar):
     if r.get("tusi_preface_en"):
         en.append(f"<p><strong>Al-Shaykh al-Ṭūsī</strong>, before this narration: {para(fmt(r['tusi_preface_en']))}</p>")
         if remark_ar:
-            ar.append(f"<p><strong>من كلام الشيخ الطوسي</strong> قبل هذه الرواية: {html.escape(remark_ar)}</p>")
-    refs = [x for x in (r.get("references") or []) if not is_tahdhib(x)]
-    if refs:
-        en.append("<p><strong>Also found in:</strong> " + "; ".join(html.escape(x) for x in refs) + "</p>")
-        ar.append("<p><strong>وردت أيضًا في:</strong> " + "؛ ".join(html.escape(arabic(x) or x) for x in refs) + "</p>")
+            ar.append(f"<p><strong>من كلام الشيخ الطوسي</strong> قبل هذه الرواية: {html.escape(untag(remark_ar))}</p>")
+    # The edition's [REFERENCES] (parallels in other books) are not shown: where the
+    # parallel is in a book on the site it is a similar-hadith link instead
+    # (scripts/similar/tahdhib_reference_links.py), which a reader can follow.
     return "".join(en) or None, "".join(ar) or None
 
 

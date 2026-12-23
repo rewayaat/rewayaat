@@ -136,7 +136,8 @@ public class SimilarHadithQueryResult implements RewayaatQueryResult {
                 .k(poolSize)
                 .numCandidates(numCandidates)
                 .filter(f -> f.exists(e -> e.field(SEMANTIC_VECTOR_FIELD)))
-                .filter(f -> f.bool(b -> b.mustNot(mn -> mn.ids(ids -> ids.values(hadithId)))));
+                .filter(f -> f.bool(b -> b.mustNot(mn -> mn.ids(ids -> ids.values(hadithId)))
+                        .mustNot(CorpusKinds.notANarration())));
         if (SEMANTIC_MIN_SIMILARITY > 0f) {
             builder.similarity(SEMANTIC_MIN_SIMILARITY);
         }

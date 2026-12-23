@@ -66,8 +66,7 @@ def main() -> int:
                 doc = {
                     "book": BOOK, "book_ar": BOOK_AR,
                     "source": SOURCE, "source_ar": SOURCE_AR,
-                    "publisher": PUBLISHER, "publisher_ar": PUBLISHER_AR, "edition": EDITION,
-                    "edition_ar": EDITION_AR,
+                    "publisher": PUBLISHER, "publisher_ar": PUBLISHER_AR,
                     "volume": str(v), "number": str(r["number"]),
                     "part": t["category"], "part_ar": PART_AR.get(t["category"]),
                     "chapter": t["chapter"],

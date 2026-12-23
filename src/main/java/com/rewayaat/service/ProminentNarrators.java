@@ -1,5 +1,6 @@
 package com.rewayaat.service;
 
+import com.rewayaat.core.CorpusKinds;
 import co.elastic.clients.elasticsearch._types.aggregations.StringTermsBucket;
 import co.elastic.clients.elasticsearch.core.SearchResponse;
 import com.github.benmanes.caffeine.cache.Cache;
@@ -101,7 +102,9 @@ public class ProminentNarrators {
         try (ESClientProvider provider = new ESClientProvider()) {
             long found = provider.client().count(c -> c
                     .index(ESClientProvider.INDEX)
-                    .query(q -> q.term(t -> t.field("chain_links.p.keyword").value(personId))))
+                    .query(q -> q.bool(b -> b
+                            .filter(f -> f.term(t -> t.field("chain_links.p.keyword").value(personId)))
+                            .mustNot(CorpusKinds.notANarration()))))
                     .count();
             chains.put(personId, found);
             return found;
@@ -117,6 +120,7 @@ public class ProminentNarrators {
             SearchResponse<Void> response = provider.client().search(s -> s
                     .index(ESClientProvider.INDEX)
                     .size(0)
+                    .query(q -> q.bool(b -> b.mustNot(CorpusKinds.notANarration())))
                     .aggregations("men", a -> a
                             .terms(t -> t.field("chain_links.p.keyword").size(ASK_FOR))),
                     Void.class);

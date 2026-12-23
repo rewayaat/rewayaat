@@ -8,6 +8,7 @@ import co.elastic.clients.elasticsearch._types.aggregations.CompositeBucket;
 import co.elastic.clients.elasticsearch.core.SearchResponse;
 import co.elastic.clients.util.NamedValue;
 import com.rewayaat.config.ESClientProvider;
+import com.rewayaat.core.CorpusKinds;
 import com.rewayaat.core.Slugs;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -60,6 +61,39 @@ public class BookCatalog {
      */
     private static final Duration CHANGE_CHECK_INTERVAL = Duration.ofSeconds(30);
     private static final int COMPOSITE_PAGE_SIZE = 1000;
+
+    /**
+     * Shelf order. The Four Books come first, in their customary order; every other book
+     * follows by the death year (AH) of its compiler, oldest first, and books by the same
+     * compiler by size. A book not listed here goes last, by size.
+     */
+    private static final List<String> PRIMARY = List.of(
+            "al-kafi", "man-la-yahduruh-al-faqih", "tahdhib-al-ahkam");
+    private static final Map<String, Integer> COMPILER_DIED = Map.ofEntries(
+            Map.entry("risalat-al-huquq", 95),                  // Imam Zayn al-ʿĀbidīn
+            Map.entry("kitab-al-zuhd", 250),                    // al-Ḥusayn b. Saʿīd al-Ahwāzī, 3rd c.
+            Map.entry("kitab-al-mu-min", 250),                  // al-Ḥusayn b. Saʿīd al-Ahwāzī, 3rd c.
+            Map.entry("kamil-al-ziyarat", 368),                 // Ibn Qūlawayh
+            Map.entry("al-amali", 381),                         // al-Shaykh al-Ṣadūq
+            Map.entry("al-khisal", 381),
+            Map.entry("uyun-akhbar-al-rida", 381),
+            Map.entry("al-tawhid", 381),
+            Map.entry("ma-ani-al-akhbar", 381),
+            Map.entry("thawab-al-a-mal-wa-iqab-al-a-mal", 381),
+            Map.entry("sifat-al-shi-a", 381),
+            Map.entry("fada-il-al-shi-a", 381),
+            Map.entry("nahj-al-balagha", 406),                  // al-Sharīf al-Raḍī
+            Map.entry("kitab-al-du-afa", 411),                  // Ibn al-Ghaḍāʾirī, early 5th c.
+            Map.entry("kitab-al-ghayba", 460),                  // al-Shaykh al-Ṭūsī
+            Map.entry("ghurar-al-hikam", 510),                  // al-Āmidī
+            Map.entry("mishkat-al-anwar", 600),                 // ʿAlī b. al-Ḥasan al-Ṭabrisī, 6th-7th c.
+            Map.entry("mu-jam-al-ahadith-al-mu-tabara", 1440),  // Muḥammad Āṣif al-Muḥsinī
+            Map.entry("mizan-al-hikma", 1443));                 // Muḥammad Muḥammadī Rayshahrī
+
+    static final Comparator<Book> SHELF_ORDER = Comparator
+            .comparingInt((Book b) -> PRIMARY.contains(b.slug()) ? PRIMARY.indexOf(b.slug()) : PRIMARY.size())
+            .thenComparingInt(b -> COMPILER_DIED.getOrDefault(b.slug(), Integer.MAX_VALUE))
+            .thenComparing(Comparator.comparingLong(Book::count).reversed());
 
     /** Path segments the book routes claim, which a chapter slug must not collide with. */
     private static final Set<String> RESERVED_SEGMENTS = Set.of("volume", "part");
@@ -437,7 +471,9 @@ public class BookCatalog {
             String bookSlug = slugify(bookName);
             String title = text(key.get("chapter"));
             long count = bucket.docCount();
-            bookCounts.merge(bookSlug, count, Long::sum);
+            // A book's count is of its narrations: al-Faqih's mashyakha entries are in its
+            // contents (each its own chapter), but not counted as narrations.
+            bookCounts.merge(bookSlug, count - notNarrations(bucket), Long::sum);
 
             if (title.isBlank()) {
                 // Narrations with no chapter still count towards the book, but there is
@@ -479,7 +515,7 @@ public class BookCatalog {
                 chapterIndex.put(bookSlug + "/" + chapter.slug(), chapter);
             }
         }
-        loaded.sort(Comparator.comparingLong(Book::count).reversed());
+        loaded.sort(SHELF_ORDER);
 
         this.books = List.copyOf(loaded);
         this.booksBySlug = Map.copyOf(bySlug);
@@ -488,6 +524,13 @@ public class BookCatalog {
 
         LOGGER.info("Book catalog built: {} books, {} chapters in {}ms",
                 books.size(), chaptersBySlug.size(), System.currentTimeMillis() - startedAt);
+    }
+
+    private static final String NOT_NARRATIONS = "not_narrations";
+
+    private static long notNarrations(CompositeBucket bucket) {
+        var agg = bucket.aggregations().get(NOT_NARRATIONS);
+        return agg == null ? 0L : agg.filter().docCount();
     }
 
     /**
@@ -520,7 +563,8 @@ public class BookCatalog {
                                 // split a chapter in two wherever some of its narrations
                                 // lack the Arabic title.
                                 .aggregations("chapter_ar", t -> t.terms(f -> f.field("chapter_ar").size(1)))
-                                .aggregations("part_ar", t -> t.terms(f -> f.field("part_ar").size(1)))),
+                                .aggregations("part_ar", t -> t.terms(f -> f.field("part_ar").size(1)))
+                                .aggregations(NOT_NARRATIONS, t -> t.filter(CorpusKinds.notANarration()))),
                         Void.class);
 
                 CompositeAggregate aggregate = response.aggregations().get("chapters").composite();

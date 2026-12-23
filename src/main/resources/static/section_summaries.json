@@ -187,5 +187,29 @@
   "books/man-la-yahduruh-al-faqih/part/chapters-on-legal-cases-and-rulings": {
     "en": "Judgements and disputed cases: evidence and testimony, the duties of a judge, penalties, and the settlements applied where a matter is contested.",
     "ar": "القضايا والأحكام المتنازع فيها: البيّنة والشهادة، وواجبات القاضي، والحدود، وما يُصار إليه من الصلح عند التنازع."
+  },
+  "books/man-la-yahduruh-al-faqih/volume/5": {
+    "en": "Al-Ṣadūq’s mashyakha, not narrations. Having left the chains out of the book and begun each narration with the man whose book he took it from, he lists here, at its end, his own route to each of those men, so that every such narration can be traced back to him.",
+    "ar": "مشيخة الصدوق، وليست أحاديث. حذف الصدوق الأسانيد من كتابه وبدأ كل حديث بمن أخذه من كتابه، ثم ذكر هنا في آخره طريقه إلى كل واحد منهم، ليتصل به كل حديث من تلك الأحاديث."
+  },
+  "books/tahdhib-al-ahkam/volume/1": {
+    "en": "The first of the five volumes on this site, of Tahdhīb’s ten: the Book of Purification, in Bab Ul Qaim’s translation.",
+    "ar": "أول المجلدات الخمسة في هذا الموقع من مجلدات التهذيب العشرة: كتاب الطهارة، بترجمة منشورات باب القائم."
+  },
+  "books/tahdhib-al-ahkam/volume/2": {
+    "en": "The Book of Prayer, first part: its times, the qibla, the call to prayer, what one may pray in, how the prayer is performed, and forgetfulness in prayer.",
+    "ar": "كتاب الصلاة، الجزء الأول: المواقيت والقبلة والأذان والإقامة وما يُصلّى فيه وصفة الصلاة وأحكام السهو."
+  },
+  "books/tahdhib-al-ahkam/volume/3": {
+    "en": "The Book of Prayer, second part: mosques and Friday, congregational prayer, the prayer of the traveller, the prayers of the two Eids and of the eclipse, prayer over the dead, and other occasional prayers.",
+    "ar": "كتاب الصلاة، الجزء الثاني: المساجد والجمعة، وصلاة الجماعة، وصلاة المسافر، وصلاة العيدين والكسوف، والصلاة على الأموات، وصلوات أخرى."
+  },
+  "books/tahdhib-al-ahkam/volume/4": {
+    "en": "The Books of Zakāt and of Fasting, with khums and the spoils of war.",
+    "ar": "كتاب الزكاة وكتاب الصيام، ومعهما الخمس والغنائم."
+  },
+  "books/tahdhib-al-ahkam/volume/5": {
+    "en": "The Book of Ḥajj, from its obligation and the miqāts through iḥrām, ṭawāf, ʿArafāt, Muzdalifa and Minā to the farewell. The last of the five volumes on this site; Tahdhīb’s remaining five are not yet here.",
+    "ar": "كتاب الحج، من وجوبه والمواقيت إلى الإحرام والطواف وعرفات والمزدلفة ومنى والوداع. وهو آخر المجلدات الخمسة في هذا الموقع، ولم تُضف بعدُ مجلداته الخمسة الباقية."
   }
 }

@@ -8,6 +8,7 @@ import co.elastic.clients.elasticsearch.core.mget.MultiGetResponseItem;
 import co.elastic.clients.elasticsearch.core.search.Hit;
 import com.rewayaat.config.ESClientProvider;
 import com.rewayaat.core.QueryMode;
+import com.rewayaat.core.CorpusKinds;
 import com.rewayaat.core.QueryStringQueryResult;
 import com.rewayaat.service.HadithQueryService;
 import org.springframework.beans.factory.annotation.Value;
@@ -434,6 +435,7 @@ public class NarrationRepository {
                 .index(ESClientProvider.INDEX)
                 .query(q -> q.bool(b -> {
                     b.filter(f -> f.term(t -> t.field("chain_people.p.keyword").value(personId)));
+                    b.mustNot(CorpusKinds.notANarration());
                     if (book != null && !book.isBlank()) {
                         b.filter(f -> f.term(t -> t.field("book").value(book.trim())));
                     }

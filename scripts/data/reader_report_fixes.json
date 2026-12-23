@@ -1,0 +1,120 @@
+[
+ {
+  "id": "Man-La-Yahduruh-al-Faqih-Volume-3-Saduq:1323",
+  "field": "english",
+  "op": "replace",
+  "old": "best to his wives, and I am the best of you to my wives.",
+  "new": "best to his womenfolk, and I am the best of you to my womenfolk.",
+  "why": "«نساء» is the women of a man's household, not only his wives (reader report 2026-06-17)."
+ },
+ {
+  "id": "Al-Kafi-Volume-3-Kulayni:1645",
+  "field": "english",
+  "op": "replace",
+  "old": "al- Khatmi (officinal or marshmallow)",
+  "new": "al-khatmi (the marshmallow plant)",
+  "why": "«الخطمي» is the marsh-mallow plant used to wash the hair; a bare \"marshmallow\" reads as the sweet (reader report 2026-03-09)."
+ },
+ {
+  "id": "Al-Kafi-Volume-3-Kulayni:1646",
+  "field": "english",
+  "op": "replace",
+  "old": "washes his head with marshmallow on Friday",
+  "new": "washes his head with the marshmallow plant on Friday",
+  "why": "as Kāfī 3:1645"
+ },
+ {
+  "id": "Al-Kafi-Volume-3-Kulayni:1650",
+  "field": "english",
+  "op": "replace",
+  "old": "Washing one’s head with marshmallow every Friday",
+  "new": "Washing one’s head with the marshmallow plant every Friday",
+  "why": "as Kāfī 3:1645"
+ },
+ {
+  "id": "Al-Kafi-Volume-4-Kulayni:1892",
+  "field": "english",
+  "op": "replace",
+  "old": "wash his head with marshmallow.",
+  "new": "wash his head with the marshmallow plant.",
+  "why": "as Kāfī 3:1645"
+ },
+ {
+  "id": "Nahj-al-Balagha-Radi:102",
+  "op": "append_next",
+  "next": "Nahj-al-Balagha-Radi:103",
+  "why": "The book's paragraphs are separate narrations here, and this one is only the introduction («…فقال:»); the words it introduces are the next paragraph of the same section, so the page read as cut off (reader report on 1170, 2026-07-12). The next narration is kept as it is."
+ },
+ {
+  "id": "Nahj-al-Balagha-Radi:110",
+  "op": "append_next",
+  "next": "Nahj-al-Balagha-Radi:111",
+  "why": "The book's paragraphs are separate narrations here, and this one is only the introduction («…فقال:»); the words it introduces are the next paragraph of the same section, so the page read as cut off (reader report on 1170, 2026-07-12). The next narration is kept as it is."
+ },
+ {
+  "id": "Nahj-al-Balagha-Radi:154",
+  "op": "append_next",
+  "next": "Nahj-al-Balagha-Radi:155",
+  "why": "The book's paragraphs are separate narrations here, and this one is only the introduction («…فقال:»); the words it introduces are the next paragraph of the same section, so the page read as cut off (reader report on 1170, 2026-07-12). The next narration is kept as it is."
+ },
+ {
+  "id": "Nahj-al-Balagha-Radi:181",
+  "op": "append_next",
+  "next": "Nahj-al-Balagha-Radi:182",
+  "why": "The book's paragraphs are separate narrations here, and this one is only the introduction («…فقال:»); the words it introduces are the next paragraph of the same section, so the page read as cut off (reader report on 1170, 2026-07-12). The next narration is kept as it is."
+ },
+ {
+  "id": "Nahj-al-Balagha-Radi:233",
+  "op": "append_next",
+  "next": "Nahj-al-Balagha-Radi:234",
+  "why": "The book's paragraphs are separate narrations here, and this one is only the introduction («…فقال:»); the words it introduces are the next paragraph of the same section, so the page read as cut off (reader report on 1170, 2026-07-12). The next narration is kept as it is."
+ },
+ {
+  "id": "Nahj-al-Balagha-Radi:353",
+  "op": "append_next",
+  "next": "Nahj-al-Balagha-Radi:354",
+  "why": "The book's paragraphs are separate narrations here, and this one is only the introduction («…فقال:»); the words it introduces are the next paragraph of the same section, so the page read as cut off (reader report on 1170, 2026-07-12). The next narration is kept as it is."
+ },
+ {
+  "id": "Nahj-al-Balagha-Radi:530",
+  "op": "append_next",
+  "next": "Nahj-al-Balagha-Radi:531",
+  "why": "The book's paragraphs are separate narrations here, and this one is only the introduction («…فقال:»); the words it introduces are the next paragraph of the same section, so the page read as cut off (reader report on 1170, 2026-07-12). The next narration is kept as it is."
+ },
+ {
+  "id": "Nahj-al-Balagha-Radi:553",
+  "op": "append_next",
+  "next": "Nahj-al-Balagha-Radi:554",
+  "why": "The book's paragraphs are separate narrations here, and this one is only the introduction («…فقال:»); the words it introduces are the next paragraph of the same section, so the page read as cut off (reader report on 1170, 2026-07-12). The next narration is kept as it is."
+ },
+ {
+  "id": "Nahj-al-Balagha-Radi:746",
+  "op": "append_next",
+  "next": "Nahj-al-Balagha-Radi:747",
+  "why": "The book's paragraphs are separate narrations here, and this one is only the introduction («…فقال:»); the words it introduces are the next paragraph of the same section, so the page read as cut off (reader report on 1170, 2026-07-12). The next narration is kept as it is."
+ },
+ {
+  "id": "Nahj-al-Balagha-Radi:775",
+  "op": "append_next",
+  "next": "Nahj-al-Balagha-Radi:776",
+  "why": "The book's paragraphs are separate narrations here, and this one is only the introduction («…فقال:»); the words it introduces are the next paragraph of the same section, so the page read as cut off (reader report on 1170, 2026-07-12). The next narration is kept as it is."
+ },
+ {
+  "id": "Nahj-al-Balagha-Radi:835",
+  "op": "append_next",
+  "next": "Nahj-al-Balagha-Radi:836",
+  "why": "The book's paragraphs are separate narrations here, and this one is only the introduction («…فقال:»); the words it introduces are the next paragraph of the same section, so the page read as cut off (reader report on 1170, 2026-07-12). The next narration is kept as it is."
+ },
+ {
+  "id": "Nahj-al-Balagha-Radi:1049",
+  "op": "append_next",
+  "next": "Nahj-al-Balagha-Radi:1050",
+  "why": "The book's paragraphs are separate narrations here, and this one is only the introduction («…فقال:»); the words it introduces are the next paragraph of the same section, so the page read as cut off (reader report on 1170, 2026-07-12). The next narration is kept as it is."
+ },
+ {
+  "id": "Nahj-al-Balagha-Radi:1170",
+  "op": "append_next",
+  "next": "Nahj-al-Balagha-Radi:1171",
+  "why": "The book's paragraphs are separate narrations here, and this one is only the introduction («…فقال:»); the words it introduces are the next paragraph of the same section, so the page read as cut off (reader report on 1170, 2026-07-12). The next narration is kept as it is."
+ }
+]
