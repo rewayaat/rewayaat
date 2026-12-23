@@ -62,7 +62,7 @@ public class FindSimilarTool implements McpTool {
                 + "parallel reports of the same hadith across different books, or the "
                 + "complementary rulings that sit around one in the law.\n\n"
                 + "Ids come from `search` or `search_hadith`. Not every narration has links: "
-                + "43,390 of 57,046 do.";
+                + "43,056 of 56,651 do.";
     }
 
     @Override

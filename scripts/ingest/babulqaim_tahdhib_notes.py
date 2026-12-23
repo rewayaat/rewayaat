@@ -42,8 +42,13 @@ def split_footnote(english):
 TAG = re.compile(r"</?[a-zA-Z][^>]*>")
 
 
+# The modern editor's footnote at the foot of vol. 1 p. 71, which the digital text runs into
+# al-Ṭūsī's words (1:189). Bab Ul Qaim's translation, made from the printed page, leaves it out.
+EDITOR = re.compile(r"\s*ولم يرو البيت منصوبا الا سيبويه.*?وانها لهم دون غيرهم(?=\.)", re.S)
+
+
 def untag(text):
-    return re.sub(r"[ \t]{2,}", " ", TAG.sub("", text)).strip()
+    return re.sub(r"[ \t]{2,}", " ", EDITOR.sub("", TAG.sub("", text))).strip()
 
 
 def para(text):
