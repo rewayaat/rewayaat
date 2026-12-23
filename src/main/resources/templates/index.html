@@ -1061,10 +1061,7 @@
                                         <div class="row g-4 hadith-reading-row">
                                             <div class="col-12 col-lg-6" v-if="!arabicSite">
                                                 <div class="hadith-text-block hadith-text-block--primary">
-                                                    <details class="ai-chip" v-if="narration.ai_generated === true">
-                                                        <summary class="ai-chip__label" th:text="#{card.ai}">AI-generated translation</summary>
-                                                        <p class="ai-chip__note" th:text="#{card.ai.note}">Translated from the Arabic by AI. Check the Arabic before relying on it.</p>
-                                                    </details>
+                                                    <span class="ai-chip" v-if="narration.ai_generated === true" th:text="#{card.ai}">AI Translation</span>
                                                     <div class="hadith-chain" v-if="narration.englishChain" v-html="narration.englishChain"></div>
                                                     <div class="hadith-english" v-html="narration.englishContent || narration.english"></div>
                                                 </div>

@@ -24,8 +24,6 @@ BOOKS = {
     "wasail": {"book": "Wasāʾil al-Shīʿa", "book_ar": "وسائل الشيعة", "source": "Shaykh Muḥammad b. al-Ḥasan al-Ḥurr al-ʿĀmilī",
                "source_ar": "الشيخ محمد بن الحسن الحر العاملي", "who": "Al-Ḥurr al-ʿĀmilī", "who_ar": "الحر العاملي"},
 }
-EDITION = "English translated from the Arabic by AI for the Hadith Database (2026)"
-EDITION_AR = "ترجمة إنجليزية بالذكاء الاصطناعي (٢٠٢٦)"
 FOLD = str.maketrans("أإآٱىیکةؤئ", "ااااييكهوي")
 
 
@@ -272,7 +270,7 @@ def main():
                "section": parts.get(r["sub_ar"], ""), "section_ar": r["sub_ar"],
                "chapter": title.get("title_en", ""), "chapter_ar": re.sub(r"^\d+ ?-? ?", "", title.get("title_ar") or r["chapter_ar"]),
                "arabic": r["arabic"], "english": en["english"] if en else "", "ai_generated": True,
-               "edition": EDITION, "edition_ar": EDITION_AR, "topic_tags": mine or tags.get(r["id"]) or [],
+               "topic_tags": mine or tags.get(r["id"]) or [],
                "notes": "".join(notes), "notes_ar": "".join(notes_ar), "tags": ["source:openiti", "translation:ai"]}
         out.write(json.dumps({k: v for k, v in doc.items() if v not in ("", [])}, ensure_ascii=False) + "\n")
         linked = next((insights[t] for t in twins[r["id"]] if t in insights), None)

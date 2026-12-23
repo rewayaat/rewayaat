@@ -2428,14 +2428,10 @@ main.container::before {
     border-radius: var(--radius-sm);
 }
 
-/* Who made the English: a chip above the translation that opens to one sentence. A <details>, so it
-   works without script, by keyboard and by touch, on the search card and the hadith page alike. */
+/* Who made the English: a plain label above the translation. */
 .ai-chip {
-    margin: 0 0 0.6rem;
-}
-
-.ai-chip__label {
     display: inline-block;
+    margin: 0 0 0.6rem;
     padding: 0.15rem 0.6rem;
     font-size: 0.74rem;
     font-weight: 600;
@@ -2444,23 +2440,6 @@ main.container::before {
     background: #f5f0fc;
     border: 1px solid #cdb8ea;
     border-radius: 999px;
-    cursor: pointer;
-    list-style: none;
-}
-
-.ai-chip__label::-webkit-details-marker {
-    display: none;
-}
-
-.ai-chip__label:focus-visible {
-    outline: 2px solid #5b3a8c;
-    outline-offset: 2px;
-}
-
-.ai-chip__note {
-    margin: 0.35rem 0 0;
-    font-size: 0.84rem;
-    color: var(--text-secondary);
 }
 
 /* Scholarly apparatus: a cool teal panel with a cyan-green rule, so notes

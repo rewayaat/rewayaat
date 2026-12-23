@@ -89,11 +89,10 @@ index built from production's current documents, alias flip, restart, live check
 ## The AI chip
 
 - Field `ai_generated` (boolean) on the document, `HadithObject` and `CARD_FIELDS`.
-- Chip **"AI-generated translation"** beside the English text, on the search card (`vue-components.js`)
-  and the hadith page (`hadith-card.html`). Tapping it says: "Translated from the Arabic by AI. Check the
-  Arabic before relying on it." It never suggests that the narration itself is AI-generated.
+- Chip **"AI Translation"** above the English text, on the search card (`index.html`) and the hadith page
+  (`hadith-card.html`). A plain label: it opens nothing and carries no advice (the user's decision).
 - The Arabic site shows no English, so no chip there; the book introduction still says it.
-- Also in the Edition line, in copied and shared text, and in the connector's results.
+- No Edition line: an AI translation is not an edition. The connector still says the English is by AI.
 
 ## Introductions
 
@@ -102,8 +101,7 @@ known as Shaykh al-Ṭāʾifa (d. 460/1067). After *Tahdhīb al-Aḥkām* he gat
 appear to conflict. Each chapter opens with the reports he relies on, then gives those that seem to
 oppose them and explains how they can be reconciled. His explanations appear in the notes beneath the
 narrations. **The English translation of this book was made by AI from the Arabic and is marked on every
-narration. It has not been published or approved by a scholar; please check the Arabic before relying on
-it.** The Arabic text is from OpenITI."
+narration. It has not been published or approved by a scholar.** The Arabic text is from OpenITI."
 
 **Wasāʾil (draft).** "The great legal hadith collection of Muḥammad b. al-Ḥasan al-Ḥurr al-ʿĀmilī
 (d. 1104/1693). He arranged close to 36,000 narrations from the Four Books and many other works by legal
