@@ -2431,6 +2431,8 @@ main.container::before {
 /* Who made the English: a plain label above the translation. */
 .ai-chip {
     display: inline-block;
+    align-self: flex-start;
+    width: fit-content;
     margin: 0 0 0.6rem;
     padding: 0.15rem 0.6rem;
     font-size: 0.74rem;
