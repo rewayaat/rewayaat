@@ -54,6 +54,9 @@ public final class NarrationView {
             out.put("not_a_narration", MASHYAKHA_NOTE);
         }
         out.put("english", str(source.get("english")));
+        if (Boolean.TRUE.equals(source.get("ai_generated"))) {
+            out.put("translation_note", "English translated from the Arabic by AI; say so when quoting it.");
+        }
         putIfPresent(out, "arabic", str(source.get("arabic")));
         List<String> gradings = gradings(source.get("gradings"));
         if (!gradings.isEmpty()) {

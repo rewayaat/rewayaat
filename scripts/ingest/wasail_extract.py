@@ -48,6 +48,41 @@ def rising(marks):
     return out[::-1]
 
 
+def recover(text, marks):
+    """Narrations whose running number the file dropped: found by their number in the chapter.
+
+    Every fifth one is printed "- 15 - " alone. Between two marks that leave a gap, the next
+    number in the chapter (or 1, after a new heading) is looked for, no more often than the gap allows.
+    """
+    out = []
+    for i, m in enumerate(marks):
+        out.append(m)
+        end = marks[i + 1] if i + 1 < len(marks) else None
+        if not end:
+            continue
+        num, k, at = m[0], m[1], m[3]
+        for _ in range(end[0] - m[0] - 1):
+            want = [k + 1]
+            hit = None
+            for w in want + [1]:
+                area = text[at:end[2]]
+                base = 0
+                if w == 1:
+                    h = CHAPTER.search(area)
+                    if not h:
+                        continue
+                    base = h.end()
+                found = re.compile(r"(?<=[\s.:)؟])(?:- ?%d ?-?|%d ?-) ?(?=[\u0621-\u064a(])(?!باب)" % (w, w)).search(area, base)
+                if found and (hit is None or found.start() < hit[1].start()):
+                    hit = (w, found)
+            if not hit:
+                break
+            k, num = hit[0], num + 1
+            out.append((num, k, at + hit[1].start(), at + hit[1].end()))
+            at += hit[1].end()
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", type=Path, required=True)
@@ -68,6 +103,7 @@ def main():
     text = "".join(text)
     offsets = [s[0] for s in starts]
     marks = rising([(int(m[1]), int(m[2]), m.start(), m.end()) for m in MARK.finditer(text) if int(m[1]) <= 35900])
+    marks = recover(text, marks)
     group, chapter, records, last = ("", ""), "", [], 0
     for n, (num, k, start, end) in enumerate(marks):
         gap = text[last:start]                       # from the last mark to this one: narration, then any headings
