@@ -104,6 +104,12 @@ COMPILERS = {
     "Kitāb al-Ghayba": "n001093",
     "Kitāb al-Zuhd": "n067140", "Kitāb al-Muʾmin": "n067140",
 }
+#: Al-Istibṣār is al-Ṭūsī's own selection from Tahdhīb al-Aḥkām, so a chain in it is as a rule
+#: one Tahdhīb already prints: one witness, not two. Its narrations are counted and listed like
+#: any other, but where another book holds a pair, that book alone says which way round it is.
+#: Counted twice, the one line printing Muʿāwiya b. Wahb ahead of Ṣafwān («موسى بن القاسم عن
+#: معاوية بن وهب عن صفوان») outweighed the five that print him after.
+REPEATS = {"Al-Istibṣār"}
 _OPENING = re.compile(r"^[\s\d٠-٩\-–.:,،()]*(?:(?:حدثنا|حدثني|اخبرنا|اخبرني)[\s:،,]*)?$")
 
 
@@ -175,6 +181,9 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
     # one: an index that calls him the other's teacher has the pair the wrong way round, or
     # the wrong man (relations_check.turn_by_order reads this).
     ahead = defaultdict(Counter)
+    # The same three counts from the books that repeat another's chains (REPEATS), kept apart.
+    again = defaultdict(Counter)
+    ahead_again = defaultdict(Counter)
     # The compiler's shaykhs: the man a chain opens with, nothing but «حدثنا» before him. And
     # the men al-Kāfī opens chains with after «عدة من أصحابنا»: a chain that opens with one
     # of them bare is suspended (taʿlīq) from the one before, not heard from him directly —
@@ -186,6 +195,7 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
     # which reaches men whose death years no book gives (relations_check.flag_places).
     places = defaultdict(list)
     for links in _chains(host, index):
+        repeats = bool(links) and links[0].get("book") in REPEATS
         if links and (links[-1].get("p") or "").startswith(IMAM_PREFIX):
             depth = 0
             for j in range(len(links) - 2, -1, -1):
@@ -219,7 +229,7 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
                     pairs.add((one, other))
         for one, other in pairs:
             if (other, one) not in pairs:
-                ahead[one][other] += 1
+                (ahead_again if repeats else ahead)[one][other] += 1
         compiler = COMPILERS.get(links[0].get("book")) if links else None
         shaykh = links[0].get("p") if links else None
         if compiler and shaykh and shaykh != compiler and not shaykh.startswith(IMAM_PREFIX):
@@ -244,9 +254,24 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
                 if nxt and nxt != who:
                     after[who][nxt] += 1
                     before[nxt][who] += 1
+                    if repeats:
+                        again[who][nxt] += 1
                     if span.get("h"):
                         held[who][nxt].add(span["h"])
                         held[nxt][who].add(span["h"])
+    only_again = [(one, other, count) for one, others in ahead_again.items()
+                  for other, count in others.items()
+                  if not ahead[one].get(other) and not ahead[other].get(one)]
+    for one, other, count in only_again:
+        ahead[one][other] = count
+
+    def weight(one, other):
+        """How many chains say `one` took from `other`: the other books' where they hold the
+        pair at all, either way round, and the repeating books' only where they do not."""
+        forth, back = after[one].get(other, 0), after[other].get(one, 0)
+        own = forth - again[one].get(other, 0)
+        return own if own or back - again[other].get(one, 0) else forth
+
     shaykhs = defaultdict(dict)
     for shaykh, by in compiled.items():
         for compiler, ids in by.items():
@@ -259,11 +284,11 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
     out = {}
     for who in set(before) | set(after) | set(together) | set(ahead) | set(shaykhs) | set(place):
         kept_before = {k: v for k, v in before[who].items()
-                       if v >= least and not k.startswith(IMAM_PREFIX)
-                       and v >= DOMINANT * after[who].get(k, 0)}
+                       if not k.startswith(IMAM_PREFIX) and weight(k, who) >= least
+                       and weight(k, who) >= DOMINANT * weight(who, k)}
         kept_after = {k: v for k, v in after[who].items()
-                      if v >= least and not k.startswith(IMAM_PREFIX)
-                      and v >= DOMINANT * before[who].get(k, 0)}
+                      if not k.startswith(IMAM_PREFIX) and weight(who, k) >= least
+                      and weight(who, k) >= DOMINANT * weight(k, who)}
         # And the same pairings with both limits lifted: every man the corpus ever stands
         # next to him, which way round and how often not asked. Neither limit holds once a
         # rijālī index has named the pairing itself. The order is then the book's claim and

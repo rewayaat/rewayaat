@@ -58,7 +58,9 @@ public final class BookShelf {
             Map.entry("fada-il-al-shi-a", "#142c20"),
             Map.entry("ghurar-al-hikam", "#111827"),
             Map.entry("mizan-al-hikma", "#16213d"),
-            Map.entry("mishkat-al-anwar", "#5c1416"));
+            Map.entry("mishkat-al-anwar", "#5c1416"),
+            Map.entry("tahdhib-al-ahkam", "#45121b"),
+            Map.entry("al-istibsar", "#16213d"));
     private static final String PLAIN_LEATHER = "#16213d";
 
     private static final String COVERS = "static/img/books/covers/";

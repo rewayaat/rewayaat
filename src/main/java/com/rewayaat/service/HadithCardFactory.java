@@ -46,7 +46,7 @@ public class HadithCardFactory {
         List<String> translated = List.of("book", "part", "section", "chapter", "source",
                 "edition", "publisher", "notes");
         List<String> fields = new ArrayList<>(List.of(
-                "number", "english", "arabic", "volume", "topic_tags", "llm_similar", "kind",
+                "number", "english", "arabic", "volume", "topic_tags", "llm_similar", "kind", "ai_generated",
                 // chain_links / chain_links_en are the spans that turn the names inside the
                 // printed isnad into links. Without them the card still draws its RIJAL
                 // panel from chain_people, so the omission read as "the panel works, the
@@ -126,6 +126,8 @@ public class HadithCardFactory {
         row.put("arabic", firstNonBlank(str(segmented.get("arabicContent")), str(source.get("arabic"))));
         row.put("notes", notesFor(source, locale));
         // An entry of al-Ṣadūq's mashyakha: part of the book, not a narration.
+        // The English, never the narration: the card says who translated it, not who said it.
+        row.put("aiGenerated", Boolean.TRUE.equals(source.get("ai_generated")));
         row.put("notANarration", CorpusKinds.MASHYAKHA.equals(source.get(CorpusKinds.FIELD)));
         row.put("metadata", metadataRows(source, number, locale));
         row.put("tags", topicTags(source, tagBase, locale));

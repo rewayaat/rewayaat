@@ -292,3 +292,24 @@ def test_a_name_the_books_call_shared_needs_the_chain():
     data = index(filed("n1", "إسحاق بياع اللؤلؤ", "أبي إسحاق", students=["شريك"]))
     outcomes, _ = read(data, "شريك", "أبي إسحاق")
     assert outcomes[1][1] == "n1", outcomes
+
+
+def chain(*steps):
+    return [{"text": text, "start": 0, "outcome": "one", "person_id": person} for text, person in steps]
+
+
+def test_ahmad_ibn_muhammad_after_a_teacher_of_al_tusi_is_that_teachers_man():
+    for teacher, man, father in (("n001092", "n031678", "n001068"), ("n032442", "n016517", "n034836")):
+        rows = cr.tusi_teachers(chain(("الشيخ", teacher), ("أحمد بن محمد", "n000220"), ("أبيه", None)))
+        assert [r.get("person_id") for r in rows] == [teacher, man, father], rows
+    rows = cr.tusi_teachers(chain(("الشيخ", "n001092"), ("أحمد بن محمد", "n000220"), ("علي", None)))
+    assert rows[1]["person_id"] == "n000220", "only «عن أبيه» shows which Aḥmad this is"
+    rows = cr.tusi_teachers(chain(("سعد", "n000492"), ("أحمد بن محمد", "n000220"), ("أبيه", None)))
+    assert rows[1]["person_id"] == "n000220", rows
+
+
+def test_jafar_from_his_father_is_the_imam_unless_the_man_before_lived_too_late():
+    rows = cr.sadiq_from_his_father(chain(("السكوني", "n000063"), ("جعفر", None), ("أبيه", None)))
+    assert [r.get("imam_id") for r in rows] == [None, "i06", "i05"], rows
+    rows = cr.sadiq_from_his_father(chain(("محمد بن أحمد بن يحيى", "n000966"), ("جعفر", None), ("أبيه", None)))
+    assert not rows[1].get("imam_id"), rows

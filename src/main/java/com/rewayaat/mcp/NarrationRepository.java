@@ -53,7 +53,7 @@ public class NarrationRepository {
      */
     private static final List<String> SUMMARY_FIELDS = List.of(
             "book", "volume", "part", "section", "chapter", "number",
-            "english", "arabic", "gradings", "topic_tags", "kind");
+            "english", "arabic", "gradings", "topic_tags", "kind", "ai_generated");
 
     /**
      * The fields a tool search runs over, and what each is worth.

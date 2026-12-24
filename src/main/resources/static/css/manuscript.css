@@ -2428,6 +2428,22 @@ main.container::before {
     border-radius: var(--radius-sm);
 }
 
+/* Who made the English: a plain label above the translation. */
+.ai-chip {
+    display: inline-block;
+    align-self: flex-start;
+    width: fit-content;
+    margin: 0 0 0.6rem;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #5b3a8c;
+    background: #f5f0fc;
+    border: 1px solid #cdb8ea;
+    border-radius: 999px;
+}
+
 /* Scholarly apparatus: a cool teal panel with a cyan-green rule, so notes
    read as marginalia rather than as a continuation of the narration itself.
    The card grows to fit them, so nothing here competes for the text's height. */

@@ -22,6 +22,7 @@ class BookCatalogShelfOrderTest {
                 book("another-new-book", 900),
                 book("al-tawhid", 600),
                 book("al-amali", 1000),
+                book("al-istibsar", 5551),
                 book("tahdhib-al-ahkam", 7008),
                 book("risalat-al-huquq", 51),
                 book("man-la-yahduruh-al-faqih", 6379),
@@ -31,7 +32,8 @@ class BookCatalogShelfOrderTest {
         books.sort(BookCatalog.SHELF_ORDER);
 
         assertEquals(List.of(
-                "al-kafi", "man-la-yahduruh-al-faqih", "tahdhib-al-ahkam", // the Four Books
+                "al-kafi", "man-la-yahduruh-al-faqih", "tahdhib-al-ahkam",
+                "al-istibsar",                                               // the Four Books
                 "risalat-al-huquq", "kitab-al-zuhd",                         // by compiler's death
                 "al-amali", "al-tawhid",                                     // al-Saduq: larger first
                 "ghurar-al-hikam", "mizan-al-hikma",

@@ -77,3 +77,17 @@ def test_a_book_at_the_front_is_prose_and_not_a_man():
     """Trimming «كتاب» off the front leaves «المحاسن», a book read as a man. Held there, the
     word makes the run what it is."""
     assert not any(k == "name" for k, _ in kinds("ومن كتاب المحاسن عن أبيه"))
+
+
+def test_al_tusis_prose_is_not_a_man():
+    for lead in ("وما رواه الحسين بن سعيد عن صفوان", "فأما ما رواه الحسين بن سعيد عن صفوان"):
+        found = kinds(lead)
+        assert not any(kind == "name" and text in ("وما", "فأما", "فأما ما") for kind, text in found), found
+        assert ("name", "الحسين بن سعيد") in found, found
+
+
+def test_a_pronoun_before_and_half_an_honorific_after_are_not_part_of_the_name():
+    mention = cm.tidied({"text": "ذلك الحسين بن سعيد", "start": 10, "end": 28})
+    assert (mention["text"], mention["start"], mention["end"]) == ("الحسين بن سعيد", 14, 28), mention
+    mention = cm.tidied({"text": "علي (عل", "start": 5, "end": 12})
+    assert (mention["text"], mention["start"], mention["end"]) == ("علي", 5, 8), mention

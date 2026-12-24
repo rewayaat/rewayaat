@@ -36,7 +36,7 @@ public class VersesForHadithTool implements McpTool {
 
     /** Measured when the index was built; see docs/pipelines/quranic-insights.md. */
     private static final String COVERAGE =
-            "9,352 of the 56,651 narrations have at least one.";
+            "10,944 of the 62,202 narrations have at least one.";
 
     private final QuranicInsightsService insights;
     private final NarrationRepository repository;

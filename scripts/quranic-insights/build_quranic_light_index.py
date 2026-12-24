@@ -263,7 +263,10 @@ def start_scroll():
     return body
 
 def books_query(books):
-    """match_all, or a terms filter on `book` for a |-separated list."""
+    """match_all, or a terms filter on `book` for a |-separated list, or the ids in QURANIC_LIGHT_IDS_FILE."""
+    ids_file = os.environ.get("QURANIC_LIGHT_IDS_FILE")
+    if ids_file:   # one id a line: a new book's narrations that no reviewed twin covers, or one worker's share of them
+        return {"ids": {"values": Path(ids_file).read_text(encoding="utf-8").split()}}
     names = [b.strip() for b in (books or "").split("|") if b.strip()]
     return {"terms": {"book": names}} if names else {"match_all": {}}
 
