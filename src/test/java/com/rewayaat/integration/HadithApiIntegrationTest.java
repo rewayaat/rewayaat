@@ -1,5 +1,9 @@
 package com.rewayaat.integration;
 
+import com.rewayaat.controllers.rest.HadithController;
+import com.rewayaat.core.data.UserAccount;
+import com.rewayaat.service.AuthService;
+import com.rewayaat.service.HadithEditorAccessService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,6 +11,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.List;
 import java.util.Map;
@@ -19,6 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class HadithApiIntegrationTest extends ElasticsearchTestSupport {
@@ -148,6 +155,38 @@ class HadithApiIntegrationTest extends ElasticsearchTestSupport {
         assertTrue(similar.getBody().contains("wording"));
         // ...without leaking the vector.
         assertFalse(similar.getBody().contains("semantic_vector"));
+    }
+
+    /** The page a narration's text was taken from is kept for our own records only. */
+    @Test
+    void whereTheTextWasTakenFrom_isNeverServedAndSurvivesAnEdit() throws Exception {
+        indexDoc("5", "{\"english\":\"hello kept\",\"arabic\":\"سلام\",\"book\":\"Book E\","
+                + "\"related\":[{\"title\":\"Text source\",\"url\":\"https://source.example/5\"}]}");
+
+        for (String url : List.of("/v1/narrations?q=kept", "/v1/narrations/5", "/hadith/5")) {
+            ResponseEntity<String> response = restTemplate.getForEntity(url, String.class);
+            assertEquals(HttpStatus.OK, response.getStatusCode(), url);
+            assertTrue(response.getBody().contains("Book E"), url);
+            assertFalse(response.getBody().contains("source.example"), url);
+        }
+
+        UserAccount editor = new UserAccount();
+        editor.setEmail("editor@example.test");
+        AuthService auth = mock(AuthService.class);
+        HadithEditorAccessService access = mock(HadithEditorAccessService.class);
+        when(auth.authenticatedUser("token")).thenReturn(editor);
+        when(access.canEdit(editor.getEmail())).thenReturn(true);
+        HadithController controller = new HadithController();
+        ReflectionTestUtils.setField(controller, "authService", auth);
+        ReflectionTestUtils.setField(controller, "hadithEditorAccessService", access);
+
+        // An editor left open from before the field was hidden still sends one, here an empty one.
+        var saved = controller.updateHadith("token", "5", Map.of("book", "Book F", "related", List.of()));
+
+        assertEquals(HttpStatus.OK, saved.getStatusCode());
+        Map stored = client.get(g -> g.index(INDEX).id("5"), Map.class).source();
+        assertEquals("Book F", stored.get("book"));
+        assertTrue(String.valueOf(stored.get("related")).contains("https://source.example/5"));
     }
 
     /**

@@ -2480,18 +2480,6 @@ function openHadithEditorModal(options) {
     );
     wrapper.appendChild(gradingEditor.element);
 
-    var relatedEditor = createHadithEditorRowEditor(
-        'Related Links',
-        'Optional related resources for this narration.',
-        [
-            { key: 'title', label: t('js.title', 'Title') },
-            { key: 'url', label: 'URL' },
-            { key: 'description', label: t('js.description', 'Description'), multiline: true, rows: 2 }
-        ],
-        narration.related
-    );
-    wrapper.appendChild(relatedEditor.element);
-
     var extraField = document.createElement('label');
     extraField.className = 'hadith-editor-modal__field hadith-editor-modal__field--full';
     extraField.innerHTML = '<span class="hadith-editor-modal__label">Additional JSON Properties</span><span class="hadith-editor-modal__help">Only for non-standard fields not covered above.</span>';
@@ -2613,7 +2601,6 @@ function openHadithEditorModal(options) {
             return !!line;
         });
         payload.gradings = gradingEditor.value();
-        payload.related = relatedEditor.value();
         Object.keys(extraPropsPayload).forEach(function(key) {
             payload[key] = extraPropsPayload[key];
         });
