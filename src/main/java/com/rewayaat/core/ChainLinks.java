@@ -165,6 +165,18 @@ public final class ChainLinks {
         }
     }
 
+    /** Where {@code name} sits in {@code chain} at {@code start}, or up to three characters off. */
+    static int near(String chain, String name, int start) {
+        for (int shift = 0; shift <= 3; shift++) {
+            for (int at : new int[] {start - shift, start + shift}) {
+                if (at >= 0 && at + name.length() <= chain.length() && chain.startsWith(name, at)) {
+                    return at;
+                }
+            }
+        }
+        return -1;
+    }
+
     private static List<Span> spans(String chain, Object stored) {
         List<Span> spans = new ArrayList<>();
         if (!(stored instanceof List<?> rows)) {
@@ -178,11 +190,22 @@ public final class ChainLinks {
             int end = number(link.get("e"));
             String person = text(link.get("p"));
             String covers = text(link.get("t"));
-            if (person.isEmpty() || start < 0 || end <= start || end > chain.length()) {
+            if (person.isEmpty() || start < 0 || end <= start) {
                 continue;
             }
-            if (!covers.isEmpty() && !chain.substring(start, end).equals(covers)) {
-                continue;  // the text moved under the offsets; leave this name unlinked
+            if (!covers.isEmpty()) {
+                // Offsets count from the trimmed text, but some books' Arabic links were
+                // measured before a leading space was trimmed (al-Kāfī 1, Thawāb al-Aʿmāl:
+                // 2,400 chains lost every name). The exact name a few characters away is
+                // the same name; anything further has really moved, and stays unlinked.
+                int found = near(chain, covers, start);
+                if (found < 0) {
+                    continue;
+                }
+                end = found + (end - start);
+                start = found;
+            } else if (end > chain.length()) {
+                continue;
             }
             spans.add(new Span(start, end, person, text(link.get("g"))));
         }
