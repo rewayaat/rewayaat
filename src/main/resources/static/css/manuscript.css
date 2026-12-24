@@ -17267,10 +17267,33 @@ html[lang="ar"] .support-line__text { line-height: 1.9; }
 :root:has(#welcome .home-hero) .home-section-subtitle a:hover,
 :root:has(#welcome .home-hero) .recent-updates-more:hover { color: #ffe2a0; }
 
-/* The bookcase stands in the sky with a little light on it. */
-/* A box shadow, not a drop-shadow filter: a filter on something this tall is redrawn
-   whenever anything on the page moves, which took the page to a few frames a second. */
-:root:has(#welcome .home-hero) .home-browse .bookcase { box-shadow: 0 28px 60px rgba(0, 0, 0, 0.5), 0 0 80px rgba(233, 196, 106, 0.07); }
+/* The home page's shelves stand on the night sky itself, with no case or wall round them: a
+   light wall was a glaring slab in a dark page, and a dark one hid the books. Each book has
+   lamplight behind it so its edges show, and the names turn light. /books keeps its wall. */
+:root:has(#welcome .home-hero) .home-browse .bookcase {
+    --ink: #f8eed6;
+    --ink-soft: rgba(226, 232, 244, 0.8);
+    --accent: #f0cf7f;
+    --cast: 0, 0, 0;
+    padding-top: 0;
+    background: none;
+    box-shadow: none;
+}
+:root:has(#welcome .home-hero) .home-browse .bookcase::before,
+:root:has(#welcome .home-hero) .home-browse .bookcase::after { display: none; }
+/* A gradient, not a blur filter: a filter on something this tall is redrawn whenever anything
+   on the page moves. It reaches into the gaps, so a row reads as one run of light. An empty place
+   at the end of the last row has no book to light. */
+:root:has(#welcome .home-hero) .home-browse .shelf-book:not(.shelf-book--gap) .shelf-book__stand::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -14px calc(var(--gap) * -1) 0;
+    background: radial-gradient(ellipse 50% 54% at 50% 56%, rgba(255, 208, 140, 0.5), rgba(255, 196, 120, 0.26) 55%, rgba(255, 190, 110, 0.07) 82%, transparent);
+    pointer-events: none;
+}
+/* The iron brackets are lost on the sky; these are brass. */
+:root:has(#welcome .home-hero) .home-browse .shelf-book__bracket { filter: brightness(3.2) sepia(0.7) saturate(1.8); }
 
 /* The footer was already night blue; its own top margin is now the sky. */
 :root:has(#welcome .home-hero) .site-footer { margin-top: 3rem; background: rgba(4, 10, 22, 0.72); }
@@ -17278,36 +17301,6 @@ html[lang="ar"] .support-line__text { line-height: 1.9; }
 /* On phones the section headings ran to the screen's edge; on the sky that shows. */
 @media (max-width: 640px) {
     #welcome .home-section-header { padding-inline: 16px; }
-}
-
-/* The bookcase at night: a lamplit alcove. The papered wall was a bright cream panel in
-   a dark page; here it is dark walnut, the lattice only catches the light, and each book
-   stands in its own warm pool, so the books are what is lit. The labels under the ledges
-   turn light to read on it. Home page only: /books keeps the papered wall. */
-:root:has(#welcome .home-hero) .home-browse .bookcase {
-    --wall-hi: #2e2016;
-    --wall: #21170f;
-    --wall-lo: #170f09;
-    --cast: 0, 0, 0;
-    --ink: #f1e4c8;
-    --ink-soft: rgba(233, 214, 178, 0.66);
-    --accent: #f0cf7f;
-    background:
-        radial-gradient(ellipse 70% 40% at 50% 0%, rgba(255, 196, 120, 0.14), transparent 72%),
-        radial-gradient(ellipse 120% 95% at 50% 40%, transparent 50%, rgba(0, 0, 0, 0.45)),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='rgba(233,196,106,0.075)' stroke-width='1'%3E%3Cpath transform='translate(32 32)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(64 0)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(0 64)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(64 64)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath d='M10 10L22 22M42 22L54 10M22 42L10 54M42 42L54 54'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 64px 64px,
-        linear-gradient(var(--wall-hi), var(--wall) 55%, var(--wall-lo));
-    box-shadow:
-        inset 0 14px 22px -10px rgba(0, 0, 0, 0.7),
-        inset 0 0 0 1px rgba(0, 0, 0, 0.5),
-        inset 0 0 50px rgba(0, 0, 0, 0.45),
-        0 28px 60px rgba(0, 0, 0, 0.5),
-        0 0 80px rgba(233, 196, 106, 0.07);
-}
-/* A pool of lamplight on the wall behind each book. Each book carries its own, so a row
-   reads as one run of light whatever the column count. */
-:root:has(#welcome .home-hero) .home-browse .shelf-book__stand {
-    background: radial-gradient(ellipse 72% 62% at 50% 52%, rgba(255, 186, 104, 0.2), rgba(255, 186, 104, 0.06) 55%, transparent 75%);
 }
 
 /* Recent Updates and the disclaimer: the white cards were the brightest thing on the
