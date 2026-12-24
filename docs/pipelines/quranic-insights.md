@@ -511,3 +511,20 @@ Three more passes, all through the same `--link-overrides` file (now
 
 Result: main 9,674 docs + al-Istibsar 1,577 = 11,251; 18,971 verse-link records; 10,794
 narrations keep at least one link. Every verse page's count matched its list (2,875 verses).
+
+## "Explains" links re-judged (2026-12-24, insights_v7)
+
+A fresh blind audit of 370 live links (insights_v6) found every `explains` link that quotes or
+numbers its verse right (72 of 72 over two audits); every wrong one had no citation. The 944
+uncited `explains` links were re-read against a rubric with four outcomes: keep, move (to the verse
+the narration explains), `theme` (makes the verse's point without explaining it) or hide. Entries
+carry `"kind": "explains"` in the same override files (al-Istibsar's in its own). Calibration on the
+46 audited links: all 15 the audit called explanations kept, all 9 it called unrelated hidden or
+relabelled. Every move passed the 3-gram check. All verdicts that changed a link were checked for
+the verse's wording in the narration's full Arabic. Readers had missed it in long narrations, so 9
+were reversed (e.g. al-Kāfī 8:2 «هم أهل الذكر الذين أمر الله هذه الأمة بسؤالهم» stays on 16:43).
+
+Result: 501 kept, 221 relabelled, 55 moved (43 onto a verse already linked), 167 hidden; 27 of the
+hidden come back as mentions because the narration quotes the verse. 11,141 docs, 18,803
+verse-link records, 10,683 narrations keep at least one link; every verse page's count matched
+its list (2,865 verses).

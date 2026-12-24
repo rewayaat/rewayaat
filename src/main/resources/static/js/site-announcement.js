@@ -56,6 +56,31 @@ function announcementText(data, field) {
         }
     }
 
+    /**
+     * The text with each {name} replaced by a link from data.links: {"name": {"text",
+     * "text_ar", "url"}}. Built node by node, never through innerHTML, so the JSON stays
+     * data. A local url keeps the reader on the site they are reading (/ar prefix).
+     */
+    function appendWithLinks(parent, str, links) {
+        var parts = String(str).split(/\{(\w+)\}/);
+        for (var i = 0; i < parts.length; i++) {
+            if (i % 2 === 0) {
+                if (parts[i]) { parent.appendChild(document.createTextNode(parts[i])); }
+                continue;
+            }
+            var spec = links && links[parts[i]];
+            var label = spec ? announcementText(spec, 'text') : '';
+            if (!spec || !spec.url || !label) {
+                parent.appendChild(document.createTextNode('{' + parts[i] + '}'));
+                continue;
+            }
+            var a = element('a', 'site-announcement__inline-link', label);
+            var prefix = (window.I18N_LOCALE === 'ar') ? '/ar' : '';
+            a.href = (spec.url.charAt(0) === '/') ? prefix + spec.url : spec.url;
+            parent.appendChild(a);
+        }
+    }
+
     function element(tag, className, text) {
         var node = document.createElement(tag);
         if (className) { node.className = className; }
@@ -82,7 +107,7 @@ function announcementText(data, field) {
             text.appendChild(element('strong', 'site-announcement__label', announcementText(data, 'label')));
             text.appendChild(document.createTextNode(' '));
         }
-        text.appendChild(document.createTextNode(announcementText(data, 'text')));
+        appendWithLinks(text, announcementText(data, 'text'), data.links);
         inner.appendChild(text);
 
         // Both links are optional, and the video one is expected to arrive after the

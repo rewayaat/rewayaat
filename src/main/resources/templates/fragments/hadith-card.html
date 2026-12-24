@@ -29,6 +29,9 @@
         <span><th:block th:text="#{common.hadith}">Hadith</th:block>
             <th:block th:if="${ordinal != null}" th:text="${#numbers.formatInteger(ordinal, 0)}">1</th:block></span>
     </a>
+    <!-- On the card's top edge, right corner, opposite the number: it labels the whole
+         narration's English. Not on the Arabic site, which shows no translation. -->
+    <span class="ai-chip ai-chip--corner" th:if="${narration['aiGenerated'] == true and isArabic != true}" th:text="#{card.ai}">AI Translation</span>
 
     <!-- .card-body carries the three-column grid (sidecar | resizer | main) and the
          .row inside it is display:contents, so both wrappers are load-bearing. -->
@@ -228,7 +231,6 @@
                              they came for and says the Arabic is the gloss. -->
                         <div class="col-12 col-lg-6" th:unless="${isArabic}">
                             <div class="hadith-text-block hadith-text-block--primary">
-                                <span class="ai-chip" th:if="${narration['aiGenerated'] == true}" th:text="#{card.ai}">AI Translation</span>
                                 <div class="hadith-chain"
                                      th:if="${!#strings.isEmpty(narration.englishChain)}"
                                      th:utext="${narration.englishChain}" th:text="#{card.chain}">Chain</div>
