@@ -120,7 +120,8 @@ function label(key, fallback) {
 
             text.classList.toggle('narrator-entry__text--clamped', !expanding);
             b.setAttribute('aria-expanded', expanding ? 'true' : 'false');
-            b.querySelector('span').textContent = expanding ? 'Show less' : 'Show the whole entry';
+            b.querySelector('span').textContent = expanding ? label('js.showLess', 'Show less')
+                : label('js.showMore', 'Show more');
             b.querySelector('i').className =
                 'fa ' + (expanding ? 'fa-chevron-up' : 'fa-chevron-down');
 

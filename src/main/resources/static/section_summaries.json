@@ -211,5 +211,21 @@
   "books/tahdhib-al-ahkam/volume/5": {
     "en": "The Book of Ḥajj, from its obligation and the miqāts through iḥrām, ṭawāf, ʿArafāt, Muzdalifa and Minā to the farewell. The last of the five volumes on this site; Tahdhīb’s remaining five are not yet here.",
     "ar": "كتاب الحج، من وجوبه والمواقيت إلى الإحرام والطواف وعرفات والمزدلفة ومنى والوداع. وهو آخر المجلدات الخمسة في هذا الموقع، ولم تُضف بعدُ مجلداته الخمسة الباقية."
+  },
+  "books/al-istibsar/volume/1": {
+    "en": "Purification and prayer: water and wells, wuḍūʾ, ghusl, tayammum and the dead, then the times, form and occasions of prayer. Translated by AI.",
+    "ar": "الطهارة والصلاة: المياه والآبار والوضوء والأغسال والتيمم والجنائز، ثم مواقيت الصلاة وكيفيتها وأنواعها. والترجمة الإنجليزية بالذكاء الاصطناعي."
+  },
+  "books/al-istibsar/volume/2": {
+    "en": "Zakāt, fasting and iʿtikāf, and ḥajj and ʿumra. Translated by AI.",
+    "ar": "الزكاة، والصيام والاعتكاف، والحج والعمرة. والترجمة الإنجليزية بالذكاء الاصطناعي."
+  },
+  "books/al-istibsar/volume/3": {
+    "en": "Jihād, debts, testimony, judgments, earnings and sales, then marriage and divorce. Translated by AI.",
+    "ar": "الجهاد والديون والشهادات والقضايا والمكاسب والبيوع، ثم النكاح والطلاق. والترجمة الإنجليزية بالذكاء الاصطناعي."
+  },
+  "books/al-istibsar/volume/4": {
+    "en": "Manumission, oaths, vows and expiations, hunting and slaughter, food and drink, endowments, bequests, inheritance, the fixed punishments, and blood-money. Translated by AI.",
+    "ar": "العتق، والأيمان والنذور والكفارات، والصيد والذبائح، والأطعمة والأشربة، والوقوف والوصايا والفرائض والحدود والديات. والترجمة الإنجليزية بالذكاء الاصطناعي."
   }
 }

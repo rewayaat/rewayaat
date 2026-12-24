@@ -733,7 +733,7 @@ def link_chain(chain, places, mentions, agree, slug_of, counts, missed=None):
     named = [at for at in range(len(mentions)) if kin_of(mentions[at]) is None]
     arabic = [skeleton_ar(without_the_relation(mentions[at]["text"])) for at in named]
     slot_words = [words_of(chain[s:e], s) for s, e in places]
-    widest = max((len(name.split()) for name in arabic), default=1) + 3
+    widest = max((len(name.split()) for name in arabic), default=1) + 4
     slot_windows = [windows_of(words, widest, chain) for words in slot_words]
     # Each name's candidates are the best run it has in each slot that is the same name. A name
     # that is not the same name never reaches the alignment.
@@ -746,12 +746,18 @@ def link_chain(chain, places, mentions, agree, slug_of, counts, missed=None):
         def veto(start, end):
             return adds_to_the_name(chain[start:end], mention["text"], slug, chain[end:end + 40])
 
-        found = []
-        for slot in slot_windows:
-            score, start, end, skeleton = best_window(slot, name, agree, veto, slug)
-            if start is not None:
-                found.append((score, start, end, skeleton))
-        candidates.append(found)
+        def found_as(name):
+            found = []
+            for slot in slot_windows:
+                score, start, end, skeleton = best_window(slot, name, agree, veto, slug)
+                if start is not None:
+                    found.append((score, start, end, skeleton))
+            return found
+
+        # «أبي» is "my father" and also the head of a kunya: «أبي عبد الله» with it taken off is
+        # "Abd Allah", and the link then left the "Abu" out. The whole name is asked for first.
+        whole = skeleton_ar(mention["text"])
+        candidates.append((whole != name and found_as(whole)) or found_as(name))
     pairs = place_names(candidates, len(arabic))
     links = []
     for at, which in pairs:

@@ -85,6 +85,10 @@ def key(name):
         return ""
     folded = normalize_arabic(_PUNCT.sub(" ", name).translate(_PERSIAN))
     split = [part for word in folded.split() for part in _unglue(word)]
+    # «محمد ابن مسلم»: the alif a line break leaves inside a name. At the head it is a name of its own.
+    if "ابن" in split[1:]:
+        split = split[:1] + ["بن" if word == "ابن" else word for word in split[1:]]
+        folded = " ".join(split)
     return folded if bare_kunya(split) else " ".join(split)
 
 
@@ -1007,9 +1011,65 @@ SHARED_KUNYA = {
 # Al-Ṭūsī opens a chain with «محمد بن يعقوب» when he copies it out of al-Kāfī: what follows
 # that name is al-Kulaynī's own isnād, written to al-Kulaynī's conventions and bounded by
 # his death, not al-Ṭūsī's. Agreed by the user 2026-12-17 for Tahdhīb alone; the same
-# practice in other books by him is a separate question.
-QUOTES_KAFI = {"Tahdhīb al-Aḥkām"}
+# practice in al-Istibṣār, drawn from the same sources, since 2026-12-23.
+QUOTES_KAFI = {"Tahdhīb al-Aḥkām", "Al-Istibṣār"}
 KAFI_BOOK, KAFI_COMPILER = "Al-Kāfi", "Shaykh Muḥammad b. Yaʿqūb al-Kulaynī"
+
+
+# The men al-Ṭūsī received from directly, whose own teachers he names short. «أحمد بن محمد عن أبيه» is
+# Ibn al-Walīd's son after al-Mufīd and al-ʿAṭṭār's son after al-Ghaḍāʾirī, never Ibn ʿĪsā, who died
+# two centuries before; and «أبي جعفر محمد بن علي» after al-Mufīd is al-Ṣadūq, not the fifth Imam.
+# Tahdhīb's links say the same where both books print the chain.
+MUFID, GHADAIRI = "n001092", "n032442"
+AFTER_TEACHER = {
+    MUFID: {"احمد بن محمد": ("n031678", "n001068"), "ابي جعفر محمد بن علي": ("n001075", None),
+            "ابي جعفر محمد بن علي بن الحسين": ("n001075", None)},
+    GHADAIRI: {"احمد بن محمد": ("n016517", "n034836")},
+}
+
+
+def settle(row, person, why):
+    """Give a mention its man (or its Imam), or nobody where `person` is empty."""
+    for field in ("candidates", "imam_id", "person_id", "also", "refused", "target"):
+        row.pop(field, None)
+    if not person:
+        row.update(outcome="none", because=why)
+    elif person.startswith("i"):
+        row.update(outcome="chosen", imam_id=person, target="imam", because=why)
+    else:
+        row.update(outcome="chosen", person_id=person, target="narrator", because=why)
+
+
+#: Muḥammad b. Aḥmad b. Yaḥyā and al-Ḥasan b. Samāʿa, a century after him: their «جعفر عن أبيه» is another man.
+TOO_LATE_FOR_HIM = {"n000966", "n000097"}
+
+
+def sadiq_from_his_father(rows):
+    """«السكوني عن جعفر عن أبيه عن علي»: the sixth Imam's own chain, printed without his kunya or a blessing."""
+    for before, man, father in zip([{}] + rows, rows, rows[1:]):
+        if before.get("person_id") in TOO_LATE_FOR_HIM:
+            continue
+        if key(man["text"]) == "جعفر" and key(father["text"]) == "ابيه" and not man.get("person_id"):
+            settle(man, "i06", "Jaʿfar from his father: the sixth Imam from the fifth")
+            settle(father, "i05", "his father")
+    return rows
+
+
+def tusi_teachers(rows):
+    """Settle the man after al-Ṭūsī's teacher, and «أبيه» after him, by who the teacher is."""
+    for teacher, man, father in zip(rows, rows[1:], rows[2:] + [{}]):
+        found = AFTER_TEACHER.get(teacher.get("person_id"), {}).get(key(man["text"]))
+        if not found or "احمد" in key(man["text"]).split()[:1] and key(father.get("text", "")).split()[:1] != ["ابيه"]:
+            continue
+        settle(man, found[0], "whom al-Ṭūsī's teacher received from")
+        if key(father.get("text", "")) == "ابيه":
+            if found[1]:
+                settle(father, found[1], "his father")
+            else:
+                for field in ("person_id", "imam_id"):
+                    father.pop(field, None)
+                father["outcome"] = "relative"
+    return rows
 
 
 def resolve_quoting(row, data, table, seen):
@@ -1537,6 +1597,7 @@ def follow_backrefs(rows, by_id, table=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--adopt", help="{chain id: {start: person}}: links read by hand or taken from the same chain in another book")
     parser.add_argument("--mentions", default=MENTIONS)
     parser.add_argument("--people", default=PEOPLE)
     parser.add_argument("--out", default=f'{TMP}/narrators_chains/resolved.jsonl')
@@ -1589,6 +1650,15 @@ def main():
                          "mentions": resolved})
 
     pointed = follow_backrefs(rows, by_id, table)
+
+    # After the pointers: «وعنه عن أحمد بن محمد عن أبيه» opens with al-Mufīd only once «عنه» is answered.
+    adopted = json.load(open(args.adopt)) if args.adopt else {}
+    for row in rows:
+        if row["book"] in QUOTES_KAFI:
+            sadiq_from_his_father(tusi_teachers(row["mentions"]))
+        for mention in row["mentions"]:
+            if str(mention["start"]) in adopted.get(row["id"], {}):
+                settle(mention, adopted[row["id"]][str(mention["start"])], "read by hand, or taken from the same chain in Tahdhīb")
 
     names = sum(outcomes[k] for k in ("one", "chosen", "convention", "several", "none"))
     print(f"\n  {chains:7,}  chains, {sum(outcomes.values()):,} mentions, {names:,} of them names")
