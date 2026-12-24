@@ -4,7 +4,7 @@
   its name on the wall below. Iron brackets hold each ledge at its two ends.
 
   Expects ${shelf} (BookShelf.arrange) in the model. `limit` is how many books a phone
-  shows before the "show all" toggle; 0 shows them all. Rows hold five books, four on a
+  shows before the "show all" toggle; 0 shows them all. Rows hold four books, three on a
   tablet and two on a phone. Styles are css/bookshelf.css, and
   js/bookshelf.js handles touch, where the first tap takes a book from the shelf and the
   second opens it. The gilding is a separate image, fetched only when a book is chosen.
@@ -15,17 +15,17 @@
         <a class="shelf-book" th:each="item, it : ${shelf}" th:with="book=${item.book}"
            th:href="@{${(arPrefix ?: '') + '/books/' + book.slug}}"
            th:classappend="${limit > 0 and it.index >= limit} ? 'shelf-book--overflow' : ''"
-           th:style="|${item.style};--c5:${it.index % 5};--c4:${it.index % 4};--c2:${it.index % 2}|">
+           th:style="|${item.style};--c4:${it.index % 4};--c3:${it.index % 3};--c2:${it.index % 2}|">
             <div class="shelf-book__stand">
                 <div class="shelf-book__slot"><div class="shelf-book__body">
                     <!-- The spine is cut from the book's own cover, so its leather and border match. -->
                     <span class="shelf-book__spine" aria-hidden="true"
-                          th:style="${item.hasCover} ? |--cover:url(/img/books/covers/${book.slug}-400.webp)| : ''"></span>
+                          th:style="${item.hasCover} ? |--cover:url(/img/books/shelf/${book.slug}-400.webp)| : ''"></span>
                     <th:block th:if="${item.hasCover}">
                         <img class="shelf-book__front"
-                             th:src="@{/img/books/covers/{s}-400.webp(s=${book.slug})}"
-                             th:srcset="|/img/books/covers/${book.slug}-400.webp 400w, /img/books/covers/${book.slug}.webp 600w|"
-                             sizes="(max-width: 520px) 42vw, 180px"
+                             th:src="@{/img/books/shelf/{s}-400.webp(s=${book.slug})}"
+                             th:srcset="|/img/books/shelf/${book.slug}-400.webp 400w, /img/books/shelf/${book.slug}.webp 600w|"
+                             sizes="(max-width: 520px) 42vw, 232px"
                              width="600" height="900" alt="" loading="lazy" decoding="async"/>
                         <span class="shelf-book__gilt" aria-hidden="true"></span>
                         <span class="shelf-book__shine" aria-hidden="true"></span>
@@ -37,7 +37,7 @@
                     </span>
                 </div></div>
                 <span th:if="${it.last}" class="shelf-book__end"
-                      th:classappend="|${#lists.size(shelf) % 5 != 0 ? 'shelf-end--5' : ''} ${#lists.size(shelf) % 4 != 0 ? 'shelf-end--4' : ''} ${#lists.size(shelf) % 2 != 0 ? 'shelf-end--2' : ''}|"
+                      th:classappend="|${#lists.size(shelf) % 4 != 0 ? 'shelf-end--4' : ''} ${#lists.size(shelf) % 3 != 0 ? 'shelf-end--3' : ''} ${#lists.size(shelf) % 2 != 0 ? 'shelf-end--2' : ''}|"
                       aria-hidden="true"></span>
             </div>
             <div class="shelf-book__lip">
@@ -49,9 +49,9 @@
             </div>
         </a>
         <div class="shelf-book shelf-book--gap" aria-hidden="true"
-             th:each="i : ${#numbers.sequence(0, 3)}" th:with="n=${#lists.size(shelf)}"
-             th:style="|--c5:${n % 5 + i};--c4:${n % 4 + i};--c2:${n % 2 + i}|"
-             th:classappend="|${(5 - n % 5) % 5 > i ? 'shelf-gap--5' : ''} ${(4 - n % 4) % 4 > i ? 'shelf-gap--4' : ''} ${n % 2 > i ? 'shelf-gap--2' : ''}|">
+             th:each="i : ${#numbers.sequence(0, 2)}" th:with="n=${#lists.size(shelf)}"
+             th:style="|--c4:${n % 4 + i};--c3:${n % 3 + i};--c2:${n % 2 + i}|"
+             th:classappend="|${(4 - n % 4) % 4 > i ? 'shelf-gap--4' : ''} ${(3 - n % 3) % 3 > i ? 'shelf-gap--3' : ''} ${n % 2 > i ? 'shelf-gap--2' : ''}|">
             <div class="shelf-book__stand"><div class="shelf-book__slot"></div></div>
             <div class="shelf-book__lip"><span class="shelf-book__bracket"></span></div>
         </div>
