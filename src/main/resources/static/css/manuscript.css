@@ -19351,16 +19351,17 @@ body.search-sheet-open {
 .hub-hero__standing a:hover { opacity: 0.85; }
 
 /* ── Search filters, fourth section: Verse ────────────────────────────────────
-   New rules, not edits (the duplicate-block convention). The Qur'an's green, the colour
-   the explore-by-verse pages use; everything inside the tile reads these variables. */
+   New rules, not edits (the duplicate-block convention). The Qur'an's purple, the colour
+   of the verses in the text (verse-links.css) and of the explore-by-verse pages, and well
+   apart from the narrator section's teal; everything inside the tile reads these variables. */
 .search-facet--verse {
-    --facet-c: #1d5b45;
+    --facet-c: #6a2c86;
     --facet-icon: #f0d98a;
-    --facet-tint: #eef6f1;
-    --facet-line: rgba(29, 91, 69, 0.24);
-    --facet-ink: #123d2e;
-    --facet-tint-strong: #d8ebe0;
-    --facet-line-strong: rgba(29, 91, 69, 0.45);
+    --facet-tint: #f7f1fa;
+    --facet-line: rgba(106, 44, 134, 0.24);
+    --facet-ink: #451a5a;
+    --facet-tint-strong: #eadcf1;
+    --facet-line-strong: rgba(106, 44, 134, 0.45);
 }
 
 .search-facet--verse .search-pill.is-pinned .search-pill__state {
@@ -19394,24 +19395,130 @@ body.search-sheet-open {
 
 .search-chip--verse {
     border-width: 1px;
-    border-color: rgba(29, 91, 69, 0.5);
-    background: #d8ebe0;
-    color: #123d2e;
+    border-color: rgba(106, 44, 134, 0.5);
+    background: #eadcf1;
+    color: #451a5a;
     font-weight: 600;
     box-shadow: 0 1px 3px rgba(16, 35, 63, 0.1);
 }
 
 .search-chip--verse .search-chip__type,
 .search-chip--verse .search-chip__icon {
-    color: #1d5b45;
+    color: #6a2c86;
 }
 
 .search-chip--verse .search-chip__remove {
-    background: rgba(29, 91, 69, 0.14);
-    color: #123d2e;
+    background: rgba(106, 44, 134, 0.14);
+    color: #451a5a;
 }
 
 .search-chip--verse .search-chip__remove:hover {
-    background: #1d5b45;
+    background: #6a2c86;
     color: #fff;
+}
+
+/* ── A linked narrator, in the Narrator filter's teal ─────────────────────────
+   Replaces the navy and gold of the two passes above. One colour for each kind of thing a
+   narration points to, the colour its search filter wears: teal and underlined for a man,
+   a light purple highlight for a verse (verse-links.css). Names are not highlighted at
+   rest: a chain is mostly names, and would turn into one block of colour.
+   #0f6766 is 6.7:1 on white. */
+.hadith-chain .chain-name,
+.hadith-english .chain-name,
+.hadith-arabic .chain-name,
+.similar-full-english .chain-name {
+    color: #0f6766 !important;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(15, 103, 102, 0.5);
+}
+
+.hadith-chain .chain-name:hover,
+.hadith-chain .chain-name:focus-visible,
+.hadith-english .chain-name:hover,
+.hadith-english .chain-name:focus-visible,
+.hadith-arabic .chain-name:hover,
+.hadith-arabic .chain-name:focus-visible,
+.similar-full-english .chain-name:hover,
+.similar-full-english .chain-name:focus-visible {
+    color: #084443 !important;
+    border-bottom-color: #0f6766;
+    background-color: rgba(15, 103, 102, 0.1);
+    box-shadow: 0 0 0 2px rgba(15, 103, 102, 0.1);
+}
+
+/* «24 narrations» beside a teacher or student, in the same teal: it opens narrations of his,
+   and the gold it wore was too pale to read at this size. */
+.chains__here,
+.chains__open.chains__here {
+    color: #0f6766;
+    border-bottom-color: rgba(15, 103, 102, 0.5);
+}
+
+.chains__open.chains__here:hover,
+.chains__open.chains__here:focus-visible {
+    color: #084443;
+    border-bottom-color: #0f6766;
+}
+
+/* The line saying where a list of teachers or students comes from was a pale grey, 2.6:1 at
+   its small size. It is a sentence to be read. */
+.chains__basis,
+#narrator-view .chains__basis {
+    color: #4a5568;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* The names in these lists, and what a count opens beneath one, in the narrators' teal: they
+   wore a dotted gold line, and the citations a gold too pale to read. */
+.chains__name a {
+    color: #0f6766;
+    border-bottom: 1px solid rgba(15, 103, 102, 0.4);
+}
+
+.chains__name a:hover,
+.chains__name a:focus-visible {
+    color: #084443;
+    border-bottom-color: #0f6766;
+}
+
+.chains__narrations {
+    border-inline-start-color: rgba(15, 103, 102, 0.3);
+}
+
+.chains__narration-ref {
+    color: #0f6766;
+}
+
+.chains__narration-ref:hover,
+.chains__narration-ref:focus-visible {
+    color: #084443;
+    text-decoration: underline;
+}
+
+.chains__narration-text,
+.chains__narration-status,
+.chains__narration-more {
+    color: #4a5568;
+}
+
+/* A page about one of the Fourteen: the family's chains above everyone else's. */
+.chains__sub {
+    margin: 0.9rem 0 0.15rem;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #084443;
+}
+
+#narrator-view .chains__sub + .chains__basis {
+    margin-top: 0;
+}
+
+.chains__list--family {
+    margin-bottom: 1.2rem;
+}
+
+.chains--one .chains__side {
+    max-width: 46rem;
 }

@@ -58,6 +58,8 @@ class ChainFieldsAreFetchedTest {
      * by {@link #theOneExemptionStillEarnsIt()} rather than by this list alone.
      */
     private static final Path MCP_LIST = MAIN.resolve("com/rewayaat/mcp/NarrationRepository.java");
+    /** Counts who narrates from whom among the Fourteen; it hands no narration to a page. */
+    private static final Path FAMILY_COUNT = MAIN.resolve("com/rewayaat/service/FamilyChains.java");
     private static final Path CHAIN_VIEW = MAIN.resolve("com/rewayaat/mcp/ChainView.java");
 
     @Test
@@ -69,6 +71,11 @@ class ChainFieldsAreFetchedTest {
         for (Path file : javaSources()) {
             String source = Files.readString(file, StandardCharsets.UTF_8);
             if (!source.contains(PANEL) || !source.contains(FETCHES)) {
+                continue;
+            }
+            if (file.equals(FAMILY_COUNT)) {
+                assertFalse(source.contains("ChainLinks"),
+                        "FamilyChains now draws a chain, so it must fetch the links: drop its exemption");
                 continue;
             }
             seen.add(MAIN.relativize(file).toString());
