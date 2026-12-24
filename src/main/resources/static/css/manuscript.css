@@ -10575,6 +10575,18 @@ body.is-search-mode .site-nav .search-entry-shell {
     z-index: 1;
 }
 
+/* The publisher named in the intro links to its own site: gold, as the hero is navy. */
+.hub-hero__intro-text a {
+    color: #e7c46a;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+.hub-hero__intro-text a:hover,
+.hub-hero__intro-text a:focus-visible {
+    color: #fff;
+}
+
 .hub-hero--split .hub-hero__stats {
     justify-content: flex-start;
 }

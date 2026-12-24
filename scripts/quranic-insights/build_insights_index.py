@@ -233,6 +233,9 @@ def main():
                     help="span-pass output folder; repeat for several, a later one wins per narration")
     ap.add_argument("--out", default="insights_v2", help="output name under --root")
     ap.add_argument("--tafsir", help="tafsir records by verse (passage_sources.py); default <root>/sources/tafsir.jsonl")
+    ap.add_argument("--link-overrides",
+                    help="JSON {'<hadith_id>|<verse_key>': {decision: keep|move|hide, verse, reason_en, reason_ar}} "
+                         "from a re-judging pass; applied to 'theme' links only")
     ap.add_argument("--mentions", action="store_true",
                     help="give every verse a shown phrase points at a place in the Tafsir tab, as kind 'mention'")
     args = ap.parse_args()
@@ -269,6 +272,7 @@ def main():
         for o in jsonl(f"{root}/review/outputs/{f}"):
             reviews[o["hadith_id"]] = o
     order = list(reviews) + [h for h in span_out if h not in reviews]
+    overrides = json.load(open(args.link_overrides)) if args.link_overrides else {}
 
     out_path = f"{root}/{args.out}.jsonl"
     links_path = f"{root}/verse_links{args.out[len('insights'):] if args.out.startswith('insights') else ''}.jsonl"
@@ -293,6 +297,25 @@ def main():
                                      "added": True, "from_spans": True})
                         have.add(nl["verse_key"])
                         stats["links_added_by_spans"] += 1
+            # A re-judged "same teaching" link: kept, moved to the verse that makes the point, or
+            # hidden. Its loose phrases (an echo or a story) for the old verse go with it, so a
+            # hidden link does not come back as a "mention"; a quotation or a verse number stays.
+            dropped_keys = set()
+            if overrides:
+                have = {ln["verse_key"] for ln in kept}
+                rejudged = []
+                for ln in kept:
+                    o = overrides.get(f"{hid}|{ln['verse_key']}") if ln.get("kind") == "theme" else None
+                    if not o or o["decision"] == "keep":
+                        rejudged.append(ln)
+                        continue
+                    dropped_keys.add(ln["verse_key"])
+                    stats[f"theme_{o['decision']}"] += 1
+                    if o["decision"] == "move" and o["verse"] in verses and o["verse"] not in have:
+                        have.add(o["verse"])
+                        rejudged.append(dict(ln, verse_key=o["verse"], reason_en=o.get("reason_en", ""),
+                                             reason_ar=o.get("reason_ar", ""), moved_from=ln["verse_key"]))
+                kept = rejudged
             shown_spans = []
             if sp:
                 for x in sp.get("spans", []):
@@ -301,6 +324,9 @@ def main():
                         stats["spans_unplaced"] += 1
                         continue
                     shown = not (x.get("kind") in HIDDEN_WHEN_MEDIUM and x.get("confidence") != "high")
+                    if shown and x.get("kind") in HIDDEN_WHEN_MEDIUM and set(expand_target(x["target"])) & dropped_keys:
+                        shown = False
+                        stats["spans_hidden_with_their_link"] += 1
                     keys = expand_target(x["target"])
                     shown_spans.append({
                         "verse_key": keys[0] if keys else "", "target": x["target"],

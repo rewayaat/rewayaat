@@ -193,8 +193,8 @@
     "ar": "مشيخة الصدوق، وليست أحاديث. حذف الصدوق الأسانيد من كتابه وبدأ كل حديث بمن أخذه من كتابه، ثم ذكر هنا في آخره طريقه إلى كل واحد منهم، ليتصل به كل حديث من تلك الأحاديث."
   },
   "books/tahdhib-al-ahkam/volume/1": {
-    "en": "The first of the five volumes on this site, of Tahdhīb’s ten: the Book of Purification, in Bab Ul Qaim’s translation.",
-    "ar": "أول المجلدات الخمسة في هذا الموقع من مجلدات التهذيب العشرة: كتاب الطهارة، بترجمة منشورات باب القائم."
+    "en": "The first of the five volumes on this site, of Tahdhīb’s ten: the Book of Purification, in <a href=\"https://babulqaim.com/\" rel=\"noopener\" target=\"_blank\">Bab Ul Qaim</a>’s translation.",
+    "ar": "أول المجلدات الخمسة في هذا الموقع من مجلدات التهذيب العشرة: كتاب الطهارة، بترجمة <a href=\"https://babulqaim.com/\" rel=\"noopener\" target=\"_blank\">منشورات باب القائم</a>."
   },
   "books/tahdhib-al-ahkam/volume/2": {
     "en": "The Book of Prayer, first part: its times, the qibla, the call to prayer, what one may pray in, how the prayer is performed, and forgetfulness in prayer.",
