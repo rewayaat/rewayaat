@@ -67,6 +67,12 @@ class RangeCheck(unittest.TestCase):
         self.assertEqual((258, 260), r.title_range("الأيات 258 - 260"))
         self.assertEqual((284, 284), r.title_range("الأية 284"))
 
+    def test_a_page_that_turns_into_another_passage_is_cut_there(self):
+        last, foreign = r.SPLICED["12907"]
+        shown, text = r.cut("12907", {45: [], 46: [], 47: []}, "في التوراة\n\n" + foreign + " إلى آخره")
+        self.assertEqual(([45, 46], "في التوراة"), (sorted(shown), text))
+        self.assertRaises(ValueError, r.cut, "12907", {45: []}, "نص آخر")
+
 
 if __name__ == "__main__":
     unittest.main()

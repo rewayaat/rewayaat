@@ -113,6 +113,22 @@ def heading(title, named, lo, hi):
     return f"الآيات {lo}-{hi}" if hi > lo else f"الآية {lo}"
 
 
+#: Pages whose commentary turns part way into another passage's: page, the last verse it still treats,
+#: and the words the foreign part opens with. 5:41-50 goes over into the page on 5:27-32.
+SPLICED = {"12907": (46, "وقد ذكر بعض المفسرين: أن المراد بقوله: ﴿بإثمي وإثمك﴾")}
+
+
+def cut(page_id, shown, text):
+    """The page without its foreign part, and without the verses that part took the place of."""
+    if page_id not in SPLICED:
+        return shown, text
+    last, opens = SPLICED[page_id]
+    at = text.find(opens)
+    if at < 0:
+        raise ValueError(f"page {page_id} no longer holds the foreign part; read it again")
+    return {a: said for a, said in shown.items() if a <= last}, text[:at].rstrip()
+
+
 def read(pages, book, slug, name):
     verses = {h["_id"]: [w for w, _ in words(h["_source"]["text_arabic"])] for h in everything("rewayaat_quran")}
     numbers = json.load(open(f"{pages}/surah_numbers.json", encoding="utf-8"))
@@ -130,6 +146,7 @@ def read(pages, book, slug, name):
             parts = paragraphs(open(path, encoding="utf-8").read())
             shown, after = printed(parts)
             text = "\n\n".join(parts[after:]).strip()
+            shown, text = cut(page_id, shown, text)
             first = min(shown, default=0)
             if shown and not shown[first] and named[0] == first < max(shown) \
                     and quotes(text, verses.get(f"{surah}:{first}")):
