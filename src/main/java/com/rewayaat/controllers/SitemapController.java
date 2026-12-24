@@ -81,13 +81,11 @@ public class SitemapController {
     private final SitemapScanSchedule schedule;
     /** The scan in flight, if any. Guarded by {@code this}. */
     private CompletableFuture<List<String>> scan;
-    /** Bumped by {@link #invalidateCache}, so a scan started before it cannot land after it. */
-    private long generation;
     /**
-     * Bumped by {@link #expireCache}. A scan started before it read the index as it was
-     * then, so it may store its ids but must leave the list stale for a rescan.
+     * Bumped by {@link #invalidateCache} and {@link #expireCache}, so a scan started
+     * before either cannot land after it.
      */
-    private long expiries;
+    private long generation;
 
     private volatile List<String> cachedNarratorPaths = List.of();
 
@@ -510,7 +508,6 @@ public class SitemapController {
             return null;
         }
         long startedIn = generation;
-        long expiriesAtStart = expiries;
         CompletableFuture<List<String>> started = CompletableFuture.supplyAsync(() -> {
             List<String> scanned;
             try {
@@ -525,9 +522,7 @@ public class SitemapController {
             synchronized (this) {
                 if (generation == startedIn) {
                     cachedIds = scanned;
-                    if (expiries == expiriesAtStart || !schedule.hasList()) {
-                        schedule.listStored();
-                    }
+                    schedule.listStored();
                 }
             }
             return scanned;
@@ -545,7 +540,7 @@ public class SitemapController {
         return started;
     }
 
-    /** Starts the back-off, unless {@link #invalidateCache} has discarded the scan that failed. */
+    /** Starts the back-off, unless the scan that failed has been discarded. */
     private synchronized void scanFailed(long startedIn) {
         if (generation == startedIn) {
             schedule.scanFailed();
@@ -699,10 +694,17 @@ public class SitemapController {
     /**
      * Ages the memoised list past its TTL without dropping it: the next request is
      * served the list as it stands and starts a rescan behind itself.
+     *
+     * <p>A scan already in flight is abandoned, not waited for. It read the index as it
+     * was before, and it may never finish: closing the Elasticsearch client just as a
+     * request starts can leave that request hanging, and scans are single-flight.
      */
     public synchronized void expireCache() {
-        expiries++;
-        schedule.expire();
+        if (schedule.hasList()) {
+            generation++;
+            scan = null;
+            schedule.expire();
+        }
     }
 
     /**
