@@ -76,7 +76,49 @@ def titled_range(title):
     return (min(found), max(found)) if found else None
 
 
-def build(originals, out):
+def whole_pages(kept):
+    """
+    English al-Mizan treats a page's verses as a group and heads only some of them. A verse with no
+    heading of its own is filed under its page as a whole, whose range says it is a group.
+    """
+    pages = collections.defaultdict(list)
+    for d in kept:
+        m = re.search(r"verses-(\d+)-(\d+)$", d["source_url"])
+        if d["tafsir_slug"] == "al-mizan" and m:
+            pages[d["source_url"], int(m[1]), int(m[2])].append(d)
+    for (_, lo, hi), parts in pages.items():
+        parts.sort(key=lambda d: d["ayah_start"])
+        surah, headed = parts[0]["surah_number"], {k for d in parts for k in d["verse_keys"]}
+        rest = [f"{surah}:{a}" for a in range(lo, hi + 1) if f"{surah}:{a}" not in headed]
+        if rest:
+            whole = {k: v for k, v in parts[0].items() if k != "verse_starts"}
+            yield {**whole, "ayah_start": lo, "ayah_end": hi, "verse_keys": rest,
+                   "section_title": f"Verses {lo} - {hi}", "text": "\n\n".join(d["text"] for d in parts)}
+
+
+def unheld(proved, kept):
+    """Of the passages read_hodaalquran.py proved, those reaching a verse their commentary lacks here.
+    Where the commentary is already held on every verse of one, a second copy would only repeat it."""
+    held = collections.defaultdict(set)
+    for doc in kept:
+        held[doc["tafsir_slug"]].update(doc["verse_keys"])
+    return [doc for doc in proved if set(doc["verse_keys"]) - held[doc["tafsir_slug"]]]
+
+
+def superseded(proved, kept):
+    """What stays of `kept` once a proved copy of the same page stands in its place. The first import
+    filed al-Amthal by the site's titles, some of them a verse out, and lost many opening paragraphs."""
+    pages = {(doc["tafsir_slug"], doc["source_url"]) for doc in proved}
+    return [doc for doc in kept if (doc["tafsir_slug"], doc["source_url"]) not in pages]
+
+
+def verse_starts(text, first):
+    """Where the discussion reaches each verse, taken back to the start of its paragraph."""
+    starts = {str(a): text.rfind("\n\n", 0, at) + 2 for a, at in first.items() if at > 1000}
+    return {a: at for a, at in starts.items() if at > 1000}
+
+
+def build(originals, out, proved=()):
     verses = {h["_id"]: h["_source"] for h in everything("rewayaat_quran")}
     length = collections.Counter(int(v["surah_number"]) for v in verses.values())
     where = collections.defaultdict(set)
@@ -148,13 +190,31 @@ def build(originals, out):
                "ayah_start": lo, "ayah_end": hi, "verse_keys": [f"{surah}:{a}" for a in range(lo, hi + 1)],
                "section_title": title or "", "source_url": url or "", "text": text}
         if hi > lo:
-            # Where the discussion reaches each verse, taken back to the start of its paragraph.
-            starts = {str(a): text.rfind("\n\n", 0, at) + 2 for a, at in first.items() if at > 1000}
-            starts = {a: at for a, at in starts.items() if at > 1000}
+            starts = verse_starts(text, first)
             if starts:
                 doc["verse_starts"] = starts
         kept.append(doc)
 
+    kept += whole_pages(kept)
+    ready = [json.loads(line) for path in proved for line in open(path, encoding="utf-8")]
+    before = len(kept)
+    kept = superseded(ready, kept)
+    dropped["replaced by the proved copy of the same page"] += before - len(kept)
+    added = unheld(ready, kept)
+    for doc in added:
+        # Its range was proved on the page itself, so none of the guesses above apply to it.
+        first = {}
+        for run, at in runs(words(doc["text"])):
+            if len(where.get(run, ())) == 1:
+                (s, a), = where[run]
+                if s == doc["surah_number"] and doc["ayah_start"] <= a <= doc["ayah_end"]:
+                    first.setdefault(a, at)
+        starts = verse_starts(doc["text"], first)
+        if starts and doc["ayah_end"] > doc["ayah_start"]:
+            doc["verse_starts"] = starts
+        stats[doc["tafsir_slug"]]["proved on their page"] += 1
+    dropped["proved, but every verse already held from the same commentary"] += len(ready) - len(added)
+    kept += added
     with open(out, "w", encoding="utf-8") as f:
         for doc in kept:
             f.write(json.dumps(doc, ensure_ascii=False) + "\n")
@@ -201,7 +261,8 @@ if __name__ == "__main__":
     p.add_argument("step", choices=["build", "load"])
     p.add_argument("--originals", default="tmp/tafsir-split/input")
     p.add_argument("--out", required=True)
+    p.add_argument("--proved", action="append", default=[], help="a file from read_hodaalquran.py")
     p.add_argument("--index")
     p.add_argument("--replicas", type=int, default=0)
     a = p.parse_args()
-    build(a.originals, a.out) if a.step == "build" else load(a.out, a.index, a.replicas)
+    build(a.originals, a.out, a.proved) if a.step == "build" else load(a.out, a.index, a.replicas)

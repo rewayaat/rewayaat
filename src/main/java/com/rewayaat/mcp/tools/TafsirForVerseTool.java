@@ -33,6 +33,7 @@ public class TafsirForVerseTool implements McpTool {
         TAFSIRS.put("khomeini-hamd", "Khomeini on Sūrat al-Ḥamd (English)");
         TAFSIRS.put("fatima-zahra", "Fatima Zahra in the Noble Quran (English)");
         TAFSIRS.put("quranic-reflections", "Quranic Reflections, Academy of Islam (English)");
+        TAFSIRS.put("ar-al-mizan", "Al-Mīzān, al-Ṭabāṭabāʾī (Arabic original)");
         TAFSIRS.put("ar-amthal", "Al-Amthal, Makārim al-Shīrāzī (Arabic)");
         TAFSIRS.put("ar-kanz-al-daqaiq", "Kanz al-Daqāʾiq, al-Mashhadī (Arabic)");
     }
@@ -64,8 +65,9 @@ public class TafsirForVerseTool implements McpTool {
                 + "commentary by name and link to its `url`; an extract that ends in «…» has more in the "
                 + "source, so do not say what a commentary leaves out on the strength of an extract. Pass "
                 + "`tafsir` for more of one commentary.\n\n"
-                + "The set is not complete: Al-Mīzān is held for only 113 verses, from the first surahs, "
-                + "and Kanz al-Daqāʾiq for 612. A commentary missing here has not been shown to be silent on "
+                + "The set is not complete: Al-Mīzān is held in English for the first surahs only, so for "
+                + "most verses read its Arabic original, `ar-al-mizan`; and Kanz al-Daqāʾiq is held for "
+                + "612 verses. A commentary missing here has not been shown to be silent on "
                 + "the verse. For narrations about the verse, use `hadith_for_verse`.";
     }
 

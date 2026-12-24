@@ -263,6 +263,9 @@ class McpProtocolIntegrationTest {
         index(QURAN_INDEX, "2:255", """
                 {"text_arabic":"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",
                  "text_english":"Allah - there is no deity except Him, the Ever-Living."}""");
+        index(QURAN_INDEX, "3:8", """
+                {"text_arabic":"رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا",
+                 "text_english":"Our Lord, let not our hearts deviate after You have guided us."}""");
         index(QURAN_INDEX, "19:12", """
                 {"text_arabic":"يَا يَحْيَىٰ خُذِ الْكِتَابَ بِقُوَّةٍ",
                  "text_english":"O Yahya, take the Scripture with determination."}""");
@@ -294,6 +297,10 @@ class McpProtocolIntegrationTest {
                 {"tafsir_slug":"ar-amthal","language":"ar","surah_number":2,"ayah_start":254,"ayah_end":256,
                  "verse_keys":["2:254","2:255","2:256"],"verse_starts":{"255":11},
                  "source_url":"https://www.hodaalquran.com/x","text":"قبل الآية\\n\\nتبدأ الآية"}""");
+        index(TAFSIR_INDEX, "mizan", """
+                {"tafsir_slug":"ar-al-mizan","language":"ar","surah_number":3,"ayah_start":7,"ayah_end":9,
+                 "verse_keys":["3:7","3:8","3:9"],
+                 "source_url":"https://www.hodaalquran.com/y","text":"بيان الآيات"}""");
         client.indices().refresh(r -> r.index(TAFSIR_INDEX));
     }
 
@@ -669,6 +676,14 @@ class McpProtocolIntegrationTest {
                 Map.of("verse", "2:255", "language", "ar")).get("commentaries");
         assertEquals("ar-amthal", ((Map<?, ?>) arabic.get(0)).get("id"));
         assertEquals(1, arabic.size());
+    }
+
+    @Test
+    void tafsirForVerseGivesTheArabicMizanWhereTheEnglishIsNotHeld() throws Exception {
+        List<?> rows = (List<?>) call("tafsir_for_verse", Map.of("verse", "3:8")).get("commentaries");
+        assertEquals(1, rows.size());
+        assertEquals("ar-al-mizan", ((Map<?, ?>) rows.get(0)).get("id"));
+        assertEquals("3:7-9", ((Map<?, ?>) rows.get(0)).get("covers"));
     }
 
     @Test
