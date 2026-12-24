@@ -105,6 +105,13 @@ def unheld(proved, kept):
     return [doc for doc in proved if set(doc["verse_keys"]) - held[doc["tafsir_slug"]]]
 
 
+def superseded(proved, kept):
+    """What stays of `kept` once a proved copy of the same page stands in its place. The first import
+    filed al-Amthal by the site's titles, some of them a verse out, and lost many opening paragraphs."""
+    pages = {(doc["tafsir_slug"], doc["source_url"]) for doc in proved}
+    return [doc for doc in kept if (doc["tafsir_slug"], doc["source_url"]) not in pages]
+
+
 def verse_starts(text, first):
     """Where the discussion reaches each verse, taken back to the start of its paragraph."""
     starts = {str(a): text.rfind("\n\n", 0, at) + 2 for a, at in first.items() if at > 1000}
@@ -190,6 +197,9 @@ def build(originals, out, proved=()):
 
     kept += whole_pages(kept)
     ready = [json.loads(line) for path in proved for line in open(path, encoding="utf-8")]
+    before = len(kept)
+    kept = superseded(ready, kept)
+    dropped["replaced by the proved copy of the same page"] += before - len(kept)
     added = unheld(ready, kept)
     for doc in added:
         # Its range was proved on the page itself, so none of the guesses above apply to it.

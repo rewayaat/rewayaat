@@ -197,6 +197,8 @@ def read(pages, book, slug, name, block=False):
                     refused.append((where, why))
                     continue
                 shown = {a: verses[f"{surah}:{a}"] for a in range(at[0], at[1] + 1)}
+                if parts[after:] and [w for w, _ in words(parts[after])] == [w for w, _ in words("التفسير")]:
+                    after += 1      # the heading over the whole commentary, not a word of it
             else:
                 shown, after = printed(parts)
             text = "\n\n".join(parts[after:]).strip()
