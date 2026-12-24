@@ -19938,3 +19938,13 @@ a.hadith-card__result-num--link:focus-visible {
 }
 .site-announcement__inline-link:hover,
 .site-announcement__inline-link:focus { color: #5c4400; }
+
+/* On the narrowest phones the centred number and the AI Translation chip met on the card's
+   top edge, and the chip covered the link. There the number moves to the left corner. */
+@media (max-width: 389.98px) {
+    .hadith-card:has(> .ai-chip--corner) > .hadith-card__result-num {
+        left: 0.75rem;
+        right: auto;
+        transform: translate(0, -50%);
+    }
+}
