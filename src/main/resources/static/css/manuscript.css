@@ -19879,6 +19879,34 @@ html[lang="ar"] .signin-prompt__text { font-size: 1.05rem; line-height: 1.7; }
     max-width: 46rem;
 }
 
+/* In a list the narration's number opens its own page. The label was built to be looked at, so
+   it let clicks through; as a link it takes them, over an area a thumb can hit. */
+a.hadith-card__result-num--link {
+    pointer-events: auto;
+    text-decoration: underline;
+    text-decoration-color: rgba(26, 58, 107, 0.45);
+    text-underline-offset: 0.2em;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+a.hadith-card__result-num--link::after {
+    content: "";
+    position: absolute;
+    inset: -0.6rem -0.5rem;
+}
+
+a.hadith-card__result-num--link:hover,
+a.hadith-card__result-num--link:focus-visible {
+    color: #fff;
+    background: #1a3a6b;
+    text-decoration-color: currentColor;
+}
+
+.hadith-static-list a.hadith-card__result-num--link:hover::before,
+.hadith-static-list a.hadith-card__result-num--link:focus-visible::before {
+    background: #ecd391;
+}
+
 /* The AI Translation chip sits on the card's top edge at the right-hand corner,
    the way the narration number sits on it further left: it labels the whole card. */
 .hadith-card > .ai-chip--corner {
@@ -19910,3 +19938,13 @@ html[lang="ar"] .signin-prompt__text { font-size: 1.05rem; line-height: 1.7; }
 }
 .site-announcement__inline-link:hover,
 .site-announcement__inline-link:focus { color: #5c4400; }
+
+/* On the narrowest phones the centred number and the AI Translation chip met on the card's
+   top edge, and the chip covered the link. There the number moves to the left corner. */
+@media (max-width: 389.98px) {
+    .hadith-card:has(> .ai-chip--corner) > .hadith-card__result-num {
+        left: 0.75rem;
+        right: auto;
+        transform: translate(0, -50%);
+    }
+}

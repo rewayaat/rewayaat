@@ -152,7 +152,9 @@
         <!-- The same card the chapter pages and the search results render. This page used
              to carry its own layout, which made the deepest and most-linked page in the
              site the plainest one. -->
-        <div th:replace="~{fragments/hadith-card :: card(${card}, ${hadith.number})}"></div>
+        <th:block th:with="ownPage=true">
+            <div th:replace="~{fragments/hadith-card :: card(${card}, ${hadith.number})}"></div>
+        </th:block>
 
         <!-- Related narrations. The pre-computed LLM-judged pairs were already in the
              index and reachable only over an XHR a crawler never makes; rendered here
