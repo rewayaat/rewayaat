@@ -1694,7 +1694,9 @@ def vanishing(host, previous_index, documents):
 def served_chain_counts(host, index="rewayaat_hadith"):
     """person id → how many served narrations name him in their chain."""
     import urllib.request
-    body = {"size": 0, "aggs": {"men": {"terms": {"field": "chain_links.p.keyword",
+    # al-Ṣadūq's mashyakha entries are no narrations, and the page does not count them either.
+    body = {"size": 0, "query": {"bool": {"must_not": {"term": {"kind": "mashyakha"}}}},
+            "aggs": {"men": {"terms": {"field": "chain_links.p.keyword",
                                                   "size": 65000}}}}
     request = urllib.request.Request(f"{host.rstrip('/')}/{index}/_search",
                                      data=json.dumps(body).encode(),
@@ -3553,6 +3555,9 @@ def main():
                              "shape (an object) for every document")
     parser.add_argument("--es-host", default="http://localhost:9200")
     parser.add_argument("--index", default=INDEX)
+    parser.add_argument("--hadith-index", default="rewayaat_hadith",
+                        help="the narrations whose chains are counted and whose isnād steps make "
+                             "the teacher and student lists: a book on staging is in its own index")
     parser.add_argument("--previous-index", default=None,
                         help="the index being replaced (the served one, e.g. rewayaat_narrators): "
                              "any page it has that this build drops gets a redirect to the man "
@@ -3688,7 +3693,7 @@ def main():
     # of it can move a link: how often the served chains name each man, who is a later
     # scholar rather than a narrator, and which pages fold into the man they point at.
     try:
-        chain_counts = served_chain_counts(args.es_host)
+        chain_counts = served_chain_counts(args.es_host, args.hadith_index)
     except Exception as unreachable:  # noqa: BLE001 - the index is still worth building
         chain_counts = {}
         print(f"  could not count the served chains ({unreachable}); chain_count is 0",
@@ -3704,7 +3709,7 @@ def main():
     counts["names a scholar knows an authority by, added to him"] = added
     counts["an authority's name taken off another man's titles"] = stripped
     try:
-        english_forms = served_english_forms(args.es_host)
+        english_forms = served_english_forms(args.es_host, args.hadith_index)
     except Exception as unreachable:  # noqa: BLE001
         english_forms = {}
         print(f"  could not read the English chains ({unreachable})", file=sys.stderr)
@@ -3799,7 +3804,7 @@ def main():
         # men stood together in a chain, nobody called anyone a teacher — so they belong in
         # one list, with every row saying which it came from.
         try:
-            seen_here, chain_steps = isnad_neighbours.build(args.es_host)
+            seen_here, chain_steps = isnad_neighbours.build(args.es_host, args.hadith_index)
         except Exception as unreachable:  # noqa: BLE001 - any failure means book-only
             seen_here, chain_steps = {}, 0
             print(f"  could not read the served chains ({unreachable}); the isnād lists "

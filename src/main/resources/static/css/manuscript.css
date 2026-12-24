@@ -2428,6 +2428,22 @@ main.container::before {
     border-radius: var(--radius-sm);
 }
 
+/* Who made the English: a plain label above the translation. */
+.ai-chip {
+    display: inline-block;
+    align-self: flex-start;
+    width: fit-content;
+    margin: 0 0 0.6rem;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #5b3a8c;
+    background: #f5f0fc;
+    border: 1px solid #cdb8ea;
+    border-radius: 999px;
+}
+
 /* Scholarly apparatus: a cool teal panel with a cyan-green rule, so notes
    read as marginalia rather than as a continuation of the narration itself.
    The card grows to fit them, so nothing here competes for the text's height. */
@@ -17267,10 +17283,33 @@ html[lang="ar"] .support-line__text { line-height: 1.9; }
 :root:has(#welcome .home-hero) .home-section-subtitle a:hover,
 :root:has(#welcome .home-hero) .recent-updates-more:hover { color: #ffe2a0; }
 
-/* The bookcase stands in the sky with a little light on it. */
-/* A box shadow, not a drop-shadow filter: a filter on something this tall is redrawn
-   whenever anything on the page moves, which took the page to a few frames a second. */
-:root:has(#welcome .home-hero) .home-browse .bookcase { box-shadow: 0 28px 60px rgba(0, 0, 0, 0.5), 0 0 80px rgba(233, 196, 106, 0.07); }
+/* The home page's shelves stand on the night sky itself, with no case or wall round them: a
+   light wall was a glaring slab in a dark page, and a dark one hid the books. Each book has
+   lamplight behind it so its edges show, and the names turn light. /books keeps its wall. */
+:root:has(#welcome .home-hero) .home-browse .bookcase {
+    --ink: #f8eed6;
+    --ink-soft: rgba(226, 232, 244, 0.8);
+    --accent: #f0cf7f;
+    --cast: 0, 0, 0;
+    padding-top: 0;
+    background: none;
+    box-shadow: none;
+}
+:root:has(#welcome .home-hero) .home-browse .bookcase::before,
+:root:has(#welcome .home-hero) .home-browse .bookcase::after { display: none; }
+/* A gradient, not a blur filter: a filter on something this tall is redrawn whenever anything
+   on the page moves. It reaches into the gaps, so a row reads as one run of light. An empty place
+   at the end of the last row has no book to light. */
+:root:has(#welcome .home-hero) .home-browse .shelf-book:not(.shelf-book--gap) .shelf-book__stand::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -14px calc(var(--gap) * -1) 0;
+    background: radial-gradient(ellipse 50% 54% at 50% 56%, rgba(255, 208, 140, 0.5), rgba(255, 196, 120, 0.26) 55%, rgba(255, 190, 110, 0.07) 82%, transparent);
+    pointer-events: none;
+}
+/* The iron brackets are lost on the sky; these are brass. */
+:root:has(#welcome .home-hero) .home-browse .shelf-book__bracket { filter: brightness(3.2) sepia(0.7) saturate(1.8); }
 
 /* The footer was already night blue; its own top margin is now the sky. */
 :root:has(#welcome .home-hero) .site-footer { margin-top: 3rem; background: rgba(4, 10, 22, 0.72); }
@@ -17278,36 +17317,6 @@ html[lang="ar"] .support-line__text { line-height: 1.9; }
 /* On phones the section headings ran to the screen's edge; on the sky that shows. */
 @media (max-width: 640px) {
     #welcome .home-section-header { padding-inline: 16px; }
-}
-
-/* The bookcase at night: a lamplit alcove. The papered wall was a bright cream panel in
-   a dark page; here it is dark walnut, the lattice only catches the light, and each book
-   stands in its own warm pool, so the books are what is lit. The labels under the ledges
-   turn light to read on it. Home page only: /books keeps the papered wall. */
-:root:has(#welcome .home-hero) .home-browse .bookcase {
-    --wall-hi: #2e2016;
-    --wall: #21170f;
-    --wall-lo: #170f09;
-    --cast: 0, 0, 0;
-    --ink: #f1e4c8;
-    --ink-soft: rgba(233, 214, 178, 0.66);
-    --accent: #f0cf7f;
-    background:
-        radial-gradient(ellipse 70% 40% at 50% 0%, rgba(255, 196, 120, 0.14), transparent 72%),
-        radial-gradient(ellipse 120% 95% at 50% 40%, transparent 50%, rgba(0, 0, 0, 0.45)),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='rgba(233,196,106,0.075)' stroke-width='1'%3E%3Cpath transform='translate(32 32)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(64 0)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(0 64)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(64 64)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath d='M10 10L22 22M42 22L54 10M22 42L10 54M42 42L54 54'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 64px 64px,
-        linear-gradient(var(--wall-hi), var(--wall) 55%, var(--wall-lo));
-    box-shadow:
-        inset 0 14px 22px -10px rgba(0, 0, 0, 0.7),
-        inset 0 0 0 1px rgba(0, 0, 0, 0.5),
-        inset 0 0 50px rgba(0, 0, 0, 0.45),
-        0 28px 60px rgba(0, 0, 0, 0.5),
-        0 0 80px rgba(233, 196, 106, 0.07);
-}
-/* A pool of lamplight on the wall behind each book. Each book carries its own, so a row
-   reads as one run of light whatever the column count. */
-:root:has(#welcome .home-hero) .home-browse .shelf-book__stand {
-    background: radial-gradient(ellipse 72% 62% at 50% 52%, rgba(255, 186, 104, 0.2), rgba(255, 186, 104, 0.06) 55%, transparent 75%);
 }
 
 /* Recent Updates and the disclaimer: the white cards were the brightest thing on the
@@ -19341,17 +19350,374 @@ body.search-sheet-open {
 .hub-hero__standing a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .hub-hero__standing a:hover { opacity: 0.85; }
 
+/* ── My note: the reader's own, opened by a tab of the side panel ───────── */
+/* A small window: an ink title bar holding the tools, white paper edge to edge, a footer.
+   Its own colour, so it is not mistaken for the book's gold or the footnotes' teal. */
+:root {
+    --note: #4a3a86;
+    --note-bar: linear-gradient(180deg, #56459a 0%, #41327a 100%);
+    --note-soft: #f6f5fb;
+    --note-line: #dcd7ec;
+}
+.note-icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.my-note:empty { display: none; }
+.my-note {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #b9b0d8;
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(38, 28, 80, 0.1), 0 10px 28px -8px rgba(38, 28, 80, 0.28);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    transition: box-shadow 160ms ease-out, border-color 160ms ease-out;
+}
+.my-note:not(:has(.my-note__head)) { padding: 0.75rem 1rem 0.9rem; }
+.my-note:has(.my-note__input:focus) {
+    border-color: var(--note);
+    box-shadow: 0 0 0 3px rgba(86, 69, 154, 0.2), 0 14px 34px -10px rgba(38, 28, 80, 0.36);
+}
+.my-note__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    min-height: 46px;
+    padding-block: 0.35rem;
+    padding-inline: 1rem 0.5rem;
+    background: var(--note-bar);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    color: #fff;
+}
+.my-note__label .fa { font-size: 0.95rem; }
+.my-note__label { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-ui); font-size: 0.92rem; font-weight: 600; }
+html[lang="ar"] .my-note__label { font-size: 1rem; }
+.my-note__private { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: rgba(255, 255, 255, 0.82); }
+.my-note__private .note-icon { width: 13px; height: 13px; }
+.my-note__spacer { flex: 1 1 auto; }
+.my-note__body { padding: 0.85rem 1rem 0.95rem; overflow-wrap: anywhere; }
+/* A note is read in the faces of the narration it is about, a step smaller, and looks the
+   same while it is being written. Scheherazade is drawn small, hence 22px beside 16px.
+   Never under 16px, or iOS zooms the page when the box is focused. */
+.my-note :is(.my-note__body, .my-note__preview, .my-note__input) {
+    font-family: "Manrope", "Scheherazade New", "Amiri", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+}
+/* Words cannot be enlarged one by one in here, so mixed text needs a face drawn larger. */
+.my-note .my-note__input { font-family: "Manrope", "Noto Naskh Arabic", sans-serif; }
+.my-note :is(.my-note__body, .my-note__preview) > :dir(rtl), .my-note .my-note__input:dir(rtl) {
+    font-family: "Scheherazade New", "Amiri", serif;
+    font-size: 22px;
+    line-height: 1.7;
+}
+.my-note__ar { font-size: 1.32em; line-height: 1; }
+:dir(rtl) > .my-note__ar { font-size: 1em; line-height: inherit; }
+.my-note__body > :last-child, .my-note__preview > :last-child { margin-bottom: 0; }
+/* About twelve lines, then a button. */
+.my-note__body:not(.is-whole) { max-height: 20rem; overflow: hidden; }
+.my-note__body.is-long:not(.is-whole) { -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 100%); mask-image: linear-gradient(180deg, #000 76%, transparent 100%); }
+.my-note__more { display: none; width: 100%; min-height: 40px; border: 0; border-top: 1px solid var(--note-line); background: var(--note-soft); color: var(--note); font-family: var(--font-ui); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+.my-note__body.is-long + .my-note__more { display: block; }
+.my-note__more:hover { background: #ece9f7; }
+.my-note__more:focus-visible { outline: 2px solid var(--note); outline-offset: -3px; }
+.my-note :is(h1, h2, h3, h4, h5, h6) { font-size: 1.12em; font-weight: 700; margin: 0.6rem 0 0.3rem; color: var(--text); }
+.my-note blockquote {
+    margin: 0 0 0.75rem;
+    padding-inline-start: 0.8rem;
+    border-inline-start: 3px solid var(--note);
+}
+.my-note__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 34px;
+    padding: 0 0.85rem;
+    border: 1px solid var(--note-line);
+    border-radius: 9px;
+    background: #fff;
+    color: #3a3357;
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 150ms ease-out, border-color 150ms ease-out, filter 150ms ease-out;
+}
+.my-note__btn .note-icon { width: 16px; height: 16px; }
+.my-note__btn:hover { background: #ece9f7; border-color: #b9b0d8; }
+.my-note__btn:active, .my-note__tool:active { filter: brightness(0.93); }
+.my-note__btn--primary, .my-note__btn--primary:hover {
+    background: var(--note-bar);
+    border-color: #392b6d;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(38, 28, 80, 0.3);
+    color: #fff;
+}
+.my-note__btn--primary:hover { filter: brightness(1.15); }
+.my-note__btn:disabled { opacity: 0.55; cursor: default; }
+.my-note__btn:focus-visible { outline: 2px solid var(--note); outline-offset: 2px; }
+.my-note__tool:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.my-note__tools { display: flex; align-items: center; gap: 2px; padding: 2px; border-radius: 10px; background: rgba(255, 255, 255, 0.12); }
+.my-note__divider { width: 1px; height: 18px; margin-inline: 4px; background: currentColor; opacity: 0.3; }
+.my-note__tool {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 30px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background 150ms ease-out;
+}
+.my-note__tool:hover { background: rgba(255, 255, 255, 0.22); }
+:is(.my-note__quote, .my-note--sheet .my-note__tools) .my-note__tool:hover { background: var(--note-line); }
+.my-note__input, .my-note__preview {
+    width: 100%;
+    min-height: 9rem;
+    padding: 0.85rem 1rem;
+    border: 0;
+    background: #fff;
+    color: var(--text);
+}
+.my-note__input:focus { outline: 0; }   /* the whole card shows it */
+.my-note__input { display: block; resize: vertical; }
+.my-note__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.6rem;
+    padding-inline-start: 1rem;
+    background: var(--note-soft);
+    border-top: 1px solid var(--note-line);
+}
+.my-note__status { flex: 1 1 10rem; font-size: 0.8rem; }
+.my-note__status.is-error { color: var(--danger); }
+.my-note__lede { margin: 0 0 0.5rem; }
+.my-note :is(p, ul, ol, blockquote) { margin-bottom: 0.45rem; }
+.my-note :is(ul, ol) { padding-inline-start: 1.4rem; }
+.my-note mark { padding: 0 0.1em; background: var(--my-highlight); color: inherit; }
+.my-note__unplaced { padding: 0.5rem 1rem 0.6rem; background: var(--note-soft); border-top: 1px solid var(--note-line); }
+.my-note__quote { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
+
+/* The reader's highlighter: over the narration, and == == inside a note. */
+/* Translucent, because each line's colour is painted over the foot of the line above, and
+   Arabic letters reach down into it. */
+:root { --my-highlight: rgba(255, 205, 50, 0.48); }
+::highlight(my-highlight) { background-color: rgba(255, 205, 50, 0.48); }
+.note-pop {
+    position: fixed;
+    z-index: 2250;
+    display: flex;
+    padding: 0.2rem;
+    border-radius: 11px;
+    background: var(--note-bar);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 28px -6px rgba(38, 28, 80, 0.5);
+}
+.note-pop__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.65rem;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.note-pop__btn:hover, .note-pop__btn:focus-visible { background: rgba(255, 255, 255, 0.16); }
+.note-pop__btn .note-icon { width: 16px; height: 16px; }
+@media (pointer: coarse) {
+    .note-pop {
+        inset-inline: 0;
+        bottom: max(0.75rem, env(safe-area-inset-bottom));
+        width: fit-content;
+        margin-inline: auto;
+    }
+    .note-pop__btn { min-height: 44px; padding-inline: 0.9rem; font-size: 0.92rem; }
+}
+/* The row of actions on a card: filled, each in a colour of its own. */
+.hadith-card__actions .icon-action {
+    --from: #2f5282; --to: #1a3560;
+    background: linear-gradient(180deg, var(--from) 0%, var(--to) 100%);
+    border-color: var(--to);
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(10, 25, 50, 0.2);
+}
+.hadith-card__actions .icon-action--copy { --from: #61728a; --to: #435268; }
+.hadith-card__actions .icon-action--save { --from: #1d8560; --to: #116146; }
+.hadith-card__actions .icon-action--edit { --from: #a86c15; --to: #7f4f0b; }
+.hadith-card__actions .icon-action--remove { --from: #9a4a2c; --to: #74331b; }
+.hadith-card__actions .icon-action--report { --from: #cf3d43; --to: #a3242a; }
+.hadith-card__actions .icon-action--share { --from: #2f78c4; --to: #1c5596; }
+.hadith-card__actions .icon-action--note { --from: #7560c4; --to: #523fa0; }
+.hadith-card__actions .icon-action:is(:hover, .show, [aria-expanded="true"]) {
+    background: linear-gradient(180deg, var(--from) 0%, var(--to) 100%);
+    border-color: var(--to);
+    color: #fff;
+    filter: brightness(1.15);
+}
+.hadith-card__actions .icon-action:focus-visible { outline: 2px solid var(--to); outline-offset: 2px; }
+/* Opens it: one more button in the card's row, ticked once something is written. */
+.note-toggle { position: relative; }
+/* A finger's worth, without the size. */
+.note-toggle::after { content: ""; position: absolute; inset: -5px -3px; }
+.note-toggle[data-has-note]::before { content: "\2713"; position: absolute; top: -6px; inset-inline-end: -6px; z-index: 1; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #523fa0; color: #47358c; font: 700 10px/16px var(--font-ui); text-align: center; pointer-events: none; }
+.notes-are-new .note-toggle[data-has-note]::before { display: none; }
+.note-toggle__new { position: absolute; top: -7px; inset-inline-end: -9px; z-index: 1; display: none; padding: 0 4px; border-radius: 5px; background: var(--note); box-shadow: 0 0 0 1.5px #fff; color: #fff; font-family: var(--font-ui); font-size: 9px; font-weight: 700; line-height: 13px; letter-spacing: 0.02em; text-transform: uppercase; pointer-events: none; }
+html[lang="ar"] .note-toggle__new { font-size: 10px; line-height: 15px; letter-spacing: 0; }
+.notes-are-new .note-toggle__new { display: block; }
+/* Under the narration, and only once opened: a note never lengthens a card nobody asked to
+   see it on. */
+.hadith-content .my-note { display: none; scroll-margin: 5.5rem 0 1rem; }
+.hadith-content .my-note[data-open]:not(:empty) { display: block; }
+.hadith-content .my-note__body { cursor: text; }
+/* At a computer it waits at the foot of the window until the page reaches its place, so
+   opening it does not move the narration and all of that can be read beside it. Not on touch
+   screens, whose keyboard would cover it, nor once a long note is shown whole. */
+@media (min-width: 769px) and (pointer: fine) {
+    .hadith-content .my-note:not(:has(.is-whole)) { position: sticky; bottom: 1rem; z-index: 3; }
+    /* It scrolls nothing at this width, but as a scroll box it would hold the note back. */
+    .hadith-card .hadith-card__main:has(.my-note[data-open]) { overflow: visible; max-height: none; }
+}
+/* Grows with the text where the browser can; the drag handle does it elsewhere. */
+.hadith-content :is(.my-note__input, .my-note__preview) { min-height: 7rem; max-height: 36vh; overflow-y: auto; field-sizing: content; }
+/* Pinned, it leaves the narration the larger part of the window. */
+@media (min-width: 769px) and (pointer: fine) {
+    .hadith-content :is(.my-note__input, .my-note__preview) { max-height: 28vh; }
+    .hadith-content .my-note__body:not(.is-whole) { max-height: min(20rem, 34vh); }
+}
+
+/* The phone's editor covers the page. my-notes.js keeps it to what the keyboard leaves. */
+body.has-note-sheet { overflow: hidden; }
+.my-note--sheet {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    height: 100dvh;
+    z-index: 2300;
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 env(safe-area-inset-bottom);
+    border: 0;
+    border-radius: 0;
+}
+.my-note--sheet .my-note__head { flex: none; flex-wrap: nowrap; padding: 0.4rem 0.6rem; }
+/* On the coloured bar: outlines for the lesser two, and Save the one solid thing. */
+.my-note--sheet .my-note__head .my-note__btn { background: transparent; border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+.my-note--sheet .my-note__head .my-note__btn--primary { background: #fff; border-color: #fff; box-shadow: none; color: var(--note); }
+.my-note--sheet :is(.my-note__private, .my-note__label) { display: none; }
+.my-note--sheet .my-note__head { gap: 0.4rem; }
+.my-note--sheet .my-note__spacer { flex: 0 1 0; }
+.my-note--sheet .my-note__btn:first-of-type { margin-inline-end: auto; }
+.my-note--sheet .my-note__input, .my-note--sheet .my-note__preview {
+    flex: 1 1 auto;
+    min-height: 0;
+    order: 1;
+    resize: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.my-note--sheet .my-note__tools { order: 2; flex: none; flex-wrap: nowrap; gap: 0; padding: 0.15rem 0.4rem; border-radius: 0; background: var(--note-soft); border-top: 1px solid var(--note-line); color: var(--note); }
+.my-note--sheet .my-note__foot { order: 3; flex: none; }
+.my-note--sheet .my-note__status { flex-basis: 6rem; }
+/* Nothing to say but the tip, and no room to say it in. */
+.my-note--sheet .my-note__foot:not(:has(button)):not(:has(.is-told)) { display: none; }
+.my-note--sheet .my-note__tool { flex: 1 1 0; min-width: 0; height: 44px; font-size: 1.05rem; }
+.my-note--sheet .my-note__btn { min-height: 44px; padding-inline: 1rem; font-size: 0.9rem; }
+.my-note__hadith { flex: none; max-height: 35%; overflow-y: auto; padding-inline: 0.9rem; background: var(--note-soft); border-bottom: 1px solid var(--note-line); }
+.my-note__hadith summary { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; padding-block: 0.35rem; list-style: none; font-weight: 600; cursor: pointer; }
+.my-note__hadith summary::-webkit-details-marker { display: none; }
+.my-note__hadith summary .note-icon { transition: transform 160ms ease-out; }
+.my-note__hadith[open] summary .note-icon { transform: rotate(180deg); }
+.my-note__lines { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; flex: 1 1 auto; font-weight: 400; line-height: 1.5; color: var(--text); }
+.my-note__lines:dir(rtl) { font-family: "Scheherazade New", "Amiri", serif; font-size: 1.25rem; }
+.my-note__hadith[open] .my-note__lines, .my-note__hadith:not([open]) .my-note__close { display: none; }
+.my-note__hadith p { margin: 0 0 0.5rem; color: var(--text); }
+@media (max-width: 768px) {
+    /* The tags on their own line, so that the buttons keep to one. */
+    .hadith-card__footer { flex-wrap: wrap; }
+    /* Its hover sweep waits off the left edge, which widens a right-to-left page. */
+    .hadith-card__tags::before { display: none; }
+    .hadith-card__actions { flex-wrap: nowrap !important; }
+    /* These panels take the narration's place here, so its note goes with it. */
+    .hadith-content:is(.sidecar-active--similar, .sidecar-active--quran) :is(.note-toggle, .my-note) { display: none !important; }
+    .hadith-content .my-note__btn { min-height: 44px; }
+    .hadith-content .my-note__tool { width: 44px; height: 44px; }
+    /* One row, whatever the width: the words give way, not the buttons. */
+    .hadith-content .my-note__head { flex-wrap: nowrap; column-gap: 0.4rem; padding-block: 0; }
+    .hadith-content .my-note__label { flex: none; }
+    .hadith-content .my-note__private { min-width: 0; }
+    .hadith-content .my-note__private span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hadith-content .my-note__tool { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { .my-note, .my-note__btn, .my-note__tool, .my-note__hadith .note-icon { transition: none; } }
+@media print { .my-note, .note-toggle, .signin-prompt { display: none !important; } }
+
+/* ── Footnotes on the Arabic site ───────────────────────────────────────── */
+/* 0.88rem is a footnote's size in Latin letters. Arabic at that size is two thirds of
+   the height again, beside a narration set at 1.45rem. */
+html[lang="ar"] .hadith-notes__body {
+    font-family: var(--font-arabic);
+    font-size: 1.25rem;
+    line-height: 1.9;
+}
+html[lang="ar"] .hadith-notes__label { font-size: 0.95rem; letter-spacing: 0; }
+html[lang="ar"] .hadith-notes__body--clamped { max-height: 9.5rem; }
+html[lang="ar"] :is(.my-note__btn, .note-pop__btn) { font-size: 0.92rem; }
+html[lang="ar"] :is(.my-note__private, .my-note__status) { font-size: 0.86rem; }
+@media (max-width: 768px) {
+    html[lang="ar"] .hadith-notes__body { font-size: 1.125rem; }
+}
+
+/* Why an account is needed, before anybody is sent to make one (sign-in-prompt.js). */
+.signin-prompt {
+    position: fixed;
+    inset-inline: 0;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    z-index: 2400;
+    width: min(27rem, calc(100vw - 2rem));
+    margin-inline: auto;
+    padding: 1rem 2.9rem 1rem 1.15rem;
+    border: 1px solid rgba(233, 196, 106, 0.55);
+    border-radius: 14px;
+    background: #0a1830;
+    box-shadow: 0 14px 40px rgba(4, 10, 24, 0.45);
+    color: #fff;
+    font-family: var(--font-ui);
+}
+[dir="rtl"] .signin-prompt { padding: 1rem 1.15rem 1rem 2.9rem; }
+.signin-prompt__text { margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.5; }
+html[lang="ar"] .signin-prompt__text { font-size: 1.05rem; line-height: 1.7; }
+.signin-prompt__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; }
+.signin-prompt a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.92rem; font-weight: 700; text-decoration: none; }
+.signin-prompt__go, .signin-prompt__go:visited { padding: 0 1.3rem; border-radius: 10px; background: #f5d98f; color: #0a1830; }
+.signin-prompt__go:hover { background: #ffe9b3; color: #0a1830; }
+.signin-prompt__new, .signin-prompt__new:visited { color: #ffe2a0; }
+.signin-prompt__new:hover { color: #fff; text-decoration: underline; }
+.signin-prompt__close { position: absolute; top: 0; inset-inline-end: 0; width: 44px; height: 44px; border: 0; background: none; color: rgba(255, 255, 255, 0.75); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.signin-prompt :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
 /* ── Search filters, fourth section: Verse ────────────────────────────────────
-   New rules, not edits (the duplicate-block convention). The Qur'an's green, the colour
-   the explore-by-verse pages use; everything inside the tile reads these variables. */
+   New rules, not edits (the duplicate-block convention). The Qur'an's purple, the colour
+   of the verses in the text (verse-links.css) and of the explore-by-verse pages, and well
+   apart from the narrator section's teal; everything inside the tile reads these variables. */
 .search-facet--verse {
-    --facet-c: #1d5b45;
+    --facet-c: #6a2c86;
     --facet-icon: #f0d98a;
-    --facet-tint: #eef6f1;
-    --facet-line: rgba(29, 91, 69, 0.24);
-    --facet-ink: #123d2e;
-    --facet-tint-strong: #d8ebe0;
-    --facet-line-strong: rgba(29, 91, 69, 0.45);
+    --facet-tint: #f7f1fa;
+    --facet-line: rgba(106, 44, 134, 0.24);
+    --facet-ink: #451a5a;
+    --facet-tint-strong: #eadcf1;
+    --facet-line-strong: rgba(106, 44, 134, 0.45);
 }
 
 .search-facet--verse .search-pill.is-pinned .search-pill__state {
@@ -19385,24 +19751,200 @@ body.search-sheet-open {
 
 .search-chip--verse {
     border-width: 1px;
-    border-color: rgba(29, 91, 69, 0.5);
-    background: #d8ebe0;
-    color: #123d2e;
+    border-color: rgba(106, 44, 134, 0.5);
+    background: #eadcf1;
+    color: #451a5a;
     font-weight: 600;
     box-shadow: 0 1px 3px rgba(16, 35, 63, 0.1);
 }
 
 .search-chip--verse .search-chip__type,
 .search-chip--verse .search-chip__icon {
-    color: #1d5b45;
+    color: #6a2c86;
 }
 
 .search-chip--verse .search-chip__remove {
-    background: rgba(29, 91, 69, 0.14);
-    color: #123d2e;
+    background: rgba(106, 44, 134, 0.14);
+    color: #451a5a;
 }
 
 .search-chip--verse .search-chip__remove:hover {
-    background: #1d5b45;
+    background: #6a2c86;
     color: #fff;
+}
+
+/* ── A linked narrator, in the Narrator filter's teal ─────────────────────────
+   Replaces the navy and gold of the two passes above. One colour for each kind of thing a
+   narration points to, the colour its search filter wears: teal and underlined for a man,
+   a light purple highlight for a verse (verse-links.css). Names are not highlighted at
+   rest: a chain is mostly names, and would turn into one block of colour.
+   #0f6766 is 6.7:1 on white. */
+.hadith-chain .chain-name,
+.hadith-english .chain-name,
+.hadith-arabic .chain-name,
+.similar-full-english .chain-name {
+    color: #0f6766 !important;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(15, 103, 102, 0.5);
+}
+
+.hadith-chain .chain-name:hover,
+.hadith-chain .chain-name:focus-visible,
+.hadith-english .chain-name:hover,
+.hadith-english .chain-name:focus-visible,
+.hadith-arabic .chain-name:hover,
+.hadith-arabic .chain-name:focus-visible,
+.similar-full-english .chain-name:hover,
+.similar-full-english .chain-name:focus-visible {
+    color: #084443 !important;
+    border-bottom-color: #0f6766;
+    background-color: rgba(15, 103, 102, 0.1);
+    box-shadow: 0 0 0 2px rgba(15, 103, 102, 0.1);
+}
+
+/* «24 narrations» beside a teacher or student, in the same teal: it opens narrations of his,
+   and the gold it wore was too pale to read at this size. */
+.chains__here,
+.chains__open.chains__here {
+    color: #0f6766;
+    border-bottom-color: rgba(15, 103, 102, 0.5);
+}
+
+.chains__open.chains__here:hover,
+.chains__open.chains__here:focus-visible {
+    color: #084443;
+    border-bottom-color: #0f6766;
+}
+
+/* The line saying where a list of teachers or students comes from was a pale grey, 2.6:1 at
+   its small size. It is a sentence to be read. */
+.chains__basis,
+#narrator-view .chains__basis {
+    color: #4a5568;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* The names in these lists, and what a count opens beneath one, in the narrators' teal: they
+   wore a dotted gold line, and the citations a gold too pale to read. */
+.chains__name a {
+    color: #0f6766;
+    border-bottom: 1px solid rgba(15, 103, 102, 0.4);
+}
+
+.chains__name a:hover,
+.chains__name a:focus-visible {
+    color: #084443;
+    border-bottom-color: #0f6766;
+}
+
+.chains__narrations {
+    border-inline-start-color: rgba(15, 103, 102, 0.3);
+}
+
+.chains__narration-ref {
+    color: #0f6766;
+}
+
+.chains__narration-ref:hover,
+.chains__narration-ref:focus-visible {
+    color: #084443;
+    text-decoration: underline;
+}
+
+.chains__narration-text,
+.chains__narration-status,
+.chains__narration-more {
+    color: #4a5568;
+}
+
+/* A page about one of the Fourteen: the family's chains above everyone else's. */
+.chains__sub {
+    margin: 0.9rem 0 0.15rem;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #084443;
+}
+
+#narrator-view .chains__sub + .chains__basis {
+    margin-top: 0;
+}
+
+.chains__list--family {
+    margin-bottom: 1.2rem;
+}
+
+.chains--one .chains__side {
+    max-width: 46rem;
+}
+
+/* In a list the narration's number opens its own page. The label was built to be looked at, so
+   it let clicks through; as a link it takes them, over an area a thumb can hit. */
+a.hadith-card__result-num--link {
+    pointer-events: auto;
+    text-decoration: underline;
+    text-decoration-color: rgba(26, 58, 107, 0.45);
+    text-underline-offset: 0.2em;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+a.hadith-card__result-num--link::after {
+    content: "";
+    position: absolute;
+    inset: -0.6rem -0.5rem;
+}
+
+a.hadith-card__result-num--link:hover,
+a.hadith-card__result-num--link:focus-visible {
+    color: #fff;
+    background: #1a3a6b;
+    text-decoration-color: currentColor;
+}
+
+.hadith-static-list a.hadith-card__result-num--link:hover::before,
+.hadith-static-list a.hadith-card__result-num--link:focus-visible::before {
+    background: #ecd391;
+}
+
+/* The AI Translation chip sits on the card's top edge at the right-hand corner,
+   the way the narration number sits on it further left: it labels the whole card. */
+.hadith-card > .ai-chip--corner {
+    position: absolute;
+    top: 0;
+    right: 1.25rem;
+    left: auto;
+    transform: translateY(-50%);
+    margin: 0;
+    z-index: 320;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(91, 58, 140, 0.14);
+}
+
+@media (max-width: 767.98px) {
+    .hadith-card > .ai-chip--corner {
+        right: 0.75rem;
+        font-size: 0.7rem;
+    }
+}
+
+/* A book named inside the announcement's sentence links to its page. */
+.site-announcement__inline-link {
+    color: #000;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+.site-announcement__inline-link:hover,
+.site-announcement__inline-link:focus { color: #5c4400; }
+
+/* On the narrowest phones the centred number and the AI Translation chip met on the card's
+   top edge, and the chip covered the link. There the number moves to the left corner. */
+@media (max-width: 389.98px) {
+    .hadith-card:has(> .ai-chip--corner) > .hadith-card__result-num {
+        left: 0.75rem;
+        right: auto;
+        transform: translate(0, -50%);
+    }
 }

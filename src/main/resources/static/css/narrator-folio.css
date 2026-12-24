@@ -1345,7 +1345,7 @@ html[lang="ar"] .narrator-page .folio-colophon p {
    them: the reader opened the row to see them side by side, so they should not have to hunt
    for them in a line of names. */
 #narrator-view .chains__narration-text mark.chains__man {
-    background: color-mix(in srgb, var(--accent-gold, #c8a23d) 22%, transparent);
+    background: rgba(15, 103, 102, 0.14);
     color: inherit;
     border-radius: 3px;
     padding: 0 0.12em;

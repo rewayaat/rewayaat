@@ -69,9 +69,16 @@ MAIN_BOOKS = {"najashi", "fihrist", "kashshi", "tusi", "duafa", "ardabili"}
 
 
 def not_entries(tmp_dir):
-    """Main-book keys the printed text does not head (repair_from_openiti.py)."""
+    """Main-book keys the printed text does not head (repair_from_openiti.py).
+
+    A checkout without the lists must stop here: read as empty, they put hundreds of men who
+    are only mentioned in a book on pages of their own.
+    """
     keys = set()
-    for path in glob.glob(os.path.join(tmp_dir, "narrators_sources", "*_not_an_entry.json")):
+    paths = glob.glob(os.path.join(tmp_dir, "narrators_sources", "*_not_an_entry.json"))
+    if not paths:
+        raise FileNotFoundError(f"no *_not_an_entry.json in {tmp_dir}/narrators_sources")
+    for path in paths:
         with open(path) as handle:
             keys |= {item["source_key"] for item in json.load(handle)}
     return keys

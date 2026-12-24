@@ -623,7 +623,8 @@ def moves(all_chains):
     return out, kept
 
 
-def slug(host, pid, index=NARRATORS):
+def slug(host, pid, index=None):
+    index = index or NARRATORS
     return post(host, f"/{index}/_doc/{pid}?_source_includes=slug")["_source"].get("slug", "")
 
 

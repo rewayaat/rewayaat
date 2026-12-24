@@ -121,7 +121,9 @@ public class VerseExploreService {
                             b.filter(f -> f.term(t -> t.field("verse_key").value(verseKey)));
                         } else {
                             b.filter(f -> f.term(t -> t.field("surah_number").value(surah)));
-                            b.mustNot(m -> m.exists(e -> e.field("verse_key")));
+                            // Not "exists": a link to the whole surah carries an empty verse_key, and to
+                            // Elasticsearch an empty string is a value, so that found none of them.
+                            b.mustNot(m -> m.wildcard(w -> w.field("verse_key").value("?*")));
                         }
                         return b;
                     })), Map.class);

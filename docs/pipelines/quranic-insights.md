@@ -479,3 +479,52 @@ python3 scripts/quranic-insights/build_insights_index.py ... --mentions \
   14,989 links; 535 narrations lost their only links, 9,352 keep at least one candidate (the
   `verses_for_hadith` coverage line). Re-apply the two U+FFFD quote fixes, then re-run
   `verse_fields.py`: it clears every narration first, so the 535 lose their verse filter too.
+
+## Rulings, translator glosses and echoes (2026-12-24, insights_v6)
+
+Three more passes, all through the same `--link-overrides` file (now
+`tmp/qlight-v2-tahdhib/link_overrides.json`, 5,592 entries):
+
+- **Rulings.** All 3,033 `ruling` links re-read by Sonnet readers against a rubric with four
+  outcomes: keep, move (to the verse the rule actually rests on), relabel as `theme` (the
+  narration makes the verse's point but draws no rule from it), or hide. Entries carry
+  `"kind": "ruling"`; an override only applies to a link of its own kind. Result: 2,573 kept,
+  132 moved (50 onto a verse already linked), 45 relabelled, 283 hidden. All moves passed the
+  3-gram check; the three changed verdicts on text clipped at 7,000 characters were re-read on
+  the full text (al-Kāfī 1:1425 stays on 59:7: its unseen part defines the anfāl in 59:6's words).
+- **Translator glosses.** 378 links whose only evidence was the English (a verse range like
+  "2:255-257", a surah named in brackets, a verse the Arabic does not quote) were checked
+  against the Arabic; 90 are blocked: `{"decision": "block"}` drops every link, mention and
+  verse-page record for that verse (or `surah:N`) in that narration. An entry with another
+  verdict can carry `"also_block": true`; a move off a blocked verse still applies.
+- **Echoes.** The 6,736 narrations of Mīzān al-Ḥikma, Nahj al-Balāgha and al-Khiṣāl the span
+  pass had not read were read for verse wording (`spans-echo/outputs/echo_pass.jsonl`, span
+  format, `kind: echo`). 205 high-confidence echoes in 184 narrations are shown; 194 medium ones
+  stay hidden like every other medium echo.
+- **Keep reasons.** Before this build a `keep` override did not apply its new reason, so the
+  1,540 kept theme links of insights_v5 still showed their old reasons. Fixed.
+- **al-Istibsar** is built from its own root (`/mnt/share/rewayaat-backup/istibsar/quran`, run
+  through a symlinked copy so nothing is written there; without overrides it reproduces the
+  release exactly). Its 847 rulings copied from Tahdhīb follow the Tahdhīb verdict; its 657
+  own rulings and 10 theme links were read like the rest. Load the two builds together, and
+  feed `verse_fields.py` the combined verse-links file, or one book loses its links.
+
+Result: main 9,674 docs + al-Istibsar 1,577 = 11,251; 18,971 verse-link records; 10,794
+narrations keep at least one link. Every verse page's count matched its list (2,875 verses).
+
+## "Explains" links re-judged (2026-12-24, insights_v7)
+
+A fresh blind audit of 370 live links (insights_v6) found every `explains` link that quotes or
+numbers its verse right (72 of 72 over two audits); every wrong one had no citation. The 944
+uncited `explains` links were re-read against a rubric with four outcomes: keep, move (to the verse
+the narration explains), `theme` (makes the verse's point without explaining it) or hide. Entries
+carry `"kind": "explains"` in the same override files (al-Istibsar's in its own). Calibration on the
+46 audited links: all 15 the audit called explanations kept, all 9 it called unrelated hidden or
+relabelled. Every move passed the 3-gram check. All verdicts that changed a link were checked for
+the verse's wording in the narration's full Arabic. Readers had missed it in long narrations, so 9
+were reversed (e.g. al-Kāfī 8:2 «هم أهل الذكر الذين أمر الله هذه الأمة بسؤالهم» stays on 16:43).
+
+Result: 501 kept, 221 relabelled, 55 moved (43 onto a verse already linked), 167 hidden; 27 of the
+hidden come back as mentions because the narration quotes the verse. 11,141 docs, 18,803
+verse-link records, 10,683 narrations keep at least one link; every verse page's count matched
+its list (2,865 verses).

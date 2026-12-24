@@ -12,35 +12,37 @@
  * Each book carries its own stretch of ledge, half a gap either side, so every row joins
  * into one ledge whatever the column count. Choosing a book (hover, keyboard focus, or a
  * first tap on touch) lifts it off the ledge toward the reader, its shadow spreading on
- * the wall behind, and lights only its gilding: the gold is a separate image (--gilt, set
+ * the wall behind, and lights its gilding further: the gold is a separate image (--gilt, set
  * per book by BookShelf) laid over the cover, and it is only fetched once a book is chosen.
  *
- * The covers themselves are drawn by scripts/book-covers.
+ * The covers are drawn by scripts/book-covers. The shelf has its own, lighter copies of them
+ * (img/books/shelf, from shelf.py), so the titles read without a book being chosen.
  */
 .bookcase {
-  --wall-hi: #ede4cf;
-  --wall: #e2d6bb;
-  --wall-lo: #d4c5a5;
-  --wood-top: #a7774c;        /* the rail's top, catching the light */
-  --wood-hi: #7a5131;
-  --wood: #5e3c22;
-  --wood-lo: #3f2715;
-  --wood-end: #2e1c0f;
+  --wall-hi: #fbf8f1;
+  --wall: #f4eee1;
+  --wall-lo: #f1eadc;
+  --wood-top: #c79a6b;        /* the rail's top, catching the light */
+  --wood-hi: #a2734a;
+  --wood: #835937;
+  --wood-lo: #65432a;
+  --wood-end: #4c3120;
   --grain: 30, 15, 5;
   --cast: 52, 36, 18;         /* shadows on the wall are warm, not black */
   --ink: #2a2017;
-  --ink-soft: #6c5c44;
+  --ink-soft: #5d4f3a;
   --accent: var(--brand-primary, #1e3a5f);
   --brass-hi: #efd896;
   --brass: #b8913f;
   --brass-lo: #7d5a1f;
   --gilt-line: 214, 178, 98;
   --gap: 34px;
+  --book-w: 232px;            /* the widest a book is drawn */
   --rail: 27px;               /* height of the rail's front face */
   --hide: 12px;               /* how much of each book's foot the rail hides */
   --bracket-w: 32px;
   --bracket-h: 52px;
-  --yaw: -22deg;              /* every book turned the same way, spine toward the reader */
+  --yaw: -9deg;               /* turned just enough to show a spine: more squeezes the lettering */
   font-family: var(--font-reference, 'Literata', Georgia, serif);
 }
 
@@ -50,8 +52,8 @@
   padding: 30px 26px 10px; border-radius: 4px;   /* room above the top ledge for a book lifted off it */
   background:
     radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255, 250, 236, .5), transparent 70%),
-    radial-gradient(ellipse 120% 95% at 50% 35%, transparent 55%, rgba(var(--cast), .2)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='rgba(255,250,236,0.55)' stroke-width='1' transform='translate(0 1)'%3E%3Cpath transform='translate(32 32)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(0 0)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(64 0)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(0 64)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(64 64)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath d='M10 10L22 22M42 22L54 10M22 42L10 54M42 42L54 54'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3Cg fill='none' stroke='rgba(110,78,38,0.16)' stroke-width='1' transform='translate(0 0)'%3E%3Cpath transform='translate(32 32)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(0 0)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(64 0)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(0 64)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(64 64)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath d='M10 10L22 22M42 22L54 10M22 42L10 54M42 42L54 54'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 64px 64px,
+    radial-gradient(ellipse 120% 95% at 50% 35%, transparent 60%, rgba(var(--cast), .06)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='rgba(150,118,66,0.05)' stroke-width='1' transform='translate(0 1)'%3E%3Cpath transform='translate(32 32)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(0 0)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(64 0)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(0 64)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(64 64)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath d='M10 10L22 22M42 22L54 10M22 42L10 54M42 42L54 54'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3Cg fill='none' stroke='rgba(110,78,38,0.16)' stroke-width='1' transform='translate(0 0)'%3E%3Cpath transform='translate(32 32)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(0 0)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(64 0)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(0 64)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(64 64)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath d='M10 10L22 22M42 22L54 10M22 42L10 54M42 42L54 54'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 64px 64px,
     linear-gradient(var(--wall-hi), var(--wall) 50%, var(--wall-lo));
   box-shadow:
     inset 0 12px 16px -10px rgba(var(--cast), .45),     /* under the cornice */
@@ -60,15 +62,15 @@
     0 14px 30px -10px rgba(var(--cast), .45);
 }
 .bookcase__shelf {
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: var(--gap); row-gap: 0; padding-inline: calc(var(--gap) / 2);
   isolation: isolate;
 }
 @media (max-width: 900px) {
-  .bookcase__shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bookcase__shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
-  .bookcase { --gap: 22px; --rail: 22px; --hide: 10px; --bracket-w: 24px; --bracket-h: 39px; --yaw: -18deg; padding: 4px 10px 8px; }
+  .bookcase { --gap: 22px; --rail: 22px; --hide: 10px; --bracket-w: 24px; --bracket-h: 39px; padding: 4px 10px 8px; }
   .bookcase__shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -136,8 +138,8 @@
   position: relative; display: grid; gap: 2px; max-width: 96%; text-align: center;
   margin-left: calc(var(--l) * var(--bracket-w)); margin-right: calc(var(--r) * var(--bracket-w));
 }
-.shelf-book__title { font-weight: 600; font-size: 14px; line-height: 1.25; color: var(--ink); text-wrap: balance; transition: color .3s ease; }
-.shelf-book__count { font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.shelf-book__title { font-weight: 600; font-size: 16px; line-height: 1.25; color: var(--ink); text-wrap: balance; transition: color .3s ease; }
+.shelf-book__count { font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .shelf-book:hover .shelf-book__title, .shelf-book:focus-visible .shelf-book__title, .shelf-book.is-open .shelf-book__title { color: var(--accent); }
 .shelf-book:focus-visible .shelf-book__plate { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
 
@@ -148,7 +150,7 @@
    Chrome holds a 3D-animated layer at its starting resolution, and the lettering of the
    chosen book went soft exactly when it was meant to be read. */
 .shelf-book__slot {
-  position: relative; width: min(100%, 180px); aspect-ratio: 2 / 3;
+  position: relative; width: min(100%, var(--book-w)); aspect-ratio: 2 / 3;
   display: flex; align-items: flex-end; justify-content: center;
   transform-origin: 50% 100%;
   /* the book leans on the wall a finger's width from it: a close, firm shadow offset away
@@ -219,7 +221,7 @@
 @keyframes shelf-book-shine { 0% { opacity: 1; background-position: 140% 0; } 85% { opacity: 1; } 100% { opacity: 0; background-position: -40% 0; } }
 /* the rest of the shelf steps back */
 .bookcase__shelf:has(.shelf-book:hover, .shelf-book:focus-visible, .shelf-book.is-open) .shelf-book:not(:hover, :focus-visible, .is-open) .shelf-book__slot {
-  filter: brightness(.76) saturate(.8) drop-shadow(6px 6px 4px rgba(var(--cast), .42)) drop-shadow(14px 16px 18px rgba(var(--cast), .28));
+  filter: brightness(.9) saturate(.9) drop-shadow(6px 6px 4px rgba(var(--cast), .42)) drop-shadow(14px 16px 18px rgba(var(--cast), .28));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -231,8 +233,8 @@
 /* ── Columns ─────────────────────────────────────────────────────────────────
    The column is passed in for each column count (the template cannot know which grid is
    live), and from it come the ledge's finished ends and its brackets. */
-.shelf-book { --cols: 5; --col: var(--c5, 0); }
-@media (max-width: 900px) { .shelf-book { --cols: 4; --col: var(--c4, 0); } }
+.shelf-book { --cols: 4; --col: var(--c4, 0); }
+@media (max-width: 900px) { .shelf-book { --cols: 3; --col: var(--c3, 0); } }
 @media (max-width: 520px) { .shelf-book { --cols: 2; --col: var(--c2, 0); } }
 .shelf-book {
   --first: max(0, 1 - var(--col));
@@ -243,8 +245,8 @@
    The fragment renders enough for each column count and marks which ones it needs. */
 .shelf-book--gap { display: none; pointer-events: none; }
 .shelf-book--gap .shelf-book__slot { filter: none; }
-@media (min-width: 901px) { .shelf-gap--5 { display: flex; } }
-@media (min-width: 521px) and (max-width: 900px) { .shelf-gap--4 { display: flex; } }
+@media (min-width: 901px) { .shelf-gap--4 { display: flex; } }
+@media (min-width: 521px) and (max-width: 900px) { .shelf-gap--3 { display: flex; } }
 @media (max-width: 520px) { .shelf-gap--2 { display: flex; } }
 
 /* The last ledge holds fewer books than it has places. The books stand to the start of the
@@ -252,7 +254,7 @@
    yet filled. The fragment marks the last book for each column count that leaves places
    empty after it. It stands clear of the turned book's spine. */
 .shelf-book__end { display: none; position: absolute; z-index: 2; bottom: 0; width: 24px; height: 46%;
-  left: calc(50% + min(50%, 90px) * var(--scale, 1) - 12px); pointer-events: none;
+  left: calc(50% + min(50%, var(--book-w) / 2) * var(--scale, 1) - 12px); pointer-events: none;
   background:
     linear-gradient(90deg, rgba(0, 0, 0, .35), transparent 30%, rgba(255, 245, 210, .25) 55%, transparent 60%),
     linear-gradient(90deg, var(--brass-hi), var(--brass) 40%, var(--brass-lo));
@@ -260,9 +262,9 @@
   clip-path: polygon(58% 0, 100% 0, 100% 100%, 0 100%, 0 90%, 58% 90%);
   filter: drop-shadow(5px 6px 5px rgba(var(--cast), .4));
 }
-[dir="rtl"] .shelf-book__end { left: auto; right: calc(50% + min(50%, 90px) * var(--scale, 1) - 20px); transform: scaleX(-1); }
-@media (min-width: 901px) { .shelf-end--5 { display: block; } }
-@media (min-width: 521px) and (max-width: 900px) { .shelf-end--4 { display: block; } }
+[dir="rtl"] .shelf-book__end { left: auto; right: calc(50% + min(50%, var(--book-w) / 2) * var(--scale, 1) - 20px); transform: scaleX(-1); }
+@media (min-width: 901px) { .shelf-end--4 { display: block; } }
+@media (min-width: 521px) and (max-width: 900px) { .shelf-end--3 { display: block; } }
 @media (max-width: 520px) { .shelf-end--2 { display: block; } }
 
 /* a book whose cover has not been drawn yet: plain leather with its name in gold */
@@ -274,7 +276,7 @@
 }
 
 /* Arabic pages: the captions carry the Arabic names */
-[dir="rtl"] .shelf-book__title { font-family: 'Scheherazade New', 'Amiri', serif; font-size: 16px; line-height: 1.35; }
+[dir="rtl"] .shelf-book__title { font-family: 'Scheherazade New', 'Amiri', serif; font-size: 19px; line-height: 1.35; }
 
 /* home page: a phone shows the first books and a toggle for the rest */
 .browse-shelf { margin-bottom: 1.2rem; }

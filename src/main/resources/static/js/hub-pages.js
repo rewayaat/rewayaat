@@ -8,7 +8,7 @@ function t(key, fallback) {
 /** The current language's URL for an internal path. See rewayaat.js. */
 /** The sign-in page, in the language of the page sending the reader there. */
 function signInUrl() {
-    return localeHref('/signin.html') + '?returnTo='
+    return localeHref('/signin.html') + '?return='
         + encodeURIComponent(window.location.pathname);
 }
 
@@ -81,6 +81,9 @@ function localeHref(path) {
 
     function applyAuthState() {
         var authed = !!authState.authenticated;
+        // my-notes.js is shared with the other card renderer and has no auth state of its own.
+        window.RWY_AUTH = { authenticated: authed, email: (authState.user && authState.user.email) || '', known: !!authState.known };
+        document.dispatchEvent(new CustomEvent('rewayaat:auth'));
         var signIn = el('authSignInBtn');
         var shell = el('authProfileShell');
         var name = el('authProfileName');
@@ -190,20 +193,20 @@ function localeHref(path) {
         var backdrop = document.createElement('div');
         backdrop.className = 'hub-modal-backdrop';
         backdrop.innerHTML =
-            '<div class="hub-modal" role="dialog" aria-modal="true" aria-label="Save to a collection">' +
+            '<div class="hub-modal" role="dialog" aria-modal="true" aria-label="' + escapeHtml(t('js.saveHadith', 'Save Hadith')) + '">' +
             '<div class="hub-modal__head">' +
-            '<span class="hub-modal__title">Save narration</span>' +
+            '<span class="hub-modal__title">' + escapeHtml(t('js.saveHadith', 'Save Hadith')) + '</span>' +
             '<span class="hub-modal__sub"></span>' +
             '</div>' +
             '<div class="hub-modal__body">' +
-            '<label class="hub-modal__label" for="hubCollectionSelect">Collection</label>' +
+            '<label class="hub-modal__label" for="hubCollectionSelect">' + escapeHtml(t('js.collection', 'Collection')) + '</label>' +
             '<select class="hub-modal__select" id="hubCollectionSelect"></select>' +
             '<input class="hub-modal__input d-none" id="hubCollectionNew" type="text" ' +
-            'placeholder="New collection name" maxlength="80"/>' +
+            'placeholder="' + escapeHtml(t('js.newCollectionName', 'New Collection Name')) + '" maxlength="80"/>' +
             '</div>' +
             '<div class="hub-modal__foot">' +
-            '<button type="button" class="hub-modal__btn" id="hubSaveCancel">Cancel</button>' +
-            '<button type="button" class="hub-modal__btn hub-modal__btn--primary" id="hubSaveConfirm">Save</button>' +
+            '<button type="button" class="hub-modal__btn" id="hubSaveCancel">' + escapeHtml(t('collection.cancel', 'Cancel')) + '</button>' +
+            '<button type="button" class="hub-modal__btn hub-modal__btn--primary" id="hubSaveConfirm">' + escapeHtml(t('collection.save', 'Save')) + '</button>' +
             '</div></div>';
         document.body.appendChild(backdrop);
         backdrop.querySelector('.hub-modal__sub').textContent = label || '';
@@ -244,7 +247,7 @@ function localeHref(path) {
 
         el('hubSaveConfirm').addEventListener('click', function () {
             var name = select.value === NEW_VALUE
-                ? (newInput.value.trim() || 'New Collection')
+                ? (newInput.value.trim() || t('js.newCollection', '+ New Collection').replace(/^\+\s*/, ''))
                 : select.value;
             apiJSON('/v1/collections/quick-save', {
                 method: 'POST',
@@ -266,7 +269,8 @@ function localeHref(path) {
             if (!trigger) { return; }
             event.preventDefault();
             if (!authState.authenticated) {
-                window.location.href = signInUrl();
+                window.rwySignInPrompt(t('toast.signInToSave', 'Sign in to save hadith to your collections.'),
+                    { id: trigger.getAttribute('data-save-hadith'), what: 'save' }, trigger);
                 return;
             }
             openSaveModal(trigger.getAttribute('data-save-hadith'), trigger.getAttribute('data-save-label'));
@@ -1205,6 +1209,7 @@ function localeHref(path) {
         apiJSON('/v1/auth/me', { method: 'GET' })
             .then(function (resp) {
                 var data = resp.data || {};
+                authState.known = resp.ok;
                 authState.authenticated = !!data.authenticated;
                 authState.user = data.user || null;
             })

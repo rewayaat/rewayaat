@@ -9,7 +9,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.SocketTimeoutException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -40,6 +43,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 /**
  * Covers the ways the hadith sitemap has silently gone missing: a search failure that
@@ -229,6 +233,31 @@ class SitemapIntegrationTest extends ElasticsearchTestSupport {
     }
 
     @Test
+    void expiredList_isRescannedEvenWhileAnEarlierScanHangs() throws Exception {
+        indexDoc("Al-Kafi-Volume-2-Kulayni:391", "{\"english\":\"hello world\"}");
+        assertEquals(1, locations(okBody("/sitemap-hadith-1.xml")).size());
+
+        // Closing the client just as a request starts can leave that request hanging for
+        // good. Scans are single-flight, so a hung one used to block every rescan after it.
+        try (ServerSocket silent = new ServerSocket(0)) {
+            silent.setSoTimeout(10000);
+            withElasticsearchPort(silent.getLocalPort(), () -> {
+                sitemapController.expireCache();
+                assertEquals(1, locations(okBody("/sitemap-hadith-1.xml")).size());
+                try (Socket hungScan = silent.accept()) {
+                    sitemapController.expireCache();
+                    assertEquals(1, locations(okBody("/sitemap-hadith-1.xml")).size());
+                    silent.accept().close();
+                } catch (SocketTimeoutException e) {
+                    fail("The hung scan should not stop the expired list from being rescanned");
+                } catch (IOException e) {
+                    throw new UncheckedIOException(e);
+                }
+            });
+        }
+    }
+
+    @Test
     void coldPod_answers503RatherThanHoldingTheCrawler() throws Exception {
         // Accepts connections and never answers, like an Elasticsearch busy with a scan
         // that takes minutes. The kernel completes the handshake from the backlog.
@@ -284,7 +313,11 @@ class SitemapIntegrationTest extends ElasticsearchTestSupport {
 
     /** Points the shared client at a port nothing is listening on, so every call fails with an IOException. */
     private void withUnreachableElasticsearch(Runnable body) {
-        System.setProperty("ELASTIC_PORT", String.valueOf(DEAD_PORT));
+        withElasticsearchPort(DEAD_PORT, body);
+    }
+
+    private void withElasticsearchPort(int port, Runnable body) {
+        System.setProperty("ELASTIC_PORT", String.valueOf(port));
         ESClientProvider.resetSharedClient();
         try {
             body.run();

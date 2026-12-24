@@ -48,6 +48,9 @@ public class HadithObject implements Serializable {
     @Schema(description = "The publisher of the book associated with the narration")
     @JsonProperty("publisher")
     private String publisher;
+    @Schema(description = "True when the English translation was made by AI; the Arabic narration is the book's own")
+    @JsonProperty("ai_generated")
+    private Boolean aiGenerated;
     @Schema(description = "The section of the book associated with the narration")
     @JsonProperty("section")
     private String section;
@@ -108,6 +111,16 @@ public class HadithObject implements Serializable {
     @JsonProperty("publisher")
     public String getPublisher() {
         return publisher;
+    }
+
+    @JsonProperty("ai_generated")
+    public Boolean getAiGenerated() {
+        return aiGenerated;
+    }
+
+    @JsonProperty("ai_generated")
+    public void setAiGenerated(Boolean aiGenerated) {
+        this.aiGenerated = aiGenerated;
     }
 
     @JsonProperty("publisher")

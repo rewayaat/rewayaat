@@ -6,6 +6,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BookShelfTest {
@@ -50,8 +51,12 @@ class BookShelfTest {
                 "al-khisal", "kitab-al-ghayba", "thawab-al-a-mal-wa-iqab-al-a-mal", "uyun-akhbar-al-rida",
                 "ma-ani-al-akhbar", "kamil-al-ziyarat", "al-tawhid", "mu-jam-al-ahadith-al-mu-tabara",
                 "kitab-al-zuhd", "kitab-al-du-afa", "kitab-al-mu-min", "sifat-al-shi-a", "risalat-al-huquq",
-                "fada-il-al-shi-a")) {
+                "fada-il-al-shi-a", "ghurar-al-hikam", "mizan-al-hikma", "mishkat-al-anwar", "tahdhib-al-ahkam")) {
             assertTrue(BookShelf.hasCover(slug), slug);
+            // The bookcase draws lighter copies, from scripts/book-covers/shelf.py.
+            for (String size : List.of("", "-400")) {
+                assertNotNull(getClass().getResource("/static/img/books/shelf/" + slug + size + ".webp"), slug + size);
+            }
         }
         assertFalse(BookShelf.hasCover("a-book-not-yet-drawn"));
     }

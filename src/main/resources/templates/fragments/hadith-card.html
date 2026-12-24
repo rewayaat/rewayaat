@@ -18,10 +18,20 @@
          th:id="'hadith-' + ${narration.id}"
          th:attr="data-hadith-id=${narration.id}">
     <script type="application/json" class="hub-card-data" th:utext="${narration.copyJson}">{}</script>
-    <div class="hadith-card__result-num" th:if="${ordinal != null}">
+    <!-- In a list the number is the way to the narration's own page, for a reader and for a
+         crawler: it is the only link there. On that page itself (ownPage) it is a label. -->
+    <div class="hadith-card__result-num" th:if="${ownPage == true and ordinal != null}">
         <span th:text="#{common.hadith}">Hadith</span>
         <span th:text="${#numbers.formatInteger(ordinal, 0)}">1</span>
     </div>
+    <a class="hadith-card__result-num hadith-card__result-num--link" th:unless="${ownPage}"
+       th:href="${narration.url}" title="Open this narration" th:title="#{card.open}">
+        <span><th:block th:text="#{common.hadith}">Hadith</th:block>
+            <th:block th:if="${ordinal != null}" th:text="${#numbers.formatInteger(ordinal, 0)}">1</th:block></span>
+    </a>
+    <!-- On the card's top edge, right corner, opposite the number: it labels the whole
+         narration's English. Not on the Arabic site, which shows no translation. -->
+    <span class="ai-chip ai-chip--corner" th:if="${narration['aiGenerated'] == true and isArabic != true}" th:text="#{card.ai}">AI Translation</span>
 
     <!-- .card-body carries the three-column grid (sidecar | resizer | main) and the
          .row inside it is display:contents, so both wrappers are load-bearing. -->
@@ -48,24 +58,25 @@
                     <span class="hadith-sidecar__rail-badge"
                           th:text="${@localeDigits.of(narration.chainNamed)}">0</span>
                 </button>
+                <!-- Related and Tafsir, like the chain, only where there is something in them. -->
                 <button type="button" class="hadith-sidecar__rail-btn" data-hub-panel="similar"
+                        th:if="${narration.similarCount > 0}"
                         aria-selected="false" title="Similar narrations" th:title="#{sidecar.related}">
                     <span class="hadith-sidecar__rail-indicator" aria-hidden="true"></span>
                     <span class="hadith-sidecar__rail-label" th:text="#{sidecar.related}">RELATED</span>
                     <span class="hadith-sidecar__rail-icon"><i class="fa fa-clone" aria-hidden="true"></i></span>
                     <span class="hadith-sidecar__rail-badge"
-                          th:classappend="${narration.similarCount == 0} ? 'is-zero' : ''"
                           th:text="${narration.similarCount}">0</span>
                 </button>
                 <!-- Offered in both languages since the v2 links (2026-11): every link has
                      an Arabic reason, and each site shows only tafsir in its own language. -->
                 <button type="button" class="hadith-sidecar__rail-btn" data-hub-panel="quran"
+                        th:if="${narration.quranCount > 0}"
                         aria-selected="false" title="Quranic insights" th:title="#{card.quranicInsights}">
                     <span class="hadith-sidecar__rail-indicator" aria-hidden="true"></span>
                     <span class="hadith-sidecar__rail-label" th:text="#{sidecar.tafsir}">TAFSIR</span>
                     <span class="hadith-sidecar__rail-icon"><i class="fa fa-book" aria-hidden="true"></i></span>
                     <span class="hadith-sidecar__rail-badge"
-                          th:classappend="${narration.quranCount == 0} ? 'is-zero' : ''"
                           th:text="${narration.quranCount}">0</span>
                 </button>
             </div>
@@ -237,6 +248,11 @@
                     </div>
                 </div>
 
+                <!-- The signed-in reader's own note, shown once the button in the row below opens it. Always empty
+                     here: my-notes.js fills it in the browser, so nobody's private text is ever
+                     in a page the server sends. -->
+                <div class="my-note" th:attr="data-my-note=${narration.id}"></div>
+
                 <!-- Where the selected Related narration or Quranic verse is read. The
                      sidecar list is a chooser; on the search card the chosen item opens
                      out here in the main column, and cramming it into the narrow sidecar
@@ -248,7 +264,7 @@
 
                 <div class="hadith-notes mt-3" th:if="${!#strings.isEmpty(narration.notes)}">
                     <div class="hadith-notes__head">
-                        <span class="hadith-notes__label" th:text="#{sidecar.notes}">Notes</span>
+                        <span class="hadith-notes__label" th:text="#{sidecar.notes}">Footnotes</span>
                     </div>
                     <!-- th:utext only. It carried a th:text as well, and two text attributes on one
                          element is what truncated a response mid-render earlier in this project;
@@ -348,10 +364,14 @@
                             </ul>
                         </div>
 
-                        <a class="icon-action" th:href="${narration.url}"
-                           aria-label="Open this narration" th:aria-label="#{card.open}" title="Open this narration" th:title="#{card.open}">
-                            <i class="fa fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                        </a>
+                        <!-- For everybody: signed out, it says what an account is for (sign-in-prompt.js). Its
+                             state is my-notes.js's to set. The chip shows until the date in that file. -->
+                        <button type="button" class="icon-action icon-action--note note-toggle" th:attr="data-note-toggle=${narration.id}"
+                                aria-expanded="false" aria-label="My note" th:aria-label="#{note.mine}"
+                                title="My note" th:title="#{note.mine}">
+                            <i class="fa fa-feather-pointed" aria-hidden="true"></i>
+                            <span class="note-toggle__new" th:text="#{note.new}">New</span>
+                        </button>
                     </div>
                 </div>
             </div>

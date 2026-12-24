@@ -68,6 +68,12 @@ public class NarratorPageController {
     private ProminentNarrators prominent;
 
     @Autowired
+    private com.rewayaat.service.Honorifics honorifics;
+
+    @Autowired
+    private com.rewayaat.service.FamilyChains familyChains;
+
+    @Autowired
     private com.rewayaat.service.SearchFacets searchFacets;
 
     @Autowired
@@ -224,6 +230,12 @@ public class NarratorPageController {
         return !"imam".equals(narrator.get("kind")) && menListed(narrator) >= TEACHERS_PAGE_MIN_MEN;
     }
 
+    /** The rows the page counts: a man known, and seen beside him in a chain or an entry. */
+    private static long identified(List<Map<String, Object>> rows) {
+        return rows.stream().filter(r -> r.get("person_id") != null
+                && !Boolean.TRUE.equals(r.get("unconfirmed"))).count();
+    }
+
     private static long number(Object value) {
         return value instanceof Number n ? n.longValue() : 0L;
     }
@@ -358,6 +370,37 @@ public class NarratorPageController {
         model.addAttribute("pupils", pupils.stream().filter(r -> r.get("person_id") != null && !Boolean.TRUE.equals(r.get("unconfirmed"))).toList());
         model.addAttribute("pupilsUnconfirmed", pupils.stream().filter(r -> r.get("person_id") != null && Boolean.TRUE.equals(r.get("unconfirmed"))).toList());
         model.addAttribute("pupilsUnknown", pupils.stream().filter(r -> r.get("person_id") == null).toList());
+        // The Fourteen have no teachers and students. Their tab lists who narrated from him, with
+        // the family's own chains apart, and is not offered where it would open on nothing.
+        String house = honorifics.houseOf(id);
+        List<Map<String, Object>> familyFrom = house == null ? List.of() : familyChains.teachersOf(id);
+        List<Map<String, Object>> familyTo = house == null ? List.of() : familyChains.pupilsOf(id);
+        model.addAttribute("familyFrom", familyFrom);
+        model.addAttribute("familyTo", familyTo);
+        String chainsLabel = msg(locale, "narrator.tab.chains");
+        long chainsCount = menListed(narrator);
+        if (house != null) {
+            boolean narratedFrom = !pupils.isEmpty() || !familyTo.isEmpty();
+            boolean narrates = !teachers.isEmpty() || !familyFrom.isEmpty();
+            if (teachersPath && !narratedFrom && !narrates) {
+                // Not permanent: a chain linked to him later brings the page back.
+                RedirectView nobody = new RedirectView(base);
+                nobody.setStatusCode(HttpStatus.FOUND);
+                return nobody;
+            }
+            chainsLabel = msg(locale, narratedFrom
+                    ? "lady".equals(house) ? "narrator.tab.fromHer" : "narrator.tab.fromHim"
+                    : "narrator.tab.heNarratesFrom");
+            chainsCount = narratedFrom ? identified(pupils) + familyTo.size()
+                    : identified(teachers) + familyFrom.size();
+            model.addAttribute("chainSides", (narratedFrom ? 1 : 0) + (narrates ? 1 : 0));
+            model.addAttribute("chainsTabShown", narratedFrom || narrates);
+        } else {
+            model.addAttribute("chainSides", 2);
+            model.addAttribute("chainsTabShown", true);
+        }
+        model.addAttribute("chainsTabLabel", chainsLabel);
+        model.addAttribute("chainsTabCount", chainsCount);
         // The seal's ring is how much of the corpus runs through him, and the grid cards draw
         // it from the chain index. The page used the narration total instead, so the same man's
         // seal was one size on the card he was tapped from and another on the page it opened:
@@ -381,11 +424,14 @@ public class NarratorPageController {
                 Map.of("name", heading, "url", base)));
         if (teachersPath) {
             // A page of its own, so it is its own canonical, with its own Arabic twin.
-            model.addAttribute("seoTitle", msg(locale, "seo.narrator.teachers.title", heading));
-            model.addAttribute("seoDescription", msg(locale, "seo.narrator.teachers.description",
-                    heading, localeDigits.grouped(menListed(narrator))));
+            model.addAttribute("seoTitle", msg(locale, house == null ? "seo.narrator.teachers.title"
+                    : "seo.narrator.house.title", heading));
+            model.addAttribute("seoDescription", house == null
+                    ? msg(locale, "seo.narrator.teachers.description", heading,
+                            localeDigits.grouped(menListed(narrator)))
+                    : msg(locale, "seo.narrator.house.description", heading));
             locale.applyTo(model, path + TEACHERS_PATH);
-            crumbs.add(Map.of("name", msg(locale, "narrator.tab.chains"),
+            crumbs.add(Map.of("name", chainsLabel,
                     "url", base + TEACHERS_PATH));
             model.addAttribute("robotsDirective",
                     teachersPageIndexable(narrator) ? null : "noindex, follow");

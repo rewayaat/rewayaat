@@ -163,6 +163,15 @@ class HadithCardParityTest {
                 "The server card uses structural classes the search card does not: " + extra);
     }
 
+    /** The number is the only link from a chapter to a narration's own page; crawlers use it too. */
+    @Test
+    void aListedNarrationLinksToItsOwnPage() throws IOException {
+        String link = "<a class=\"hadith-card__result-num hadith-card__result-num--link\" th:unless=\"${ownPage}\"\n"
+                + "       th:href=\"${narration.url}\"";
+        assertTrue(read(SERVER_CARD).replace("\r", "").contains(link),
+                "the card in a list no longer links to the narration's own page");
+    }
+
     /**
      * The action rail is where a missing class costs a reader something they can name.
      * The list above is hand-maintained, so it only catches drift somebody remembered
@@ -456,6 +465,29 @@ class HadithCardParityTest {
                         + "  server card: " + server + "\n"
                         + "  search card: " + search
                         + "\nA panel added to one is invisible on the other's pages.");
+    }
+
+    /** A note opens from the narration itself, signed in or not, and is no panel of the sidecar. */
+    @Test
+    void bothCardsOpenANoteFromTheNarration() throws IOException {
+        for (String card : List.of(read(SERVER_CARD), readSearchCard())) {
+            assertTrue(card.contains("data-note-toggle"), "no note button");
+            assertTrue(card.contains("note-toggle__new"), "no New chip");
+            assertTrue(card.contains("data-my-note"), "nowhere to draw the note");
+        }
+    }
+
+    /** A tab with nothing behind it only takes up room, on either card. */
+    @Test
+    void emptyTabsAreLeftOutOnBothCards() throws IOException {
+        String server = read(SERVER_CARD);
+        String search = readSearchCard();
+        for (var tab : java.util.Map.of("similar", "similarCount", "quran", "quranCount").entrySet()) {
+            assertTrue(Pattern.compile("data-hub-panel=\"" + tab.getKey() + "\"\\s+th:if=\"\\$\\{narration\\."
+                    + tab.getValue() + " > 0}\"").matcher(server).find(), tab.getKey() + " on the server card");
+            assertTrue(search.contains("v-if=\"isNarrationSidecarTabShown(narration, '" + tab.getKey() + "')\""),
+                    tab.getKey() + " on the search card");
+        }
     }
 
     /**

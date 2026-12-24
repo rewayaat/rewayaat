@@ -234,8 +234,9 @@ def main():
     ap.add_argument("--out", default="insights_v2", help="output name under --root")
     ap.add_argument("--tafsir", help="tafsir records by verse (passage_sources.py); default <root>/sources/tafsir.jsonl")
     ap.add_argument("--link-overrides",
-                    help="JSON {'<hadith_id>|<verse_key>': {decision: keep|move|hide, verse, reason_en, reason_ar}} "
-                         "from a re-judging pass; applied to 'theme' links only")
+                    help="JSON {'<hadith_id>|<verse_key>': {decision, kind, verse, reason_en, reason_ar}} from a "
+                         "re-judging pass. keep|move|hide|theme apply to a link of `kind` (default theme); "
+                         "block takes the verse (or 'surah:N') off the narration everywhere")
     ap.add_argument("--mentions", action="store_true",
                     help="give every verse a shown phrase points at a place in the Tafsir tab, as kind 'mention'")
     args = ap.parse_args()
@@ -273,6 +274,13 @@ def main():
             reviews[o["hadith_id"]] = o
     order = list(reviews) + [h for h in span_out if h not in reviews]
     overrides = json.load(open(args.link_overrides)) if args.link_overrides else {}
+    # Verses (or "surah:N") a narration must not be tied to at all: the only thing pointing at
+    # them was the translator's English (a range like "2:255-257", a surah in parentheses).
+    blocks = defaultdict(set)
+    for key, o in overrides.items():
+        if o.get("decision") == "block" or o.get("also_block"):
+            h_, k_ = key.rsplit("|", 1)
+            blocks[h_].add(k_)
 
     out_path = f"{root}/{args.out}.jsonl"
     links_path = f"{root}/verse_links{args.out[len('insights'):] if args.out.startswith('insights') else ''}.jsonl"
@@ -300,17 +308,31 @@ def main():
             # A re-judged "same teaching" link: kept, moved to the verse that makes the point, or
             # hidden. Its loose phrases (an echo or a story) for the old verse go with it, so a
             # hidden link does not come back as a "mention"; a quotation or a verse number stays.
-            dropped_keys = set()
+            blocked = blocks.get(hid, set())
+            dropped_keys = set(blocked)
             if overrides:
                 have = {ln["verse_key"] for ln in kept}
                 rejudged = []
                 for ln in kept:
-                    o = overrides.get(f"{hid}|{ln['verse_key']}") if ln.get("kind") == "theme" else None
+                    o = overrides.get(f"{hid}|{ln['verse_key']}")
+                    if o and o.get("kind", "theme") != ln.get("kind"):
+                        o = None
+                    # A blocked verse loses its link, unless the link is being moved off it.
+                    if ln["verse_key"] in blocked and not (o and o["decision"] == "move"):
+                        stats["links_blocked"] += 1
+                        continue
+                    if o and o["decision"] == "keep" and o.get("reason_en"):
+                        ln = dict(ln, reason_en=o["reason_en"], reason_ar=o.get("reason_ar", ""))
                     if not o or o["decision"] == "keep":
                         rejudged.append(ln)
                         continue
+                    stats[f"{ln.get('kind')}_{o['decision']}"] += 1
+                    if o["decision"] == "theme":
+                        # Makes the verse's own point but draws no ruling from it.
+                        rejudged.append(dict(ln, kind="theme", reason_en=o.get("reason_en", ""),
+                                             reason_ar=o.get("reason_ar", ""), relabelled_from=ln.get("kind")))
+                        continue
                     dropped_keys.add(ln["verse_key"])
-                    stats[f"theme_{o['decision']}"] += 1
                     if o["decision"] == "move" and o["verse"] in verses and o["verse"] not in have:
                         have.add(o["verse"])
                         rejudged.append(dict(ln, verse_key=o["verse"], reason_en=o.get("reason_en", ""),
@@ -327,7 +349,11 @@ def main():
                     if shown and x.get("kind") in HIDDEN_WHEN_MEDIUM and set(expand_target(x["target"])) & dropped_keys:
                         shown = False
                         stats["spans_hidden_with_their_link"] += 1
-                    keys = expand_target(x["target"])
+                    keys = [k for k in expand_target(x["target"]) if k not in blocked]
+                    if shown and ((x["target"].startswith("surah:") and x["target"] in blocked)
+                                  or (not x["target"].startswith("surah:") and not keys)):
+                        shown = False
+                        stats["spans_blocked"] += 1
                     shown_spans.append({
                         "verse_key": keys[0] if keys else "", "target": x["target"],
                         "surah": int(x["target"][6:]) if x["target"].startswith("surah:") else None,
@@ -345,7 +371,7 @@ def main():
                     if not x["shown"] or x.get("surah"):
                         continue
                     for k in expand_target(x["target"]):
-                        if k in verses and k not in have:
+                        if k in verses and k not in have and k not in blocked:
                             kept.append(dict(mention_reason(k, shown_spans), verse_key=k, keep=True,
                                              kind="mention", added=True))
                             have.add(k)
@@ -427,7 +453,7 @@ def main():
                 if x.get("surah"):
                     span_surahs.append(x["surah"])
                 for k in expand_target(x.get("target") or x["verse_key"]):
-                    if k in verses and k not in span_keys:
+                    if k in verses and k not in span_keys and k not in blocked:
                         span_keys.append(k)
             doc = {
                 "hadith_id": hid,
@@ -456,6 +482,8 @@ def main():
             for x in spans:
                 keys = [f"surah:{x['surah']}"] if x.get("surah") else (expand_target(x.get("target") or x["verse_key"]) or [x["verse_key"]])
                 for k in keys:
+                    if k in blocked:
+                        continue
                     r = by_target[k]
                     r["span_kinds"].add(x.get("kind") or ("quote" if x.get("source") == "arabic_quote" else "number"))
                     r["shown"] = r["shown"] or x.get("shown", True)

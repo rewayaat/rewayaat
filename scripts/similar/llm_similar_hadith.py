@@ -408,7 +408,7 @@ def scroll_all_ids(limit=None, books=None):
 def precompute_mode(args):
     """Pre-compute candidates for all hadith (or --books) → JSONL with the top PREFILTER_TOP."""
     limit = args.precompute if args.precompute > 0 else None
-    ids = scroll_all_ids(limit, args.books)
+    ids = Path(args.ids_file).read_text().split() if args.ids_file else scroll_all_ids(limit, args.books)
     print(f"Pre-computing candidates for {len(ids)} hadith...")
 
     out = Path(args.output)
@@ -822,6 +822,7 @@ def main():
                         "(candidates still come from the whole index)")
 
     # Shared config
+    parser.add_argument("--ids-file", help="precompute these sources only, one id a line")
     parser.add_argument("--cache", default="tmp/pairs_cache.json", help="Pairs cache file")
     parser.add_argument("--processed", default="tmp/processed_hadith.txt", help="Processed hadith list")
     parser.add_argument("--batch-size", type=int, default=5, help="Hadith per batch")

@@ -152,7 +152,9 @@
         <!-- The same card the chapter pages and the search results render. This page used
              to carry its own layout, which made the deepest and most-linked page in the
              site the plainest one. -->
-        <div th:replace="~{fragments/hadith-card :: card(${card}, ${hadith.number})}"></div>
+        <th:block th:with="ownPage=true">
+            <div th:replace="~{fragments/hadith-card :: card(${card}, ${hadith.number})}"></div>
+        </th:block>
 
         <!-- Related narrations. The pre-computed LLM-judged pairs were already in the
              index and reachable only over an XHR a crawler never makes; rendered here
@@ -233,14 +235,10 @@
     gtag('js', new Date());
     gtag('config', 'G-3HSRTQD7GM');
 </script>
-<script crossorigin="anonymous" src="https://cdn.lr-ingest.io/LogRocket.min.js"></script>
-<script type="text/javascript">
-    if (location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-        window.LogRocket && window.LogRocket.init('ctebns/rewyaat');
-    }
-</script>
 <th:block th:replace="~{fragments/i18n-js :: i18n}"></th:block>
 <script src="/js/share-card-modal.js" th:src="@{/js/share-card-modal.js}"></script>
+<script src="/js/sign-in-prompt.js" th:src="@{/js/sign-in-prompt.js}"></script>
+<script src="/js/my-notes.js" th:src="@{/js/my-notes.js}" defer></script>
 <script src="/js/narration-collapse.js" th:src="@{/js/narration-collapse.js}"></script>
 <script src="/js/narrator-preview.js" th:src="@{/js/narrator-preview.js}" defer></script>
 <script src="/js/verse-links.js" th:src="@{/js/verse-links.js}" defer></script>

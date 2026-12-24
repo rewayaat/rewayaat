@@ -365,10 +365,16 @@
             });
     }
 
+    /** Tells tabs still showing somebody's private notes who this browser belongs to now (my-notes.js). */
+    function announceReader(email) {
+        try { localStorage.setItem('rewayaat_reader', email); } catch (e) { /* blocked */ }
+    }
+
     function handleExistingSession() {
         return apiJSON('/v1/auth/me', { method: 'GET' })
             .then(function(resp) {
                 var authenticated = !!(resp.data && resp.data.authenticated);
+                if (resp.ok) { announceReader(authenticated && resp.data.user ? resp.data.user.email : ''); }
                 var container = byId('authSessionState');
                 if (!container) {
                     return;
@@ -393,6 +399,7 @@
         logoutBtn.addEventListener('click', function() {
             apiJSON('/v1/auth/logout', { method: 'POST' })
                 .then(function() {
+                    announceReader('');
                     setAlert(t('signin.ok.signedOut', 'You have been signed out.'), 'success');
                     byId('authSessionState').classList.add('d-none');
                 })

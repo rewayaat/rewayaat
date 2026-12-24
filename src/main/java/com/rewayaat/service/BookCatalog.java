@@ -68,7 +68,7 @@ public class BookCatalog {
      * compiler by size. A book not listed here goes last, by size.
      */
     private static final List<String> PRIMARY = List.of(
-            "al-kafi", "man-la-yahduruh-al-faqih", "tahdhib-al-ahkam");
+            "al-kafi", "man-la-yahduruh-al-faqih", "tahdhib-al-ahkam", "al-istibsar");
     private static final Map<String, Integer> COMPILER_DIED = Map.ofEntries(
             Map.entry("risalat-al-huquq", 95),                  // Imam Zayn al-ʿĀbidīn
             Map.entry("kitab-al-zuhd", 250),                    // al-Ḥusayn b. Saʿīd al-Ahwāzī, 3rd c.

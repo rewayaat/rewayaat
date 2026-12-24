@@ -737,6 +737,7 @@
                          v-bind:id="narrationDomId(narration)"
                          v-bind:data-hadith-id="narration._id || narration.id">
                     <div class="hadith-card__result-num">{{ collectionMode ? tr('js.hadith', 'Hadith') : tr('js.result', 'Result') }} {{ num(resultOrdinal(narration, index)) }}/{{ num(totalHits) }}</div>
+                    <span class="ai-chip ai-chip--corner" v-if="narration.ai_generated === true && !arabicSite" th:text="#{card.ai}">AI Translation</span>
                     <div class="card-body">
                         <div class="row g-4 hadith-card__layout">
                             <aside class="hadith-sidecar hadith-card__meta">
@@ -777,6 +778,7 @@
                                     </button>
                                     <button type="button"
                                             class="hadith-sidecar__rail-btn"
+                                            v-if="isNarrationSidecarTabShown(narration, 'similar')"
                                             v-bind:class="{'is-active': isNarrationSidecarTabActive(narration, 'similar')}"
                                             v-bind:aria-selected="isNarrationSidecarTabActive(narration, 'similar') ? 'true' : 'false'"
                                             aria-label="Open similar hadith panel" th:aria-label="#{sidecar.openSimilar}"
@@ -794,6 +796,7 @@
                                     <!-- Both languages: each site shows only tafsir in its own language. -->
                                     <button type="button"
                                             class="hadith-sidecar__rail-btn"
+                                            v-if="isNarrationSidecarTabShown(narration, 'quran')"
                                             v-bind:class="{'is-active': isNarrationSidecarTabActive(narration, 'quran')}"
                                             v-bind:aria-selected="isNarrationSidecarTabActive(narration, 'quran') ? 'true' : 'false'"
                                             aria-label="Open Quranic insights panel" th:aria-label="#{sidecar.openQuranic}"
@@ -1093,11 +1096,15 @@
                                         </button>
                                     </div>
 
+                                    <!-- The reader's own note, filled by my-notes.js and shown once its
+                                         button in the row below is pressed. Always drawn, with a key, so that Vue neither
+                                         recycles nor discards what is being typed. -->
+                                    <div class="my-note" key="my-note" v-bind:data-my-note="narration._id || narration.id"></div>
                                     <!-- Notes gloss the narration itself, so they sit with the text,
                                          above the similar/tafsir panels which are separate corpora. -->
                                     <div class="hadith-notes mt-3" v-if="notesFor(narration)">
                                         <div class="hadith-notes__head">
-                                            <span class="hadith-notes__label" th:text="#{sidecar.notes}">Notes</span>
+                                            <span class="hadith-notes__label" th:text="#{sidecar.notes}">Footnotes</span>
                                         </div>
                                         <div class="hadith-notes__body"
                                              v-bind:id="narrationDomId(narration) + '-notes'"
@@ -1335,6 +1342,14 @@
                                                     </li>
                                                 </ul>
                                             </div>
+                                            <!-- For everybody: signed out, it says what an account is for (sign-in-prompt.js). Its
+                                                 state is my-notes.js's to set. The chip shows until the date in that file. -->
+                                            <button type="button" class="icon-action icon-action--note note-toggle" v-bind:data-note-toggle="narration._id || narration.id"
+                                                    aria-expanded="false" aria-label="My note" th:aria-label="#{note.mine}"
+                                                    title="My note" th:title="#{note.mine}">
+                                                <i class="fa fa-feather-pointed" aria-hidden="true"></i>
+                                                <span class="note-toggle__new" th:text="#{note.new}">New</span>
+                                            </button>
                                         </div>
                                     </div>
                                 </div>
@@ -1417,8 +1432,9 @@
 <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
 <script crossorigin="anonymous" src="https://cdn.ravenjs.com/3.22.3/raven.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/noty/3.1.4/noty.min.js"></script>
-<script crossorigin="anonymous" src="https://cdn.lr-ingest.io/LogRocket.min.js"></script>
 <script src="/js/share-card-modal.js" th:src="@{/js/share-card-modal.js}"></script>
+<script src="/js/sign-in-prompt.js" th:src="@{/js/sign-in-prompt.js}"></script>
+<script src="/js/my-notes.js" th:src="@{/js/my-notes.js}" defer></script>
 <!-- Must precede the application scripts: they read window.I18N as they initialise. -->
 <th:block th:replace="~{fragments/i18n-js :: i18n}"></th:block>
 <script src="/js/vue-components.js" th:src="@{/js/vue-components.js}"></script>
@@ -1595,13 +1611,6 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-3HSRTQD7GM');
-</script>
-<script type="text/javascript">
-    if (location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-        // <![CDATA[
-        window.LogRocket && window.LogRocket.init('ctebns/rewyaat');
-        // ]]>
-    }
 </script>
 </body>
 </html>
