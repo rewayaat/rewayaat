@@ -33,7 +33,7 @@
         return text;
     }
 
-    // The Arabic text with the two men of the row marked where the chain names them.
+    // The text with the two men of the row marked where the chain names them.
     function marked(p, text, marks) {
         var at = 0;
         (marks || []).forEach(function (m) {
@@ -58,9 +58,9 @@
         a.className = 'chains__narration-ref';
         a.textContent = cite(n);
         li.appendChild(a);
-        // The Arabic is shown on both pages when it can show where the two men stand: the
-        // row is about the chain, and the chain is marked in the Arabic only.
-        var useArabic = n.arabic && (arabic || (n.marks && n.marks.length) || !n.english);
+        // Each page shows its own language, and the other only where a narration has no text
+        // in its own.
+        var useArabic = arabic ? !!n.arabic : !n.english;
         var text = useArabic ? n.arabic : n.english;
         if (text) {
             var p = document.createElement('p');
@@ -68,10 +68,11 @@
             if (useArabic) {
                 p.dir = 'rtl';
                 p.lang = 'ar';
-                marked(p, text, n.marks);
             } else {
-                p.textContent = text;
+                p.dir = 'ltr';
+                p.lang = 'en';
             }
+            marked(p, text, useArabic ? n.marks : n.marks_en);
             li.appendChild(p);
         }
         return li;

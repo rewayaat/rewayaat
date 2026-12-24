@@ -130,20 +130,13 @@ public class NarratorController {
                         ? ArabicNames.book(book) : null);
                 item.put("number", source.get("number"));
                 item.put("volume", source.get("volume"));
-                // Where the two men stand in the Arabic chain, so the page can mark them; the
-                // text is cut after the later of them, at a word, never inside one.
-                List<int[]> marks = marks(source.get("chain_people"), id, other);
-                int reach = marks.stream().mapToInt(m -> m[1]).max().orElse(0);
-                String arabic = clip(source.get("arabic"), reach);
-                List<List<Integer>> shown = new ArrayList<>();
-                for (int[] m : marks) {
-                    if (m[1] <= arabic.length()) {
-                        shown.add(List.of(m[0], m[1]));
-                    }
-                }
-                item.put("arabic", arabic);
-                item.put("marks", shown);
-                item.put("english", clip(source.get("english"), 0));
+                // Both languages, each with the two men marked: the page shows its own.
+                Excerpt arabic = excerpt(source.get("arabic"), source.get("chain_people"), id, other);
+                item.put("arabic", arabic.text());
+                item.put("marks", arabic.marks());
+                Excerpt english = excerpt(source.get("english"), source.get("chain_links_en"), id, other);
+                item.put("english", english.text());
+                item.put("marks_en", english.marks());
                 out.add(item);
             }
         } catch (Exception e) {
@@ -156,6 +149,24 @@ public class NarratorController {
         payload.put("more", from + slice.size() < all.size());
         payload.put("narrations", out);
         return new ResponseEntity<>(payload, HttpStatus.OK);
+    }
+
+    /** The opening of a narration, and where in it the two men stand. */
+    record Excerpt(String text, List<List<Integer>> marks) {
+    }
+
+    /** Cut after the later of the two men, at a word, never inside one. */
+    static Excerpt excerpt(Object text, Object chain, String id, String other) {
+        List<int[]> marks = marks(text, chain, id, other);
+        int reach = marks.stream().mapToInt(m -> m[1]).max().orElse(0);
+        String cut = clip(text, reach);
+        List<List<Integer>> shown = new ArrayList<>();
+        for (int[] m : marks) {
+            if (m[1] <= cut.length()) {
+                shown.add(List.of(m[0], m[1]));
+            }
+        }
+        return new Excerpt(cut, shown);
     }
 
     /**
@@ -176,16 +187,34 @@ public class NarratorController {
         return value.substring(0, cut) + " …";
     }
 
-    /** The spans of the two men in a narration's resolved chain, in order. */
-    static List<int[]> marks(Object chain, String id, String other) {
+    /**
+     * The spans of the two men in a narration's resolved chain, in order. The English offsets
+     * count from the trimmed text (see ChainLinks.linkBody), so a span that does not cover its
+     * own name is tried past the text's leading space, and left unmarked if it still does not.
+     */
+    static List<int[]> marks(Object text, Object chain, String id, String other) {
         List<int[]> out = new ArrayList<>();
+        String value = text == null ? "" : String.valueOf(text);
+        int lead = 0;
+        while (lead < value.length() && value.charAt(lead) <= ' ') {
+            lead++;
+        }
         if (!(chain instanceof List<?> spans)) {
             return out;
         }
         for (Object span : spans) {
             if (span instanceof Map<?, ?> m && (id.equals(m.get("p")) || other.equals(m.get("p")))
                     && m.get("s") instanceof Number s && m.get("e") instanceof Number e) {
-                out.add(new int[] {s.intValue(), e.intValue()});
+                String name = m.get("t") instanceof String t ? t : "";
+                for (int shift : new int[] {0, lead}) {
+                    int start = s.intValue() + shift;
+                    int end = e.intValue() + shift;
+                    if (start >= 0 && end <= value.length() && start < end
+                            && (name.isEmpty() || value.startsWith(name, start) && name.length() == end - start)) {
+                        out.add(new int[] {start, end});
+                        break;
+                    }
+                }
             }
         }
         out.sort((a, b) -> Integer.compare(a[0], b[0]));
