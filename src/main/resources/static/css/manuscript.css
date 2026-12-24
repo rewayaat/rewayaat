@@ -19416,3 +19416,32 @@ body.search-sheet-open {
     background: #6a2c86;
     color: #fff;
 }
+
+/* ── A linked narrator, in the Narrator filter's teal ─────────────────────────
+   Replaces the navy and gold of the two passes above. One colour for each kind of thing a
+   narration points to, the colour its search filter wears: teal and underlined for a man,
+   a light purple highlight for a verse (verse-links.css). Names are not highlighted at
+   rest: a chain is mostly names, and would turn into one block of colour.
+   #0f6766 is 6.7:1 on white. */
+.hadith-chain .chain-name,
+.hadith-english .chain-name,
+.hadith-arabic .chain-name,
+.similar-full-english .chain-name {
+    color: #0f6766 !important;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(15, 103, 102, 0.5);
+}
+
+.hadith-chain .chain-name:hover,
+.hadith-chain .chain-name:focus-visible,
+.hadith-english .chain-name:hover,
+.hadith-english .chain-name:focus-visible,
+.hadith-arabic .chain-name:hover,
+.hadith-arabic .chain-name:focus-visible,
+.similar-full-english .chain-name:hover,
+.similar-full-english .chain-name:focus-visible {
+    color: #084443 !important;
+    border-bottom-color: #0f6766;
+    background-color: rgba(15, 103, 102, 0.1);
+    box-shadow: 0 0 0 2px rgba(15, 103, 102, 0.1);
+}
