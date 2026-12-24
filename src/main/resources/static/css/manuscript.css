@@ -19878,3 +19878,35 @@ html[lang="ar"] .signin-prompt__text { font-size: 1.05rem; line-height: 1.7; }
 .chains--one .chains__side {
     max-width: 46rem;
 }
+
+/* The AI Translation chip sits on the card's top edge at the right-hand corner,
+   the way the narration number sits on it further left: it labels the whole card. */
+.hadith-card > .ai-chip--corner {
+    position: absolute;
+    top: 0;
+    right: 1.25rem;
+    left: auto;
+    transform: translateY(-50%);
+    margin: 0;
+    z-index: 320;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(91, 58, 140, 0.14);
+}
+
+@media (max-width: 767.98px) {
+    .hadith-card > .ai-chip--corner {
+        right: 0.75rem;
+        font-size: 0.7rem;
+    }
+}
+
+/* A book named inside the announcement's sentence links to its page. */
+.site-announcement__inline-link {
+    color: #000;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+.site-announcement__inline-link:hover,
+.site-announcement__inline-link:focus { color: #5c4400; }
