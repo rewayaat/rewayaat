@@ -487,10 +487,6 @@ $(document).ready(function() {
     changeCardWidth();
     // configure raven
     Raven.config('https://b0e8263fd0ca4b88b2c51043a51df738@sentry.io/289790').install()
-    Raven.setDataCallback(function(data) {
-        data.extra.sessionURL = LogRocket.sessionURL;
-        return data;
-    });
     setupGlobalSearchSubmit();
     setupSearchHelpHint();
     initAuthUI();
@@ -1382,7 +1378,9 @@ if (document.readyState === 'loading') {
 function refreshAuthState() {
     return apiJSON('/v1/auth/me', { method: 'GET' })
         .then(function(resp) {
+            if (!resp.ok) { throw new Error('Sign-in check failed'); }
             var data = resp.data || {};
+            authState.known = true;
             authState.authenticated = !!data.authenticated;
             authState.user = data.user || null;
             applyAuthState();
@@ -1395,7 +1393,8 @@ function refreshAuthState() {
             return authState;
         })
         .catch(function() {
-            authState.authenticated = false;
+            // Not an answer that they are signed out, and saying so would close an open note.
+            if (authState.authenticated) { return authState; }
             authState.user = null;
             userCollectionsCache = [];
             applyAuthState();
@@ -1406,6 +1405,9 @@ function refreshAuthState() {
 
 function applyAuthState() {
     var isAuthed = !!authState.authenticated;
+    // my-notes.js is shared with the other card renderer and has no auth state of its own.
+    window.RWY_AUTH = { authenticated: isAuthed, email: (authState.user && authState.user.email) || '', known: !!authState.known };
+    document.dispatchEvent(new CustomEvent('rewayaat:auth'));
     // The phone menu's sign-in item reads this rather than authState, so it cannot
     // disagree with the chip at the other end of the row about who is signed in.
     document.body.classList.toggle('is-authed', isAuthed);
@@ -1667,6 +1669,10 @@ function renderUserProfileMenu(collections) {
         event.preventDefault();
         apiJSON('/v1/auth/logout', { method: 'POST' }).then(function() {
             closeUserProfileMenu();
+            authState.known = true;
+            authState.authenticated = false;
+            authState.user = null;
+            applyAuthState();
             refreshAuthState();
             showToast(t('toast.signedOut', 'You have been signed out.'), 'information');
         });
@@ -2083,7 +2089,7 @@ function openUserProfileModal() {
 
 function openCreateCollectionModal() {
     if (!authState.authenticated) {
-        openLoginModal();
+        rwySignInPrompt(t('toast.signInToCollections', 'Sign in to make collections and see them.'), null, document.activeElement);
         return;
     }
     openCollectionNameModal({
@@ -2129,8 +2135,8 @@ function openCreateCollectionModal() {
 
 function openSaveHadithModal(hadithId) {
     if (!authState.authenticated) {
-        showToast(t('toast.signInToSave', 'Sign in to save hadith to your collections.'), 'information');
-        openLoginModal();
+        rwySignInPrompt(t('toast.signInToSave', 'Sign in to save hadith to your collections.'),
+            { id: hadithId, what: 'save' }, document.activeElement);
         return;
     }
     ensureCollectionsLoaded().then(function(collections) {
@@ -2143,7 +2149,7 @@ function openSaveHadithModal(hadithId) {
 
 function openCollectionManageModal() {
     if (!authState.authenticated) {
-        openLoginModal();
+        rwySignInPrompt(t('toast.signInToCollections', 'Sign in to make collections and see them.'), null, document.activeElement);
         return;
     }
     ensureCollectionsLoaded().then(function(collections) {
@@ -7081,8 +7087,7 @@ function setupVue(query, page, sortFields) {
                     apiJSON('/v1/collections/' + encodeURIComponent(this.collectionId), { method: 'GET' })
                         .then(function(metaResp) {
                             if (metaResp.status === 401) {
-                                showToast(t('toast.signInToView', 'Sign in to view your collection.'), 'information');
-                                openLoginModal();
+                                rwySignInPrompt(t('toast.signInToView', 'Sign in to view your collection.'));
                                 return null;
                             }
                             if (!metaResp.ok || !metaResp.data || !metaResp.data.ok) {
@@ -7336,6 +7341,12 @@ function setupVue(query, page, sortFields) {
             },
             isNarrationSidecarTabActive: function(narration, tab) {
                 return this.activeNarrationSidecarTab(narration) === tab;
+            },
+            // A tab with nothing behind it only takes up room. It appears once its count is
+            // known, and stays while it is open, where a failed load says so.
+            isNarrationSidecarTabShown: function(narration, tab) {
+                return this.isNarrationSidecarTabActive(narration, tab)
+                    || this.resolvedNarrationRailCount(narration, tab) > 0;
             },
             isNarrationSidecarTabDisabled: function(narration, tab) {
                 if (!narration) {

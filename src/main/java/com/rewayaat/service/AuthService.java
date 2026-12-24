@@ -330,6 +330,11 @@ public class AuthService {
         return payload;
     }
 
+    /** Whether the site is served over https, and so whether its cookie may insist on it. */
+    public boolean secureCookies() {
+        return appBaseUrl != null && appBaseUrl.trim().toLowerCase(Locale.ROOT).startsWith("https://");
+    }
+
     public long sessionTtlSeconds() {
         return Math.max(sessionTtlMs() / 1000L, 60L);
     }

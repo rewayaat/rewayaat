@@ -458,6 +458,29 @@ class HadithCardParityTest {
                         + "\nA panel added to one is invisible on the other's pages.");
     }
 
+    /** A note opens from the narration itself, signed in or not, and is no panel of the sidecar. */
+    @Test
+    void bothCardsOpenANoteFromTheNarration() throws IOException {
+        for (String card : List.of(read(SERVER_CARD), readSearchCard())) {
+            assertTrue(card.contains("data-note-toggle"), "no note button");
+            assertTrue(card.contains("note-toggle__new"), "no New chip");
+            assertTrue(card.contains("data-my-note"), "nowhere to draw the note");
+        }
+    }
+
+    /** A tab with nothing behind it only takes up room, on either card. */
+    @Test
+    void emptyTabsAreLeftOutOnBothCards() throws IOException {
+        String server = read(SERVER_CARD);
+        String search = readSearchCard();
+        for (var tab : java.util.Map.of("similar", "similarCount", "quran", "quranCount").entrySet()) {
+            assertTrue(Pattern.compile("data-hub-panel=\"" + tab.getKey() + "\"\\s+th:if=\"\\$\\{narration\\."
+                    + tab.getValue() + " > 0}\"").matcher(server).find(), tab.getKey() + " on the server card");
+            assertTrue(search.contains("v-if=\"isNarrationSidecarTabShown(narration, '" + tab.getKey() + "')\""),
+                    tab.getKey() + " on the search card");
+        }
+    }
+
     /**
      * A rule about language has to hold on both cards or on neither.
      *

@@ -155,7 +155,7 @@
     var note = el('aside', 'support-note');
     note.setAttribute('aria-label', t('support.footer.link', 'Support the library'));
     note.appendChild(el('span', 'support-note__mark', '۞'));
-    note.appendChild(el('p', 'support-note__text', t('support.chapter.text', 'If this chapter was of benefit to you, help carry the light further.')));
+    note.appendChild(el('p', 'support-note__text', t('support.chapter.text', 'Help more people read the words of the Ahlul Bayt (a.s.).')));
     note.appendChild(askLink('support-note__link', t('support.footer.link', 'Support the library')));
     slot.appendChild(note);
     if (!('IntersectionObserver' in window)) { remember(CHAPTER); return; }
