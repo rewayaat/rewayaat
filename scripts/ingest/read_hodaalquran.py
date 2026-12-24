@@ -27,27 +27,29 @@ def paragraphs(page):
     return [part for part in clean if part]
 
 
-def blank(marks, j):
-    """The number of a mark printed empty («﴿﴾»), where the marks beside it leave only one."""
-    if 0 < j < len(marks) - 1 and marks[j - 1][1] and marks[j + 1][1]:
-        before, following = int(marks[j - 1][1]), int(marks[j + 1][1])
-        if following == before + 2:
-            return before + 1
-    return None
+def number_of(marks, j):
+    """The number a mark carries. One printed empty («﴿﴾») or repeating the mark before it («﴿60﴾ …
+    ﴿60﴾ … ﴿62﴾») is read as the number its neighbours leave, and only where they leave just one."""
+    plain = [int(m[1] or m[2]) if m[1] or m[2] else None for m in marks[max(0, j - 1):j + 2]]
+    own = plain[1] if j else plain[0]
+    if 0 < j < len(marks) - 1 and None not in (plain[0], plain[2]) and plain[2] == plain[0] + 2 \
+            and own in (None, plain[0]):
+        return plain[0] + 1
+    return own
 
 
 def printed(parts):
     """({verse: its words}, index of the paragraph after them). The verses come numbered: ... ﴿12﴾."""
     verses, after, text = {}, 0, ""
     for i, part in enumerate(parts):
-        marks = list(re.finditer(r"[﴿﴾(]\s*([0-9٠-٩]+)\s*[﴿﴾)]|﴿\s*﴾", part))
-        if not any(m[1] for m in marks):
+        marks = list(re.finditer(r"[﴿﴾(]\s*([0-9٠-٩]+)\s*[﴿﴾)]|﴿\s*([0-9٠-٩]+)(?=\s)|﴿\s*﴾", part))
+        if not any(m[1] or m[2] for m in marks):
             if verses:
                 break
             continue
         text, at = part, 0
         for j, m in enumerate(marks):
-            number = int(m[1]) if m[1] else blank(marks, j)
+            number = number_of(marks, j)
             if number is None:
                 continue
             verses.setdefault(number, [w for w, _ in words(text[at:m.start()])])
@@ -95,6 +97,14 @@ def same(said, true):
     return sum((pool & collections.Counter(true)).values()) >= 0.6 * len(true)
 
 
+def quotes(text, verse):
+    """Whether the commentary quotes the verse: five of its words running. One page prints the number of
+    its first verse and not the words (29:61); the commentary under it is on that verse all the same."""
+    said, true = [w for w, _ in words(text)], without_basmala(verse or [])
+    runs_of = {tuple(said[i:i + 5]) for i in range(len(said) - 4)}
+    return any(tuple(true[i:i + 5]) in runs_of for i in range(len(true) - 4))
+
+
 def heading(title, named, lo, hi):
     """The page's title, unless it names other verses than the page prints: «الآيات 15-38» stands over
     50:39-45, and a reader would take it for the passage's range."""
@@ -120,6 +130,10 @@ def read(pages, book, slug, name):
             parts = paragraphs(open(path, encoding="utf-8").read())
             shown, after = printed(parts)
             text = "\n\n".join(parts[after:]).strip()
+            first = min(shown, default=0)
+            if shown and not shown[first] and named[0] == first < max(shown) \
+                    and quotes(text, verses.get(f"{surah}:{first}")):
+                shown[first] = verses[f"{surah}:{first}"]
             wrong = [a for a, said in shown.items() if not same(said, verses.get(f"{surah}:{a}"))]
             where = f"{surah} {title} ({page_id})"
             if not shown:
@@ -137,7 +151,18 @@ def read(pages, book, slug, name):
                              "verse_keys": [f"{surah}:{a}" for a in range(lo, hi + 1)],
                              "source_url": f"https://www.hodaalquran.com/book/content/{page_id}", "text": text,
                              "_title_differs": (lo, hi) != named})
-    return kept, refused, verses
+    return once(kept), refused, verses
+
+
+def once(kept):
+    """The site carries one page twice, the second time under another passage's title (50:39-45 as
+    «15-38»). The copy whose title is right is kept."""
+    best = {}
+    for d in kept:
+        key = (tuple(d["verse_keys"]), d["text"])
+        if key not in best or best[key]["_title_differs"] and not d["_title_differs"]:
+            best[key] = d
+    return list(best.values())
 
 
 if __name__ == "__main__":

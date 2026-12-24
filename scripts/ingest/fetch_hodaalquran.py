@@ -59,7 +59,7 @@ def links(page):
 
 def title_range(title):
     """The verses a title such as «الآيات 7-9» names, or None."""
-    found = [int(n) for n in re.findall(r"\d+", title)] if re.match(r"\s*(?:الآي|الاي|آي)", title) else []
+    found = [int(n) for n in re.findall(r"\d+", title)] if re.match(r"\s*(?:ال[آاأ]ي|آي)", title) else []
     return (min(found), max(found)) if found else None
 
 

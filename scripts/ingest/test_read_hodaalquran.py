@@ -47,6 +47,26 @@ class RangeCheck(unittest.TestCase):
         self.assertEqual("الآيات 39-45", r.heading("الآيات 15-38", (15, 38), 39, 45))
         self.assertEqual("الآيات 1-8", r.heading("الآيات 1-8", (1, 8), 1, 8))
 
+    def test_misprinted_marks_are_read_where_only_one_number_fits(self):
+        read = lambda *parts: r.printed(list(parts))[0]
+        self.assertEqual([32, 33, 34], sorted(read("أ ﴿32﴾ ب ﴿33 ج ﴿34﴾")))
+        self.assertEqual({60: ["ب"], 61: ["ج"], 62: ["د"]}, read("ب ﴿60﴾ ج ﴿60﴾ د ﴿62﴾"))
+        self.assertEqual([60, 63], sorted(read("ب ﴿60﴾ ج ﴿60﴾ د ﴿63﴾")))
+
+    def test_a_verse_printed_as_a_number_alone_needs_the_commentary_to_quote_it(self):
+        verse = WORDS("ولئن سألتهم من خلق السماوات والأرض")
+        self.assertEqual([], r.printed(["﴿61﴾ الله يبسط ﴿62﴾"])[0][61])
+        self.assertTrue(r.quotes("قوله تعالى: ولئن سألتهم من خلق السماوات والأرض المراد", verse))
+        self.assertFalse(r.quotes("قوله تعالى: ولئن سألتهم من نزل من السماء ماء", verse))
+
+    def test_a_page_published_twice_is_kept_once_under_its_right_title(self):
+        page = lambda differs: {"verse_keys": ["50:39"], "text": "بيان", "_title_differs": differs}
+        self.assertEqual([page(False)], r.once([page(True), page(False)]))
+
+    def test_the_site_misspells_the_title(self):
+        self.assertEqual((258, 260), r.title_range("الأيات 258 - 260"))
+        self.assertEqual((284, 284), r.title_range("الأية 284"))
+
 
 if __name__ == "__main__":
     unittest.main()
