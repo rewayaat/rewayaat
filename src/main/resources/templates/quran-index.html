@@ -38,7 +38,7 @@
                         <span class="quran-surahs__other" th:text="${s.other}">البقرة</span>
                     </span>
                     <span class="hub-chapter__count">
-                        <span th:text="${@localeDigits.of(s.narrations)}">400</span>
+                        <span th:text="${@localeDigits.of(#numbers.formatInteger(s.narrations, 0, 'COMMA'))}">400</span>
                         <span class="hub-chapter__count-unit" th:text="#{common.hadith}">hadith</span>
                     </span>
                 </a>

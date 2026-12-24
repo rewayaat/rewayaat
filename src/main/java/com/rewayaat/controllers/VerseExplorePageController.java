@@ -216,6 +216,8 @@ public class VerseExplorePageController {
         model.addAttribute("isArabic", locale.isArabic());
         model.addAttribute("robotsDirective", HIDDEN);
         model.addAttribute("pageCss", "/css/verse-explore.css");
+        // None of the header's sections is this one; without this it underlined Books.
+        model.addAttribute("navCurrent", "quran");
         model.addAttribute("seoTitle", title + " — " + msg(locale, "site.name"));
         model.addAttribute("seoDescription", msg(locale, "quran.explore.description"));
         model.addAttribute("breadcrumbs", crumbs);

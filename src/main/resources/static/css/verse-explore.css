@@ -260,3 +260,14 @@ a.quran-ayah:focus-visible {
 .quran-verse {
     padding-top: 2.75rem;
 }
+
+/* The surah's name is vowelled, and at the Latin title's line height its marks ran into the
+   line above and were cut off by the verse below. */
+html[lang="ar"] .quran-explore .hub-hero__title {
+    line-height: 1.8;
+}
+
+/* The ornament's rule touched the previous/next buttons. */
+.quran-pager {
+    margin-bottom: 1.75rem;
+}
