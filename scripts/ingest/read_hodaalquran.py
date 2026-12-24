@@ -9,7 +9,7 @@ the range. Whatever is not kept is named, and so is every verse left without a p
 
     read_hodaalquran.py --pages DIR --book 298 --slug ar-al-mizan --name "الميزان" --out FILE
 """
-import argparse, collections, html, json, os, re, sys
+import argparse, collections, difflib, html, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_tafsir_passages import es, everything, words
@@ -105,6 +105,51 @@ def quotes(text, verse):
     return any(tuple(true[i:i + 5]) in runs_of for i in range(len(true) - 4))
 
 
+def opening(parts):
+    """(the words of the block of verses a page opens with, index of the paragraph after it), for a book
+    that prints them as one block «﴿ … ﴾», the numbers loose, starred or left out."""
+    for i, part in enumerate(parts[:12]):
+        if "﴿" in part:
+            return [w for w, _ in words(part)], i + 1
+    # One page leaves the brackets out: the block is then what stands between title and «التفسير».
+    for i, part in enumerate(parts[1:12], 1):
+        if words(part)[:1] == words("التفسير") and len(words(part)) == 1:
+            return [w for w, _ in words(parts[i - 1])], i
+    return [], 0
+
+
+def placed(block, surah, verses, named):
+    """((lo, hi), None) for the consecutive verses whose words the block is, or (None, why not). Judged
+    on the letters; the title decides only between verses that read alike."""
+    said = letters(without_basmala(block))
+    each = []
+    while f"{surah}:{len(each) + 1}" in verses:
+        each.append(letters(without_basmala(verses[f"{surah}:{len(each) + 1}"])) if len(each) or surah != 1
+                    else letters(verses["1:1"]))
+    found = []
+    for lo in range(len(each)):
+        joined = ""
+        for hi in range(lo, len(each)):
+            joined += each[hi]
+            if len(joined) > 1.15 * len(said) + 2:
+                break
+            if len(joined) < 0.85 * len(said) - 2:
+                continue
+            m = difflib.SequenceMatcher(None, said, joined, autojunk=False)
+            if m.quick_ratio() >= 0.9:
+                found.append((m.ratio(), (lo + 1, hi + 1)))
+    found = sorted((f for f in found if f[0] >= 0.92), reverse=True)
+    if not found:
+        return None, "its opening block is no run of the surah's verses"
+    # Another place reading as well: verses repeated within the surah. A range inside or around the
+    # best one is the same place, and the closer fit is right.
+    best, (lo, hi) = found[0]
+    rivals = [at for score, at in found if score > best - 0.03 and (at[1] < lo or at[0] > hi)]
+    if rivals and (lo, hi) != named:
+        return (named, None) if named in rivals else (None, f"reads like {(lo, hi)} and {rivals[:3]}")
+    return (lo, hi), None
+
+
 def heading(title, named, lo, hi):
     """The page's title, unless it names other verses than the page prints: «الآيات 15-38» stands over
     50:39-45, and a reader would take it for the passage's range."""
@@ -129,7 +174,7 @@ def cut(page_id, shown, text):
     return {a: said for a, said in shown.items() if a <= last}, text[:at].rstrip()
 
 
-def read(pages, book, slug, name):
+def read(pages, book, slug, name, block=False):
     verses = {h["_id"]: [w for w, _ in words(h["_source"]["text_arabic"])] for h in everything("rewayaat_quran")}
     numbers = json.load(open(f"{pages}/surah_numbers.json", encoding="utf-8"))
     kept, refused = [], []
@@ -144,7 +189,16 @@ def read(pages, book, slug, name):
             if not named or not os.path.exists(path):
                 continue
             parts = paragraphs(open(path, encoding="utf-8").read())
-            shown, after = printed(parts)
+            where = f"{surah} {title} ({page_id})"
+            if block:
+                said, after = opening(parts)
+                at, why = placed(said, surah, verses, named) if said else (None, "opens with no verses")
+                if not at:
+                    refused.append((where, why))
+                    continue
+                shown = {a: verses[f"{surah}:{a}"] for a in range(at[0], at[1] + 1)}
+            else:
+                shown, after = printed(parts)
             text = "\n\n".join(parts[after:]).strip()
             shown, text = cut(page_id, shown, text)
             first = min(shown, default=0)
@@ -152,7 +206,6 @@ def read(pages, book, slug, name):
                     and quotes(text, verses.get(f"{surah}:{first}")):
                 shown[first] = verses[f"{surah}:{first}"]
             wrong = [a for a, said in shown.items() if not same(said, verses.get(f"{surah}:{a}"))]
-            where = f"{surah} {title} ({page_id})"
             if not shown:
                 refused.append((where, "prints no numbered verse"))
             elif wrong:
@@ -186,8 +239,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     for name in ("pages", "book", "slug", "name", "out"):
         p.add_argument("--" + name, required=True)
+    p.add_argument("--block", action="store_true", help="the book prints its verses as one block (al-Amthal)")
     a = p.parse_args()
-    kept, refused, verses = read(a.pages, a.book, a.slug, a.name)
+    kept, refused, verses = read(a.pages, a.book, a.slug, a.name, a.block)
     have = {k for d in kept for k in d["verse_keys"]}
     print(f"{len(kept)} passages proved, {len(have)} of {len(verses)} verses, "
           f"{sum(d.pop('_title_differs') for d in kept)} whose title named other verses")

@@ -73,6 +73,20 @@ class RangeCheck(unittest.TestCase):
         self.assertEqual(([45, 46], "في التوراة"), (sorted(shown), text))
         self.assertRaises(ValueError, r.cut, "12907", {45: []}, "نص آخر")
 
+    def test_a_block_is_placed_by_its_words_and_not_by_the_title(self):
+        verses = {"6:1": WORDS("بسم الله الرحمن الرحيم الحمد لله الذي خلق السماوات والأرض"),
+                  "6:2": WORDS("هو الذي خلقكم من طين ثم قضى أجلا"), "6:3": WORDS("وهو الله في السماوات وفي الأرض"),
+                  "6:4": WORDS("وما تأتيهم من آية من آيات ربهم")}
+        self.assertEqual(((2, 3), None), r.placed(verses["6:2"] + verses["6:3"], 6, verses, (1, 2)))
+        self.assertEqual(((1, 1), None), r.placed(verses["6:1"][4:], 6, verses, (1, 1)))
+        self.assertIsNone(r.placed(WORDS("كلام ليس من هذه السورة في شيء"), 6, verses, (1, 1))[0])
+
+    def test_verses_that_read_alike_need_the_title(self):
+        verses = {"26:1": WORDS("كذبت ثمود المرسلين"), "26:2": WORDS("إني لكم رسول أمين"),
+                  "26:3": WORDS("فاتقوا الله وأطيعون"), "26:4": WORDS("إني لكم رسول أمين")}
+        self.assertEqual((4, 4), r.placed(verses["26:2"], 26, verses, (4, 4))[0])
+        self.assertIsNone(r.placed(verses["26:2"], 26, verses, (3, 3))[0])
+
 
 if __name__ == "__main__":
     unittest.main()
