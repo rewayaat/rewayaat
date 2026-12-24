@@ -17270,8 +17270,9 @@ html[lang="ar"] .support-line__text { line-height: 1.9; }
 :root:has(#welcome .home-hero) .home-browse .bookcase::before,
 :root:has(#welcome .home-hero) .home-browse .bookcase::after { display: none; }
 /* A gradient, not a blur filter: a filter on something this tall is redrawn whenever anything
-   on the page moves. It reaches into the gaps, so a row reads as one run of light. */
-:root:has(#welcome .home-hero) .home-browse .shelf-book__stand::before {
+   on the page moves. It reaches into the gaps, so a row reads as one run of light. An empty place
+   at the end of the last row has no book to light. */
+:root:has(#welcome .home-hero) .home-browse .shelf-book:not(.shelf-book--gap) .shelf-book__stand::before {
     content: "";
     position: absolute;
     z-index: -1;
