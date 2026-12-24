@@ -260,3 +260,51 @@ a.quran-ayah:focus-visible {
 .quran-verse {
     padding-top: 2.75rem;
 }
+
+/* The surah's name is vowelled, and at the Latin title's line height its marks ran into the
+   line above and were cut off by the verse below. */
+html[lang="ar"] .quran-explore .hub-hero__title {
+    line-height: 1.8;
+}
+
+/* The ornament's rule touched the previous/next buttons. */
+.quran-pager {
+    margin-bottom: 1.75rem;
+}
+
+/* "Surah 112 4 verses" ran together: a dot between one figure and the next. */
+.quran-explore .hub-stat + .hub-stat::before {
+    content: "\00b7";
+    margin-inline-end: 0.5rem;
+    opacity: 0.7;
+}
+
+/* The intro's rule divides it from a title beside it; the index has its title above. */
+.quran-explore .hub-hero:not(.hub-hero--split) .hub-hero__intro {
+    border: 0;
+}
+.quran-explore .hub-hero:not(.hub-hero--split) .hub-hero__intro::before {
+    content: none;
+}
+.quran-explore .hub-hero:not(.hub-hero--split) .hub-hero__intro-text {
+    text-align: center;
+}
+
+/* On an Arabic surah page the name starts at the right, and the rule stands between it and
+   the opening verse rather than at the far edge. */
+@media (min-width: 768px) {
+    html[dir="rtl"] .quran-explore .hub-hero--split .hub-hero__identity,
+    html[dir="rtl"] .quran-explore .hub-hero--split .hub-hero__title,
+    html[dir="rtl"] .quran-explore .hub-hero--split .hub-hero__intro {
+        text-align: right;
+    }
+
+    html[dir="rtl"] .quran-explore .hub-hero--split .hub-hero__intro {
+        padding: 0 1.75rem 0 0;
+        border-left: 0;
+        border-right: 2px solid rgba(200, 162, 61, 0.45);
+    }
+}
+html[dir="rtl"] .quran-explore .hub-hero__intro .quran-verse-text {
+    text-align: right;
+}

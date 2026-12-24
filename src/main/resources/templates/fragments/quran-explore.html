@@ -8,7 +8,7 @@
         <div class="hadith-layout">
             <div class="hadith-content">
                 <th:block th:each="entry : ${entries}">
-                    <h3 class="quran-kind-heading" th:if="${entry.kindHeading != null}"
+                    <h3 class="quran-kind-heading" th:if="${entry.kindHeading != null and verseKey != null}"
                         th:classappend="'quran-kind--' + ${entry.kind}" th:text="${entry.kindHeading}">Quoted</h3>
                     <div class="hadith-entry">
                         <p class="quran-reason" th:if="${entry.reason != null}">
