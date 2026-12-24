@@ -163,6 +163,15 @@ class HadithCardParityTest {
                 "The server card uses structural classes the search card does not: " + extra);
     }
 
+    /** The number is the only link from a chapter to a narration's own page; crawlers use it too. */
+    @Test
+    void aListedNarrationLinksToItsOwnPage() throws IOException {
+        String link = "<a class=\"hadith-card__result-num hadith-card__result-num--link\" th:unless=\"${ownPage}\"\n"
+                + "       th:href=\"${narration.url}\"";
+        assertTrue(read(SERVER_CARD).replace("\r", "").contains(link),
+                "the card in a list no longer links to the narration's own page");
+    }
+
     /**
      * The action rail is where a missing class costs a reader something they can name.
      * The list above is hand-maintained, so it only catches drift somebody remembered

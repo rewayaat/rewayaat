@@ -18,10 +18,17 @@
          th:id="'hadith-' + ${narration.id}"
          th:attr="data-hadith-id=${narration.id}">
     <script type="application/json" class="hub-card-data" th:utext="${narration.copyJson}">{}</script>
-    <div class="hadith-card__result-num" th:if="${ordinal != null}">
+    <!-- In a list the number is the way to the narration's own page, for a reader and for a
+         crawler: it is the only link there. On that page itself (ownPage) it is a label. -->
+    <div class="hadith-card__result-num" th:if="${ownPage == true and ordinal != null}">
         <span th:text="#{common.hadith}">Hadith</span>
         <span th:text="${#numbers.formatInteger(ordinal, 0)}">1</span>
     </div>
+    <a class="hadith-card__result-num hadith-card__result-num--link" th:unless="${ownPage}"
+       th:href="${narration.url}" title="Open this narration" th:title="#{card.open}">
+        <span><th:block th:text="#{common.hadith}">Hadith</th:block>
+            <th:block th:if="${ordinal != null}" th:text="${#numbers.formatInteger(ordinal, 0)}">1</th:block></span>
+    </a>
 
     <!-- .card-body carries the three-column grid (sidecar | resizer | main) and the
          .row inside it is display:contents, so both wrappers are load-bearing. -->
@@ -355,10 +362,6 @@
                             </ul>
                         </div>
 
-                        <a class="icon-action" th:href="${narration.url}"
-                           aria-label="Open this narration" th:aria-label="#{card.open}" title="Open this narration" th:title="#{card.open}">
-                            <i class="fa fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                        </a>
                         <!-- For everybody: signed out, it says what an account is for (sign-in-prompt.js). Its
                              state is my-notes.js's to set. The chip shows until the date in that file. -->
                         <button type="button" class="icon-action icon-action--note note-toggle" th:attr="data-note-toggle=${narration.id}"

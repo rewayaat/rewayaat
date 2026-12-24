@@ -170,6 +170,24 @@ class ChapterChainLinksIntegrationTest extends ElasticsearchTestSupport {
         assertFalse(unknown.contains("data-initial-tag"), "a topic the chapter lacks is picked");
     }
 
+    @Test
+    @DisplayName("a listed narration's number opens its page, and is a label on that page")
+    void theNumberIsTheWayToANarrationsPage() {
+        // Rendered, not read as text: a list sets no ownPage, and an expression that could not
+        // take that broke every chapter page while the tests that read the template passed.
+        String link = "hadith-card__result-num--link";
+        String chapter = restTemplate.getForObject(chapterUrl(), String.class);
+        assertNotNull(chapter);
+        assertTrue(chapter.contains("</html>"), "the chapter page broke off part way");
+        assertTrue(count(chapter, link) == 2, "not every listed narration links to its page");
+        assertTrue(chapter.contains("href=\"/hadith/Al-Kafi:2\""), "the link goes somewhere else");
+
+        String own = restTemplate.getForObject("/hadith/Al-Kafi:1", String.class);
+        assertNotNull(own);
+        assertTrue(own.contains("<div class=\"hadith-card__result-num\">"), "the page lost its number");
+        assertFalse(own.contains(link), "a narration's own page links to itself");
+    }
+
     /** The chapter's real URL, from the catalogue rather than a guessed slug. */
     private String chapterUrl() {
         return new BookCatalog().books().stream()
