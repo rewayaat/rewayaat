@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Those of the Fourteen on one side of a page about one of the Fourteen: whom he narrates
+     from, or who narrates from him. The count opens the narrations in place, as every other
+     row's does. -->
+<body>
+<th:block th:fragment="family(rows, others)">
+    <h3 class="chains__sub" th:text="#{narrator.chains.family}">The Prophet and the Imams</h3>
+    <p class="chains__basis" th:text="#{narrator.chains.familyBasis}">Counted where one is named as narrating from the other.</p>
+    <ul class="chains__list chains__list--family">
+        <li class="chains__row" th:each="man : ${rows}">
+            <span class="chains__name"
+                  th:with="shown=${isArabic and man['display_ar'] != null ? man['display_ar'] : man['display_en']}"><a
+                  th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}
+                           + (${man['slug']} != null and !${#strings.isEmpty(man['slug'])} ? '/' + ${man['slug']} : '')"
+                  th:text="${@honorifics.titled(shown, man['person_id'], isArabic)}">Jaʿfar al-Ṣādiq (ʿa)</a></span>
+            <span class="chains__books"><button
+                  type="button" class="chains__here chains__open"
+                  th:attr="data-pair=@{/v1/narrators/{id}/with/{other}(id=${narratorId},other=${man['person_id']})},aria-expanded='false'"
+                  th:text="${@counts.of(man['narrations'], 'narrator.chains.inNarrations')}">818 narrations</button></span>
+            <ol class="chains__narrations" hidden></ol>
+        </li>
+    </ul>
+    <h3 class="chains__sub" th:if="${others}" th:text="#{narrator.chains.others}">Other narrators</h3>
+</th:block>
+</body>
+</html>

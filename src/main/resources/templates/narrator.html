@@ -302,17 +302,15 @@
         <a class="narrator-tab" th:href="${overviewUrl}"
            th:classappend="${view == 'overview'} ? 'is-active' : ''"
            th:text="#{narrator.tab.overview}">Overview</a>
-        <a class="narrator-tab" th:href="${chainsUrl}"
+        <a class="narrator-tab" th:href="${chainsUrl}" th:if="${chainsTabShown}"
            th:classappend="${view == 'chains'} ? 'is-active' : ''">
-            <span th:text="#{narrator.tab.chains}">Teachers &amp; students</span>
+            <span th:text="${chainsTabLabel}">Teachers &amp; students</span>
             <!-- Every man the tab lists, not only the ones a book calls teacher or pupil.
                  Only 1,383 of the 15,518 have one of those at all, so counting them alone
                  printed «0» over a tab holding hundreds of men from the chain indexes. -->
             <span class="narrator-tab__count"
-                  th:if="${narrator.teacher_count + narrator.student_count
-                           + (narrator['chain_only_count'] ?: 0) > 0}"
-                  th:text="${@localeDigits.grouped(narrator.teacher_count + narrator.student_count
-                                                   + (narrator['chain_only_count'] ?: 0))}">63</span>
+                  th:if="${chainsTabCount > 0}"
+                  th:text="${@localeDigits.grouped(chainsTabCount)}">63</span>
         </a>
         <a class="narrator-tab" th:href="${narrationsUrl}"
            th:classappend="${view == 'narrations'} ? 'is-active' : ''">
@@ -732,16 +730,21 @@
              isnād took from him or gave to him, which is what «narrated from» means, so the
              chains and the books' indexes of chains feed the same list as the books' own
              entries, each row naming what it rests on. -->
-        <section class="chains">
-            <div class="chains__side">
+        <section class="chains" th:with="house=${@honorifics.houseOf(narrator['person_id'])}"
+                 th:classappend="${chainSides == 1} ? 'chains--one' : ''">
+            <div class="chains__side" th:unless="${house != null and #lists.isEmpty(teachers) and #lists.isEmpty(familyFrom)
+                                                  and #lists.isEmpty(teachersUnknown) and #lists.isEmpty(teachersUnconfirmed)}">
                 <h2 class="hub-group__label">
                     <span th:text="#{narrator.ledger.narratesFrom}">Narrates from</span>
-                    <span class="hub-group__note" th:if="${!#lists.isEmpty(teachers)}"
-                          th:text="${@localeDigits.grouped(#lists.size(teachers))}">37</span>
+                    <span class="hub-group__note" th:if="${!#lists.isEmpty(teachers) or !#lists.isEmpty(familyFrom)}"
+                          th:text="${@localeDigits.grouped(#lists.size(teachers) + #lists.size(familyFrom))}">37</span>
                 </h2>
+                <th:block th:if="${!#lists.isEmpty(familyFrom)}">
+                    <th:block th:replace="~{fragments/chains :: family(${familyFrom}, ${!#lists.isEmpty(teachers)})}"></th:block>
+                </th:block>
                 <p class="chains__basis" th:if="${!#lists.isEmpty(teachers)}"
-                   th:text="#{narrator.chains.basisFrom}">named in a book's entry, a book's index of chains, or the chains here</p>
-                <p class="chains__note" th:if="${#lists.isEmpty(teachers) and #lists.isEmpty(teachersUnknown) and #lists.isEmpty(teachersUnconfirmed)}"
+                   th:text="${house != null ? #messages.msg('narrator.chains.basisFromHouse') : #messages.msg('narrator.chains.basisFrom')}">named in a book's entry, a book's index of chains, or the chains here</p>
+                <p class="chains__note" th:if="${#lists.isEmpty(teachers) and #lists.isEmpty(familyFrom) and #lists.isEmpty(teachersUnknown) and #lists.isEmpty(teachersUnconfirmed)}"
                    th:text="#{narrator.chains.noneFrom}">Nobody is named.</p>
                 <ul class="chains__list">
                     <li class="chains__row" th:each="man : ${teachers}"
@@ -805,15 +808,19 @@
                     </ul>
                 </details>
             </div>
-            <div class="chains__side">
+            <div class="chains__side" th:unless="${house != null and #lists.isEmpty(pupils) and #lists.isEmpty(familyTo)
+                                                  and #lists.isEmpty(pupilsUnknown) and #lists.isEmpty(pupilsUnconfirmed)}">
                 <h2 class="hub-group__label">
                     <span th:text="#{narrator.ledger.narratedTo}">Narrated to</span>
-                    <span class="hub-group__note" th:if="${!#lists.isEmpty(pupils)}"
-                          th:text="${@localeDigits.grouped(#lists.size(pupils))}">37</span>
+                    <span class="hub-group__note" th:if="${!#lists.isEmpty(pupils) or !#lists.isEmpty(familyTo)}"
+                          th:text="${@localeDigits.grouped(#lists.size(pupils) + #lists.size(familyTo))}">37</span>
                 </h2>
+                <th:block th:if="${!#lists.isEmpty(familyTo)}">
+                    <th:block th:replace="~{fragments/chains :: family(${familyTo}, ${!#lists.isEmpty(pupils)})}"></th:block>
+                </th:block>
                 <p class="chains__basis" th:if="${!#lists.isEmpty(pupils)}"
-                   th:text="#{narrator.chains.basisTo}">named in a book's entry, a book's index of chains, or the chains here</p>
-                <p class="chains__note" th:if="${#lists.isEmpty(pupils) and #lists.isEmpty(pupilsUnknown) and #lists.isEmpty(pupilsUnconfirmed)}"
+                   th:text="${house != null ? #messages.msg('narrator.chains.basisToHouse') : #messages.msg('narrator.chains.basisTo')}">named in a book's entry, a book's index of chains, or the chains here</p>
+                <p class="chains__note" th:if="${#lists.isEmpty(pupils) and #lists.isEmpty(familyTo) and #lists.isEmpty(pupilsUnknown) and #lists.isEmpty(pupilsUnconfirmed)}"
                    th:text="#{narrator.chains.noneTo}">Nobody is named.</p>
                 <ul class="chains__list">
                     <li class="chains__row" th:each="man : ${pupils}"

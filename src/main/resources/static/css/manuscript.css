@@ -19465,4 +19465,60 @@ body.search-sheet-open {
 .chains__basis,
 #narrator-view .chains__basis {
     color: #4a5568;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* The names in these lists, and what a count opens beneath one, in the narrators' teal: they
+   wore a dotted gold line, and the citations a gold too pale to read. */
+.chains__name a {
+    color: #0f6766;
+    border-bottom: 1px solid rgba(15, 103, 102, 0.4);
+}
+
+.chains__name a:hover,
+.chains__name a:focus-visible {
+    color: #084443;
+    border-bottom-color: #0f6766;
+}
+
+.chains__narrations {
+    border-inline-start-color: rgba(15, 103, 102, 0.3);
+}
+
+.chains__narration-ref {
+    color: #0f6766;
+}
+
+.chains__narration-ref:hover,
+.chains__narration-ref:focus-visible {
+    color: #084443;
+    text-decoration: underline;
+}
+
+.chains__narration-text,
+.chains__narration-status,
+.chains__narration-more {
+    color: #4a5568;
+}
+
+/* A page about one of the Fourteen: the family's chains above everyone else's. */
+.chains__sub {
+    margin: 0.9rem 0 0.15rem;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #084443;
+}
+
+#narrator-view .chains__sub + .chains__basis {
+    margin-top: 0;
+}
+
+.chains__list--family {
+    margin-bottom: 1.2rem;
+}
+
+.chains--one .chains__side {
+    max-width: 46rem;
 }

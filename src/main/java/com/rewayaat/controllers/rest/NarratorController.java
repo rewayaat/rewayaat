@@ -115,6 +115,7 @@ public class NarratorController {
                 }
             }
         }
+        ids.addAll(familyChains.between(id, other));
         List<String> all = new ArrayList<>(ids);
         int from = Math.min(Math.max(page - 1, 0) * PAIR_PAGE, all.size());
         List<String> slice = all.subList(from, Math.min(from + PAIR_PAGE, all.size()));
@@ -225,6 +226,9 @@ public class NarratorController {
     // read «kind: imam» and call the Prophet an Imam.
     @Autowired
     private com.rewayaat.service.Honorifics honorifics;
+
+    @Autowired
+    private com.rewayaat.service.FamilyChains familyChains;
 
     /**
      * The little the preview card needs, and nothing else.
