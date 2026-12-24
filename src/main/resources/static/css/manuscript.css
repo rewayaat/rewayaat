@@ -19445,3 +19445,17 @@ body.search-sheet-open {
     background-color: rgba(15, 103, 102, 0.1);
     box-shadow: 0 0 0 2px rgba(15, 103, 102, 0.1);
 }
+
+/* «24 narrations» beside a teacher or student, in the same teal: it opens narrations of his,
+   and the gold it wore was too pale to read at this size. */
+.chains__here,
+.chains__open.chains__here {
+    color: #0f6766;
+    border-bottom-color: rgba(15, 103, 102, 0.5);
+}
+
+.chains__open.chains__here:hover,
+.chains__open.chains__here:focus-visible {
+    color: #084443;
+    border-bottom-color: #0f6766;
+}
