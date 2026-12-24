@@ -19459,3 +19459,10 @@ body.search-sheet-open {
     color: #084443;
     border-bottom-color: #0f6766;
 }
+
+/* The line saying where a list of teachers or students comes from was a pale grey, 2.6:1 at
+   its small size. It is a sentence to be read. */
+.chains__basis,
+#narrator-view .chains__basis {
+    color: #4a5568;
+}
