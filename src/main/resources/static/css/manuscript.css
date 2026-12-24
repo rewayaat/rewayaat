@@ -19351,16 +19351,17 @@ body.search-sheet-open {
 .hub-hero__standing a:hover { opacity: 0.85; }
 
 /* ── Search filters, fourth section: Verse ────────────────────────────────────
-   New rules, not edits (the duplicate-block convention). The Qur'an's green, the colour
-   the explore-by-verse pages use; everything inside the tile reads these variables. */
+   New rules, not edits (the duplicate-block convention). The Qur'an's purple, the colour
+   of the verses in the text (verse-links.css) and of the explore-by-verse pages, and well
+   apart from the narrator section's teal; everything inside the tile reads these variables. */
 .search-facet--verse {
-    --facet-c: #1d5b45;
+    --facet-c: #6a2c86;
     --facet-icon: #f0d98a;
-    --facet-tint: #eef6f1;
-    --facet-line: rgba(29, 91, 69, 0.24);
-    --facet-ink: #123d2e;
-    --facet-tint-strong: #d8ebe0;
-    --facet-line-strong: rgba(29, 91, 69, 0.45);
+    --facet-tint: #f7f1fa;
+    --facet-line: rgba(106, 44, 134, 0.24);
+    --facet-ink: #451a5a;
+    --facet-tint-strong: #eadcf1;
+    --facet-line-strong: rgba(106, 44, 134, 0.45);
 }
 
 .search-facet--verse .search-pill.is-pinned .search-pill__state {
@@ -19394,24 +19395,24 @@ body.search-sheet-open {
 
 .search-chip--verse {
     border-width: 1px;
-    border-color: rgba(29, 91, 69, 0.5);
-    background: #d8ebe0;
-    color: #123d2e;
+    border-color: rgba(106, 44, 134, 0.5);
+    background: #eadcf1;
+    color: #451a5a;
     font-weight: 600;
     box-shadow: 0 1px 3px rgba(16, 35, 63, 0.1);
 }
 
 .search-chip--verse .search-chip__type,
 .search-chip--verse .search-chip__icon {
-    color: #1d5b45;
+    color: #6a2c86;
 }
 
 .search-chip--verse .search-chip__remove {
-    background: rgba(29, 91, 69, 0.14);
-    color: #123d2e;
+    background: rgba(106, 44, 134, 0.14);
+    color: #451a5a;
 }
 
 .search-chip--verse .search-chip__remove:hover {
-    background: #1d5b45;
+    background: #6a2c86;
     color: #fff;
 }

@@ -1,43 +1,40 @@
 /* ==========================================================================
    Words that quote the Qur'an, and the verse they open (verse-links.js)
 
-   A quote is underlined in the gold the site keeps for the Qur'an: thin, below the
-   letters, so it marks the words without competing with them, and Arabic's descenders
-   and dots still read. An echo (words used without saying they are the Qur'an's) is
-   dotted: the narration does not claim it. Both darken when hovered and while their
-   verse is open.
+   A quote is highlighted in a light tint of the purple the Verse filter wears, with no
+   line under it: Arabic's descenders and vowel marks stay clear. An echo (words used
+   without saying they are the Qur'an's) is paler still: the narration does not claim it.
+   Both deepen when hovered and while their verse is open.
 
    The card that opens is the Qur'an panel's verse in small: navy ground, gold rule,
    the Arabic large, the translation beneath on the English site.
    ========================================================================== */
 
 .verse-ref {
+    --verse-tint: rgba(134, 62, 168, 0.15);
+    --verse-tint-height: 100%;
     cursor: pointer;
-    text-decoration-line: underline;
-    text-decoration-color: rgba(176, 138, 40, 0.75);
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.32em;
-    text-decoration-skip-ink: auto;
-    border-radius: 2px;
-    -webkit-tap-highlight-color: rgba(200, 162, 61, 0.22);
-    transition: background-color 0.12s ease, text-decoration-color 0.12s ease;
+    /* A sized gradient, not a background colour: Arabic's letter box is taller than its
+       line, and a plain background laps over the line above and stripes darker there. */
+    background: linear-gradient(var(--verse-tint), var(--verse-tint)) no-repeat 0 50% / 100% var(--verse-tint-height);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    border-radius: 3px;
+    -webkit-tap-highlight-color: rgba(134, 62, 168, 0.22);
 }
 
 .arabic-text .verse-ref,
 .hadith-arabic .verse-ref {
-    text-underline-offset: 0.5em;
+    --verse-tint-height: 74%;
 }
 
 .verse-ref--echo {
-    text-decoration-style: dotted;
-    text-decoration-thickness: 2px;
-    text-decoration-color: rgba(176, 138, 40, 0.65);
+    --verse-tint: rgba(134, 62, 168, 0.08);
 }
 
 .verse-ref:hover,
 .verse-ref.is-active {
-    background-color: rgba(200, 162, 61, 0.14);
-    text-decoration-color: #9a7416;
+    --verse-tint: rgba(134, 62, 168, 0.27);
 }
 
 .verse-ref:focus-visible {
@@ -233,8 +230,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .verse-preview,
-    .verse-preview.is-open,
-    .verse-ref {
+    .verse-preview.is-open {
         transition: none;
     }
 }
