@@ -95,6 +95,14 @@ def same(said, true):
     return sum((pool & collections.Counter(true)).values()) >= 0.6 * len(true)
 
 
+def heading(title, named, lo, hi):
+    """The page's title, unless it names other verses than the page prints: «الآيات 15-38» stands over
+    50:39-45, and a reader would take it for the passage's range."""
+    if named == (lo, hi):
+        return title
+    return f"الآيات {lo}-{hi}" if hi > lo else f"الآية {lo}"
+
+
 def read(pages, book, slug, name):
     verses = {h["_id"]: [w for w, _ in words(h["_source"]["text_arabic"])] for h in everything("rewayaat_quran")}
     numbers = json.load(open(f"{pages}/surah_numbers.json", encoding="utf-8"))
@@ -125,7 +133,7 @@ def read(pages, book, slug, name):
             else:
                 lo, hi = min(shown), max(shown)
                 kept.append({"tafsir_slug": slug, "tafsir_name": name, "language": "ar", "surah_number": surah,
-                             "ayah_start": lo, "ayah_end": hi, "section_title": title,
+                             "ayah_start": lo, "ayah_end": hi, "section_title": heading(title, named, lo, hi),
                              "verse_keys": [f"{surah}:{a}" for a in range(lo, hi + 1)],
                              "source_url": f"https://www.hodaalquran.com/book/content/{page_id}", "text": text,
                              "_title_differs": (lo, hi) != named})

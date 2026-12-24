@@ -43,6 +43,10 @@ class RangeCheck(unittest.TestCase):
         self.assertTrue(r.same(WORDS("والليل إذا يغشاها"), WORDS("وَٱلَّيْلِ إِذَا يَغْشَىٰهَا")))
         self.assertFalse(r.same(WORDS("والنهار إذا جلاها"), WORDS("وَٱلَّيْلِ إِذَا يَغْشَىٰهَا")))
 
+    def test_a_title_naming_other_verses_is_not_shown(self):
+        self.assertEqual("الآيات 39-45", r.heading("الآيات 15-38", (15, 38), 39, 45))
+        self.assertEqual("الآيات 1-8", r.heading("الآيات 1-8", (1, 8), 1, 8))
+
 
 if __name__ == "__main__":
     unittest.main()
