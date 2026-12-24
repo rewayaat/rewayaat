@@ -278,7 +278,7 @@ def main():
     # them was the translator's English (a range like "2:255-257", a surah in parentheses).
     blocks = defaultdict(set)
     for key, o in overrides.items():
-        if o.get("decision") == "block":
+        if o.get("decision") == "block" or o.get("also_block"):
             h_, k_ = key.rsplit("|", 1)
             blocks[h_].add(k_)
 
@@ -314,12 +314,13 @@ def main():
                 have = {ln["verse_key"] for ln in kept}
                 rejudged = []
                 for ln in kept:
-                    if ln["verse_key"] in blocked:
-                        stats["links_blocked"] += 1
-                        continue
                     o = overrides.get(f"{hid}|{ln['verse_key']}")
                     if o and o.get("kind", "theme") != ln.get("kind"):
                         o = None
+                    # A blocked verse loses its link, unless the link is being moved off it.
+                    if ln["verse_key"] in blocked and not (o and o["decision"] == "move"):
+                        stats["links_blocked"] += 1
+                        continue
                     if o and o["decision"] == "keep" and o.get("reason_en"):
                         ln = dict(ln, reason_en=o["reason_en"], reason_ar=o.get("reason_ar", ""))
                     if not o or o["decision"] == "keep":
