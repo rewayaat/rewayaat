@@ -28,7 +28,7 @@ LAYOUT = {
     "kitab-al-zuhd": "cartouche", "kitab-al-duafa": "medallion", "kitab-al-mumin": "notched",
     "sifat-al-shia": "headband", "risalat-al-huquq": "plain", "fadail-al-shia": "plain",
     "ghurar-al-hikam": "cartouche", "mizan-al-hikma": "notched", "mishkat-al-anwar": "headband",
-    "tahdhib-al-ahkam": "medallion",
+    "tahdhib-al-ahkam": "medallion", "al-istibsar": "cartouche",
 }
 
 # extra blind border patterns (the stars are leather.py's #band)

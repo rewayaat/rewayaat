@@ -18,7 +18,8 @@ def table_for(*narrations):
     """Build the neighbour table off a stand-in corpus: each narration is a chain of ids."""
     def served(host, index):
         for chain in narrations:
-            yield [{"s": n, "p": who} for n, who in enumerate(chain)]
+            book, chain = chain if isinstance(chain[1], tuple) else (None, chain)
+            yield [{"s": n, "p": who, "book": book} for n, who in enumerate(chain)]
     reading = isnad_neighbours._chains
     isnad_neighbours._chains = served
     try:
@@ -170,3 +171,22 @@ def test_a_pair_held_both_ways_round_is_printed_only_when_one_way_dominates():
     lopsided = [joined_chain(("a", True), ("b", True))] * 6 + [joined_chain(("b", True), ("a", True))] * 2
     table = table_of(*lopsided)
     assert table["a"]["after"] == {"b": 6} and "b" not in table["a"]["before"]
+
+
+def test_a_chain_al_istibsar_repeats_is_one_witness_to_the_direction():
+    again = ("Al-Istibṣār", ("b", "a"))
+    table = table_for(("a", "b"), ("a", "b"), ("a", "b"), ("b", "a"), again)
+    assert table["a"]["after"] == {"b": 3} and table["b"]["before"] == {"a": 3}
+    assert table["a"]["beside"] == {"b": 5}              # counted on the page all the same
+    assert table["a"]["ahead_of"] == {"b": 3} and table["a"]["behind"] == {"b": 1}
+
+
+def test_one_chain_and_its_repeat_are_not_two():
+    table = table_for(("a", "b"), ("Al-Istibṣār", ("a", "b")))
+    assert table["a"]["after"] == {} and table["a"]["beside"] == {"b": 2}
+
+
+def test_a_pair_only_al_istibsar_holds_is_read_from_it():
+    line = ("Al-Istibṣār", ("a", "b"))
+    table = table_for(line, line)
+    assert table["a"]["after"] == {"b": 2} and table["a"]["ahead_of"] == {"b": 2}

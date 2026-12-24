@@ -512,9 +512,9 @@ public class HadithController {
         if (sanitized.containsKey("gradings")) {
             sanitized.put("gradings", sanitizeObjectList(sanitized.get("gradings")));
         }
-        if (sanitized.containsKey("related")) {
-            sanitized.put("related", sanitizeObjectList(sanitized.get("related")));
-        }
+        // Never sent to the editor (HadithSourceFilter), so whatever comes back is not an edit:
+        // the stored value stays.
+        sanitized.remove("related");
         return sanitized;
     }
 

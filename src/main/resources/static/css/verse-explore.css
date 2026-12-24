@@ -5,10 +5,10 @@
    ────────────────────────────────────────────────────────────────────────────── */
 
 .quran-explore {
-    --quran-c: #1d5b45;
-    --quran-ink: #123d2e;
-    --quran-tint: #eef6f1;
-    --quran-line: rgba(29, 91, 69, 0.24);
+    --quran-c: #6a2c86;
+    --quran-ink: #451a5a;
+    --quran-tint: #f7f1fa;
+    --quran-line: rgba(106, 44, 134, 0.24);
 }
 
 /* The surah list: a surah no narration is linked to stays listed, quietly. */

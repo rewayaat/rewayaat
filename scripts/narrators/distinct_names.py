@@ -154,6 +154,44 @@ def shown_form(forms, heading=None):
     return _LEADING_KUNYA.sub("أبو", chosen.strip())
 
 
+#: Words an entry says of a man, or points at him with, that were gathered as his names.
+_NOT_A_NAME = {"هذا", "تابعي"}
+#: One name printed two ways, the way to show it second.
+_PRINTED = [("،", " "), (r"(?<!\S)(عبد|عبيد)الله(?!\S)", r"\1 الله"), (r"(رجا|العلا)(?!\S)", r"\1ء"),
+            ("معوية", "معاوية")]
+
+
+def tidy(rows):
+    """The finished list without what is not a name of its own. Only the list is touched, never
+    how forms are grouped: folding these spellings there moved names on a hundred other pages.
+
+    - «بن أيوب» is the end of «فضالة بن أيوب», cut from its first word. «ابن أبي عمير», with its
+      alif, is how a man is called and stays.
+    - «بكر بن صالح، الرازي» and «بكر بن صالح الرازي» are one name.
+    - Two Arabic readings with one English spelling («سلامة», «سلمة») share a line, both shown.
+    """
+    whole = [r for r in rows if r["ar"].split()[:1] != ["بن"] and r["ar"] not in _NOT_A_NAME]
+    out, by_print, by_english = [], {}, {}
+    for row in whole or rows:
+        plain = row["ar"]
+        for found, better in _PRINTED:
+            plain = re.sub(found, better, plain)
+        plain = " ".join(plain.split())
+        if plain in by_print:
+            if row["ar"] == plain:
+                by_print[plain].update(row)     # the better print, in the place of the other
+            continue
+        same = by_english.get(row["en"]) if row["en"] else None
+        if same:
+            same["ar"] += " / " + row["ar"]
+            by_print[plain] = same
+            continue
+        row = dict(row)
+        out.append(row)
+        by_print[plain] = by_english[row["en"]] = row
+    return out
+
+
 def distinct(names, heading=None, review=None, english=None):
     """{"names": [{"ar", "en"}], "variant": [...], "conjecture": [...]} for a page.
 
@@ -176,7 +214,7 @@ def distinct(names, heading=None, review=None, english=None):
         for forms_of_one in group(forms, heading):
             ar = shown_form(forms_of_one, heading)
             rows.append({"ar": ar, "en": english(ar) if english else ""})
-        out[kind] = rows
+        out[kind] = tidy(rows) if kind == "names" else rows
     return out
 
 

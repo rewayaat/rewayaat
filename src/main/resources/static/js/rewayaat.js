@@ -2486,18 +2486,6 @@ function openHadithEditorModal(options) {
     );
     wrapper.appendChild(gradingEditor.element);
 
-    var relatedEditor = createHadithEditorRowEditor(
-        'Related Links',
-        'Optional related resources for this narration.',
-        [
-            { key: 'title', label: t('js.title', 'Title') },
-            { key: 'url', label: 'URL' },
-            { key: 'description', label: t('js.description', 'Description'), multiline: true, rows: 2 }
-        ],
-        narration.related
-    );
-    wrapper.appendChild(relatedEditor.element);
-
     var extraField = document.createElement('label');
     extraField.className = 'hadith-editor-modal__field hadith-editor-modal__field--full';
     extraField.innerHTML = '<span class="hadith-editor-modal__label">Additional JSON Properties</span><span class="hadith-editor-modal__help">Only for non-standard fields not covered above.</span>';
@@ -2619,7 +2607,6 @@ function openHadithEditorModal(options) {
             return !!line;
         });
         payload.gradings = gradingEditor.value();
-        payload.related = relatedEditor.value();
         Object.keys(extraPropsPayload).forEach(function(key) {
             payload[key] = extraPropsPayload[key];
         });
@@ -8373,7 +8360,7 @@ function setupVue(query, page, sortFields) {
                 this.resolveHadithShareUrl(hadithId).then(function(url) {
                 var wrapper = document.createElement("div");
                 var title = document.createElement("h3");
-                title.textContent = "Hadith URL";
+                title.textContent = t('js.hadithUrl', 'Hadith URL');
                 var pre = document.createElement("pre");
                 pre.textContent = url;
                 var actions = document.createElement("div");
@@ -8381,8 +8368,8 @@ function setupVue(query, page, sortFields) {
                 var copyBtn = document.createElement("button");
                 copyBtn.className = "icon-action icon-action--copy";
                 copyBtn.type = "button";
-                copyBtn.setAttribute("aria-label", "Copy URL");
-                copyBtn.title = "Copy URL";
+                copyBtn.setAttribute("aria-label", t('js.copyUrl', 'Copy URL'));
+                copyBtn.title = t('js.copyUrl', 'Copy URL');
                 copyBtn.innerHTML = '<i class="fa fa-copy" aria-hidden="true"></i>';
                 copyBtn.addEventListener("click", function() {
                     if (navigator && navigator.clipboard && navigator.clipboard.writeText) {

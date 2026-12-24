@@ -221,6 +221,7 @@
                              they came for and says the Arabic is the gloss. -->
                         <div class="col-12 col-lg-6" th:unless="${isArabic}">
                             <div class="hadith-text-block hadith-text-block--primary">
+                                <span class="ai-chip" th:if="${narration['aiGenerated'] == true}" th:text="#{card.ai}">AI Translation</span>
                                 <div class="hadith-chain"
                                      th:if="${!#strings.isEmpty(narration.englishChain)}"
                                      th:utext="${narration.englishChain}" th:text="#{card.chain}">Chain</div>

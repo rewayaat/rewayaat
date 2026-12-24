@@ -24,10 +24,10 @@ class BookBlurbsTest {
     }
 
     @Test
-    @DisplayName("the hero summary is plain text, never the blurb's markup")
+    @DisplayName("the hero summary never carries the blurb's markup")
     void arabicSummaryIsUnwrapped() {
-        // The hero renders with th:text. Handing it the blurb's HTML printed the tags
-        // to the reader - "<h2>الكافي</h2><p>..." - on every Arabic book page.
+        // The hero is one paragraph. A summary may link a publisher, but the blurb's
+        // headings and paragraphs do not belong in it.
         String summary = blurbs.summaryForSlug("al-kafi", true);
         assertNotNull(summary);
         assertFalse(summary.contains("<"), "hero summary must carry no markup: " + summary);
@@ -65,6 +65,23 @@ class BookBlurbsTest {
         String english = blurbs.summaryForSlug("al-kafi", false);
         if (english != null) {
             assertFalse(english.contains("<"), "the English hero summary is plain text");
+        }
+    }
+
+    @Test
+    @DisplayName("Bab Ul Qaim is linked to its own site wherever a hero names it")
+    void thePublisherIsLinkedInTheHero() {
+        String link = "<a href=\"https://babulqaim.com/\" rel=\"noopener\" target=\"_blank\">";
+        for (boolean arabic : new boolean[]{false, true}) {
+            for (String summary : new String[]{
+                    blurbs.summaryForSlug("tahdhib-al-ahkam", arabic),
+                    blurbs.summaryForSlug("man-la-yahduruh-al-faqih", arabic),
+                    blurbs.sectionSummaryForPath("books/tahdhib-al-ahkam/volume/1", arabic)}) {
+                assertNotNull(summary);
+                assertTrue(summary.contains(link), "publisher is not linked: " + summary);
+                assertFalse(summary.replace(link, "").replace("</a>", "").contains("<"),
+                        "the hero carries no other markup: " + summary);
+            }
         }
     }
 }

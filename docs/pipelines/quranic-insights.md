@@ -447,3 +447,67 @@ python3 scripts/quranic-insights/build_insights_index.py --root tmp/qlight-v2-ta
   Every field outside the candidates matched v3, apart from `span_verses` in the 716 narrations
   whose mention verses moved into the candidates. Re-apply the two U+FFFD quote fixes (Kāfī 2:654,
   3:1199) after any rebuild.
+
+## "Same teaching" links re-judged (2026-12-23)
+
+A blind audit of 340 shown links found about 98% right for quoted, explains, mention and surah
+links, about 88% for rulings and about 75% for `theme` ("Same teaching"): loose ties on short
+aphorisms, the right idea under the wrong verse (42:37 for 3:134), one item of a long list. All
+2,470 `theme` links were then re-read by Sonnet readers, 30 a batch, against a rubric with
+three outcomes: keep (with a new reason), move (to the verse that makes the point, giving its
+number and its first Arabic words), or hide. Calibration on the 54 audited links in the first
+300: 43 agreed, and the differences were borderline. Every move's number was checked against
+the Arabic the reader quoted (`quoted_verses.tokens` 3-grams over `quran.jsonl`). Readers saw
+the first 7,000 characters of a narration; verdicts they flagged as resting on the unseen part
+were re-read on the full text.
+
+The verdicts go in through `--link-overrides`, a JSON keyed `"<hadith_id>|<verse_key>"`:
+
+```
+python3 scripts/quranic-insights/build_insights_index.py ... --mentions \
+    --link-overrides tmp/qlight-v2-tahdhib/theme_overrides.json --out insights_v5
+```
+
+- Only `theme` links are touched. A move onto a verse the narration already links is dropped
+  (the existing link stays). The moved link gets the new verse's own tafsir and the reader's
+  reason, never the old verse's.
+- An echo, story or paraphrase phrase pointing at a hidden or moved-away verse is hidden too,
+  or `--mentions` would bring the link back. A quotation or a verse number stays, and shows as
+  a `mention` with the quoted words (Uyūn 1:180 quotes «أُمْطِرَ عَلَيْهِمْ حِجارَةً مِنْ سِجِّيلٍ»).
+- Result (insights_v5): of 2,470 theme links 1,540 kept, 359 moved (58 of them onto a verse
+  already linked, so dropped), 571 hidden; 78 loose phrases hidden with them. 9,766 docs,
+  14,989 links; 535 narrations lost their only links, 9,352 keep at least one candidate (the
+  `verses_for_hadith` coverage line). Re-apply the two U+FFFD quote fixes, then re-run
+  `verse_fields.py`: it clears every narration first, so the 535 lose their verse filter too.
+
+## Rulings, translator glosses and echoes (2026-12-24, insights_v6)
+
+Three more passes, all through the same `--link-overrides` file (now
+`tmp/qlight-v2-tahdhib/link_overrides.json`, 5,592 entries):
+
+- **Rulings.** All 3,033 `ruling` links re-read by Sonnet readers against a rubric with four
+  outcomes: keep, move (to the verse the rule actually rests on), relabel as `theme` (the
+  narration makes the verse's point but draws no rule from it), or hide. Entries carry
+  `"kind": "ruling"`; an override only applies to a link of its own kind. Result: 2,573 kept,
+  132 moved (50 onto a verse already linked), 45 relabelled, 283 hidden. All moves passed the
+  3-gram check; the three changed verdicts on text clipped at 7,000 characters were re-read on
+  the full text (al-Kāfī 1:1425 stays on 59:7: its unseen part defines the anfāl in 59:6's words).
+- **Translator glosses.** 378 links whose only evidence was the English (a verse range like
+  "2:255-257", a surah named in brackets, a verse the Arabic does not quote) were checked
+  against the Arabic; 90 are blocked: `{"decision": "block"}` drops every link, mention and
+  verse-page record for that verse (or `surah:N`) in that narration. An entry with another
+  verdict can carry `"also_block": true`; a move off a blocked verse still applies.
+- **Echoes.** The 6,736 narrations of Mīzān al-Ḥikma, Nahj al-Balāgha and al-Khiṣāl the span
+  pass had not read were read for verse wording (`spans-echo/outputs/echo_pass.jsonl`, span
+  format, `kind: echo`). 205 high-confidence echoes in 184 narrations are shown; 194 medium ones
+  stay hidden like every other medium echo.
+- **Keep reasons.** Before this build a `keep` override did not apply its new reason, so the
+  1,540 kept theme links of insights_v5 still showed their old reasons. Fixed.
+- **al-Istibsar** is built from its own root (`/mnt/share/rewayaat-backup/istibsar/quran`, run
+  through a symlinked copy so nothing is written there; without overrides it reproduces the
+  release exactly). Its 847 rulings copied from Tahdhīb follow the Tahdhīb verdict; its 657
+  own rulings and 10 theme links were read like the rest. Load the two builds together, and
+  feed `verse_fields.py` the combined verse-links file, or one book loses its links.
+
+Result: main 9,674 docs + al-Istibsar 1,577 = 11,251; 18,971 verse-link records; 10,794
+narrations keep at least one link. Every verse page's count matched its list (2,875 verses).

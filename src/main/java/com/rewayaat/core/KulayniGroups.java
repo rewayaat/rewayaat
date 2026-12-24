@@ -109,7 +109,7 @@ public final class KulayniGroups {
         boolean second = lead.endsWith(" و") && steps.subList(0, i).stream()
                 .anyMatch(one -> one instanceof Map<?, ?> row && KULAYNI.equals(text(row, "p")));
         return afterHim || second || lead.contains("الكافي") || lead.endsWith("محمد بن يعقوب عن")
-                || ("Tahdhīb al-Aḥkām".equals(book) && lead.endsWith("عنه عن"));
+                || (("Tahdhīb al-Aḥkām".equals(book) || "Al-Istibṣār".equals(book)) && lead.endsWith("عنه عن"));
     }
 
     private static Map<String, String> row(Member member, String prefix) {

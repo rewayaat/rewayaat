@@ -261,6 +261,29 @@ def two_joiners(folded):
     return False
 
 
+#: Words al-Ṭūsī's own prose leaves where a name would stand: «وما رواه», «فأما», «وقد»; and the
+#: subject of a question («الرجل يبول»). None of them is a man.
+PROSE = {"وما", "فاما", "وقد", "فقد", "الصلاه", "صلاه", "الوضوء", "الوضوا", "التيمم", "القنوت", "يتشهد", "يريد"}
+ASKED_OF = {"الرجل", "المراه", "المريض", "المسافر"}
+LEAD = re.compile(r"^ذلك\s+(?=\S)")                  # «يدل على ذلك [ما رواه] الحسين بن سعيد»
+TAIL = re.compile(r"\s*\((?:عل|رض|رح|ر|ع)?$")        # an honorific cut in half: «الشيخ (رض», «علي (عل»
+
+
+def prose(folded):
+    return bool(folded) and (folded[0] in PROSE or folded[0] in ASKED_OF and len(folded) > 1)
+
+
+def tidied(mention):
+    """The mention without a pronoun before the name or a cut honorific after it, its offsets kept true."""
+    text = mention["text"]
+    lead, tail = LEAD.match(text), TAIL.search(text)
+    start = lead.end() if lead else 0
+    end = tail.start() if tail and tail.start() > start else len(text)
+    if (start, end) == (0, len(text)):
+        return mention
+    return {**mention, "text": text[start:end], "start": mention["start"] + start, "end": mention["start"] + end}
+
+
 def counted(folded):
     """Whether a run is a date and nothing else — a number, a month, or the words between.
 
@@ -363,7 +386,7 @@ def kind_of(words, blessed, saluted=None):
         return "relative"
     if any(w in FUNCTION for w in folded):
         return "text"
-    if counted(folded) or alone_a_verb(folded):
+    if counted(folded) or alone_a_verb(folded) or prose(folded):
         return "text"
     if len(outside_nasab(folded)) > MAX_NAME_WORDS:
         return "text"
@@ -569,7 +592,7 @@ def main():
             chains += 1
             if args.limit and chains > args.limit:
                 break
-            mentions = segment(row["chain_ar"])
+            mentions = [tidied(m) for m in segment(row["chain_ar"])]
             per_chain[len(mentions)] += 1
             for mention in mentions:
                 kinds[mention["kind"]] += 1

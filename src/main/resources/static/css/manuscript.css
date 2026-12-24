@@ -2428,6 +2428,22 @@ main.container::before {
     border-radius: var(--radius-sm);
 }
 
+/* Who made the English: a plain label above the translation. */
+.ai-chip {
+    display: inline-block;
+    align-self: flex-start;
+    width: fit-content;
+    margin: 0 0 0.6rem;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #5b3a8c;
+    background: #f5f0fc;
+    border: 1px solid #cdb8ea;
+    border-radius: 999px;
+}
+
 /* Scholarly apparatus: a cool teal panel with a cyan-green rule, so notes
    read as marginalia rather than as a continuation of the narration itself.
    The card grows to fit them, so nothing here competes for the text's height. */
@@ -10575,6 +10591,18 @@ body.is-search-mode .site-nav .search-entry-shell {
     z-index: 1;
 }
 
+/* The publisher named in the intro links to its own site: gold, as the hero is navy. */
+.hub-hero__intro-text a {
+    color: #e7c46a;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+.hub-hero__intro-text a:hover,
+.hub-hero__intro-text a:focus-visible {
+    color: #fff;
+}
+
 .hub-hero--split .hub-hero__stats {
     justify-content: flex-start;
 }
@@ -17255,10 +17283,33 @@ html[lang="ar"] .support-line__text { line-height: 1.9; }
 :root:has(#welcome .home-hero) .home-section-subtitle a:hover,
 :root:has(#welcome .home-hero) .recent-updates-more:hover { color: #ffe2a0; }
 
-/* The bookcase stands in the sky with a little light on it. */
-/* A box shadow, not a drop-shadow filter: a filter on something this tall is redrawn
-   whenever anything on the page moves, which took the page to a few frames a second. */
-:root:has(#welcome .home-hero) .home-browse .bookcase { box-shadow: 0 28px 60px rgba(0, 0, 0, 0.5), 0 0 80px rgba(233, 196, 106, 0.07); }
+/* The home page's shelves stand on the night sky itself, with no case or wall round them: a
+   light wall was a glaring slab in a dark page, and a dark one hid the books. Each book has
+   lamplight behind it so its edges show, and the names turn light. /books keeps its wall. */
+:root:has(#welcome .home-hero) .home-browse .bookcase {
+    --ink: #f8eed6;
+    --ink-soft: rgba(226, 232, 244, 0.8);
+    --accent: #f0cf7f;
+    --cast: 0, 0, 0;
+    padding-top: 0;
+    background: none;
+    box-shadow: none;
+}
+:root:has(#welcome .home-hero) .home-browse .bookcase::before,
+:root:has(#welcome .home-hero) .home-browse .bookcase::after { display: none; }
+/* A gradient, not a blur filter: a filter on something this tall is redrawn whenever anything
+   on the page moves. It reaches into the gaps, so a row reads as one run of light. An empty place
+   at the end of the last row has no book to light. */
+:root:has(#welcome .home-hero) .home-browse .shelf-book:not(.shelf-book--gap) .shelf-book__stand::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -14px calc(var(--gap) * -1) 0;
+    background: radial-gradient(ellipse 50% 54% at 50% 56%, rgba(255, 208, 140, 0.5), rgba(255, 196, 120, 0.26) 55%, rgba(255, 190, 110, 0.07) 82%, transparent);
+    pointer-events: none;
+}
+/* The iron brackets are lost on the sky; these are brass. */
+:root:has(#welcome .home-hero) .home-browse .shelf-book__bracket { filter: brightness(3.2) sepia(0.7) saturate(1.8); }
 
 /* The footer was already night blue; its own top margin is now the sky. */
 :root:has(#welcome .home-hero) .site-footer { margin-top: 3rem; background: rgba(4, 10, 22, 0.72); }
@@ -17266,36 +17317,6 @@ html[lang="ar"] .support-line__text { line-height: 1.9; }
 /* On phones the section headings ran to the screen's edge; on the sky that shows. */
 @media (max-width: 640px) {
     #welcome .home-section-header { padding-inline: 16px; }
-}
-
-/* The bookcase at night: a lamplit alcove. The papered wall was a bright cream panel in
-   a dark page; here it is dark walnut, the lattice only catches the light, and each book
-   stands in its own warm pool, so the books are what is lit. The labels under the ledges
-   turn light to read on it. Home page only: /books keeps the papered wall. */
-:root:has(#welcome .home-hero) .home-browse .bookcase {
-    --wall-hi: #2e2016;
-    --wall: #21170f;
-    --wall-lo: #170f09;
-    --cast: 0, 0, 0;
-    --ink: #f1e4c8;
-    --ink-soft: rgba(233, 214, 178, 0.66);
-    --accent: #f0cf7f;
-    background:
-        radial-gradient(ellipse 70% 40% at 50% 0%, rgba(255, 196, 120, 0.14), transparent 72%),
-        radial-gradient(ellipse 120% 95% at 50% 40%, transparent 50%, rgba(0, 0, 0, 0.45)),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='rgba(233,196,106,0.075)' stroke-width='1'%3E%3Cpath transform='translate(32 32)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(64 0)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(0 64)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath transform='translate(64 64)' d='M-10-10h20v20h-20zM0-14.1L14.1 0 0 14.1-14.1 0z'/%3E%3Cpath d='M10 10L22 22M42 22L54 10M22 42L10 54M42 42L54 54'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 64px 64px,
-        linear-gradient(var(--wall-hi), var(--wall) 55%, var(--wall-lo));
-    box-shadow:
-        inset 0 14px 22px -10px rgba(0, 0, 0, 0.7),
-        inset 0 0 0 1px rgba(0, 0, 0, 0.5),
-        inset 0 0 50px rgba(0, 0, 0, 0.45),
-        0 28px 60px rgba(0, 0, 0, 0.5),
-        0 0 80px rgba(233, 196, 106, 0.07);
-}
-/* A pool of lamplight on the wall behind each book. Each book carries its own, so a row
-   reads as one run of light whatever the column count. */
-:root:has(#welcome .home-hero) .home-browse .shelf-book__stand {
-    background: radial-gradient(ellipse 72% 62% at 50% 52%, rgba(255, 186, 104, 0.2), rgba(255, 186, 104, 0.06) 55%, transparent 75%);
 }
 
 /* Recent Updates and the disclaimer: the white cards were the brightest thing on the
@@ -19686,16 +19707,17 @@ html[lang="ar"] .signin-prompt__text { font-size: 1.05rem; line-height: 1.7; }
 .signin-prompt :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* ── Search filters, fourth section: Verse ────────────────────────────────────
-   New rules, not edits (the duplicate-block convention). The Qur'an's green, the colour
-   the explore-by-verse pages use; everything inside the tile reads these variables. */
+   New rules, not edits (the duplicate-block convention). The Qur'an's purple, the colour
+   of the verses in the text (verse-links.css) and of the explore-by-verse pages, and well
+   apart from the narrator section's teal; everything inside the tile reads these variables. */
 .search-facet--verse {
-    --facet-c: #1d5b45;
+    --facet-c: #6a2c86;
     --facet-icon: #f0d98a;
-    --facet-tint: #eef6f1;
-    --facet-line: rgba(29, 91, 69, 0.24);
-    --facet-ink: #123d2e;
-    --facet-tint-strong: #d8ebe0;
-    --facet-line-strong: rgba(29, 91, 69, 0.45);
+    --facet-tint: #f7f1fa;
+    --facet-line: rgba(106, 44, 134, 0.24);
+    --facet-ink: #451a5a;
+    --facet-tint-strong: #eadcf1;
+    --facet-line-strong: rgba(106, 44, 134, 0.45);
 }
 
 .search-facet--verse .search-pill.is-pinned .search-pill__state {
@@ -19729,24 +19751,130 @@ html[lang="ar"] .signin-prompt__text { font-size: 1.05rem; line-height: 1.7; }
 
 .search-chip--verse {
     border-width: 1px;
-    border-color: rgba(29, 91, 69, 0.5);
-    background: #d8ebe0;
-    color: #123d2e;
+    border-color: rgba(106, 44, 134, 0.5);
+    background: #eadcf1;
+    color: #451a5a;
     font-weight: 600;
     box-shadow: 0 1px 3px rgba(16, 35, 63, 0.1);
 }
 
 .search-chip--verse .search-chip__type,
 .search-chip--verse .search-chip__icon {
-    color: #1d5b45;
+    color: #6a2c86;
 }
 
 .search-chip--verse .search-chip__remove {
-    background: rgba(29, 91, 69, 0.14);
-    color: #123d2e;
+    background: rgba(106, 44, 134, 0.14);
+    color: #451a5a;
 }
 
 .search-chip--verse .search-chip__remove:hover {
-    background: #1d5b45;
+    background: #6a2c86;
     color: #fff;
+}
+
+/* ── A linked narrator, in the Narrator filter's teal ─────────────────────────
+   Replaces the navy and gold of the two passes above. One colour for each kind of thing a
+   narration points to, the colour its search filter wears: teal and underlined for a man,
+   a light purple highlight for a verse (verse-links.css). Names are not highlighted at
+   rest: a chain is mostly names, and would turn into one block of colour.
+   #0f6766 is 6.7:1 on white. */
+.hadith-chain .chain-name,
+.hadith-english .chain-name,
+.hadith-arabic .chain-name,
+.similar-full-english .chain-name {
+    color: #0f6766 !important;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(15, 103, 102, 0.5);
+}
+
+.hadith-chain .chain-name:hover,
+.hadith-chain .chain-name:focus-visible,
+.hadith-english .chain-name:hover,
+.hadith-english .chain-name:focus-visible,
+.hadith-arabic .chain-name:hover,
+.hadith-arabic .chain-name:focus-visible,
+.similar-full-english .chain-name:hover,
+.similar-full-english .chain-name:focus-visible {
+    color: #084443 !important;
+    border-bottom-color: #0f6766;
+    background-color: rgba(15, 103, 102, 0.1);
+    box-shadow: 0 0 0 2px rgba(15, 103, 102, 0.1);
+}
+
+/* «24 narrations» beside a teacher or student, in the same teal: it opens narrations of his,
+   and the gold it wore was too pale to read at this size. */
+.chains__here,
+.chains__open.chains__here {
+    color: #0f6766;
+    border-bottom-color: rgba(15, 103, 102, 0.5);
+}
+
+.chains__open.chains__here:hover,
+.chains__open.chains__here:focus-visible {
+    color: #084443;
+    border-bottom-color: #0f6766;
+}
+
+/* The line saying where a list of teachers or students comes from was a pale grey, 2.6:1 at
+   its small size. It is a sentence to be read. */
+.chains__basis,
+#narrator-view .chains__basis {
+    color: #4a5568;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* The names in these lists, and what a count opens beneath one, in the narrators' teal: they
+   wore a dotted gold line, and the citations a gold too pale to read. */
+.chains__name a {
+    color: #0f6766;
+    border-bottom: 1px solid rgba(15, 103, 102, 0.4);
+}
+
+.chains__name a:hover,
+.chains__name a:focus-visible {
+    color: #084443;
+    border-bottom-color: #0f6766;
+}
+
+.chains__narrations {
+    border-inline-start-color: rgba(15, 103, 102, 0.3);
+}
+
+.chains__narration-ref {
+    color: #0f6766;
+}
+
+.chains__narration-ref:hover,
+.chains__narration-ref:focus-visible {
+    color: #084443;
+    text-decoration: underline;
+}
+
+.chains__narration-text,
+.chains__narration-status,
+.chains__narration-more {
+    color: #4a5568;
+}
+
+/* A page about one of the Fourteen: the family's chains above everyone else's. */
+.chains__sub {
+    margin: 0.9rem 0 0.15rem;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #084443;
+}
+
+#narrator-view .chains__sub + .chains__basis {
+    margin-top: 0;
+}
+
+.chains__list--family {
+    margin-bottom: 1.2rem;
+}
+
+.chains--one .chains__side {
+    max-width: 46rem;
 }
