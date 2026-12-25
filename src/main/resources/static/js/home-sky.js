@@ -1,8 +1,8 @@
 /*
- * The night sky behind the home page, the same sky as the About page's: a fixed layer of
+ * The night sky behind the home page and /books, the same sky as the About page's: a fixed layer of
  * stars the page scrolls over, a few of them shimmering, a rare falling star.
  *
- * Only while the home content is on screen. index.html also shows search results, and
+ * On the home page, only while the home content is on screen. index.html also shows search results, and
  * those keep the light reading background, so the canvas hides itself (CSS, from the same
  * :has() test the colours use) and stops drawing until the home content comes back.
  *
@@ -23,7 +23,7 @@
 
   var w = 0, h = 0, dpr = 1, base = null, shimmer = [], halo = null, seed = 11, last = 0, fall = null, nextFall = 0;
   function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-  function onHome() { return !!document.querySelector('#welcome .home-hero'); }
+  function skyShown() { return !!document.querySelector('#welcome .home-hero, .night-page'); }
 
   function sprite(rgb) {
     var s = document.createElement('canvas'), q = s.getContext('2d'), r = 32;
@@ -126,7 +126,7 @@
   }
 
   function loop(t) {
-    if (!onHome() || document.hidden) {
+    if (!skyShown() || document.hidden) {
       setTimeout(function () { requestAnimationFrame(loop); }, 800);
       return;
     }

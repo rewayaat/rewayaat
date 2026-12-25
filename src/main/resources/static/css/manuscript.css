@@ -17194,26 +17194,29 @@ html[lang="ar"] .support-line__text { line-height: 1.9; }
    is on screen: index.html also shows search results, which empty #welcome and keep the
    light reading background, so every rule here hangs on the same :has() test.
 
+   /books stands under the same sky: its body carries .night-page, and the rules the two
+   pages share (sky, stars, menu bar, bookcase, footer) test for either.
+
    The sky is painted on the root, not the body: the stars' canvas sits at z-index -1,
    above the root's background and under everything else, which only works while the
    body itself is transparent. */
 .home-stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: none; }
-:root:has(#welcome .home-hero) {
+:root:has(:is(#welcome .home-hero, .night-page)) {
     background: radial-gradient(120% 75% at 50% -8%, #12305a 0, #0a1a36 34%, #061024 68%, #040a16 100%) fixed, #040a16;
 }
-:root:has(#welcome .home-hero) body {
+:root:has(:is(#welcome .home-hero, .night-page)) body {
     background: transparent !important;
     color: #e6ecf6;
 }
-:root:has(#welcome .home-hero) body::before,
-:root:has(#welcome .home-hero) body::after { display: none !important; }
-:root:has(#welcome .home-hero) .home-stars { display: block; }
+:root:has(:is(#welcome .home-hero, .night-page)) body::before,
+:root:has(:is(#welcome .home-hero, .night-page)) body::after { display: none !important; }
+:root:has(:is(#welcome .home-hero, .night-page)) .home-stars { display: block; }
 
 /* The hero is no longer a card: the logo, the line and the search stand in the sky,
    under a warm lamp glow. */
 :root:has(#welcome .home-hero) .home-hero { position: relative; isolation: isolate; padding: 2.5rem 0 1.25rem; margin-bottom: 0; }
 /* A white fade under the menu, made for the light page, reads as a grey band on the sky. */
-:root:has(#welcome .home-hero) main::before { display: none !important; }
+:root:has(:is(#welcome .home-hero, .night-page)) main::before { display: none !important; }
 :root:has(#welcome .home-hero) .home-hero::before {
     content: "";
     position: absolute;
@@ -17283,10 +17286,10 @@ html[lang="ar"] .support-line__text { line-height: 1.9; }
 :root:has(#welcome .home-hero) .home-section-subtitle a:hover,
 :root:has(#welcome .home-hero) .recent-updates-more:hover { color: #ffe2a0; }
 
-/* The home page's shelves stand on the night sky itself, with no case or wall round them: a
+/* The shelves stand on the night sky itself, with no case or wall round them: a
    light wall was a glaring slab in a dark page, and a dark one hid the books. Each book has
-   lamplight behind it so its edges show, and the names turn light. /books keeps its wall. */
-:root:has(#welcome .home-hero) .home-browse .bookcase {
+   lamplight behind it so its edges show, and the names turn light. */
+:root:has(:is(#welcome .home-hero, .night-page)) .bookcase {
     --ink: #f8eed6;
     --ink-soft: rgba(226, 232, 244, 0.8);
     --accent: #f0cf7f;
@@ -17295,12 +17298,12 @@ html[lang="ar"] .support-line__text { line-height: 1.9; }
     background: none;
     box-shadow: none;
 }
-:root:has(#welcome .home-hero) .home-browse .bookcase::before,
-:root:has(#welcome .home-hero) .home-browse .bookcase::after { display: none; }
+:root:has(:is(#welcome .home-hero, .night-page)) .bookcase::before,
+:root:has(:is(#welcome .home-hero, .night-page)) .bookcase::after { display: none; }
 /* A gradient, not a blur filter: a filter on something this tall is redrawn whenever anything
    on the page moves. It reaches into the gaps, so a row reads as one run of light. An empty place
    at the end of the last row has no book to light. */
-:root:has(#welcome .home-hero) .home-browse .shelf-book:not(.shelf-book--gap) .shelf-book__stand::before {
+:root:has(:is(#welcome .home-hero, .night-page)) .shelf-book:not(.shelf-book--gap) .shelf-book__stand::before {
     content: "";
     position: absolute;
     z-index: -1;
@@ -17309,10 +17312,57 @@ html[lang="ar"] .support-line__text { line-height: 1.9; }
     pointer-events: none;
 }
 /* The iron brackets are lost on the sky; these are brass. */
-:root:has(#welcome .home-hero) .home-browse .shelf-book__bracket { filter: brightness(3.2) sepia(0.7) saturate(1.8); }
+:root:has(:is(#welcome .home-hero, .night-page)) .shelf-book__bracket { filter: brightness(3.2) sepia(0.7) saturate(1.8); }
 
 /* The footer was already night blue; its own top margin is now the sky. */
-:root:has(#welcome .home-hero) .site-footer { margin-top: 3rem; background: rgba(4, 10, 22, 0.72); }
+:root:has(:is(#welcome .home-hero, .night-page)) .site-footer { margin-top: 3rem; background: rgba(4, 10, 22, 0.72); }
+
+/* /books: the hero gives up its navy panel, as the home page's did, and stands in the sky
+   under the same lamp glow. The divider below it takes the home page's gold and medallion. */
+.night-page .hub-hero {
+    isolation: isolate;
+    overflow: visible;
+    margin-bottom: 0.5rem;
+    padding-block: 1.75rem 1.25rem;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+.night-page .hub-hero::before {
+    z-index: -1;
+    inset: -80px auto auto 50%;
+    width: min(1000px, 100vw);
+    height: 520px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(233, 196, 106, 0.16), rgba(233, 196, 106, 0.05) 55%, rgba(233, 196, 106, 0));
+    animation: none;
+}
+.night-page .hub-hero::after { display: none; }
+.night-page .hub-hero__title { color: #f6ead0; }
+.night-page .hub-crumbs,
+.night-page .hub-crumbs > span:last-child { color: rgba(226, 232, 244, 0.8); }
+.night-page .hub-crumbs a { color: #e9c46a; }
+.night-page .hub-crumbs a:hover { color: #ffe2a0; }
+.night-page .hub-crumbs__sep { color: rgba(226, 232, 244, 0.45); }
+.night-page .hub-ornament__line { background: linear-gradient(90deg, rgba(233, 196, 106, 0), rgba(233, 196, 106, 0.7)); }
+.night-page .hub-ornament__line:last-child { background: linear-gradient(90deg, rgba(233, 196, 106, 0.7), rgba(233, 196, 106, 0)); }
+/* The row mirrors in Arabic and a gradient does not, so each line is flipped. */
+[dir="rtl"] .night-page .hub-ornament__line { transform: scaleX(-1); }
+.night-page .hub-ornament__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(233, 196, 106, 0.55);
+    background: #071226;
+    box-shadow: 0 0 18px rgba(233, 196, 106, 0.22);
+    color: #e9c46a;
+    font-size: 1.05rem;
+    line-height: 1;
+    text-shadow: 0 0 10px rgba(233, 196, 106, 0.5);
+}
 
 /* On phones the section headings ran to the screen's edge; on the sky that shows. */
 @media (max-width: 640px) {
@@ -17425,14 +17475,14 @@ html[lang="ar"] .support-line__text { line-height: 1.9; }
     :root:has(#welcome .home-hero) .recent-update-card::before { transition: opacity 0.2s ease; }
 }
 
-/* Home page: a gold hairline under the menu bar. The bar's gradient ends in a navy close to
+/* Home page and /books: a gold hairline under the menu bar. The bar's gradient ends in a navy close to
    the night sky's, and its dark shadow vanishes on a dark page, so nothing showed where the
    bar stopped. One pixel, brightest in the middle and fading out at both ends; the cream
    pages keep the shadow alone, which reads well enough on a light wall. */
-:root:has(#welcome .home-hero) .site-nav {
+:root:has(:is(#welcome .home-hero, .night-page)) .site-nav {
     box-shadow: 0 10px 28px rgba(0, 0, 0, .55) !important;
 }
-:root:has(#welcome .home-hero) .site-nav::after {
+:root:has(:is(#welcome .home-hero, .night-page)) .site-nav::after {
     content: "";
     position: absolute;
     left: 0;

@@ -1,7 +1,7 @@
 <!doctype html>
 <html th:lang="${htmlLang} ?: 'en'" th:dir="${htmlDir} ?: 'ltr'" lang="en" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/site :: sitehead}"></head>
-<body>
+<body class="night-page">
 <nav th:replace="~{fragments/site :: sitenav}"></nav>
 
 <main class="container py-3">
@@ -33,6 +33,7 @@
 </main>
 
 <footer th:replace="~{fragments/site :: sitefooter}"></footer>
+<script src="/js/home-sky.js" th:src="@{/js/home-sky.js}" defer></script>
 <th:block th:replace="~{fragments/site :: analytics}"></th:block>
 </body>
 </html>
