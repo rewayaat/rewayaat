@@ -84,6 +84,14 @@ class PrivateNotesIntegrationTest extends ElasticsearchTestSupport {
         assertEquals("**mine**", lookup("ali").get(0).get("body").asText());
     }
 
+    /** The live site has one Elasticsearch server; a replica there can never be placed. */
+    @Test
+    void theIndexAsksForNoReplica() throws Exception {
+        save("ali", "x", "");
+        assertEquals("0", client.indices().getSettings(g -> g.index(NOTES)).get(NOTES)
+                .settings().index().numberOfReplicas());
+    }
+
     @Test
     void aStaleSaveIsRefusedAndShownWhatIsThere() {
         String first = save("ali", "one", "").getBody().at("/note/version").asText();

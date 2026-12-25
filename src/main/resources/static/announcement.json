@@ -3,9 +3,9 @@
   "active": true,
   "icon": "fa-book",
   "label": "New:",
-  "text": "{tahdhib} in Bab Ul Qaim's English translation, and {istibsar}, are now on the site.",
+  "text": "Shaykh al-Ṭūsī's {tahdhib} and {istibsar} are now available to read.",
   "label_ar": "جديد:",
-  "text_ar": "{tahdhib} بترجمة منشورات باب القائم الإنجليزية، و{istibsar}، صارا متاحين في الموقع.",
+  "text_ar": "كتابا الشيخ الطوسي {tahdhib} و{istibsar} متاحان الآن للقراءة.",
   "links": {
     "tahdhib": {"text": "Tahdhīb al-Aḥkām", "text_ar": "تهذيب الأحكام", "url": "/books/tahdhib-al-ahkam"},
     "istibsar": {"text": "al-Istibṣār", "text_ar": "الاستبصار", "url": "/books/al-istibsar"}

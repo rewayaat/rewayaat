@@ -19948,3 +19948,10 @@ a.hadith-card__result-num--link:focus-visible {
         transform: translate(0, -50%);
     }
 }
+
+/* The announcement keeps to one line; on the narrowest phones its words need the icon's room. */
+@media (max-width: 389.98px) {
+    .site-announcement .site-announcement__icon { display: none; }
+    /* Left and right, not start and end: the close button is on the right in Arabic too. */
+    .site-announcement { padding-left: 0.5rem; padding-right: 1.7rem; }
+}
