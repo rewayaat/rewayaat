@@ -7,13 +7,19 @@
  */
 (function () {
     'use strict';
-    var strings = document.getElementById('chains-strings');
-    if (!strings) {
-        return;
+    // Read at the click, not when the page loads: narrator-tabs.js swaps this tab in without a
+    // page load, so a reader who opened the page on another tab has no strings here yet. Giving
+    // up at that point left every count on the tab dead for them.
+    var say = {};
+    var arabic = false;
+    var prefix = '';
+
+    function readStrings() {
+        var strings = document.getElementById('chains-strings');
+        say = strings ? strings.dataset : {};
+        arabic = say.arabic === 'true';
+        prefix = say.prefix || '';
     }
-    var say = strings.dataset;
-    var arabic = say.arabic === 'true';
-    var prefix = say.prefix || '';
 
     // The Arabic page writes numbers in Arabic-Indic digits, as the hadith page's own title
     // does («الكافي #١٨٧٦»).
@@ -82,6 +88,9 @@
         var status = document.createElement('li');
         status.className = 'chains__narration-status';
         status.textContent = say.loading;
+        if (page === 1) {
+            list.textContent = '';
+        }
         list.appendChild(status);
         fetch(button.dataset.pair + '?page=' + page, {headers: {'Accept': 'application/json'}})
             .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
@@ -102,7 +111,13 @@
                     list.appendChild(li);
                 }
             })
-            .catch(function () { status.textContent = say.failed; });
+            .catch(function () {
+                status.textContent = say.failed;
+                // Closing the row and opening it again tries again.
+                if (page === 1) {
+                    delete list.dataset.loaded;
+                }
+            });
     }
 
     document.addEventListener('click', function (event) {
@@ -110,6 +125,7 @@
         if (!button) {
             return;
         }
+        readStrings();
         var list = button.closest('.chains__row').querySelector('.chains__narrations');
         var open = button.getAttribute('aria-expanded') === 'true';
         button.setAttribute('aria-expanded', open ? 'false' : 'true');
