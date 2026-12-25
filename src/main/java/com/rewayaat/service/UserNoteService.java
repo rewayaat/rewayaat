@@ -256,7 +256,8 @@ public class UserNoteService {
             return;
         }
         try {
-            client().indices().create(c -> c.index(notesIndex).mappings(m -> m
+            // One server: a replica could never be placed, and would hold the cluster at yellow.
+            client().indices().create(c -> c.index(notesIndex).settings(s -> s.numberOfReplicas("0")).mappings(m -> m
                     .dynamic(co.elastic.clients.elasticsearch._types.mapping.DynamicMapping.False)
                     .properties("owner_email", p -> p.keyword(k -> k))
                     .properties("hadith_id", p -> p.keyword(k -> k))
