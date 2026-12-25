@@ -1,0 +1,92 @@
+{
+ "note": "Where a page's madhhab label needs more than the words that say it. objections: al-Khoei weighs the charge past the opening madhhab.py reads and rejects it; his words are shown beside it. struck: the words are said of another man, or are not a madhhab.",
+ "objections": [
+  {
+   "source_key": "khoei:21974",
+   "sect": "nawusi",
+   "quote_ar": "والظاهر أن الصحيح هو الأخير، وقد حرف وكتب وكان من الناووسية، وزيد في التحريف، فجمع بين الامرين في النسخة المطبوعة من الاختيار. ويدل على ما ذكرناه شهادة النجاشي والشيخ على أن أبان روى عن أبي الحسن عليه السلام، ومعه كيف يمكن أن يكون من الناووسية؟"
+  },
+  {
+   "source_key": "khoei:25258",
+   "sect": "waqifi",
+   "quote_ar": "ولو تمت فلا دلالة فيها على أن الحسين بن بشار، كان واقفيا."
+  },
+  {
+   "source_key": "khoei:33911",
+   "sect": "ammi",
+   "quote_ar": "وأظن وإن كان الظن لا يغني من الحق شيئا أن في العبارة تحريفا نشأ من سهو القلم، أو غلط النساخ"
+  },
+  {
+   "source_key": "khoei:32141",
+   "sect": "waqifi",
+   "quote_ar": "لم يحكم بأن الرجل واقفي، وإنما ذكر هذه الرواية ولم يعلم اعتماده عليها، فنسبة القول بوقفه إلى ابن بابويه، كما عن العلامة وابن داود، لا نعرف لها وجها."
+  },
+  {
+   "source_key": "khoei:28437",
+   "sect": "ammi",
+   "quote_ar": "عرفت من الشيخ أنه عامي، والظاهر أنه سهو من قلمه الشريف، فإن أبا الصلت مضافا إلى تشيعه كان مجاهرا بعقيدته أيضا، ومن هنا تسالم علماء العامة على أنه شيعي"
+  },
+  {
+   "source_key": "khoei:31032",
+   "sect": "waqifi",
+   "quote_ar": "ولكنه باطل جزما، فإن القول بالوقف ينافي الناووسية كما هو ظاهر"
+  },
+  {
+   "source_key": "khoei:34498",
+   "sect": "fasid",
+   "quote_ar": "أما قوله فهو فاسد المذهب، فيعارضه ما تقدم من الشيخ المفيد من عده من الفقهاء الصالحين ومن خاصة أبي عبد الله عليه السلام، وبطانته. ولا يسعنا إلا ترجيح كلام الشيخ المفيد على كلام النجاشي"
+  },
+  {
+   "source_key": "khoei:35746",
+   "sect": "fathi",
+   "quote_ar": "وهذا ينافي قول ابن مسعود أنه فطحي، وحكاه حمدويه، عن بعض أصحابنا. وذكره الصدوق في طريقه إلى يوسف بن يعقوب كما تقدم، فإن صح ما ذكروه فلا ريب أنه قد رجع إلى القول بالحق، على ما ذكره النجاشي."
+  },
+  {
+   "source_key": "khoei:35164",
+   "sect": "waqifi",
+   "quote_ar": "النجاشي لم يتعرض لوقفه في ترجمته، فلو كان واقفيا لكان الأنسب أن يتعرض له في ترجمة نفسه."
+  },
+  {
+   "source_key": "khoei:25583",
+   "sect": "waqifi",
+   "quote_ar": "أنه لم يثبت وقفه لشهادة المفيد بأنه من أهل الورع من الشيعة."
+  },
+  {
+   "source_key": "khoei:27816",
+   "sect": "zaydi",
+   "quote_ar": "ذكر غير واحد أن هذا سهو من العلامة - قدس الله نفسه -، ومن ترجمه النجاشي وضعفه ابن الغضائري: هو صباح بن يحيى المزني، كما يأتي."
+  },
+  {
+   "source_key": "khoei:35562",
+   "sect": "zaydi",
+   "quote_ar": "ومن ذلك يظهر أنه لم يكن زيدي المذهب، وإنما كان زيدي النسب"
+  }
+ ],
+ "struck": [
+  {
+   "source_key": "fihrist:667",
+   "sect": "ammi",
+   "why": "Al-Tusi says he is not the author of the History, for that one is ʿammi: the label is the historian's."
+  },
+  {
+   "source_key": "khoei:32290",
+   "sect": "ammi",
+   "why": "Al-Khoei quoting the same sentence of al-Tusi."
+  },
+  {
+   "source_key": "ardabili:3781",
+   "sect": "ammi",
+   "why": "«بحيث لو نظر فيه عامي»: any ʿammi reader of his book, not him."
+  },
+  {
+   "source_key": "khoei:26182",
+   "sect": "ammi",
+   "why": "Al-Khoei quoting the same sentence."
+  },
+  {
+   "source_key": "khoei:28950",
+   "sect": "fasid",
+   "why": "Al-Khoei: al-Najashi said it of ʿAli b. ʿAbd Allah b. ʿImran, and ascribing it to this man is wrong."
+  }
+ ]
+}

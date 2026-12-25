@@ -24,6 +24,8 @@ What it will not read as his:
 Measured 2026-12-11 on rewayaat_narrators_20261207: 358 men; 40 hits read at random, 37
 right, the three wrong ones the group-phrase rule above, which now removes them.
 """
+import json
+import os
 import re
 
 _MARKS = re.compile(r"[ً-ْٰـ]")
@@ -66,6 +68,19 @@ def _fold(text):
     return "".join(out), where
 
 
+def _readings():
+    """({(entry, sect)} struck, {(entry, sect): al-Khoei's words against the charge})."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "narrators",
+                        "madhhab_readings.json")
+    with open(path) as handle:
+        held = json.load(handle)
+    return ({(r["source_key"], r["sect"]) for r in held["struck"]},
+            {(r["source_key"], r["sect"]): r["quote_ar"] for r in held["objections"]})
+
+
+STRUCK, OBJECTIONS = _readings()
+
+
 def read(entries):
     """[{sect, label, label_ar, books: [{book, book_title, book_title_ar, quote_ar}]}]."""
     found = {}
@@ -79,6 +94,8 @@ def read(entries):
                 before = text[max(0, match.start() - 14):match.start()]
                 if _NEGATED.search(before):
                     continue
+                if (entry.get("source_key"), sect) in STRUCK:
+                    break
                 if match.group(0).startswith("من ") and not _GROUP_OK.search(
                         text[max(0, match.start() - 12):match.start()]):
                     continue
@@ -102,6 +119,17 @@ def read(entries):
                     "quote_ar": ("… " if start else "") + quote + (" …" if end < len(where) else ""),
                 }
                 break
+    # A charge al-Khoei goes on to reject stands beside his rejection, in his words: the page
+    # printed al-Kashshī's «ناووسي» for Abān b. ʿUthmān and never that al-Khoei holds it a
+    # copyist's error for «القادسية».
+    for entry in entries or []:
+        for sect, books in found.items():
+            quote = OBJECTIONS.get((entry.get("source_key"), sect))
+            if quote:
+                books[entry.get("book")] = {
+                    "book": entry.get("book"), "book_title": entry.get("book_title"),
+                    "book_title_ar": entry.get("book_title_ar"),
+                    "quote_ar": "… " + quote + " …", "rejects": True}
     return [{"sect": sect, "label": SECTS[sect][1], "label_ar": SECTS[sect][2],
              "books": list(books.values())}
             for sect, books in found.items()]
