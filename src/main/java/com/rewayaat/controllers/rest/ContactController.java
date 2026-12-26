@@ -1,6 +1,7 @@
 package com.rewayaat.controllers.rest;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.rewayaat.config.CloudflareEdge;
 import com.rewayaat.controllers.ContactPageController;
 import com.rewayaat.service.ContactFormToken;
 import com.rewayaat.service.PageLocale;
@@ -209,13 +210,17 @@ public class ContactController {
 
     /**
      * The address nginx recorded. The rightmost X-Forwarded-For entry is the one the
-     * proxy itself appended; anything to its left was supplied by the client.
+     * proxy itself appended; anything to its left was supplied by the client. When that is
+     * Cloudflare, the reader is the address Cloudflare names.
      */
     static String clientAddress(HttpServletRequest request) {
         String forwarded = request.getHeader("X-Forwarded-For");
         if (forwarded != null && !forwarded.isBlank()) {
             String[] parts = forwarded.split(",");
-            return parts[parts.length - 1].trim();
+            String recorded = parts[parts.length - 1].trim();
+            String reader = request.getHeader(CloudflareEdge.READER_HEADER);
+            return reader != null && !reader.isBlank() && CloudflareEdge.contains(recorded)
+                    ? reader.trim() : recorded;
         }
         return request.getRemoteAddr();
     }
