@@ -115,7 +115,8 @@ spec:
           # reservation for a 350-480Mi process was the largest slack on it.
           resources:
             requests:
-              cpu: "500m"
+              # Uses about 0.1 cores at the 95th percentile. The main node has none to spare.
+              cpu: "200m"
               memory: "512Mi"
             limits:
               cpu: "2"

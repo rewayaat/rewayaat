@@ -4,19 +4,15 @@ metadata:
   name: rewayaat-v2
   namespace: rewayaat-v2
 spec:
-  replicas: 2
-  # A pod is replaced in place: one old pod stops, its replacement starts on the node
-  # it left. The default (25% surge, 25% unavailable) rounds to "start a third pod
-  # first, stop nothing" at two replicas, and the spread constraint below sends that
-  # third pod to the one node not already running a replica. On 2026-10-19 that node
-  # had no room for its 1.5Gi request, the cluster was at its node limit, and the
-  # rollout sat Pending indefinitely with the old image serving. One pod serves alone
-  # for the minute a replacement takes to come up; the PDB still guards drains.
+  replicas: 1
+  # The new pod is ready before the old one stops, so a deploy takes nothing down. The main node
+  # has no room for a second pod of this size; the small one does, and the preference below
+  # brings the pod back to the main node when a later rollout finds room there.
   strategy:
     type: RollingUpdate
     rollingUpdate:
-      maxSurge: 0
-      maxUnavailable: 1
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app: rewayaat-v2
@@ -25,30 +21,15 @@ spec:
       labels:
         app: rewayaat-v2
     spec:
-      # Both replicas ran on one node until now, which made replicas: 2 and the
-      # minAvailable: 1 PDB decorative: a single node failure took the whole app out,
-      # and a node drain had nowhere to move the second pod to.
-      #
-      # DoNotSchedule rather than ScheduleAnyway, because a preference is exactly what
-      # failed here -- the scheduler discards it the moment the preferred node is the
-      # cheaper fit, which is how both pods ended up co-located. maxSkew: 1 still allows
-      # two pods per node once every node already has one, so an HPA scale to 4 across
-      # fewer nodes is not blocked; it only forbids stacking while a node sits empty.
-      #
-      # nodeTaintsPolicy: Honor is what makes this drain-safe. The default (Ignore)
-      # counts cordoned nodes as valid domains, so during a drain the evicted node still
-      # looks like somewhere a pod ought to go, and the skew maths can refuse to place
-      # the replacement anywhere -- the pod stays Pending and the drain stalls on the
-      # PDB. Honor excludes nodes whose NoSchedule taint the pod does not tolerate,
-      # which is precisely what cordon adds.
-      topologySpreadConstraints:
-        - maxSkew: 1
-          topologyKey: kubernetes.io/hostname
-          whenUnsatisfiable: DoNotSchedule
-          nodeTaintsPolicy: Honor
-          labelSelector:
-            matchLabels:
-              app: rewayaat-v2
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: doks.digitalocean.com/node-pool
+                    operator: In
+                    values: ["k8s-c1-worker-amd-a"]
       # 8s preStop plus a 25s Spring drain, with room to spare so the container is never
       # killed partway through finishing a request.
       terminationGracePeriodSeconds: 40
