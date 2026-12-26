@@ -42,6 +42,7 @@ import relation_evidence  # noqa: E402
 import relations_join  # noqa: E402
 import isnad_neighbours  # noqa: E402
 import relations_check  # noqa: E402
+import entry_grade  # noqa: E402
 import madhhab  # noqa: E402
 import distinct_names  # noqa: E402
 import heading_fixes  # noqa: E402
@@ -2364,6 +2365,14 @@ def book_grade(grade, key, text, book):
     return carried
 
 
+def own_entry_grade(key, text):
+    """entry_grade.own_grade, less the grades struck by hand or said of another man."""
+    grade = entry_grade.own_grade(key, text)
+    if grade and ((key, grade) in STRUCK_GRADES or (key, grade) in SAID_OF_ANOTHER):
+        return None
+    return grade
+
+
 def grade_words(grade, text):
     """(English, Arabic, leaning) for a grade as its passage says it: the book's formula where
     it weakens a man without the word «ضعيف», else the grade's own word."""
@@ -2384,7 +2393,7 @@ def document(person, source, headless):
                   and k not in UNNAMED]
     person["pages_of"] = {k: (source[k].get("source_pages") or []) for k in keys if k in source}
 
-    entries = []
+    entries, own_grades = [], {}
     for key in entry_keys:
         book, profile = key.split(":")[0], source[key]
         pages = profile.get("source_pages") or []
@@ -2396,6 +2405,14 @@ def document(person, source, headless):
         # «disputed» (rijāl audit 2026-12-12).
         if grade_here and grade_here not in NO_VERDICT:
             grade_here = book_grade(grade_here, key, text_of(profile), book)
+        # What the first extraction left «not assessed», or graded by a word the passage does
+        # not hold, is read from the passage itself (entry_grade.py): 700 entries that say
+        # «ثقة» in so many words stood on the page with no grade.
+        if key in entry_grade.READINGS or not grade_here or grade_here in NO_VERDICT:
+            grade_here = own_entry_grade(key, text_of(profile)) or grade_here
+        if (key, grade_here) in STRUCK_GRADES:
+            grade_here = None
+        own_grades[key] = grade_here if grade_here not in NO_VERDICT else None
         said_here = grade_words(grade_here, text_of(profile)) if grade_here else (None,) * 3
         entries.append({
             "source_key": key,
@@ -2515,6 +2532,9 @@ def document(person, source, headless):
         entry_key = entry_key_for(person, book, pages, entry_keys)
         if (entry_key, grade.get("grade")) in STRUCK_GRADES:
             continue
+        if (entry_key, book_grade(grade.get("grade"), entry_key, text_of(source[entry_key]), book)
+                if entry_key else None) in STRUCK_GRADES:
+            continue        # struck as «daif», extracted as «very_weak»
         verdicts.append({"grade": grade.get("grade"), "said": grade.get("raw"),
                          "stated": True,
                          "book": book, "book_title": BOOK_TITLE.get(book, book),
@@ -2548,6 +2568,24 @@ def document(person, source, headless):
             grade = None
         if not grade or (key, grade) in STRUCK_GRADES or any(
                 v["source_key"] == key and v["grade"] == grade for v in verdicts):
+            continue
+        verdicts.append({"grade": grade, "said": GRADE_WORDS.get(grade, (grade,))[0],
+                         "stated": True, "book": book, "book_title": BOOK_TITLE.get(book, book),
+                         "book_title_ar": BOOK_TITLE_AR.get(book),
+                         "pages": list(person["pages_of"].get(key) or []),
+                         "book_note": BOOK_NOTE.get(book), "source_key": key, "read_from": key})
+
+    # The grade on an entry's own card is a position of its book, always: eight pages printed
+    # «a liar» on the card and nothing at the head of the page. And where the entry was read
+    # by hand, that reading stands over the extraction's.
+    for key, grade in own_grades.items():
+        if not grade:
+            continue
+        book = key.split(":")[0]
+        if key in entry_grade.READINGS:
+            verdicts = [v for v in verdicts if v["source_key"] != key or v["grade"] == grade]
+        if any(v["source_key"] == key and (v["read_from"] or key) == key and v["grade"] == grade
+               for v in verdicts):
             continue
         verdicts.append({"grade": grade, "said": GRADE_WORDS.get(grade, (grade,))[0],
                          "stated": True, "book": book, "book_title": BOOK_TITLE.get(book, book),
@@ -2613,7 +2651,10 @@ def document(person, source, headless):
         # all, 18 of 22 where only another grade's word did. 1,125 of the 4,087 verdicts the
         # page presented as a book's position are of those two kinds, 816 of them Khoei's.
         passage = text_of(source[passage_key])
-        if (not shown(verdict["grade"], passage) or verdict["grade"] == "very_weak"
+        by_hand = entry_grade.READINGS.get(passage_key) == verdict["grade"]
+        read_plainly = own_grades.get(passage_key) == verdict["grade"]
+        if not by_hand and not (read_plainly and verdict["grade"] != "very_weak") and (
+                not shown(verdict["grade"], passage) or verdict["grade"] == "very_weak"
                 or (passage_key, verdict["grade"]) in SAID_OF_ANOTHER):
             # The verdict's word is not in its passage. Before setting it aside, read the
             # passage for the grade it does carry: al-Najāshī's «كان ثقة في الحديث، إلا أن
@@ -2649,7 +2690,9 @@ def document(person, source, headless):
             # In both scripts: an Arabic page was printing «نقلاً عن Ikhtiyār Maʿrifat
             # al-Rijāl», which is the leak this very feature introduced.
             quoted = sorted({code for name, code in RELAYED.items()
-                             if normalize_arabic(name) in relayed_in})
+                             if normalize_arabic(name) in relayed_in
+                             and (leaning not in ("for", "against")
+                                  or entry_grade.quotes_verdict(passage, name, RELAYED, leaning))})
             relays = [BOOK_TITLE.get(c, c) for c in quoted]
             relays_ar = [BOOK_TITLE_AR[c] for c in quoted if BOOK_TITLE_AR.get(c)]
         held["positions"].append({"grade": verdict["grade"], "said": word,

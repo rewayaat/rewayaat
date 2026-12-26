@@ -398,6 +398,10 @@
                     <p class="narrator-madhhab__quote" th:each="b : ${m.books}">
                         <span class="narrator-madhhab__book"
                               th:text="${#locale.language == 'ar' and b.book_title_ar != null ? b.book_title_ar : b.book_title}">Rijāl al-Ṭūsī</span>
+                        <!-- A book that weighs the charge and rejects it, said so: the quote alone is
+                             Arabic, and an English reader took it for one more book agreeing. -->
+                        <span class="narrator-madhhab__rejects" th:if="${b['rejects'] == true}"
+                              th:text="#{narrator.madhhab.rejects}">rejects this:</span>
                         <span dir="rtl" lang="ar" th:text="'«' + ${b.quote_ar} + '»'">«واقفي»</span>
                     </p>
                 </td>
