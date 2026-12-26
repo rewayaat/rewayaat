@@ -50,9 +50,6 @@ spec:
     # guides and the tool citations hand out now; hadith.academyofislam.com stays because
     # a connector URL is configured once and then lives in someone's client forever, so
     # removing it would silently break every connector already set up against it.
-    #
-    # v2.rewayaat.info is deliberately absent: it is a mirror that may move, and a
-    # connector URL should not be handed out on one.
     - host: rewayaat.info
       http:
         paths:
