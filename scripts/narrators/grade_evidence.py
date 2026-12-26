@@ -149,6 +149,17 @@ def _stands_in(needle, body):
     return bool(needle.search(body)) if hasattr(needle, "search") else needle in body
 
 
+#: Words spelled like a grade that are not one: al-Maʾmūn the caliph («حبسه المأمون», which had
+#: Ibn Abī ʿUmayr trustworthy for being gaoled), and «ثبت» the verb («وثبت على الحق»).
+NOT_A_GRADE = re.compile(r"(?<!\S)(?:[وفبلك]?المامون|للمامون)(?!\S)|(?<!\S)من ثبت(?!\S)|"
+                         r"(?<!\S)[وف]?ثبت (?=علي (?!بن(?!\S)))")
+
+
+def grading_body(text):
+    """The passage normalised, less the words that only look like a grade."""
+    return NOT_A_GRADE.sub(" ", normalize_arabic(text))
+
+
 def reads_as(grade, text):
     """'own', 'other' or 'none' — what verdict evidence the passage holds for this grade.
 
@@ -157,7 +168,7 @@ def reads_as(grade, text):
     """
     if not text:
         return "none"
-    body = normalize_arabic(text)
+    body = grading_body(text)
     for needle in _normed(GRADE_EVIDENCE_AR.get(grade, [])):
         if _stands_in(needle, body):
             return "own"
@@ -296,27 +307,40 @@ OWN_WORDS = {
     "يعرف تارة وينكر": "some of his narrations known, some denied",
     "لم يوثق": "not declared reliable", "في حديثه نظر": "his narration questioned",
 }
+# The same for praise. «ثقة» on a page is the book's word or it is ours: al-Najāshī's «صحيح
+# الحديث» and al-Ṭūsī's «أحد الأركان الأربعة» are read as tawthiq and printed as they stand.
+OWN_PRAISE = {
+    "صحيح الحديث": "ṣaḥīḥ al-ḥadīth — sound in hadith",
+    "صحيح الرواية": "ṣaḥīḥ al-riwāya — sound in narration",
+    "صالح الحديث": "ṣāliḥ al-ḥadīth — good in hadith",
+    "مسكون إلى روايته": "his narration is relied on with confidence",
+    "الأركان الأربعة": "one of the Four Pillars",
+    "شيخ العصابة": "the shaykh of the community in his time",
+}
+_FORMULAS = {"daif": OWN_WORDS, "thiqa": OWN_PRAISE}
 _TASHKIL = re.compile("[\u064b-\u0652\u0670\u0640]")
 _CLAUSE_END = re.compile("[،,.؛:()\[\]«»\n]")
 
 
 _LEAD = {"كان", "وكان", "حديثه", "وحديثه", "وهو", "لم", "يكن", "في", "منه", "تارة"}
+_LEAD_PRAISE = {"أحد", "ثاني"}
 _TAIL = {"الحديث", "والمذهب", "المذهب", "الامر", "الأمر", "إليه", "اليه", "به", "منه",
          "وينكر", "بين", "بذاك", "بذلك", "النقي", "الرواية"}
 
 
 def own_words(grade, text):
-    """(the book's phrase, an English gloss) where a passage weakens a man only by a formula;
-    None where it uses the grade's own word, or carries no weakening at all."""
-    if grade != "daif" or not text:
+    """(the book's phrase, an English gloss) where a passage grades a man only by a formula;
+    None where it uses the grade's own word, or carries no such grade at all."""
+    if grade not in _FORMULAS or not text:
         return None
-    body = normalize_arabic(text)
-    roots = [w for w in GRADE_EVIDENCE_AR["daif"] if w not in OWN_WORDS]
-    if any(_stands_in(n, body) for n in _normed(roots)):
+    formulas, body = _FORMULAS[grade], grading_body(text)
+    lead = _LEAD if grade == "daif" else _LEAD_PRAISE
+    roots = [w for w in GRADE_EVIDENCE_AR[grade] if w not in formulas]
+    if any(_stands_in(_needle(w), body) for w in roots):
         return None
     plain = _TASHKIL.sub("", text)
     found = []
-    for word, gloss in OWN_WORDS.items():
+    for word, gloss in formulas.items():
         at = plain.find(word)
         if at < 0 and _stands_in(_needle(word), body):
             at = len(plain)          # in the passage, but not in this spelling
@@ -336,7 +360,7 @@ def own_words(grade, text):
         upto -= 1                   # the formula starts inside a word: «ولا يوثق به»
     stop = _CLAUSE_END
     first, last = upto, upto + len(word.split())
-    while first > 0 and words[first - 1] in _LEAD and not stop.search(words[first - 1]):
+    while first > 0 and words[first - 1] in lead and not stop.search(words[first - 1]):
         first -= 1
     while (last < len(words) and stop.sub("", words[last]) in _TAIL
            and not stop.search(words[last - 1])):
@@ -367,7 +391,7 @@ def passage_grade(text, book=None):
     if AGAINST is None:
         AGAINST = [w for g in ("daif", "very_weak") for w in GRADE_EVIDENCE_AR[g]] + \
             ["كذاب", "وضاع", "يضع الحديث"]
-    body = normalize_arabic(text)[:OPENING]
+    body = grading_body(text)[:OPENING]
     for phrase in _normed(ABOUT_HIS_SOURCES):
         body = phrase.sub(" ", body) if hasattr(phrase, "sub") else body.replace(phrase, " ")
     against = any(_stands_in(n, body) for n in _normed(NEGATED_TAWTHIQ))
