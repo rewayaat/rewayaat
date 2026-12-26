@@ -44,6 +44,7 @@ import isnad_neighbours  # noqa: E402
 import relations_check  # noqa: E402
 import entry_grade  # noqa: E402
 import madhhab  # noqa: E402
+import nameless_en  # noqa: E402
 import distinct_names  # noqa: E402
 import heading_fixes  # noqa: E402
 from narrator_schema import (imam_generations, is_reasoned, normalize_arabic,  # noqa: E402
@@ -2375,7 +2376,7 @@ def own_entry_grade(key, text):
 
 def grade_words(grade, text):
     """(English, Arabic, leaning) for a grade as its passage says it: the book's formula where
-    it weakens a man without the word «ضعيف», else the grade's own word."""
+    it grades a man without the word «ضعيف» or «ثقة», else the grade's own word."""
     said, leaning = GRADE_WORDS.get(grade, (None, None))
     formula = own_words(grade, text)
     if formula:
@@ -3759,6 +3760,8 @@ def main():
     counts["names the translations print, added to the men they name"] = sum(
         add_translators_names(doc, english_forms.get(doc.get("person_id")) or {})
         for doc in documents)
+    counts["words for a man («his father», «the biographee») taken off his names"] = sum(
+        nameless_en.drop(doc) for doc in documents)
     taken, relational = names_only_his(documents)
     counts["one authority's own names taken off other men"] = taken
     counts["titles saying only whose teacher a man was, dropped"] = relational
