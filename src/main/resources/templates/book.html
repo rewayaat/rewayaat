@@ -7,9 +7,9 @@
 <main class="container py-3" th:style="${shelfBook != null} ? |--leather:${shelfBook.leather}|">
     <nav th:replace="~{fragments/site :: crumbtrail}"></nav>
 
-    <!-- Split only when there is something to put in the second column; volume, part and
+    <!--/* Split only when there is something to put in the second column; volume, part and
          chapter heroes keep the centred layout, and a book with no introduction would
-         otherwise show an empty half. -->
+         otherwise show an empty half. */-->
     <header class="hub-hero" th:classappend="${bookSummary != null} ? 'hub-hero--split' : ''">
       <div class="hub-hero__identity">
         <div class="hub-hero__eyebrow" th:text="#{book.collection}">Collection</div>
@@ -30,9 +30,9 @@
         </div>
       </div>
 
-      <!-- What the collection is, next to what it is called. A page that opens straight
+      <!--/* What the collection is, next to what it is called. A page that opens straight
            into a grid of "Volume 1..8" assumes the reader already knows the book; most
-           people arriving from a search do not. -->
+           people arriving from a search do not. */-->
       <div class="hub-hero__intro" th:if="${bookSummary != null}">
         <p class="hub-hero__intro-text" th:utext="${bookSummary}">An introduction.</p>
       </div>
@@ -40,8 +40,8 @@
 
     <div th:replace="~{fragments/site :: ornament}"></div>
 
-    <!-- Books with volumes list those; the chapters live one level down so that no
-         single page carries thousands of links. Flat books list chapters directly. -->
+    <!--/* Books with volumes list those; the chapters live one level down so that no
+         single page carries thousands of links. Flat books list chapters directly. */-->
     <section class="hub-group" id="volumes" th:if="${!#lists.isEmpty(volumes)}">
         <h2 class="hub-group__label" th:text="#{book.volumes}">Volumes</h2>
         <div th:replace="~{fragments/site :: hubfilter('volumes', ${#lists.size(volumes)})}"></div>
@@ -77,19 +77,19 @@
     <section class="hub-group" th:if="${!#lists.isEmpty(chapters)}">
         <h2 class="hub-group__label" th:text="#{book.chapters}">Chapters</h2>
         <div th:replace="~{fragments/site :: hubfilter('chapters', ${#lists.size(chapters)})}"></div>
-        <!-- Two destinations per row on purpose. The title goes to the chapter's own
+        <!--/* Two destinations per row on purpose. The title goes to the chapter's own
              page, which is the crawlable, rankable URL and where a search engine sends
              people; the icon jumps straight into reading mode for someone already here
-             and browsing to read. A single link could not serve both. -->
+             and browsing to read. A single link could not serve both. */-->
         <ul class="hub-chapters">
             <li class="hub-chapter-row" th:each="chapter, it : ${chapters}">
                 <a class="hub-chapter" th:href="${arPrefix} + ${chapter.url}">
                     <span class="hub-chapter__index"
                           th:text="${#numbers.formatInteger(it.count, 0)}">1</span>
                     <span class="hub-chapter__title" th:text="${isArabic} ? (${chapter.titleAr} ?: ${chapter.title}) : ${chapter.title}">Chapter title</span>
-                    <!-- Labelled, not a bare number: the ordinal on the left is also a
+                    <!--/* Labelled, not a bare number: the ordinal on the left is also a
                          bare number, and across two or three columns the two were
-                         indistinguishable. -->
+                         indistinguishable. */-->
                     <span class="hub-chapter__count">
                         <span th:text="${#numbers.formatInteger(chapter.count, 0)}">12</span>
                         <span class="hub-chapter__count-unit"

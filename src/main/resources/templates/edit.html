@@ -264,11 +264,11 @@
                 <span v-if="narration.number"> #{{ narration.number }}</span>
             </div>
         </div>
-        <!-- The same returnTo the editor navigates to after a save. Hardcoding "/" here
+        <!--/* The same returnTo the editor navigates to after a save. Hardcoding "/" here
              sent every reader to the home page regardless of where they opened the
              editor from, while saving took them back correctly - so Back was the one
              way out of this page that forgot where you came from. Server-side value,
-             already through safeReturnTo. -->
+             already through safeReturnTo. */-->
         <a th:href="${returnTo}" href="/" class="btn-back">
             <i class="fa fa-arrow-left"></i> Back
         </a>
@@ -286,7 +286,7 @@
         </div>
 
         <form @submit.prevent="saveHadith">
-            <!-- Metadata Section -->
+            <!--/* Metadata Section */-->
             <div class="edit-card__section">
                 <div class="section-title">
                     <i class="fa fa-book"></i> Metadata
@@ -323,7 +323,7 @@
                 </div>
             </div>
 
-            <!-- Content Section -->
+            <!--/* Content Section */-->
             <div class="edit-card__section">
                 <div class="section-title">
                     <i class="fa fa-align-left"></i> Content
@@ -342,7 +342,7 @@
                 </div>
             </div>
 
-            <!-- Tags Section -->
+            <!--/* Tags Section */-->
             <div class="edit-card__section">
                 <div class="section-title">
                     <i class="fa fa-tags"></i> Topic Tags
@@ -367,7 +367,7 @@
                 </div>
             </div>
 
-            <!-- Source Section -->
+            <!--/* Source Section */-->
             <div class="edit-card__section">
                 <div class="section-title">
                     <i class="fa fa-info-circle"></i> Source Information

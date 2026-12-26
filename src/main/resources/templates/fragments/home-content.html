@@ -1,4 +1,4 @@
-<!--
+<!--/*
   The home page body.
 
   This lived in static/welcome.html and was injected with $("#welcome").load(...),
@@ -6,7 +6,7 @@
   book list and the disclaimer were invisible to any crawler that does not execute
   scripts, and the page had no internal links at all. It is now rendered by the server
   and the script reuses the markup that is already in the document.
--->
+*/-->
 <div th:fragment="body" xmlns:th="http://www.thymeleaf.org">
 <section class="home-hero">
     <div class="home-hero__card">
@@ -18,9 +18,9 @@
                 <div class="home-hero__brand">
                     <img src="/img/mainlogo-transparent.webp" th:src="@{/img/mainlogo-transparent.webp}" class="home-hero__logo" width="780" height="780" alt="The Hadith Database logo" th:alt="#{site.name}" />
                 </div>
-                <!-- Real prose on the home page, which previously carried none a crawler
+                <!--/* Real prose on the home page, which previously carried none a crawler
                      could read. It is also the only place the phrase the site is trying
-                     to rank for appears in the visible copy. -->
+                     to rank for appears in the visible copy. */-->
                 <p class="home-hero__lede"
                    th:with="count=${#numbers.formatInteger(totalNarrations, 0, 'COMMA')},
                             collections=|<a href=&quot;${arPrefix}/books&quot; class=&quot;home-hero__lede-link&quot;>${#messages.msg('home.ledeCollections')}</a>|"
@@ -103,9 +103,9 @@
                th:utext="#{home.browseSubtitle(${all})}">Open a collection to read it by volume and chapter, or <a href="/books">see all books</a>.</p>
         </div>
     </div>
-    <!-- The bookcase is rendered by the server, so the links exist without scripts.
+    <!--/* The bookcase is rendered by the server, so the links exist without scripts.
          populateBrowseBooks only adds the toggle a phone uses to show the books past
-         the first four. -->
+         the first four. */-->
     <div id="browseBookList" class="browse-shelf">
         <th:block th:replace="~{fragments/bookshelf :: bookcase(4)}"></th:block>
     </div>
@@ -158,11 +158,11 @@
     <div id="browseMeta" class="browse-meta text-muted"></div>
 </section>
 
-<!-- The same shape as Browse by Book, for the other way into the corpus: by the men who
+<!--/* The same shape as Browse by Book, for the other way into the corpus: by the men who
      carried it. Ranked by the narrations their names actually stand in, counted from the
      chain links, so the order is a fact with a number beside it rather than a judgement of
      ours. The Imams are left out: al-Ṣādiq stands in more chains than anyone and is the
-     source they run to, not a narrator among them. -->
+     source they run to, not a narrator among them. */-->
 <section class="home-narrators" id="narrators" th:if="${!#lists.isEmpty(prominentNarrators)}">
     <div class="home-section-header">
         <div>

@@ -7,34 +7,34 @@
     <meta name="description" th:content="${seoDescription}"/>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
     <link rel="canonical" th:href="${canonicalUrl}"/>
-    <!-- The Arabic narration page is reachable but not indexed: its body is the narration,
-         already Arabic on the English page, so indexing both would be the same text twice. -->
+    <!--/* The Arabic narration page is reachable but not indexed: its body is the narration,
+         already Arabic on the English page, so indexing both would be the same text twice. */-->
     <meta th:if="${robotsDirective != null}" name="robots" th:content="${robotsDirective}"/>
 
-    <!-- Open Graph -->
+    <!--/* Open Graph */-->
     <meta property="og:type" content="article"/>
     <meta property="og:site_name" content="HDP - The Hadith Database"/>
     <meta property="og:title" th:content="${seoTitle}"/>
     <meta property="og:description" th:content="${seoDescription}"/>
     <meta property="og:url" th:content="${canonicalUrl}"/>
-    <!-- Generated per narration, so a shared link previews this hadith rather than the site logo. -->
+    <!--/* Generated per narration, so a shared link previews this hadith rather than the site logo. */-->
     <meta property="og:image" th:content="${baseUrl + '/hadith/' + hadithId + '/card.png'}"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" th:content="${seoTitle}"/>
 
-    <!-- Twitter Card -->
+    <!--/* Twitter Card */-->
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" th:content="${seoTitle}"/>
     <meta name="twitter:description" th:content="${seoDescription}"/>
     <meta name="twitter:image" th:content="${baseUrl + '/hadith/' + hadithId + '/card.png'}"/>
     <meta name="twitter:image:alt" th:content="${seoTitle}"/>
 
-    <!-- JSON-LD Structured Data -->
+    <!--/* JSON-LD Structured Data */-->
     <script type="application/ld+json" th:utext="${jsonLd}"></script>
     <script type="application/ld+json" th:utext="${breadcrumbJsonLd}" th:if="${breadcrumbJsonLd != null}"></script>
 
-    <!-- Styles -->
+    <!--/* Styles */-->
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -43,12 +43,12 @@
     <link href="/css/sweetalert.css" rel="stylesheet" th:href="@{/css/sweetalert.css}"/>
     <link href="/css/noty.css" rel="stylesheet" th:href="@{/css/noty.css}"/>
     <link href="/css/manuscript.css" rel="stylesheet" th:href="@{/css/manuscript.css}"/>
-    <!-- These two heads are hand-rolled rather than the sitehead fragment, and they
+    <!--/* These two heads are hand-rolled rather than the sitehead fragment, and they
          were loading manuscript.css alone. Both carry the site nav, whose
          marked-up placeholder is styled here, and the hadith page carries the
          rijāl panel and the narrator card as well: without this the placeholder
          laid itself out as a static flex child and printed over the search
-         button. -->
+         button. */-->
     <link href="/css/narrator-cards.css" rel="stylesheet" th:href="@{/css/narrator-cards.css}"/>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&family=Cormorant+Garamond:wght@500;600;700&family=Scheherazade+New:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
           rel="stylesheet"/>
@@ -125,9 +125,9 @@
                         </button>
                         <div class="profile-dropdown d-none" id="authProfileMenu" aria-hidden="true"></div>
                     </div>
-                    <!-- Globe rather than a word: the icon reads the same in both
+                    <!--/* Globe rather than a word: the icon reads the same in both
                          languages, and last in the row so it sits on the outer edge,
-                         which mirrors on its own. -->
+                         which mirrors on its own. */-->
                     <div th:replace="~{fragments/site :: navmenu}"></div>
                     <a th:if="${switchLocalePath != null}" class="top-action lang-toggle"
                        th:href="@{${switchLocalePath}}"
@@ -149,16 +149,16 @@
     <article class="hadith-page">
         <nav th:replace="~{fragments/site :: crumbtrail}"></nav>
 
-        <!-- The same card the chapter pages and the search results render. This page used
+        <!--/* The same card the chapter pages and the search results render. This page used
              to carry its own layout, which made the deepest and most-linked page in the
-             site the plainest one. -->
+             site the plainest one. */-->
         <th:block th:with="ownPage=true">
             <div th:replace="~{fragments/hadith-card :: card(${card}, ${hadith.number})}"></div>
         </th:block>
 
-        <!-- Related narrations. The pre-computed LLM-judged pairs were already in the
+        <!--/* Related narrations. The pre-computed LLM-judged pairs were already in the
              index and reachable only over an XHR a crawler never makes; rendered here
-             they become the internal link graph the corpus never had. -->
+             they become the internal link graph the corpus never had. */-->
         <section class="hp-related" th:if="${!#lists.isEmpty(similar)}">
             <h2 class="hp-related__title" th:text="#{hadith.similarNarrations}">Similar narrations</h2>
             <ul class="hp-related__list">
@@ -227,7 +227,7 @@
     </div>
 </footer>
 
-<!-- GA4 -->
+<!--/* GA4 */-->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3HSRTQD7GM"></script>
 <script>
     window.dataLayer = window.dataLayer || [];

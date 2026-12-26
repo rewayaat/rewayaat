@@ -1,6 +1,6 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
-<!--
+<!--/*
   The page's messages, handed to the browser.
 
   The search application renders its own interface, so those strings never reach
@@ -10,7 +10,7 @@
 
   Interactive chrome only. Anything a crawler must read is rendered by the server:
   a string that exists only here is invisible to a client that does not run scripts.
--->
+*/-->
 <th:block th:fragment="i18n">
     <script th:inline="javascript">
         window.I18N = /*[[${uiMessages}]]*/ {};

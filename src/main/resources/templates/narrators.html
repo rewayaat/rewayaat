@@ -7,21 +7,21 @@
 <main class="container py-3">
     <nav th:replace="~{fragments/site :: crumbtrail}"></nav>
 
-    <!-- The hub's own head, as /books has. The page answered «shia rijal» with an h1 reading
+    <!--/* The hub's own head, as /books has. The page answered «shia rijal» with an h1 reading
          «Most Narrated From», a title without the word «rijal» in it, and 680 words that were
          mostly a list: the one page on the site that should rank for the subject did not name
-         it. The head says what rijal is and what is here, in the words people search with. -->
+         it. The head says what rijal is and what is here, in the words people search with. */-->
     <header class="hub-hero" th:if="${#strings.isEmpty(query)}">
         <div class="hub-hero__eyebrow" th:text="#{narrators.eyebrow}">Rijāl</div>
         <h1 class="hub-hero__title" th:text="#{narrators.heading}">Shia Rijal</h1>
         <p class="hub-hero__lede" th:text="#{narrators.lead}">What rijal is, and what is here.</p>
     </header>
 
-    <!-- The page has no search field of its own any more, so it has to say where the one
+    <!--/* The page has no search field of its own any more, so it has to say where the one
          is — and say it with something a reader can press. A sentence reading "search
          above" is skimmed past; a control that puts the cursor in the real field is not.
          It is a button, not a second input: two search boxes on one page is the thing
-         this page was fixed for. -->
+         this page was fixed for. */-->
     <div class="narrator-cue" th:if="${#strings.isEmpty(query)}">
         <button type="button" class="narrator-cue__button" data-focus-site-search>
             <i class="fa fa-search" aria-hidden="true"></i>
@@ -32,9 +32,9 @@
         </p>
     </div>
 
-    <!-- Nothing typed yet. The books page lists its books rather than asking which one you
+    <!--/* Nothing typed yet. The books page lists its books rather than asking which one you
          want, and this does the same: the men these books lean on hardest, heaviest first.
-         The cards are the home page's own, so the two pages read as one site. -->
+         The cards are the home page's own, so the two pages read as one site. */-->
     <section class="home-narrators narrators-browse"
              th:if="${#strings.isEmpty(query) and !#lists.isEmpty(prominentNarrators)}">
         <div class="home-section-header">
@@ -51,11 +51,11 @@
     </div>
     </section>
 
-    <!-- The books every page is read from, each with what kind of book it is. A reader
+    <!--/* The books every page is read from, each with what kind of book it is. A reader
          weighing «al-Najāshī says thiqa» against «al-Khoei says thiqa» needs to know one
          wrote within reach of the man and the other nine centuries later, reading the first.
          Names and dates are the ones the narrator pages print (scripts/narrators/
-         index_people.py BOOKS). -->
+         index_people.py BOOKS). */-->
     <section class="narrator-stands rijal-books" th:if="${#strings.isEmpty(query)}">
         <h2 class="hub-group__label" th:text="#{rijal.books.heading}">The seven rijal books</h2>
         <table class="narrator-stands__table">
@@ -71,8 +71,8 @@
         </table>
     </section>
 
-    <!-- What a narrator's page holds, said once here rather than discovered by clicking,
-         with one page to see it on. -->
+    <!--/* What a narrator's page holds, said once here rather than discovered by clicking,
+         with one page to see it on. */-->
     <section class="narrator-stands rijal-books" th:if="${#strings.isEmpty(query)}">
         <h2 class="hub-group__label" th:text="#{rijal.page.heading}">What each narrator's page shows</h2>
         <p class="rijal-books__about" th:text="#{rijal.page.body}">What a page holds.</p>
@@ -89,16 +89,16 @@
             <span th:if="${total == 0}" th:text="#{narrators.none}">No narrator of that name</span>
         </h1>
 
-        <!-- The entry count is the honest ranking signal and it is shown, not hidden: a man
-             with eleven entries is written about, one with a single chain mention is a name. -->
+        <!--/* The entry count is the honest ranking signal and it is shown, not hidden: a man
+             with eleven entries is written about, one with a single chain mention is a name. */-->
         <div class="hub-grid narrator-results" th:if="${total > 0}">
-            <!-- A search for one name answers with the whole family: Zurara b. A'yan, his
+            <!--/* A search for one name answers with the whole family: Zurara b. A'yan, his
                  five sons, and As'ad b. Zurara who stood with the Prophet a century and a
                  half earlier. Under their names they are twenty copies of one card, so the
                  card has to say which is which. The era he transmitted in, the year he died
                  and where he lived are what tell them apart, and the books' verdict on him is
                  what a reader came to find. `found['x']` and not `found.x`: this is a map,
-                 and asking a map for a key it lacks throws rather than reading as null. -->
+                 and asking a map for a key it lacks throws rather than reading as null. */-->
             <a class="hub-card narrator-result" th:each="found : ${results}"
                th:with="life=${found['life']},
                         standing=${found['standing']},
@@ -117,14 +117,14 @@
                         + (${found.slug} != null and !${#strings.isEmpty(found.slug)} ? '/' + ${found.slug} : '')">
                 <div class="narrator-result__name" dir="rtl" lang="ar"
                      th:text="${found.display_ar}">اسم الراوي</div>
-                <!-- Not on an Arabic page; see narrator.html. -->
+                <!--/* Not on an Arabic page; see narrator.html. */-->
                 <div class="narrator-result__name-en"
                      th:if="${found.display_en != null and #locale.language != 'ar'}"
                      th:text="${found.display_en}">Transliterated</div>
-                <!-- A city or a year a record states but cannot show a passage for is
+                <!--/* A city or a year a record states but cannot show a passage for is
                      carried in its own field and printed faintly. «No book says where he
                      lived» and «a book says it and we will not vouch for it» are different
-                     answers, and the second was being shown as the first. -->
+                     answers, and the second was being shown as the first. */-->
                 <div class="narrator-result__life"
                      th:if="${!#lists.isEmpty(eras) or died != null or where != null
                              or diedSaid != null or whereSaid != null}">

@@ -1,4 +1,4 @@
-<!--
+<!--/*
   The bookcase on the home page and on /books: every book standing face-out on a wall
   ledge in its own cover, turned to show its spine, sized by its number of narrations,
   its name on the wall below. Iron brackets hold each ledge at its two ends.
@@ -8,7 +8,7 @@
   tablet and two on a phone. Styles are css/bookshelf.css, and
   js/bookshelf.js handles touch, where the first tap takes a book from the shelf and the
   second opens it. The gilding is a separate image, fetched only when a book is chosen.
--->
+*/-->
 <th:block th:fragment="bookcase(limit)" xmlns:th="http://www.thymeleaf.org">
 <div class="bookcase">
     <div class="bookcase__shelf">
@@ -18,7 +18,7 @@
            th:style="|${item.style};--c4:${it.index % 4};--c3:${it.index % 3};--c2:${it.index % 2}|">
             <div class="shelf-book__stand">
                 <div class="shelf-book__slot"><div class="shelf-book__body">
-                    <!-- The spine is cut from the book's own cover, so its leather and border match. -->
+                    <!--/* The spine is cut from the book's own cover, so its leather and border match. */-->
                     <span class="shelf-book__spine" aria-hidden="true"
                           th:style="${item.hasCover} ? |--cover:url(/img/books/shelf/${book.slug}-400.webp)| : ''"></span>
                     <th:block th:if="${item.hasCover}">
@@ -30,8 +30,8 @@
                         <span class="shelf-book__gilt" aria-hidden="true"></span>
                         <span class="shelf-book__shine" aria-hidden="true"></span>
                     </th:block>
-                    <!-- The hyphen is the non-breaking one, so "al-Ḥikam" is not split at it
-                         on a cover this narrow. -->
+                    <!--/* The hyphen is the non-breaking one, so "al-Ḥikam" is not split at it
+                         on a cover this narrow. */-->
                     <span th:unless="${item.hasCover}" class="shelf-book__front shelf-book__front--plain" aria-hidden="true">
                         <span th:text="${book.nameAr} ?: ${#strings.replace(book.name, '-', '&#8209;')}">الكافي</span>
                     </span>
@@ -60,12 +60,12 @@
 <script src="/js/bookshelf.js" th:src="@{/js/bookshelf.js}" defer></script>
 </th:block>
 
-<!--
+<!--/*
   The same book drawn small at the start of a volume or part card, its page block as
   thick as the share of the book the card holds. `number` is the volume's, set on a
   label the way a multi-volume set numbers its covers; null for a part.
   Expects ${shelfBook} (BookShelf.thumb) in the model; styles are in manuscript.css.
--->
+*/-->
 <span th:fragment="cardbook(chapters, number)" class="hub-card__book" aria-hidden="true"
       th:style="${shelfBook.style(chapters)}" xmlns:th="http://www.thymeleaf.org">
     <img th:if="${shelfBook.hasCover}" th:src="${shelfBook.src}" src="/img/books/covers/al-kafi-160.webp"

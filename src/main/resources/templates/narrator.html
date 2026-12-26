@@ -7,15 +7,15 @@
 <main class="container py-3 narrator-page">
     <nav th:replace="~{fragments/site :: crumbtrail}"></nav>
 
-    <!-- The notice, as a rijāl dictionary sets one: the man, his seal, the generation he
+    <!--/* The notice, as a rijāl dictionary sets one: the man, his seal, the generation he
          belongs to, and one sentence saying what the books between them amount to. What
          each book actually says, with its pages, is the evidence for that sentence and
          follows it under the tabs - a reader wants the claim before the apparatus.
 
          This replaced a navy banner carrying four counting tiles. Every count on them was
          already printed in the tab strip below, so what the tiles added was repetition at
-         the loudest point on the page. -->
-    <!-- The same navy head the books, volumes and chapters carry, so a narrator reads as
+         the loudest point on the page. */-->
+    <!--/* The same navy head the books, volumes and chapters carry, so a narrator reads as
          part of this site rather than as a feature bolted onto it. What is inside it is
          what the rijal books claim about the man: his name, the generations they place
          him in, where he was from, when he died, and the sentence those books amount to.
@@ -23,41 +23,41 @@
          Figures counted out of this corpus are deliberately NOT in here. They are in the
          band below, under a label that says where they come from, because "548 narrations"
          set beside a man's name reads as a fact about the man when it is a fact about
-         this collection. -->
+         this collection. */-->
     <header class="hub-hero hub-hero--rijal">
-        <!-- Seal and name on one line. Stacked, the seal sat alone at the top of a tall
-             column with the width of the panel empty beside it. -->
+        <!--/* Seal and name on one line. Stacked, the seal sat alone at the top of a tall
+             column with the width of the panel empty beside it. */-->
         <div class="rijal__head">
             <div class="rijal__names">
-            <!-- «NARRATOR» over the Prophet's name was the plainest version of this page's
+            <!--/* «NARRATOR» over the Prophet's name was the plainest version of this page's
                  one mistake: the index files all fourteen as «imam» and none of them is a
                  narrator in the sense this word carries. Each of the three says what he or
-                 she is; everyone else is a narrator. -->
+                 she is; everyone else is a narrator. */-->
             <div class="hub-hero__eyebrow"
                  th:with="house=${@honorifics.houseOf(narrator['person_id'])}"
                  th:text="${house != null ? #messages.msg('narrator.house.eyebrow.' + house)
                                           : (narrator['kind'] == 'scholar'
                                              ? #messages.msg('narrator.scholar.eyebrow')
                                              : #messages.msg('narrator.eyebrow'))}">Narrator</div>
-            <!-- Both names are the heading. The Arabic alone was the h1, so on the English
+            <!--/* Both names are the heading. The Arabic alone was the h1, so on the English
                  page the one name an English reader searches by sat in a <p> under it. One
-                 h1 holding both lines, each keeping the class it was drawn with. -->
+                 h1 holding both lines, each keeping the class it was drawn with. */-->
             <h1 class="rijal__h1">
             <span class="hub-hero__title" dir="rtl" lang="ar" th:text="${@honorifics.titled(displayAr, narrator['person_id'], true)}">اسم الراوي</span>
-            <!-- Not on an Arabic page: «زرارة بن أعين» followed by «Zurarah ibn A'yan» is
-                 a transliteration serving a reader who does not need one. -->
+            <!--/* Not on an Arabic page: «زرارة بن أعين» followed by «Zurarah ibn A'yan» is
+                 a transliteration serving a reader who does not need one. */-->
             <span class="hub-hero__also"
                th:if="${!#strings.isEmpty(displayEn) and #locale.language != 'ar'}"
                th:text="${@honorifics.titled(displayEn, narrator['person_id'], false)}">Transliterated name</span>
             </h1>
-            <!-- The lineage the anchor entry opens on is not repeated here. It is the first
+            <!--/* The lineage the anchor entry opens on is not repeated here. It is the first
                  line of a book's notice on him, so it is read where that notice is quoted, in
-                 Tarājim; printing it under the heading said the same thing twice. -->
+                 Tarājim; printing it under the heading said the same thing twice. */-->
             </div>
-            <!-- The seal says two things a reader cannot guess: the tile's colour is the
+            <!--/* The seal says two things a reader cannot guess: the tile's colour is the
                  earliest Imam he transmitted from, and the ring's length is how much of
                  this corpus runs through him. Neither is written anywhere else on the
-                 page, so the mark carries its own key. -->
+                 page, so the mark carries its own key. */-->
             <span class="hub-hero__seal">
                 <span th:utext="${@seals.of(narratorId, displayAr, narrator['imam_ordinals'], chainsThrough, 84)}"></span>
                 <button type="button" class="hub-hero__seal-key"
@@ -70,25 +70,25 @@
             </span>
         </div>
 
-        <!-- What the books amount to, ruled off from the name above it. -->
+        <!--/* What the books amount to, ruled off from the name above it. */-->
         <div class="rijal__says">
             <p class="hub-hero__intro-text" th:if="${!#strings.isEmpty(narrator.blurb)}"
                th:text="${@honorifics.salute(narrator.blurb, isArabic)}">A sentence about him.</p>
 
-            <!-- Only where no book grades him at all. The absence is the finding: 14,330 of
+            <!--/* Only where no book grades him at all. The absence is the finding: 14,330 of
                  15,518 men are never graded by any of the seven, and for them this line and
                  the facts beside it are the whole of what is known. Not on an Imam's page:
-                 the note below says the same thing there, and says it at length. -->
-            <!-- A grade a book is reported to give but whose words we cannot show gets no line
+                 the note below says the same thing there, and says it at length. */-->
+            <!--/* A grade a book is reported to give but whose words we cannot show gets no line
                  here, and no section anywhere: a pointer to it read as a riddle (decided
-                 2026-12-13). -->
+                 2026-12-13). */-->
             <p class="hub-hero__standing"
                th:if="${#lists.isEmpty(narrator['said_by']) and narrator['kind'] != 'imam'
                        and narrator['standing_detail'] != 'graded_unquoted'}"
                th:text="${narrator['standing_detail'] != null
                          ? #messages.msg('narrator.standing.unstated.' + narrator['standing_detail'])
                          : #messages.msg('narrator.standing.' + narrator.standing)}">No book grades him</p>
-            <!-- A page whose one entry does nothing but send the reader on. al-Khoei heads a
+            <!--/* A page whose one entry does nothing but send the reader on. al-Khoei heads a
                  man under every form his name takes in the chains, and under the variant he
                  writes «=» and the heading he treats as the man's own. Where that pointer
                  could not be joined with certainty — the target names more than one entry —
@@ -96,7 +96,7 @@
                  and no student, which reads as a man the books say nothing about. What the
                  book says is that he is somebody else. No identity is claimed by this line:
                  joining the two is the pipeline's to do and it declined. This only reports
-                 what the book says, and sends the reader there. -->
+                 what the book says, and sends the reader there. */-->
             <th:block th:with="other=${narrator['another_name_for']}">
                 <p class="hub-hero__rests" th:if="${other != null}">
                     <span th:text="#{narrator.anotherNameFor(${isArabic
@@ -112,11 +112,11 @@
                         himself</a>
                 </p>
             </th:block>
-            <!-- A page the books may make one man with another, without settling it: al-Khoei
+            <!--/* A page the books may make one man with another, without settling it: al-Khoei
                  writes «الظاهر اتحاده», or the two share a name and nothing tells them apart.
                  They were not merged, because that would choose for the reader. The line names
                  the other page, quotes the book where the book discusses it, and claims
-                 nothing more. -->
+                 nothing more. */-->
             <p class="hub-hero__rests" th:each="maybe : ${narrator['possibly_same_as']}">
                 <span th:text="#{narrator.possiblySame}">Possibly the same man as</span>
                 <a th:href="(${arPrefix} ?: '') + '/narrator/' + ${maybe['person_id']}
@@ -132,10 +132,10 @@
                     <span lang="ar" dir="rtl" th:text="'«' + ${maybe['quote_ar']} + '»'">«…»</span>
                 </th:block>
             </p>
-            <!-- On whose word. The seven books are not seven equal voices: al-Najāshī and
+            <!--/* On whose word. The seven books are not seven equal voices: al-Najāshī and
                  al-Ṭūsī wrote within reach of these men, al-Ardabīlī and al-Khoei are reading
                  the same early books a reader of this page can read, and the ascription of
-                 the Ḍuʿafāʾ to Ibn al-Ghaḍāʾirī is disputed. -->
+                 the Ḍuʿafāʾ to Ibn al-Ghaḍāʾirī is disputed. */-->
             <p class="hub-hero__rests"
                th:if="${narrator['standing_rests_on'] != null
                        and narrator['standing_rests_on'] != ''
@@ -143,12 +143,12 @@
                th:text="#{'narrator.standing.restsOn.' + ${narrator['standing_rests_on']}}">
                 on later scholars only
             </p>
-            <!-- The Imams hold no entry in any rijal book, because no rijali assesses the man
+            <!--/* The Imams hold no entry in any rijal book, because no rijali assesses the man
                  he is assessing narrators for. Their pages say so rather than reading as a man
-                 nobody troubled to grade. -->
-            <!-- th:with on a block around it, never beside the th:if: Thymeleaf runs th:if
+                 nobody troubled to grade. */-->
+            <!--/* th:with on a block around it, never beside the th:if: Thymeleaf runs th:if
                  first and the variable would still be null, which is how the «rests on»
-                 note below went a release without ever rendering. -->
+                 note below went a release without ever rendering. */-->
             <th:block th:with="house=${@honorifics.houseOf(narrator['person_id'])}">
                 <p class="hub-hero__imam-note" th:if="${house != null}"
                    th:text="${#messages.msg('narrator.house.note.' + house)}">The rijal books
@@ -156,15 +156,15 @@
             </th:block>
         </div>
 
-        <!-- The generations and the facts share the foot of the panel, which is where the
-             width that was going spare now goes. -->
+        <!--/* The generations and the facts share the foot of the panel, which is where the
+             width that was going spare now goes. */-->
         <div class="rijal__foot">
             <div class="rijal__gens">
             <p class="rijal__gens-label" th:if="${!#lists.isEmpty(narrator['imam_ordinals'])}"
                th:text="#{narrator.gens.label}">When he lived</p>
-            <!-- The thirteen marks, his own inked. A man the books place under no Imam
+            <!--/* The thirteen marks, his own inked. A man the books place under no Imam
                  gets no strip at all: thirteen blanks would say «we looked and found
-                 none», which the record does not claim. -->
+                 none», which the record does not claim. */-->
             <th:block th:utext="${@seals.generations(narrator['imam_ordinals'],
                                    #lists.isEmpty(narrator.life.imams) ? ''
                                    : #messages.msg('narrator.gens.aria',
@@ -172,8 +172,8 @@
                                          and !#lists.isEmpty(narrator.life['imams_ar'])
                                          ? narrator.life['imams_ar'] : narrator.life.imams,
                                          ' · ', isArabic)))}"></th:block>
-            <!-- What the preview behind each mark draws from (js/narrator-gens.js): the
-                 thirteen spans in years, which of them are his, and his death. -->
+            <!--/* What the preview behind each mark draws from (js/narrator-gens.js): the
+                 thirteen spans in years, which of them are his, and his death. */-->
             <script th:if="${!#lists.isEmpty(narrator['imam_ordinals'])}" th:inline="javascript">
                 window.RIJAL_GENS = {
                     eras: /*[[${@eras.forPage(isArabic)}]]*/ [],
@@ -195,9 +195,9 @@
             </p>
             </div>
 
-            <!-- Each of these says what it is. Unlabelled they were three pills reading
+            <!--/* Each of these says what it is. Unlabelled they were three pills reading
                  «al-Jawād, al-Hādī, al-ʿAskarī», «Rayy» and «10 entries in 7 books», and
-                 nothing on the page said which was a lifetime and which a birthplace. -->
+                 nothing on the page said which was a lifetime and which a birthplace. */-->
             <div class="hub-hero__stats">
                 <span class="hub-stat" th:if="${narrator.life.city != null or (isArabic and narrator.life.city_ar != null)}">
                     <span class="hub-stat__label" th:text="#{narrator.from}">From</span>
@@ -210,16 +210,16 @@
                     <span class="hub-stat__value"
                           th:text="#{narrator.yearAh(${@localeDigits.of(narrator.life.died)})}">150 AH</span>
                 </span>
-                <!-- A book that files him among «من لم يرو عن واحد من الأئمة» has answered
+                <!--/* A book that files him among «من لم يرو عن واحد من الأئمة» has answered
                      the question of when he lived, and the answer is that he kept company
                      with no Imam. Printed because the alternative - an empty line where the
-                     Imams would be - reads as though nobody had looked. -->
+                     Imams would be - reads as though nobody had looked. */-->
                 <span class="hub-stat" th:if="${narrator.life['no_imam']}">
                     <span class="hub-stat__label" th:text="#{narrator.underImams}">Imams</span>
                     <span class="hub-stat__value" th:text="#{narrator.noImam}">Narrated from no Imam</span>
                 </span>
-                <!-- «4 books, 5 entries» is one message rather than two counts with words
-                     spliced between them: Arabic does not take that word order. -->
+                <!--/* «4 books, 5 entries» is one message rather than two counts with words
+                     spliced between them: Arabic does not take that word order. */-->
                 <a class="hub-stat" th:href="${booksUrl}" th:unless="${narrator['kind'] == 'imam'}">
                     <span class="hub-stat__label" th:text="#{narrator.writtenAboutIn}">Written about in</span>
                     <span class="hub-stat__value"
@@ -231,13 +231,13 @@
 
     </header>
 
-    <!-- Everything in this band is counted out of the corpus this site holds, and the band
+    <!--/* Everything in this band is counted out of the corpus this site holds, and the band
          says so before it says anything else. The distinction it draws is the one a reader
          will otherwise get wrong: the head above reports what the rijal books claim about a
          man, which is a claim about him; these are counts of narrations and chains indexed
          here, which are facts about this collection and would change if the collection did.
          A man who transmitted a thousand narrations of which this site holds twelve has a
-         twelve here, and the label is what keeps that from reading as a verdict on him. -->
+         twelve here, and the label is what keeps that from reading as a verdict on him. */-->
     <section class="corpus-band" th:if="${narrationTotal > 0 or narrator['kind'] != 'imam'}"
              aria-labelledby="corpus-band-label">
         <p class="corpus-band__label" id="corpus-band-label"
@@ -245,8 +245,8 @@
         <div class="corpus-band__row">
             <span class="corpus-band__figure"
                   th:with="linked=${narrationsSearchUrl != null and narrator['kind'] != 'imam' and narrationTotal > 0}">
-                <!-- The count leads to the search filtered to him (issue #170). nofollow: the
-                     filter is a tool, and this page is the indexable one for «his narrations». -->
+                <!--/* The count leads to the search filtered to him (issue #170). nofollow: the
+                     filter is a tool, and this page is the indexable one for «his narrations». */-->
                 <a class="corpus-band__narrations" th:if="${linked}" rel="nofollow"
                    th:href="${narrationsSearchUrl}">
                     <span class="corpus-band__count"
@@ -273,9 +273,9 @@
                th:text="${@counts.of(chainMen, 'narrator.reach.chainMen')}">
                 261 men stand with him in the chains →</a>
         </div>
-        <!-- A man no chain here is linked to: the narrations that print his name belong, by
+        <!--/* A man no chain here is linked to: the narrations that print his name belong, by
              the resolver's own reading, to the men below. Pointing there is the mushtarak
-             note of the rijāl books; counting them here was lending him their record. -->
+             note of the rijāl books; counting them here was lending him their record. */-->
         <p class="corpus-band__elsewhere" th:if="${!#lists.isEmpty(nameLinkedTo)}">
             <span th:text="#{narrator.corpus.linkedTo}">The narrations under this name here are linked to</span>
             <th:block th:each="man, it : ${nameLinkedTo}">
@@ -290,14 +290,14 @@
 
     <div th:replace="~{fragments/site :: ornament}"></div>
 
-    <!-- Tabs in the URL rather than in script: what the books say of him is one reading, the
+    <!--/* Tabs in the URL rather than in script: what the books say of him is one reading, the
          company he keeps another, the narrations he stands in a third.
 
          There is no Tarājim tab. The notices were one, at «?tab=books», and robots.txt shuts
          every narrator URL with a query (the 2026-11-12 outage), so the books' own words -
          19,000 of them on Zurāra's page against 421 on the overview - were the one thing on
          the page no search engine could read. They are on the man's own page now, below the
-         verdicts they are the evidence for, and the old address goes there with a 301. -->
+         verdicts they are the evidence for, and the old address goes there with a 301. */-->
     <nav class="narrator-tabs" th:attr="aria-label=#{narrator.tabs.label}">
         <a class="narrator-tab" th:href="${overviewUrl}"
            th:classappend="${view == 'overview'} ? 'is-active' : ''"
@@ -305,9 +305,9 @@
         <a class="narrator-tab" th:href="${chainsUrl}" th:if="${chainsTabShown}"
            th:classappend="${view == 'chains'} ? 'is-active' : ''">
             <span th:text="${chainsTabLabel}">Teachers &amp; students</span>
-            <!-- Every man the tab lists, not only the ones a book calls teacher or pupil.
+            <!--/* Every man the tab lists, not only the ones a book calls teacher or pupil.
                  Only 1,383 of the 15,518 have one of those at all, so counting them alone
-                 printed «0» over a tab holding hundreds of men from the chain indexes. -->
+                 printed «0» over a tab holding hundreds of men from the chain indexes. */-->
             <span class="narrator-tab__count"
                   th:if="${chainsTabCount > 0}"
                   th:text="${@localeDigits.grouped(chainsTabCount)}">63</span>
@@ -320,16 +320,16 @@
         </a>
     </nav>
 
-    <!-- Everything below is what a tab switches: narrator-tabs.js replaces this region in
+    <!--/* Everything below is what a tab switches: narrator-tabs.js replaces this region in
          place, so the navy head and the corpus band above it are not repainted. The
          tabs stay ordinary links to ordinary URLs, which is what a crawler, a shared link
-         and a reader without script all need. -->
+         and a reader without script all need. */-->
     <div id="narrator-view" class="narrator-view">
 
-    <!-- One row per book, not one per entry. A book read into several profiles used to repeat
+    <!--/* One row per book, not one per entry. A book read into several profiles used to repeat
          its verdict three times over; here each book states its position once, and a book that
          takes two — Mamaqani quotes al-Najashi's «weak» before concluding «thiqa» himself — is
-         marked as divided rather than shown twice as if it were two books. -->
+         marked as divided rather than shown twice as if it were two books. */-->
     <div th:if="${view == 'overview'}">
     <section class="narrator-stands" th:if="${!#lists.isEmpty(narrator.where_books_stand)}">
         <h2 class="hub-group__label" th:text="#{narrator.stands.heading}">Where each book stands</h2>
@@ -338,10 +338,10 @@
             <tr th:each="stand : ${narrator.where_books_stand}">
                 <th scope="row" th:text="${stand.book_title}">Rijāl al-Najāshī</th>
                 <td>
-                    <!-- The chip is the grade word and its page, kept on one line; the quoted
+                    <!--/* The chip is the grade word and its page, kept on one line; the quoted
                          scholar goes beneath it, outside the chip. On a phone the relay note
                          inside the chip stacked a word to a line on the Arabic page
-                         («نقلاً عن …»), and the chip became a block six lines tall. -->
+                         («نقلاً عن …»), and the chip became a block six lines tall. */-->
                     <span class="narrator-stands__entry" th:each="pos : ${stand.positions}">
                     <span class="narrator-stands__position"
                           th:classappend="'narrator-stands__position--' + ${pos.leaning}">
@@ -353,11 +353,11 @@
                         <span class="narrator-stands__page" th:if="${!#lists.isEmpty(pos.pages)}"
                               th:text="#{narrator.stands.page(${@localeDigits.of(pos.pages[0])})}">p. 183</span>
                     </span>
-                    <!-- Whom a compiler is quoting. Al-Khoei's Muʿjam gathers the early
+                    <!--/* Whom a compiler is quoting. Al-Khoei's Muʿjam gathers the early
                          rijālīs and then adjudicates, and 442 of his 615 positions here
                          are a quotation. A scholar cites «al-Najāshī waththaqahu» and
                          «al-Khoei waththaqahu» differently, so the table has to say
-                         which of the two it is holding. -->
+                         which of the two it is holding. */-->
                     <span class="narrator-stands__relays"
                           th:if="${!#lists.isEmpty(pos.relays)}"
                           th:text="#{narrator.stands.relaying(${#strings.listJoin(
@@ -379,11 +379,11 @@
         </p>
     </section>
 
-    <!-- His madhhab, as his own entries give it, with the words that say it. A rijālī weighs
+    <!--/* His madhhab, as his own entries give it, with the words that say it. A rijālī weighs
          a Wāqifī's or a Faṭḥī's narration differently from an Imāmī's even where both are
          thiqa — «فطحي المذهب، إلا أنه ثقة» — so a page that gives the grade and not the
          madhhab gives half the verdict. The quote is shown because the books sometimes weigh
-         the charge and set it aside, and the reader should see that, not a bare label. -->
+         the charge and set it aside, and the reader should see that, not a bare label. */-->
     <section class="narrator-stands narrator-madhhab"
              th:if="${narrator['madhhab'] != null and !#lists.isEmpty(narrator['madhhab'])}">
         <h2 class="hub-group__label" th:text="#{narrator.madhhab.heading}">Madhhab, as the books give it</h2>
@@ -398,8 +398,8 @@
                     <p class="narrator-madhhab__quote" th:each="b : ${m.books}">
                         <span class="narrator-madhhab__book"
                               th:text="${#locale.language == 'ar' and b.book_title_ar != null ? b.book_title_ar : b.book_title}">Rijāl al-Ṭūsī</span>
-                        <!-- A book that weighs the charge and rejects it, said so: the quote alone is
-                             Arabic, and an English reader took it for one more book agreeing. -->
+                        <!--/* A book that weighs the charge and rejects it, said so: the quote alone is
+                             Arabic, and an English reader took it for one more book agreeing. */-->
                         <span class="narrator-madhhab__rejects" th:if="${b['rejects'] == true}"
                               th:text="#{narrator.madhhab.rejects}">rejects this:</span>
                         <span dir="rtl" lang="ar" th:text="'«' + ${b.quote_ar} + '»'">«واقفي»</span>
@@ -410,10 +410,10 @@
         </table>
     </section>
 
-    <!-- Where he came from and when he lived, each statement under the book that makes it.
-         Two books often disagree here too, and both are shown. -->
-    <!-- An Arabic page shows only the facts it can say in Arabic, so a label with nothing under
-         it is not shown either («الطبقة» alone, 2026-12-14). -->
+    <!--/* Where he came from and when he lived, each statement under the book that makes it.
+         Two books often disagree here too, and both are shown. */-->
+    <!--/* An Arabic page shows only the facts it can say in Arabic, so a label with nothing under
+         it is not shown either («الطبقة» alone, 2026-12-14). */-->
     <th:block th:with="generationsShown=${isArabic ? narrator.generations?.?[#this['value_ar'] != null]
                                                   : narrator.generations},
                        placesShown=${isArabic ? narrator.cities_or_tribes?.?[#this['value_ar'] != null]
@@ -474,14 +474,14 @@
     </div>
 
 
-    <!-- The notices, on the man's own page and under the verdicts above, which they are the
+    <!--/* The notices, on the man's own page and under the verdicts above, which they are the
          evidence for. This was the Tarājim tab; see the tab strip for why it is not one now.
          The long al-Kashshī and al-Khoei entries stay folded below, so the page does not turn
-         into the scroll the tabs were made to cure. -->
+         into the scroll the tabs were made to cure. */-->
     <div th:if="${view == 'overview'}">
-    <!-- One block per entry, in the order the tradition reads the books. Each carries the
+    <!--/* One block per entry, in the order the tradition reads the books. Each carries the
          book's own words: a verdict is never paraphrased here, and never shown without the
-         page it stands on. -->
+         page it stands on. */-->
     <h2 class="hub-group__label" id="tarajim" th:text="#{narrator.entries.heading}">In the Rijal books</h2>
 
     <section class="narrator-entries">
@@ -492,9 +492,9 @@
                       th:text="${entry.book_author}">Author</span>
                 <span class="narrator-entry__page" th:if="${entry.page_first != null}"
                       th:text="#{narrator.stands.page(${@localeDigits.of(entry.page_first)})}">p. 183</span>
-                <!-- The tint comes from the entry's own «grade_leaning». It used to be read out
+                <!--/* The tint comes from the entry's own «grade_leaning». It used to be read out
                      of the page's «said_by» rows, which have no row for 492 graded entries;
-                     Sahl b. Ziyād's «كذاب» is one of them and rendered grey. The class names are joined from halves because two double underscores in one expression read as a Thymeleaf preprocessor pair. -->
+                     Sahl b. Ziyād's «كذاب» is one of them and rendered grey. The class names are joined from halves because two double underscores in one expression read as a Thymeleaf preprocessor pair. */-->
                 <span class="narrator-entry__grade" th:if="${entry.grade_said != null}"
                       th:classappend="${'narrator-verdict_' + '_grade--' + entry.grade
                                       + (entry.grade_leaning != null ? ' narrator-entry_' + '_grade--' + entry.grade_leaning : '')}"
@@ -502,11 +502,11 @@
             </header>
 
 
-            <!-- The citation apparatus. A page number alone cannot be cited in print: the
+            <!--/* The citation apparatus. A page number alone cannot be cited in print: the
                  entry number and, for al-Khoei, the volume are what a footnote needs, and the
                  edition is stated once per book, on its first entry, because the same line
                  under each of Ṭūsī's three would be noise. Where the record holds no edition
-                 (Jāmiʿ, Māmaqānī, Ḍuʿafāʾ) nothing is printed rather than a guess. -->
+                 (Jāmiʿ, Māmaqānī, Ḍuʿafāʾ) nothing is printed rather than a guess. */-->
             <p class="narrator-entry__cite"
                th:if="${entry.entry_number != null or entry.volume != null}">
                 <span th:if="${entry.volume != null}"
@@ -519,10 +519,10 @@
                         and (isArabic ? entry.edition_ar != null : entry.edition_en != null)}"
                th:text="#{narrator.entries.edition(${isArabic ? entry.edition_ar : entry.edition_en})}">Edition</p>
 
-            <!-- Entries of one book can share a page under different headings. Two
+            <!--/* Entries of one book can share a page under different headings. Two
                  discussions of «محمد بن يحيى» in Khoei's volume 19 are not two books agreeing,
                  so each says which of the book's entries it is, under what heading, and what
-                 else the book heads him with. -->
+                 else the book heads him with. */-->
             <div class="narrator-entry__series"
                  th:if="${entry.book_entry_total != null and entry.book_entry_total > 1}">
                 <p class="narrator-entry__series-line">
@@ -547,21 +547,21 @@
                 </th:block>
             </div>
 
-            <!-- A book heads the same man differently — «سهل بن زياد» in one, «سهل بن زياد
+            <!--/* A book heads the same man differently — «سهل بن زياد» in one, «سهل بن زياد
                  الآدمي الرازي» in another — and the heading is part of what that book says.
                  Most entries open with that name, though, so it is printed only where the
-                 book's own words below do not already carry it. -->
+                 book's own words below do not already carry it. */-->
             <p class="narrator-entry__heading" dir="rtl" lang="ar"
                th:if="${entry.heading_ar != null and (entry.text_ar == null
                        or !#strings.startsWith(entry.text_ar, entry.heading_ar))}"
                th:text="${entry.heading_ar}">الاسم كما يذكره الكتاب</p>
 
-            <!-- The note is the page's, not the book's, so it is in the page's language. -->
+            <!--/* The note is the page's, not the book's, so it is in the page's language. */-->
             <p class="narrator-entry__note" th:if="${entry.book_note != null}"
                th:with="noteKey='narrator.bookNote.' + ${#strings.substringBefore(entry.source_key, ':')}"
                th:text="${#messages.msgOrNull(noteKey) ?: entry.book_note}">A note about this book.</p>
 
-            <!-- Al-Kashshī's Ikhtiyār is not a biographical notice; it is every report he
+            <!--/* Al-Kashshī's Ikhtiyār is not a biographical notice; it is every report he
                  could find about the man. Zurāra's runs to 38 printed pages, and al-Khoei's
                  to 44, so this page was emptying 91,000 characters onto the screen of the
                  man a reader is likeliest to look up. 234 entries are over 5,000 characters
@@ -570,7 +570,7 @@
                  Folded, not cut: a disclosure keeps every word in the markup, so a reader
                  without scripts and a crawler both still have the whole entry. The summary
                  says what is inside — how many pages the book spends on him — because that
-                 is itself a fact a scholar wants. -->
+                 is itself a fact a scholar wants. */-->
             <blockquote class="narrator-entry__text" dir="rtl" lang="ar"
                         th:if="${entry.text_ar != null
                                  and #strings.length(entry.text_ar) &lt;= 4000}"
@@ -587,11 +587,11 @@
                             th:text="${entry.text_ar}">نص الترجمة.</blockquote>
             </details>
 
-            <!-- An Arabic page gives the book's own words and stops. The English rendering
+            <!--/* An Arabic page gives the book's own words and stops. The English rendering
                  of al-Najāshī is for a reader who cannot read him, and on «/ar» it was
-                 putting whole English paragraphs under the Arabic. -->
-            <!-- A summary, and said to be one: the extraction wrote it, often shorter than the
-                 passage, and under the Arabic an unlabelled line read as its translation. -->
+                 putting whole English paragraphs under the Arabic. */-->
+            <!--/* A summary, and said to be one: the extraction wrote it, often shorter than the
+                 passage, and under the Arabic an unlabelled line read as its translation. */-->
             <p class="narrator-entry__text-en"
                th:if="${entry.text_en != null and #locale.language != 'ar'}"><span
                     class="narrator-entry__label" th:text="#{narrator.entries.englishSummary}">In
@@ -607,26 +607,26 @@
         </article>
     </section>
 
-    <!-- Below the notices, not above them. Every name a book heads him under is
+    <!--/* Below the notices, not above them. Every name a book heads him under is
          eighty chips for a man like al-Barqi, and placed first they pushed the
          entries off the screen. The overview used to carry six of them with an «all N
          names» link to here; with the notices on the same page that was the same list
-         twice, so the six are gone and «?tab=names» still lands here. -->
-    <!-- The names he is headed under, first on the overview because «is this the right man?»
+         twice, so the six are gone and «?tab=names» still lands here. */-->
+    <!--/* The names he is headed under, first on the overview because «is this the right man?»
          is the first question a reader brings to a rijāl page, and the names are how he
          answers it: a reader who came looking for one of them can see that this is the same
          man. It was a tab of its own, and a tab holding one row of chips is a page that looks
          broken. One chip each: run together with separators they read as one long unbroken
-         name. -->
+         name. */-->
     <section class="narrator-names" id="also-named"
              th:if="${!#lists.isEmpty(narrator.names_ar) or !#lists.isEmpty(narrator['names_group_ar'])
                      or (!isArabic and !#lists.isEmpty(narrator['names_group_en']))}">
         <h2 class="hub-group__label" th:text="#{narrator.names.heading}">Also named</h2>
-        <!-- Each distinct name he went by, once: the index groups the forms a book printed
+        <!--/* Each distinct name he went by, once: the index groups the forms a book printed
              («محمد بن أبي عمير», «…الأزدي», «…زياد بن عيسى») into one name and gives it one
              English rendering from the transliteration table. On an English page the English
              leads and the Arabic sits under it; where no reliable English could be made, the
-             Arabic alone. -->
+             Arabic alone. */-->
         <th:block th:if="${distinctNames != null}">
             <ul class="narrator-names__chips">
                 <li class="narrator-names__chip" th:each="n : ${distinctNames}"
@@ -653,8 +653,8 @@
             <li class="narrator-names__chip" th:each="name : ${alsoNamesAr}"
                 dir="rtl" lang="ar" th:text="${name}">اسم</li>
         </ul>
-        <!-- Names the books themselves set apart, read twice: a reading the book corrects
-             («وهو الصحيح…»), and a name it only conjectures is his («الظاهر أنه…»). -->
+        <!--/* Names the books themselves set apart, read twice: a reading the book corrects
+             («وهو الصحيح…»), and a name it only conjectures is his («الظاهر أنه…»). */-->
         <div class="narrator-names__group" th:if="${!#lists.isEmpty(alsoNamesVariantAr)}">
             <span class="narrator-names__group-label" th:text="#{narrator.names.variant}">Readings the books themselves correct</span>
             <ul class="narrator-names__chips narrator-names__chips--group">
@@ -667,10 +667,10 @@
                 <li class="narrator-names__chip" th:each="name : ${alsoNamesConjectureAr}" dir="rtl" lang="ar" th:text="${name}">اسم</li>
             </ul>
         </div>
-        <!-- Not on an Arabic page: a Latin spelling of «زرارة» is for a reader who cannot
-             read «زرارة», and the chips above already give every Arabic form. -->
-        <!-- Labelled, because unlabelled they read as 44 more names the books head him
-             under. They are the same names in our alphabet. -->
+        <!--/* Not on an Arabic page: a Latin spelling of «زرارة» is for a reader who cannot
+             read «زرارة», and the chips above already give every Arabic form. */-->
+        <!--/* Labelled, because unlabelled they read as 44 more names the books head him
+             under. They are the same names in our alphabet. */-->
         <div class="narrator-names__group" th:if="${!#lists.isEmpty(alsoNamesEn) and !isArabic}">
         <span class="narrator-names__group-label" th:text="#{narrator.names.latin}">
             The same names, transliterated</span>
@@ -680,10 +680,10 @@
         </ul>
         </div>
         </th:block>
-        <!-- «آل أعين» is a house and «المحدّث» an epithet; neither is a name he answered to,
+        <!--/* «آل أعين» is a house and «المحدّث» an epithet; neither is a name he answered to,
              and run in with the chips above they read as two more spellings of Zurāra. Each
              kind is a labelled row of its own, Arabic first and, on an English page only,
-             its Latin rendering after it. -->
+             its Latin rendering after it. */-->
         <th:block th:each="kind : ${ {'family', 'title'} }">
           <th:block th:with="ar = ${narrator['names_group_ar'].?[kind == #vars.kind]},
                              en = ${isArabic ? {} : narrator['names_group_en'].?[kind == #vars.kind]}">
@@ -705,9 +705,9 @@
     </div>
 
     <div th:if="${view == 'overview'}">
-    <!-- The colophon a notice ends on: how much was read to make this page, and whose
+    <!--/* The colophon a notice ends on: how much was read to make this page, and whose
          pagination the page numbers above are. A reader citing «p. 220» is citing an
-         edition, and the page has to say which one that is. -->
+         edition, and the page has to say which one that is. */-->
     <div class="folio-colophon" th:unless="${narrator['kind'] == 'imam'}">
         <span class="folio-colophon__orn" aria-hidden="true">۞</span>
         <p th:text="#{narrator.colophon(${@counts.of(narrator.entry_count, 'narrators.entries')},
@@ -717,23 +717,23 @@
 
     </div>
 
-    <!--
+    <!--/*
       Whom he takes from and who takes from him. This is the evidence a rijali argument about
       a man's generation actually runs on — two men of one name are told apart by the company
       they keep — and until now the page carried the counts with no way to read them. Each
       name shows which books record the link, because a teacher four books name is better
       evidence than one named in a single chain note.
-    -->
+    */-->
     <div th:if="${view == 'chains'}">
-        <!-- The zero problem. «Narrates from 0» is a true count of a particular thing — men a
+        <!--/* The zero problem. «Narrates from 0» is a true count of a particular thing — men a
              rijal book names as his teacher — and read without that qualification it says the
              database is empty about a man 83 chains run through. The qualification rides on
              each count instead of in a paragraph above them: a column says what it counts,
-             and a zero hands the reader the chains where the men it does not hold are listed. -->
-        <!-- Teachers and pupils, one list each way. A man standing right beside him in an
+             and a zero hands the reader the chains where the men it does not hold are listed. */-->
+        <!--/* Teachers and pupils, one list each way. A man standing right beside him in an
              isnād took from him or gave to him, which is what «narrated from» means, so the
              chains and the books' indexes of chains feed the same list as the books' own
-             entries, each row naming what it rests on. -->
+             entries, each row naming what it rests on. */-->
         <section class="chains" th:with="house=${@honorifics.houseOf(narrator['person_id'])}"
                  th:classappend="${chainSides == 1} ? 'chains--one' : ''">
             <div class="chains__side" th:unless="${house != null and #lists.isEmpty(teachers) and #lists.isEmpty(familyFrom)
@@ -757,18 +757,18 @@
                         <span class="chains__name"
                               th:attr="lang=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'en' : null,
                                        dir=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'ltr' : null"
-                              th:with="shown=${isArabic ? (man['name_ar'] != null ? man['name_ar'] : (man['display_ar'] != null ? man['display_ar'] : man.name)) : (man['display_en'] != null and !#strings.toString(man.name).matches('.*[A-Za-z].*') ? man['display_en'] : man.name)}"><!--
+                              th:with="shown=${isArabic ? (man['name_ar'] != null ? man['name_ar'] : (man['display_ar'] != null ? man['display_ar'] : man.name)) : (man['display_en'] != null and !#strings.toString(man.name).matches('.*[A-Za-z].*') ? man['display_en'] : man.name)}"><!--/*
                              The name links to the man's own page wherever he can be identified;
-                             a name two men answer to stays plain text rather than a guess. --><a
+                             a name two men answer to stays plain text rather than a guess. */--><a
                               th:if="${man['person_id'] != null}"
                               th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}
                                        + (${man['slug']} != null and !${#strings.isEmpty(man['slug'])} ? '/' + ${man['slug']} : '')"
                               th:text="${shown}">Ibn Abī ʿUmayr</a><span
                               th:if="${man['person_id'] == null}" th:text="${shown}">Ibn Abī ʿUmayr</span></span>
-                        <!-- What the row rests on: the books (an entry, or an index of chains),
+                        <!--/* What the row rests on: the books (an entry, or an index of chains),
                              and the narrations here in which the two stand side by side, which
                              open in place. Fetched, not linked: a URL per pair is a million pages
-                             for a crawler. -->
+                             for a crawler. */-->
                         <span class="chains__books"><span
                               th:if="${!#lists.isEmpty(man.books)}"
                               th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(man['books_ar'])
@@ -833,18 +833,18 @@
                         <span class="chains__name"
                               th:attr="lang=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'en' : null,
                                        dir=${isArabic and #strings.toString(shown).matches('.*[A-Za-z].*')} ? 'ltr' : null"
-                              th:with="shown=${isArabic ? (man['name_ar'] != null ? man['name_ar'] : (man['display_ar'] != null ? man['display_ar'] : man.name)) : (man['display_en'] != null and !#strings.toString(man.name).matches('.*[A-Za-z].*') ? man['display_en'] : man.name)}"><!--
+                              th:with="shown=${isArabic ? (man['name_ar'] != null ? man['name_ar'] : (man['display_ar'] != null ? man['display_ar'] : man.name)) : (man['display_en'] != null and !#strings.toString(man.name).matches('.*[A-Za-z].*') ? man['display_en'] : man.name)}"><!--/*
                              The name links to the man's own page wherever he can be identified;
-                             a name two men answer to stays plain text rather than a guess. --><a
+                             a name two men answer to stays plain text rather than a guess. */--><a
                               th:if="${man['person_id'] != null}"
                               th:href="(${arPrefix} ?: '') + '/narrator/' + ${man['person_id']}
                                        + (${man['slug']} != null and !${#strings.isEmpty(man['slug'])} ? '/' + ${man['slug']} : '')"
                               th:text="${shown}">Ibn Abī ʿUmayr</a><span
                               th:if="${man['person_id'] == null}" th:text="${shown}">Ibn Abī ʿUmayr</span></span>
-                        <!-- What the row rests on: the books (an entry, or an index of chains),
+                        <!--/* What the row rests on: the books (an entry, or an index of chains),
                              and the narrations here in which the two stand side by side, which
                              open in place. Fetched, not linked: a URL per pair is a million pages
-                             for a crawler. -->
+                             for a crawler. */-->
                         <span class="chains__books"><span
                               th:if="${!#lists.isEmpty(man.books)}"
                               th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(man['books_ar'])
@@ -889,24 +889,24 @@
                 </details>
             </div>
         </section>
-        <!-- The Imams, apart. Everyone transmits from them, so mixed into the list above they
-             bury the names that actually identify a man. -->
+        <!--/* The Imams, apart. Everyone transmits from them, so mixed into the list above they
+             bury the names that actually identify a man. */-->
         <section class="chains__imams" th:if="${!#lists.isEmpty(narrator.imams_from)}">
             <h2 class="hub-group__label" th:text="#{narrator.chains.fromImams}">Narrated from the Imams</h2>
-            <!-- One row per Imam under his roster name, set in one script: the Latin form on
+            <!--/* One row per Imam under his roster name, set in one script: the Latin form on
                  an English page, the Arabic on an Arabic one. The same Imam under six
                  spellings, Arabic and Latin alternating on one baseline, was the wall this
-                 replaces. -->
+                 replaces. */-->
             <ul class="chains__list">
                 <li class="chains__row" th:each="imam : ${narrator.imams_from}">
                     <span class="chains__name"
                           th:attr="dir=${isArabic} ? 'rtl' : null, lang=${isArabic} ? 'ar' : null"
                           th:with="shown=${@honorifics.of(isArabic and imam['name_ar'] != null
-                                     ? imam['name_ar'] : imam.name, isArabic)}"><!--
+                                     ? imam['name_ar'] : imam.name, isArabic)}"><!--/*
                          The Imam's name goes to his own page, the same as every other name
                          in these lists. His row is settled against the roster by name, so
                          imam_id is always there; the slug is stamped beside it at build
-                         time only so this does not have to link through a bare id. --><a
+                         time only so this does not have to link through a bare id. */--><a
                           th:if="${imam['imam_id'] != null}"
                           th:href="(${arPrefix} ?: '') + '/narrator/' + ${imam['imam_id']}
                                    + (${imam['slug']} != null and !${#strings.isEmpty(imam['slug'])} ? '/' + ${imam['slug']} : '')"
@@ -922,17 +922,17 @@
              th:attr="data-loading=#{narrator.chains.loading},data-more=#{narrator.chains.more},data-volume=#{narrator.narrations.volume('{0}')},data-failed=#{narrator.chains.failed},data-prefix=${arPrefix} ?: '',data-arabic=${isArabic}"></div>
     </div>
 
-    <!-- The narrations that name him, in the same card the search results and chapter pages
+    <!--/* The narrations that name him, in the same card the search results and chapter pages
          use, with the same tag filter bar. They are gathered by his name: the chains are not
          yet resolved to people, so a distinctive name gathers his narrations exactly and a
          common one gathers his namesakes' too. Saying which names were searched is the least
-         a reader needs to judge that. -->
+         a reader needs to judge that. */-->
     <section class="narrator-narrations" th:if="${view == 'narrations' and narrationTotal > 0}">
-        <!-- Arabic names set inline in an English sentence broke across the line in both
-             directions at once; they sit on their own row as chips. -->
-        <!-- Two different lists, and the note has to say which one this is. By person id
+        <!--/* Arabic names set inline in an English sentence broke across the line in both
+             directions at once; they sit on their own row as chips. */-->
+        <!--/* Two different lists, and the note has to say which one this is. By person id
              the set is exact and there is no namesake to warn about; by name it is the
-             old search, and the warning stands. -->
+             old search, and the warning stands. */-->
         <div class="narrator-narrations__caveat">
             <p th:if="${chainsThrough > 0}" th:text="#{narrator.narrations.byChain}">
                 Every narration whose chain this database resolves to him.
@@ -949,8 +949,8 @@
             </details>
         </div>
 
-        <!-- Where his narrations sit, made clickable: «93% in al-Kāfi» is a fact a reader
-             should be able to open rather than only read. -->
+        <!--/* Where his narrations sit, made clickable: «93% in al-Kāfi» is a fact a reader
+             should be able to open rather than only read. */-->
         <details class="tag-filter-bar tag-filter-bar--results narrator-filter mb-3" th:if="${!#lists.isEmpty(bookFacets)}"
                  th:attr="open=${activeBook != null} ? 'open'">
             <summary class="tag-filter-bar__head">
@@ -987,7 +987,7 @@
             </div>
         </details>
 
-        <!-- The index is the default; the full card stays one link away. -->
+        <!--/* The index is the default; the full card stays one link away. */-->
         <p class="narrator-layout" th:if="${false}">
             <a class="narrator-layout__link" th:href="${layoutToggleUrl}"
                th:text="${cardLayout} ? #{narrator.narrations.layout.compact} : #{narrator.narrations.layout.cards}">Show full cards</a>
@@ -1044,9 +1044,9 @@
         </nav>
     </section>
 
-    <!-- Where a reader who knows better can say so. A rijāl page invites correction in a
+    <!--/* Where a reader who knows better can say so. A rijāl page invites correction in a
          way a narration does not: the entries are ours to have mis-read, and a scholar who
-         spots it should not have to hunt for an address. -->
+         spots it should not have to hunt for an address. */-->
     <div class="narrator-report">
         <a class="narrator-report__link" th:href="(${arPrefix} ?: '') + ${reportHref}">
             <i class="fa fa-flag" aria-hidden="true"></i>
@@ -1075,8 +1075,8 @@
 </main>
 
 <footer th:replace="~{fragments/site :: sitefooter}"></footer>
-<!-- Folds al-Khoei's longer entries, and the narrations below them, with the same control
-     the chapter pages use. Without it the page is long but whole. -->
+<!--/* Folds al-Khoei's longer entries, and the narrations below them, with the same control
+     the chapter pages use. Without it the page is long but whole. */-->
 <script src="/js/narration-collapse.js" th:src="@{/js/narration-collapse.js}"></script>
 <script src="/js/narrator-preview.js" th:src="@{/js/narrator-preview.js}" defer></script>
 <script src="/js/verse-links.js" th:src="@{/js/verse-links.js}" defer></script>
