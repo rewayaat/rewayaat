@@ -8,12 +8,11 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: rewayaat-v2
-  minReplicas: 2
-  # Pinned to 2 on 2026-09-26: no budget for extra capacity, so the HPA is deliberately
-  # inert (min == max). Raise maxReplicas when there is money for it. Note that
-  # deployment.yaml also hardcodes replicas: 2 and Argo selfHeal reverts any HPA
-  # scale-out within minutes, so a higher max needs that fixed too.
-  maxReplicas: 2
+  # Pinned to one: there is no node with room for a second copy that stays, so the HPA is
+  # deliberately inert (min == max). deployment.yaml sets replicas too, and Argo selfHeal reverts
+  # any scale-out, so a higher max needs that changed as well.
+  minReplicas: 1
+  maxReplicas: 1
   metrics:
     - type: Resource
       resource:
