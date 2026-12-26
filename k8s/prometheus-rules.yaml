@@ -26,6 +26,19 @@ spec:
           annotations:
             summary: "rewayaat-v2 has zero available replicas"
 
+        # Counted at the ingress: an app that has stopped accepting connections records nothing.
+        - alert: RewayaatV2NotAnswering
+          expr: |
+            sum(rate(nginx_ingress_controller_requests{exported_namespace="rewayaat-v2",status=~"502|503|504"}[5m]))
+            / sum(rate(nginx_ingress_controller_requests{exported_namespace="rewayaat-v2"}[5m]))
+            > 0.20
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "rewayaat-v2 is not answering readers"
+            description: "{{ $value | humanizePercentage }} of requests get no answer from the app."
+
         - alert: RewayaatV2HighErrorRate
           expr: |
             sum(rate(http_server_requests_seconds_count{job="rewayaat-v2",status=~"5.."}[5m]))

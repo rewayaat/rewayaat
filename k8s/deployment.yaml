@@ -56,8 +56,16 @@ spec:
             # pressure ended in an OutOfMemoryError. Half the container is 1 GiB of heap, which
             # with about 350 MiB outside it keeps the working set near 70% of the limit and
             # under the 85% RewayaatV2MemoryPressure warns at.
+            #
+            # Out of memory, the JVM can lose the thread that accepts connections and live on,
+            # healthy to look at and answering nobody. It exits instead, and is restarted.
             - name: JAVA_TOOL_OPTIONS
-              value: "-XX:MaxRAMPercentage=50"
+              value: "-XX:MaxRAMPercentage=50 -XX:+ExitOnOutOfMemoryError"
+            # How many pages are built at once. The largest chapters are over a megabyte of HTML
+            # each, so this is what keeps a crawler that opens dozens together inside the heap:
+            # the rest wait for a thread.
+            - name: SERVER_TOMCAT_THREADS_MAX
+              value: "24"
             - name: SPRING_PROFILES_ACTIVE
               value: "prod"
             - name: ELASTIC_HOST
@@ -132,12 +140,14 @@ spec:
               port: 8003
             initialDelaySeconds: 20
             periodSeconds: 10
+          # The port readers use: the management port has its own threads and keeps answering when
+          # this one has stopped. A connection, not a page, so a busy site is not a dead one.
           livenessProbe:
-            httpGet:
-              path: /actuator/health/liveness
-              port: 8003
+            tcpSocket:
+              port: 8002
             initialDelaySeconds: 60
             periodSeconds: 20
+            timeoutSeconds: 5
           resources:
             requests:
               cpu: "500m"
