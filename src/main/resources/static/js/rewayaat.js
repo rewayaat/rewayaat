@@ -7662,6 +7662,8 @@ function setupVue(query, page, sortFields) {
                                 shared_tags: Array.isArray(item.shared_tags) ? item.shared_tags : [],
                                 tafsir_snippet_count: Number(item.tafsir_snippet_count) || 0,
                                 kind: item.kind || '',
+                                mention: item.mention || '',
+                                cited: item.cited || '',
                                 surah_name_arabic: item.surah_name_arabic || '',
                                 reason: item.reason || '',
                                 reason_ar: item.reason_ar || '',
@@ -7671,6 +7673,7 @@ function setupVue(query, page, sortFields) {
                                 activeSourceSlug: availableSources.length ? availableSources[0].slug : ''
                             };
                         });
+                        narration.tafsirExplanationHtml = TafsirExplanation.html(data && data.explanation);
                         narration.quranicInsightsItemsLoaded = true;
                         narration.quranicInsightsCount = Math.max(0, Number(data && data.count) || narration.quranicInsightsItems.length);
                         if (!narration.quranicInsightsItems.length || narration.quranicInsightsCount <= 0) {
@@ -7789,7 +7792,12 @@ function setupVue(query, page, sortFields) {
             quranReason: function(item) {
                 return (item && localeField(item, 'reason')) || '';
             },
+            /** Whether the hadith mentions the verse and whether commentaries quote it; '' without an explanation. */
+            tafsirLabels: function(item) {
+                return TafsirExplanation.labels(item);
+            },
             quranKindLabel: function(item) {
+                if (item && item.mention) { return TafsirExplanation.mention(item); }
                 return (item && item.kind) ? t('quran.kind.' + item.kind, '') : '';
             },
             /** A passage has more to show than its preview. */
@@ -8424,6 +8432,7 @@ function decorateNarrationForSimilarity(narration) {
     narration.quranicInsightsCountLoading = false;
     narration.quranicInsightsItems = [];
     narration.quranicInsightsItemsLoaded = false;
+    narration.tafsirExplanationHtml = "";
     narration.quranicInsightsItemsLoading = false;
     narration.quranicInsightsError = '';
     narration.quranicInsightsOpen = false;
