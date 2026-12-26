@@ -29,14 +29,14 @@
 
     <div th:replace="~{fragments/site :: ornament}"></div>
 
-    <!-- The chapter's filters (issue #170): the search page's panel, by topic and by
+    <!--/* The chapter's filters (issue #170): the search page's panel, by topic and by
          narrator. Every narration of the chapter is already on the page, so picking is done
          here by chapter-filter.js and asks the server nothing. Picks are buttons: no URL per
          filter for a crawler to walk. Hidden until the script runs, since without it the
-         buttons would do nothing. -->
+         buttons would do nothing. */-->
     <div class="chapter-filter" data-chapter-filter hidden
          th:if="${#lists.size(narrations) > 1 and (!#lists.isEmpty(tagFacets) or !#lists.isEmpty(narratorFacets))}"
-         th:attr="data-initial-tag=${activeTag},data-total=${#lists.size(narrations)},
+         th:attr="data-total=${#lists.size(narrations)},
                   data-t-any-topic=#{js.facets.anyTopic},data-t-any-narrator=#{js.facets.anyNarrator},
                   data-t-and-more=#{js.facets.andMore},data-t-more-count=#{js.facets.moreCount},
                   data-t-topics-one=#{js.facets.topicsOne},data-t-topics-many=#{js.facets.topicsMany},
@@ -183,8 +183,8 @@
                 th:text="#{js.facets.clearAll}">Clear all filters</button>
     </p>
 
-    <!-- The same card the search results render, from the same fragment and the same
-         CSS classes, so moving between the two never feels like changing product. -->
+    <!--/* The same card the search results render, from the same fragment and the same
+         CSS classes, so moving between the two never feels like changing product. */-->
     <section id="hadithView" class="hadith-static-list">
         <div class="hadith-layout">
             <div class="hadith-content">
@@ -197,9 +197,9 @@
     </section>
 
 
-    <!-- Sibling chapters, so a book can be read straight through without going up and
-         back down for every chapter. Also threads the hub pages together for a crawler. -->
-    <!-- Empty in the markup on every host. support-nudge.js fills it on rewayaat.info only. -->
+    <!--/* Sibling chapters, so a book can be read straight through without going up and
+         back down for every chapter. Also threads the hub pages together for a crawler. */-->
+    <!--/* Empty in the markup on every host. support-nudge.js fills it on rewayaat.info only. */-->
     <div class="support-slot" data-support-slot="chapter" th:unless="${#lists.isEmpty(narrations)}"></div>
     <nav class="hub-pager" th:if="${prevUrl != null or nextUrl != null}" aria-label="Chapter navigation" th:aria-label="#{chapter.pagerNav}">
         <a class="hub-pager__link hub-pager__link--prev" th:if="${prevUrl != null}" th:href="${prevUrl}">
@@ -221,10 +221,10 @@
 </main>
 
 <footer th:replace="~{fragments/site :: sitefooter}"></footer>
-<!-- Folds narrations too long to scan in a list. A chapter can run to dozens of them and
+<!--/* Folds narrations too long to scan in a list. A chapter can run to dozens of them and
      some are thousands of characters, so without this the page is unreadable as a list.
      Deliberately not on the single-narration page, where the reader asked for that one
-     narration and clamping it would be an obstacle rather than a help. -->
+     narration and clamping it would be an obstacle rather than a help. */-->
 <script src="/js/narration-collapse.js" th:src="@{/js/narration-collapse.js}"></script>
 <script src="/js/narrator-preview.js" th:src="@{/js/narrator-preview.js}" defer></script>
 <script src="/js/verse-links.js" th:src="@{/js/verse-links.js}" defer></script>

@@ -7,20 +7,20 @@
     <meta name="description" th:content="${seoDescription}" content="Search 50,000+ Shia hadith in Arabic and English. Browse Al-Kafi, Nahj al-Balagha, Man La Yahduruh al-Faqih and more, with similar narrations and Quranic insights."/>
     <meta name="author" content="The Hadith Database"/>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
-    <!-- Absolute, and always on the canonical host: rewayaat.info mirrors this app, and a
-         relative "/" made the mirror declare itself canonical, splitting the site in two. -->
+    <!--/* Absolute, and always on the canonical host: rewayaat.info mirrors this app, and a
+         relative "/" made the mirror declare itself canonical, splitting the site in two. */-->
     <link rel="canonical" th:href="${canonicalUrl}" href="https://rewayaat.info/"/>
-    <!-- The home page's own hreflang pair. Every other page pair declares itself through
+    <!--/* The home page's own hreflang pair. Every other page pair declares itself through
          fragments/site.html, which this template predates and does not use; the home page
          was the one pair a crawler could only learn from the sitemap. That is the weaker
          signal of the two, and it was missing from the highest-priority URL on the site.
          Both entries appear on both pages, each naming the other and itself, because a
-         one-sided pair is discarded. -->
+         one-sided pair is discarded. */-->
     <th:block th:if="${hreflangAlternates != null}">
         <link th:each="alt : ${hreflangAlternates}" rel="alternate"
               th:hreflang="${alt.key}" th:href="${alt.value}"/>
     </th:block>
-    <!-- Search result pages are thin and unbounded; they consolidate onto the home page. -->
+    <!--/* Search result pages are thin and unbounded; they consolidate onto the home page. */-->
     <meta th:if="${robotsDirective != null}" name="robots" th:content="${robotsDirective}"/>
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="HDP - The Hadith Database"/>
@@ -46,11 +46,11 @@
     <link href="/css/noty.css" rel="stylesheet" th:href="@{/css/noty.css}"/>
     <link href="/css/manuscript.css" rel="stylesheet" th:href="@{/css/manuscript.css}"/>
     <link href="/css/bookshelf.css" rel="stylesheet" th:href="@{/css/bookshelf.css}"/>
-    <!-- In the head, not in the home-content fragment where it used to sit. That
+    <!--/* In the head, not in the home-content fragment where it used to sit. That
          fragment is inside #welcome, which Vue owns: on a search page Vue takes the
          section down and the <link> went with it, so the narrator strip over a set of
          results was styled by manuscript.css alone and the cards in it never turned
-         navy. A stylesheet has no business living inside a reactive subtree. -->
+         navy. A stylesheet has no business living inside a reactive subtree. */-->
     <link href="/css/narrator-cards.css" rel="stylesheet" th:href="@{/css/narrator-cards.css}"/>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&family=Cormorant+Garamond:wght@500;600;700&family=Scheherazade+New:wght@400;700&family=Aref+Ruqaa+Ink:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
           rel="stylesheet"/>
@@ -79,9 +79,9 @@
                      width="300" height="304" alt="The Hadith Database" th:alt="#{site.name}"/>
             </a>
             <div class="d-none d-md-flex home-nav-links">
-                <!-- No Search link. On this page the field is the page; everywhere else
+                <!--/* No Search link. On this page the field is the page; everywhere else
                      the navbar carries the field itself, which is what the link was
-                     standing in for. -->
+                     standing in for. */-->
                 <a href="#browse" class="home-nav-link"><i class="fa fa-layer-group" aria-hidden="true"></i><span th:text="#{nav.browse}">Browse</span></a>
                 <a href="/narrators" th:href="@{${arPrefix} ?: '' } + '/narrators'" class="home-nav-link"><i class="fa fa-users" aria-hidden="true"></i><span th:text="#{nav.rijal}">Rijāl</span></a>
                 <a href="/about" th:href="@{${arPrefix} ?: '' } + '/about'" class="home-nav-link"><i class="fa fa-circle-info" aria-hidden="true"></i><span th:text="#{nav.about}">About</span></a>
@@ -137,9 +137,9 @@
                         </button>
                         <div class="profile-dropdown d-none" id="authProfileMenu" aria-hidden="true"></div>
                     </div>
-                    <!-- Globe rather than a word: the icon reads the same in both
+                    <!--/* Globe rather than a word: the icon reads the same in both
                          languages, and last in the row so it sits on the outer edge,
-                         which mirrors on its own. -->
+                         which mirrors on its own. */-->
                     <div th:replace="~{fragments/site :: navmenu}"></div>
                     <a th:if="${switchLocalePath != null}" class="top-action lang-toggle"
                        th:href="@{${switchLocalePath}}"
@@ -165,10 +165,10 @@
 <section id="hadithView" class="mb-4" v-cloak>
     <div class="hadith-layout">
         <div class="hadith-content">
-        <!-- A search for a person, answered as a person. «Sahl b. Ziyad» used to return two
+        <!--/* A search for a person, answered as a person. «Sahl b. Ziyad» used to return two
              thousand narrations he stands in and no way to ask who he was; the strip appears
              only when the query names a man the Rijal books head, and says where they leave
-             him before the narrations start. -->
+             him before the narrations start. */-->
         <div class="narrator-strip" v-if="narratorMatches.length">
             <div class="narrator-strip__label">
                 {{ t(narratorMatches.length === 1 ? 'js.narratorStrip.one' : 'js.narratorStrip.many',
@@ -179,15 +179,15 @@
                      :key="narrator.person_id">
                     <a class="narrator-strip__link" :href="narratorUrl(narrator)">
                         <div class="narrator-strip__name" dir="rtl" lang="ar">{{ narrator.display_ar }}</div>
-                        <!-- The Arabic site stays Arabic: the Latin reading is for the English one. -->
+                        <!--/* The Arabic site stays Arabic: the Latin reading is for the English one. */-->
                         <div class="narrator-strip__name-en" v-if="narrator.display_en && !arabicSite">{{ narrator.display_en }}</div>
                         <div class="narrator-strip__meta">
                             <span>{{ narratorCount(narrator.entry_count, 'narrators.entries') }}</span>
                             <span v-if="imamLine(narrator)">{{ imamLine(narrator) }}</span>
                         </div>
                     </a>
-                    <!-- The direct way from a name search to the filter. nofollow: this is a
-                         tool, not a page to be indexed (issue #170, D7). -->
+                    <!--/* The direct way from a name search to the filter. nofollow: this is a
+                         tool, not a page to be indexed (issue #170, D7). */-->
                     <a class="narrator-strip__narrations" rel="nofollow"
                        v-if="facetsEnabled && narratorSearchHref(narrator)"
                        :href="narratorSearchHref(narrator)">{{ tr('js.narratorStrip.narrations', 'His narrations \u2192') }}</a>
@@ -299,9 +299,9 @@
                 <a v-bind:href="browseBookLink.href">{{ browseBookLink.before }}<bdi>{{ browseBookLink.label }}</bdi>{{ browseBookLink.after }}</a>
             </p>
 
-            <!-- Every pin as a chip, so what is filtering stays visible with every section
+            <!--/* Every pin as a chip, so what is filtering stays visible with every section
                  closed. Buttons, never links: a link to a combination of filters is a URL
-                 for a crawler to walk (issue #170, section 14.1). -->
+                 for a crawler to walk (issue #170, section 14.1). */-->
             <div class="search-active-filters" v-if="activeFilterChips.length > 0 && !mobileViewport">
                 <span class="search-active-filters__label">{{ tr('js.facets.activeLabel', 'Filtered by') }}</span>
                 <span class="search-chip" v-for="chip in activeFilterChips" v-bind:key="chip.kind + ':' + chip.key"
@@ -323,12 +323,12 @@
                         v-on:click="clearAllFilters">{{ tr('js.facets.clearAll', 'Clear all filters') }}</button>
             </div>
 
-            <!-- The filters (issue #170). One panel, its three sections closed until asked for:
+            <!--/* The filters (issue #170). One panel, its three sections closed until asked for:
                  tiles side by side on a wide screen with the open one's options spread beneath
                  them, a stack on a phone. Each section has its own colour: topics keep the
-                 site's navy and gold, books are the covers' crimson leather, narrators teal. -->
-            <!-- Phones: one row - a Filter button and the chips in force - and the panel below
-                 becomes a bottom sheet the button opens. The first narration stays in view. -->
+                 site's navy and gold, books are the covers' crimson leather, narrators teal. */-->
+            <!--/* Phones: one row - a Filter button and the chips in force - and the panel below
+                 becomes a bottom sheet the button opens. The first narration stays in view. */-->
             <div class="search-filterbar" v-if="mobileViewport && (topicFacetVisible || bookFacetVisible || narratorFacetVisible || verseFacetVisible)">
                 <button type="button" class="search-filterbar__open" ref="filterOpen"
                         aria-controls="search-filters" aria-haspopup="dialog"
@@ -382,7 +382,7 @@
                 </div>
                 <div class="search-filters__grid">
 
-            <!-- Topic -->
+            <!--/* Topic */-->
             <section class="search-facet search-facet--topic" v-if="topicFacetVisible" v-bind:class="{'is-open': facetOpen.topic && !facetSettled.topic, 'is-settled': facetSettled.topic}">
                 <div class="search-facet__head">
                     <button type="button" class="search-facet__toggle" id="facet-head-topic"
@@ -401,7 +401,7 @@
                         <span class="search-facet__badge" v-if="activeTopicTags.length">{{ num(activeTopicTags.length) }}</span>
                         <i class="fa fa-angle-down search-facet__chevron" aria-hidden="true" v-if="!facetSettled.topic"></i>
                     </button>
-                    <!-- A taste of the section while it is closed: its first few options, live. -->
+                    <!--/* A taste of the section while it is closed: its first few options, live. */-->
                     <div class="search-facet__preview" v-if="!facetOpen.topic && facetPreview.topic.items.length">
                         <button type="button" class="search-mini"
                                 v-for="item in facetPreview.topic.items" v-bind:key="'topic-preview-' + item.key"
@@ -439,7 +439,7 @@
                 </div>
             </section>
 
-            <!-- Book: any one of the pinned books may hold the narration -->
+            <!--/* Book: any one of the pinned books may hold the narration */-->
             <section class="search-facet search-facet--book" v-if="bookFacetVisible" v-bind:class="{'is-open': facetOpen.book && !facetSettled.book, 'is-settled': facetSettled.book}">
                 <div class="search-facet__head">
                     <button type="button" class="search-facet__toggle" id="facet-head-book"
@@ -458,7 +458,7 @@
                         <span class="search-facet__badge" v-if="activeBooks.length">{{ num(activeBooks.length) }}</span>
                         <i class="fa fa-angle-down search-facet__chevron" aria-hidden="true" v-if="!facetSettled.book"></i>
                     </button>
-                    <!-- A taste of the section while it is closed: its first few options, live. -->
+                    <!--/* A taste of the section while it is closed: its first few options, live. */-->
                     <div class="search-facet__preview" v-if="!facetOpen.book && facetPreview.book.items.length">
                         <button type="button" class="search-mini"
                                 v-for="item in facetPreview.book.items" v-bind:key="'book-preview-' + item.key"
@@ -500,8 +500,8 @@
                 </div>
             </section>
 
-            <!-- Narrator: every pinned man must be in the chain. v-show, not v-if: the
-                 search box is a Tom Select that has to outlive the section being hidden. -->
+            <!--/* Narrator: every pinned man must be in the chain. v-show, not v-if: the
+                 search box is a Tom Select that has to outlive the section being hidden. */-->
             <section class="search-facet search-facet--narrator" v-show="narratorFacetVisible"
                      v-bind:class="{'is-open': facetOpen.narrator && !facetSettled.narrator, 'is-settled': facetSettled.narrator}">
                 <div class="search-facet__head">
@@ -521,7 +521,7 @@
                         <span class="search-facet__badge" v-if="activeNarrators.length">{{ num(activeNarrators.length) }}</span>
                         <i class="fa fa-angle-down search-facet__chevron" aria-hidden="true" v-if="!facetSettled.narrator"></i>
                     </button>
-                    <!-- A taste of the section while it is closed: its first few options, live. -->
+                    <!--/* A taste of the section while it is closed: its first few options, live. */-->
                     <div class="search-facet__preview" v-if="!facetOpen.narrator && facetPreview.narrator.items.length">
                         <button type="button" class="search-mini"
                                 v-for="item in facetPreview.narrator.items" v-bind:key="'narrator-preview-' + item.key"
@@ -579,7 +579,7 @@
                 </div>
             </section>
 
-            <!-- Verse: every pinned verse must be linked to the narration. -->
+            <!--/* Verse: every pinned verse must be linked to the narration. */-->
             <section class="search-facet search-facet--verse" v-if="verseFacetVisible" v-bind:class="{'is-open': facetOpen.verse && !facetSettled.verse, 'is-settled': facetSettled.verse}">
                 <div class="search-facet__head">
                     <button type="button" class="search-facet__toggle" id="facet-head-verse"
@@ -648,8 +648,8 @@
             </div>
         </div>
 
-        <!-- A combination of pins that matches nothing is an answer, not an error: no dialog,
-             the bar above stays, and one click removes a pin. -->
+        <!--/* A combination of pins that matches nothing is an answer, not an error: no dialog,
+             the bar above stays, and one click removes a pin. */-->
         <div class="search-facet-empty" v-if="showNoneMatch" role="status">
             <p class="search-facet-empty__text">{{ tr('js.facets.noneMatch', 'No narrations match all of these filters.') }}</p>
             <div class="search-active-filters search-active-filters--inline">
@@ -753,12 +753,12 @@
                                         <span class="hadith-sidecar__rail-label" th:text="#{sidecar.details}">DETAILS</span>
                                         <span class="hadith-sidecar__rail-icon"><i class="fa fa-info-circle" aria-hidden="true"></i></span>
                                     </button>
-                                    <!-- The chain as a chain. The server-rendered card has
+                                    <!--/* The chain as a chain. The server-rendered card has
                                          carried this panel since the rijāl tab was built;
                                          the search results are drawn here in the browser
                                          instead, from the same chain_people the API already
                                          sends, so a reader searching for a man met his
-                                         narrations with no way into their isnāds. -->
+                                         narrations with no way into their isnāds. */-->
                                     <button type="button"
                                             class="hadith-sidecar__rail-btn"
                                             data-hub-panel="rijal"
@@ -793,7 +793,7 @@
                                             {{ narrationRailCountLabel(narration, 'similar') }}
                                         </span>
                                     </button>
-                                    <!-- Both languages: each site shows only tafsir in its own language. -->
+                                    <!--/* Both languages: each site shows only tafsir in its own language. */-->
                                     <button type="button"
                                             class="hadith-sidecar__rail-btn"
                                             v-if="isNarrationSidecarTabShown(narration, 'quran')"
@@ -818,9 +818,9 @@
                                         <hadith-details v-bind:narration="narration"
                                                         v-bind:hadith-number="narration.number"></hadith-details>
                                     </div>
-                                    <!-- The same markup the server renders, so rijal-chain.js
+                                    <!--/* The same markup the server renders, so rijal-chain.js
                                          fills it here exactly as it does there: it reads the
-                                         ids off the panel and asks for the briefs once. -->
+                                         ids off the panel and asks for the briefs once. */-->
                                     <div class="hadith-sidecar__panel-body rijal"
                                          v-if="activeNarrationSidecarTab(narration) === 'rijal'"
                                          v-bind:data-rijal-for="narration._id"
@@ -870,10 +870,10 @@
                                                           dir="rtl" lang="ar">{{ link.words }}</span>
                                                     <p class="rijal-link__who" data-rijal-who hidden></p>
                                                     <p class="rijal-link__life" data-rijal-life hidden></p>
-                                                    <!-- Men the resolver found and would not
+                                                    <!--/* Men the resolver found and would not
                                                          choose between. Each is a link to his
                                                          own page, so the reader can settle it.
-                                                         The server twin is in hadith-card.html. -->
+                                                         The server twin is in hadith-card.html. */-->
                                                     <p class="rijal-link__candidates" v-if="link.kind === 'several'">
                                                         <span class="rijal-link__candidates-lede">{{ t('rijal.several.lede', '').replace('{0}', localeDigits(link.candidates.length)) }}</span>
                                                         <a class="rijal-link__candidate arabic-text" dir="rtl" lang="ar"
@@ -897,10 +897,10 @@
                                                 </div>
                                             </li>
                                         </ol>
-                                        <!-- The Imam the report rests on, where the isnād
+                                        <!--/* The Imam the report rests on, where the isnād
                                              did not name him and the narration does. The
                                              server works him out: the roster of the
-                                             fourteen lives in one place. -->
+                                             fourteen lives in one place. */-->
                                         <p class="rijal__in-body" v-if="narration.chainEndsInBody">
                                             <span class="rijal__in-body-lede">{{ t('rijal.inBody.lede', 'Reported from') }}</span>
                                             <a class="rijal__in-body-name"
@@ -935,7 +935,7 @@
                                             No similar hadith were found for this narration.
                                         </div>
                                         <div v-else-if="activeSimilar(narration)">
-                                            <!-- A list, not an accordion. Clicking a row loads
+                                            <!--/* A list, not an accordion. Clicking a row loads
                                                  that narration into the pane below, which is
                                                  where it was already shown; the disclosure only
                                                  ever held the match reason.
@@ -945,7 +945,7 @@
                                                  the reader to the related narration's own page
                                                  instead of opening it under the one they were
                                                  reading, which is the one thing this panel
-                                                 exists not to do. -->
+                                                 exists not to do. */-->
                                             <div class="hadith-sidecar__list"
                                                  aria-label="Similar hadith list" th:aria-label="#{sidecar.related}">
                                                 <button type="button"
@@ -968,8 +968,8 @@
                                                     </span>
                                                     <span class="hadith-sidecar__list-sub"
                                                           v-if="localeField(similar, 'chapter')">{{ localeField(similar, 'chapter') }}</span>
-                                                    <!-- The reason the pair was judged similar was written in
-                                                         English by the model that judged it, and has no Arabic. -->
+                                                    <!--/* The reason the pair was judged similar was written in
+                                                         English by the model that judged it, and has no Arabic. */-->
                                                     <span class="hadith-sidecar__list-sub"
                                                           th:if="${!isArabic}"
                                                           v-if="similar.matchReason">{{ similar.matchReason }}</span>
@@ -1078,12 +1078,12 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- Under the text, centred. The control answers a clamp, and the
+                                    <!--/* Under the text, centred. The control answers a clamp, and the
                                          clamp is at the bottom edge - putting it above meant reading
                                          down to the cut and then travelling back up to act on it.
                                          Centred rather than aligned to either side because the block is
                                          two columns with mirrored reading directions: left belongs to
-                                         the English, right to the Arabic, and this governs both. -->
+                                         the English, right to the Arabic, and this governs both. */-->
                                     <div class="hadith-reading-foot" v-if="isNarrationCollapsible(narration)">
                                         <button type="button"
                                                 class="text-toggle"
@@ -1096,12 +1096,12 @@
                                         </button>
                                     </div>
 
-                                    <!-- The reader's own note, filled by my-notes.js and shown once its
+                                    <!--/* The reader's own note, filled by my-notes.js and shown once its
                                          button in the row below is pressed. Always drawn, with a key, so that Vue neither
-                                         recycles nor discards what is being typed. -->
+                                         recycles nor discards what is being typed. */-->
                                     <div class="my-note" key="my-note" v-bind:data-my-note="narration._id || narration.id"></div>
-                                    <!-- Notes gloss the narration itself, so they sit with the text,
-                                         above the similar/tafsir panels which are separate corpora. -->
+                                    <!--/* Notes gloss the narration itself, so they sit with the text,
+                                         above the similar/tafsir panels which are separate corpora. */-->
                                     <div class="hadith-notes mt-3" v-if="notesFor(narration)">
                                         <div class="hadith-notes__head">
                                             <span class="hadith-notes__label" th:text="#{sidecar.notes}">Footnotes</span>
@@ -1157,9 +1157,9 @@
                                         </div>
                                         <div class="hadith-inline-context__scroll">
                                             <div class="row g-4 hadith-inline-context__row">
-                                                <!-- The Arabic site does not show the translation
+                                                <!--/* The Arabic site does not show the translation
                                                      here either: the same rule the narration card
-                                                     follows, for the same reason. -->
+                                                     follows, for the same reason. */-->
                                                 <div class="col-12 col-lg-6" th:unless="${isArabic}">
                                                     <div class="hadith-inline-context__panel hadith-inline-context__panel--similar">
                                                         <div class="hadith-inline-context__body">
@@ -1328,11 +1328,11 @@
                                                             {{ tr('card.copyLink', 'Copy link') }}
                                                         </button>
                                                     </li>
-                                                    <!-- One entry, not two: the dialog behind it shows
+                                                    <!--/* One entry, not two: the dialog behind it shows
                                                          the card and lets you switch theme there, where
                                                          you can see what the choice does. Light exists
                                                          because MailPoet templates are white and a navy
-                                                         block reads as a foreign object dropped into one. -->
+                                                         block reads as a foreign object dropped into one. */-->
                                                     <li>
                                                         <button class="dropdown-item"
                                                                 type="button"
@@ -1342,8 +1342,8 @@
                                                     </li>
                                                 </ul>
                                             </div>
-                                            <!-- For everybody: signed out, it says what an account is for (sign-in-prompt.js). Its
-                                                 state is my-notes.js's to set. The chip shows until the date in that file. -->
+                                            <!--/* For everybody: signed out, it says what an account is for (sign-in-prompt.js). Its
+                                                 state is my-notes.js's to set. The chip shows until the date in that file. */-->
                                             <button type="button" class="icon-action icon-action--note note-toggle" v-bind:data-note-toggle="narration._id || narration.id"
                                                     aria-expanded="false" aria-label="My note" th:aria-label="#{note.mine}"
                                                     title="My note" th:title="#{note.mine}">
@@ -1362,7 +1362,7 @@
                     <span class="hadith-divider__motif">۞</span>
                     <span class="hadith-divider__line"></span>
                 </div>
-                <!-- Empty in the markup on every host. support-nudge.js fills it on rewayaat.info only. -->
+                <!--/* Empty in the markup on every host. support-nudge.js fills it on rewayaat.info only. */-->
                 <div class="support-slot support-slot--search" data-support-slot="search"
                      v-if="index === 9 && narrations.length > 10 && !collectionMode"></div>
             </div>
@@ -1435,15 +1435,15 @@
 <script src="/js/share-card-modal.js" th:src="@{/js/share-card-modal.js}"></script>
 <script src="/js/sign-in-prompt.js" th:src="@{/js/sign-in-prompt.js}"></script>
 <script src="/js/my-notes.js" th:src="@{/js/my-notes.js}" defer></script>
-<!-- Must precede the application scripts: they read window.I18N as they initialise. -->
+<!--/* Must precede the application scripts: they read window.I18N as they initialise. */-->
 <th:block th:replace="~{fragments/i18n-js :: i18n}"></th:block>
 <script src="/js/vue-components.js" th:src="@{/js/vue-components.js}"></script>
 <script src="/js/rewayaat.js" th:src="@{/js/rewayaat.js}"></script>
 <script src="/js/narrator-preview.js" th:src="@{/js/narrator-preview.js}" defer></script>
 <script src="/js/verse-links.js" th:src="@{/js/verse-links.js}" defer></script>
 <script src="/js/narrator-drawer.js" th:src="@{/js/narrator-drawer.js}" defer></script>
-<!-- The chain panel on a search result is drawn by Vue from chain_people; this is
-     what fills it with what the books say of each man, the same as on a hadith page. -->
+<!--/* The chain panel on a search result is drawn by Vue from chain_people; this is
+     what fills it with what the books say of each man, the same as on a hadith page. */-->
 <script src="/js/rijal-chain.js" th:src="@{/js/rijal-chain.js}" defer></script>
 <script src="/js/site-announcement.js" th:src="@{/js/site-announcement.js}"></script>
 <script src="/js/locale-preference.js" th:src="@{/js/locale-preference.js}"></script>

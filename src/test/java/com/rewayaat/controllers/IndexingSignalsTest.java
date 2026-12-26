@@ -138,8 +138,21 @@ class IndexingSignalsTest {
     }
 
     /**
-     * {@code noindex, follow} keeps a {@code ?tag=} view out of the index but not out of the
-     * crawl. About 19,600 of them exist, and Google had already crawled 1,731.
+     * A plain HTML comment is sent to every reader, once per narration when it sits in a card: a
+     * long chapter was mostly comments. Thymeleaf drops its own parser-level comments.
+     */
+    @Test
+    void templateNotesAreNotSentToReaders() throws IOException {
+        try (java.util.stream.Stream<Path> templates = java.nio.file.Files.walk(Path.of("src/main/resources/templates"))) {
+            for (Path template : templates.filter(p -> p.toString().endsWith(".html")).toList()) {
+                assertFalse(Pattern.compile("<!--(?![/\\[])").matcher(read(template)).find(),
+                        () -> template + " has a plain HTML comment; write <!--/* ... */-->");
+            }
+        }
+    }
+
+    /**
+     * A tag pill points at the chapter the card already links to, so it is no route for a crawler.
      */
     @Test
     void tagFilterLinksAreNofollow() throws IOException {

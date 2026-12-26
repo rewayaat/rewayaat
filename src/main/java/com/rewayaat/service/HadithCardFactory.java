@@ -462,7 +462,9 @@ public class HadithCardFactory {
             tags.add(Map.of("label", topicLabels.label(value, locale),
                     // Prefixed like every other link the card carries: a tag pill on an
                     // Arabic page filters the Arabic chapter, not the English one.
-                    "url", locale.prefix() + tagBase + "?tag=" + encode(value)));
+                    // A fragment, so the chapter has one URL however many topics it holds;
+                    // chapter-filter.js picks the topic from it.
+                    "url", locale.prefix() + tagBase + "#tag=" + encode(value)));
         }
         return tags;
     }

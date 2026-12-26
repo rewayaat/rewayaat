@@ -370,20 +370,30 @@
         render();
     }
 
-    /** A page reached by ?tag= drops it once the reader changes the picks: the URL is not the view. */
+    /** The topic a URL's fragment asks for (#tag=prayer), or null. */
+    function topicIn(hash) {
+        var asked = /^#tag=(.+)$/.exec(hash || '');
+        if (!asked) {
+            return null;
+        }
+        var slug;
+        try {
+            slug = decodeURIComponent(asked[1].replace(/\+/g, ' '));
+        } catch (e) {
+            return null;
+        }
+        return sections.topic && sections.topic.options.some(function(option) { return option.key === slug; })
+            ? slug : null;
+    }
+
+    /** A page reached by #tag= drops it once the reader changes the picks: the URL is not the view. */
     function forgetTagUrl() {
         if (state.touched) {
             return;
         }
         state.touched = true;
-        if (window.location.search && window.history && window.history.replaceState) {
-            var params = new URLSearchParams(window.location.search);
-            if (params.has('tag')) {
-                params.delete('tag');
-                var rest = params.toString();
-                window.history.replaceState(null, '', window.location.pathname + (rest ? '?' + rest : '')
-                    + window.location.hash);
-            }
+        if (/^#tag=/.test(window.location.hash) && window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
         }
     }
 
@@ -437,7 +447,7 @@
         });
     }
 
-    // A topic pill on a card links to this chapter with ?tag=. Here it picks the topic instead.
+    // A topic pill on a card links to this chapter with #tag=. Here it picks the topic instead.
     document.addEventListener('click', function(event) {
         var pill = event.target.closest && event.target.closest('.hadith-entry a.topic-pill');
         if (!pill || event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) {
@@ -449,11 +459,8 @@
         } catch (e) {
             return;
         }
-        var slug = url.searchParams.get('tag');
-        if (!slug || url.pathname !== window.location.pathname || !sections.topic) {
-            return;
-        }
-        if (!sections.topic.options.some(function(option) { return option.key === slug; })) {
+        var slug = topicIn(url.hash);
+        if (!slug || url.pathname !== window.location.pathname) {
             return;
         }
         event.preventDefault();
@@ -564,8 +571,8 @@
         render();
     }
 
-    var initialTag = root.getAttribute('data-initial-tag');
-    if (initialTag && sections.topic) {
+    var initialTag = topicIn(window.location.hash);
+    if (initialTag) {
         state.pins.topic.push(initialTag);
     }
     root.hidden = false;

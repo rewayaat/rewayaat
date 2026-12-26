@@ -1,6 +1,6 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
-<!--
+<!--/*
   Shared chrome for the server-rendered pages (books, book, chapter).
 
   Fragment names deliberately avoid being HTML tag names. Thymeleaf's "::name" resolves
@@ -11,23 +11,23 @@
   These pages exist to be crawled, so everything on them is real HTML rendered by the
   server: the rest of the site builds its content in the browser, and a crawler that
   does not run scripts sees an empty shell.
--->
+*/-->
 <head th:fragment="sitehead">
     <meta charset="UTF-8"/>
     <title th:text="${seoTitle}">The Hadith Database</title>
     <meta name="description" th:content="${seoDescription}"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <link rel="canonical" th:href="${canonicalUrl}"/>
-    <!--
+    <!--/*
       Both languages name each other and themselves. Google reads an hreflang pair only
       when it is reciprocal, so the same set is emitted on the English and the Arabic
       page; a page with no Arabic version sets no alternates and is simply English.
-    -->
+    */-->
     <th:block th:if="${hreflangAlternates != null}">
         <link th:each="alt : ${hreflangAlternates}" rel="alternate"
               th:hreflang="${alt.key}" th:href="${alt.value}"/>
     </th:block>
-    <!-- A tag-filtered chapter is a slice of a page that is already indexed. -->
+    <!--/* A tag-filtered chapter is a slice of a page that is already indexed. */-->
     <meta th:if="${robotsDirective != null}" name="robots" th:content="${robotsDirective}"/>
 
     <meta property="og:locale" th:content="${isArabic} ? 'ar_AR' : 'en_US'" content="en_US"/>
@@ -36,13 +36,13 @@
     <meta property="og:title" th:content="${seoTitle}"/>
     <meta property="og:description" th:content="${seoDescription}"/>
     <meta property="og:url" th:content="${canonicalUrl}"/>
-    <!-- Pages that generate a card of their own set shareImageUrl; the rest keep the site card. -->
+    <!--/* Pages that generate a card of their own set shareImageUrl; the rest keep the site card. */-->
     <meta property="og:image"
           th:content="${shareImageUrl} ?: 'https://rewayaat.info/img/share-card.png'"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
-    <!-- A generated card shows this page's own text, so the page's title describes it.
-         The fallback card is the site mark and describes only the site. -->
+    <!--/* A generated card shows this page's own text, so the page's title describes it.
+         The fallback card is the site mark and describes only the site. */-->
     <meta property="og:image:alt"
           th:content="${shareImageUrl != null} ? ${seoTitle} : 'Rewayaat — a searchable database of Shia hadith in Arabic and English'"/>
     <meta name="twitter:card" content="summary_large_image"/>
@@ -53,22 +53,22 @@
     <meta name="twitter:image:alt"
           th:content="${shareImageUrl != null} ? ${seoTitle} : 'Rewayaat — a searchable database of Shia hadith in Arabic and English'"/>
 
-    <!-- A page with nothing structured to say says nothing. This tag went out empty on
+    <!--/* A page with nothing structured to say says nothing. This tag went out empty on
          every narrator page for want of a jsonLd, which is a tag a crawler has to parse
-         and an author has to wonder about. -->
+         and an author has to wonder about. */-->
     <script type="application/ld+json" th:utext="${jsonLd}" th:if="${jsonLd != null}"></script>
     <script type="application/ld+json" th:utext="${breadcrumbJsonLd}" th:if="${breadcrumbJsonLd != null}"></script>
 
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-    <!--
+    <!--/*
       Bootstrap ships a separate right-to-left build. The default one hard-codes its
       margins, padding and grid offsets as left and right rather than start and end, so
       under dir="rtl" the container is pushed off one edge and the page scrolls
       sideways. Loading the matching build is the fix; no override in manuscript.css can
       undo it, because the rules being fought are the layout primitives themselves.
-    -->
+    */-->
     <link th:if="${isArabic}"
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
           rel="stylesheet"/>
@@ -79,7 +79,7 @@
     <link href="/css/narrator-cards.css" rel="stylesheet" th:href="@{/css/narrator-cards.css}"/>
     <link href="/css/narrator-folio.css" rel="stylesheet" th:href="@{/css/narrator-folio.css}"/>
     <link th:if="${shelf != null}" href="/css/bookshelf.css" rel="stylesheet" th:href="@{/css/bookshelf.css}"/>
-    <!-- A page with styles of its own names its sheet here; the About page does. -->
+    <!--/* A page with styles of its own names its sheet here; the About page does. */-->
     <link th:if="${pageCss != null}" rel="stylesheet" th:href="@{${pageCss}}"/>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&family=Cormorant+Garamond:wght@500;600;700&family=Scheherazade+New:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
           rel="stylesheet"/>
@@ -87,11 +87,11 @@
           integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
           crossorigin="anonymous" referrerpolicy="no-referrer"/>
 
-    <!-- In the shared head rather than in each of books/book/chapter/volume, which is the
+    <!--/* In the shared head rather than in each of books/book/chapter/volume, which is the
          only thing those four pages have in common. The script waits for DOMContentLoaded,
-         so running from the head is safe. -->
-    <!-- Before the scripts below: they read window.I18N as they run, and without it the
-         announcement bar fell back to English on every page that uses this head. -->
+         so running from the head is safe. */-->
+    <!--/* Before the scripts below: they read window.I18N as they run, and without it the
+         announcement bar fell back to English on every page that uses this head. */-->
     <th:block th:replace="~{fragments/i18n-js :: i18n}"></th:block>
     <script src="/js/site-announcement.js" th:src="@{/js/site-announcement.js}" defer></script>
     <script src="/js/locale-preference.js" th:src="@{/js/locale-preference.js}" defer></script>
@@ -102,7 +102,7 @@
 </head>
 
 <body>
-<!--
+<!--/*
   The three links in the header, as one fragment.
 
   They lived inside sitenav, which most pages use — but updates.html and the search
@@ -114,8 +114,8 @@
   The links are the part that is genuinely the same everywhere, so they are the part
   that is shared. `current` names the page, so the right one is marked; anything
   unrecognised simply marks none, which is correct for the sign-in page.
--->
-<!--
+*/-->
+<!--/*
   The header's menu on a phone.
 
   It replaces the globe, which is the only one of these controls that had a place in
@@ -126,7 +126,7 @@
   The sign-in item is hidden by a body class the auth scripts already set rather than
   by anything in here, so it agrees with the chip at the other end of the row instead
   of racing it.
--->
+*/-->
 <div th:fragment="navmenu" class="nav-menu" data-nav-menu>
     <button type="button" class="top-action nav-menu__toggle" data-nav-menu-toggle
             aria-expanded="false" aria-label="Menu" th:aria-label="#{nav.menu}">
@@ -159,7 +159,7 @@
     </div>
 </div>
 
-<!--
+<!--/*
   The search field for every page that is not the search page itself.
 
   A plain form, not the Tom Select field the search page uses: these pages load
@@ -170,7 +170,7 @@
 
   It wears the same glass shell, so moving between a book page and the results does
   not look like moving between two sites.
--->
+*/-->
 <form th:fragment="navsearch" class="nav-search" role="search" method="get" data-nav-search
       th:action="@{${arPrefix} ?: '' } + '/'">
     <div class="search-entry-shell nav-search__shell">
@@ -179,10 +179,10 @@
                th:placeholder="#{search.navPlaceholder}" placeholder="Search narrations and narrators"
                th:aria-label="#{search.navPlaceholder}" aria-label="Search narrations and narrators"/>
         <button type="submit" class="btn btn-primary search-btn-with-border nav-search__btn">
-            <!-- Under 768px the word is hidden and this is the button's only label.
+            <!--/* Under 768px the word is hidden and this is the button's only label.
                  Without it the button was a blank 34px square on every hub and static
                  page, because the rule that hides the text is shared with the home
-                 page's button, which has carried the icon all along. -->
+                 page's button, which has carried the icon all along. */-->
             <i class="fa fa-search search-btn__icon-mobile" aria-hidden="true"></i>
             <span class="search-btn__text" th:text="#{search.button}">Search</span>
             <i class="fa fa-arrow-turn-down search-btn__enter" aria-hidden="true"></i>
@@ -216,9 +216,9 @@
             <div th:replace="~{fragments/site :: navlinks(${navCurrent} ?: 'books')}"></div>
             <div th:replace="~{fragments/site :: navsearch}"></div>
 
-            <!-- The same auth block the home page carries, down to the element ids, so a
+            <!--/* The same auth block the home page carries, down to the element ids, so a
                  reader signed in on the search page sees the same chip in the same place
-                 here rather than an apparently signed-out site. -->
+                 here rather than an apparently signed-out site. */-->
             <div class="menu-context-row ms-auto">
                 <div class="d-flex gap-2 top-actions flex-nowrap">
                     <button th:unless="${navCurrent == 'signin'}"
@@ -237,7 +237,7 @@
                         </button>
                         <div class="profile-dropdown d-none" id="authProfileMenu" aria-hidden="true"></div>
                     </div>
-                    <!--
+                    <!--/*
                       The language toggle. A globe rather than a word, because the icon
                       is read the same in both languages, and last in the row so it sits
                       on the outer edge of the bar - which mirrors on its own, since the
@@ -247,7 +247,7 @@
                       is navigation. For a signed-in reader the click is also recorded
                       against the account, which is what decides the language of the mail
                       we send them.
-                    -->
+                    */-->
                     <div th:replace="~{fragments/site :: navmenu}"></div>
                     <a th:if="${switchLocalePath != null}" class="top-action lang-toggle"
                        th:href="@{${switchLocalePath}}"
@@ -265,7 +265,7 @@
     </div>
 </nav>
 
-<!-- The visible trail, rendered from the same list the BreadcrumbList is built from. -->
+<!--/* The visible trail, rendered from the same list the BreadcrumbList is built from. */-->
 <nav th:fragment="crumbtrail" class="hub-crumbs" aria-label="Breadcrumb" th:aria-label="#{common.breadcrumb}">
     <th:block th:each="crumb, it : ${breadcrumbs}">
         <span th:if="${!it.first}" class="hub-crumbs__sep">/</span>
@@ -274,15 +274,15 @@
     </th:block>
 </nav>
 
-<!-- The ۞ divider the hadith cards already use, so the hub pages punctuate the
-     same way the rest of the site does. -->
+<!--/* The ۞ divider the hadith cards already use, so the hub pages punctuate the
+     same way the rest of the site does. */-->
 <div th:fragment="ornament" class="hub-ornament" aria-hidden="true">
     <span class="hub-ornament__line"></span>
     <span class="hub-ornament__mark">&#1758;</span>
     <span class="hub-ornament__line"></span>
 </div>
 
-<!--
+<!--/*
   A type-to-filter box over a long list. Only drawn where the list is long enough to
   be hard to scan: the caller passes the size and the threshold lives here, so every
   list on the site agrees about what "long" is.
@@ -291,7 +291,7 @@
   so a reader without scripts gets the complete, crawlable list and no dead control:
   the input is there but inert, which is why it carries no submit button and why the
   form refuses to submit.
--->
+*/-->
 <form th:fragment="hubfilter(unit, count)" th:if="${count > 10}"
       class="hub-filter" role="search" onsubmit="return false">
     <label class="visually-hidden" th:for="'hub-filter-' + ${unit}"
@@ -337,9 +337,9 @@
             <div>
                 <div class="site-footer__label" th:text="#{footer.contact}">Contact</div>
                 <div class="site-footer__links">
-                    <!-- The page, not the address. A mailto needs a desktop mail client,
+                    <!--/* The page, not the address. A mailto needs a desktop mail client,
                          arrives with no context, and cannot be validated or rate limited;
-                         the form carries the page the reader came from. -->
+                         the form carries the page the reader came from. */-->
                     <a href="/contact" th:href="@{${arPrefix} ?: '' } + '/contact'"
                        th:text="#{footer.contactPage}">Write to us</a>
                     <a href="https://github.com/rewayaat/rewayaat" target="_blank" rel="noopener noreferrer" th:text="#{footer.github}">GitHub Repository</a>

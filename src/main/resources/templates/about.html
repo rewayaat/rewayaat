@@ -5,12 +5,12 @@
 <nav th:replace="~{fragments/site :: sitenav}"></nav>
 
 <main>
-  <!--
+  <!--/*
     The sky: Imam Ali's saying, ten small books, and a turning Earth with the library's
     numbers on its rim. Everything here is real HTML a crawler can read; js/about-sky.js
     only paints the canvas behind it. The numbers are drawn on the rim by the script and
     kept here as a list for screen readers and crawlers.
-  -->
+  */-->
   <section class="sky" id="sky" th:attr="data-earth=@{/img/about/earth.webp},data-countries=@{/img/about/countries.png}" aria-labelledby="about-quote">
   <canvas id="sky-c" aria-hidden="true"></canvas>
   <svg id="rim" aria-hidden="true"></svg>
@@ -44,11 +44,11 @@
   <div class="reach"><span class="reach-t" th:utext="#{about.mission}">Our mission is to spread the light of the Ahlul Bayt across the globe, word by word.</span></div>
   </section>
 
-  <!--
+  <!--/*
     The ask. It is in the HTML on every host, so all hosts serve the same page, but it is
     shown only on rewayaat.info: the Academy's mirror of the site takes no money. SiteBrandAdvice forbids gating crawler-readable content by host, so
     the script decides, not the server.
-  -->
+  */-->
   <section class="give-band" id="support" hidden data-support aria-labelledby="support-title">
     <div class="give-band__inner">
       <div class="give-band__case">

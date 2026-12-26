@@ -1,6 +1,6 @@
 <!doctype html>
 <html th:lang="${htmlLang} ?: 'en'" th:dir="${htmlDir} ?: 'ltr'" lang="en" xmlns:th="http://www.thymeleaf.org">
-<!--
+<!--/*
   How to search, in the reader's language.
 
   This was a static file, which is why it was the last English-only page on the site: the
@@ -12,7 +12,7 @@
   which was checked against the running index rather than assumed - so an Arabic example
   would teach a query that does not work. The prose around them is what carries the
   language; the syntax is the syntax.
--->
+*/-->
 <head th:replace="~{fragments/site :: sitehead}"></head>
 <body>
 <nav th:replace="~{fragments/site :: sitenav}"></nav>
@@ -26,8 +26,8 @@
             <h1 class="hub-hero__title" th:text="#{tips.title}">Search Tips</h1>
             <div class="hub-hero__stats">
                 <span class="hub-stat">
-                    <!-- Counted, not written down. The old page said 32,519 in its markup,
-                         which is a number that goes stale silently. -->
+                    <!--/* Counted, not written down. The old page said 32,519 in its markup,
+                         which is a number that goes stale silently. */-->
                     <span class="hub-stat__value"
                           th:text="${#numbers.formatInteger(totalNarrations, 0, 'COMMA')}">32,519</span>
                     <span th:text="#{books.stat.narrations}">narrations</span>
@@ -70,8 +70,8 @@
                 <code>book:"Al-Kāfi"</code><br/>
                 <code>chapter:"The meaning of the intellect"</code>
             </p>
-            <!-- The field names are the query language, not prose, so they stay in the
-                 template rather than being repeated in both bundles. -->
+            <!--/* The field names are the query language, not prose, so they stay in the
+                 template rather than being repeated in both bundles. */-->
             <p class="tips-card__note"><span th:text="#{tips.field.fields}">Available fields:</span>
             <code>book</code>, <code>volume</code>, <code>part</code>,
             <code>section</code>, <code>chapter</code>, <code>number</code>, <code>source</code>,

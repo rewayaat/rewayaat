@@ -316,27 +316,25 @@ public class BookPageController {
         // Resolved first: the narrations, their tags and the facet bar are all named
         // in this language, and the tags were still being named in English here.
         PageLocale locale = PageLocale.of(request);
+        // A ?tag= URL is the same chapter with a topic picked, and the picking is done in the
+        // browser. Sent on before anything is built, so a crawler walking a chapter's topics
+        // costs a header each and not a page each.
+        if (tag != null) {
+            response.setStatus(HttpServletResponse.SC_MOVED_PERMANENTLY);
+            response.setHeader("Location", locale.prefix() + chapter.url()
+                    + (tag.isBlank() ? "" : "#tag=" + encode(tag.trim())));
+            return null;
+        }
         List<Map<String, Object>> all = narrationsIn(chapter, locale);
 
         // The chapter's filters (issue #170): topic and narrator, the search page's panel.
         // The page already holds every narration in the chapter, so the filtering is done
         // in the reader's browser by chapter-filter.js, over data-* the cards carry. A pick
         // is a button, not a link: no click makes a URL, and a crawler has nothing new to
-        // walk. The old ?tag= links each re-rendered the chapter on the server, some 19,600
-        // URLs of them, the pattern the November crawler fleet fed on.
+        // walk.
         List<Map<String, Object>> narrations = all;
-        List<Map<String, Object>> facets = tagFacets(all, null, chapter, locale);
-        model.addAttribute("tagFacets", facets);
+        model.addAttribute("tagFacets", tagFacets(all, null, chapter, locale));
         model.addAttribute("narratorFacets", narratorFacets(all, locale));
-        // A ?tag= URL still answers - card tag pills and bookmarks carry it - with the whole
-        // chapter and that topic picked. Only a topic the chapter holds is picked.
-        String askedTag = tag == null || tag.isBlank() ? null : tag.trim();
-        String activeTag = askedTag != null
-                && facets.stream().anyMatch(f -> askedTag.equals(f.get("slug"))) ? askedTag : null;
-        model.addAttribute("activeTag", activeTag);
-        // A filtered view is a slice of a page that is already indexed, so it points its
-        // canonical back at the whole chapter rather than competing with it.
-        model.addAttribute("robotsDirective", askedTag == null ? null : "noindex, follow");
 
         model.addAttribute("chapter", chapter);
         model.addAttribute("shelfBook", BookShelf.thumb(bookSlug));
