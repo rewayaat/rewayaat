@@ -473,8 +473,8 @@ function localeHref(path) {
                     + ' aria-expanded="' + (idx === 0) + '" data-hub-acc-toggle="' + idx + '">'
                     + item.line
                     + '</button>'
-                    + '<div class="hadith-sidecar__accordion-body hadith-sidecar__accordion-body--' + itemClass + '"'
-                    + (idx === 0 ? '' : ' hidden') + '>' + renderBody(item.raw, idx) + '</div>'
+                    + (renderBody ? '<div class="hadith-sidecar__accordion-body hadith-sidecar__accordion-body--' + itemClass + '"'
+                        + (idx === 0 ? '' : ' hidden') + '>' + renderBody(item.raw, idx) + '</div>' : '')
                     + '</div>';
             }).join('');
         if (items.length > 10) {
@@ -655,19 +655,11 @@ function localeHref(path) {
                           + escapeHtml(kind) + '</span>' : '');
             return {line: line, raw: item};
         });
-        // Like Related: the open row says why the verse matched; the verse itself and its
-        // tafsir are read below the narration, in the card's own panel.
+        // The rows only choose a verse; the verse and its tafsir are read below the
+        // narration, in the card's own panel.
         body.innerHTML = accordion(t('sidecar.noQuranicInsights',
                 'No Quranic insights were found for this narration.'), rows,
-            function (item) {
-                var reason = localeField(item, 'reason');
-                return reason
-                    ? '<div class="similar-reason-text">'
-                      + '<span class="similar-reason-label">'
-                      + escapeHtml(t('sidecar.whyMatched', 'Why this matched:')) + '</span> '
-                      + escapeHtml(reason) + '</div>'
-                    : '';
-            }, 'quran');
+            null, 'quran');
     }
 
     /**
@@ -743,9 +735,11 @@ function localeHref(path) {
 
     /**
      * The verse a narration is linked to, read below the narration: the verse itself on its
-     * own ground, why it is linked, then what the tafsir says. The sidecar only lists them.
+     * own ground, then what the tafsir says. The sidecar only lists them. The summary says
+     * how the hadith and the verse are linked; without one, the reason does.
      */
-    function inlineQuran(item) {
+    function inlineQuran(item, summary) {
+        var reason = summary ? '' : localeField(item, 'reason');
         var snippets = localSnippets(item);
         var surah = (window.I18N_LOCALE === 'ar' && item.surah_name_arabic) || item.surah_name_english || '';
         var kind = item.kind ? t('quran.kind.' + item.kind, '') : '';
@@ -817,7 +811,12 @@ function localeHref(path) {
               + '</div>'
             : '';
 
-        return '<div class="quran-insight">' + head + verse + tafsir + '</div>';
+        var why = reason
+            ? '<p class="quran-insight__why"><span class="similar-reason-label">'
+              + escapeHtml(t('sidecar.whyMatched', 'Why this matched:')) + '</span> ' + escapeHtml(reason) + '</p>'
+            : '';
+
+        return '<div class="quran-insight">' + head + verse + why + tafsir + '</div>';
     }
 
     /**
@@ -875,7 +874,7 @@ function localeHref(path) {
     /** Remembers what each panel loaded, so selecting a row can render it inline. */
     var loaded = new WeakMap();
 
-    function showInline(card, kind, index) {
+    function showInline(card, kind, index, chosen) {
         card.querySelectorAll('[data-hub-inline]').forEach(function (host) {
             host.classList.toggle('d-none', host.getAttribute('data-hub-inline') !== kind);
         });
@@ -888,12 +887,16 @@ function localeHref(path) {
         }
         // The explanation covers every verse, so choosing another verse leaves it as the reader had it.
         var kept = kind === 'quran' ? host.querySelector('.tafsir-explain') : null;
-        host.innerHTML = INLINE[kind](items[index]);
-        if (kind === 'quran' && store.explanation) {
+        var summary = kind === 'quran' ? TafsirExplanation.html(store.explanation) : '';
+        host.innerHTML = INLINE[kind](items[index], summary);
+        if (summary) {
             var panel = host.querySelector('.quran-insight');
             if (kept) { panel.appendChild(kept); }
-            else { panel.insertAdjacentHTML('beforeend', TafsirExplanation.html(store.explanation)); }
+            else { panel.insertAdjacentHTML('beforeend', summary); }
         }
+        // Opening the tab leaves a choice of verses on screen; choosing one, or having
+        // only one, goes to the verse and its summary.
+        if (kind === 'quran' && (chosen || items.length === 1)) { TafsirExplanation.reveal(host); }
         if (kind === 'similar') {
             linkMetaSegments(host, items[index]);
         }
@@ -931,7 +934,7 @@ function localeHref(path) {
             var body = toggle.closest('[data-hub-panel-body]');
             if (card && body) {
                 showInline(card, body.getAttribute('data-hub-panel-body'),
-                        parseInt(toggle.getAttribute('data-hub-acc-toggle'), 10));
+                        parseInt(toggle.getAttribute('data-hub-acc-toggle'), 10), true);
             }
             list.querySelectorAll('.hadith-sidecar__accordion-item').forEach(function (node) {
                 var active = node === item;

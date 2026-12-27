@@ -7267,7 +7267,7 @@ function setupVue(query, page, sortFields) {
             // The panel renders only once its content has loaded, and the
             // loading state has a minimum duration, so poll briefly rather
             // than guess at the timing.
-            revealNarrationPanel: function(narration, tab) {
+            revealNarrationPanel: function(narration, tab, chosen) {
                 var self = this;
                 var domId = this.narrationDomId(narration);
                 if (!domId || typeof window === 'undefined' || !window.requestAnimationFrame) {
@@ -7283,6 +7283,14 @@ function setupVue(query, page, sortFields) {
                     }
                     var card = document.getElementById(domId);
                     var panel = card ? card.querySelector('.hadith-inline-context') : null;
+                    if (panel && tab === 'quran') {
+                        // Opening the tab leaves a choice of verses on screen; choosing one,
+                        // or having only one, goes to the verse and its summary.
+                        if (chosen || narration.quranicInsightsItems.length === 1) {
+                            TafsirExplanation.reveal(panel);
+                        }
+                        return;
+                    }
                     if (panel && panel.scrollIntoView) {
                         // 'nearest' is deliberate: it does nothing when the panel is
                         // already visible, so the page is never yanked around.
@@ -7705,14 +7713,11 @@ function setupVue(query, page, sortFields) {
                 if (index < 0 || index >= narration.quranicInsightsItems.length) {
                     return;
                 }
-                if (narration.quranicInsightsActiveIndex === index) {
-                    narration.quranicInsightsActiveIndex = -1;
-                    return;
-                }
                 narration.quranicInsightsActiveIndex = index;
                 narration.sidecarActiveTab = 'quran';
                 this.$set(narration, 'quranTab', 0);
                 this.ensureQuranicInsightSourceSelection(narration.quranicInsightsItems[index]);
+                this.revealNarrationPanel(narration, 'quran', true);
             },
             /** An ayah number in Arabic-Indic digits, for the end-of-verse marker. */
             arabicDigits: function(n) {
