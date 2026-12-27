@@ -40,8 +40,9 @@ window.TafsirExplanation = (function () {
 
     /** Two facts: does the hadith mention the verse, and do the commentaries quote the hadith. */
     function labels(item) {
-        if (!item || !item.mention) { return ''; }
-        return '<span class="tafsir-labels"><span class="tafsir-label">' + esc(mention(item)) + '</span>'
+        if (!item || !item.cited) { return ''; }
+        return '<span class="tafsir-labels">'
+            + (item.mention ? '<span class="tafsir-label">' + esc(mention(item)) + '</span>' : '')
             + '<span class="tafsir-label tafsir-label--cited">'
             + esc(text('tafsir.cited.' + item.cited, CITED[item.cited] || '')) + '</span></span>';
     }
@@ -91,7 +92,7 @@ window.TafsirExplanation = (function () {
                     + '<cite>' + esc(field(s, 'book')) + '</cite>' + (place ? (arabic() ? '، ' : ', ') + place : '')
                     + (s.url ? ' <a href="' + esc(s.url) + '" target="_blank" rel="noopener">'
                         + esc(text('tafsir.openPage', 'Open the page')) + ' <i class="fa fa-external-link-alt fa-xs" aria-hidden="true"></i></a>' : '')
-                    + '</div><q class="tafsir-note__words" lang="ar" dir="rtl">' + esc(s.words) + '</q></div>';
+                    + '</div>' + (s.words ? '<q class="tafsir-note__words" lang="ar" dir="rtl">' + esc(s.words) + '</q>' : '') + '</div>';
             }).join('')
             + own.map(function (o) {
                 return '<div class="tafsir-note__own">' + esc(text(o[0], o[1])) + ': <a href="' + esc(hadithHref(o[2].id)) + '">'
