@@ -20005,3 +20005,170 @@ a.hadith-card__result-num--link:focus-visible {
     /* Left and right, not start and end: the close button is on the right in Arabic too. */
     .site-announcement { padding-left: 0.5rem; padding-right: 1.7rem; }
 }
+
+/* ========================================================================
+   WHAT THE COMMENTARIES SAY (Tafsir tab, 2026-12)
+   One explanation under the verse: its first lines, then the rest behind a
+   button. A footnote opens under the paragraph that cites it.
+   ======================================================================== */
+.tafsir-labels {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.35rem;
+}
+.tafsir-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.26rem 0.65rem;
+    border-radius: 999px;
+    background: #14263f;
+    color: #f3e5b8;
+    border: 1px solid #14263f;
+}
+.tafsir-label--cited {
+    background: var(--gold-bg);
+    color: #6f5413;
+    border-color: var(--gold-light);
+}
+.tafsir-explain .quran-insight__label::after { order: 1; }
+.tafsir-explain__chip {
+    order: 2;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #1f5f56;
+    background: #e8f3f0;
+    border: 1px solid #b9dad3;
+    border-radius: 999px;
+    padding: 0.12rem 0.55rem;
+}
+.tafsir-explain__body {
+    max-width: 74ch;
+    font-family: "Literata", Georgia, serif;
+    color: #1f2a37;
+}
+.tafsir-explain__h {
+    margin: 1.35rem 0 0.4rem;
+    font-family: "Cormorant Garamond", "Literata", serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #14263f;
+}
+.tafsir-explain__h:first-child { margin-top: 0.2rem; }
+.tafsir-explain__p {
+    margin: 0 0 0.8rem;
+    font-size: 1.03rem;
+    line-height: 1.8;
+}
+.tafsir-explain:not(.is-open) .tafsir-explain__body > :nth-child(n+3) { display: none; }
+.tafsir-explain:not(.is-open) .tafsir-explain__p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    overflow: hidden;
+}
+.tafsir-explain__close,
+.tafsir-explain.is-open .tafsir-explain__open { display: none; }
+.tafsir-explain.is-open .tafsir-explain__close { display: inline; }
+.tafsir-explain__more { margin: 0.1rem 0 0.9rem; }
+.tafsir-explain__report,
+.tafsir-note__own a,
+.tafsir-note__cite a {
+    color: #1f5f56;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+}
+.tafsir-fn {
+    appearance: none;
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    margin: 0;
+    padding: 0.1em 0.2em;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 0.68em;
+    font-weight: 700;
+    line-height: 1.2;
+    vertical-align: super;
+    color: #8a6a1c;
+    cursor: pointer;
+}
+.tafsir-fn-hold { white-space: nowrap; }
+.tafsir-note-box { scroll-margin: 5rem 0 1rem; }
+.tafsir-fn:hover,
+.tafsir-fn.is-active { background: #14263f; color: #f3e5b8; }
+.tafsir-fn:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.tafsir-note-box {
+    position: relative;
+    display: flex;
+    gap: 0.7rem;
+    margin: 0 0 1.1rem;
+    padding: 0.85rem 2.4rem 0.85rem 0.95rem;
+    background: #fbf7ea;
+    border: 1px solid #eadfb9;
+    border-radius: 10px;
+    font-family: "Inter", system-ui, sans-serif;
+}
+[dir="rtl"] .tafsir-note-box { padding: 0.85rem 0.95rem 0.85rem 2.4rem; }
+.tafsir-note-box > div,
+.tafsir-explain__list li > div { flex: 1; min-width: 0; }
+.tafsir-note-box__close {
+    position: absolute;
+    top: 0.25rem;
+    inset-inline-end: 0.3rem;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    background: none;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: #5b6b80;
+    cursor: pointer;
+}
+.tafsir-note__n { flex: none; font-weight: 800; font-size: 0.82rem; color: #8a6a1c; }
+.tafsir-note__lead { margin: 0 0 0.45rem; font-size: 0.88rem; line-height: 1.6; color: #1f2a37; }
+.tafsir-note__source + .tafsir-note__source,
+.tafsir-note__own { margin-top: 0.65rem; }
+.tafsir-note__cite,
+.tafsir-note__own { font-size: 0.84rem; line-height: 1.55; color: #33435a; }
+.tafsir-note__own { font-weight: 600; }
+.tafsir-note__words {
+    display: block;
+    margin-top: 0.2rem;
+    font-family: var(--font-arabic);
+    font-size: 1.2rem;
+    line-height: 1.95;
+    color: #1b2633;
+    quotes: "\00AB" "\00BB";
+}
+.tafsir-explain__list {
+    border-top: 1px solid rgba(30, 58, 95, 0.12);
+    padding: 0.55rem 0;
+    font-size: 0.86rem;
+    color: #33435a;
+}
+.tafsir-explain__list > summary { cursor: pointer; font-weight: 700; color: #1e3a5f; }
+.tafsir-explain__list > p { margin: 0.5rem 0 0; }
+.tafsir-explain__list ol { list-style: none; margin: 0.6rem 0 0; padding: 0; }
+.tafsir-explain__list li { display: flex; gap: 0.7rem; padding: 0.6rem 0; }
+.tafsir-explain__list li + li { border-top: 1px dashed rgba(30, 58, 95, 0.12); }
+[dir="rtl"] .tafsir-explain__body,
+[dir="rtl"] .tafsir-explain__h { font-family: "Noto Naskh Arabic", "Scheherazade New", serif; }
+[dir="rtl"] .tafsir-explain__p { font-size: 1.25rem; line-height: 2.05; }
+[dir="rtl"] .tafsir-explain__h { font-size: 1.35rem; line-height: 1.7; }
+[dir="rtl"] .tafsir-note-box,
+[dir="rtl"] .tafsir-explain__list,
+[dir="rtl"] .tafsir-label,
+[dir="rtl"] .tafsir-explain__chip { font-family: "Noto Naskh Arabic", "IBM Plex Sans Arabic", sans-serif; }
+[dir="rtl"] .tafsir-note__cite,
+[dir="rtl"] .tafsir-note__own,
+[dir="rtl"] .tafsir-note__lead { font-size: 1rem; line-height: 1.8; }
+@media (max-width: 768px) {
+    .quran-insight__head:has(.tafsir-labels) { flex-direction: column; align-items: flex-start; }
+    .tafsir-labels { justify-content: flex-start; }
+    .tafsir-fn { padding: 0.25em 0.4em; }
+}

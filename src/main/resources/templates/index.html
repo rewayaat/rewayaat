@@ -1195,7 +1195,8 @@
                                                     <span class="quran-insight__eyebrow" th:text="#{sidecar.quranicInsight}">Quranic Insight</span>
                                                     <span class="quran-insight__ref">{{ quranSurahName(activeQuranicInsight(narration)) }} &middot; {{ localeField(activeQuranicInsight(narration), 'verse_key') }}</span>
                                                 </div>
-                                                <span class="quran-insight__kind" v-if="quranKindLabel(activeQuranicInsight(narration))"
+                                                <span v-if="tafsirLabels(activeQuranicInsight(narration))" v-html="tafsirLabels(activeQuranicInsight(narration))"></span>
+                                                <span class="quran-insight__kind" v-else-if="quranKindLabel(activeQuranicInsight(narration))"
                                                       v-bind:class="'quran-insight__kind--' + activeQuranicInsight(narration).kind">{{ quranKindLabel(activeQuranicInsight(narration)) }}</span>
                                             </div>
                                             <figure class="quran-insight__verse">
@@ -1205,6 +1206,7 @@
                                                    v-if="activeQuranicInsight(narration).surah_number && activeQuranicInsight(narration).ayah_number"
                                                    v-bind:href="'https://al-islam.org/quran/surah/' + activeQuranicInsight(narration).surah_number + '/' + alIslamSurahSlug(activeQuranicInsight(narration)) + '/ayat/' + activeQuranicInsight(narration).ayah_number"><span th:text="#{sidecar.viewOnAlIslam}">View on Al-Islam.org</span> <i class="fa fa-external-link-alt fa-xs" aria-hidden="true"></i></a>
                                             </figure>
+                                            <div v-if="narration.tafsirExplanationHtml" v-html="narration.tafsirExplanationHtml"></div>
                                             <div class="quran-insight__tafsir" v-if="activeQuranicInsight(narration).tafsir_snippets.length > 0">
                                                 <div class="quran-insight__label" th:text="#{quran.fromTafsir}">From the tafsir</div>
                                                 <div class="quran-insight__tabs" role="tablist" v-if="activeQuranicInsight(narration).tafsir_snippets.length > 1">
@@ -1438,6 +1440,7 @@
 <!--/* Must precede the application scripts: they read window.I18N as they initialise. */-->
 <th:block th:replace="~{fragments/i18n-js :: i18n}"></th:block>
 <script src="/js/vue-components.js" th:src="@{/js/vue-components.js}"></script>
+<script src="/js/tafsir-explanation.js" th:src="@{/js/tafsir-explanation.js}"></script>
 <script src="/js/rewayaat.js" th:src="@{/js/rewayaat.js}"></script>
 <script src="/js/narrator-preview.js" th:src="@{/js/narrator-preview.js}" defer></script>
 <script src="/js/verse-links.js" th:src="@{/js/verse-links.js}" defer></script>

@@ -645,7 +645,7 @@ function localeHref(path) {
             var ref = item.verse_key || item.reference || ('Verse ' + (idx + 1));
             var surah = (window.I18N_LOCALE === 'ar' && item.surah_name_arabic)
                 || item.surah_name_english || t('js.quranicVerse', 'Quranic verse');
-            var kind = item.kind ? t('quran.kind.' + item.kind, '') : '';
+            var kind = TafsirExplanation.mention(item) || (item.kind ? t('quran.kind.' + item.kind, '') : '');
             var line = '<span class="hadith-sidecar__list-line quran-row-line">'
                 + '<span class="hadith-sidecar__list-text">' + escapeHtml(surah) + '</span>'
                 + sep()
@@ -760,8 +760,9 @@ function localeHref(path) {
             + '<span class="quran-insight__ref">' + escapeHtml(surah)
             + (surah ? ' &middot; ' : '') + escapeHtml(localeDigits(item.verse_key || '')) + '</span>'
             + '</div>'
-            + (kind ? '<span class="quran-insight__kind quran-insight__kind--' + escapeHtml(item.kind) + '">'
-                      + escapeHtml(kind) + '</span>' : '')
+            + (TafsirExplanation.labels(item)
+                || (kind ? '<span class="quran-insight__kind quran-insight__kind--' + escapeHtml(item.kind) + '">'
+                      + escapeHtml(kind) + '</span>' : ''))
             + '</div>';
 
         var verse = '<figure class="quran-insight__verse">'
@@ -885,7 +886,14 @@ function localeHref(path) {
             if (host) { host.classList.add('d-none'); }
             return;
         }
+        // The explanation covers every verse, so choosing another verse leaves it as the reader had it.
+        var kept = kind === 'quran' ? host.querySelector('.tafsir-explain') : null;
         host.innerHTML = INLINE[kind](items[index]);
+        if (kind === 'quran' && store.explanation) {
+            var panel = host.querySelector('.quran-insight');
+            if (kept) { panel.appendChild(kept); }
+            else { panel.insertAdjacentHTML('beforeend', TafsirExplanation.html(store.explanation)); }
+        }
         if (kind === 'similar') {
             linkMetaSegments(host, items[index]);
         }
@@ -1003,6 +1011,7 @@ function localeHref(path) {
                     spec.render(body, resp.data);
                     var store = loaded.get(card) || {};
                     store[wanted] = spec.items(resp.data);
+                    if (wanted === 'quran') { store.explanation = resp.data && resp.data.explanation; }
                     loaded.set(card, store);
                     showInline(card, wanted, 0);
                 })

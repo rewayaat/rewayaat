@@ -100,6 +100,10 @@ public class QuranicInsightsService {
                     .map(this::toOverviewMap)
                     .toList());
             payload.put("quotes", document.quotes());
+            // One explanation per narration, covering every verse it is linked to; absent for most.
+            if (document.explanation() != null) {
+                payload.put("explanation", document.explanation());
+            }
         } else if (!countOnly) {
             payload.put("candidates", List.of());
             payload.put("quotes", List.of());
@@ -150,7 +154,9 @@ public class QuranicInsightsService {
                     safeText(rawCandidate.get("reason_ar")),
                     safeText(rawCandidate.get("surah_name_arabic")),
                     Boolean.TRUE.equals(rawCandidate.get("quoted")),
-                    snippets
+                    snippets,
+                    safeText(rawCandidate.get("mention")),
+                    safeText(rawCandidate.get("cited"))
             );
             candidates.add(candidate);
         }
@@ -172,7 +178,8 @@ public class QuranicInsightsService {
                 safeText(source.get("hadith_semantic_english_hint_source")),
                 count,
                 candidates,
-                readQuotes(source.get("quotes"))
+                readQuotes(source.get("quotes")),
+                source.get("explanation")
         );
     }
 
@@ -386,6 +393,8 @@ public class QuranicInsightsService {
         payload.put("reason", candidate.reason());
         payload.put("reason_ar", candidate.reasonAr());
         payload.put("quoted", candidate.quoted());
+        payload.put("mention", candidate.mention());
+        payload.put("cited", candidate.cited());
         payload.put("tafsir_snippet_count", candidate.snippets().size());
         payload.put("sources", candidate.sourceNames());
         List<Map<String, Object>> snippets = new ArrayList<>();
@@ -480,7 +489,8 @@ public class QuranicInsightsService {
             String hadithEnglishHint,
             int count,
             List<Candidate> candidates,
-            List<Map<String, Object>> quotes) {
+            List<Map<String, Object>> quotes,
+            Object explanation) {
 
         private Candidate findCandidate(String verseKey) {
             String safeVerseKey = verseKey == null ? "" : verseKey.trim();
@@ -510,7 +520,9 @@ public class QuranicInsightsService {
             String reasonAr,
             String surahNameArabic,
             boolean quoted,
-            List<TafsirSnippet> snippets) {
+            List<TafsirSnippet> snippets,
+            String mention,
+            String cited) {
 
         private String referenceLabel() {
             if (!surahNameEnglish.isBlank() && ayahNumber > 0) {
