@@ -811,6 +811,7 @@ function localeHref(path) {
               + '</div>'
             : '';
 
+        // Shown only where there is no summary to read: the summary says it better.
         var why = reason
             ? '<p class="quran-insight__why"><span class="similar-reason-label">'
               + escapeHtml(t('sidecar.whyMatched', 'Why this matched:')) + '</span> ' + escapeHtml(reason) + '</p>'

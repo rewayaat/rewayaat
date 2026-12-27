@@ -1,5 +1,6 @@
 package com.rewayaat.config;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.regex.Pattern;
 
@@ -7,6 +8,7 @@ import jakarta.servlet.DispatcherType;
 import jakarta.servlet.Filter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponseWrapper;
 
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
@@ -43,6 +45,8 @@ public class StaticAssetConfig implements WebMvcConfigurer {
     private static final Pattern FINGERPRINTED = Pattern.compile("-[0-9a-f]{32}\\.[A-Za-z0-9]+$");
 
     private static final String CACHE_FOREVER = "max-age=31536000, public, immutable";
+
+    private static final String NEVER_STORE = "no-store";
 
     /**
      * Revalidate every time, but keep the 304s.
@@ -132,11 +136,51 @@ public class StaticAssetConfig implements WebMvcConfigurer {
             String path = ((HttpServletRequest) request).getRequestURI();
             if (!devMode && FINGERPRINTED.matcher(path).find()) {
                 ((HttpServletResponse) response).setHeader(HttpHeaders.CACHE_CONTROL, CACHE_FOREVER);
+                chain.doFilter(request, new UncachedErrors((HttpServletResponse) response));
+                return;
             }
             chain.doFilter(request, response);
         };
         FilterRegistrationBean<Filter> registration = new FilterRegistrationBean<>(filter);
         ASSET_DIRS.forEach(dir -> registration.addUrlPatterns("/" + dir + "/*"));
         return registration;
+    }
+
+    /**
+     * Takes the year-long header back when the answer turns out to be an error.
+     *
+     * <p>While a release rolls out, a page from the new version can ask the old one for a
+     * file it does not have yet. That 404 used to leave with the header above, and the CDN
+     * kept it: the new script then stayed missing after the release had finished.
+     */
+    private static final class UncachedErrors extends HttpServletResponseWrapper {
+
+        private UncachedErrors(HttpServletResponse response) {
+            super(response);
+        }
+
+        @Override
+        public void sendError(int status) throws IOException {
+            uncacheIfError(status);
+            super.sendError(status);
+        }
+
+        @Override
+        public void sendError(int status, String message) throws IOException {
+            uncacheIfError(status);
+            super.sendError(status, message);
+        }
+
+        @Override
+        public void setStatus(int status) {
+            uncacheIfError(status);
+            super.setStatus(status);
+        }
+
+        private void uncacheIfError(int status) {
+            if (status >= HttpServletResponse.SC_BAD_REQUEST) {
+                setHeader(HttpHeaders.CACHE_CONTROL, NEVER_STORE);
+            }
+        }
     }
 }
