@@ -2739,6 +2739,7 @@ function initSelect2(select2_id) {
         // Tom Select writes both of these itself, in English. They are the only two
         // strings in the suggestion list that are not the reader's own search terms.
         render: {
+            option: window.rewayaatSuggestion,
             option_create: function(data, escape) {
                 return '<div class="create">'
                     + t('js.addTerm', 'Add {0}\u2026').replace('{0}', '<strong>' + escape(data.input) + '</strong>')
@@ -2825,6 +2826,7 @@ function initSelect2(select2_id) {
                         ar: arabicPage ? en : ar,
                         pid: man.person_id,
                         slug: man.slug || '',
+                        matched: window.rewayaatMatchedName(man),
                         group: 'narrators'
                     };
                 });
@@ -6237,6 +6239,7 @@ function setupVue(query, page, sortFields) {
                                         // the other language, on the English site only
                                         other: self.arabicSite ? '' : (name === en ? ar : en),
                                         ar: ar, en: en, slug: man.slug || '',
+                                        matched: self.matchedName(man),
                                         imams: self.imamLine(man),
                                         count: count(Number(man.chains))
                                     };
@@ -6252,6 +6255,7 @@ function setupVue(query, page, sortFields) {
                             meta.push(escape(data.count));
                             return '<div class="search-facet__opt">'
                                 + '<div class="search-facet__opt-name"><bdi>' + escape(data.text) + '</bdi></div>'
+                                + (data.matched ? '<div class="narrator-option__matched">' + escape(data.matched) + '</div>' : '')
                                 + '<div class="search-facet__opt-meta">' + meta.join(' \u00b7 ') + '</div></div>';
                         },
                         item: function(data, escape) {
@@ -7204,6 +7208,10 @@ function setupVue(query, page, sortFields) {
                     return '#';
                 }
                 return '/narrator/' + narrator.person_id + (narrator.slug ? '/' + narrator.slug : '');
+            },
+            /** The name he answered by, where it is not the one shown (matched-name.js). */
+            matchedName: function(narrator) {
+                return window.rewayaatMatchedName(narrator);
             },
             fetchNarratorMatches: function(query) {
                 var self = this;

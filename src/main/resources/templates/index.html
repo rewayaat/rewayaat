@@ -181,6 +181,7 @@
                         <div class="narrator-strip__name" dir="rtl" lang="ar">{{ narrator.display_ar }}</div>
                         <!--/* The Arabic site stays Arabic: the Latin reading is for the English one. */-->
                         <div class="narrator-strip__name-en" v-if="narrator.display_en && !arabicSite">{{ narrator.display_en }}</div>
+                        <div class="narrator-strip__matched" v-if="matchedName(narrator)">{{ matchedName(narrator) }}</div>
                         <div class="narrator-strip__meta">
                             <span>{{ narratorCount(narrator.entry_count, 'narrators.entries') }}</span>
                             <span v-if="imamLine(narrator)">{{ imamLine(narrator) }}</span>
@@ -1436,6 +1437,7 @@
 <th:block th:replace="~{fragments/i18n-js :: i18n}"></th:block>
 <script src="/js/vue-components.js" th:src="@{/js/vue-components.js}"></script>
 <script src="/js/tafsir-explanation.js" th:src="@{/js/tafsir-explanation.js}"></script>
+<script src="/js/matched-name.js" th:src="@{/js/matched-name.js}"></script>
 <script src="/js/rewayaat.js" th:src="@{/js/rewayaat.js}"></script>
 <script src="/js/narrator-preview.js" th:src="@{/js/narrator-preview.js}" defer></script>
 <script src="/js/verse-links.js" th:src="@{/js/verse-links.js}" defer></script>

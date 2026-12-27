@@ -121,6 +121,14 @@
                 <div class="narrator-result__name-en"
                      th:if="${found.display_en != null and #locale.language != 'ar'}"
                      th:text="${found.display_en}">Transliterated</div>
+                <!--/* The name that answered, where it is not the one above it. */-->
+                <div class="narrator-result__matched" th:if="${found['matched'] != null}"
+                     th:with="name=${#locale.language == 'ar' ? (found['matched']['ar'] ?: found['matched']['en'])
+                                                              : (found['matched']['en'] ?: found['matched']['ar'])},
+                              kind=${found['matched']['kind']}"
+                     th:text="${kind == 'conjecture'} ? #{js.matched.conjecture(${name})}
+                              : (${kind == 'variant'} ? #{js.matched.variant(${name})}
+                              : (${kind == 'title'} ? #{js.matched.title(${name})} : #{js.matched.name(${name})}))">Also named al-Bazanti</div>
                 <!--/* A city or a year a record states but cannot show a passage for is
                      carried in its own field and printed faintly. «No book says where he
                      lived» and «a book says it and we will not vouch for it» are different

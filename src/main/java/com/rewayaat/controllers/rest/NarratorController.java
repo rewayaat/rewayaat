@@ -2,6 +2,7 @@ package com.rewayaat.controllers.rest;
 
 import com.rewayaat.mcp.NarrationRepository;
 import com.rewayaat.service.ArabicNames;
+import com.rewayaat.service.NarratorFinder;
 import com.rewayaat.service.NarratorService;
 import com.rewayaat.service.UiMessages;
 import io.swagger.v3.oas.annotations.Operation;
@@ -39,6 +40,9 @@ public class NarratorController {
     private static final int MAX_BRIEFS = 40;
 
     @Autowired
+    private NarratorFinder finder;
+
+    @Autowired
     private NarratorService narratorService;
 
     // Even an error a reader only meets as JSON is a string a reader meets, so it comes
@@ -57,6 +61,38 @@ public class NarratorController {
             "narrated_from", "narrated_to", "chain_from", "chain_to");
     private static final int PAIR_PAGE = 25;
     private static final int SNIPPET = 240;
+
+    /** Longer than any name the index holds; past it the words are not a name. */
+    private static final int LONGEST_NAME = 120;
+
+    /**
+     * Whether a man, by any of his names, narrated to or from this one. Asked by the box on
+     * the Teachers &amp; students tab; like the pair below, it is never linked.
+     */
+    @CrossOrigin(origins = {"*"}, allowCredentials = "false")
+    @RequestMapping(value = "/v1/narrators/{id}/find", method = RequestMethod.GET,
+                    produces = "application/json")
+    @ResponseBody
+    public ResponseEntity<Map<String, Object>> find(
+            @Parameter(name = "id", description = "The narrator whose page it is, «n000394»",
+                       required = true)
+            @PathVariable("id") String id,
+            @Parameter(name = "q", description = "A name, in Arabic or transliterated")
+            @RequestParam(value = "q", defaultValue = "") String query) {
+        Map<String, Object> payload = new LinkedHashMap<>();
+        String text = query.trim();
+        if (text.length() < 2 || text.length() > LONGEST_NAME) {
+            payload.put("ok", false);
+            return new ResponseEntity<>(payload, HttpStatus.BAD_REQUEST);
+        }
+        Map<String, Object> found = finder.find(id, text);
+        payload.put("ok", found != null);
+        if (found == null) {
+            return new ResponseEntity<>(payload, HttpStatus.NOT_FOUND);
+        }
+        payload.putAll(found);
+        return new ResponseEntity<>(payload, HttpStatus.OK);
+    }
 
     /**
      * The narrations in which one man stands right beside another in the chain.

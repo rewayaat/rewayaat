@@ -107,6 +107,7 @@
             ar: arabicSite() ? en : ar,
             pid: man.person_id,
             slug: man.slug || '',
+            matched: window.rewayaatMatchedName(man),
             group: 'narrators'
         };
     }
@@ -236,6 +237,7 @@
                 }).catch(function () { callback(); });
             },
             render: {
+                option: window.rewayaatSuggestion,
                 option_create: function (data, escape) {
                     return '<div class="create">'
                         + t('js.addTerm', 'Add {0}…')

@@ -243,10 +243,15 @@ public class NarratorService {
      * transliteration, so «الآدمي» and «Sahl b. Ziyad» both reach the same person.
      */
     public Map<String, Object> search(String query, int page, int pageSize) {
+        return search(query, page, pageSize, null);
+    }
+
+    /** The same search, among these men alone where {@code among} is given. */
+    Map<String, Object> search(String query, int page, int pageSize, java.util.Collection<String> among) {
         Map<String, Object> empty = new LinkedHashMap<>();
         empty.put("total", 0);
         empty.put("narrators", new ArrayList<>());
-        if (!enabled || query == null || query.trim().isEmpty()) {
+        if (!enabled || query == null || query.trim().isEmpty() || among != null && among.isEmpty()) {
             return empty;
         }
         String text = query.trim();
@@ -279,6 +284,9 @@ public class NarratorService {
                     .query(q -> q.bool(b -> b
                             .mustNot(n -> n.exists(e -> e.field("moved_to")))
                             .mustNot(n -> n.term(t -> t.field("kind").value("scholar")))
+                            .filter(among == null ? List.of() : List.of(
+                                    co.elastic.clients.elasticsearch._types.query_dsl.Query.of(
+                                            f -> f.ids(i -> i.values(List.copyOf(among))))))
                             .should(beginsOrIsTheName(text, whole))
                             .must(top -> top.functionScore(fs -> fs
                             // Three readings of the same name, the best of them scoring. The
@@ -387,6 +395,8 @@ public class NarratorService {
                 }
                 @SuppressWarnings("unchecked")
                 Map<String, Object> source = (Map<String, Object>) hit.source();
+                // «Bazanti» answers with «Ahmad ibn Muhammad ibn Abi Nasr»: say by which name.
+                source.put("matched", NameMatch.why(source, text));
                 narrators.add(source);
             }
             Map<String, Object> result = new LinkedHashMap<>();
@@ -397,7 +407,7 @@ public class NarratorService {
             result.put("narrators", narrators);
             long total = response.hits().total() == null ? narrators.size()
                     : response.hits().total().value();
-            result.put("named", names(provider, text, total));
+            result.put("named", among != null || names(provider, text, total));
             return result;
         } catch (Exception e) {
             LOGGER.warn("Narrator search failed for «{}»: {}", text, e.getMessage());
