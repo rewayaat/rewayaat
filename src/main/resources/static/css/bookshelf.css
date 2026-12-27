@@ -283,7 +283,15 @@
 @media (max-width: 768px) {
   .browse-shelf:not(.is-expanded) .shelf-book--overflow,
   .browse-shelf:not(.is-expanded) .shelf-book--gap { display: none; }
-  .browse-shelf .browse-book-drawer-toggle { margin-top: 0.75rem; }
+  /* The home page is the night sky, so the button is gold on it: the shared style is dark ink, unseen here. */
+  .browse-shelf .browse-book-drawer-toggle {
+    width: auto; min-width: 230px; min-height: 48px; margin: 0.25rem auto 0; padding: 0.7rem 1.6rem;
+    border: 1px solid rgba(233, 196, 106, .7); border-radius: 999px;
+    background: rgba(233, 196, 106, .12); color: #f7e3ae; font-size: 1rem;
+  }
+  .browse-shelf .browse-book-drawer-toggle:hover,
+  .browse-shelf .browse-book-drawer-toggle:active { background: rgba(233, 196, 106, .24); }
+  .browse-shelf .browse-book-drawer-toggle:focus-visible { outline: 2px solid #f7e3ae; outline-offset: 3px; }
 }
 
 /*
