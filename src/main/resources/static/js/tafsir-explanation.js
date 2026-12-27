@@ -182,5 +182,11 @@ window.TafsirExplanation = (function () {
         box.scrollIntoView({block: 'nearest', behavior: 'smooth'});
     });
 
-    return {html: html, labels: labels, mention: mention};
+    /** Brings the chosen verse, and the summary under it, to the top of the screen. */
+    function reveal(panel) {
+        var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        panel.scrollIntoView({behavior: still ? 'auto' : 'smooth', block: 'start'});
+    }
+
+    return {html: html, labels: labels, mention: mention, reveal: reveal};
 }());

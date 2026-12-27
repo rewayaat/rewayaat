@@ -1028,13 +1028,6 @@
                                                         </span>
                                                         <span class="quran-row-kind" v-if="quranKindLabel(item)" v-bind:class="'quran-row-kind--' + item.kind">{{ quranKindLabel(item) }}</span>
                                                     </button>
-                                                    <div class="hadith-sidecar__accordion-body hadith-sidecar__accordion-body--quran"
-                                                         v-if="qidx === narration.quranicInsightsActiveIndex && quranReason(item)">
-                                                        <div class="similar-reason-text">
-                                                            <span class="similar-reason-label" th:text="#{sidecar.whyMatched}">Why this matched:</span>
-                                                            {{ quranReason(item) }}
-                                                        </div>
-                                                    </div>
                                                 </div>
                                                 <button type="button" class="hadith-sidecar__show-more"
                                                         v-if="narration.quranicInsightsItems.length > 10 && !narration.quranShowAll"
@@ -1207,6 +1200,8 @@
                                                    v-bind:href="'https://al-islam.org/quran/surah/' + activeQuranicInsight(narration).surah_number + '/' + alIslamSurahSlug(activeQuranicInsight(narration)) + '/ayat/' + activeQuranicInsight(narration).ayah_number"><span th:text="#{sidecar.viewOnAlIslam}">View on Al-Islam.org</span> <i class="fa fa-external-link-alt fa-xs" aria-hidden="true"></i></a>
                                             </figure>
                                             <div v-if="narration.tafsirExplanationHtml" v-html="narration.tafsirExplanationHtml"></div>
+                                            <!--/* The summary says how the hadith and the verse are linked. Without one, the reason does. */-->
+                                            <p class="quran-insight__why" v-else-if="quranReason(activeQuranicInsight(narration))"><span class="similar-reason-label" th:text="#{sidecar.whyMatched}">Why this matched:</span> {{ quranReason(activeQuranicInsight(narration)) }}</p>
                                             <div class="quran-insight__tafsir" v-if="activeQuranicInsight(narration).tafsir_snippets.length > 0">
                                                 <div class="quran-insight__label" th:text="#{quran.fromTafsir}">From the tafsir</div>
                                                 <div class="quran-insight__tabs" role="tablist" v-if="activeQuranicInsight(narration).tafsir_snippets.length > 1">

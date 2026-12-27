@@ -6769,24 +6769,6 @@ body.is-resizing-sidecar * {
     margin-top: 0.7rem;
 }
 
-.hadith-sidecar__accordion-body--quran {
-    margin-top: 0.6rem;
-}
-
-.hadith-sidecar__accordion-body--quran .quranic-verse-english {
-    font-size: 0.84rem;
-    line-height: 1.58;
-    color: rgba(255, 255, 255, 0.88);
-    font-style: italic;
-}
-
-.hadith-sidecar__accordion-body--quran .quranic-verse-arabic {
-    margin-top: 0.55rem;
-    font-size: 1.04rem;
-    line-height: 1.76;
-    color: #f6fbff;
-}
-
 .hadith-sidecar__list-eyebrow {
     color: rgba(247, 225, 166, 0.82);
     font-size: 0.56rem;
@@ -17566,9 +17548,10 @@ body.is-search-mode .site-nav .search-entry-shell:focus-within {
    QURAN INSIGHT PANEL (below the narration, 2026-11)
    The verse on its own dark ground with a gold frame, so it never reads as
    part of the narration or the commentary; the tafsir follows on parchment.
-   The sidecar row carries "Why this matched", as Related does.
+   Choosing a verse in the sidecar scrolls here.
    ======================================================================== */
 .hadith-inline-context--quran:has(.quran-insight) {
+    scroll-margin-top: 5rem;
     background: #ffffff;
     border: 1px solid rgba(30, 58, 95, 0.12);
     border-left: 1px solid rgba(30, 58, 95, 0.12);
@@ -17710,7 +17693,16 @@ body.is-search-mode .site-nav .search-entry-shell:focus-within {
     background: linear-gradient(90deg, rgba(200, 162, 61, 0.5), transparent);
 }
 
-/* Sidecar: kind tag on the row, the reason in the open row */
+/* Why the verse is linked, only where there is no summary to say it */
+.quran-insight__why {
+    margin: 0.9rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #4a5568;
+}
+.quran-insight__why .similar-reason-label { color: #1e3a5f; }
+
+/* Sidecar: kind tag on the row */
 .quran-row-kind {
     display: inline-block;
     margin-top: 0.3rem;
@@ -17723,12 +17715,6 @@ body.is-search-mode .site-nav .search-entry-shell:focus-within {
     background: rgba(200, 162, 61, 0.16);
     color: #f3e5b8;
     border: 1px solid rgba(200, 162, 61, 0.35);
-}
-.hadith-sidecar__accordion-body--quran {
-    padding: 0.4rem 0.75rem 0.6rem;
-}
-.hadith-sidecar__accordion-body--quran:empty {
-    display: none;
 }
 .hadith-sidecar__list-item--quran .quran-row-kind {
     align-self: flex-start;
