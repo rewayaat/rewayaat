@@ -68,6 +68,12 @@ public class NarratorPageController {
     private ProminentNarrators prominent;
 
     @Autowired
+    private com.rewayaat.service.NarratorDirectory directory;
+
+    @Autowired
+    private NarratorDirectoryController lists;
+
+    @Autowired
     private com.rewayaat.service.Honorifics honorifics;
 
     @Autowired
@@ -99,6 +105,7 @@ public class NarratorPageController {
                 : narratorService.search(text, page, PER_PAGE);
         long total = ((Number) found.getOrDefault("total", 0)).longValue();
 
+        model.addAttribute("navCurrent", "narrators");
         model.addAttribute("query", text);
         // Landing here with nothing typed used to show a search box and an empty page, which
         // tells a reader who does not already have a name in mind nothing at all. The books
@@ -109,6 +116,12 @@ public class NarratorPageController {
                 : List.of();
         if (text.isEmpty()) {
             model.addAttribute("prominentNarrators", browse);
+            model.addAttribute("byLetter", directory.letters());
+            model.addAttribute("byBook", directory.books());
+            List<Map<String, Object>> byImam = new ArrayList<>();
+            directory.imams().forEach((imam, men) -> byImam.add(Map.of("imam", imam,
+                    "name", lists.imamName(imam, locale), "men", localeDigits.grouped(men))));
+            model.addAttribute("byImam", byImam);
         }
         model.addAttribute("results", found.get("narrators"));
         model.addAttribute("total", total);

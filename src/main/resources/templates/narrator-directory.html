@@ -1,0 +1,54 @@
+<!doctype html>
+<html th:lang="${htmlLang} ?: 'en'" th:dir="${htmlDir} ?: 'ltr'" lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/site :: sitehead}"></head>
+<body>
+<nav th:replace="~{fragments/site :: sitenav}"></nav>
+
+<main class="container py-3">
+    <nav th:replace="~{fragments/site :: crumbtrail}"></nav>
+
+    <header class="hub-hero">
+        <div class="hub-hero__eyebrow" th:text="#{narrators.eyebrow}">Rijāl</div>
+        <h1 class="hub-hero__title" th:text="${heading}">Narrators in Rijāl al-Najāshī</h1>
+        <p class="hub-hero__lede" th:text="${lead}">Who is listed here.</p>
+    </header>
+    <p class="rijal-books__about" th:if="${about != null}" th:text="${about}">What the book is.</p>
+    <p class="narrator-list__where" th:if="${where != null}" th:text="${where}">Page 2 of 7</p>
+
+    <!--/* Names, not cards: two hundred to a page, and what tells two men of one name apart
+         is the Arabic beside the English and the city he lived in. */-->
+    <ul class="narrator-list">
+        <li class="narrator-list__row" th:each="man : ${men}"
+            th:with="city=${isArabic ? man.cityAr : man.cityEn}">
+            <a th:href="${arPrefix} + ${man.path}">
+                <span class="narrator-list__en" th:if="${!isArabic}" th:text="${man.nameEn}">Zurarah ibn A'yan</span>
+                <span class="narrator-list__ar" dir="rtl" lang="ar" th:text="${man.nameAr}">زرارة بن أعين</span>
+            </a>
+            <span class="narrator-list__city" th:unless="${#strings.isEmpty(city)}" th:text="${city}">Kufa</span>
+        </li>
+    </ul>
+
+    <nav class="narrator-pages" th:unless="${#lists.isEmpty(pages)}"
+         th:attr="aria-label=#{narrators.resultsLabel}">
+        <th:block th:each="link : ${pages}">
+            <a th:unless="${link.url.isEmpty()}" th:href="${link.url}" th:text="${link.label}">2</a>
+            <span th:if="${link.url.isEmpty()}" aria-current="page" th:text="${link.label}">1</span>
+        </th:block>
+    </nav>
+
+    <nav class="hub-pager" th:if="${prevUrl != null or nextUrl != null}">
+        <a class="hub-pager__link hub-pager__link--prev" th:if="${prevUrl != null}" th:href="${prevUrl}" rel="prev">
+            <span class="hub-pager__meta"><span class="hub-pager__title"
+                  th:text="#{narrator.pager.previous}">Previous</span></span>
+        </a>
+        <a class="hub-pager__link hub-pager__link--next" th:if="${nextUrl != null}" th:href="${nextUrl}" rel="next">
+            <span class="hub-pager__meta"><span class="hub-pager__title"
+                  th:text="#{narrators.more}">More narrators</span></span>
+        </a>
+    </nav>
+</main>
+
+<footer th:replace="~{fragments/site :: sitefooter}"></footer>
+<th:block th:replace="~{fragments/site :: analytics}"></th:block>
+</body>
+</html>
