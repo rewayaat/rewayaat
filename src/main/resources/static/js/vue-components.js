@@ -285,8 +285,8 @@
                         var s = String(val).replace(/<[^>]*>/g, '').trim().toLowerCase();
                         return s !== '' && s !== 'content';
                     },
-                    // The asterisk after a publisher's name: publisher-edits.js opens it. The
-                    // Arabic site shows no translation, so it has no changes to explain.
+                    // The asterisk after a publisher's name: publisher-edits.js marks the
+                    // changes in the hadith text. English site only.
                     editMark: function() {
                         var edits = this.narration.publisher_edits;
                         if (!Array.isArray(edits) || !edits.length || window.I18N_LOCALE === 'ar') {
@@ -295,8 +295,8 @@
                         var attr = function(value) {
                             return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
                         };
-                        return '<button type="button" class="edit-mark" aria-haspopup="dialog" aria-expanded="false" aria-label="'
-                            + attr(t('js.publisherEdits.open', 'See what we changed in this translation'))
+                        return '<button type="button" class="edit-mark" aria-expanded="false" aria-label="'
+                            + attr(t('js.publisherEdits.open', 'Show what we changed in this hadith'))
                             + '" data-edits="' + attr(JSON.stringify(edits)) + '">*</button>';
                     },
                     escapeHtml: function(value) {
