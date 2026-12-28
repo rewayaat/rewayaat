@@ -190,9 +190,20 @@
                           th:text="#{narrator.gens.marked(${@honorifics.join(isArabic
                                      and !#lists.isEmpty(narrator.life['imams_ar'])
                                      ? narrator.life['imams_ar'] : narrator.life.imams,
-                                     isArabic ? '، ' : ', ', isArabic)})}">in gold: al-Riḍā</span>
+                                     isArabic ? '، ' : ', ', isArabic)})}">marked: al-Riḍā</span>
                 </th:block>
             </p>
+            <!--/* A scholar's own words about a listing, never ours: al-Ṭūsī on Abū Mikhnaf
+                 under ʿAlī. Where the books say nothing about a listing, neither does the page. */-->
+            <details class="rijal__gens-notes" th:unless="${#lists.isEmpty(narrator['generation_notes'])}">
+                <summary th:text="#{narrator.gens.notes}">What the books say about these listings</summary>
+                <blockquote th:each="note : ${narrator['generation_notes']}">
+                    <cite th:text="${isArabic ? (note['book_title_ar'] ?: note['book_title'])
+                                              : note['book_title']}">Rijal al-Tusi</cite>
+                    <p lang="ar" dir="rtl" th:text="'«' + ${note['quote_ar']} + '»'">«…»</p>
+                    <p th:unless="${isArabic}" th:text="${note['quote_en']}">In my view this is a mistake.</p>
+                </blockquote>
+            </details>
             </div>
 
             <!--/* Each of these says what it is. Unlabelled they were three pills reading

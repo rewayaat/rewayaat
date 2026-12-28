@@ -201,10 +201,18 @@ _NAMES = {}
 
 # --- dates -----------------------------------------------------------------------------
 
+def dated_by(life):
+    """The Imams that place him in time: those the books list him under, but one of the books
+    itself calls a mistake (al-Ṭūsī of Abū Mikhnaf under ʿAlī) is shown and not counted."""
+    life = life or {}
+    named, rejected = life.get("imams") or [], set(life.get("imams_rejected") or [])
+    return [i for i in named if i not in rejected] or named
+
+
 def _span(doc):
     """(year his first Imam died, year his last died), and the year he died himself."""
     life = (doc or {}).get("life") or {}
-    order = [IMAM_ORDER.index(i) for i in life.get("imams") or [] if i in IMAM_ORDER]
+    order = [IMAM_ORDER.index(i) for i in dated_by(life) if i in IMAM_ORDER]
     years = (IMAM_DIED[min(order)], IMAM_DIED[max(order)]) if order else None
     return years, life.get("died")
 
@@ -1155,7 +1163,7 @@ def beyond_his_reach(doc, iid):
     if ordinal >= len(IMAM_DIED):
         return False
     life = doc.get("life") or {}
-    order = [IMAM_ORDER.index(i) for i in life.get("imams") or [] if i in IMAM_ORDER]
+    order = [IMAM_ORDER.index(i) for i in dated_by(life) if i in IMAM_ORDER]
     if order and (IMAM_DIED[min(order)] - IMAM_DIED[ordinal] > PUPIL_TOO_LATE
                   or IMAM_DIED[ordinal] - IMAM_DIED[max(order)] > TEACHER_TOO_LATE):
         return True
@@ -1673,7 +1681,7 @@ def imam_students_too_late(doc, by_id):
     for field in ("chain_to", "narrated_to"):
         for row in doc.get(field) or []:
             man = by_id.get(row.get("person_id"))
-            known = [_IMAM_AT[n] for n in ((man or {}).get("life") or {}).get("imams") or [] if n in _IMAM_AT]
+            known = [_IMAM_AT[n] for n in dated_by((man or {}).get("life")) if n in _IMAM_AT]
             if known and min(known) >= at + 2:
                 row["era_doubt"] = True
                 STATS["an Imam's pupils the books place only with later Imams, marked"] += 1
