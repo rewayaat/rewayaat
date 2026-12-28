@@ -94,7 +94,10 @@
                                 <a class="meta-text link" th:if="${item['url']} != null"
                                    th:href="${item['url']}" th:text="${item.value}">Value</a>
                                 <div class="meta-text" th:if="${item['url']} == null"
-                                     th:text="${item.value}">Value</div>
+                                     ><th:block th:text="${item.value}">Value</th:block><button type="button"
+                                        class="edit-mark" th:if="${item['edits']} != null"
+                                        th:attr="data-edits=${item['edits']},aria-label=#{js.publisherEdits.open}"
+                                        aria-haspopup="dialog" aria-expanded="false">*</button></div>
                             </div>
                         </div>
                     </div>

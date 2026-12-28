@@ -51,7 +51,9 @@ public class HadithCardFactory {
                 // printed isnad into links. Without them the card still draws its RIJAL
                 // panel from chain_people, so the omission read as "the panel works, the
                 // chain is plain text" rather than as a missing field.
-                "chain_people", "chain_links", "chain_links_en"));
+                "chain_people", "chain_links", "chain_links_en",
+                // What we changed in a publisher's translation, shown behind the asterisk.
+                "publisher_edits"));
         for (String field : translated) {
             fields.add(field);
             fields.add(field + "_ar");
@@ -390,6 +392,11 @@ public class HadithCardFactory {
                 localised(source, "edition", str(source.get("edition")), locale), null, locale);
         addRow(rows, "fa fa-building", label("card.publisher", locale),
                 localised(source, "publisher", str(source.get("publisher")), locale), null, locale);
+        // The Arabic site does not show the translation, so it has no changes to explain.
+        if (source.get("publisher_edits") instanceof List<?> edits && !edits.isEmpty()
+                && !rows.isEmpty() && !locale.isArabic() && !str(source.get("publisher")).isBlank()) {
+            rows.get(rows.size() - 1).put("edits", write(edits));
+        }
         return rows;
     }
 

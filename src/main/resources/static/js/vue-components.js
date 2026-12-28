@@ -246,7 +246,7 @@
                                 key: 'publisher',
                                 icon: 'fa fa-building',
                                 label: t('js.publisher', 'Publisher'),
-                                html: this.markedText(localeField(this.narration, 'publisher')),
+                                html: this.markedText(localeField(this.narration, 'publisher')) + this.editMark(),
                                 clickable: false
                             });
                         }
@@ -284,6 +284,20 @@
                         if (!val) return false;
                         var s = String(val).replace(/<[^>]*>/g, '').trim().toLowerCase();
                         return s !== '' && s !== 'content';
+                    },
+                    // The asterisk after a publisher's name: publisher-edits.js opens it. The
+                    // Arabic site shows no translation, so it has no changes to explain.
+                    editMark: function() {
+                        var edits = this.narration.publisher_edits;
+                        if (!Array.isArray(edits) || !edits.length || window.I18N_LOCALE === 'ar') {
+                            return '';
+                        }
+                        var attr = function(value) {
+                            return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+                        };
+                        return '<button type="button" class="edit-mark" aria-haspopup="dialog" aria-expanded="false" aria-label="'
+                            + attr(t('js.publisherEdits.open', 'See what we changed in this translation'))
+                            + '" data-edits="' + attr(JSON.stringify(edits)) + '">*</button>';
                     },
                     escapeHtml: function(value) {
                         var div = document.createElement('div');
