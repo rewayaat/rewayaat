@@ -1,0 +1,87 @@
+[
+ {
+  "record": "n002698",
+  "keep": [
+   "tusi:1600",
+   "tusi:3895",
+   "ardabili:722",
+   "khoei:29141",
+   "khoei:29196"
+  ],
+  "why": "al-Khoei's entry on ʿUbayd Allāh stood on his brother ʿAbd Allāh's page; al-Ṭūsī calls ʿAbd Allāh «أخو عبيد الله».",
+  "quote": "عبيد الله بن الوليد الوصافي: قال النجاشي: \" عبيد الله بن الوليد الوصافي: عربي، ثقة",
+  "apart": [
+   "khoei:29447"
+  ]
+ },
+ {
+  "record": "n003922",
+  "keep": [
+   "khoei:25529",
+   "khoei:25530"
+  ],
+  "why": "al-Ṭūsī lists three men of this name, (91), (92) and (93); al-Khoei keeps them apart. al-Khoei calls it far-fetched that al-Kilābī is al-Khazzāz.",
+  "quote": "الحسين بن كثير القلانسي: الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (93)",
+  "apart_groups": [
+   [
+    "khoei:25531"
+   ],
+   [
+    "khoei:25532"
+   ]
+  ]
+ },
+ {
+  "record": "n024245",
+  "keep": [
+   "tusi:3308",
+   "ardabili:5264"
+  ],
+  "why": "The listing of al-Ṣayrafī stood on al-Shaybānī's page.",
+  "quote": "عبد الله بن الحسن: الصيرفي الكوفي: من أصحاب الصادق (عليه السلام)، رجال الشيخ (95)",
+  "apart": [
+   "khoei:28733"
+  ]
+ },
+ {
+  "record": "n027687",
+  "keep": [
+   "tusi:2297",
+   "tusi:2316",
+   "ardabili:3142"
+  ],
+  "why": "The listing of al-Bajalī stood on al-Hamdānī's page.",
+  "quote": "الحسن بن سعيد: البجلي الأحمسي الكوفي: من أصحاب الصادق (عليه السلام)، رجال الشيخ (33)",
+  "apart": [
+   "khoei:24779"
+  ]
+ },
+ {
+  "record": "n003070",
+  "keep": [
+   "tusi:4168",
+   "ardabili:1201",
+   "khoei:32598"
+  ],
+  "why": "The listing of al-Kindī stood on al-Bakrī's page.",
+  "quote": "محمد بن حيان الكندي: مولاهم، كوفي، أبو إسماعيل، أسند عنه",
+  "apart": [
+   "khoei:32599"
+  ]
+ },
+ {
+  "record": "n002644",
+  "keep": [
+   "tusi:416",
+   "ardabili:654",
+   "khoei:28658",
+   "khoei:29116",
+   "khoei:29166"
+  ],
+  "why": "A companion of al-Ṣādiq stood on a Companion's page.",
+  "quote": "عبد الله بن ميسرة الكوفي (ق)",
+  "apart": [
+   "ardabili:714"
+  ]
+ }
+]
