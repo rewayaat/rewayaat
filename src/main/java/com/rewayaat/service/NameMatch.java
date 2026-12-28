@@ -19,6 +19,10 @@ import java.util.regex.Pattern;
  */
 public final class NameMatch {
 
+    /** What of a narrator this reads, and who he is. */
+    static final List<String> FIELDS = List.of("person_id", "slug", "display_ar", "display_en", "also_named",
+            "names_ar", "names_en", "kunyahs_ar", "titles", "nisbas_ar", "nisbas_en");
+
     /** No name of his holds every word. */
     static final int NONE = Integer.MAX_VALUE;
 

@@ -37,7 +37,7 @@ class NarratorFinderTest {
 
     private void answers(List<Map<String, Object>> among, List<Map<String, Object>> everyone) {
         when(narrators.search(anyString(), anyInt(), anyInt(), any()))
-                .thenReturn(Map.of("total", among.size(), "narrators", among));
+                .thenReturn(Map.of("total", among.size(), "named", true, "narrators", among));
         when(narrators.search(anyString(), anyInt(), anyInt()))
                 .thenReturn(Map.of("total", everyone.size(), "named", true, "narrators", everyone));
     }
@@ -66,13 +66,24 @@ class NarratorFinderTest {
     }
 
     @Test
-    void aNarrationHeldOnBothPagesIsCountedOnce() {
-        sahl.put("chain_from", List.of(row("n2", "a", "b")));
+    void aNarrationHeldInTwoRowsIsCountedOnce() {
         basir.put("chain_to", List.of(row("n1", "b", "c")));
-        answers(List.of(basir), List.of(basir));
+        basir.put("narrated_to", List.of(row("n1", "a", "b")));
+        answers(List.of(), List.of(basir));
         Map<String, Object> found = finder.find("n1", "Abu Basir");
         assertEquals(1, list(found, "linked").size());
         assertEquals(3, ((Map<?, ?>) list(found, "linked").get(0)).get("narrations"));
+    }
+
+    @Test
+    void everyRowOfHisListsThatAnswersIsKept() {
+        List<Map<String, Object>> many = java.util.stream.IntStream.range(10, 70)
+                .mapToObj(i -> man("n" + i, "Muhammad " + i)).toList();
+        sahl.put("chain_from", many);
+        answers(many, List.of());
+        Map<String, Object> found = finder.find("n1", "Muhammad");
+        assertEquals(60, list(found, "matches").size());
+        assertTrue(list(found, "linked").isEmpty());
     }
 
     @Test
@@ -100,7 +111,23 @@ class NarratorFinderTest {
         sahl.put("narrated_from", List.of(Map.of("name", "أبو بصير", "books", List.of("Al-Fihrist"))));
         answers(List.of(), List.of());
         Map<String, Object> found = finder.find("n1", "ابا بصير");
-        assertEquals("أبو بصير", ((Map<?, ?>) list(found, "unidentified").get(0)).get("name"));
+        assertEquals(java.util.Set.of("أبو بصير"), found.get("unidentified"));
+    }
+
+    @Test
+    void punctuationKeepsNobody() {
+        sahl.put("chain_from", List.of(row("n2", "a")));
+        answers(List.of(basir), List.of(basir));
+        assertTrue(list(finder.find("n1", "(*"), "matches").isEmpty());
+    }
+
+    @Test
+    void aFailedSearchIsNotNobody() {
+        sahl.put("chain_from", List.of(row("n2", "a")));
+        when(narrators.search(anyString(), anyInt(), anyInt(), any())).thenReturn(Map.of("total", 0));
+        when(narrators.search(anyString(), anyInt(), anyInt())).thenReturn(Map.of("total", 0));
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalStateException.class,
+                () -> finder.find("n1", "Abu Basir"));
     }
 
     @Test

@@ -504,7 +504,7 @@ a.hub-stat:focus-visible {
 
 #narrator-view .chains__row {
     padding: 0.62rem 0.6rem;
-    gap: 1.2rem;
+    gap: 0.15rem 1.2rem;
 }
 
 #narrator-view .chains__name { font-size: 0.97rem; }
@@ -1404,13 +1404,6 @@ html[lang="ar"] #narrator-view .narrator-names__group-label { font-size: 0.95rem
 
 #narrator-view .finder__results .chains__list { margin-top: 0.9rem; }
 
-#narrator-view .finder__heading {
-    margin: 1.2rem 0 -0.4rem;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text-secondary, #4a5568);
-}
-
 #narrator-view .finder__who { flex: 1 1 16rem; min-width: 0; }
 
 #narrator-view .finder__matched,
@@ -1425,16 +1418,40 @@ html[lang="ar"] #narrator-view .narrator-names__group-label { font-size: 0.95rem
 
 #narrator-view .finder__matched { color: var(--text, #1a1a2e); }
 
-#narrator-view .finder__side {
-    font-weight: 600;
-    color: var(--text-secondary, #4a5568);
-}
-
 /* After the label, not before the button: there it was underlined with the count. */
-#narrator-view .finder__side::after,
 #narrator-view .finder__doubt::after {
     content: "\00a0·\00a0";
     font-weight: 400;
+    color: var(--rv-quiet);
+}
+
+/* On a phone three books and a count are wider than the screen: they go under the name. */
+@media (max-width: 640px) {
+    #narrator-view .chains__row { flex-wrap: wrap; }
+    #narrator-view .chains__books { flex: 0 1 auto; text-align: start; }
+}
+
+/* The lists below, narrowed to the name typed: what does not answer goes, what does is
+   tinted, and the words that answered are marked. */
+#narrator-view .chains__row[hidden],
+#narrator-view .is-filtered .chains__basis,
+#narrator-view .is-filtered .chains__sub,
+#narrator-view .is-filtered .chains__note { display: none; }
+
+#narrator-view .is-filtered .chains__side .chains__row,
+#narrator-view .is-filtered .chains__imams .chains__row { background: var(--gold-bg, #fdf8ed); }
+
+#narrator-view mark.finder__hit {
+    padding: 0.05em 0.15em;
+    border-radius: 3px;
+    background: #f3dc95;
+    color: inherit;
+}
+
+#narrator-view .finder__empty {
+    margin: 0;
+    padding: 0.62rem 0.6rem;
+    font-size: 0.9rem;
     color: var(--rv-quiet);
 }
 

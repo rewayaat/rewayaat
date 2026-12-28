@@ -41,6 +41,8 @@ public class NarratorService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(NarratorService.class);
     private static final int MAX_PAGE_SIZE = 50;
+    /** More people than any one man's teachers and pupils. */
+    static final int LONGEST_LIST = 5000;
 
     /**
      * The names a query is tried against, a heading weighing more than a name an entry merely
@@ -255,7 +257,8 @@ public class NarratorService {
             return empty;
         }
         String text = query.trim();
-        int size = Math.min(Math.max(pageSize, 1), MAX_PAGE_SIZE);
+        // A man's own lists are filtered whole; everyone else is read a page at a time.
+        int size = Math.min(Math.max(pageSize, 1), among == null ? MAX_PAGE_SIZE : LONGEST_LIST);
         int from = Math.max(page - 1, 0) * size;
         boolean whole = wholeNameMatters(text);
         try (ESClientProvider provider = new ESClientProvider()) {
@@ -385,8 +388,9 @@ public class NarratorService {
                             .scoreMode(FunctionScoreMode.Sum)
                             .boostMode(FunctionBoostMode.Multiply)))))
                     // a result row needs the names and the counts, not every entry's full text
-                    .source(src -> src.filter(f -> f.excludes("entries", "narrated_from",
-                            "narrated_to"))), Map.class);
+                    .source(src -> src.filter(f -> among == null
+                            ? f.excludes("entries", "narrated_from", "narrated_to")
+                            : f.includes(NameMatch.FIELDS))), Map.class);
 
             List<Map<String, Object>> narrators = new ArrayList<>();
             for (Hit<Map> hit : response.hits().hits()) {

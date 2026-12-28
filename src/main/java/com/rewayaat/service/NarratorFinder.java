@@ -15,16 +15,14 @@ import java.util.Set;
  *
  * <p>His lists print each man once, under the name he is headed by, and al-Bazanti is not
  * found by «Bazanti» in a list that says «Ahmad ibn Muhammad ibn Abi Nasr». So the names are
- * searched the way the main search does, first among the men in his lists and then among
- * everyone, and a man who is known but not linked to him is said to be exactly that.
+ * searched the way the main search does, and the answer says which rows of his lists to keep.
+ * A man who is known but not linked to him is said to be exactly that.
  */
 @Service
 public class NarratorFinder {
 
-    private static final int LINKED = 12;
     private static final int OTHERS = 4;
     private static final int BETWEEN = 3;
-    private static final int UNIDENTIFIED = 5;
     /** Fewer narrations than this and a step may be one chain with a man dropped from it. */
     private static final int A_REAL_STEP = 3;
 
@@ -56,12 +54,20 @@ public class NarratorFinder {
         listed.remove(null);
         listed.remove(id);
 
+        List<Map<String, Object>> matches = new ArrayList<>();
         List<Map<String, Object>> linked = new ArrayList<>();
         List<Map<String, Object>> others = new ArrayList<>();
         Set<String> seen = new LinkedHashSet<>(Set.of(id));
-        Map<String, Object> among = narrators.search(query, 1, LINKED, listed);
+        // Punctuation alone names nobody, and must not keep every row as if it named them all.
+        boolean asked = !NameMatch.words(query).isEmpty();
+        Map<String, Object> among = asked && !listed.isEmpty()
+                ? narrators.search(query, 1, listed.size(), listed) : Map.of("named", true);
+        Map<String, Object> everyone = asked ? narrators.search(query, 1, OTHERS + 1) : Map.of("named", true);
+        if (!among.containsKey("named") || !everyone.containsKey("named")) {
+            // The search failed, which is not the same as nobody answering to the name.
+            throw new IllegalStateException("Narrator search is unavailable");
+        }
         List<Map<String, Object>> found = new ArrayList<>(men(among));
-        Map<String, Object> everyone = narrators.search(query, 1, OTHERS + 1);
         if (!Boolean.FALSE.equals(everyone.get("named"))) {
             // A word three thousand men share names nobody, so only his own lists answer it.
             found.addAll(men(everyone));
@@ -72,6 +78,12 @@ public class NarratorFinder {
         for (Map<String, Object> man : found) {
             String other = String.valueOf(man.get("person_id"));
             if (!seen.add(other)) {
+                continue;
+            }
+            if (listed.contains(other)) {
+                Map<String, Object> match = named(man);
+                match.put("matched", man.get("matched"));
+                matches.add(match);
                 continue;
             }
             // The other's page is read too: a pair can be recorded on one side only.
@@ -86,10 +98,10 @@ public class NarratorFinder {
             }
         }
         Map<String, Object> out = new LinkedHashMap<>();
+        // Rows his lists already hold, those only the other man's page records, and those of
+        // the name with no link to him.
+        out.put("matches", matches);
         out.put("linked", linked);
-        // The search was cut at its limit and every man it gave was kept, so there are more.
-        out.put("more", among.get("total") instanceof Number total && total.longValue() > LINKED
-                && linked.size() >= LINKED);
         out.put("others", others);
         out.put("unidentified", unidentified(self, query, found));
         return out;
@@ -215,40 +227,32 @@ public class NarratorFinder {
     }
 
     /**
-     * Names in his lists nobody has been identified for, where the words asked, or an Arabic
-     * name of a man they found, is the name printed.
+     * The names his lists print for people nobody has identified, as printed, where the words
+     * asked, or an Arabic name of a man they found, is the name.
      */
-    private static List<Map<String, Object>> unidentified(Map<String, Object> self, String query,
-                                                          List<Map<String, Object>> found) {
+    private static Set<Object> unidentified(Map<String, Object> self, String query,
+                                            List<Map<String, Object>> found) {
         List<Object> known = new ArrayList<>();
         for (Map<String, Object> man : found) {
             known.add(man.get("display_ar"));
             NameMatch.names(man).stream().filter(n -> "name".equals(n.get("kind")))
                     .forEach(n -> known.add(n.get("ar")));
         }
-        List<Map<String, Object>> out = new ArrayList<>();
-        for (String side : List.of("from", "to")) {
-            Set<Object> printed = new LinkedHashSet<>();
-            for (String field : List.of("narrated_", "chain_")) {
-                for (Map<String, Object> row : men(Map.of("narrators",
-                        self.get(field + side) instanceof List<?> l ? l : List.of()))) {
-                    Object ar = row.get("name_ar") != null ? row.get("name_ar") : row.get("name");
-                    if (idOf(row) != null || out.size() >= UNIDENTIFIED
-                            || !(NameMatch.holdsAsTyped(row.get("name"), query) || NameMatch.holdsAsTyped(ar, query)
-                            || known.stream().anyMatch(k -> NameMatch.same(k, ar))) || !printed.add(ar)) {
-                        continue;
-                    }
-                    Map<String, Object> shown = new LinkedHashMap<>();
-                    shown.put("name", row.get("name"));
-                    shown.put("name_ar", ar);
-                    shown.put("side", side);
-                    shown.put("books", row.get("books"));
-                    shown.put("books_ar", row.get("books_ar"));
-                    out.add(shown);
+        Set<Object> printed = new LinkedHashSet<>();
+        for (String field : List.of("narrated_from", "chain_from", "narrated_to", "chain_to")) {
+            for (Map<String, Object> row : men(Map.of("narrators",
+                    self.get(field) instanceof List<?> l ? l : List.of()))) {
+                Object ar = row.get("name_ar") != null ? row.get("name_ar") : row.get("name");
+                if (idOf(row) == null && (NameMatch.holdsAsTyped(row.get("name"), query)
+                        || NameMatch.holdsAsTyped(ar, query)
+                        || known.stream().anyMatch(k -> NameMatch.same(k, ar)))) {
+                    printed.add(ar);
+                    printed.add(row.get("name"));
                 }
             }
         }
-        return out;
+        printed.remove(null);
+        return printed;
     }
 
     private static Map<String, Object> brief(Map<String, Object> man) {

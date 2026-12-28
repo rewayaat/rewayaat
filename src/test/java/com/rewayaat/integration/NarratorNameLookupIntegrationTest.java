@@ -152,13 +152,12 @@ class NarratorNameLookupIntegrationTest extends ElasticsearchTestSupport {
         indexDoc(pupil);
 
         Map<String, Object> him = finder.find("n000777", "ابن عبدون");
-        Map<?, ?> row = (Map<?, ?>) ((List<?>) him.get("linked")).get(0);
+        Map<?, ?> row = (Map<?, ?>) ((List<?>) him.get("matches")).get(0);
         assertEquals(IBN_ABDUN, row.get("person_id"));
         assertEquals("ابن عبدون", ((Map<?, ?>) row.get("matched")).get("ar"));
-        assertEquals(true, row.get("from"));
-        assertEquals(2, row.get("narrations"));
 
         Map<String, Object> stranger = finder.find("n000777", "سهل بن زياد");
+        assertTrue(((List<?>) stranger.get("matches")).isEmpty());
         assertTrue(((List<?>) stranger.get("linked")).isEmpty());
         assertEquals(SAHL, ((Map<?, ?>) ((List<?>) stranger.get("others")).get(0)).get("person_id"));
     }

@@ -736,7 +736,7 @@
         <form class="finder" role="search" hidden th:attr="data-finder=${narratorId}">
             <label class="finder__label" for="finder-input" th:text="#{narrator.finder.label}">Did someone narrate to or from him?</label>
             <input class="finder__input" id="finder-input" type="search" autocomplete="off" spellcheck="false"
-                   maxlength="120" aria-describedby="finder-hint" aria-controls="finder-results"
+                   maxlength="120" aria-describedby="finder-hint" aria-controls="narrator-chains"
                    th:placeholder="#{narrator.finder.placeholder}">
             <p class="finder__hint" id="finder-hint" th:text="#{narrator.finder.hint}">Any name he is known by, in English or Arabic.</p>
             <div class="finder__results" id="finder-results" aria-live="polite"></div>
@@ -750,9 +750,9 @@
              isnād took from him or gave to him, which is what «narrated from» means, so the
              chains and the books' indexes of chains feed the same list as the books' own
              entries, each row naming what it rests on. */-->
-        <section class="chains" th:with="house=${@honorifics.houseOf(narrator['person_id'])}"
+        <section class="chains" id="narrator-chains" th:with="house=${@honorifics.houseOf(narrator['person_id'])}"
                  th:classappend="${chainSides == 1} ? 'chains--one' : ''">
-            <div class="chains__side" th:unless="${house != null and #lists.isEmpty(teachers) and #lists.isEmpty(familyFrom)
+            <div class="chains__side" data-side="from" th:unless="${house != null and #lists.isEmpty(teachers) and #lists.isEmpty(familyFrom)
                                                   and #lists.isEmpty(teachersUnknown) and #lists.isEmpty(teachersUnconfirmed)}">
                 <h2 class="hub-group__label">
                     <span th:text="#{narrator.ledger.narratesFrom}">Narrates from</span>
@@ -828,7 +828,7 @@
                     </ul>
                 </details>
             </div>
-            <div class="chains__side" th:unless="${house != null and #lists.isEmpty(pupils) and #lists.isEmpty(familyTo)
+            <div class="chains__side" data-side="to" th:unless="${house != null and #lists.isEmpty(pupils) and #lists.isEmpty(familyTo)
                                                   and #lists.isEmpty(pupilsUnknown) and #lists.isEmpty(pupilsUnconfirmed)}">
                 <h2 class="hub-group__label">
                     <span th:text="#{narrator.ledger.narratedTo}">Narrated to</span>
