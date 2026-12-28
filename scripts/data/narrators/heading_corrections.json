@@ -179,5 +179,737 @@
   "from": "عبد الله بن وهب الراسبي",
   "to": "عبد الله بن وهب",
   "why": "Jāmiʿ al-Ruwāt heads ardabili:723 «عبد الله بن وهب», a second copy of 724's text; «الراسبي» was the extraction's guess, and al-Rāsibī the Khārijī is n077456"
+ },
+ {
+  "person": "n001172",
+  "heading": "النضر بن سويد الصيرفي",
+  "why": "His other entries: «النضر بن سويد»; «نصر» is a slip for «النضر»",
+  "en": "al-Nadr ibn Suwayd al-Sayrafi"
+ },
+ {
+  "person": "n001171",
+  "from": "نصربن",
+  "to": "نصر بن",
+  "why": "«نصربن» is «نصر بن» printed without its space"
+ },
+ {
+  "person": "n001173",
+  "from": "نصربن",
+  "to": "نصر بن",
+  "why": "«نصربن» is «نصر بن» printed without its space",
+  "en": "Nasr ibn Muzahim al-Minqari al-'Attar"
+ },
+ {
+  "person": "n003363",
+  "from": "نصربن",
+  "to": "نصر بن",
+  "why": "«نصربن» is «نصر بن» printed without its space"
+ },
+ {
+  "person": "n005542",
+  "from": "نصربن",
+  "to": "نصر بن",
+  "why": "«نصربن» is «نصر بن» printed without its space",
+  "en": "Nasr ibn al-Sabbah al-Balkhi"
+ },
+ {
+  "person": "n027056",
+  "from": "زربن",
+  "to": "زر بن",
+  "why": "«زربن» is «زر بن»: Zirr b. Ḥubaysh",
+  "en": "Zirr ibn Hubaysh"
+ },
+ {
+  "person": "n001190",
+  "from": "الجو اليقي",
+  "to": "الجواليقي",
+  "why": "«الجواليقي», broken by a space in the digitised text"
+ },
+ {
+  "person": "n008253",
+  "from": "سكبن",
+  "to": "سكين",
+  "why": "The other entry: «سكين بن إسحاق النخعي»"
+ },
+ {
+  "person": "n027690",
+  "from": "الجلا ب",
+  "to": "الجلاب",
+  "why": "One word, broken by a space in the digitised text",
+  "en": "al-Hasan ibn Ali al-Jallab al-Kufi"
+ },
+ {
+  "person": "n027940",
+  "from": "سلا م",
+  "to": "سلام",
+  "why": "One word, broken by a space in the digitised text",
+  "en": "Salam ibn al-Mustanir al-Ju'fi"
+ },
+ {
+  "person": "n027941",
+  "from": "سلا م",
+  "to": "سلام",
+  "why": "One word, broken by a space in the digitised text",
+  "en": "Salam ibn Ghanim al-Hannat"
+ },
+ {
+  "person": "n027942",
+  "from": "سلا م",
+  "to": "سلام",
+  "why": "One word, broken by a space in the digitised text",
+  "en": "Salam ibn Sa'id al-Makhzumi al-Makki"
+ },
+ {
+  "person": "n027943",
+  "from": "سلا م",
+  "to": "سلام",
+  "why": "One word, broken by a space in the digitised text",
+  "en": "Salam ibn Abi 'Amra al-Khurasani"
+ },
+ {
+  "person": "n027944",
+  "from": "سلا م",
+  "to": "سلام",
+  "why": "One word, broken by a space in the digitised text",
+  "en": "Salam ibn Muslim al-Khath'ami al-Kufi"
+ },
+ {
+  "person": "n027945",
+  "from": "سلا م",
+  "to": "سلام",
+  "why": "One word, broken by a space in the digitised text",
+  "en": "Salam ibn al-Muslim al-Nakhkhas al-Kufi"
+ },
+ {
+  "person": "n027946",
+  "from": "سلا م",
+  "to": "سلام",
+  "why": "One word, broken by a space in the digitised text",
+  "en": "Salam"
+ },
+ {
+  "person": "n027947",
+  "from": "سلا م",
+  "to": "سلام",
+  "why": "One word, broken by a space in the digitised text",
+  "en": "Salam al-Hajjaj"
+ },
+ {
+  "person": "n027948",
+  "from": "سلا م",
+  "to": "سلام",
+  "why": "One word, broken by a space in the digitised text",
+  "en": "Salam ibn Yasar al-Kufi"
+ },
+ {
+  "person": "n028040",
+  "from": "طلا ب",
+  "to": "طلاب",
+  "why": "One word, broken by a space in the digitised text",
+  "en": "Tallab ibn Hawshab al-Shaybani al-Kufi"
+ },
+ {
+  "person": "n028124",
+  "from": "ولا د",
+  "to": "ولاد",
+  "why": "One word, broken by a space in the digitised text",
+  "en": "Abd al-Rahman ibn Wallad al-Ju'fi"
+ },
+ {
+  "person": "n028892",
+  "from": "ولا د",
+  "to": "ولاد",
+  "why": "One word, broken by a space in the digitised text",
+  "en": "Muhammad ibn Wallad al-Ansari"
+ },
+ {
+  "person": "n028992",
+  "from": "خلا د",
+  "to": "خلاد",
+  "why": "One word, broken by a space in the digitised text",
+  "en": "Makhlad ibn Khallad al-'Anazi al-Kufi"
+ },
+ {
+  "person": "n029183",
+  "from": "أبا ن",
+  "to": "أبان",
+  "why": "One word, broken by a space in the digitised text",
+  "en": "Yahya ibn Sa'id ibn Aban al-Qurashi al-Kufi"
+ },
+ {
+  "person": "n038279",
+  "from": "ا لجرمي",
+  "to": "الجرمي",
+  "why": "One word, broken by a space in the digitised text",
+  "en": "Ali ibn Abd Allah al-Jarmi al-Kufi"
+ },
+ {
+  "person": "n036978",
+  "heading": "الحسن بن علي بن أحمد",
+  "why": "A stray mark after the name"
+ },
+ {
+  "person": "n030034",
+  "from": "وصالح بن عقبة",
+  "to": "صالح بن عقبة",
+  "why": "The Fihrist lists several men in one sentence: the «و» is «and», not his name",
+  "en": "Salih ibn 'Uqba"
+ },
+ {
+  "person": "n030035",
+  "from": "وصالح الحذاء",
+  "to": "صالح الحذاء",
+  "why": "The Fihrist lists several men in one sentence: the «و» is «and», not his name",
+  "en": "Salih al-Hadhdha'"
+ },
+ {
+  "person": "n030036",
+  "from": "وصالح",
+  "to": "صالح",
+  "why": "The Fihrist lists several men in one sentence: the «و» is «and», not his name",
+  "en": "Salih"
+ },
+ {
+  "person": "n030067",
+  "from": "وعمارة بن زياد",
+  "to": "عمارة بن زياد",
+  "why": "The Fihrist lists several men in one sentence: the «و» is «and», not his name",
+  "en": "'Umara ibn Ziyad"
+ },
+ {
+  "person": "n030098",
+  "from": "ومسعدة بن اليسع",
+  "to": "مسعدة بن اليسع",
+  "why": "The Fihrist lists several men in one sentence: the «و» is «and», not his name",
+  "en": "Mas'ada ibn al-Yasa'"
+ },
+ {
+  "person": "n030099",
+  "from": "ومسعدة بن زياد",
+  "to": "مسعدة بن زياد",
+  "why": "The Fihrist lists several men in one sentence: the «و» is «and», not his name",
+  "en": "Mas'ada ibn Ziyad"
+ },
+ {
+  "person": "n030100",
+  "from": "ومسعدة بن الفرج الربعي",
+  "to": "مسعدة بن الفرج الربعي",
+  "why": "The Fihrist lists several men in one sentence: the «و» is «and», not his name",
+  "en": "Mas'ada ibn al-Faraj al-Rab'i"
+ },
+ {
+  "person": "n001834",
+  "heading": "أبو بكر الحضرمي",
+  "why": "A name heads a page in the nominative; the book prints it after a word that governs it"
+ },
+ {
+  "person": "n002983",
+  "heading": "أبو عبد الله محمد بن أحمد بن نعيم الشاذاني",
+  "why": "A name heads a page in the nominative; the book prints it after a word that governs it"
+ },
+ {
+  "person": "n003728",
+  "heading": "أبو خالد السجستاني",
+  "why": "A name heads a page in the nominative; the book prints it after a word that governs it"
+ },
+ {
+  "person": "n009793",
+  "heading": "أبو مسروق",
+  "why": "A name heads a page in the nominative; the book prints it after a word that governs it"
+ },
+ {
+  "person": "n013460",
+  "heading": "أبو محمد الأنصاري",
+  "why": "A name heads a page in the nominative; the book prints it after a word that governs it"
+ },
+ {
+  "person": "n015086",
+  "heading": "أبو جعفر البصري",
+  "why": "A name heads a page in the nominative; the book prints it after a word that governs it"
+ },
+ {
+  "person": "n015329",
+  "heading": "أبو الضبار",
+  "why": "A name heads a page in the nominative; the book prints it after a word that governs it",
+  "en": "Abu al-Dabbar"
+ },
+ {
+  "person": "n025309",
+  "heading": "أبو بصير عبد الله بن محمد الأسدي",
+  "why": "A name heads a page in the nominative; the book prints it after a word that governs it",
+  "en": "Abu Basir Abdullah ibn Muhammad al-Asadi"
+ },
+ {
+  "person": "n029604",
+  "heading": "أبو علي محمد بن أحمد بن حماد المروزي المحمودي",
+  "why": "A name heads a page in the nominative; the book prints it after a word that governs it",
+  "en": "Abu Ali Muhammad ibn Ahmad ibn Hammad al-Marwazi al-Mahmudi"
+ },
+ {
+  "person": "n030222",
+  "heading": "أبو هارون",
+  "why": "A name heads a page in the nominative; the book prints it after a word that governs it"
+ },
+ {
+  "person": "n030287",
+  "heading": "أبو خالد القماط",
+  "why": "A name heads a page in the nominative; the book prints it after a word that governs it"
+ },
+ {
+  "person": "n030302",
+  "heading": "أبو علي عبد الرحمن بن حجاج",
+  "why": "A name heads a page in the nominative; the book prints it after a word that governs it"
+ },
+ {
+  "person": "n030369",
+  "heading": "أبو عون الأبرش",
+  "why": "A name heads a page in the nominative; the book prints it after a word that governs it"
+ },
+ {
+  "person": "n035940",
+  "heading": "أبو موسى البناء",
+  "why": "A name heads a page in the nominative; the book prints it after a word that governs it"
+ },
+ {
+  "person": "n035945",
+  "heading": "أبو حنيفة سابق الحاج",
+  "why": "A name heads a page in the nominative; the book prints it after a word that governs it",
+  "en": "Abu Hanifa Sabiq al-Hajj"
+ },
+ {
+  "person": "n036001",
+  "heading": "أبو يحيى الموصلي ولقبه كوكب الدم",
+  "why": "A name heads a page in the nominative; the book prints it after a word that governs it",
+  "en": "Zakariyya Abu Yahya Kawkab al-Dam"
+ },
+ {
+  "person": "n003878",
+  "why": "«أُبَيّ», a name of his own, not «أبي»",
+  "en": "Ubayy ibn Thabit"
+ },
+ {
+  "person": "n003879",
+  "why": "«أُبَيّ», a name of his own, not «أبي»",
+  "en": "Ubayy ibn 'Umara al-Ansari"
+ },
+ {
+  "person": "n003880",
+  "why": "«أُبَيّ», a name of his own, not «أبي»",
+  "en": "Ubayy ibn Qays"
+ },
+ {
+  "person": "n003881",
+  "why": "«أُبَيّ», a name of his own, not «أبي»",
+  "en": "Ubayy ibn Ka'b"
+ },
+ {
+  "person": "n003882",
+  "why": "«أُبَيّ», a name of his own, not «أبي»",
+  "en": "Ubayy ibn Malik"
+ },
+ {
+  "person": "n003883",
+  "why": "«أُبَيّ», a name of his own, not «أبي»",
+  "en": "Ubayy ibn Mu'adh ibn Anas ibn Qays"
+ },
+ {
+  "person": "n017546",
+  "why": "«أُبَيّ», a name of his own, not «أبي»",
+  "en": "Ubayy ibn Malik al-Harashi"
+ },
+ {
+  "person": "n026838",
+  "why": "«أُبَيّ», a name of his own, not «أبي»",
+  "en": "Ubayy ibn Thabit ibn al-Mundhir ibn Haram"
+ },
+ {
+  "person": "n031594",
+  "why": "«أُبَيّ», a name of his own, not «أبي»",
+  "en": "Ubayy ibn Thabit ibn al-Mundhir ibn Hizam"
+ },
+ {
+  "person": "n002800",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Ali ibn al-Husayn al-Sa'dabadi"
+ },
+ {
+  "person": "n010162",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "'Uqba"
+ },
+ {
+  "person": "n013132",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Muhammad ibn 'Imran"
+ },
+ {
+  "person": "n007102",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Hakim, mu'adhdhin of Banu 'Abs"
+ },
+ {
+  "person": "n005939",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "al-Harith"
+ },
+ {
+  "person": "n009363",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Abd al-Aziz"
+ },
+ {
+  "person": "n002114",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Sulayman ibn Umar"
+ },
+ {
+  "person": "n013267",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Muhammad ibn Dawud"
+ },
+ {
+  "person": "n029118",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Najm ibn Hutaym"
+ },
+ {
+  "person": "n015746",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Ibn Abi Uways"
+ },
+ {
+  "person": "n008781",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "al-Sabbah"
+ },
+ {
+  "person": "n002058",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Abd al-Rahman ibn Salim al-Ashall"
+ },
+ {
+  "person": "n000352",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Jalaba ibn Hayyan ibn al-Abjar al-Kinani"
+ },
+ {
+  "person": "n000989",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Muhammad ibn Yahya ibn Salman al-Khath'ami"
+ },
+ {
+  "person": "n001004",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Muhammad, called Thawab"
+ },
+ {
+  "person": "n001249",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Yazid ibn Ishaq ibn Abi al-Sakhf al-Ghanawi"
+ },
+ {
+  "person": "n001927",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Muslim"
+ },
+ {
+  "person": "n004297",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Ahmad ibn Isa al-Mukattib"
+ },
+ {
+  "person": "n004757",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Ahmad ibn Yahya al-Mukattib"
+ },
+ {
+  "person": "n004784",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Adham ibn Muhriz al-Bahili"
+ },
+ {
+  "person": "n005193",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Asram ibn Matar"
+ },
+ {
+  "person": "n005194",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "A'sha ibn Mazin"
+ },
+ {
+  "person": "n005214",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Amirka ibn Abi al-Lahim"
+ },
+ {
+  "person": "n005218",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Umayya ibn Makhshi al-Khuza'i"
+ },
+ {
+  "person": "n005242",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Awfa ibn Mawla al-'Anbari"
+ },
+ {
+  "person": "n005248",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Iyas ibn Abi Bukayr"
+ },
+ {
+  "person": "n005296",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Bahr al-Musli"
+ },
+ {
+  "person": "n005309",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Badr, ghulam of Ahmad ibn al-Hasan"
+ },
+ {
+  "person": "n005315",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Budayl ibn Warqa' al-Khuza'i"
+ },
+ {
+  "person": "n007579",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "al-Rabi' al-Hajib"
+ },
+ {
+  "person": "n007640",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "al-Rida ibn Abi Talib"
+ },
+ {
+  "person": "n007659",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Rufay'"
+ },
+ {
+  "person": "n007660",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Raqaba ibn Masqala al-'Abdi al-Kufi"
+ },
+ {
+  "person": "n008349",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Muslim ibn Abi Habba"
+ },
+ {
+  "person": "n008671",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Shu'ayb ibn Marthad"
+ },
+ {
+  "person": "n008687",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Shumayla ibn Muhammad"
+ },
+ {
+  "person": "n008913",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "'Abid ibn Rifa'a"
+ },
+ {
+  "person": "n008915",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "'Abis ibn Rabi'a"
+ },
+ {
+  "person": "n009426",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Abdullah ibn Abi Sukhayla al-Khurasani"
+ },
+ {
+  "person": "n009576",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Abdullah ibn Sarjis"
+ },
+ {
+  "person": "n009698",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Abdullah ibn Muhammad, nephew of Hammad al-Katib"
+ },
+ {
+  "person": "n009917",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Abd al-Wahid ibn Abi al-Jalil"
+ },
+ {
+  "person": "n010125",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "'Arafa ibn Burayd al-Kufi"
+ },
+ {
+  "person": "n010127",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "'Arfaja ibn Burda"
+ },
+ {
+  "person": "n010833",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "'Imad ibn Nasir al-Din"
+ },
+ {
+  "person": "n011060",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Amr ibn Duwaym"
+ },
+ {
+  "person": "n011065",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Umar ibn Zubayr"
+ },
+ {
+  "person": "n011193",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "'Anbasa al-Warraq"
+ },
+ {
+  "person": "n011334",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "al-Fakih ibn Sa'id"
+ },
+ {
+  "person": "n011348",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "al-Firas ibn Ja'da ibn Zuhayr"
+ },
+ {
+  "person": "n012593",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Muhammad ibn Ziyad, father of Yusuf"
+ },
+ {
+  "person": "n014345",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Nu'aym ibn Muwarri' al-Tamimi"
+ },
+ {
+  "person": "n014628",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "al-Yasa' ibn Hamza"
+ },
+ {
+  "person": "n015391",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Abu Abdullah, a shaykh of our companions"
+ },
+ {
+  "person": "n015615",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Abu Muhammad ibn Ali ibn Bilal"
+ },
+ {
+  "person": "n016249",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Father of Muhammad al-Ju'fi"
+ },
+ {
+  "person": "n016250",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Father of Mansur al-Sayqal"
+ },
+ {
+  "person": "n016251",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Father of Muwaffaq al-Madini"
+ },
+ {
+  "person": "n016252",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Father of Maysir"
+ },
+ {
+  "person": "n016253",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Father of al-Nawfali"
+ },
+ {
+  "person": "n016254",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Father of al-Nahdi"
+ },
+ {
+  "person": "n016255",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Father of al-Ya'qubi"
+ },
+ {
+  "person": "n016262",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Sister of 'Amra"
+ },
+ {
+  "person": "n016316",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Khudama bint Wahb"
+ },
+ {
+  "person": "n016345",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Safiyya bint Huyayy"
+ },
+ {
+  "person": "n002954",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Muhammad ibn Abi Talha Bayya' al-Sabiri"
+ },
+ {
+  "person": "n002958",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Muhammad ibn Abi 'Umayr al-Bazzaz"
+ },
+ {
+  "person": "n002545",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Sulayman, nephew of Abu Hassan al-'Ijli"
+ },
+ {
+  "person": "n001936",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Bashir ibn Maymun al-Wabishi al-Nabbal"
+ },
+ {
+  "person": "n001984",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Abu Tahir Muhammad"
+ },
+ {
+  "person": "n014921",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Yunus"
+ },
+ {
+  "person": "n060653",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Junayd, the killer of Faris ibn Hatim al-Qazwini"
+ },
+ {
+  "person": "n066437",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Sa'd, mawla of the Prophet"
+ },
+ {
+  "person": "n016257",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Trustee of Ali ibn al-Sari"
+ },
+ {
+  "person": "n037923",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Abd al-'Ali al-Shahir bi-Ibn Muflih"
+ },
+ {
+  "person": "n013682",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Mahmud al-Mashhur bi-Ibn Amir Hajj"
+ },
+ {
+  "person": "n035170",
+  "why": "The English did not render the Arabic heading, or carried a translator’s note",
+  "en": "Wahsuzan ibn Dushman-Ziyar ibn Mardafkan al-Daylami"
  }
 ]

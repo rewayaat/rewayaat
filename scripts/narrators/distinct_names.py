@@ -218,18 +218,36 @@ def distinct(names, heading=None, review=None, english=None):
     return out
 
 
+#: «Known as», after which the name comes with «بـ» joined to it.
+_CALLED = {"المعروف", "المشهور", "الشهير", "الملقب", "المكنى"}
+
+
+def _latin(word, table):
+    import transliterate
+    return transliterate.RESPELLED.get(word) or table.get(word)
+
+
 def english(arabic, table, letters=None):
     """The name in Latin from the site's table, or None where a word is not in it: a guess
     letter by letter («رئيس قم» came out "Riis Qam") is worse than the Arabic."""
     from narrator_schema import normalize_arabic as _n
     import transliterate
-    out = []
+    out, before = [], ""
     for word in (arabic or "").split():
         bare = transliterate.strip(word)
         if not bare:
             continue
-        latin = transliterate.RESPELLED.get(bare) or table.get(bare)
+        latin = _latin(bare, table) or _latin(bare.strip("،,.()؛:"), table)
+        # «المعروف بابن…», «إبراهيم وإسماعيل»: the letter before the name is a word of its own.
+        if not latin and out and len(bare) > 3:
+            if bare[0] == "و":
+                latin = _latin(bare[1:], table)
+                latin = latin and "and " + latin
+            elif bare[0] == "ب" and before in _CALLED:
+                latin = _latin(bare[1:], table)
+                latin = latin and "bi-" + latin
         if not latin:
             return None
+        before = bare
         out.append(latin)
     return " ".join(out) or None

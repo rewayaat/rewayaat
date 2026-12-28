@@ -1693,6 +1693,31 @@ def vanishing(host, previous_index, documents):
     return out
 
 
+#: Al-Ṭūsī lists the Imams and Fāṭima among the companions of those before them, by a lineage
+#: too long for imams.identify, which reads a name. Each entry's own words say who it is.
+IMAM_LISTINGS = {
+    "tusi:401": "i01",      # «علي بن أبي طالب بن عبد المطلب … أمير المؤمنين»
+    "tusi:553": "i13",      # «فاطمة بنت رسول الله»
+    "tusi:1210": "i06",     # «جعفر بن محمد بن علي بن الحسين الصادق»
+    "tusi:1434": "i06",     # the same under al-Bāqir's companions, «ولده»
+    "tusi:4527": "i07",     # «موسى بن جعفر بن محمد بن علي بن الحسين …»
+    "tusi:5510": "i09",     # «محمد بن علي بن موسى بن جعفر …»
+}
+
+
+def retired_in_chains(chain_counts):
+    """How many served chain links still name a person merged into another since they were made.
+
+    His teachers and pupils are counted from those links by id, so what stands under the old id
+    lands on the page that now only redirects, and nobody sees it: merging al-Naḍr b. Suwayd's
+    two records lost him twenty teachers. restamp_chain_slugs.py carries the links over first.
+    """
+    from identity import load_registry, registry_state, resolve
+    state = registry_state(load_registry(os.path.join(IDENTITY, "person_ids.jsonl")))
+    return sum(n for pid, n in chain_counts.items()
+               if pid.startswith("n") and resolve(state, pid) != pid)
+
+
 def served_chain_counts(host, index="rewayaat_hadith"):
     """person id → how many served narrations name him in their chain."""
     import urllib.request
@@ -3701,8 +3726,10 @@ def main():
             counts["a chapter heading, not a man — left out"] += 1
             continue
         moved = imams.identify(normalize_arabic(doc.get("display_ar") or ""))
-        if len(moved) == 1:
-            doc["moved_to"] = moved[0]
+        listed = {IMAM_LISTINGS[e["source_key"]] for e in doc.get("entries") or []
+                  if e.get("source_key") in IMAM_LISTINGS}
+        if len(moved) == 1 or len(listed) == 1:
+            doc["moved_to"] = moved[0] if len(moved) == 1 else listed.pop()
             counts["one of the fourteen, moved to the roster page"] += 1
         counts["holds an entry" if doc["holds_entry"] else "no entry, left out"] += 1
         if doc["holds_entry"] or args.all:
@@ -3742,6 +3769,11 @@ def main():
         chain_counts = {}
         print(f"  could not count the served chains ({unreachable}); chain_count is 0",
               file=sys.stderr)
+    retired = retired_in_chains(chain_counts)
+    if retired:
+        print(f"  WARNING: {retired:,} chain links name a merged person by the old id; their teachers "
+              f"and pupils will be missing. Run restamp_chain_slugs.py --apply on "
+              f"{args.hadith_index} first", file=sys.stderr)
     for doc in documents:
         doc["chain_count"] = chain_counts.get(doc.get("person_id"), 0)
     cited = cited_counts(documents)
