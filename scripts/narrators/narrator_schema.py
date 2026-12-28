@@ -5,6 +5,7 @@ Shared by the extraction normalizer and the merge. Everything here is determinis
 no model output is trusted as a key, a grade, or a matching key.
 """
 
+import functools
 import re
 import unicodedata
 
@@ -42,6 +43,7 @@ _AR_NAME_HONORIFICS = (
 _AR_HONORIFIC_TOKENS = {"ره", "رح", "ع", "ص", "عج", "قده", "رضي", "رحمه"}
 
 
+@functools.lru_cache(maxsize=1 << 19)
 def normalize_arabic(raw):
     """Fold an Arabic name to its matching key. Deterministic; never extracted."""
     if not raw or not raw.strip():
@@ -58,6 +60,7 @@ def normalize_arabic(raw):
     return s
 
 
+@functools.lru_cache(maxsize=1 << 19)
 def normalize_arabic_raw_fold(raw):
     """Fold without honorific stripping — used to build the honorific patterns."""
     s = _AR_DIACRITICS.sub("", raw).translate(_AR_FOLD)

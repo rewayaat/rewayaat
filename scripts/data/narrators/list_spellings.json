@@ -1,0 +1,32 @@
+{
+ "note": "Spellings the books' lists use for a word that a heading of ours once taught the build and, now corrected, no longer does («al-Tal'ukbari» for «التلعكبري»). Read only where the headings as they stand find no Arabic for a name; the name must still be printed in the page's own entry (relations_check.arabic_for_english_rows). Keys are folded as _en_word folds them.",
+ "words": {
+  "abis": {
+   "عبيس": 2
+  },
+  "alabadi": {
+   "العبدي": 1
+  },
+  "aldubayli": {
+   "الدبيلي": 2
+  },
+  "alsabah": {
+   "صباح": 3
+  },
+  "altaymili": {
+   "التيملي": 2
+  },
+  "kadam": {
+   "كدام": 1
+  },
+  "masar": {
+   "مسعر": 2
+  },
+  "musawir": {
+   "المساور": 1
+  },
+  "yasar": {
+   "يسر": 2
+  }
+ }
+}

@@ -201,6 +201,26 @@ html[dir="rtl"] .hub-hero--rijal .hub-hero__title { text-align: right; }
    mark, so the sentence and the strip point at each other. */
 .rijal__gens-marked { color: var(--gold-light, #f3e5b8); opacity: 0.95; }
 .rijal__gens-dot { margin: 0 0.15rem; opacity: 0.5; }
+/* Scholars' words on a listing: closed until asked for, on the hero's dark ground. */
+.rijal__gens-notes { max-width: 44rem; margin-top: 0.7rem; color: rgba(255, 255, 255, 0.86); }
+.rijal__gens-notes summary {
+    padding: 0.35rem 0;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--gold-light, #f3e5b8);
+    cursor: pointer;
+}
+.rijal__gens-notes blockquote {
+    margin: 0.6rem 0 0;
+    padding: 0;
+    padding-inline-start: 0.85rem;
+    border: 0;
+    border-inline-start: 2px solid rgba(243, 229, 184, 0.4);
+}
+.rijal__gens-notes cite { font-style: normal; font-size: 0.8rem; opacity: 0.8; }
+.rijal__gens-notes blockquote p { margin: 0.25rem 0 0; font-size: 0.92rem; line-height: 1.6; color: inherit; }
+.rijal__gens-notes blockquote p[lang="ar"] { font-size: 1.08rem; line-height: 1.9; }
+.chains__which { font-family: var(--font-ui); font-size: 0.8rem; color: #5b6472; }
 .hub-hero--rijal .gens { margin: 0; }
 .hub-hero--rijal .gens__mark { background: rgba(255, 255, 255, 0.16); }
 

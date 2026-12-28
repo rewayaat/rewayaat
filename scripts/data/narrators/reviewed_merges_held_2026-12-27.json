@@ -1,0 +1,129 @@
+[
+ {
+  "group": "r2026-12-27:099",
+  "primary": "n000602",
+  "other": "n001592",
+  "quote": "عبد الله بن أيوب. له كتاب، رويناه بالاسناد الأول عن القاسم بن إسماعيل، عنه. وفي رواية التلعكبري عن عبيس بن هشام، عنه.",
+  "reason": "[same-man review 2026-12-27] khoei:28648, on the other page, copies this entry (fihrist:471) word for word: 16/16 of its seven-word runs.",
+  "source": "quoted-text and name review",
+  "why_held": "only a bare name and a shared transmitter"
+ },
+ {
+  "group": "r2026-12-27:198",
+  "primary": "n001164",
+  "other": "n029453",
+  "quote": "مقاتل بن مقاتل بن قياما، واقفي، خبيث، أظن اسمه خشيش.",
+  "reason": "[same-man review 2026-12-27] khoei:34517, on the other page, copies this entry (tusi:5550) word for word: 4/4 of its seven-word runs.",
+  "source": "quoted-text and name review",
+  "why_held": "al-Balkhī and Ibn Qiyāmā were ruled two men"
+ },
+ {
+  "group": "r2026-12-27:225",
+  "primary": "n001017",
+  "other": "n030661",
+  "quote": "محمد بن شريح 50. له كتاب، رويناه بهذا الاسناد، عن حميد، عن ابن سماعة، عنه.",
+  "reason": "[same-man review 2026-12-27] khoei:32876, on the other page, copies this entry (fihrist:1395) word for word: 6/6 of its seven-word runs.",
+  "source": "quoted-text and name review",
+  "why_held": "al-Khoei sees no evidence joining al-Ḥaḍramī and al-Kindī"
+ },
+ {
+  "group": "r2026-12-27:226",
+  "primary": "n001017",
+  "other": "n030663",
+  "quote": "محمد بن شريح. له كتاب، رويناه بهذا الاسناد، عن ابن نهيك، عنه.",
+  "reason": "[same-man review 2026-12-27] khoei:32876, on the other page, copies this entry (fihrist:1399) word for word: 5/5 of its seven-word runs.",
+  "source": "quoted-text and name review",
+  "why_held": "same"
+ },
+ {
+  "group": "r2026-12-27:309",
+  "primary": "n008831",
+  "other": "n067077",
+  "quote": "عامر بن السمط، يكنى أبا يحيي.",
+  "reason": "[same-man review 2026-12-27] One listing filed twice: tusi:1315 and khoei:28017 print the same name and description under the same Imam (al-Sajjād).",
+  "source": "quoted-text and name review",
+  "why_held": "Jāmiʿ al-Ruwāt: «والظاهر أن هذا غير أبى يحيى»"
+ },
+ {
+  "group": "r2026-12-27:311",
+  "primary": "n000791",
+  "other": "n067166",
+  "quote": "عمر بن خالد 1. له روايات، رويناها بالاسناد عن حميد، عن أحمد بن ميثم، عنه.",
+  "reason": "[same-man review 2026-12-27] khoei:30656, on the other page, copies this entry (fihrist:527) word for word: 7/7 of its seven-word runs.",
+  "source": "quoted-text and name review",
+  "why_held": "al-Fihrist gives this ʿUmar b. Khālid another transmitter"
+ },
+ {
+  "group": "r2026-12-27:312",
+  "primary": "n003933",
+  "other": "n067183",
+  "quote": "ما روى في عيسى بن أبي منصور شلقان 599 - محمد بن نصير، قال: حدثنا محمد بن عيسى، عن إبراهيم بن علي قال، كان أبو عبد الله عليه السلام إذا رأى عيسى بن أبي منصور، قال: من أحب أن يري رجلا من أهل الجنة فلينظر إلى هذا. 600 - كتب",
+  "reason": "[same-man review 2026-12-27] khoei:31084, on the other page, copies this entry (kashshi:355) word for word: 59/69 of its seven-word runs.",
+  "source": "quoted-text and name review",
+  "why_held": "al-Khoei separates Shalqān from the Qurashī"
+ },
+ {
+  "group": "r2026-12-27:315",
+  "primary": "n000926",
+  "other": "n067926",
+  "quote": "محمد بن الحسين الصائغ. له نوادر، رويناها بهذا الاسناد عن حميد، عنه. ومات الصائغ هذا سنة تسع وتسعين ومائتين.",
+  "reason": "[same-man review 2026-12-27] khoei:32500, on the other page, copies this entry (fihrist:1394) word for word: 11/13 of its seven-word runs.",
+  "source": "quoted-text and name review",
+  "why_held": "the two deaths, 269 and 299, conflict"
+ },
+ {
+  "group": "r2026-12-27:320",
+  "primary": "n034450",
+  "other": "n026237",
+  "quote": "محمد بن إسماعيل بن جعفر، علوي.",
+  "reason": "[same-man review 2026-12-27] One listing filed twice: tusi:1721 and ardabili:1111 print the same name and description under the same Imam (al-Bāqir).",
+  "source": "quoted-text and name review",
+  "why_held": "a companion of al-Bāqir with no lineage"
+ },
+ {
+  "group": "r2026-12-27:328",
+  "primary": "n000660",
+  "other": "n067165",
+  "quote": "عبد الملك بن عتبة الهاشمي اللهبي صليب، روى عن أبي جعفر وأبي عبد الله عليهما السلام، ذكره أبو العباس بن سعيد فيمن روى عن أبي عبد الله وأبي جعفر عليهما السلام ليس له كتاب. والكتاب الذي ينسب إلى عبد الملك بن عتبة هو لعبد ال",
+  "reason": "[same-man review 2026-12-27] al-Khoei quotes al-Najāshī on ʿAbd al-Malik b. ʿUtba al-Hāshimī al-Lahabī under the other page (47 of 58 seven-word runs).",
+  "source": "quoted-text and name review",
+  "why_held": "al-Najāshī says the Hāshimī has no book, al-Fihrist gives him one"
+ },
+ {
+  "group": "r2026-12-27:313",
+  "primary": "n011298",
+  "other": "n067259",
+  "quote": "غالب، أبو الهذيل الشاعر الكوفي.",
+  "reason": "[same-man review 2026-12-27] One listing filed twice: tusi:1665 and khoei:31188 print the same name and description under the same Imam (al-Bāqir).",
+  "source": "quoted-text and name review",
+  "why_held": "joining it also pulls in Muḥammad b. Ghālib Abū al-Hudhayl, whom an older record ties to this listing"
+ },
+ {
+  "group": "r2026-12-27:s321",
+  "primary": "n028842",
+  "other": "n013220",
+  "sources": [
+   "khoei:33549",
+   "tusi:4394",
+   "ardabili:7576"
+  ],
+  "quote": "محمد بن قيس أبو عبد الله: الأسدي، من أصحاب الصادق عليه السلام، رجال الشيخ (296)",
+  "reason": "[same-man review 2026-12-27] al-Ṭūsī lists al-Asadī and al-Bajalī one after the other as two men; this is his listing of al-Asadī.",
+  "source": "entry on the wrong page",
+  "why_held": "splitting this page would hand its id, and every chain link to it, to the other man"
+ },
+ {
+  "group": "r2026-12-27:s325",
+  "primary": "n069891",
+  "other": "n002472",
+  "sources": [
+   "ardabili:427",
+   "tusi:2708",
+   "khoei:26340"
+  ],
+  "quote": "داود بن صالح الأزدي الكوفي [ق]",
+  "reason": "[same-man review 2026-12-27] The listing of al-Azdī stood on al-Tamīmī's page; al-Ṭūsī lists both.",
+  "source": "entry on the wrong page",
+  "why_held": "splitting this page would hand its id, and every chain link to it, to the other man"
+ }
+]

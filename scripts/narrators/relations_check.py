@@ -201,10 +201,18 @@ _NAMES = {}
 
 # --- dates -----------------------------------------------------------------------------
 
+def dated_by(life):
+    """The Imams that place him in time: those the books list him under, but one of the books
+    itself calls a mistake (al-Ṭūsī of Abū Mikhnaf under ʿAlī) is shown and not counted."""
+    life = life or {}
+    named, rejected = life.get("imams") or [], set(life.get("imams_rejected") or [])
+    return [i for i in named if i not in rejected] or named
+
+
 def _span(doc):
     """(year his first Imam died, year his last died), and the year he died himself."""
     life = (doc or {}).get("life") or {}
-    order = [IMAM_ORDER.index(i) for i in life.get("imams") or [] if i in IMAM_ORDER]
+    order = [IMAM_ORDER.index(i) for i in dated_by(life) if i in IMAM_ORDER]
     years = (IMAM_DIED[min(order)], IMAM_DIED[max(order)]) if order else None
     return years, life.get("died")
 
@@ -904,6 +912,21 @@ def english_to_arabic(documents):
     return words
 
 
+LIST_SPELLINGS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                              "..", "data", "narrators", "list_spellings.json")
+
+
+def with_list_spellings(words):
+    """The learned table, with the spellings the books' lists use and no heading of ours does."""
+    out = defaultdict(Counter, {word: Counter(found) for word, found in words.items()})
+    for word, found in json.load(open(LIST_SPELLINGS))["words"].items():
+        # Beside the commonest reading, whatever its count: the entry's own text decides.
+        top = out[word].most_common(1)
+        out[word] = Counter({a: 1 for a, _ in top})
+        out[word].update(found)
+    return out
+
+
 def _entry_words(doc):
     """The entries' words as printed (vowel marks off) and as folded for matching, in step."""
     text = " ".join(e.get("text_ar") or "" for e in doc.get("entries") or [])
@@ -1140,7 +1163,7 @@ def beyond_his_reach(doc, iid):
     if ordinal >= len(IMAM_DIED):
         return False
     life = doc.get("life") or {}
-    order = [IMAM_ORDER.index(i) for i in life.get("imams") or [] if i in IMAM_ORDER]
+    order = [IMAM_ORDER.index(i) for i in dated_by(life) if i in IMAM_ORDER]
     if order and (IMAM_DIED[min(order)] - IMAM_DIED[ordinal] > PUPIL_TOO_LATE
                   or IMAM_DIED[ordinal] - IMAM_DIED[max(order)] > TEACHER_TOO_LATE):
         return True
@@ -1153,6 +1176,31 @@ def beyond_his_reach(doc, iid):
 
 #: How long after an Imam's death a man who heard him may die.
 HEARD_AS_A_BOY = 85
+
+
+#: Titles of one Imam that no narrator answers to. «الفقيه», «العالم», «الرجل» and «الماضي»
+#: alone are said of more than one of them, and are left as the book prints them.
+_IMAM_TITLES = {
+    "العبد الصالح", "العبد الصالح موسي بن جعفر", "الماضي الاخير", "ابي الحسن الاول",
+    "ابي الحسن الثاني", "ابي الحسن الثالث", "ابي الحسن الماضي", "ابي الحسن الاخير",
+    "ابي الحسن صاحب العسكر", "ابي الحسن علي بن محمد صاحب العسكر", "ابي جعفر الثاني"}
+
+
+def imam_titles(doc):
+    """A teacher the lists call by an Imam's title. Khoei's index has many in English alone
+    («al-'Abd al-Salih»), whose Arabic is found only after the Imams were set apart, so they
+    stood among the teachers as men nobody could place. imams_out_of_the_lists moves them."""
+    import imams
+    for field, side in SIDES.items():
+        if side != "from":
+            continue
+        for row in doc.get(field) or []:
+            if row.get("person_id") or not row.get("name_ar"):
+                continue
+            title = re.sub(r"^ابو ", "ابي ", normalize_arabic(row["name_ar"]))
+            if title in _IMAM_TITLES:
+                row["person_id"], = imams.identify(title)
+                STATS["teachers named by an Imam's title, given to the Imam"] += 1
 
 
 def imams_out_of_the_lists(doc, by_id):
@@ -1633,7 +1681,7 @@ def imam_students_too_late(doc, by_id):
     for field in ("chain_to", "narrated_to"):
         for row in doc.get(field) or []:
             man = by_id.get(row.get("person_id"))
-            known = [_IMAM_AT[n] for n in ((man or {}).get("life") or {}).get("imams") or [] if n in _IMAM_AT]
+            known = [_IMAM_AT[n] for n in dated_by((man or {}).get("life")) if n in _IMAM_AT]
             if known and min(known) >= at + 2:
                 row["era_doubt"] = True
                 STATS["an Imam's pupils the books place only with later Imams, marked"] += 1
@@ -1680,6 +1728,7 @@ def run(documents, neighbours):
     bearers = bearers_by_word(documents)
     bearers_full = full_name_bearers(documents)
     english_words = english_to_arabic(documents)
+    list_words = with_list_spellings(english_words)
     compiler_rows(documents, neighbours, by_id)
     for doc in documents:
         if (doc.get("kind") or "") == "imam":
@@ -1695,6 +1744,8 @@ def run(documents, neighbours):
         route_only_rows(doc, beside)
         clean_notes(doc)
         arabic_for_english_rows(doc, english_words)
+        arabic_for_english_rows(doc, list_words)
+        imam_titles(doc)
         place_short_names(doc, beside, by_id, bearers)
         place_the_only_bearer(doc, by_id, bearers)
         drop_later_authorities(doc)

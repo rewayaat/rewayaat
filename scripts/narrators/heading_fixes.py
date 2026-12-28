@@ -14,6 +14,10 @@ Two kinds of correction, applied last so nothing keyed on the printed names move
   not a rule about letters: «موسى» keeps its alif maqṣūra and «بابويه» its hāʾ because the books
   write them that way.
 
+A correction gives `from` and `to`, replaced wherever the page prints the slip, or `heading`, the
+whole heading, where the same words are right inside another name («أبي بكر» heads a page as
+«أبو بكر», but stays in «عبد الله بن أبي بكر»).
+
 The forms searched by are kept, with the corrected heading added to them.
 """
 import json
@@ -97,7 +101,8 @@ def apply(documents, slugify):
             continue
         fixes = by_person.get(doc.get("person_id"), [])
         before = doc.get("display_ar")
-        after = _fixed(before, fixes, tokens)
+        after = next((f["heading"] for f in fixes if f.get("heading")), None) \
+            or _fixed(before, fixes, tokens)
         for entry in doc.get("entries") or []:
             entry["heading_ar"] = _fixed(entry.get("heading_ar"), fixes, tokens)
             if entry.get("same_work_other_headings"):
@@ -113,7 +118,7 @@ def apply(documents, slugify):
         also = doc.get("also_named") or {}
         for name in also.get("names") or []:
             if name.get("ar"):
-                name["ar"] = _fixed(name["ar"], fixes, tokens)
+                name["ar"] = after if name["ar"] == before else _fixed(name["ar"], fixes, tokens)
         if also.get("names"):
             seen = set()
             also["names"] = [n for n in also["names"]
