@@ -137,6 +137,12 @@
             if (edit.added) { line.appendChild(el('ins', 'edit-in', edit.added)); }
             note.appendChild(line);
         });
+        // Only once it is held open: by then the asterisk may have scrolled away.
+        var close = el('button', 'edit-note__close', '\u00D7');
+        close.type = 'button';
+        close.setAttribute('aria-label', say('close', 'Close'));
+        close.addEventListener('click', hide);
+        note.appendChild(close);
         document.body.appendChild(note);
         // A folded hadith is shown whole while it is marked, or the change could be out of sight.
         content.classList.add('shows-edits');
@@ -195,6 +201,7 @@
         show(asterisk);
         if (!shown) { return; }
         shown.pinned = true;
+        shown.note.classList.add('is-held');
         var first = shown.content.querySelector('.hadith-reading-scroll .edit-out, .hadith-reading-scroll .edit-in') || shown.note;
         var box = first.getBoundingClientRect();
         if (box.top < 90 || box.bottom > window.innerHeight - 20) {

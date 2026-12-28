@@ -20187,7 +20187,22 @@ a.hadith-card__result-num--link:focus-visible {
     line-height: 1.5;
 }
 .edit-note p { margin: 0 0 0.45rem; }
-.edit-note p:last-child { margin-bottom: 0; }
+.edit-note p:last-of-type { margin-bottom: 0; }
+.edit-note__close {
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-size: 1.4rem;
+    line-height: 1;
+}
+.edit-note.is-held .edit-note__close { display: block; }
+.edit-note.is-held .edit-note__title { padding-right: 1.75rem; }
 .edit-note__title { font-size: 1rem; font-weight: 700; color: var(--primary); }
 @media (max-width: 768px) {
     .edit-note {
