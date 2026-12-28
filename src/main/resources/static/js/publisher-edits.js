@@ -91,8 +91,9 @@
         }
     }
 
+    // The non-joiners keep an Arabic word from running its last letter into the next word.
     function remove(next, edit, parent) {
-        (parent || next.parentNode).insertBefore(el('del', 'edit-out', edit.removed.trim()), next);
+        (parent || next.parentNode).insertBefore(el('del', 'edit-out', '\u200C' + edit.removed.trim() + '\u200C'), next);
     }
 
     function show(asterisk) {
