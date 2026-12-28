@@ -39,6 +39,7 @@ from grade_evidence import (NO_VERDICT, SAID_OF_ANOTHER, own_words,  # noqa: E40
                             passage_grade, shown)
 import imams  # noqa: E402
 import imams_said  # noqa: E402
+import shared_imam_names  # noqa: E402
 IMAM_ROSTER = imams   # the module: a local named «imams» in document() is a set
 import relation_evidence  # noqa: E402
 import relations_join  # noqa: E402
@@ -3981,6 +3982,9 @@ def main():
         doc["also_named"] = distinct_names.distinct(
             doc.get("names_ar") or [], doc.get("display_ar"), reviewed.get(doc.get("person_id")),
             lambda arabic: distinct_names.english(arabic, TRANSLITERATION))
+    # «أبي جعفر» alone: the Imam a scholar names, quoted, or the book's own words (shared_imam_names).
+    for label, n in shared_imam_names.apply(documents, IMAM_NAMES, IMAM_NAMES_AR).items():
+        counts[label] = n
     # The digitisation's slips cleared from the headings, last, so nothing above keys on the
     # corrected form (heading_fixes).
     for label, n in heading_fixes.apply(documents, slugify).most_common():

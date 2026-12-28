@@ -204,6 +204,18 @@
                     <p th:unless="${isArabic}" th:text="${note['quote_en']}">In my view this is a mistake.</p>
                 </blockquote>
             </details>
+            <!--/* Entries that say only «أبي جعفر» or «أبي الحسن», a kunya more than one Imam had:
+                 the scholars' own words on which of them it is. */-->
+            <details class="rijal__gens-notes" th:unless="${#lists.isEmpty(narrator['imam_quotes'])}">
+                <summary th:text="#{narrator.gens.which}">Which Imam is meant, in the scholars’ words</summary>
+                <blockquote th:each="quote : ${narrator['imam_quotes']}">
+                    <cite th:text="${isArabic ? quote['cite_ar'] : quote['cite']}">al-Namāzī, vol. 5, no. 9429</cite>
+                    <p th:if="${quote['lead'] != null}"
+                       th:text="${isArabic ? quote['lead_ar'] : quote['lead']}">al-Namāzī cites a report:</p>
+                    <p lang="ar" dir="rtl" th:text="'«' + ${quote['quote_ar']} + '»'">«…»</p>
+                    <p th:unless="${isArabic}" th:text="${quote['quote_en']}">He narrated from al-Bāqir.</p>
+                </blockquote>
+            </details>
             </div>
 
             <!--/* Each of these says what it is. Unlabelled they were three pills reading
@@ -939,6 +951,8 @@
                                    + (${imam['slug']} != null and !${#strings.isEmpty(imam['slug'])} ? '/' + ${imam['slug']} : '')"
                           th:text="${shown}">Jaʿfar al-Ṣādiq (ʿa)</a><span
                           th:if="${imam['imam_id'] == null}" th:text="${shown}">Jaʿfar al-Ṣādiq (ʿa)</span></span>
+                    <span class="chains__which" th:if="${imam['which_unsaid'] == true}"
+                          th:text="#{narrator.chains.whichUnsaid}">the book does not say which Imam</span>
                     <span class="chains__books"
                           th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(imam['books_ar'])
                                      ? imam['books_ar'] : imam.books, ' · ')}">al-Najāshī</span>

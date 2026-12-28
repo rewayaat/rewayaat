@@ -220,6 +220,7 @@ html[dir="rtl"] .hub-hero--rijal .hub-hero__title { text-align: right; }
 .rijal__gens-notes cite { font-style: normal; font-size: 0.8rem; opacity: 0.8; }
 .rijal__gens-notes blockquote p { margin: 0.25rem 0 0; font-size: 0.92rem; line-height: 1.6; color: inherit; }
 .rijal__gens-notes blockquote p[lang="ar"] { font-size: 1.08rem; line-height: 1.9; }
+.chains__which { font-family: var(--font-ui); font-size: 0.8rem; color: #5b6472; }
 .hub-hero--rijal .gens { margin: 0; }
 .hub-hero--rijal .gens__mark { background: rgba(255, 255, 255, 0.16); }
 

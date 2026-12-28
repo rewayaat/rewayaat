@@ -1,0 +1,1800 @@
+{
+ "about": "People whose entries name an Imam only by a kunya more than one Imam had. An Imam stands here only where a published scholar names him, or says who the man is and a book names the Imam for that man; reviewed by the site owner 2026-12-29. «shared»: the Imams the bare kunya had been read as. No «imams»: no scholar found says, and the page keeps the book’s words.",
+ "people": {
+  "n002122": {
+   "name": "نفيع بن الحارث",
+   "source_keys": [
+    "duafa:176",
+    "ardabili:8262",
+    "khoei:34995"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "Ibn Dāwūd, Kitāb al-rijāl, no. 535",
+     "cite_ar": "ابن داود، كتاب الرجال، رقم ٥٣٥",
+     "quote_ar": "نفيع بن الحارث أبو داود السبيعي الهمداني قر",
+     "quote_en": "Nufayʿ b. al-Ḥārith Abū Dāwūd al-Sabīʿī al-Hamdānī, Q-R [his sign for al-Bāqir]"
+    }
+   ]
+  },
+  "n003097": {
+   "name": "محمد الطبري",
+   "source_keys": [
+    "ardabili:1232",
+    "khoei:34008"
+   ],
+   "shared": [
+    7,
+    8
+   ],
+   "imams": []
+  },
+  "n003138": {
+   "name": "محمد بن علي بن أبي عبد الله",
+   "source_keys": [
+    "ardabili:1280",
+    "khoei:33193"
+   ],
+   "shared": [
+    8
+   ],
+   "imams": []
+  },
+  "n005342": {
+   "name": "بزيع بن عمر",
+   "source_keys": [
+    "khoei:23626"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n005937": {
+   "name": "الحارث بن يحيى",
+   "source_keys": [
+    "khoei:24459"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 2, no. 3095",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٢، رقم ٣٠٩٥",
+     "quote_ar": "روى عن الباقر عليه السلام",
+     "quote_en": "He narrated from al-Bāqir, peace be upon him"
+    }
+   ]
+  },
+  "n005988": {
+   "name": "حجاج",
+   "source_keys": [
+    "khoei:24526"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n006655": {
+   "name": "الحسين بن صهيب",
+   "source_keys": [
+    "khoei:25378"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n006731": {
+   "name": "عقبة بن جعفر",
+   "source_keys": [
+    "ardabili:5693",
+    "khoei:29650"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": [
+    8
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 5, no. 9429",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٥، رقم ٩٤٢٩",
+     "quote_ar": "قلت لأبي الحسن الرضا عليه السلام: قد بلغت ما بلغت",
+     "quote_en": "I said to Abū al-Ḥasan al-Riḍā, peace be upon him: You have reached the age you have reached",
+     "lead": "al-Namāzī cites a report that names al-Riḍā:",
+     "lead_ar": "يورد النمازي رواية فيها تسمية الإمام الرضا:"
+    }
+   ]
+  },
+  "n007193": {
+   "name": "حمزة",
+   "source_keys": [
+    "khoei:25959"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n000490": {
+   "name": "زحر بن عبد الله",
+   "source_keys": [
+    "najashi:494",
+    "fihrist:1613",
+    "ardabili:460",
+    "ardabili:8827",
+    "khoei:36072",
+    "khoei:36073"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 3, no. 5720",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٣، رقم ٥٧٢٠",
+     "quote_ar": "من أصحاب الباقر والصادق عليهما السلام",
+     "quote_en": "One of the companions of al-Bāqir and al-Ṣādiq, peace be upon them"
+    }
+   ]
+  },
+  "n000527": {
+   "name": "سلام بن أبي عمرة الخراساني",
+   "source_keys": [
+    "najashi:531",
+    "fihrist:398",
+    "ardabili:4421",
+    "ardabili:4422",
+    "ardabili:4429",
+    "khoei:27202",
+    "khoei:27204",
+    "khoei:27205",
+    "khoei:27212",
+    "khoei:36472"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 4, no. 6386",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٤، رقم ٦٣٨٦",
+     "quote_ar": "روى عن الباقر والصادق صلوات الله عليهما",
+     "quote_en": "He narrated from al-Bāqir and al-Ṣādiq, blessings of God be upon them"
+    }
+   ]
+  },
+  "n000570": {
+   "name": "الضحاك أبو مالك الحضرمي",
+   "source_keys": [
+    "najashi:577",
+    "ardabili:4786",
+    "ardabili:9156",
+    "khoei:27880",
+    "khoei:36628"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": [
+    7
+   ],
+   "quotes": [
+    {
+     "cite": "al-Tafrishī, Naqd al-rijāl, vol. 2, no. 2650",
+     "cite_ar": "التفرشي، نقد الرجال، ج ٢، رقم ٢٦٥٠",
+     "quote_ar": "وروى عن الكاظم عليه السلام",
+     "quote_en": "And he narrated from al-Kāẓim, peace be upon him"
+    }
+   ]
+  },
+  "n000614": {
+   "name": "عبد الله بن الحجاج البجلي",
+   "source_keys": [
+    "najashi:621",
+    "ardabili:5257",
+    "khoei:28716"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": []
+  },
+  "n000662": {
+   "name": "عبد الملك بن حكيم الخثعمي",
+   "source_keys": [
+    "najashi:669",
+    "fihrist:501",
+    "ardabili:5490",
+    "khoei:29225",
+    "khoei:29268"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": [
+    7
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 5, no. 8904",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٥، رقم ٨٩٠٤",
+     "quote_ar": "روى عن الصادق والكاظم صلوات الله عليهما",
+     "quote_en": "He narrated from al-Ṣādiq and al-Kāẓim, blessings of God be upon them"
+    }
+   ]
+  },
+  "n003360": {
+   "name": "نادر الخادم",
+   "source_keys": [
+    "ardabili:1573",
+    "khoei:34863",
+    "khoei:34864"
+   ],
+   "shared": [
+    7,
+    8
+   ],
+   "imams": [
+    8
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 8, no. 15491",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٨، رقم ١٥٤٩١",
+     "quote_ar": "نادر خادم الرضا عليه السلام",
+     "quote_en": "Nādir, the servant of al-Riḍā, peace be upon him"
+    },
+    {
+     "cite": "al-Tustarī, Qāmūs al-rijāl, vol. 10, p. 334",
+     "cite_ar": "التستري، قاموس الرجال، ج ١٠، ص ٣٣٤",
+     "quote_ar": "روي عنه أنّ الرضا عليه السلام كان إذا آكل أحدنا لا يستخدمه",
+     "quote_en": "It is narrated from him that when one of us was eating, al-Riḍā, peace be upon him, would not ask him to serve"
+    }
+   ]
+  },
+  "n003778": {
+   "name": "إبراهيم بن محمد بن عيسى",
+   "source_keys": [
+    "ardabili:1928",
+    "khoei:22209"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n003929": {
+   "name": "العلاء بن سيابة الكوفي مولى",
+   "source_keys": [
+    "ardabili:5734",
+    "khoei:29700"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n007352": {
+   "name": "خالد أبو العلاء الخفاف",
+   "source_keys": [
+    "khoei:26090",
+    "khoei:26095"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Tustarī, Qāmūs al-rijāl, vol. 4, p. 104",
+     "cite_ar": "التستري، قاموس الرجال، ج ٤، ص ١٠٤",
+     "quote_ar": "خالد أبي العلاء الخفّاف»لا«عن خالد بن بكّار أبي العلاء الخفّاف»و المراد ب‌«خالد»فيه خالد بن طهمان",
+     "quote_en": "“Khālid Abū al-ʿAlāʾ al-Khaffāf”, not “from Khālid b. Bakkār Abū al-ʿAlāʾ al-Khaffāf”; and the “Khālid” meant in it is Khālid b. Ṭahmān"
+    },
+    {
+     "cite": "al-Tustarī, Qāmūs al-rijāl, vol. 4, p. 131",
+     "cite_ar": "التستري، قاموس الرجال، ج ٤، ص ١٣١",
+     "quote_ar": "و عدّه الشيخ في رجاله في أصحاب الباقر-عليه السّلام-بلفظ«خالد بن طهمان الكوفي»",
+     "quote_en": "The Shaykh counted him in his Rijāl among the companions of al-Bāqir, peace be upon him, with the words “Khālid b. Ṭahmān al-Kūfī”"
+    }
+   ]
+  },
+  "n007675": {
+   "name": "رومي بن عمر",
+   "source_keys": [
+    "khoei:26570"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n007869": {
+   "name": "زيد",
+   "source_keys": [
+    "khoei:26760"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n008315": {
+   "name": "سلمان الكناني",
+   "source_keys": [
+    "khoei:27276"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n008471": {
+   "name": "السندي",
+   "source_keys": [
+    "khoei:27515"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n008631": {
+   "name": "شرحبيل الكندي",
+   "source_keys": [
+    "ardabili:4633",
+    "khoei:27629"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n008682": {
+   "name": "شمر بن يزيد",
+   "source_keys": [
+    "ardabili:4668",
+    "khoei:27684"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n009084": {
+   "name": "عبد الحميد الوابشي",
+   "source_keys": [
+    "ardabili:4996",
+    "khoei:28229"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n009160": {
+   "name": "عبد الرحمان بن عمر بن أسلم",
+   "source_keys": [
+    "khoei:28348"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": [
+    7
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 4, no. 7736",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٤، رقم ٧٧٣٦",
+     "quote_ar": "رأيت أبا الحسن موسى عليه السلام احتجم يوم الأربعاء",
+     "quote_en": "I saw Abū al-Ḥasan Mūsā, peace be upon him, being cupped on a Wednesday",
+     "lead": "al-Namāzī cites a report that names al-Kāẓim:",
+     "lead_ar": "يورد النمازي رواية فيها تسمية الإمام الكاظم:"
+    }
+   ]
+  },
+  "n009730": {
+   "name": "عبد الله بن محمد الصنعاني",
+   "source_keys": [
+    "khoei:29082"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n009856": {
+   "name": "عبد المؤمن الأنصاري",
+   "source_keys": [
+    "khoei:29201"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n010025": {
+   "name": "عبيد الله الوصافي",
+   "source_keys": [
+    "khoei:29459"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 5, no. 9203",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٥، رقم ٩٢٠٣",
+     "quote_ar": "والظاهر اتحاده مع سابقه",
+     "quote_en": "He is apparently the same man as the one before him"
+    },
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 5, no. 9202",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٥، رقم ٩٢٠٢",
+     "quote_ar": "من أصحاب الباقر والصادق صلوات الله عليهما",
+     "quote_en": "One of the companions of al-Bāqir and al-Ṣādiq, blessings of God be upon them"
+    }
+   ]
+  },
+  "n010026": {
+   "name": "عبيدة",
+   "source_keys": [
+    "khoei:29460"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Khoei, Muʿjam rijāl al-ḥadīth, vol. 12, no. 7538",
+     "cite_ar": "الخوئي، معجم رجال الحديث، ج ١٢، رقم ٧٥٣٨",
+     "quote_ar": "أبو عبيدة، بدل عبيدة، وهو الصحيح",
+     "quote_en": "Abū ʿUbayda, in place of ʿUbayda, and that is correct",
+     "source_key": "khoei:29460"
+    },
+    {
+     "cite": "al-Khoei, Muʿjam rijāl al-ḥadīth, vol. 22, no. 14553",
+     "cite_ar": "الخوئي، معجم رجال الحديث، ج ٢٢، رقم ١٤٥٥٣",
+     "quote_ar": "هذا هو أبو عبيدة الحذاء الآتي",
+     "quote_en": "This is Abū ʿUbayda al-Ḥadhdhāʾ, who comes below",
+     "source_key": "khoei:36425"
+    },
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 3, no. 5859",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٣، رقم ٥٨٥٩",
+     "quote_ar": "من أصحاب الباقر والصادق صلوات الله عليهما",
+     "quote_en": "One of the companions of al-Bāqir and al-Ṣādiq, blessings of God be upon them"
+    }
+   ]
+  },
+  "n010057": {
+   "name": "عثمان الأحول",
+   "source_keys": [
+    "ardabili:5612",
+    "khoei:29497"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": []
+  },
+  "n010065": {
+   "name": "عثمان بن جبلة",
+   "source_keys": [
+    "ardabili:5615",
+    "khoei:29505"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n010122": {
+   "name": "عذافر",
+   "source_keys": [
+    "khoei:29586"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 5, no. 9352",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٥، رقم ٩٣٥٢",
+     "quote_ar": "روى عن الباقر والصادق عليهما السلام",
+     "quote_en": "He narrated from al-Bāqir and al-Ṣādiq, peace be upon them"
+    }
+   ]
+  },
+  "n010149": {
+   "name": "عطاء بن يسار",
+   "source_keys": [
+    "ardabili:5679",
+    "khoei:29626"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Tustarī, Qāmūs al-rijāl, vol. 7, p. 207",
+     "cite_ar": "التستري، قاموس الرجال، ج ٧، ص ٢٠٧",
+     "quote_ar": "روى عن الباقر-عليه السّلام-",
+     "quote_en": "He narrated from al-Bāqir, peace be upon him"
+    }
+   ]
+  },
+  "n010151": {
+   "name": "عطية",
+   "source_keys": [
+    "khoei:29628"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n010154": {
+   "name": "عطية أخو أبي العوام",
+   "source_keys": [
+    "khoei:29631",
+    "khoei:29632"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n010446": {
+   "name": "عيسى بن الضحاك",
+   "source_keys": [
+    "ardabili:6355",
+    "khoei:31123"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n010975": {
+   "name": "عمر بن عبد الله الثقفي",
+   "source_keys": [
+    "khoei:30695",
+    "khoei:31015"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 6, no. 11053",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٦، رقم ١١٠٥٣",
+     "quote_ar": "حديث نصراني الشام مع مولانا الباقر عليه السلام",
+     "quote_en": "The report of the Christian of Syria with our master al-Bāqir, peace be upon him",
+     "lead": "al-Namāzī cites a report that names al-Bāqir:",
+     "lead_ar": "يورد النمازي رواية فيها تسمية الإمام الباقر:"
+    }
+   ]
+  },
+  "n000070": {
+   "name": "إسماعيل بن سهل الدهقان",
+   "source_keys": [
+    "najashi:72",
+    "ardabili:2317",
+    "khoei:23289",
+    "khoei:23290",
+    "khoei:23291"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    9
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 1, no. 329",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ١، رقم ٣٢٩",
+     "quote_ar": "كتبت إلى أبي جعفر الثاني عليه السلام",
+     "quote_en": "I wrote to Abū Jaʿfar the Second, peace be upon him",
+     "lead": "al-Namāzī cites a report that names al-Jawād:",
+     "lead_ar": "يورد النمازي رواية فيها تسمية الإمام الجواد:"
+    },
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 1, no. 330",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ١، رقم ٣٣٠",
+     "quote_ar": "والظاهر اتحاده مع سابقه",
+     "quote_en": "He is apparently the same man as the one before him"
+    }
+   ]
+  },
+  "n000120": {
+   "name": "الحسن بن علي بن أبي المغيرة",
+   "source_keys": [
+    "najashi:123",
+    "fihrist:229",
+    "ardabili:3183",
+    "khoei:24873"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "Ibn Dāwūd, Kitāb al-rijāl, no. 436",
+     "cite_ar": "ابن داود، كتاب الرجال، رقم ٤٣٦",
+     "quote_ar": "الحسن بن علي بن أبي المغيرة الزيدي الكوفي قر، ق",
+     "quote_en": "al-Ḥasan b. ʿAlī b. Abī al-Mughīra al-Zaydī al-Kūfī, Q-R, Q [his signs for al-Bāqir and al-Ṣādiq]"
+    }
+   ]
+  },
+  "n000222": {
+   "name": "أحمد بن الحسين بن عمر بن يزيد",
+   "source_keys": [
+    "najashi:226",
+    "duafa:204",
+    "ardabili:2006",
+    "khoei:22464",
+    "khoei:22465",
+    "khoei:22466"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": [
+    7
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 1, no. 893",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ١، رقم ٨٩٣",
+     "quote_ar": "روى عن مولانا الصادق والكاظم",
+     "quote_en": "He narrated from our master al-Ṣādiq and al-Kāẓim"
+    },
+    {
+     "cite": "al-Tustarī, Qāmūs al-rijāl, vol. 1, p. 448",
+     "cite_ar": "التستري، قاموس الرجال، ج ١، ص ٤٤٨",
+     "quote_ar": "فانّ النجاشي إنّما قال:«روى جدّه عنهما عليهما السلام» لا هو",
+     "quote_en": "al-Najāshī said only: “His grandfather narrated from the two of them, peace be upon them”, not he himself"
+    }
+   ]
+  },
+  "n000267": {
+   "name": "أحمد بن عمر بن أبي شعبة الحلبي",
+   "source_keys": [
+    "najashi:271",
+    "kashshi:602",
+    "ardabili:2062",
+    "khoei:22657",
+    "khoei:22659",
+    "khoei:22665"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": [
+    7
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 1, no. 1275",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ١، رقم ١٢٧٥",
+     "quote_ar": "من أصحاب الكاظم والرضا (صلوات الله عليهما)",
+     "quote_en": "One of the companions of al-Kāẓim and al-Riḍā, blessings of God be upon them"
+    },
+    {
+     "cite": "Ibn Dāwūd, Kitāb al-rijāl, no. 105",
+     "cite_ar": "ابن داود، كتاب الرجال، رقم ١٠٥",
+     "quote_ar": "أحمد بن عمر بن أبي شعبة الحلبي، م، ضا",
+     "quote_en": "Aḥmad b. ʿUmar b. Abī Shuʿba al-Ḥalabī, M, Ḍ-A [his signs for al-Kāẓim and al-Riḍā]"
+    }
+   ]
+  },
+  "n011228": {
+   "name": "عيسى",
+   "source_keys": [
+    "khoei:31077"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": []
+  },
+  "n011266": {
+   "name": "عيسى بن عطية",
+   "source_keys": [
+    "ardabili:6364",
+    "khoei:31139"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n011357": {
+   "name": "فروة",
+   "source_keys": [
+    "ardabili:6424",
+    "khoei:31252"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Tustarī, Qāmūs al-rijāl, vol. 8, p. 387",
+     "cite_ar": "التستري، قاموس الرجال، ج ٨، ص ٣٨٧",
+     "quote_ar": "عن فضيل الرسّان،عنه،عن الباقر",
+     "quote_en": "From Fuḍayl al-Rassān, from him, from al-Bāqir"
+    }
+   ]
+  },
+  "n011544": {
+   "name": "القاسم بن عبد الرحمان الأنصاري",
+   "source_keys": [
+    "khoei:31447"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n000803": {
+   "name": "عمرو بن المنهال بن مقلاص القيسي",
+   "source_keys": [
+    "najashi:811",
+    "fihrist:528",
+    "khoei:30738",
+    "khoei:30923"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": []
+  },
+  "n000863": {
+   "name": "الفضل بن سليمان الكاتب",
+   "source_keys": [
+    "najashi:872",
+    "ardabili:1011",
+    "khoei:31285"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": [
+    7
+   ],
+   "quotes": [
+    {
+     "cite": "Ibn Dāwūd, Kitāb al-rijāl, no. 1197",
+     "cite_ar": "ابن داود، كتاب الرجال، رقم ١١٩٧",
+     "quote_ar": "على ديوان الخراج ق، م",
+     "quote_en": "Over the land-tax office, Q, M [his signs for al-Ṣādiq and al-Kāẓim]"
+    }
+   ]
+  },
+  "n013136": {
+   "name": "محمد بن عون النصيبي",
+   "source_keys": [
+    "khoei:33416"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    9
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 7, no. 14215",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٧، رقم ١٤٢١٥",
+     "quote_ar": "حديث الجواد عليه السلام وتزويجه",
+     "quote_en": "The report of al-Jawād, peace be upon him, and his marriage",
+     "lead": "al-Namāzī cites a report that names al-Jawād:",
+     "lead_ar": "يورد النمازي رواية فيها تسمية الإمام الجواد:"
+    }
+   ]
+  },
+  "n013222": {
+   "name": "محمد بن قيس أبو نصر",
+   "source_keys": [
+    "najashi:2183",
+    "ardabili:7579",
+    "khoei:33544",
+    "khoei:33552"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 7, no. 14346",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٧، رقم ١٤٣٤٦",
+     "quote_ar": "من أصحاب الباقر والصادق عليهما السلام",
+     "quote_en": "One of the companions of al-Bāqir and al-Ṣādiq, peace be upon them"
+    }
+   ]
+  },
+  "n013787": {
+   "name": "مسعر بن كدام",
+   "source_keys": [
+    "ardabili:7851",
+    "khoei:34201"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n013815": {
+   "name": "مسلم بن بشير",
+   "source_keys": [
+    "ardabili:7874",
+    "khoei:34233"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n013933": {
+   "name": "معمر بن عثمان",
+   "source_keys": [
+    "ardabili:7983",
+    "khoei:34439"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Khoei, Muʿjam rijāl al-ḥadīth, vol. 19, no. 12555",
+     "cite_ar": "الخوئي، معجم رجال الحديث، ج ١٩، رقم ١٢٥٥٥",
+     "quote_ar": "المعمر بن عمر، بدل معمر بن عثمان، وهو الصحيح",
+     "quote_en": "al-Muʿammar b. ʿUmar, in place of Muʿammar b. ʿUthmān, and that is correct",
+     "source_key": "khoei:34439"
+    },
+    {
+     "cite": "al-Tustarī, Qāmūs al-rijāl, vol. 10, p. 176",
+     "cite_ar": "التستري، قاموس الرجال، ج ١٠، ص ١٧٦",
+     "quote_ar": "و عن الباقر عليه السلام في كفّارة يمينه",
+     "quote_en": "And from al-Bāqir, peace be upon him, on the expiation of his oath"
+    }
+   ]
+  },
+  "n013977": {
+   "name": "هشام بن أحمد",
+   "source_keys": [
+    "khoei:35223"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": [
+    7
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 8, no. 15893",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٨، رقم ١٥٨٩٣",
+     "quote_ar": "من أصحاب الصادق والكاظم عليهما السلام",
+     "quote_en": "One of the companions of al-Ṣādiq and al-Kāẓim, peace be upon them"
+    }
+   ]
+  },
+  "n014122": {
+   "name": "منيع",
+   "source_keys": [
+    "ardabili:8076",
+    "khoei:34612"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n014286": {
+   "name": "نجيح",
+   "source_keys": [
+    "khoei:34895"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": []
+  },
+  "n014348": {
+   "name": "نعيم القضاعي",
+   "source_keys": [
+    "ardabili:8260",
+    "khoei:34994"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n014399": {
+   "name": "الوليد بن عقبة الهجري",
+   "source_keys": [
+    "khoei:35061"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n014759": {
+   "name": "يحيى بن ميسرة الخثعمي",
+   "source_keys": [
+    "khoei:35498"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n014768": {
+   "name": "يحيى الحذاء",
+   "source_keys": [
+    "khoei:35510"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": [
+    7
+   ],
+   "quotes": [
+    {
+     "cite": "al-Tustarī, Qāmūs al-rijāl, vol. 11, p. 35",
+     "cite_ar": "التستري، قاموس الرجال، ج ١١، ص ٣٥",
+     "quote_ar": "الظاهر أنّه«يحيى بن القاسم الحذّاء»الآتي",
+     "quote_en": "He is apparently “Yaḥyā b. al-Qāsim al-Ḥadhdhāʾ”, who comes below"
+    },
+    {
+     "cite": "al-Khoei, Muʿjam rijāl al-ḥadīth, vol. 21, no. 13600",
+     "cite_ar": "الخوئي، معجم رجال الحديث، ج ٢١، رقم ١٣٦٠٠",
+     "quote_ar": "وعده الشيخ في أصحاب الكاظم عليه السلام أيضا",
+     "quote_en": "The Shaykh also counted him among the companions of al-Kāẓim, peace be upon him",
+     "source_key": "khoei:35472"
+    }
+   ]
+  },
+  "n014783": {
+   "name": "يزيد",
+   "source_keys": [
+    "khoei:35529"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n014797": {
+   "name": "يزيد بن حماد",
+   "source_keys": [
+    "khoei:35551",
+    "khoei:35552"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": []
+  },
+  "n014830": {
+   "name": "اليسع",
+   "source_keys": [
+    "khoei:35593"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n014860": {
+   "name": "يعقوب بن الفضل بن يعقوب الهاشمي",
+   "source_keys": [
+    "ardabili:8612",
+    "khoei:35643"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": []
+  },
+  "n014894": {
+   "name": "يوسف بن جابر",
+   "source_keys": [
+    "ardabili:8633",
+    "khoei:35686"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 8, no. 16498",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٨، رقم ١٦٤٩٨",
+     "quote_ar": "هو من أصحاب الباقر صلوات الله عليه",
+     "quote_en": "He is one of the companions of al-Bāqir, blessings of God be upon him"
+    }
+   ]
+  },
+  "n014934": {
+   "name": "يونس بن عبد الرحمان البجلي",
+   "source_keys": [
+    "khoei:35736"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": []
+  },
+  "n015023": {
+   "name": "أبو أيوب",
+   "source_keys": [
+    "khoei:35827"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": [
+    7
+   ],
+   "quotes": [
+    {
+     "cite": "al-Khoei, Muʿjam rijāl al-ḥadīth, vol. 22, no. 13955",
+     "cite_ar": "الخوئي، معجم رجال الحديث، ج ٢٢، رقم ١٣٩٥٥",
+     "quote_ar": "الظاهر هذا هو أبو أيوب الخزاز الآتي",
+     "quote_en": "This is apparently Abū Ayyūb al-Khazzāz, who comes below",
+     "source_key": "khoei:35827"
+    },
+    {
+     "cite": "Ibn Dāwūd, Kitāb al-rijāl, no. 19",
+     "cite_ar": "ابن داود، كتاب الرجال، رقم ١٩",
+     "quote_ar": "وقيل: ابن عثمان ق، م",
+     "quote_en": "And it is said: Ibn ʿUthmān, Q, M [his signs for al-Ṣādiq and al-Kāẓim]"
+    }
+   ]
+  },
+  "n015103": {
+   "name": "أبو جعفر الموصلي",
+   "source_keys": [
+    "khoei:35943"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n015124": {
+   "name": "أبو حسان",
+   "source_keys": [
+    "khoei:35973"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n015212": {
+   "name": "أبو خالد",
+   "source_keys": [
+    "khoei:36103"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n015220": {
+   "name": "أبو خالد مولى علي بن يقطين",
+   "source_keys": [
+    "ardabili:8855",
+    "khoei:36116"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": []
+  },
+  "n015238": {
+   "name": "أبو الدرداء",
+   "source_keys": [
+    "khoei:36145"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n015277": {
+   "name": "أبو سعيد الزهري",
+   "source_keys": [
+    "ardabili:8916",
+    "khoei:36212"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Tustarī, Qāmūs al-rijāl, vol. 11, p. 346",
+     "cite_ar": "التستري، قاموس الرجال، ج ١١، ص ٣٤٦",
+     "quote_ar": "روى عن الباقر و الصادق عليهما السّلام",
+     "quote_en": "He narrated from al-Bāqir and al-Ṣādiq, peace be upon them"
+    }
+   ]
+  },
+  "n015338": {
+   "name": "أبو الطيار",
+   "source_keys": [
+    "khoei:36314"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n015359": {
+   "name": "أبو العباس المكبر",
+   "source_keys": [
+    "khoei:36350"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n015360": {
+   "name": "أبو العباس المكي",
+   "source_keys": [
+    "ardabili:9002",
+    "khoei:36351"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n015408": {
+   "name": "أبو عبيد المدائني",
+   "source_keys": [
+    "khoei:36424"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n015562": {
+   "name": "أبو فروة",
+   "source_keys": [
+    "ardabili:9125",
+    "khoei:36568"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Tustarī, Qāmūs al-rijāl, vol. 11, p. 464",
+     "cite_ar": "التستري، قاموس الرجال، ج ١١، ص ٤٦٤",
+     "quote_ar": "روى عن الباقر عليه السّلام",
+     "quote_en": "He narrated from al-Bāqir, peace be upon him"
+    }
+   ]
+  },
+  "n015679": {
+   "name": "أبو مهاجر",
+   "source_keys": [
+    "khoei:36743"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n015764": {
+   "name": "ابن أبي شيبة الزهري",
+   "source_keys": [
+    "khoei:36876"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Tustarī, Qāmūs al-rijāl, vol. 11, p. 577",
+     "cite_ar": "التستري، قاموس الرجال، ج ١١، ص ٥٧٧",
+     "quote_ar": "روى داود بن فرقد،عنه،عن الباقر عليه السّلام",
+     "quote_en": "Dāwūd b. Farqad narrated from him, from al-Bāqir, peace be upon him"
+    }
+   ]
+  },
+  "n016042": {
+   "name": "الأسيدي",
+   "source_keys": [
+    "khoei:37104"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n016068": {
+   "name": "جد عيسى بن عبد الرحمان",
+   "source_keys": [
+    "khoei:37145"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n016094": {
+   "name": "الحلبي",
+   "source_keys": [
+    "khoei:37177"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n016167": {
+   "name": "عم عبد الله بن الفضل النوفلي",
+   "source_keys": [
+    "khoei:37292",
+    "khoei:37293"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n016207": {
+   "name": "مولى أبي جعفر عليه السلام",
+   "source_keys": [
+    "khoei:37366"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n016235": {
+   "name": "والد الخيراني",
+   "source_keys": [
+    "khoei:37403"
+   ],
+   "shared": [
+    5,
+    7
+   ],
+   "imams": []
+  },
+  "n016241": {
+   "name": "والد عبيد",
+   "source_keys": [
+    "khoei:37409"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n016244": {
+   "name": "والد عمار النوفلي",
+   "source_keys": [
+    "khoei:37412"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": []
+  },
+  "n016252": {
+   "name": "والد ميسر",
+   "source_keys": [
+    "khoei:37422"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n023032": {
+   "name": "سالم بن الهذيل",
+   "source_keys": [
+    "ardabili:4233"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n024519": {
+   "name": "المفضل",
+   "source_keys": [
+    "khoei:34478"
+   ],
+   "shared": [
+    5,
+    7
+   ],
+   "imams": []
+  },
+  "n025392": {
+   "name": "أبو بكر",
+   "source_keys": [
+    "khoei:35866"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Khoei, Muʿjam rijāl al-ḥadīth, vol. 22, no. 13994",
+     "cite_ar": "الخوئي، معجم رجال الحديث، ج ٢٢، رقم ١٣٩٩٤",
+     "quote_ar": "أبو بكر هذا هو أبو بكر الحضرمي الآتي",
+     "quote_en": "This Abū Bakr is Abū Bakr al-Ḥaḍramī, who comes below",
+     "source_key": "khoei:35866"
+    },
+    {
+     "cite": "al-Tafrishī, Naqd al-rijāl, vol. 3, no. 3177",
+     "cite_ar": "التفرشي، نقد الرجال، ج ٣، رقم ٣١٧٧",
+     "quote_ar": "من أصحاب الباقر والصادق عليهما السلام",
+     "quote_en": "One of the companions of al-Bāqir and al-Ṣādiq, peace be upon them"
+    }
+   ]
+  },
+  "n026278": {
+   "name": "أبو العديس",
+   "source_keys": [
+    "khoei:36437"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n026287": {
+   "name": "مولى بني شيبان",
+   "source_keys": [
+    "khoei:37368"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n032287": {
+   "name": "الحسين بن أبي سعيد",
+   "source_keys": [
+    "najashi:1384",
+    "kashshi:499",
+    "duafa:184",
+    "ardabili:326",
+    "ardabili:3069",
+    "ardabili:3477",
+    "khoei:24629",
+    "khoei:25126",
+    "khoei:25130",
+    "khoei:25201",
+    "khoei:25638",
+    "khoei:36869",
+    "khoei:36871",
+    "khoei:37051"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [],
+   "not_an_imam": {
+    "name": "Abū Jaʿfar, a man of Kufa",
+    "name_ar": "أبو جعفر، رجل من أهل الكوفة"
+   },
+   "quotes": [
+    {
+     "cite": "al-Khoei, Muʿjam rijāl al-ḥadīth, vol. 6, no. 3271",
+     "cite_ar": "الخوئي، معجم رجال الحديث، ج ٦، رقم ٣٢٧١",
+     "quote_ar": "عن أبي جعفر (رجل من أهل الكوفة كان يعرف بكنيته)",
+     "quote_en": "From Abū Jaʿfar (a man of the people of Kufa who was known by his kunya)",
+     "source_key": "khoei:25201"
+    }
+   ]
+  },
+  "n036582": {
+   "name": "إسماعيل بن محمد بن عبد الله بن علي بن الحسين",
+   "source_keys": [
+    "ardabili:2359",
+    "khoei:23359"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Māmaqānī, quoted in al-Tustarī, Qāmūs al-rijāl, vol. 2, p. 115",
+     "cite_ar": "المامقاني، نقلًا عن: التستري، قاموس الرجال، ج ٢، ص ١١٥",
+     "quote_ar": "لم أقف فيه إلاّ على رواية إبراهيم بن أبي البلاد عنه عن الباقر-عليه السّلام-",
+     "quote_en": "I found nothing on him but the narration of Ibrāhīm b. Abī al-Bilād from him, from al-Bāqir, peace be upon him"
+    }
+   ]
+  },
+  "n041414": {
+   "name": "خليلان بن هشام",
+   "source_keys": [
+    "ardabili:3838",
+    "khoei:26276"
+   ],
+   "shared": [
+    10
+   ],
+   "imams": [
+    10
+   ],
+   "quotes": [
+    {
+     "cite": "al-Tustarī, Qāmūs al-rijāl, vol. 4, p. 205",
+     "cite_ar": "التستري، قاموس الرجال، ج ٤، ص ٢٠٥",
+     "quote_ar": "عدّه رجال الشيخ في أصحاب الهادي-عليه السّلام-. أقول:الظاهر أن«خليل»فيه محرّف«خليلان»",
+     "quote_en": "The Shaykh’s Rijāl counted him among the companions of al-Hādī, peace be upon him. I say: “Khalīl” in it is apparently a corruption of “Khalīlān”"
+    }
+   ]
+  },
+  "n043322": {
+   "name": "حماد",
+   "source_keys": [
+    "khoei:25842"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n044653": {
+   "name": "عبد الملك بن عتبة",
+   "source_keys": [
+    "khoei:29234"
+   ],
+   "shared": [
+    8
+   ],
+   "imams": [
+    7
+   ],
+   "quotes": [
+    {
+     "cite": "al-Khoei, Muʿjam rijāl al-ḥadīth, vol. 12, no. 7312",
+     "cite_ar": "الخوئي، معجم رجال الحديث، ج ١٢، رقم ٧٣١٢",
+     "quote_ar": "فقد روى عن أبي عبد الله، وأبي الحسن، وأبي الحسن موسى",
+     "quote_en": "He narrated from Abū ʿAbd Allāh, Abū al-Ḥasan, and Abū al-Ḥasan Mūsā",
+     "source_key": "khoei:29234"
+    }
+   ]
+  },
+  "n046812": {
+   "name": "هشام بن إبراهيم المشرقي",
+   "source_keys": [
+    "khoei:35216",
+    "khoei:35221",
+    "khoei:35263",
+    "khoei:37356"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": [
+    8
+   ],
+   "quotes": [
+    {
+     "cite": "al-Khoei, Muʿjam rijāl al-ḥadīth, vol. 20, no. 13349",
+     "cite_ar": "الخوئي، معجم رجال الحديث، ج ٢٠، رقم ١٣٣٤٩",
+     "quote_ar": "كلا منهما من أصحاب الرضا عليه السلام",
+     "quote_en": "Each of the two is one of the companions of al-Riḍā, peace be upon him",
+     "source_key": "khoei:35221"
+    },
+    {
+     "cite": "al-Khoei, Muʿjam rijāl al-ḥadīth, vol. 24, no. 15496",
+     "cite_ar": "الخوئي، معجم رجال الحديث، ج ٢٤، رقم ١٥٤٩٦",
+     "quote_ar": "وروى عن الرضا عليه السلام",
+     "quote_en": "And he narrated from al-Riḍā, peace be upon him",
+     "source_key": "khoei:37356"
+    }
+   ]
+  },
+  "n047222": {
+   "name": "أبو حمزة",
+   "source_keys": [
+    "khoei:36091"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Khoei, Muʿjam rijāl al-ḥadīth, vol. 22, no. 14219",
+     "cite_ar": "الخوئي، معجم رجال الحديث، ج ٢٢، رقم ١٤٢١٩",
+     "quote_ar": "الظاهر أن هذا هو الثمالي الآتي",
+     "quote_en": "This is apparently al-Thumālī, who comes below",
+     "source_key": "khoei:36091"
+    },
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 2, no. 2324",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٢، رقم ٢٣٢٤",
+     "quote_ar": "من أصحاب السجاد والباقر والصادق والكاظم صلوات الله عليهم",
+     "quote_en": "One of the companions of al-Sajjād, al-Bāqir, al-Ṣādiq and al-Kāẓim, blessings of God be upon them"
+    }
+   ]
+  },
+  "n047244": {
+   "name": "أبو عبيدة",
+   "source_keys": [
+    "khoei:36425"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Khoei, Muʿjam rijāl al-ḥadīth, vol. 22, no. 14553",
+     "cite_ar": "الخوئي، معجم رجال الحديث، ج ٢٢، رقم ١٤٥٥٣",
+     "quote_ar": "هذا هو أبو عبيدة الحذاء الآتي",
+     "quote_en": "This is Abū ʿUbayda al-Ḥadhdhāʾ, who comes below",
+     "source_key": "khoei:36425"
+    },
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 3, no. 5859",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٣، رقم ٥٨٥٩",
+     "quote_ar": "من أصحاب الباقر والصادق صلوات الله عليهما",
+     "quote_en": "One of the companions of al-Bāqir and al-Ṣādiq, blessings of God be upon them"
+    }
+   ]
+  },
+  "n047455": {
+   "name": "ابن الجهم",
+   "source_keys": [
+    "khoei:36942"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": [
+    7,
+    8
+   ],
+   "quotes": [
+    {
+     "cite": "al-Khoei, Muʿjam rijāl al-ḥadīth, vol. 23, no. 15082",
+     "cite_ar": "الخوئي، معجم رجال الحديث، ج ٢٣، رقم ١٥٠٨٢",
+     "quote_ar": "ابن الجهم هذا هو الحسن بن الجهم",
+     "quote_en": "This Ibn al-Jahm is al-Ḥasan b. al-Jahm",
+     "source_key": "khoei:36942"
+    },
+    {
+     "cite": "al-Tafrishī, Naqd al-rijāl, vol. 2, no. 1246",
+     "cite_ar": "التفرشي، نقد الرجال، ج ٢، رقم ١٢٤٦",
+     "quote_ar": "روى عن أبي الحسن موسى والرضا عليهما السلام",
+     "quote_en": "He narrated from Abū al-Ḥasan Mūsā and al-Riḍā, peace be upon them"
+    }
+   ]
+  },
+  "n057531": {
+   "name": "إسماعيل بن بزيع",
+   "source_keys": [
+    "ardabili:2290",
+    "khoei:23240"
+   ],
+   "shared": [
+    7
+   ],
+   "imams": [],
+   "quotes": [
+    {
+     "cite": "Ibn Dāwūd, Kitāb al-rijāl, no. 177",
+     "cite_ar": "ابن داود، كتاب الرجال، رقم ١٧٧",
+     "quote_ar": "إسماعيل بن بزيع، بالباء المفردة تحت والزاي المكسورة والياء المثناة تحت ضا، د",
+     "quote_en": "Ismāʿīl b. Bazīʿ, with bāʾ, zāy and yāʾ, Ḍ-A, D [his signs for al-Riḍā and al-Jawād]"
+    },
+    {
+     "cite": "al-Tustarī, Qāmūs al-rijāl, vol. 2, p. 30",
+     "cite_ar": "التستري، قاموس الرجال، ج ٢، ص ٣٠",
+     "quote_ar": "لا ريب في اشتباه ابن داود",
+     "quote_en": "There is no doubt that Ibn Dāwūd was mistaken"
+    }
+   ]
+  },
+  "n066379": {
+   "name": "الحسين بن امين",
+   "source_keys": [
+    "ardabili:3312",
+    "khoei:25254",
+    "khoei:25255"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 3, no. 4231",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٣، رقم ٤٢٣١",
+     "quote_ar": "روى سعدان، عنه، عن الباقر صلوات الله عليه",
+     "quote_en": "Saʿdān narrated from him, from al-Bāqir, blessings of God be upon him"
+    }
+   ]
+  },
+  "n067559": {
+   "name": "عبد الرحمان",
+   "source_keys": [
+    "khoei:28245"
+   ],
+   "shared": [
+    8
+   ],
+   "imams": []
+  },
+  "n067579": {
+   "name": "عثمان بن زياد",
+   "source_keys": [
+    "khoei:29515"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n067679": {
+   "name": "ميمون",
+   "source_keys": [
+    "khoei:34843"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": []
+  },
+  "n067681": {
+   "name": "نجية",
+   "source_keys": [
+    "khoei:34882",
+    "khoei:34899"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [
+    5
+   ],
+   "quotes": [
+    {
+     "cite": "al-Tustarī, Qāmūs al-rijāl, vol. 10, p. 346",
+     "cite_ar": "التستري، قاموس الرجال، ج ١٠، ص ٣٤٦",
+     "quote_ar": "و الظاهر كونه نجيّة العطّار-الآتي-الراوي عن الباقر عليه السلام",
+     "quote_en": "He is apparently Najiyya al-ʿAṭṭār, who comes below, the one who narrates from al-Bāqir, peace be upon him"
+    }
+   ]
+  },
+  "n075715": {
+   "name": "الحكم بن علباء الأسدي",
+   "source_keys": [
+    "ardabili:3565"
+   ],
+   "shared": [
+    5
+   ],
+   "imams": [],
+   "quotes": [
+    {
+     "cite": "al-Namāzī, Mustadrakāt ʿilm rijāl al-ḥadīth, vol. 3, no. 4888",
+     "cite_ar": "النمازي، مستدركات علم رجال الحديث، ج ٣، رقم ٤٨٨٨",
+     "quote_ar": "وحمل خمسه إلى مولانا أبي جعفر عليه السلام",
+     "quote_en": "And he carried his khums to our master Abū Jaʿfar, peace be upon him"
+    },
+    {
+     "cite": "al-Tustarī, Qāmūs al-rijāl, vol. 3, p. 616",
+     "cite_ar": "التستري، قاموس الرجال، ج ٣، ص ٦١٦",
+     "quote_ar": "فالرجل لا وجود له",
+     "quote_en": "So the man does not exist"
+    }
+   ]
+  },
+  "n077383": {
+   "name": "إبراهيم بن عبد الحميد الصنعاني",
+   "source_keys": [
+    "kashshi:163",
+    "khoei:22127"
+   ],
+   "shared": [
+    5,
+    9
+   ],
+   "imams": [],
+   "written": {
+    "name": "Abū Jaʿfar Muḥammad b. ʿAlī",
+    "name_ar": "أبو جعفر محمد بن علي"
+   }
+  }
+ }
+}
