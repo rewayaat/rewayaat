@@ -14053,10 +14053,6 @@ html:not([dir="rtl"]) .site-nav .nav-search__shell input::placeholder {
     margin: 0 0 0.5rem;
 }
 
-.narrator-narrations__caveat .narrator-names__chip {
-    font-size: 0.95rem;
-    padding: 0.12rem 0.55rem;
-}
 
 /* A Rijal entry folded to a readable height, with the same control a long narration uses. */
 .narrator-entry__text--clamped {
@@ -14133,32 +14129,8 @@ html:not([dir="rtl"]) .site-nav .nav-search__shell input::placeholder {
     color: var(--gold-dark);
 }
 
-/* Aliases as chips. A dot-separated run of twenty Arabic names reads as one long name. */
-.narrator-names__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0 0 0.6rem;
-    padding: 0;
-    list-style: none;
-}
 
-.narrator-names__chip {
-    padding: 0.22rem 0.7rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--surface);
-    font-family: var(--font-arabic);
-    font-size: 1.02rem;
-    line-height: 1.7;
-    color: var(--text);
-}
 
-.narrator-names__chips--latin .narrator-names__chip {
-    font-family: var(--font-ui);
-    font-size: 0.78rem;
-    color: var(--text-secondary);
-}
 
 /* ==========================================================================
    The narrator's seal and the chronology band
@@ -15836,16 +15808,7 @@ div.ledger__cell {
     font-size: 0.82rem;
 }
 
-.narrator-names__chips--group {
-    flex: 1 1 12rem;
-    margin-bottom: 0.3rem;
-}
 
-.narrator-names__chip--latin {
-    font-family: var(--font-ui);
-    font-size: 0.78rem;
-    color: var(--text-secondary);
-}
 
 /* The Imams under the same two-column rows as the teachers: one Imam to a row, the roster
    name, and the books that say it. */
@@ -16286,9 +16249,6 @@ div.ledger__cell {
     }
 }
 
-/* Overview pass: the short "also named" row. Six chips and a link to the full list on the
-   Tarajim tab replace up to forty (al-Hasan ibn Mahbub) that sat above the verdicts. */
-.narrator-names--short .narrator-names__chips { margin-bottom: 0.5rem; }
 .narrator-names__all {
     display: inline-block;
     font-size: 0.85rem;
@@ -20158,6 +20118,20 @@ a.hadith-card__result-num--link:focus-visible {
     .tafsir-labels { justify-content: flex-start; }
     .tafsir-fn { padding: 0.25em 0.4em; }
 }
+
+/* The name a narrator was found by, where it is not the name he is headed by: in the
+   suggestions, the strip over the results, and the narrator results page. */
+.narrator-option__matched,
+.narrator-strip__matched,
+.narrator-result__matched {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-secondary, #4a5568);
+}
+
+/* The strip's cards are navy. */
+.narrator-strip__matched { color: rgba(255, 255, 255, 0.88); }
 
 /* ── What we changed in a publisher's text ───────────────────────── */
 .hadith-card > .edit-chip {

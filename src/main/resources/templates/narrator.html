@@ -608,7 +608,7 @@
     </section>
 
     <!--/* Below the notices, not above them. Every name a book heads him under is
-         eighty chips for a man like al-Barqi, and placed first they pushed the
+         eighty rows for a man like al-Barqi, and placed first they pushed the
          entries off the screen. The overview used to carry six of them with an «all N
          names» link to here; with the notices on the same page that was the same list
          twice, so the six are gone and «?tab=names» still lands here. */-->
@@ -616,8 +616,8 @@
          is the first question a reader brings to a rijāl page, and the names are how he
          answers it: a reader who came looking for one of them can see that this is the same
          man. It was a tab of its own, and a tab holding one row of chips is a page that looks
-         broken. One chip each: run together with separators they read as one long unbroken
-         name. */-->
+         broken. One row each, English and Arabic at its two ends, because these are names to
+         read and nothing to press: as pills they looked like filters that did nothing. */-->
     <section class="narrator-names" id="also-named"
              th:if="${!#lists.isEmpty(narrator.names_ar) or !#lists.isEmpty(narrator['names_group_ar'])
                      or (!isArabic and !#lists.isEmpty(narrator['names_group_en']))}">
@@ -628,73 +628,78 @@
              leads and the Arabic sits under it; where no reliable English could be made, the
              Arabic alone. */-->
         <th:block th:if="${distinctNames != null}">
-            <ul class="narrator-names__chips">
-                <li class="narrator-names__chip" th:each="n : ${distinctNames}"
-                    th:attr="dir=${isArabic or #strings.isEmpty(n['en'])} ? 'rtl' : 'ltr',lang=${isArabic or #strings.isEmpty(n['en'])} ? 'ar' : 'en'">
-                    <span th:text="${isArabic or #strings.isEmpty(n['en'])} ? ${n['ar']} : ${n['en']}">Ibn Abi Umayr</span><span
-                          class="narrator-names__chip-ar" th:if="${!isArabic and !#strings.isEmpty(n['en'])}"
-                          dir="rtl" lang="ar" th:text="${n['ar']}">ابن أبي عمير</span></li>
+            <ul class="name-list" th:if="${!#lists.isEmpty(distinctNames)}">
+                <li class="name-list__row" th:each="n : ${distinctNames}">
+                    <span class="name-list__en" th:if="${!isArabic and !#strings.isEmpty(n['en'])}"
+                          lang="en" th:text="${n['en']}">Ibn Abi Umayr</span>
+                    <span class="name-list__ar" dir="rtl" lang="ar" th:text="${n['ar']}">ابن أبي عمير</span></li>
             </ul>
             <div class="narrator-names__group" th:if="${!#lists.isEmpty(distinctVariant)}">
-                <span class="narrator-names__group-label" th:text="#{narrator.names.variant}">Readings the books themselves correct</span>
-                <ul class="narrator-names__chips narrator-names__chips--group">
-                    <li class="narrator-names__chip" th:each="n : ${distinctVariant}" dir="rtl" lang="ar" th:text="${n['ar']}">اسم</li>
+                <h3 class="narrator-names__group-label" th:text="#{narrator.names.variant}">Readings the books themselves correct</h3>
+                <ul class="name-list">
+                    <li class="name-list__row" th:each="n : ${distinctVariant}">
+                    <span class="name-list__en" th:if="${!isArabic and !#strings.isEmpty(n['en'])}"
+                          lang="en" th:text="${n['en']}">Ibn Abi Umayr</span>
+                    <span class="name-list__ar" dir="rtl" lang="ar" th:text="${n['ar']}">ابن أبي عمير</span></li>
                 </ul>
             </div>
             <div class="narrator-names__group" th:if="${!#lists.isEmpty(distinctConjecture)}">
-                <span class="narrator-names__group-label" th:text="#{narrator.names.conjecture}">Possibly him, as the books conjecture</span>
-                <ul class="narrator-names__chips narrator-names__chips--group">
-                    <li class="narrator-names__chip" th:each="n : ${distinctConjecture}" dir="rtl" lang="ar" th:text="${n['ar']}">اسم</li>
+                <h3 class="narrator-names__group-label" th:text="#{narrator.names.conjecture}">Possibly him, as the books conjecture</h3>
+                <ul class="name-list">
+                    <li class="name-list__row" th:each="n : ${distinctConjecture}">
+                    <span class="name-list__en" th:if="${!isArabic and !#strings.isEmpty(n['en'])}"
+                          lang="en" th:text="${n['en']}">Ibn Abi Umayr</span>
+                    <span class="name-list__ar" dir="rtl" lang="ar" th:text="${n['ar']}">ابن أبي عمير</span></li>
                 </ul>
             </div>
         </th:block>
         <th:block th:if="${distinctNames == null}">
-        <ul class="narrator-names__chips">
-            <li class="narrator-names__chip" th:each="name : ${alsoNamesAr}"
-                dir="rtl" lang="ar" th:text="${name}">اسم</li>
-        </ul>
-        <!--/* Names the books themselves set apart, read twice: a reading the book corrects
-             («وهو الصحيح…»), and a name it only conjectures is his («الظاهر أنه…»). */-->
-        <div class="narrator-names__group" th:if="${!#lists.isEmpty(alsoNamesVariantAr)}">
-            <span class="narrator-names__group-label" th:text="#{narrator.names.variant}">Readings the books themselves correct</span>
-            <ul class="narrator-names__chips narrator-names__chips--group">
-                <li class="narrator-names__chip" th:each="name : ${alsoNamesVariantAr}" dir="rtl" lang="ar" th:text="${name}">اسم</li>
+            <ul class="name-list" th:if="${!#lists.isEmpty(alsoNamesAr)}">
+                <li class="name-list__row" th:each="name : ${alsoNamesAr}">
+                    <span class="name-list__ar" dir="rtl" lang="ar" th:text="${name}">اسم</span></li>
             </ul>
-        </div>
-        <div class="narrator-names__group" th:if="${!#lists.isEmpty(alsoNamesConjectureAr)}">
-            <span class="narrator-names__group-label" th:text="#{narrator.names.conjecture}">Possibly him, as the books conjecture</span>
-            <ul class="narrator-names__chips narrator-names__chips--group">
-                <li class="narrator-names__chip" th:each="name : ${alsoNamesConjectureAr}" dir="rtl" lang="ar" th:text="${name}">اسم</li>
-            </ul>
-        </div>
-        <!--/* Not on an Arabic page: a Latin spelling of «زرارة» is for a reader who cannot
-             read «زرارة», and the chips above already give every Arabic form. */-->
-        <!--/* Labelled, because unlabelled they read as 44 more names the books head him
-             under. They are the same names in our alphabet. */-->
-        <div class="narrator-names__group" th:if="${!#lists.isEmpty(alsoNamesEn) and !isArabic}">
-        <span class="narrator-names__group-label" th:text="#{narrator.names.latin}">
-            The same names, transliterated</span>
-        <ul class="narrator-names__chips narrator-names__chips--latin">
-            <li class="narrator-names__chip" th:each="name : ${alsoNamesEn}"
-                th:text="${name}">A name</li>
-        </ul>
-        </div>
+            <!--/* Names the books themselves set apart, read twice: a reading the book corrects
+                 («وهو الصحيح…»), and a name it only conjectures is his («الظاهر أنه…»). */-->
+            <div class="narrator-names__group" th:if="${!#lists.isEmpty(alsoNamesVariantAr)}">
+                <h3 class="narrator-names__group-label" th:text="#{narrator.names.variant}">Readings the books themselves correct</h3>
+                <ul class="name-list">
+                    <li class="name-list__row" th:each="name : ${alsoNamesVariantAr}">
+                    <span class="name-list__ar" dir="rtl" lang="ar" th:text="${name}">اسم</span></li>
+                </ul>
+            </div>
+            <div class="narrator-names__group" th:if="${!#lists.isEmpty(alsoNamesConjectureAr)}">
+                <h3 class="narrator-names__group-label" th:text="#{narrator.names.conjecture}">Possibly him, as the books conjecture</h3>
+                <ul class="name-list">
+                    <li class="name-list__row" th:each="name : ${alsoNamesConjectureAr}">
+                    <span class="name-list__ar" dir="rtl" lang="ar" th:text="${name}">اسم</span></li>
+                </ul>
+            </div>
+            <!--/* Not on an Arabic page, and labelled: these are the same names in our alphabet,
+                 not more names. */-->
+            <div class="narrator-names__group" th:if="${!#lists.isEmpty(alsoNamesEn) and !isArabic}">
+                <h3 class="narrator-names__group-label" th:text="#{narrator.names.latin}">The same names, transliterated</h3>
+                <ul class="name-list">
+                    <li class="name-list__row" th:each="name : ${alsoNamesEn}">
+                        <span class="name-list__en" lang="en" th:text="${name}">A name</span></li>
+                </ul>
+            </div>
         </th:block>
         <!--/* «آل أعين» is a house and «المحدّث» an epithet; neither is a name he answered to,
-             and run in with the chips above they read as two more spellings of Zurāra. Each
-             kind is a labelled row of its own, Arabic first and, on an English page only,
-             its Latin rendering after it. */-->
+             and run in with the names above they read as two more spellings of Zurāra. Each
+             kind is a labelled row of its own. The two languages are lists of different
+             lengths, not pairs, so each is one run. */-->
         <th:block th:each="kind : ${ {'family', 'title'} }">
           <th:block th:with="ar = ${narrator['names_group_ar'].?[kind == #vars.kind]},
                              en = ${isArabic ? {} : narrator['names_group_en'].?[kind == #vars.kind]}">
             <div class="narrator-names__group" th:if="${!#lists.isEmpty(ar) or !#lists.isEmpty(en)}">
-                <span class="narrator-names__group-label"
-                      th:text="${kind == 'family'} ? #{narrator.names.family} : #{narrator.names.title}">Family</span>
-                <ul class="narrator-names__chips narrator-names__chips--group">
-                    <li class="narrator-names__chip" th:each="g : ${ar}"
-                        dir="rtl" lang="ar" th:text="${g['value']}">آل</li>
-                    <li class="narrator-names__chip narrator-names__chip--latin" th:each="g : ${en}"
-                        th:text="${g['value']}">Banu</li>
+                <h3 class="narrator-names__group-label"
+                    th:text="${kind == 'family'} ? #{narrator.names.family} : #{narrator.names.title}">Family</h3>
+                <ul class="name-list">
+                    <li class="name-list__row">
+                        <span class="name-list__en" lang="en" th:if="${!#lists.isEmpty(en)}"
+                              th:text="${#strings.listJoin(en.![value], ', ')}">Banu Aʿyan</span>
+                        <span class="name-list__ar" dir="rtl" lang="ar" th:if="${!#lists.isEmpty(ar)}"
+                              th:text="${#strings.listJoin(ar.![value], '، ')}">آل أعين</span></li>
                 </ul>
             </div>
           </th:block>
@@ -725,6 +730,17 @@
       evidence than one named in a single chain note.
     */-->
     <div th:if="${view == 'chains'}">
+        <!--/* «Did al-Bazanti narrate from him?» The lists below print each man under the name he
+             is headed by, so the browser's own find misses him under any other. Hidden until
+             its script runs: without one it could answer nothing. */-->
+        <form class="finder" role="search" hidden th:attr="data-finder=${narratorId}">
+            <label class="finder__label" for="finder-input" th:text="#{narrator.finder.label}">Did someone narrate to or from him?</label>
+            <input class="finder__input" id="finder-input" type="search" autocomplete="off" spellcheck="false"
+                   maxlength="120" aria-describedby="finder-hint" aria-controls="narrator-chains"
+                   th:placeholder="#{narrator.finder.placeholder}">
+            <p class="finder__hint" id="finder-hint" th:text="#{narrator.finder.hint}">Any name he is known by, in English or Arabic.</p>
+            <div class="finder__results" id="finder-results" aria-live="polite"></div>
+        </form>
         <!--/* The zero problem. «Narrates from 0» is a true count of a particular thing — men a
              rijal book names as his teacher — and read without that qualification it says the
              database is empty about a man 83 chains run through. The qualification rides on
@@ -734,9 +750,9 @@
              isnād took from him or gave to him, which is what «narrated from» means, so the
              chains and the books' indexes of chains feed the same list as the books' own
              entries, each row naming what it rests on. */-->
-        <section class="chains" th:with="house=${@honorifics.houseOf(narrator['person_id'])}"
+        <section class="chains" id="narrator-chains" th:with="house=${@honorifics.houseOf(narrator['person_id'])}"
                  th:classappend="${chainSides == 1} ? 'chains--one' : ''">
-            <div class="chains__side" th:unless="${house != null and #lists.isEmpty(teachers) and #lists.isEmpty(familyFrom)
+            <div class="chains__side" data-side="from" th:unless="${house != null and #lists.isEmpty(teachers) and #lists.isEmpty(familyFrom)
                                                   and #lists.isEmpty(teachersUnknown) and #lists.isEmpty(teachersUnconfirmed)}">
                 <h2 class="hub-group__label">
                     <span th:text="#{narrator.ledger.narratesFrom}">Narrates from</span>
@@ -812,7 +828,7 @@
                     </ul>
                 </details>
             </div>
-            <div class="chains__side" th:unless="${house != null and #lists.isEmpty(pupils) and #lists.isEmpty(familyTo)
+            <div class="chains__side" data-side="to" th:unless="${house != null and #lists.isEmpty(pupils) and #lists.isEmpty(familyTo)
                                                   and #lists.isEmpty(pupilsUnknown) and #lists.isEmpty(pupilsUnconfirmed)}">
                 <h2 class="hub-group__label">
                     <span th:text="#{narrator.ledger.narratedTo}">Narrated to</span>
@@ -929,7 +945,7 @@
          a reader needs to judge that. */-->
     <section class="narrator-narrations" th:if="${view == 'narrations' and narrationTotal > 0}">
         <!--/* Arabic names set inline in an English sentence broke across the line in both
-             directions at once; they sit on their own row as chips. */-->
+             directions at once; they sit on rows of their own. */-->
         <!--/* Two different lists, and the note has to say which one this is. By person id
              the set is exact and there is no namesake to warn about; by name it is the
              old search, and the warning stands. */-->
@@ -942,9 +958,9 @@
             </p>
             <details class="narrator-narrations__names" th:unless="${chainsThrough > 0}">
                 <summary th:text="#{narrator.narrations.namesSearched(${@localeDigits.of(#lists.size(searchedNames))})}">The names searched</summary>
-                <ul class="narrator-names__chips">
-                    <li class="narrator-names__chip" th:each="name : ${searchedNames}"
-                        dir="rtl" lang="ar" th:text="${name}">اسم</li>
+                <ul class="name-list">
+                    <li class="name-list__row" th:each="name : ${searchedNames}">
+                        <span class="name-list__ar" dir="rtl" lang="ar" th:text="${name}">اسم</span></li>
                 </ul>
             </details>
         </div>
@@ -1083,6 +1099,7 @@
 <script src="/js/narrator-gens.js" th:src="@{/js/narrator-gens.js}" defer></script>
 <script src="/js/narrator-tabs.js" th:src="@{/js/narrator-tabs.js}" defer></script>
 <script src="/js/rijal-chain.js" th:src="@{/js/rijal-chain.js}" defer></script>
+<script src="/js/narrator-find.js" th:src="@{/js/narrator-find.js}" defer></script>
 <script src="/js/publisher-edits.js" th:src="@{/js/publisher-edits.js}" defer></script>
 <script src="/js/narrator-pairs.js" th:src="@{/js/narrator-pairs.js}" defer></script>
 <th:block th:replace="~{fragments/site :: analytics}"></th:block>

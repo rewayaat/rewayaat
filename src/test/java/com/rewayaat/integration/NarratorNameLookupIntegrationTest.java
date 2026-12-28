@@ -74,6 +74,9 @@ class NarratorNameLookupIntegrationTest extends ElasticsearchTestSupport {
     @Autowired
     private NarratorService narrators;
 
+    @Autowired
+    private com.rewayaat.service.NarratorFinder finder;
+
     @BeforeEach
     void loadNarrators() throws Exception {
         if (client.indices().exists(ExistsRequest.of(b -> b.index(NARRATORS))).value()) {
@@ -135,6 +138,28 @@ class NarratorNameLookupIntegrationTest extends ElasticsearchTestSupport {
         assertEquals(List.of(IBN_ABDUN).get(0),
                 first(found("أَحْمَدَ بْنِ عَبْدِ الْوَاحِدِ")),
                 "a name copied from a printed chain must reach the man it names");
+    }
+
+    @Test
+    @DisplayName("on a man's page, another is found by an alias, and one not linked is said to be so")
+    void theFinderReadsAliasesAmongHisOwnMen() throws Exception {
+        Map<String, Object> pupil = new LinkedHashMap<>();
+        pupil.put("person_id", "n000777");
+        pupil.put("display_ar", "علي بن محمد");
+        pupil.put("entry_count", 3);
+        pupil.put("narrated_from", List.of(Map.of("person_id", IBN_ABDUN, "name", "أحمد بن عبد الواحد",
+                "books", List.of("Al-Fihrist"), "narration_ids", List.of("a:1", "a:2"))));
+        indexDoc(pupil);
+
+        Map<String, Object> him = finder.find("n000777", "ابن عبدون");
+        Map<?, ?> row = (Map<?, ?>) ((List<?>) him.get("matches")).get(0);
+        assertEquals(IBN_ABDUN, row.get("person_id"));
+        assertEquals("ابن عبدون", ((Map<?, ?>) row.get("matched")).get("ar"));
+
+        Map<String, Object> stranger = finder.find("n000777", "سهل بن زياد");
+        assertTrue(((List<?>) stranger.get("matches")).isEmpty());
+        assertTrue(((List<?>) stranger.get("linked")).isEmpty());
+        assertEquals(SAHL, ((Map<?, ?>) ((List<?>) stranger.get("others")).get(0)).get("person_id"));
     }
 
     @Test

@@ -481,12 +481,6 @@ a.hub-stat:focus-visible {
 
 #narrator-view .narrator-entry__note { font-size: 0.88rem; }
 
-/* ── The names ──────────────────────────────────────────────────────────── */
-
-#narrator-view .narrator-names__chip {
-    padding: 0.3rem 0.8rem;
-    font-size: 0.88rem;
-}
 
 #narrator-view .narrator-names__group-label {
     font-size: 0.78rem;
@@ -510,7 +504,7 @@ a.hub-stat:focus-visible {
 
 #narrator-view .chains__row {
     padding: 0.62rem 0.6rem;
-    gap: 1.2rem;
+    gap: 0.15rem 1.2rem;
 }
 
 #narrator-view .chains__name { font-size: 0.97rem; }
@@ -614,50 +608,10 @@ a.hub-stat:focus-visible {
     .hub-hero__seal-note { max-width: min(18rem, 78vw); }
 }
 
-/* ── The name chips, with something to look at ───────────────────────────────
-   Fifteen bordered rectangles of grey text is a list pretending to be a design.
-   These are the forms the books head one man under, and a reader scans them to
-   answer "is this my man?", so they want to be legible objects: the Arabic in
-   the Arabic face at reading size, a warm paper face with a gold hairline, and
-   a lift when the pointer finds one. The transliterations stay quieter — they
-   are a reading of the names above, not more names. */
 
-#narrator-view .narrator-names__chip {
-    border: 1px solid rgba(200, 162, 61, 0.34);
-    border-radius: 999px;
-    background: linear-gradient(180deg, #fffdf7 0%, #fdf6e6 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(60, 45, 15, 0.06);
-    font-family: var(--font-arabic);
-    font-size: 1.08rem;
-    line-height: 1.5;
-    color: var(--text, #1a1a2e);
-    transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
-}
 
-#narrator-view .narrator-names__chip:hover {
-    border-color: var(--gold, #c8a23d);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 10px -4px rgba(60, 45, 15, 0.22);
-    transform: translateY(-1px);
-}
 
-/* The Latin reading of the same names: the UI face, a size down, on plain paper. */
-#narrator-view .narrator-names__chips--latin .narrator-names__chip,
-#narrator-view .narrator-names__chip--latin {
-    font-family: var(--font-ui);
-    font-size: 0.86rem;
-    background: var(--surface, #fff);
-    border-color: var(--border-strong, #d1d8e0);
-    color: var(--text-secondary, #4a5568);
-}
 
-#narrator-view .narrator-names__chips--latin .narrator-names__chip:hover,
-#narrator-view .narrator-names__chip--latin:hover { border-color: var(--gold, #c8a23d); }
-
-#narrator-view .narrator-names__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-}
 
 /* ── Room to breathe: the gutter on a phone, and the gaps between sections ──
    The page container is pushed to 4px of side padding under 768px, which is
@@ -929,13 +883,7 @@ a.hub-stat:focus-visible {
     font-size: 1.2rem;
 }
 
-#narrator-view .narrator-names__chip {
-    font-size: 1.25rem;
-}
 
-#narrator-view .narrator-names__chips--latin .narrator-names__chip {
-    font-size: 1rem;
-}
 
 /* The names the books print, in Arabic on either page, in the Teachers & students lists. */
 html[lang="ar"] #narrator-view .chains__name,
@@ -1018,20 +966,7 @@ html[lang="ar"] #narrator-view .hadith-reading-foot .text-toggle {
     font-size: 0.8rem;
 }
 
-/* A distinct name on an English page: the English, and under it, small, the Arabic the books
-   print — one chip, not a row of Arabic and a second row of fifty Latin spellings. */
-#narrator-view .narrator-names__chip-ar {
-    display: block;
-    font-family: var(--font-arabic);
-    font-size: 0.85em;
-    color: var(--text-muted);
-    line-height: 1.5;
-}
 
-#narrator-view .narrator-names__chip[lang="en"] {
-    font-family: var(--font-ui);
-    font-size: 0.95rem;
-}
 
 /* The madhhab rows: the book's name, then its own words, quoted. */
 .narrator-madhhab__quote {
@@ -1251,16 +1186,7 @@ html[lang="ar"] #narrator-view .narrator-facts__source {
     font-size: 0.92rem;
 }
 
-/* Names, not banners. */
-html[lang="ar"] #narrator-view .narrator-names__chips {
-    gap: 0.45rem;
-}
 
-html[lang="ar"] #narrator-view .narrator-names__chip {
-    font-size: 1.12rem;
-    line-height: 1.7;
-    padding: 0.1rem 0.85rem;
-}
 
 html[lang="ar"] #narrator-view .narrator-names__all,
 html[lang="ar"] #narrator-view .narrator-names__group-label {
@@ -1379,3 +1305,158 @@ p.rijal-books__about { max-width: 52rem; margin: 0.6rem 0 0; }
     padding-inline: 0 1.25rem;
     text-align: start;
 }
+
+/* ── Also named ──────────────────────────────────────────────────────────
+   Names to read, so they are set as a list: the English at one end of a ruled row and the
+   Arabic at the other, in the hand of the tables above. As gold pills they looked like
+   filters, and nothing happened when one was pressed. */
+#narrator-view .name-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    column-gap: 3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#narrator-view .name-list__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+#narrator-view .name-list__en {
+    font-size: 0.97rem;
+    line-height: 1.6;
+    color: var(--text, #1a1a2e);
+}
+
+/* At the far end of the row on the English page, English beside it or not. A physical margin:
+   the span is itself right to left, so its own inline start is the right-hand side. */
+#narrator-view .name-list__ar {
+    margin-left: auto;
+    font-family: var(--font-arabic);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--text, #1a1a2e);
+}
+
+html[lang="ar"] #narrator-view .name-list__ar { margin-left: 0; }
+
+#narrator-view .narrator-names__group {
+    display: block;
+    margin-top: 1.5rem;
+}
+
+#narrator-view .narrator-names__group-label {
+    margin: 0 0 0.2rem;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-secondary, #4a5568);
+}
+
+html[lang="ar"] #narrator-view .narrator-names__group-label { font-size: 0.95rem; }
+
+/* ── The finder over Teachers & students ───────────────────────────────── */
+#narrator-view .finder { margin: 0 0 2.2rem; }
+
+#narrator-view .finder__label {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-size: 0.97rem;
+    font-weight: 600;
+    color: var(--text, #1a1a2e);
+}
+
+#narrator-view .finder__input {
+    display: block;
+    width: 100%;
+    max-width: 34rem;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #8593a6;
+    border-radius: 8px;
+    background: var(--surface, #fff);
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text, #1a1a2e);
+}
+
+#narrator-view .finder__input:focus-visible {
+    outline: 2px solid var(--navy-700, #1e3a5f);
+    outline-offset: 1px;
+}
+
+#narrator-view .finder__hint,
+#narrator-view .finder__say {
+    margin: 0.4rem 0 0;
+    font-size: 0.85rem;
+    color: var(--rv-quiet);
+}
+
+#narrator-view .finder__say { margin-top: 1rem; font-size: 0.95rem; }
+
+#narrator-view .finder__results .chains__list { margin-top: 0.9rem; }
+
+#narrator-view .finder__who { flex: 1 1 16rem; min-width: 0; }
+
+#narrator-view .finder__matched,
+#narrator-view .finder__life,
+#narrator-view .finder__none,
+#narrator-view .finder__through {
+    display: block;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--rv-quiet);
+}
+
+#narrator-view .finder__matched { color: var(--text, #1a1a2e); }
+
+/* After the label, not before the button: there it was underlined with the count. */
+#narrator-view .finder__doubt::after {
+    content: "\00a0·\00a0";
+    font-weight: 400;
+    color: var(--rv-quiet);
+}
+
+/* On a phone three books and a count are wider than the screen: they go under the name. */
+@media (max-width: 640px) {
+    #narrator-view .chains__row { flex-wrap: wrap; }
+    #narrator-view .chains__books { flex: 0 1 auto; text-align: start; }
+}
+
+/* The lists below, narrowed to the name typed: what does not answer goes, what does is
+   tinted, and the words that answered are marked. */
+#narrator-view .chains__row[hidden],
+#narrator-view .is-filtered .chains__basis,
+#narrator-view .is-filtered .chains__sub,
+#narrator-view .is-filtered .chains__note { display: none; }
+
+#narrator-view .is-filtered .chains__side .chains__row,
+#narrator-view .is-filtered .chains__imams .chains__row { background: var(--gold-bg, #fdf8ed); }
+
+#narrator-view mark.finder__hit {
+    padding: 0.05em 0.15em;
+    border-radius: 3px;
+    background: #f3dc95;
+    color: inherit;
+}
+
+#narrator-view .finder__empty {
+    margin: 0;
+    padding: 0.62rem 0.6rem;
+    font-size: 0.9rem;
+    color: var(--rv-quiet);
+}
+
+html[lang="ar"] #narrator-view .finder__matched,
+html[lang="ar"] #narrator-view .finder__life,
+html[lang="ar"] #narrator-view .finder__none,
+html[lang="ar"] #narrator-view .finder__through,
+html[lang="ar"] #narrator-view .finder__hint { font-size: 0.98rem; }
