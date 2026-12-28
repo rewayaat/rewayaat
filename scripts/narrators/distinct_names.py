@@ -222,6 +222,9 @@ def distinct(names, heading=None, review=None, english=None):
 _CALLED = {"المعروف", "المشهور", "الشهير", "الملقب", "المكنى"}
 
 
+_BLESSING = re.compile(r"\s*\(?(?:عليه|عليها|عليهما|عليهم) السلام\)?")
+
+
 def _latin(word, table):
     import transliterate
     return transliterate.RESPELLED.get(word) or table.get(word)
@@ -232,8 +235,10 @@ def english(arabic, table, letters=None):
     letter by letter («رئيس قم» came out "Riis Qam") is worse than the Arabic."""
     from narrator_schema import normalize_arabic as _n
     import transliterate
+    # The blessing is no word of the name; the site prints it as «(ʿa)».
+    arabic, blessed = _BLESSING.subn(" ", arabic or "")
     out, before = [], ""
-    for word in (arabic or "").split():
+    for word in arabic.split():
         bare = transliterate.strip(word)
         if not bare:
             continue
@@ -250,4 +255,4 @@ def english(arabic, table, letters=None):
             return None
         before = bare
         out.append(latin)
-    return " ".join(out) or None
+    return (" ".join(out) + (" (ʿa)" if blessed else "")) if out else None

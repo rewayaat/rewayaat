@@ -911,5 +911,377 @@
   "person": "n035170",
   "why": "The English did not render the Arabic heading, or carried a translator’s note",
   "en": "Wahsuzan ibn Dushman-Ziyar ibn Mardafkan al-Daylami"
+ },
+ {
+  "person": "n000387",
+  "heading": "حارث بن أبي جعفر محمد بن النعمان الاحول",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Harith ibn Abi Ja'far Muhammad ibn al-Nu'man al-Ahwal"
+ },
+ {
+  "person": "n000036",
+  "heading": "إبراهيم بن سليمان بن عبيدالله بن خالد النهمي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Ibrahim ibn Sulayman ibn Ubayd Allah ibn Khalid al-Nihmi"
+ },
+ {
+  "person": "n002238",
+  "heading": "إسحاق بن الفضل بن عبد الرحمان الهاشمي المدني",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Ishaq ibn al-Fadl ibn Abd al-Rahman al-Hashimi al-Madani"
+ },
+ {
+  "person": "n002256",
+  "heading": "إسماعيل الكاتب",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n002451",
+  "heading": "حمزة مولى علي بن سليمان",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n002830",
+  "heading": "علي بن زيد بن علي علوي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n002949",
+  "heading": "محمد بن أبي السجاد الكوفي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Muhammad ibn Abi al-Sajjad al-Kufi"
+ },
+ {
+  "person": "n003297",
+  "heading": "المفضل بن مزيد",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Al-Mufaddal ibn Mazyad"
+ },
+ {
+  "person": "n003478",
+  "heading": "أبو نجران",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n003792",
+  "heading": "إبراهيم بن محمد مولى قريش",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n004597",
+  "heading": "أحمد بن محمد بن بسام المصري",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Ahmad ibn Muhammad ibn Bassam al-Misri"
+ },
+ {
+  "person": "n004808",
+  "heading": "إسحاق أبو هارون الجرجاني",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Ishaq Abu Harun al-Jurjani"
+ },
+ {
+  "person": "n005354",
+  "heading": "بسطام بياع اللؤلؤ",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Bistam Bayya' al-Lu'lu'"
+ },
+ {
+  "person": "n005764",
+  "heading": "جعفر بن محمد بن إبراهيم بن محمد",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n005861",
+  "heading": "جوذان",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n006538",
+  "heading": "الحسين بن أحمد بن الطحال",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n007865",
+  "heading": "زياد مولى جعفر",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n008013",
+  "heading": "سالار بن عبد العزيز الديلمي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Salar ibn Abd al-Aziz al-Daylami"
+ },
+ {
+  "person": "n008050",
+  "heading": "السائب مولى حسين بن عبد الله الكوفي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "al-Sa'ib mawla Husayn ibn Abd Allah al-Kufi"
+ },
+ {
+  "person": "n008289",
+  "heading": "سلمان أبو عبيد الهمداني الكوفي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Salman Abu Ubayd al-Hamdani al-Kufi"
+ },
+ {
+  "person": "n008859",
+  "heading": "ضريس بياع الغزل",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Durays Bayya' al-Ghazl"
+ },
+ {
+  "person": "n009560",
+  "heading": "عبد الله بن زبيد",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n011033",
+  "heading": "عمرو بن الأشعر الجعفي الكوفي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Amr ibn al-Ash'ar al-Ju'fi al-Kufi"
+ },
+ {
+  "person": "n011133",
+  "heading": "عمرو بن نجران الكوفي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Amr ibn Najran al-Kufi"
+ },
+ {
+  "person": "n011230",
+  "heading": "عيسى بن الفرج",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Isa ibn al-Faraj"
+ },
+ {
+  "person": "n011675",
+  "heading": "قيس بن مهاجر المزني كوفي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Qays ibn Muhajir al-Muzani Kufi"
+ },
+ {
+  "person": "n011816",
+  "heading": "مبارك مولى إسماعيل",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n012152",
+  "heading": "محمد بن إسحاق أبو نوفل التغلبي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Muhammad ibn Ishaq Abu Nawfal al-Taghlibi"
+ },
+ {
+  "person": "n012155",
+  "heading": "محمد بن إسحاق بن خليد البكري الوائلي الكوفي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Muhammad ibn Ishaq ibn Khulayd al-Bakri al-Wa'ili al-Kufi"
+ },
+ {
+  "person": "n012157",
+  "heading": "محمد بن إسحاق بن العتاب البرجمي الكوفي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Muhammad ibn Ishaq ibn al-'Attab al-Burjumi al-Kufi"
+ },
+ {
+  "person": "n012566",
+  "heading": "محمد بن الربيع مولى بني ذهل",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Muhammad ibn al-Rabi' mawla Bani Dhuhl"
+ },
+ {
+  "person": "n012659",
+  "heading": "محمد بن سليمان بن عبد الله الأزدي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Muhammad ibn Sulayman ibn Abd Allah al-Azdi"
+ },
+ {
+  "person": "n012808",
+  "heading": "محمد بن عبد الله بن سوادة الهمداني الخارقي الكوفي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Muhammad ibn Abd Allah ibn Sawada al-Hamdani al-Khariqi al-Kufi"
+ },
+ {
+  "person": "n013391",
+  "heading": "محمد بن ميمون أبو عبد الله",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n013560",
+  "heading": "محمد بن يحيى بن كحلان",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n013650",
+  "heading": "محمد مولى بنى زهرة كوفي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n013989",
+  "heading": "المفضل بن المفضل",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "al-Mufaddal ibn al-Mufaddal"
+ },
+ {
+  "person": "n014205",
+  "heading": "موسى مولى جعفر بن أحمد",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n014424",
+  "heading": "وهب بن عمر الأسدي الكاهلي مولاهم",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n015261",
+  "heading": "أبو زيد مولى عمرو بن حريث",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Abu Zayd Mawla Amr ibn Hurayth"
+ },
+ {
+  "person": "n016330",
+  "heading": "زهراء أم أحمد بن الحسين",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n016335",
+  "heading": "زينب بنت محمد بن يحيى",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n016370",
+  "heading": "مغيرة مولاة أبي عبد الله عليه السلام",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays"
+ },
+ {
+  "person": "n026692",
+  "heading": "محمد بن فرات الجرامي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Muhammad ibn Furat al-Jurami"
+ },
+ {
+  "person": "n028103",
+  "heading": "عبيد الله بن زياد أبو عبد الرحمان الهراء الهمداني الكوفي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Ubayd Allah ibn Ziyad Abu Abd al-Rahman al-Harra' al-Hamdani al-Kufi"
+ },
+ {
+  "person": "n031843",
+  "heading": "الأسود بن أبي الأسود الليثي مولاهم الكوفي الحناط",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "al-Aswad ibn Abi al-Aswad al-Laythi mawlahum al-Kufi al-Hannat"
+ },
+ {
+  "person": "n032749",
+  "heading": "رباح بن الأسود التميمي مولاهم كوفي",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Rabah ibn al-Aswad al-Tamimi mawlahum Kufi"
+ },
+ {
+  "person": "n033297",
+  "heading": "عباس بن عمر همداني",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Abbas ibn Umar Hamdani"
+ },
+ {
+  "person": "n033715",
+  "heading": "عجلان أبو صالح",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Ajlan Abu Salih"
+ },
+ {
+  "person": "n034540",
+  "heading": "محمد بن حيان الكندي مولاهم كوفي أبو إسماعيل",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Muhammad ibn Hayyan al-Kindi mawlahum Kufi Abu Isma'il"
+ },
+ {
+  "person": "n036697",
+  "heading": "ثبيت",
+  "why": "Merged with a book’s shorter heading for the same person; the fuller one stays",
+  "en": "Thubayt"
+ },
+ {
+  "person": "n002955",
+  "why": "The English did not say all that the Arabic heading says",
+  "en": "Muhammad ibn Abi al-Tayfur al-Mutatabbib"
+ },
+ {
+  "person": "n009629",
+  "why": "The English did not say all that the Arabic heading says",
+  "en": "Abdullah ibn Ubayd Allah al-Anbari"
+ },
+ {
+  "person": "n034974",
+  "why": "The English did not say all that the Arabic heading says",
+  "en": "al-Mu'alla ibn Hilal ibn Suwayd al-Ju'fi al-Kufi"
+ },
+ {
+  "person": "n003606",
+  "why": "The English did not say all that the Arabic heading says",
+  "en": "Aban ibn Arqam al-Ta'i al-Sinbisi al-Kufi"
+ },
+ {
+  "person": "n002302",
+  "why": "The English did not say all that the Arabic heading says",
+  "en": "Thawr ibn 'Amr ibn Abd Allah al-Murhibi al-Hamdani al-Kufi"
+ },
+ {
+  "person": "n011309",
+  "why": "The English did not say all that the Arabic heading says",
+  "en": "Ghuriz ibn Muqatil al-Madani mawla Bani Hashim"
+ },
+ {
+  "person": "n005061",
+  "why": "The English did not say all that the Arabic heading says",
+  "en": "Isma'il ibn Ja'far ibn Abi Kathir al-Madani"
+ },
+ {
+  "person": "n000019",
+  "why": "The English did not say all that the Arabic heading says",
+  "en": "Rabi'a ibn Sumay'"
+ },
+ {
+  "person": "n010197",
+  "why": "The English did not say all that the Arabic heading says",
+  "en": "al-'Ala' ibn al-Hasan al-Kufi"
+ },
+ {
+  "person": "n010652",
+  "why": "The English did not say all that the Arabic heading says",
+  "en": "Ali ibn Umar al-Hamdani al-Kufi"
+ },
+ {
+  "person": "n021320",
+  "why": "The English did not say all that the Arabic heading says",
+  "en": "al-Husayn ibn Kathir al-Qalanisi al-Kufi"
+ },
+ {
+  "person": "n021321",
+  "why": "The English did not say all that the Arabic heading says",
+  "en": "al-Husayn ibn Kathir al-Kilabi al-Ja'fari al-Khazzaz al-Kufi"
+ },
+ {
+  "person": "n026897",
+  "why": "The English did not say all that the Arabic heading says",
+  "en": "Jubayr ibn Mut'im ibn Adi ibn Nawfal ibn Abd Manaf"
+ },
+ {
+  "person": "n028698",
+  "why": "The English did not say all that the Arabic heading says",
+  "en": "Muhammad ibn Hamza ibn Bid al-Kufi al-Hanafi"
+ },
+ {
+  "person": "n029391",
+  "why": "The English did not say all that the Arabic heading says",
+  "en": "al-Husayn al-Rawandi al-Dinawari"
+ },
+ {
+  "person": "n067288",
+  "why": "The English did not say all that the Arabic heading says",
+  "en": "Abdullah ibn Maysara al-Kufi"
+ },
+ {
+  "person": "n015445",
+  "why": "The English did not say all that the Arabic heading says",
+  "en": "Abu Ali"
  }
 ]
