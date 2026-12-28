@@ -51,7 +51,9 @@ public class HadithCardFactory {
                 // printed isnad into links. Without them the card still draws its RIJAL
                 // panel from chain_people, so the omission read as "the panel works, the
                 // chain is plain text" rather than as a missing field.
-                "chain_people", "chain_links", "chain_links_en"));
+                "chain_people", "chain_links", "chain_links_en",
+                // What we changed in a publisher's text, shown by the "Edited" label.
+                "publisher_edits"));
         for (String field : translated) {
             fields.add(field);
             fields.add(field + "_ar");
@@ -128,6 +130,12 @@ public class HadithCardFactory {
         // An entry of al-Ṣadūq's mashyakha: part of the book, not a narration.
         // The English, never the narration: the card says who translated it, not who said it.
         row.put("aiGenerated", Boolean.TRUE.equals(source.get("ai_generated")));
+        // The English site only, and not over an AI translation: that label already says the
+        // words are not the publisher's, and the two would share a corner.
+        if (source.get("publisher_edits") instanceof List<?> edits && !edits.isEmpty()
+                && !locale.isArabic() && !Boolean.TRUE.equals(source.get("ai_generated"))) {
+            row.put("edits", write(edits));
+        }
         row.put("notANarration", CorpusKinds.MASHYAKHA.equals(source.get(CorpusKinds.FIELD)));
         row.put("metadata", metadataRows(source, number, locale));
         row.put("tags", topicTags(source, tagBase, locale));

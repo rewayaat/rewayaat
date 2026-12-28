@@ -20132,3 +20132,86 @@ a.hadith-card__result-num--link:focus-visible {
 
 /* The strip's cards are navy. */
 .narrator-strip__matched { color: rgba(255, 255, 255, 0.88); }
+
+/* ── What we changed in a publisher's text ───────────────────────── */
+.hadith-card > .edit-chip {
+    font-family: inherit;
+    color: #6b4e0c;
+    background: #fdf6e0;
+    border-color: #dcc078;
+    box-shadow: 0 6px 16px rgba(107, 78, 12, 0.14);
+    cursor: pointer;
+}
+/* A finger needs more to land on than the label shows. */
+.edit-chip::after { content: ""; position: absolute; inset: -0.7rem -0.5rem; }
+.hadith-card > .edit-chip:hover,
+.hadith-card > .edit-chip[aria-expanded="true"] { background: #f6e3a6; }
+.edit-note {
+    position: absolute;
+    z-index: 1090;
+    padding: 0.85rem 1rem;
+    background: var(--surface-warm, #fff);
+    border: 1px solid rgba(15, 36, 64, 0.22);
+    border-radius: 8px;
+    box-shadow: 0 18px 40px -12px rgba(15, 36, 64, 0.45), 0 4px 12px -4px rgba(15, 36, 64, 0.28);
+    color: var(--text);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+/* On a wide screen the foot of the details panel, clear of the text. */
+.edit-note.is-docked { position: fixed; bottom: 0.75rem; max-width: 18rem; }
+.edit-note p { margin: 0 0 0.45rem; }
+.edit-note p:last-of-type { margin-bottom: 0; }
+.edit-note__close {
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-size: 1.4rem;
+    line-height: 1;
+}
+.edit-note.is-held .edit-note__close { display: block; }
+.edit-note.is-held .edit-note__keys { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; }
+.edit-note .edit-note__key { margin: 0; }
+.edit-note__title { padding-right: 1.75rem; }
+.edit-note__title { font-size: 1rem; font-weight: 700; color: var(--primary); }
+@media (max-width: 768px) {
+    .edit-note {
+        position: fixed;
+        top: auto !important;
+        bottom: 0.75rem;
+        left: 0.75rem !important;
+        width: calc(100vw - 1.5rem) !important;
+        max-width: none !important;
+    }
+}
+.edit-out,
+.edit-in {
+    padding: 0.06em 0.25em;
+    border-radius: 3px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+/* Not selectable: words copied from the page should be the hadith as it stands. */
+.edit-out {
+    margin-inline-end: 0.25em;
+    background: #fde3e1;
+    color: #8f1d18;
+    text-decoration: line-through;
+    -webkit-user-select: none;
+    user-select: none;
+}
+.edit-in { background: #dcf3e0; color: #14532d; text-decoration: none; }
+.shows-edits .hadith-reading-scroll--clamped {
+    max-height: none;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+.shows-edits .hadith-reading-scroll--clamped::after { display: none; }
+.shows-edits .hadith-reading-foot { display: none; }
