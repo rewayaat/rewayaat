@@ -52,7 +52,7 @@ public class HadithCardFactory {
                 // panel from chain_people, so the omission read as "the panel works, the
                 // chain is plain text" rather than as a missing field.
                 "chain_people", "chain_links", "chain_links_en",
-                // What we changed in a publisher's text, shown behind the asterisk.
+                // What we changed in a publisher's text, shown by the "Edited" label.
                 "publisher_edits"));
         for (String field : translated) {
             fields.add(field);
@@ -130,6 +130,12 @@ public class HadithCardFactory {
         // An entry of al-Ṣadūq's mashyakha: part of the book, not a narration.
         // The English, never the narration: the card says who translated it, not who said it.
         row.put("aiGenerated", Boolean.TRUE.equals(source.get("ai_generated")));
+        // The English site only, and not over an AI translation: that label already says the
+        // words are not the publisher's, and the two would share a corner.
+        if (source.get("publisher_edits") instanceof List<?> edits && !edits.isEmpty()
+                && !locale.isArabic() && !Boolean.TRUE.equals(source.get("ai_generated"))) {
+            row.put("edits", write(edits));
+        }
         row.put("notANarration", CorpusKinds.MASHYAKHA.equals(source.get(CorpusKinds.FIELD)));
         row.put("metadata", metadataRows(source, number, locale));
         row.put("tags", topicTags(source, tagBase, locale));
@@ -392,11 +398,6 @@ public class HadithCardFactory {
                 localised(source, "edition", str(source.get("edition")), locale), null, locale);
         addRow(rows, "fa fa-building", label("card.publisher", locale),
                 localised(source, "publisher", str(source.get("publisher")), locale), null, locale);
-        // Shown on the English site only.
-        if (source.get("publisher_edits") instanceof List<?> edits && !edits.isEmpty()
-                && !rows.isEmpty() && !locale.isArabic() && !str(source.get("publisher")).isBlank()) {
-            rows.get(rows.size() - 1).put("edits", write(edits));
-        }
         return rows;
     }
 

@@ -20160,20 +20160,18 @@ a.hadith-card__result-num--link:focus-visible {
 }
 
 /* ── What we changed in a publisher's text ───────────────────────── */
-.edit-mark {
-    margin: -0.5rem -0.35rem -0.5rem 0;
-    padding: 0.5rem 0.6rem 0.5rem 0.2rem;
-    border: 0;
-    background: none;
-    color: #f6d77f;
-    font: inherit;
-    font-size: 1.35em;
-    font-weight: 800;
-    line-height: 0.8;
+.hadith-card > .edit-chip {
+    font-family: inherit;
+    color: #6b4e0c;
+    background: #fdf6e0;
+    border-color: #dcc078;
+    box-shadow: 0 6px 16px rgba(107, 78, 12, 0.14);
     cursor: pointer;
 }
-.edit-mark:hover,
-.edit-mark[aria-expanded="true"] { color: #fff; }
+/* A finger needs more to land on than the label shows. */
+.edit-chip::after { content: ""; position: absolute; inset: -0.7rem -0.5rem; }
+.hadith-card > .edit-chip:hover,
+.hadith-card > .edit-chip[aria-expanded="true"] { background: #f6e3a6; }
 .edit-note {
     position: absolute;
     z-index: 1090;
@@ -20186,6 +20184,8 @@ a.hadith-card__result-num--link:focus-visible {
     font-size: 0.9rem;
     line-height: 1.5;
 }
+/* On a wide screen the foot of the details panel, clear of the text. */
+.edit-note.is-docked { position: fixed; bottom: 0.75rem; max-width: 18rem; }
 .edit-note p { margin: 0 0 0.45rem; }
 .edit-note p:last-of-type { margin-bottom: 0; }
 .edit-note__close {
@@ -20202,7 +20202,9 @@ a.hadith-card__result-num--link:focus-visible {
     line-height: 1;
 }
 .edit-note.is-held .edit-note__close { display: block; }
-.edit-note.is-held .edit-note__title { padding-right: 1.75rem; }
+.edit-note.is-held .edit-note__keys { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; }
+.edit-note .edit-note__key { margin: 0; }
+.edit-note__title { padding-right: 1.75rem; }
 .edit-note__title { font-size: 1rem; font-weight: 700; color: var(--primary); }
 @media (max-width: 768px) {
     .edit-note {
@@ -20211,6 +20213,7 @@ a.hadith-card__result-num--link:focus-visible {
         bottom: 0.75rem;
         left: 0.75rem !important;
         width: calc(100vw - 1.5rem) !important;
+        max-width: none !important;
     }
 }
 .edit-out,

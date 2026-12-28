@@ -1,15 +1,15 @@
 /**
  * What we changed in a publisher's text, shown in the text itself.
  *
- * A publisher's name on a card carries an asterisk when the hadith under it is not word for
- * word theirs. Pointing at it marks the hadith: the words we took out come back in red, struck
+ * A card is labelled «Edited» in its corner when the hadith is not word for word the
+ * publisher's. Pointing at it marks the hadith: the words we took out come back in red, struck
  * through, and the words we put in are lit green, in the English or the Arabic, wherever the
  * change was made. Leaving takes the marks off; a click keeps them until the next click.
  *
  * Each edit holds the words around it as they now stand, and is found by them. White space,
  * colons and commas are ignored, because the page breaks the text into links and verse
  * highlights, and drops the colon where the chain ends. An edit that cannot be found in exactly one place is written out in the message
- * by the asterisk rather than marked on a guess. Only the English site draws the asterisk.
+ * by the label rather than marked on a guess. Only the English site draws the label.
  */
 (function () {
     'use strict';
@@ -96,14 +96,14 @@
         (parent || next.parentNode).insertBefore(el('del', 'edit-out', '\u200C' + edit.removed.trim() + '\u200C'), next);
     }
 
-    function show(asterisk) {
+    function show(chip) {
         window.clearTimeout(timer);
-        if (shown && shown.asterisk === asterisk) { return; }
+        if (shown && shown.chip === chip) { return; }
         hide();
-        var content = (asterisk.closest('.hadith-card') || document).querySelector('.hadith-content');
+        var content = (chip.closest('.hadith-card') || document).querySelector('.hadith-content');
         var scroll = content && content.querySelector('.hadith-reading-scroll');
         var edits;
-        try { edits = JSON.parse(asterisk.getAttribute('data-edits')); } catch (e) { return; }
+        try { edits = JSON.parse(chip.getAttribute('data-edits')); } catch (e) { return; }
         if (!scroll || !Array.isArray(edits)) { return; }
 
         var missed = [];
@@ -124,20 +124,22 @@
         note.setAttribute('role', 'status');
         note.appendChild(el('p', 'edit-note__title', say('title', 'Edited by the Hadith Database team')));
         note.appendChild(el('p', '', say('note', 'We changed some of the publisher\u2019s words in this hadith. Our changes are marked in the text:')));
+        var keys = el('div', 'edit-note__keys');
         [['del', 'edit-out', 'removed', 'Red', 'removedWords', 'words we removed'],
             ['ins', 'edit-in', 'added', 'Green', 'addedWords', 'words we added']].forEach(function (key) {
             var line = el('p', 'edit-note__key');
             line.appendChild(el(key[0], key[1], say(key[2], key[3])));
             line.appendChild(document.createTextNode(' ' + say(key[4], key[5])));
-            note.appendChild(line);
+            keys.appendChild(line);
         });
+        note.appendChild(keys);
         missed.forEach(function (edit) {
             var line = el('p', 'edit-note__line');
             if (edit.removed) { line.appendChild(el('del', 'edit-out', edit.removed)); }
             if (edit.added) { line.appendChild(el('ins', 'edit-in', edit.added)); }
             note.appendChild(line);
         });
-        // Only once it is held open: by then the asterisk may have scrolled away.
+        // Only once it is held open: by then the label may have scrolled away.
         var close = el('button', 'edit-note__close', '\u00D7');
         close.type = 'button';
         close.setAttribute('aria-label', say('close', 'Close'));
@@ -146,28 +148,41 @@
         document.body.appendChild(note);
         // A folded hadith is shown whole while it is marked, or the change could be out of sight.
         content.classList.add('shows-edits');
-        asterisk.setAttribute('aria-expanded', 'true');
-        shown = {asterisk: asterisk, content: content, note: note, pinned: false};
+        chip.setAttribute('aria-expanded', 'true');
+        shown = {chip: chip, content: content, note: note, pinned: false};
         place();
     }
 
     /**
-     * The message sits by the asterisk, over the details panel and never over the text, which
-     * is where the reader is being sent to look. On a phone the style sheet holds it to the
-     * bottom of the screen instead, so it stays while he scrolls to the change.
+     * The message sits by the label, above the card where there is room and under the label
+     * where there is not, but never over a change, which is what the reader is being sent to
+     * look at: failing both it goes over the details panel. On a phone the style sheet holds
+     * it to the bottom of the screen, so it stays while he scrolls to the change.
      */
     function place() {
-        if (!shown) { return; }
+        if (!shown || shown.note.classList.contains('is-docked')) { return; }
         var note = shown.note;
-        var at = shown.asterisk.getBoundingClientRect();
-        var panel = (shown.asterisk.closest('.hadith-sidecar__panel') || document.body).getBoundingClientRect();
-        note.style.width = Math.min(320, panel.width - 16) + 'px';
-        note.style.left = panel.left + 8 + window.scrollX + 'px';
-        var below = at.bottom + 8;
-        var fits = below + note.offsetHeight <= window.innerHeight - 8;
-        note.style.top = (fits ? below : at.top - 8 - note.offsetHeight) + window.scrollY + 'px';
+        var at = shown.chip.getBoundingClientRect();
+        var panel = shown.chip.closest('.hadith-card').getBoundingClientRect();
+        note.style.width = Math.min(420, panel.width - 16) + 'px';
+        var wide = note.offsetWidth;
+        var tall = note.offsetHeight;
+        var right = Math.max(8, at.right - wide);
+        var spots = [[right, at.top - 8 - tall], [right, at.bottom + 8], [panel.left + 8, at.bottom + 8]];
+        var nav = document.querySelector('.navbar, header');
+        var ceiling = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
+        var changes = [];
+        shown.content.querySelectorAll('.edit-out, .edit-in').forEach(function (change) {
+            changes.push.apply(changes, change.getClientRects());
+        });
+        var spot = spots.filter(function (s) {
+            return s[1] >= ceiling && !changes.some(function (c) {
+                return c.left < s[0] + wide && c.right > s[0] && c.top < s[1] + tall && c.bottom > s[1];
+            });
+        })[0] || spots[2];
+        note.style.left = spot[0] + window.scrollX + 'px';
+        note.style.top = spot[1] + window.scrollY + 'px';
     }
-
 
     function hide() {
         window.clearTimeout(timer);
@@ -186,34 +201,38 @@
             parent.normalize();
         });
         content.classList.remove('shows-edits');
-        shown.asterisk.setAttribute('aria-expanded', 'false');
+        shown.chip.setAttribute('aria-expanded', 'false');
         shown = null;
     }
 
-    function asteriskOf(event) {
-        return event.target instanceof Element ? event.target.closest('.edit-mark') : null;
+    function chipOf(event) {
+        return event.target instanceof Element ? event.target.closest('.edit-chip') : null;
     }
 
     document.addEventListener('click', function (event) {
-        var asterisk = asteriskOf(event);
-        if (!asterisk) { return; }
-        if (shown && shown.asterisk === asterisk && shown.pinned) { hide(); return; }
-        show(asterisk);
+        var chip = chipOf(event);
+        if (!chip) { return; }
+        if (shown && shown.chip === chip && shown.pinned) { hide(); return; }
+        show(chip);
         if (!shown) { return; }
         shown.pinned = true;
         shown.note.classList.add('is-held');
         var first = shown.content.querySelector('.hadith-reading-scroll .edit-out, .hadith-reading-scroll .edit-in') || shown.note;
         var box = first.getBoundingClientRect();
         if (box.top < 90 || box.bottom > window.innerHeight - 20) {
+            // The page is about to leave the label behind, so the message comes along.
+            shown.note.classList.add('is-docked');
+            shown.note.style.top = '';
+            shown.note.style.left = shown.chip.closest('.hadith-card').getBoundingClientRect().left + 8 + 'px';
             first.scrollIntoView({block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
         }
     });
     document.addEventListener('mouseover', function (event) {
-        var asterisk = asteriskOf(event);
-        if (asterisk && window.matchMedia('(hover: hover)').matches && !(shown && shown.pinned)) { show(asterisk); }
+        var chip = chipOf(event);
+        if (chip && window.matchMedia('(hover: hover)').matches && !(shown && shown.pinned)) { show(chip); }
     });
     document.addEventListener('mouseout', function (event) {
-        if (asteriskOf(event) && shown && !shown.pinned) {
+        if (chipOf(event) && shown && !shown.pinned) {
             window.clearTimeout(timer);
             timer = window.setTimeout(hide, 200);
         }
