@@ -194,6 +194,9 @@ public enum PageLocale {
                 || strippedPath.equals("/quran")
                 || strippedPath.startsWith("/quran/")
                 || strippedPath.equals("/narrators")
+                // Not /narrators/letter/: the Latin alphabet orders nothing in Arabic.
+                || strippedPath.startsWith("/narrators/book/")
+                || strippedPath.startsWith("/narrators/imam/")
                 || strippedPath.startsWith("/narrator/")
                 || strippedPath.equals("/privacy")
                 || strippedPath.equals("/contact")

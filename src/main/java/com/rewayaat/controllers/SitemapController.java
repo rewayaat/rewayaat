@@ -96,6 +96,7 @@ public class SitemapController {
 
     private final BookCatalog catalog;
     private final ArabicIndexing arabicIndexing;
+    private final com.rewayaat.service.NarratorDirectory directory;
 
     /**
      * @param firstScanDelay    quiet start: no scan before this long after boot
@@ -107,9 +108,11 @@ public class SitemapController {
                              @Value("${rewayaat.sitemap.first-scan-delay:PT10M}") Duration firstScanDelay,
                              @Value("${rewayaat.sitemap.first-scan-jitter:PT10M}") Duration firstScanJitter,
                              @Value("${rewayaat.sitemap.rescan-jitter:PT60M}") Duration rescanJitter,
-                             @Value("${rewayaat.sitemap.retry-after-failure:PT15M}") Duration retryAfterFailure) {
+                             @Value("${rewayaat.sitemap.retry-after-failure:PT15M}") Duration retryAfterFailure,
+                             com.rewayaat.service.NarratorDirectory directory) {
         this.catalog = catalog;
         this.arabicIndexing = arabicIndexing;
+        this.directory = directory;
         this.schedule = SitemapScanSchedule.system(CACHE_TTL, firstScanDelay, firstScanJitter,
                 rescanJitter, retryAfterFailure);
     }
@@ -185,6 +188,13 @@ public class SitemapController {
         // the same omission /privacy had. The query form of it is a search, not a page,
         // and only the bare path is listed.
         appendLocalisedUrl(xml, "/narrators", "0.8", "weekly");
+        // The first page of each list under it; the rest hang off that one.
+        directory.letters().keySet().forEach(l ->
+                appendLocalisedUrl(xml, "/narrators/letter/" + l, "0.6", "weekly"));
+        directory.books().keySet().forEach(b ->
+                appendLocalisedUrl(xml, "/narrators/book/" + b, "0.7", "weekly"));
+        directory.imams().keySet().forEach(i ->
+                appendLocalisedUrl(xml, "/narrators/imam/" + i, "0.7", "weekly"));
         appendLocalisedUrl(xml, "/updates.html", "0.6", "weekly");
         appendLocalisedUrl(xml, "/about", "0.6", "monthly");
         // A static file rather than a template, so it exists in English only:

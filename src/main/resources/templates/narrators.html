@@ -51,6 +51,25 @@
     </div>
     </section>
 
+    <!--/* The way to every man, not only to the sixty above: four in five stand in no chain
+         here, so nothing else on the site links to them. */-->
+    <section class="narrator-stands rijal-books" th:if="${#strings.isEmpty(query) and !isArabic and !#maps.isEmpty(byLetter)}">
+        <h2 class="hub-group__label" th:text="#{narrators.by.letters}">Every narrator, A to Z</h2>
+        <nav class="narrator-pages narrator-pages--letters" th:attr="aria-label=#{narrators.by.letters}">
+            <a th:each="l : ${byLetter}" th:href="'/narrators/letter/' + ${l.key}"
+               th:text="${#strings.toUpperCase(l.key)}">A</a>
+        </nav>
+    </section>
+    <section class="narrator-stands rijal-books" th:if="${#strings.isEmpty(query) and !#lists.isEmpty(byImam)}">
+        <h2 class="hub-group__label" th:text="#{narrators.by.imams}">By Imam</h2>
+        <ul class="narrator-list">
+            <li class="narrator-list__row" th:each="i : ${byImam}">
+                <a th:href="${arPrefix} + '/narrators/imam/' + ${i.imam}" th:text="${i.name}">Jaʿfar al-Ṣādiq</a>
+                <span class="narrator-list__city" th:text="${i.men}">3,924</span>
+            </li>
+        </ul>
+    </section>
+
     <!--/* The books every page is read from, each with what kind of book it is. A reader
          weighing «al-Najāshī says thiqa» against «al-Khoei says thiqa» needs to know one
          wrote within reach of the man and the other nine centuries later, reading the first.
@@ -61,7 +80,11 @@
         <table class="narrator-stands__table">
             <tbody>
             <tr th:each="key : ${ {'najashi', 'fihrist', 'tusi', 'kashshi', 'duafa', 'ardabili', 'khoei'} }">
-                <th scope="row" th:text="#{'rijal.book.' + ${key} + '.title'}">Rijāl al-Najāshī</th>
+                <th scope="row">
+                    <a th:if="${byBook.get(key) != null}" th:href="${arPrefix} + '/narrators/book/' + ${key}"
+                       th:text="#{narrators.by.count(#{'rijal.book.' + ${key} + '.title'}, ${@localeDigits.grouped(byBook.get(key))})}">Rijāl al-Najāshī (1,246)</a>
+                    <th:block th:if="${byBook.get(key) == null}" th:text="#{'rijal.book.' + ${key} + '.title'}">Rijāl al-Najāshī</th:block>
+                </th>
                 <td>
                     <span class="rijal-books__author" th:text="#{'rijal.book.' + ${key} + '.author'}">Aḥmad b. ʿAlī al-Najāshī (d. 450)</span>
                     <span class="rijal-books__about" th:text="#{'rijal.book.' + ${key} + '.about'}">What the book is.</span>

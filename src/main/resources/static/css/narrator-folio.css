@@ -1326,6 +1326,43 @@ p.rijal-books__about { max-width: 52rem; margin: 0.6rem 0 0; }
     text-align: start;
 }
 
+/* ── Every narrator, listed ─────────────────────────────────────────────── */
+.narrator-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    column-gap: 2.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+.narrator-list__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+}
+.narrator-list__row a { min-width: 0; text-decoration: none; }
+.narrator-list__en, .narrator-list__ar { display: block; }
+/* Under the English name, not hung from its far end. */
+html[dir="ltr"] .narrator-list__ar { text-align: left; }
+.narrator-list__city, .narrator-list__where { font-size: 0.85rem; color: var(--text-muted); }
+.narrator-list__city { flex: none; max-width: 40%; text-align: end; }
+.narrator-pages { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.5rem; }
+.narrator-pages > * {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-decoration: none;
+}
+.narrator-pages > a:hover { border-color: var(--gold); background: var(--gold-bg); }
+.narrator-pages > [aria-current] { font-weight: 700; background: var(--gold-bg); }
+
 /* ── Also named ──────────────────────────────────────────────────────────
    Names to read, so they are set as a list: the English at one end of a ruled row and the
    Arabic at the other, in the hand of the tables above. As gold pills they looked like
