@@ -738,6 +738,10 @@
                          v-bind:data-hadith-id="narration._id || narration.id">
                     <div class="hadith-card__result-num">{{ collectionMode ? tr('js.hadith', 'Hadith') : tr('js.result', 'Result') }} {{ num(resultOrdinal(narration, index)) }}/{{ num(totalHits) }}</div>
                     <span class="ai-chip ai-chip--corner" v-if="narration.ai_generated === true && !arabicSite" th:text="#{card.ai}">AI Translation</span>
+                    <button type="button" class="ai-chip ai-chip--corner edit-chip"
+                            v-if="narration.publisher_edits && narration.publisher_edits.length && narration.ai_generated !== true && !arabicSite"
+                            v-bind:data-edits="JSON.stringify(narration.publisher_edits)"
+                            th:aria-label="#{js.publisherEdits.open}" aria-expanded="false" th:text="#{card.edited}">Edited</button>
                     <div class="card-body">
                         <div class="row g-4 hadith-card__layout">
                             <aside class="hadith-sidecar hadith-card__meta">
@@ -1443,6 +1447,7 @@
 <!--/* The chain panel on a search result is drawn by Vue from chain_people; this is
      what fills it with what the books say of each man, the same as on a hadith page. */-->
 <script src="/js/rijal-chain.js" th:src="@{/js/rijal-chain.js}" defer></script>
+<script src="/js/publisher-edits.js" th:src="@{/js/publisher-edits.js}" defer></script>
 <script src="/js/site-announcement.js" th:src="@{/js/site-announcement.js}"></script>
 <script src="/js/locale-preference.js" th:src="@{/js/locale-preference.js}"></script>
     <script src="/js/nav-menu.js" th:src="@{/js/nav-menu.js}" defer></script>
