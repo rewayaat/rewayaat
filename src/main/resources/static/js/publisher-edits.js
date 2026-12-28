@@ -8,8 +8,8 @@
  *
  * Each edit holds the words around it as they now stand, and is found by them. White space,
  * colons and commas are ignored, because the page breaks the text into links and verse
- * highlights, and drops the colon where the chain ends. An edit that cannot be found in exactly one place is written out in the message above
- * the text rather than marked on a guess. Only the English site draws the asterisk.
+ * highlights, and drops the colon where the chain ends. An edit that cannot be found in exactly one place is written out in the message
+ * by the asterisk rather than marked on a guess. Only the English site draws the asterisk.
  */
 (function () {
     'use strict';
@@ -122,21 +122,46 @@
 
         var note = el('div', 'edit-note');
         note.setAttribute('role', 'status');
-        note.appendChild(el('span', 'edit-note__words', say('title', 'Changed by the Hadith Database team')));
-        note.appendChild(el('del', 'edit-out', say('removed', 'Removed')));
-        note.appendChild(el('ins', 'edit-in', say('added', 'Added')));
+        note.appendChild(el('p', 'edit-note__title', say('title', 'Edited by the Hadith Database team')));
+        note.appendChild(el('p', '', say('note', 'We changed some of the publisher\u2019s words in this hadith. Our changes are marked in the text:')));
+        [['del', 'edit-out', 'removed', 'Red', 'removedWords', 'words we removed'],
+            ['ins', 'edit-in', 'added', 'Green', 'addedWords', 'words we added']].forEach(function (key) {
+            var line = el('p', 'edit-note__key');
+            line.appendChild(el(key[0], key[1], say(key[2], key[3])));
+            line.appendChild(document.createTextNode(' ' + say(key[4], key[5])));
+            note.appendChild(line);
+        });
         missed.forEach(function (edit) {
-            var line = el('div', 'edit-note__line');
+            var line = el('p', 'edit-note__line');
             if (edit.removed) { line.appendChild(el('del', 'edit-out', edit.removed)); }
             if (edit.added) { line.appendChild(el('ins', 'edit-in', edit.added)); }
             note.appendChild(line);
         });
-        scroll.parentNode.insertBefore(note, scroll);
+        document.body.appendChild(note);
         // A folded hadith is shown whole while it is marked, or the change could be out of sight.
         content.classList.add('shows-edits');
         asterisk.setAttribute('aria-expanded', 'true');
         shown = {asterisk: asterisk, content: content, note: note, pinned: false};
+        place();
     }
+
+    /**
+     * The message sits by the asterisk, over the details panel and never over the text, which
+     * is where the reader is being sent to look. On a phone the style sheet holds it to the
+     * bottom of the screen instead, so it stays while he scrolls to the change.
+     */
+    function place() {
+        if (!shown) { return; }
+        var note = shown.note;
+        var at = shown.asterisk.getBoundingClientRect();
+        var panel = (shown.asterisk.closest('.hadith-sidecar__panel') || document.body).getBoundingClientRect();
+        note.style.width = Math.min(320, panel.width - 16) + 'px';
+        note.style.left = panel.left + 8 + window.scrollX + 'px';
+        var below = at.bottom + 8;
+        var fits = below + note.offsetHeight <= window.innerHeight - 8;
+        note.style.top = (fits ? below : at.top - 8 - note.offsetHeight) + window.scrollY + 'px';
+    }
+
 
     function hide() {
         window.clearTimeout(timer);
@@ -186,6 +211,7 @@
             timer = window.setTimeout(hide, 200);
         }
     });
+    window.addEventListener('resize', place);
     document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' && shown) { hide(); }
     });

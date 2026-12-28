@@ -20175,16 +20175,29 @@ a.hadith-card__result-num--link:focus-visible {
 .edit-mark:hover,
 .edit-mark[aria-expanded="true"] { color: #fff; }
 .edit-note {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem 0.6rem;
-    margin-bottom: 0.9rem;
-    font-size: 0.86rem;
+    position: absolute;
+    z-index: 1090;
+    padding: 0.85rem 1rem;
+    background: var(--surface-warm, #fff);
+    border: 1px solid rgba(15, 36, 64, 0.22);
+    border-radius: 8px;
+    box-shadow: 0 18px 40px -12px rgba(15, 36, 64, 0.45), 0 4px 12px -4px rgba(15, 36, 64, 0.28);
     color: var(--text);
+    font-size: 0.9rem;
+    line-height: 1.5;
 }
-.edit-note__words { font-weight: 700; color: var(--primary); }
-.edit-note__line { flex-basis: 100%; }
+.edit-note p { margin: 0 0 0.45rem; }
+.edit-note p:last-child { margin-bottom: 0; }
+.edit-note__title { font-size: 1rem; font-weight: 700; color: var(--primary); }
+@media (max-width: 768px) {
+    .edit-note {
+        position: fixed;
+        top: auto !important;
+        bottom: 0.75rem;
+        left: 0.75rem !important;
+        width: calc(100vw - 1.5rem) !important;
+    }
+}
 .edit-out,
 .edit-in {
     padding: 0.06em 0.25em;
