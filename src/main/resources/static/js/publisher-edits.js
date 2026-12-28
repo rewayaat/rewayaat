@@ -123,10 +123,11 @@
         var note = el('div', 'edit-note');
         note.setAttribute('role', 'status');
         note.appendChild(el('p', 'edit-note__title', say('title', 'Edited by the Hadith Database team')));
-        note.appendChild(el('p', '', say('note', 'We changed some of the publisher\u2019s words in this hadith. Our changes are marked in the text:')));
+        note.appendChild(el('p', '', say('note', 'We edited the publisher\u2019s text of this hadith. Our changes are marked in the text:')));
         var keys = el('div', 'edit-note__keys');
         [['del', 'edit-out', 'removed', 'Red', 'removedWords', 'words we removed'],
             ['ins', 'edit-in', 'added', 'Green', 'addedWords', 'words we added']].forEach(function (key) {
+            if (!edits.some(function (edit) { return edit[key[2]]; })) { return; }
             var line = el('p', 'edit-note__key');
             line.appendChild(el(key[0], key[1], say(key[2], key[3])));
             line.appendChild(document.createTextNode(' ' + say(key[4], key[5])));
