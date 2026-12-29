@@ -20,7 +20,9 @@ import copy
 import json
 import os
 import re
+import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = os.path.join(HERE, "..", "..", "tmp")
 RECOVERED = os.path.join(HERE, "..", "data", "narrators", "khoei_entries_recovered.json")
@@ -66,11 +68,23 @@ def recover(book, items):
     return added, cut
 
 
+def joins(items):
+    """The older entry each is, on al-Khoei's words: he quotes it, or says who the man is."""
+    from identity import make_decision
+    return [make_decision("same", method="khoei_entry_recovered", actor="reviewer", confidence="high",
+                          sources=[item["source_key"], other],
+                          evidence={"why": "al-Khoei quotes this entry or says it is the same man",
+                                    "quote": item["quote"]},
+                          origin={"run": "review:khoei_entries_recovered"})
+            for item in items for other in item.get("same_as", [])]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--tmp-dir", default=TMP)
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--identity-dir", help="record the joins here as reviewer decisions")
     args = parser.parse_args()
     path = os.path.join(args.tmp_dir, "narrators_book_khoei.json")
     with open(path, encoding="utf-8") as handle:
@@ -83,6 +97,11 @@ def main():
         with open(path + ".part", "w", encoding="utf-8") as handle:
             json.dump(book, handle, ensure_ascii=False)
         os.replace(path + ".part", path)
+    if args.identity_dir:
+        from identity import append_record
+        with open(RECOVERED, encoding="utf-8") as handle:
+            print("joins appended, already on file:", append_record(
+                os.path.join(args.identity_dir, "decisions.jsonl"), joins(json.load(handle))))
 
 
 if __name__ == "__main__":

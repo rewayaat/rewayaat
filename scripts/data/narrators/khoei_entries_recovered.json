@@ -4,468 +4,705 @@
   "after": "khoei:23016",
   "heading": "أرقم بن أبي الأرقم",
   "text": "أرقم بن أبي الأرقم: المخزومي، شهد بدرا، كنيته: أبو عبد الله، واسم أبيه: عبد مناف، من أصحاب رسول الله صلى الله عليه وآله، رجال الشيخ (44).",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37588",
+  "same_as": [
+   "tusi:164"
+  ],
+  "quote": "أرقم بن أبي الأرقم: المخزومي، شهد بدرا، كنيته: أبو عبد الله، واسم أبيه: عبد مناف، من أصحاب رسول الله صلى الله عليه وآله، رجال الشيخ (44)."
  },
  {
   "entry": 2365,
   "after": "khoei:24296",
   "heading": "جمهور",
   "text": "جمهور: = جمهور بن أحمر العجلي. وقع في إسناد عدة من الروايات تبلغ وأحدا وعشرين موردا. فقد روى عن ابن محبوب، وسليمان بن سماعة، وصفوان، وعلي بن حديد، وفضالة بن أيوب، ومحمد بن سنان، ويونس. وروى عنه في جميع ذلك ابنه. أقول: هو متحد مع من بعده.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37589",
+  "same_as": [
+   "tusi:2250"
+  ],
+  "quote": "أقول: هو متحد مع من بعده"
  },
  {
   "entry": 2889,
   "after": "khoei:24819",
   "heading": "الحسن بن طريف",
   "text": "الحسن بن طريف: = الحسن بن ظريف. روى عن ابن أبي عمير، وروى عنه أحمد بن محمد. الكافي: الجزء 3، كتاب الحيض 2، باب المرأة يرتفع طمثها ثم يعود 21، الحديث 3. وروى عن عبد الله بن المغيرة، وروى عنه عمران بن موسى. الكافي: الجزء 5، كتاب الجهاد 1، باب فضل ارتباط الخيل 22، الحديث 12. أقول: الظاهر وقوع التحريف في جميع هذه الموارد، والصحيح الحسن بن ظريف.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37590",
+  "same_as": [
+   "najashi:157"
+  ],
+  "quote": "والصحيح الحسن بن ظريف"
  },
  {
   "entry": 4092,
   "after": "khoei:26021",
   "heading": "حميد بن سعدة",
   "text": "حميد بن سعدة (مسعدة): يكنى أبا غسان (عنان)، روى عنه جعفر بن بشير، من أصحاب الصادق عليه السلام، رجال الشيخ (294).",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37591",
+  "same_as": [
+   "tusi:2557"
+  ],
+  "quote": "حميد بن سعدة (مسعدة): يكنى أبا غسان (عنان)، روى عنه جعفر بن بشير، من أصحاب الصادق عليه السلام، رجال الشيخ (294)."
  },
  {
   "entry": 4402,
   "after": "khoei:26330",
   "heading": "داود بن سرحان الحذاء",
   "text": "داود بن سرحان الحذاء: روى عن محمد بن الفيض، وروى عنه أحمد بن محمد البرقي. التهذيب: الجزء 7، باب تفصيل النكاح، الحديث 1088، والاستبصار: الجزء 3، باب أنه لا ينبغي أن يتمتع إلا بالمؤمنة، الحديث 514، إلا أن فيه داود بن إسحاق الحذاء، وهو الصحيح الموافق للكافي: الجزء 5، كتاب النكاح 3، باب أنه لا يجوز التمتع إلا بالعفيفة 97، الحديث 5.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37592",
+  "same_as": [
+   "khoei:26312"
+  ],
+  "quote": "داود بن إسحاق الحذاء، وهو الصحيح"
  },
  {
   "entry": 5995,
   "after": "khoei:27920",
   "heading": "طه بن محمد",
   "text": "طه بن محمد: قال الشيخ الحر في أمل الآمل (93): \" الشيخ طه بن محمد بن فخر، جد الشيخ الشهيد محمد بن مكي، عالم، ثقة، زاهد \".",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37593"
  },
  {
   "entry": 6091,
   "after": "khoei:28015",
   "heading": "عامر بن السبط",
   "text": "عامر بن السبط (السمط): التميمي: الخزامي، الكوفي: تابعي، أسند عنه، من أصحاب الصادق (عليه السلام)، رجال الشيخ (515).",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37594",
+  "same_as": [
+   "tusi:3727"
+  ],
+  "quote": "عامر بن السبط (السمط): التميمي: الخزامي، الكوفي: تابعي، أسند عنه، من أصحاب الصادق (عليه السلام)، رجال الشيخ (515)."
  },
  {
   "entry": 8117,
   "after": "khoei:30037",
   "heading": "علي بن خالد",
   "text": "علي بن خالد: روى الكليني، عن أحمد بن إدريس، عن محمد بن حسان، عن علي بن خالد، قال محمد: وكان (علي بن خالد) زيديا، قال: كنت بالعسكر، ثم روى عن رجل من أهل الشام معجزة عن الإمام الجواد عليه السلام، وقد حبس ذلك الرجل لحكايته تلك المعجزة وذكر أنه جاء اليوم الثاني لملاقاة المحبوس فإذا الجند وصاحب الحرس وصاحب السجن وخلق الله، فقلت: ما هذا؟ قالوا: المحمول من الشام الذي تنبأ، افتقد البارحة فلا يدري أخسفت به الأرض أو اختطفه الطير؟. الكافي: الجزء 1، باب مولد أبي جعفر محمد بن علي الثاني عليه السلام (122)، الحديث 1. ورواها الصفار، عن محمد بن حسان، عن علي بن خالد، قال: وكان زيديا بأدنى اختلاف وزاد في آخرها: وكان علي بن خالد هذا زيديا، فقال بالإمامة لما رأى ذلك، وحسن اعتقاده، بصائر الدرجات: الجزء 8، باب في الأئمة أنهم يسيرون في الأرض من شاءوا من أصحابهم، الحديث 1، ص 402. ورواها كذلك الشيخ المفيد، عن جعفر بن محمد أبي القاسم، عن محمد بن يعقوب، عن أحمد بن إدريس، عن محمد بن حسان، عن علي بن خالد. الارشاد: باب طرف من الاخبار عن مناقب أبي جعفر عليه السلام ودلائله ومعجزاته. ورواها كذلك أيضا ابن شهرآشوب مرسلا. المناقب: الجزء 4، باب إمامة أبي جعفر محمد بن علي الرضا عليه السلام في (فصل في آياته). أقول: الظاهر من الرواية حسب ما رواها الصفار، والمفيد، وابن شهرآشوب أن رجوع علي بن خالد إلى القول بالحق إنما هو بإخبار محمد بن حسان الراوي للرواية، ولكن الوحيد توهم أنه من كلام المفيد نفسه فاستشكل في رجوعه إلى الحق، وكيف كان فالرجل وإن كان إماميا إلا أنه لم تثبت وثاقته. ~:section: طبقته في الحديث وقع بهذا العنوان في إسناد عدة من الروايات تبلغ سبعة وعشرين موردا. فقد روى عن محمد بن علي بن موسى عليهم السلام، وعن أحمد بن الحسن، وأحمد بن الحسن بن علي، وأحمد بن الحسن بن علي بن فضال، وأحمد ابن عبدوس، وعبد الكريم، وعبد الكريم بن عمر و، ومحمد بن الوليد، وهارون. وروى عنه ابن سماعة، والحسن بن محمد بن سماعة، وسعد بن عبد الله، وعمرو بن عثمان، ومحمد بن حسان، ومحمد بن علي بن محبوب. ثم روى الشيخ بسنده، عن محمد بن علي بن محبوب، عن علي بن خالد، عن أحمد بن الحسن، عن عمرو بن سعيد. الاستبصار: الجزء 1، باب الصلاة في بيوت الحمام، الحديث 1505. ولكن في التهذيب: الجزء 2، باب فيما يجوز الصلاة فيه، الحديث 1554، محمد بن علي بن محبوب، عن أحمد بن الحسن، بلا واسطة علي بن خالد، والوافي والوسائل موافقان للاستبصار. وروى أيضا بسنده، عن الحسن بن محمد بن سماعة، عن جعفر بن سماعة، وعلي بن خالد، عن عبد الكريم بن عمرو الخثعمي. التهذيب: الجزء 8، باب أحكام الطلاق، الحديث 170. كذا في الطبعة القديمة أيضا على نسخة، وفي نسخة أخرى جعفر بن سماعة، وعلي بن حديد، بدل علي بن خالد، وهو الموافق للاستبصار: الجزء 3، باب أن من طلق امرأته ثلاث تطليقات، الحديث 1009، والصحيح ما في هذه الطبعة من التهذيب الموافق للكافي: 6، كتاب الطلاق 2، باب من طلق ثلاثا على طهر 10، الحديث 4، والوافي والوسائل أيضا بقرينة سائر الروايات. وروى أيضا بسنده، عن محمد بن علي بن محبوب، عن علي بن خالد، عن محمد بن الحسن بن علي بن فضال. التهذيب: الجزء 2، باب المواقيت، الحديث 144. كذا في الطبعة القديمة أيضا، والصحيح أحمد بن الحسن بن علي بن فضال، الموافق للوافي والوسائل وبقرينة سائر الروايات، ولأن الشيخ رواها باختلاف في صدر السند، عن أحمد بن الحسن بن علي بن فضال. التهذيب: الجزء 2، باب أوقات الصلاة وعلامة كل وقت منها، الحديث 120، والاستبصار: الجزء 1، باب وقت صلاة الفجر، الحديث 1000. روى الكليني بسنده، عن سهل بن زياد، عن علي بن خالد، عن بعض رجاله، عن أبي عبد الله عليه السلام. الكافي: الجزء 7، كتاب الديات 4، باب ما تجب فيه الدية كاملة 27، الحديث 24. كذا في الطبعة القديمة والمرآة أيضا، ولكن في التهذيب: الجزء 10، باب ديات الأعضاء، الحديث 991، علي بن حديد، بدل علي بن خالد، والوافي موافق للكافي، وفي الوسائل نقل بالسندين. أقول: يحتمل ان يكون علي بن خالد هذا هو علي بن خالد العاقولي الآتي.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37595"
  },
  {
   "entry": 8276,
   "after": "khoei:30195",
   "heading": "علي بن عبد الله",
   "text": "علي بن عبد الله: قال الشيخ منتجب الدين في فهرسته: \" الشيخ أبو الحسن علي بن عبد الله أبي منصور (بن أبي منصور) الرازي: فقيه، محدث، صالح \".",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37596",
+  "same_as": [
+   "ardabili:5953"
+  ],
+  "quote": "علي بن عبد الله: قال الشيخ منتجب الدين في فهرسته: \" الشيخ أبو الحسن علي بن عبد الله أبي منصور (بن أبي منصور) الرازي: فقيه، محدث، صالح \"."
  },
  {
   "entry": 8697,
   "after": "khoei:30614",
   "heading": "عمر بن إبراهيم",
   "text": "عمر بن إبراهيم: روى عن أبي الحسن عليه السلام، وروى عنه الصدوق مرسلا. الفقيه: الجزء 3، باب الدعاء عند شراء الحيوان من أبواب التجارة وآدابها، الحديث 547.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37597"
  },
  {
   "entry": 9005,
   "after": "khoei:30920",
   "heading": "عمرو بن مطاع",
   "text": "عمرو بن مطاع: من المستشهدين بين يدي الحسين عليه السلام. المناقب: الجزء 4، باب إمامة أبي عبد الله الحسين عليه السلام، في فصل في مقتله عليه السلام.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37598"
  },
  {
   "entry": 10211,
   "after": "khoei:32121",
   "heading": "محمد بن أخي عرام",
   "text": "محمد بن أخي عرام: تقدم في (محمد أخو عرام).",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37599",
+  "same_as": [
+   "khoei:31844"
+  ],
+  "quote": "محمد بن أخي عرام: تقدم في (محمد أخو عرام)."
  },
  {
   "entry": 10237,
   "after": "khoei:32146",
   "heading": "محمد بن إسحاق شرقا",
   "text": "محمد بن إسحاق شرقا: تقدم في محمد بن إسحاق بن شرقا.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37600",
+  "same_as": [
+   "tusi:4125"
+  ],
+  "quote": "محمد بن إسحاق شرقا: تقدم في محمد بن إسحاق بن شرقا."
  },
  {
   "entry": 10671,
   "after": "khoei:32579",
   "heading": "محمد بن حمزة",
   "text": "محمد بن حمزة: روى عن أبي الحسن عليه السلام، وروى عنه أبو هاشم الجعفري. كامل الزيارات: الباب 60، في أن الحائر من المواضع التي يحب الله أن يدعى فيها، الحديث 1.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37601"
  },
  {
   "entry": 10692,
   "after": "khoei:32599",
   "heading": "محمد بن حيان الهمداني",
   "text": "محمد بن حيان الهمداني: الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (70).",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37602",
+  "same_as": [
+   "ardabili:7091"
+  ],
+  "quote": "محمد بن حيان الهمداني: الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (70)."
  },
  {
   "entry": 10712,
   "after": "khoei:32618",
   "heading": "محمد بن خالد البلخي",
   "text": "محمد بن خالد البلخي: مولى أبي الحسن عليه السلام، من أصحاب الرضا عليه السلام، رجال الشيخ (8).",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37603",
+  "same_as": [
+   "tusi:5517"
+  ],
+  "quote": "محمد بن خالد البلخي: مولى أبي الحسن عليه السلام، من أصحاب الرضا عليه السلام، رجال الشيخ (8)."
  },
  {
   "entry": 10744,
   "after": "khoei:32649",
   "heading": "محمد بن داود بن الحصين",
   "text": "محمد بن داود بن الحصين: روى الشيخ بسنده، عن أحمد بن محمد، عن محمد بن داود بن الحصين، عن أبي العباس، عن أبي عبد الله عليه السلام. التهذيب: الجزء 10، باب القصاص، الحديث 1086. كذا في الطبعة القديمة والوافي أيضا، وفي الوسائل: أحمد بن محمد، عن محمد بن عيسى، عن داود بن الحصين، والظاهر وقوع التحريف في الجميع، والصحيح: أحمد بن محمد، عن داود بن الحصين، لتكرر رواية أحمد بن محمد (بن أبي نصر)، عن داود بن الحصين، عن أبي العباس الفضل بن عبد الملك.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37604"
  },
  {
   "entry": 10764,
   "after": "khoei:32668",
   "heading": "محمد بن ربيعة",
   "text": "محمد بن ربيعة: ابن الحرث بن عبد المطلب بن هاشم بن عبد مناف: عداده في المدنيين، من أصحاب رسول الله صلى الله عليه وآله رجال الشيخ 42.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37605",
+  "same_as": [
+   "tusi:524"
+  ],
+  "quote": "محمد بن ربيعة: ابن الحرث بن عبد المطلب بن هاشم بن عبد مناف: عداده في المدنيين، من أصحاب رسول الله صلى الله عليه وآله رجال الشيخ 42."
  },
  {
   "entry": 10891,
   "after": "khoei:32794",
   "heading": "محمد بن سلمان الأزدي",
   "text": "محمد بن سلمان الأزدي: روى عن أبي الجارود، وروى عنه ابن محبوب. الروضة: الحديث 435. كذا في هذه الطبعة، ولكن في المرآة ونسخة الجامع: محمد بن سليمان الأزدي وهو الظاهر، فإنه المعنون في كتب الرجال، فعليه هو محمد بن سليمان بن عبد الله، أو محمد بن سليمان بن عمار الآتيان.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37606"
  },
  {
   "entry": 10893,
   "after": "khoei:32795",
   "heading": "محمد بن سليمان",
   "text": "محمد بن سليمان: روى عن أبي جعفر الثاني عليه السلام، وروى عنه محمد بن أسلم الجبلي. كامل الزيارات: الباب 101، في ثواب زيارة أبي الحسن علي بن موسى الرضا عليه السلام، الحديث 7.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37607"
  },
  {
   "entry": 11014,
   "after": "khoei:32915",
   "heading": "محمد بن ضمرة",
   "text": "محمد بن ضمرة: ابن مالك أبو مالك العنزي الكوفي: أسند عنه، من أصحاب الصادق عليه السلام، رجال الشيخ (183).",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37608",
+  "same_as": [
+   "tusi:4280"
+  ],
+  "quote": "محمد بن ضمرة: ابن مالك أبو مالك العنزي الكوفي: أسند عنه، من أصحاب الصادق عليه السلام، رجال الشيخ (183)."
  },
  {
   "entry": 11210,
   "after": "khoei:33110",
   "heading": "محمد بن عبيد الطيالسي",
   "text": "محمد بن عبيد الطيالسي: روى عن مختار التمار، وروى عنه يحيى الحماني. التهذيب: الجزء 6، باب فضل الكوفة، الحديث 66.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37609"
  },
  {
   "entry": 11262,
   "after": "khoei:33161",
   "heading": "محمد بن عطية",
   "text": "محمد بن عطية: روى عن أبي جعفر عليه السلام، وروى عنه محمد بن داود. الروضة: الحديث 67. وروى عن أبي عبد الله عليه السلام. الفقيه: الجزء 3، باب بيع الثمار، الحديث 702. وروى عنه ابن أبي عمير. الكافي: الجزء 4، كتاب الصيام 2، باب الدعاء في العشر الأواخر من شهر رمضان 70، الحديث 3. ورواها الشيخ في التهذيب: الجزء 3، باب الدعاء في العشر الأواخر، الحديث 264. وروى عنه محمد بن سنان. الكافي: الجزء 5، كتاب المعيشة 2، باب فضل الزراعة 124، الحديث 1. وروى عن زرارة. الفقيه: الجزء 3، باب معرفة الكبائر، الحديث 1750. وروى غير مسند إلى أحد، وروى عنه ابن سنان. التهذيب: الجزء 1، باب تلقين المحتضرين وتوجيههم، الحديث 907. أقول: هذا هو محمد بن عطية الحناط الآتي.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37610",
+  "same_as": [
+   "najashi:992"
+  ],
+  "quote": "هذا هو محمد بن عطية الحناط الآتي"
  },
  {
   "entry": 11314,
   "after": "khoei:33211",
   "heading": "محمد بن علي بن الحسين أبو جعفر",
   "text": "محمد بن علي بن الحسين أبو جعفر: وقع بهذا العنوان في إسناد جملة من الروايات، تبلغ اثني عشرة موردا. فقد روى عن أبيه، ومحمد بن الحسن، ومحمد بن الحسن بن الوليد. وروى عنه في جميع ذلك الشيخ أبو عبد الله محمد بن محمد بن النعمان. أقول: هذا هو محمد بن علي بن الحسين بن موسى بن بابويه.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37611",
+  "same_as": [
+   "tusi:118"
+  ],
+  "quote": "هذا هو محمد بن علي بن الحسين بن موسى بن بابويه"
  },
  {
   "entry": 11315,
   "after": "khoei:33211",
   "heading": "محمد بن علي بن الحسين بن أبي الحسن",
   "text": "محمد بن علي بن الحسين بن أبي الحسن: تقدم في محمد بن علي بن أبي الحسن.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37612"
  },
  {
   "entry": 11316,
   "after": "khoei:33211",
   "heading": "محمد بن علي بن الحسين بن بابويه",
   "text": "محمد بن علي بن الحسين بن بابويه: روى عن الحسن بن إبراهيم بن أحمد الكاتب، وعلي بن أحمد بن موسى، وروى عنه الشيخ بطريقه. التهذيب: الجزء 6، باب زيارة الجامعة لسائر المشاهد على أصحابها السلام، الحديث 177. أقول: هذا متحد مع من بعده.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37613",
+  "same_as": [
+   "tusi:118"
+  ],
+  "quote": "هذا متحد مع من بعده"
  },
  {
   "entry": 11414,
   "after": "khoei:33308",
   "heading": "محمد بن علي الطرازي",
   "text": "محمد بن علي الطرازي: أكثر ابن طاووس في كتاب الاقبال من الرواية عنه، فمنها: ما رواه في (فصل فيما نذكره من الدعوات في أول يوم من رجب)، وهو يروي عن أبي الفرج محمد بن موسى القزويني الكاتب، ويظهر من ذلك أن الطرازي كان في طبقة النجاشي.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37614"
  },
  {
   "entry": 11748,
   "after": "khoei:33641",
   "heading": "محمد بن محمد الجعفي",
   "text": "محمد بن محمد الجعفي: قال الأردبيلي في جامعه: \" في الفقيه، في باب المعايش والمكاسب، روى عن أبي جعفر عليه السلام \"، ولكنه سهو، فإن المذكور في الفقيه: الجزء 3، في الباب المذكور، الحديث 444، عبد الله بن محمد الجعفي، وللصدوق إليه طريق، وأما محمد بن محمد الجعفي، فلا وجود له.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37615",
+  "same_as": [
+   "ardabili:7607"
+  ],
+  "quote": "محمد بن محمد الجعفي: قال الأردبيلي في جامعه: \" في الفقيه، في باب المعايش والمكاسب، روى عن أبي جعفر عليه السلام \"، ولكنه سهو، فإن المذكور في الفقيه: الجزء 3، في الباب المذكور، الحديث 444، عبد الله بن م"
  },
  {
   "entry": 11759,
   "after": "khoei:33651",
   "heading": "محمد بن مدرك",
   "text": "محمد بن مدرك: النخعي الكوفي، أسند عنه، من أصحاب الصادق عليه السلام، رجال الشيخ (310).",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37616",
+  "same_as": [
+   "tusi:4408"
+  ],
+  "quote": "محمد بن مدرك: النخعي الكوفي، أسند عنه، من أصحاب الصادق عليه السلام، رجال الشيخ (310)."
  },
  {
   "entry": 12241,
   "after": "khoei:34129",
   "heading": "مرزبان",
   "text": "مرزبان: روى عن أبي الحسن الرضا عليه السلام، وروى عنه سعد بن سعد. الكافي: الجزء 6، كتاب الطلاق 2، باب بعد باب أن المراجعة لا تكون إلا بالمواقعة 15، الحديث 2. ورواها الشيخ في التهذيب: الجزء 8، باب أحكام الطلاق، الحديث 130. أقول: الظاهر اتحاده مع مرزبان بن عمران.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37617",
+  "same_as": [
+   "najashi:1174"
+  ],
+  "quote": "الظاهر اتحاده مع مرزبان بن عمران"
  },
  {
   "entry": 13052,
   "after": "khoei:34927",
   "heading": "نصر بن قابوس",
   "text": "نصر بن قابوس: روى عن أبي عبد الله عليه السلام، وروى عنه إسحاق بن إبراهيم. الكافي: الجزء 5، كتاب المعيشة 2، باب كسب المغنية وشرائها 37، الحديث 6. ورواها في التهذيب: الجزء 6، باب المكاسب، الحديث 1020، والاستبصار: الجزء 3، باب أجرة المغنية، الحديث 203. وروى عنه صالح بن عقبة. الكافي: الجزء 2، كتاب الايمان والكفر 1، باب اطعام المؤمن 86، الحديث 20. وروى محمد بن عمر، عن أبيه، عنه. الكافي: الجزء 2، كتاب العشرة 4، باب اخبار الرجل أخاه بحبه 6، الحديث 1. كذا في هذه الطبعة والوافي، والوسائل، وفي نسخة من الطبعة القديمة أيضا، ولكن في نسخة أخرى منها: محمد بن عمر بن أذينة، عن نصر بن قابوس، كما في المرآة أيضا، إلا أن فيه: نضرا، بدل نصر، وما تقدم من الاختلاف في محمد بن عمر بن أذينة، فيه سهو كما لا يخفى. وروى عن أبي إبراهيم عليه السلام، وروى عنه سعيد بن أبي الجهم. الكافي: الجزء 1، كتاب الحجة 4، باب الإشارة والنص علي أبي الحسن الرضا عليه السلام 72، الحديث 12. أقول: هذا متحد مع من بعده.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37618",
+  "same_as": [
+   "najashi:1186"
+  ],
+  "quote": "هذا متحد مع من بعده"
  },
  {
   "entry": 13308,
   "after": "khoei:35180",
   "heading": "هاني بن عروة",
   "text": "هاني بن عروة: قال الشيخ المفيد: \" ولما سمع مسلم بن عقيل مجئ عبيد الله إلى الكوفة ومقالته التي قالها وما أخذ به العرفاء والناس، خرج من دار المختار، حتى انتهى إلى دار هاني بن عروة، فدخلها فأخذت الشيعة تختلف إليه في دار هاني على تستر واستخفاء من عبيد الله، وتواصوا بالكتمان (إلى أن قال) فجاء هاني حتى دخل على عبيد الله بن زياد وعنده القوم، فلما طلع قال عبيد الله: أتتك بحائن رجلاه (إلى أن قال) وقال له ابن زياد: والله لا تفارقني أبدا حتى تأتيني به (مسلم بن عقيل)، قال: لا والله لا أجيئك به أبدا، أجيك بضيفي تقتله (إلى أن قال) فقال: أدنوه مني، فأدنوه منه وقال: والله لتأتيني به أو لأضربن عنقك، ثم قال: أدنوه مني، فأدني منه فاعترض وجهه بالقضيب، فلم يزل يضرب به أنفه وجبينه وخده حتى كسر أنفه وسال الدماء على وجهه ولحيته (إلى أن قال) فقال أخرجوه إلى السوق فاضربوا عنقه، فأخرج هاني حتى انتهى به مكان من السوق كان يباع فيه من الغنم (إلى أن قال) فوثبوا إليه وشدوه وثاقا، ثم قيل له: مد عنقك، فقال: ما أنا بها بسخي وما أنا بمعينكم على نفسي، فضربه مولى لعبيد الله - تركي - يقال له رشيد بالسيف، فلم يصنع شيئا، فقال هاني: إلى الله المعاد، اللهم إلى رحمتك ورضوانك، ثم ضربه أخرى فقتله \". الارشاد: في حالات مسلم بن عقيل.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37619"
  },
  {
   "entry": 14618,
   "after": "khoei:36489",
   "heading": "أبو علي الواسطي",
   "text": "أبو علي الواسطي: روى عن الحسين بن أبان، وروى عنه أحمد بن محمد بن خالد. الكافي: الجزء 2، كتاب الايمان والكفر 1، باب الحب في الله والبغض في الله 60، الحديث 12. وروى مرفوعا عن أبي جعفر عليه السلام، وروى عنه أحمد بن محمد البرقي. الكافي: الجزء 5، كتاب النكاح 3، باب قلة الصلاح في النساء 155، الحديث 6.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37620"
  },
  {
   "entry": 14640,
   "after": "khoei:36510",
   "heading": "أبو عمر العبدي",
   "text": "أبو عمر العبدي: يأتي في (أبو عمرو العبدي).",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37621",
+  "same_as": [
+   "khoei:36519"
+  ],
+  "quote": "أبو عمر العبدي: يأتي في (أبو عمرو العبدي)."
  },
  {
   "entry": 14641,
   "after": "khoei:36510",
   "heading": "أبو عمر العجمي",
   "text": "أبو عمر العجمي: تقدم في (أبو عمر الأعجمي).",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37622",
+  "same_as": [
+   "khoei:36498"
+  ],
+  "quote": "أبو عمر العجمي: تقدم في (أبو عمر الأعجمي)."
  },
  {
   "entry": 14642,
   "after": "khoei:36510",
   "heading": "أبو عمر المتطبب",
   "text": "أبو عمر المتطبب: يأتي في (أبو عمرو المتطبب).",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37623",
+  "same_as": [
+   "khoei:36525"
+  ],
+  "quote": "أبو عمر المتطبب: يأتي في (أبو عمرو المتطبب)."
  },
  {
   "entry": 14643,
   "after": "khoei:36510",
   "heading": "أبو عمر المدني",
   "text": "أبو عمر المدني: من أصحاب الصادق عليه السلام، رجال الشيخ (5).",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37624"
  },
  {
   "entry": 14644,
   "after": "khoei:36510",
   "heading": "أبو عمر النحاس",
   "text": "أبو عمر النحاس: عده البرقي من أصحاب الصادق عليه السلام.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37625"
  },
  {
   "entry": 14645,
   "after": "khoei:36510",
   "heading": "أبو عمرو",
   "text": "أبو عمرو: روى عن رجل، عن أبي عبد الله عليه السلام، وروى عنه عمرو بن عثمان. الكافي: الجزء 6، كتاب الأطعمة 6، باب التمر 97، الحديث 5.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37626"
  },
  {
   "entry": 14646,
   "after": "khoei:36510",
   "heading": "أبو عمرو الأنصاري",
   "text": "أبو عمرو الأنصاري: من أصحاب علي عليه السلام، رجال الشيخ (4). أقول: أنه أبو عمرة الأنصاري الذي هو من خواص أمير المؤمنين عليه السلام، وتقدمت ترجمته بعنوان ثعلبة بن عمرو.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37627",
+  "same_as": [
+   "tusi:244"
+  ],
+  "quote": "أبو عمرة الأنصاري الذي هو من خواص أمير المؤمنين عليه السلام، وتقدمت ترجمته بعنوان ثعلبة بن عمرو"
  },
  {
   "entry": 14647,
   "after": "khoei:36510",
   "heading": "أبو عمرو الأوزاعي",
   "text": "أبو عمرو الأوزاعي: روى عن عمرو بن شمر، وروى عنه الحسين بن النضر الفهري. الروضة: الحديث 4، وروى عنه عبد الله بن أيوب الأشعري. الروضة: الحديث 5.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37628"
  },
  {
   "entry": 14648,
   "after": "khoei:36510",
   "heading": "أبو عمرو البزاز",
   "text": "أبو عمرو البزاز: عده البرقي من أصحاب الباقر عليه السلام، وتقدم بعنوان (أبو عمر البزاز).",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37629",
+  "same_as": [
+   "khoei:36500",
+   "tusi:1791"
+  ],
+  "quote": "أبو عمرو البزاز: عده البرقي من أصحاب الباقر عليه السلام، وتقدم بعنوان (أبو عمر البزاز)."
  },
  {
   "entry": 14649,
   "after": "khoei:36510",
   "heading": "أبو عمرو بن أخي السكوني",
   "text": "أبو عمرو بن أخي السكوني: تقدم في (محمد بن محمد بن النصر).",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37630",
+  "same_as": [
+   "tusi:6538"
+  ],
+  "quote": "أبو عمرو بن أخي السكوني: تقدم في (محمد بن محمد بن النصر)."
  },
  {
   "entry": 14671,
   "after": "khoei:36531",
   "heading": "أبو عمران المنشد",
   "text": "أبو عمران المنشد: روى عن حذيفة بن منصور، وروى عنه ابن رباح في كتاب صيامه. التهذيب: الجزء 4، باب علامة أول شهر رمضان، الحديث 481، والاستبصار: الجزء 2، باب علامة أول يوم من شهر رمضان، الحديث 215.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37631"
  },
  {
   "entry": 15640,
   "after": "khoei:37499",
   "heading": "حفصة",
   "text": "حفصة: روت عن محمد بن خالد بن عبد الله البجلي القسري، وروى عنها عبد الله بن عامر، ذكره الصدوق - قدس سره - في المشيخة: في طريقه إلى محمد بن خالد بن عبد الله القسري.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37632"
  },
  {
   "entry": 15641,
   "after": "khoei:37499",
   "heading": "حفصة بنت سيرين",
   "text": "حفصة بنت سيرين: روت عن أم سليمان، وروى عنها أبو بشير. التهذيب: الجزء 1، باب تلقين المحتضرين، الحديث 880، والاستبصار: الجزء 1، باب تقديم الوضوء على غسل الميت، الحديث 728.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37633"
  },
  {
   "entry": 15663,
   "after": "khoei:37500",
   "heading": "حكيمة بنت موسى",
   "text": "حكيمة بنت موسى عليه السلام: عدها البرقي ممن روى عن أبي الحسن (الرضا) عليه السلام. روت عن الرضا عليه السلام، وروى عنها محمد بن جحرش. الكافي: الجزء 1، باب أن الجن يأتيهم فيسألونهم عن معالم دينهم 98، الحديث 5.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37634"
  },
  {
   "entry": 15664,
   "after": "khoei:37500",
   "heading": "حمادة بنت الحسن",
   "text": "حمادة بنت الحسن، أخت أبي عبيدة الحذاء: روى الكليني بسنده، عن عبد الله الكاهلي، عن حمادة بنت الحسن أخت أبي عبيدة الحذاء، عن أبي عبد الله عليه السلام. الكافي: الجزء 5، كتاب النكاح 3، باب نوادر في المهر 48، الحديث 9. ورواها الشيخ في التهذيب: الجزء 7، باب المهور والأجور، الحديث 1479، والاستبصار: الجزء 3، باب من عقد على امرأة وشرط لها أن لا يتزوج عليها، الحديث 834، إلا أن فيه: الكاهلي عن أبي عبد الله عليه السلام، وما في الكافي والتهذيب هو الصحيح الموافق للوافي والوسائل أيضا. أقول: هي متحدة مع حمادة بنت رجاء الآتية، كما يظهر ذلك مما ذكره النجاشي في ترجمة (زياد بن عيسى أبو عبيدة الحذاء).",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37635",
+  "same_as": [
+   "tusi:5039"
+  ],
+  "quote": "هي متحدة مع حمادة بنت رجاء الآتية"
  },
  {
   "entry": 15665,
   "after": "khoei:37500",
   "heading": "حمادة بنت رجاء",
   "text": "حمادة بنت رجاء: أخت أبي عبيدة الحذاء واسمه رجاء بن زياد، من أصحاب الصادق عليه السلام، رجال الشيخ (9).",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37636",
+  "same_as": [
+   "tusi:5039"
+  ],
+  "quote": "حمادة بنت رجاء: أخت أبي عبيدة الحذاء واسمه رجاء بن زياد، من أصحاب الصادق عليه السلام، رجال الشيخ (9)."
  },
  {
   "entry": 15666,
   "after": "khoei:37500",
   "heading": "خدامة",
   "text": "خدامة: بنت وهب، تقدمت في حزامة بنت وهب.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37637",
+  "same_as": [
+   "tusi:585"
+  ],
+  "quote": "خدامة: بنت وهب، تقدمت في حزامة بنت وهب."
  },
  {
   "entry": 15667,
   "after": "khoei:37500",
   "heading": "خديجة بنت خويلد",
   "text": "خديجة بنت خويلد: زوج النبي صلى الله عليه وآله، وهي أول امرأة تزوجها رسول الله صلى الله عليه وآله، وأول امرأة أسلمت، وهي إحدى الأربع اللائي خير نساء الجنة، وأفضلهن، على ما رواه الصدوق بسنده، عن ابن عباس، عن رسول الله صلى الله عليه وآله. الخصال: باب الأربعة، أفضل نساء أهل الجنة أربع، الحديث (22). وهي أفضل نساء النبي، على ما رواه الصدوق. الخصال: باب التسعة، قبض النبي صلى الله عليه وآله عن تسعة نسوة، الحديث (13). ووضوح جلالتها وعظم شأنها وبذل أموالها في سبيل الاسلام وخدمتها للنبي الأكرم صلى الله عليه وآله، أغنانا عن الإطالة في المقال.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37638"
  },
  {
   "entry": 15668,
   "after": "khoei:37500",
   "heading": "خديجة بنت عمر بن علي بن الحسين بن علي بن أبي طالب",
   "text": "خديجة بنت عمر بن علي بن الحسين بن علي بن أبي طالب (عليه السلام): روت عن عمها محمد بن علي، وروى عنها عبد الله بن إبراهيم بن محمد الجعفري. الكافي: الجزء 1، باب ما يفصل به بين دعوى المحق والمبطل في أمر الإمامة 81، الحديث 17.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37639"
  },
  {
   "entry": 15669,
   "after": "khoei:37500",
   "heading": "خديجة بنت محمد بن علي بن الحسين",
   "text": "خديجة بنت محمد بن علي بن الحسين عليهم السلام: من أصحاب الباقر عليه السلام، رجال الشيخ (1).",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37640",
+  "same_as": [
+   "tusi:1817"
+  ],
+  "quote": "خديجة بنت محمد بن علي بن الحسين عليهم السلام: من أصحاب الباقر عليه السلام، رجال الشيخ (1)."
  },
  {
   "entry": 15662,
   "after": "khoei:37512",
   "heading": "سالمة مولاة أبي عبد الله",
   "text": "سالمة مولاة أبي عبد الله عليه السلام: من أصحاب الصادق عليه السلام، رجال الشيخ (2). روت عن أبي عبد الله عليه السلام، وروى عنها إبراهيم بن عبد الحميد، وهشام بن أحمر. الكافي: الجزء 7، باب صدقات النبي صلى الله عليه وآله 35، الحديث 10. ورواها الصدوق بسنده، عن محمد بن أبي عمير، عن إبراهيم بن عبد الحميد مثله. الفقيه: الجزء 4، باب نوادر الوصايا، الحديث 603، إلا أن فيها: سلمى مولاة ولد أبي عبد الله، ومثل ذلك في التهذيب: الجزء 9، باب الزيادات من كتاب الوصايا، الحديث 954، وفيه: سالمة مولاة والد أبي عبد الله عليه السلام، وتقدم الاختلاف في هشام بن أحمر مع زيادة. وعد البرقي سلمى مولاة أبي عبد الله ممن روى عنه عليه السلام. ثم إن ابن داود نسب إلى رجال الشيخ، عد سائمة مولاة أبي عبد الله عليه السلام من رواة الصادق عليه السلام (18) من فصل النساء، من القسم الأول، والظاهر أن ذلك من سهو القلم، أو من غلط النساخ، والله العالم.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37641",
+  "same_as": [
+   "tusi:5032"
+  ],
+  "quote": "سالمة مولاة أبي عبد الله عليه السلام: من أصحاب الصادق عليه السلام، رجال الشيخ (2). روت عن أبي عبد الله عليه السلام، وروى عنها إبراهيم بن عبد الحميد، وهشام بن أحمر. الكافي: الجزء 7، باب صدقات النبي صلى"
  },
  {
   "entry": 15688,
   "after": "khoei:37537",
   "heading": "فاطمة بنت الحسين بن علي",
   "text": "فاطمة بنت الحسين بن علي عليهما السلام: روت عن رسول الله صلى الله عليه وآله، وروى عنها عبد الله بن الحسن ابنها. الكافي: الجزء 2، كتاب الايمان والكفر 1، باب المؤمن وعلاماته وصفاته 99، الحديث 29.",
-  "why": "printed with a slip in its number and read as part of the entry before it"
+  "why": "printed with a slip in its number and read as part of the entry before it",
+  "source_key": "khoei:37642"
  },
  {
   "entry": 437,
   "instead_of": "khoei:22371",
   "heading": "أحمد بن إسحاق القزويني",
   "text": "أحمد (محمد) بن إسحاق القزويني: روى عن أبي بكار، وروى عنه سلمة. كامل الزيارات: باب من أين يؤخذ طين قبر الحسين عليه السلام 93، الحديث 11.",
-  "why": "set aside because its heading reads like an Imam's name; the entry is another man's"
+  "why": "set aside because its heading reads like an Imam's name; the entry is another man's",
+  "source_key": "khoei:37643"
  },
  {
   "entry": 2242,
   "instead_of": "khoei:24174",
   "heading": "جعفر بن محمد أبو القاسم الشاشي",
   "text": "جعفر بن محمد: يكنى أبا القاسم الشاشي، من غلمان العياشي، رجال الشيخ في من لم يرو عنهم (عليهم السلام) (12).",
-  "why": "set aside because its heading reads like an Imam's name; the entry is another man's"
+  "why": "set aside because its heading reads like an Imam's name; the entry is another man's",
+  "source_key": "khoei:37644",
+  "same_as": [
+   "tusi:6166"
+  ],
+  "quote": "جعفر بن محمد: يكنى أبا القاسم الشاشي، من غلمان العياشي، رجال الشيخ في من لم يرو عنهم (عليهم السلام) (12)."
  },
  {
   "entry": 2243,
   "instead_of": "khoei:24175",
   "heading": "جعفر بن محمد أبو محمد",
   "text": "جعفر بن محمد: قال الشيخ (153): \" جعفر بن محمد، يكنى أبا محمد، له كتاب، أخبرنا به الحسين بن عبيد الله، عن أحمد بن يحيى، عن أبيه، عن محمد بن علي بن محبوب عن جعفر بن محمد \". وعده في رجاله في من لم يرو عنهم (عليهم السلام) (31) قائلا: روى عنه، محمد ابن علي بن محبوب. وفي طريقه إليه أحمد بن محمد بن يحيى.",
-  "why": "set aside because its heading reads like an Imam's name; the entry is another man's"
+  "why": "set aside because its heading reads like an Imam's name; the entry is another man's",
+  "source_key": "khoei:37645",
+  "same_as": [
+   "fihrist:194",
+   "tusi:6187"
+  ],
+  "quote": "جعفر بن محمد: قال الشيخ (153): \" جعفر بن محمد، يكنى أبا محمد، له كتاب، أخبرنا به الحسين بن عبيد الله، عن أحمد بن يحيى، عن أبيه، عن محمد بن علي بن محبوب عن جعفر بن محمد \". وعده في رجاله في من لم يرو عن"
  },
  {
   "entry": 2958,
   "instead_of": "khoei:24888",
   "heading": "الحسن بن علي العلوي",
   "text": "الحسن بن علي: = الحسن بن علي العلوي. ابن الحسن الدينوري العلوي: روى عن زكار بن يحيى الواسطي، وروى عنه علي بن الحسين بن بابويه، ذكره الشيخ، في ترجمة زكار بن يحيى (316). وروى عن زيد بن محمد بن جعفر، وروى عنه علي بن الحسين بن بابويه، ذكره الشيخ في رجاله في ترجمة زيد، في من لم يرو عنهم عليهم السلام 3. وروى عن زكار بن الحسن الدينوري العلوي، وروى عنه علي بن الحسين ابن بابويه، ذكره النجاشي في ترجمة زكار. أقول: يأتي بعنوان الحسن بن علي العلوي وبعنوان الحسن بن علي الدينوري أيضا.",
-  "why": "set aside because its heading reads like an Imam's name; the entry is another man's"
+  "why": "set aside because its heading reads like an Imam's name; the entry is another man's",
+  "source_key": "khoei:37646",
+  "same_as": [
+   "khoei:24957"
+  ],
+  "quote": "الحسن بن علي: = الحسن بن علي العلوي. ابن الحسن الدينوري العلوي: روى عن زكار بن يحيى الواسطي، وروى عنه علي بن الحسين بن بابويه، ذكره الشيخ، في ترجمة زكار بن يحيى (316). وروى عن زيد بن محمد بن جعفر، ورو"
  },
  {
   "entry": 3509,
   "instead_of": "khoei:25439",
-  "heading": "الحسين بن علي بن سفيان",
+  "heading": "الحسين بن علي روى عن حميد بن زياد",
   "text": "الحسين بن علي: روى عن حميد بن زياد، وروى عنها ابن نوح. رجال الشيخ في من لم يرو عنهم عليهم السلام (49).",
-  "why": "set aside because its heading reads like an Imam's name; the entry is another man's"
+  "why": "set aside because its heading reads like an Imam's name; the entry is another man's",
+  "source_key": "khoei:37647",
+  "same_as": [
+   "tusi:6236"
+  ],
+  "quote": "الحسين بن علي: روى عن حميد بن زياد، وروى عنها ابن نوح. رجال الشيخ في من لم يرو عنهم عليهم السلام (49)."
  },
  {
   "entry": 8455,
   "instead_of": "khoei:30374",
   "heading": "علي بن محمد العدوي الشمشاطي",
   "text": "علي بن محمد: قال النجاشي: \" علي بن محمد بن العدوي الشمشاطي، أبو الحسن، من عدي بن تغلب عدي بن عمرو بن عثمان بن تغلب، كان شيخا بالجزيرة وفاضل أهل زمانه، وأديبهم. له كتب كثيرة، منها: كتاب الأنوار والثمار، قال لي سلامة بن ذكا: إن هذا الكتاب ألفان وخمسمائة ورقة، يشتمل على ذكر ما قيل في الأنوار والثمار من الشعر، كتاب النزهة والابتهاج، قال سلامة بن ذكا: إنه نحو ألفين وخمسمائة ورقة، يذكر فيه آداب وأخبار، كتاب الأديرة والأعمار في البلدان والأقطار، قال سلامة: وهو أكبر كتاب عمل فيه بضعة وثلاثون ديرا وعمرا، كتاب فضل أبي نواس والرد على الطاعن في شعره، كتاب شرح الحماسة الأولى، التي عملها أبو تمام لعبد الله بن طاهر، قال سلامة: وهي سبعة آلاف وأربعمائة وسبعون بيتا، وشرح أخبارها واستدرك ما فرط به أبو رياش، نحو ألف ورقة، كتاب ما تشابهت مغانيه وتخالف معانيه في اللغة، كتاب المثلث في اللغة على حروف المعجم، كتاب المجزي في النحو، كتاب المقصور والممدود، كتاب المذكر والمؤنث، كتاب الواضح، كتاب الموثق، كتاب غريب القرآن، كتاب مختصر فقه أهل البيت عليهم السلام، كتاب رسالة البرهان في النص الجلي على أمير المؤمنين عليه السلام، وعمل كتاب العين للخليل بن أحمد، فذكر المستعمل، وألغى المهمل، والشواهد والتكرار، وزاد على ما في الكتب، كتاب مختصر تاريخ الطبري، وحذف الأسانيد والتكرار، وزاد عليه من سنة ثلاث وثلاثمائة إلى وقته، قال سلامة: فجاء نحو ثلاثة آلاف ورقة، وتمم كتاب الموصل، لأبي زكريا، زيد بن محمد، وكان فيه إلى سنة إحدى وعشرين وثلاثمائة، فعمل فيه من أول سنة اثنتين وعشرين وثلاثمائة إلى وقته، فدخلت فيه زيادة كثيرة، كتاب نسب ولد معد بن عدنان، ولمع من أخبارهم وأيامهم، كتاب الشهاب، رسالة في الشعر، رسالة في إبطال أحكام النجوم، الرسالة الجامعة، وهي الفاضحة الرسالة الكاشفة عن خطأ العصبة المخالفة، رسالة المعاتبة، ورسالة الانتصاف من ذوي البغي والاقتراف، ورسالة في كشف تمويه حليف الكذب وما اقترف من سن في الأشعار، والنسب، رسالة نقد شعر أبي نضلة، وشعر النامي والحكم بينهما، رسالة تتعلق بأبي نضلة، ورسالة البيان عما موه به الخالديان، رسالة الايضاح عما أتيا به من الإفك الصراح، رسالة التنبيه عما أخطأ الأعمى فيه، رسالة جواب مسألة سئل عنها، رسالة في الذي قابل الجميل بالقبيح، رسالة في الرد على من خطأ أبا سعيد السيرافي، وفيها فوائد في النحو، رسائل إلى سيف الدولة، عدة عمل شعر ديك الجن وصنعه. أخبرنا سلامة بن دكا (ذكاء) أبو الخير الموصلي رحمه الله بجميع كتبه، ورأيت في فهرست كتبه بخط أبي نصر بن ريان، رحمه الله، كتبا زائدة على هذه الكتب، غير أن هذه رواية سلامة، وكان يذكره بالفضل والعلم والدين، والتحقق بهذا الامر، رحمه الله \". ونسب ابن داود في (1061)، من القسم الأول، إلى الشيخ في رجاله عده فيمن لم يرو عنهم عليهم السلام، ولكن النسخ بأجمعها خالية عن ذكره.",
-  "why": "set aside because its heading reads like an Imam's name; the entry is another man's"
+  "why": "set aside because its heading reads like an Imam's name; the entry is another man's",
+  "source_key": "khoei:37648",
+  "same_as": [
+   "najashi:722"
+  ],
+  "quote": "علي بن محمد: قال النجاشي: \" علي بن محمد بن العدوي الشمشاطي، أبو الحسن، من عدي بن تغلب عدي بن عمرو بن عثمان بن تغلب، كان شيخا بالجزيرة وفاضل أهل زمانه، وأديبهم. له كتب كثيرة، منها: كتاب الأنوار والثمار"
  },
  {
   "entry": 8458,
   "instead_of": "khoei:30377",
   "heading": "علي بن محمد بن علي بن الحسين",
   "text": "علي بن محمد: ابن علي بن الحسين: من أصحاب الصادق عليه السلام، رجال الشيخ (288)، كذا في النسخ المعروفة وعليه فهو أخو الصادق عليه السلام، كما ذكره المفيد في الإرشاد، باب ذكر ولد أبي جعفر عليه السلام. وعن بعض النسخ: علي بن محمد بن علي بن الحسين بن علي بن جعفر ابن محمد بن علي بن الحسين بن علي بن أبي طالب المدني، وهو غلط جزما، كما يظهر بأدنى تأمل.",
-  "why": "set aside because its heading reads like an Imam's name; the entry is another man's"
+  "why": "set aside because its heading reads like an Imam's name; the entry is another man's",
+  "source_key": "khoei:37649",
+  "same_as": [
+   "tusi:3500"
+  ],
+  "quote": "علي بن محمد: ابن علي بن الحسين: من أصحاب الصادق عليه السلام، رجال الشيخ (288)، كذا في النسخ المعروفة وعليه فهو أخو الصادق عليه السلام، كما ذكره المفيد في الإرشاد، باب ذكر ولد أبي جعفر عليه السلام. وعن"
  },
  {
   "entry": 8459,
   "instead_of": "khoei:30378",
   "heading": "علي بن محمد بن علي الخزاز",
   "text": "علي بن محمد: قال النجاشي: \" علي بن محمد بن علي الخزاز: ثقة من أصحابنا، أبو القاسم، وكان فقيها وجها، له كتاب الايضاح، في أصول الدين على مذهب أهل البيت عليهم السلام \". وقال ابن شهرآشوب في المعالم (478): \" علي بن محمد بن علي الخزاز الرازي، ويقال له القمي، له كتب في الكلام، وفي الفقه، من كتبه: كتاب الأكام الشرعية على مذهب الإمامية، الايضاح في الاعتقاد، الكفاية في النصوص \". وتقدم عن الشيخ بعنوان علي (بن) الخزاز، وتقدم عنه أيضا علي بن أحمد ابن علي الخزاز.",
-  "why": "set aside because its heading reads like an Imam's name; the entry is another man's"
+  "why": "set aside because its heading reads like an Imam's name; the entry is another man's",
+  "source_key": "khoei:37650",
+  "same_as": [
+   "najashi:734"
+  ],
+  "quote": "علي بن محمد: قال النجاشي: \" علي بن محمد بن علي الخزاز: ثقة من أصحابنا، أبو القاسم، وكان فقيها وجها، له كتاب الايضاح، في أصول الدين على مذهب أهل البيت عليهم السلام \". وقال ابن شهرآشوب في المعالم (478):"
  },
  {
   "entry": 8463,
   "instead_of": "khoei:30382",
   "heading": "علي بن محمد بن علي بن القاسم العلوي الشعراني",
   "text": "علي بن محمد: قال الشيخ منتجب الدين في فهرسته: \" السيد عين السادة أبو الحسن علي ابن محمد بن علي بن القاسم العلوي الشعراني: عالم، صالح، شاهد الامام صاحب الأمر عليه السلام ويروي عنه أحاديث، عليه وعلى آبائه السلام \".",
-  "why": "set aside because its heading reads like an Imam's name; the entry is another man's"
+  "why": "set aside because its heading reads like an Imam's name; the entry is another man's",
+  "source_key": "khoei:37651",
+  "same_as": [
+   "ardabili:6051"
+  ],
+  "quote": "علي بن محمد: قال الشيخ منتجب الدين في فهرسته: \" السيد عين السادة أبو الحسن علي ابن محمد بن علي بن القاسم العلوي الشعراني: عالم، صالح، شاهد الامام صاحب الأمر عليه السلام ويروي عنه أحاديث، عليه وعلى آبا"
  },
  {
   "entry": 10514,
   "instead_of": "khoei:32423",
   "heading": "محمد بن الحسن بن العلاء بن حارثة العجلي",
   "text": "محمد بن الحسن (الحسين): ابن العلاء بن حارثة العجلي، من أصحاب الصادق عليه السلام، رجال الشيخ (64).",
-  "why": "set aside because its heading reads like an Imam's name; the entry is another man's"
+  "why": "set aside because its heading reads like an Imam's name; the entry is another man's",
+  "source_key": "khoei:37652",
+  "same_as": [
+   "ardabili:1171"
+  ],
+  "quote": "محمد بن الحسن (الحسين): ابن العلاء بن حارثة العجلي، من أصحاب الصادق عليه السلام، رجال الشيخ (64)."
  },
  {
   "entry": 10541,
   "instead_of": "khoei:32450",
   "heading": "محمد بن الحسن بن هارون الكندي الطحان",
   "text": "محمد بن الحسن (الحسين) بن هارون: الكندي الطحان الكوفي، يكنى أبا جعفر، روى عنه التلعكبري. رجال الشيخ: فيمن لم يرو عنهم عليهم السلام (74)، وزاد السيد التفريشي بعد جملة: (روى عنه التلعكبري) كلمة (إجازة).",
-  "why": "set aside because its heading reads like an Imam's name; the entry is another man's"
+  "why": "set aside because its heading reads like an Imam's name; the entry is another man's",
+  "source_key": "khoei:37653",
+  "same_as": [
+   "tusi:6446"
+  ],
+  "quote": "محمد بن الحسن (الحسين) بن هارون: الكندي الطحان الكوفي، يكنى أبا جعفر، روى عنه التلعكبري. رجال الشيخ: فيمن لم يرو عنهم عليهم السلام (74)، وزاد السيد التفريشي بعد جملة: (روى عنه التلعكبري) كلمة (إجازة)."
  },
  {
   "entry": 11647,
   "instead_of": "khoei:33541",
   "heading": "محمد القلا",
   "text": "محمد (بن) القلا: من أصحاب الصادق عليه السلام، رجال الشيخ (409).",
-  "why": "set aside because its heading reads like an Imam's name; the entry is another man's"
+  "why": "set aside because its heading reads like an Imam's name; the entry is another man's",
+  "source_key": "khoei:37654",
+  "same_as": [
+   "tusi:4507"
+  ],
+  "quote": "محمد (بن) القلا: من أصحاب الصادق عليه السلام، رجال الشيخ (409)."
  }
 ]
