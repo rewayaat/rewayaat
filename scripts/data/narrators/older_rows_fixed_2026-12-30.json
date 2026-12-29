@@ -215,5 +215,64 @@
   "name": "بن الفضل",
   "do": "drop",
   "why": "a name broken off in reading, «إبراهيم بن الفضل»"
+ },
+ {
+  "page": "n000170",
+  "side": "from",
+  "name": "حمدان القلانسي",
+  "do": "add",
+  "link": "n000939",
+  "why": "khoei:25540 «وجعفر بن محمد، وحمدان القلانسي، وعبد الله بن عامر»"
+ },
+ {
+  "page": "n000931",
+  "side": "to",
+  "name": "محمد بن خالد البرقي",
+  "do": "add",
+  "link": "n000924",
+  "why": "khoei:32956 «بل روى عنه محمد بن خالد البرقي»"
+ },
+ {
+  "page": "n002348",
+  "side": "to",
+  "name": "علي بن مهزيار",
+  "do": "add",
+  "link": "n000690",
+  "why": "khoei:36463 «وروى عنه أبو عبد الله البرقي، والحسين بن سعيد، وعلي بن مهزيار»"
+ },
+ {
+  "page": "n000034",
+  "side": "from",
+  "name": "علي بن الحسن التيمي",
+  "do": "add",
+  "why": "khoei:22267, in his list of teachers"
+ },
+ {
+  "page": "n000250",
+  "side": "from",
+  "name": "محمد بن سالم",
+  "do": "add",
+  "why": "khoei:22361 and khoei:36460, in his lists of teachers"
+ },
+ {
+  "page": "n000205",
+  "side": "from",
+  "name": "الهيثم بن عبد الله النهدي",
+  "do": "add",
+  "why": "khoei:22795 «والهيثم بن عبد الله النهدي، والهيثم النهدي»"
+ },
+ {
+  "page": "n000492",
+  "side": "from",
+  "name": "حماد بن عثمان",
+  "do": "add",
+  "why": "khoei:26987, in his list of teachers; the dates do not allow the link"
+ },
+ {
+  "page": "n000317",
+  "side": "to",
+  "name": "محمد بن إسماعيل",
+  "do": "add",
+  "why": "khoei:36093, in his list of pupils"
  }
 ]
