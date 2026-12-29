@@ -1268,7 +1268,7 @@ def finish(documents):
                     row.update(name=english, name_ar=kin)
         entries = doc.get("entries") or []
         counts["one man listed twice, made one row"] = counts.get("one man listed twice, made one row", 0) \
-            + same_man_once(doc, any(e.get("source_key") in joined for e in entries))
+            + same_man_once(doc, any(e.get("source_key") in joined or e.get("source_key") in missed for e in entries))
         if any(e.get("book") == "khoei" for e in entries):
             counts["Imams taken out of the teachers"] += imams_apart(doc)
         if {e.get("book") for e in entries} != {"khoei"} or any(

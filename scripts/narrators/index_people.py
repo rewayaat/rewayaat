@@ -893,6 +893,7 @@ def sources_by_name(statements, stated_keys, key_of, text_for, own_words=None):
         if key not in stated_keys:
             # an index of chains, not a book's statement: it names no passage to test
             held.setdefault("indexed", []).append(book)
+            held["read"] = held.get("read") or bool(item.get("read"))
             continue
         # A book states this of him; the question is whether its entry names the man. The
         # audit scored the relation fields lowest of the six, and at the level of one name
@@ -927,7 +928,8 @@ def sources_by_name(statements, stated_keys, key_of, text_for, own_words=None):
                                   if BOOK_TITLE_AR.get(b)],
                      "stated": bool(held["names"]),
                      # a book states it, and the entry it states it in does not name the man
-                     "unsaid": not held["names"] and bool(held["absent"])})
+                     # unless his index of chains, read here, has the name after all
+                     "unsaid": not held["names"] and bool(held["absent"]) and not held.get("read")})
     return sorted(rows, key=lambda x: (not x["stated"], x["unsaid"],
                                        -len(x["books"]), x["name"]))[:600]
 
