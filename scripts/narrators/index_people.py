@@ -3872,9 +3872,7 @@ def main():
         print(f"  {len(settled):,} rows a judge settled, where no name reaches one man")
     counts["teacher and student rows joined to another naming the same man"] = \
         relations_join.join(documents, settled, registry_moves())
-    print(f"  {khoei_relations.unlink_out_of_time(documents):,} links on al-Khoei-only pages out of "
-          f"time, left as names; {KHOEI_TESTED['not in his entry, taken off']:,} rows his entry "
-          "does not hold taken off")
+    print(f"  {KHOEI_TESTED['not in his entry, taken off']:,} rows al-Khoei's entry does not hold taken off")
     named, pointer_pages = points_elsewhere(documents)
     counts[f"of {pointer_pages} pages that are only a pointer, the ones now naming "
            "the man the book points at"] = named
@@ -4049,6 +4047,8 @@ def main():
             doc.get("names_ar") or [], doc.get("display_ar"), reviewed.get(doc.get("person_id")),
             lambda arabic: distinct_names.english(arabic, TRANSLITERATION))
     # «أبي جعفر» alone: the Imam a scholar names, quoted, or the book's own words (shared_imam_names).
+    for label, n in khoei_relations.finish(documents).items():
+        print(f"  al-Khoei-only pages: {n:,} {label}")
     for label, n in shared_imam_names.apply(documents, IMAM_NAMES, IMAM_NAMES_AR).items():
         counts[label] = n
     # The digitisation's slips cleared from the headings, last, so nothing above keys on the

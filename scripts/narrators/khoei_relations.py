@@ -271,3 +271,65 @@ def unlink_out_of_time(documents, gap=1):
                         row.pop(key, None)
                     count += 1
     return count
+
+
+def _row_name(row):
+    return _fold(_tidy(_flat(row.get("name_ar") or row.get("name"))))
+
+
+def _same_row(one, other):
+    """One man in two rows: the same page, or the same name with no two pages to tell apart."""
+    a, b = one.get("person_id"), other.get("person_id")
+    return a == b if a and b else _row_name(one) == _row_name(other)
+
+
+def one_row_each(doc):
+    """A man al-Khoei states as teacher or pupil is not listed again from the chains.
+
+    The first reading spelled him in Latin or with «أبي», and the two never met. The stated row
+    stays, with the other's books, link and narrations.
+    """
+    merged = 0
+    for side in ("from", "to"):
+        kept = []
+        for row in doc.get("chain_" + side) or []:
+            # a bare word («أحمد») is one man's name only where both rows lead to one page
+            twin = next((r for r in doc.get("narrated_" + side) or [] if _same_row(r, row)), None)
+            if not twin:
+                kept.append(row)
+                continue
+            for books in ("books", "books_ar"):
+                twin[books] = list(dict.fromkeys((twin.get(books) or []) + (row.get(books) or [])))
+            for field in ("narrations", "narration_ids", "person_id", "slug", "display_ar", "display_en"):
+                if row.get(field) and not twin.get(field):
+                    twin[field] = row[field]
+            merged += 1
+        doc["chain_" + side] = kept
+    return merged
+
+
+def finish(documents):
+    """The last pass over the pages known from al-Khoei alone, once every row is in place."""
+    counts = {"rows his sentence puts on the other side, taken off": 0,
+              "teachers and pupils listed twice, made one row": 0,
+              "links out of time, left as names": unlink_out_of_time(documents)}
+    for doc in documents:
+        entries = doc.get("entries") or []
+        if {e.get("book") for e in entries} != {"khoei"} or any(
+                "مشترك" in (e.get("text_ar") or "") for e in entries):
+            continue
+        said = {"from": set(), "to": set()}
+        for entry in entries:
+            teachers, students, _ = read(entry.get("text_ar"))
+            said["from"] |= {_fold(n) for n in teachers}
+            said["to"] |= {_fold(n) for n in students}
+        for side, other in (("from", "to"), ("to", "from")):
+            rows = doc.get("chain_" + side) or []
+            # rows out of the served chains carry no book: those are the narrations themselves
+            kept = [r for r in rows if not r.get("books") or _row_name(r) in said[side]
+                    or _row_name(r) not in said[other]]
+            counts["rows his sentence puts on the other side, taken off"] += len(rows) - len(kept)
+            doc["chain_" + side] = kept
+        counts["teachers and pupils listed twice, made one row"] += one_row_each(doc)
+        doc["chain_only_count"] = len(doc.get("chain_from") or []) + len(doc.get("chain_to") or [])
+    return counts

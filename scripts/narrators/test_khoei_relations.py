@@ -74,6 +74,20 @@ class Relations(unittest.TestCase):
         self.assertEqual(k.unlink_out_of_time(docs), 1)
         self.assertNotIn("person_id", docs[0]["narrated_from"][0])
 
+    def test_a_man_listed_twice_is_one_row(self):
+        doc = {"person_id": "a", "entries": [{"book": "khoei", "text_ar": "زيد: روى عن عمارة بن زيد، وروى عنه بكر بن علي."}],
+               "narrated_from": [{"name": "عمارة بن زيد", "name_ar": "عمارة بن زيد", "books": ["M"], "books_ar": ["م"]}],
+               "chain_from": [{"name": "Imara ibn Zayd", "name_ar": "عمارة ابن زيد", "books": ["T"], "books_ar": ["ت"],
+                               "person_id": "p", "narrations": 2},
+                              {"name": "بكر بن علي", "name_ar": "بكر بن علي", "books": ["T"], "books_ar": ["ت"]},
+                              {"name": "خالد", "name_ar": "خالد", "books": [], "books_ar": [], "person_id": "q"}]}
+        k.finish([doc])
+        self.assertEqual([r["name"] for r in doc["chain_from"]], ["خالد"])
+        self.assertEqual((doc["narrated_from"][0]["books"], doc["narrated_from"][0]["person_id"]), (["M", "T"], "p"))
+
+    def test_two_pages_are_two_men(self):
+        self.assertFalse(k._same_row({"name": "محمد بن علي", "person_id": "a"}, {"name": "محمد بن علي", "person_id": "b"}))
+
 
 if __name__ == "__main__":
     unittest.main()
