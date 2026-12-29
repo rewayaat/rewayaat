@@ -950,6 +950,7 @@ BLESSING = re.compile(r"عليه السلام|عليهما السلام|عليه
 PAREN = re.compile(r"\(([^)]*)\)")
 IMAM_STATS = Counter()
 KHOEI_JOINED = khoei_relations.joined_entries()
+KHOEI_NAMES_MISSED = khoei_relations.names_missed_data()
 KHOEI_TESTED = Counter()
 HANDED_ON = Counter()  # was also named RELAYED, which shadowed the table of quoted rijālīs
 REREAD = Counter()
@@ -3184,6 +3185,11 @@ def document(person, source, headless):
     if entry_keys:
         for key in entry_keys if whole else [k for k in entry_keys if k in KHOEI_JOINED]:
             teachers, students = khoei_relations.statements(key, source[key], text_of(source[key]))
+            read_from += teachers
+            read_to += students
+        # on an older book's page only the names its lists lacked, each read against his text
+        for key in () if whole else entry_keys:
+            teachers, students = khoei_relations.names_missed(key, KHOEI_NAMES_MISSED)
             read_from += teachers
             read_to += students
     all_from = sources_by_name(values(person, "narrated_from") + read_from, stated_keys, key_of,

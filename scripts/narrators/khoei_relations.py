@@ -556,6 +556,21 @@ def joined_entries():
     return set(json.loads((DATA / "khoei_entries_joined_2026-12-29.json").read_text(encoding="utf-8")))
 
 
+def names_missed_data():
+    return _data("khoei_names_older_pages_2026-12-30.json")
+
+
+def names_missed(key, missed):
+    """(teachers, pupils) he lists in this entry that the older page did not have, as statements() gives them.
+
+    ``missed``: {his entry: {"from"/"to": [[name, he states it of the man]]}}. What stands only in
+    his index of the chains a name is found in is kept apart, as everywhere on the pages.
+    """
+    return tuple([{"value": name, "source_book": "khoei", "source_pages": [],
+                   "key": key if stated else None, "read": True}
+                  for name, stated in missed.get(key, {}).get(side, ())] for side in ("from", "to"))
+
+
 def _only_khoei(doc):
     return not doc.get("moved_to") and {e.get("book") for e in doc.get("entries") or []} == {"khoei"}
 
@@ -769,6 +784,34 @@ def last_fixes(documents, items, only=None):
                 _link(row, him)
             counts[item["do"]] += 1
     return counts
+
+
+def two_men_apart(documents, items):
+    """One row under two men's names («حماد بن عثمان» with «العرزمي» among its spellings): two rows.
+
+    ``items``: the name that is another man's, the name the row keeps, and his page where a book says who he is.
+    """
+    pages = {d["person_id"]: d for d in documents if not d.get("moved_to")}
+    done = 0
+    for item in items:
+        doc, odd = pages.get(item["page"]), _fold(item["name"])
+        fields = ("narrated_" + item["side"], "chain_" + item["side"])
+        rows = [(f, r) for f in fields for r in (doc or {}).get(f) or []]
+        for field, row in rows:
+            spelt = [row.get("name_ar"), *(row.get("spellings_ar") or [])]
+            if odd not in map(_fold, filter(None, spelt)) or _fold(item["stays"]) not in map(_fold, filter(None, spelt)):
+                continue
+            row["spellings_ar"] = [s for s in row.get("spellings_ar") or [] if _fold(s) != odd]
+            if _fold(row.get("name_ar") or "") == odd:
+                row.update(name=item["stays"], name_ar=item["stays"])
+            if not any(r is not row and _fold(r.get("name_ar") or "") == odd for _, r in rows):
+                other = {"name": item["name"], "name_ar": item["name"], "kind": "person", "books": row.get("books"),
+                         "books_ar": row.get("books_ar"), "stated": row.get("stated", False), "unsaid": False}
+                if item.get("link") in pages:
+                    _link(other, pages[item["link"]])
+                doc[field].append(other)
+            done += 1
+    return done
 
 
 def bare_names_apart(documents):
@@ -1171,7 +1214,10 @@ def _data(name):
 def finish(documents):
     """The last pass over the pages known from al-Khoei alone, once every row is in place."""
     read_over = rows_corrected(documents, _data("khoei_rows_corrected_2026-12-29.json"))
-    back = named_back(documents, _data("khoei_rows_older_pages_2026-12-29.json"))
+    missed = names_missed_data()
+    back = named_back(documents, _data("khoei_rows_older_pages_2026-12-29.json") + [
+        [d["person_id"], side, name] for d in documents for e in d.get("entries") or []
+        for side, names in missed.get(e.get("source_key"), {}).items() for name, _ in names])
     pages = {d["person_id"] for d in documents}
     heard = [i for i in _data("khoei_imams_read_2026-12-29.json") if i["page"] in pages]
     links = links_corrected(documents, _data("relation_link_corrections.json"))
@@ -1194,6 +1240,7 @@ def finish(documents):
         counts[f"rows read against the Tanqīḥ's own text: {did}"] = count
     for did, count in last_fixes(documents, _data("older_tanqih_rows_2026-12-30.json"), "تنقيح المقال").items():
         counts[f"older pages' rows read against the Tanqīḥ's own text: {did}"] = count
+    counts["rows under two men's names, made two"] = two_men_apart(documents, _data("rows_of_two_men_2026-12-30.json"))
     counts["bare names no longer taken for one fuller name of several"] = bare_names_apart(documents)
     counts["names put in their own case, and spellings another row holds taken off"] = names_tidied(documents)
     joined = joined_entries()

@@ -334,5 +334,24 @@
   "pages": [
    "n009208"
   ]
+ },
+ {
+  "name": "ابن أبي عمير",
+  "from": "n015877",
+  "to": "n000912",
+  "pages": [
+   "n000203",
+   "n014608"
+  ],
+  "why": "the companion of the Imams al-Kāẓim and al-Riḍā, Muḥammad b. Abī ʿUmayr"
+ },
+ {
+  "name": "ابن فضال",
+  "from": "n001122",
+  "to": null,
+  "pages": [
+   "n000097"
+  ],
+  "why": "that page is Muʿāwiya b. Wahb's, no Ibn Faḍḍāl"
  }
 ]

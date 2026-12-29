@@ -199,6 +199,23 @@ class EveryPageTest(unittest.TestCase):
         k.last_fixes([doc], [{"page": "n1", "side": "to", "name": "محمد بن العيص", "do": "move"}])
         self.assertEqual(([], ["محمد بن العيص"]), (doc["chain_to"], [r["name_ar"] for r in doc["chain_from"]]))
 
+    def test_a_row_under_two_mens_names_is_two_rows(self):
+        his = {"person_id": "n2", "slug": "s2", "display_ar": "رفاعة بن موسى"}
+        page = {"person_id": "n1", "narrated_from": [], "chain_from": [
+            {"name_ar": "رفاعة", "spellings_ar": ["رفاعة", "الرفاعي"], "person_id": "n3", "books_ar": ["ب"]}]}
+        item = {"page": "n1", "side": "from", "name": "رفاعة", "stays": "الرفاعي", "link": "n2"}
+        self.assertEqual(1, k.two_men_apart([page, his], [item]))
+        self.assertEqual([("الرفاعي", "n3"), ("رفاعة", "n2")],
+                         [(r["name_ar"], r["person_id"]) for r in page["chain_from"]])
+        self.assertEqual(0, k.two_men_apart([page, his], [item]))
+
+    def test_names_an_older_page_lacked_come_as_he_gives_them(self):
+        missed = {"khoei:7": {"from": [["حريز", True], ["زرارة بن أعين", False]]}}
+        teachers, pupils = k.names_missed("khoei:7", missed)
+        self.assertEqual([("حريز", "khoei:7"), ("زرارة بن أعين", None)], [(t["value"], t["key"]) for t in teachers])
+        self.assertEqual([], pupils)
+        self.assertEqual(([], []), k.names_missed("khoei:8", missed))
+
     def test_a_row_another_book_also_gives_is_left_when_one_book_was_read(self):
         doc = {"person_id": "n1", "chain_to": [{"name_ar": "حماد", "books_ar": ["تنقيح المقال"]},
                                                {"name_ar": "أبان", "books_ar": ["رجال النجاشي", "تنقيح المقال"]}]}
