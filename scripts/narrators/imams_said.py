@@ -120,3 +120,47 @@ def said(entries, proposed):
     return {k: v for k, v in out.items()
             if v["how"] == "listed" or k not in _WHICH or not _SHARED.search(v["words"])
             or re.search(_WHICH[k], whole)}
+
+
+# al-Khoei files a man under an Imam in one of three plain forms, and no reading proposed it for
+# 199 of the men known from him alone: his entry opens with it («زيد مولى هبيرة: الفزاري: من
+# أصحاب الصادق عليه السلام»), he cites the list and number («… رجال الشيخ (17)»), or he says who
+# counted him («عده البرقي من أصحاب الكاظم»). Elsewhere in an entry «من أصحاب» is as often said of
+# somebody he compares him with, and is not read.
+_HEADS = r"^[^:]{2,90}:"
+_ANOTHER = re.compile(r'رو[ىي]|قال|(?<!\w)عن |ترجمة|"|والد|أخو|أخي|ابنه|أبوه|غير |أن |إن ')
+_OPENS = re.compile(_HEADS + r'(?P<mid>[^".]{0,110}?)(?<!\w)(?P<say>من أصحاب [^،.؛:]{3,60})')
+_CITED = re.compile(_HEADS + r'(?P<mid>[^".]{0,130}?)(?<!\w)(?P<say>من أصحاب [^،.؛:]{3,60})،? '
+                    r"(?:رجال الشيخ \(|ذكره البرقي)")
+_COUNTED = re.compile(r"(?<!\w)و?(?:عده|ذكره) (?:البرقي|الشيخ|الشيخ والبرقي|البرقي والشيخ)(?: \(\d+\))?"
+                      r"(?: أيضا)?(?: في رجاله)?(?: \(\d+\))?(?: أيضا| تارة)? ?"
+                      r"(?P<say>من أصحاب [^،.؛:]{3,60})")
+
+
+_AGAIN = re.compile(r"^[^.]{0,25}?(?<!\w)و ?\(?(?:أخرى|ثانيا|ثالثة|من|في)\)?[^.\"]{0,40}?"
+                    r"(?P<say>(?<!\w)أصحاب [^،.؛:]{3,60})")
+
+
+def filed_by_khoei(text):
+    """{ordinal: his words} for the Imams al-Khoei's own statement puts this man with."""
+    text = re.sub(r"\s+", " ", re.sub(r"[ً-ْـ]", "", text or "")).strip()
+    out = {}
+
+    def take(words, after=""):
+        # «(تارة) من أصحاب علي … و (أخرى) … في أصحاب الحسين»: his second listing of the same man
+        more = _AGAIN.search(re.split(r'["؛]|\. ', after)[0])
+        if more:
+            take(more.group("say"), after[more.end():])
+        for k in imam_generations(re.sub(r"(?<!\w)ابن(?= الحسين| علي| محمد| جعفر| موسى)", "بن", words)):
+            out.setdefault(k, words)
+
+    m = _OPENS.search(text)
+    if m and not _ANOTHER.search(m.group("mid")):
+        take(m.group("say"), text[m.end():m.end() + 160])
+    m = _CITED.search(text)
+    if m and "أقول" not in m.group("mid") and not re.search(r"ترجمة|عمن", m.group("mid")):
+        take(m.group("say"), text[m.end():m.end() + 160])
+    for m in _COUNTED.finditer(text[:400]):
+        if "ترجمة" not in text[max(0, m.start() - 60):m.start()]:
+            take(m.group("say"), text[m.end():m.end() + 160])
+    return out
