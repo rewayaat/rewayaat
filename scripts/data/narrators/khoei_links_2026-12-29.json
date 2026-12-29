@@ -3195,7 +3195,7 @@
 "hadith": "Al-Kafi-Volume-2-Kulayni:732",
 "step": 4,
 "name": "عُبَيْدِ الله الْوَصَّافِيِّ",
-"person": "n010025",
+"person": "n000638",
 "why": "his entry names the teacher after him"
 },
 {
@@ -8764,13 +8764,6 @@
 "why": "his entry names both neighbours"
 },
 {
-"hadith": "Thawab-al-Amal-wa-iqab-al-Amal-Saduq:84",
-"step": 2,
-"name": "إِبْرَاهِیمَ بْنِ عَبْدِ الرَّحْمَنِ بْنِ الْحَجَّاجِ",
-"person": "n003711",
-"why": "his entry names the pupil before him"
-},
-{
 "hadith": "Al-Kafi-Volume-1-Kulayni:140",
 "step": 2,
 "name": "ابْنِ عَائِشَةَ الْبَصْرِيِّ",
@@ -12115,5 +12108,61 @@
 "name": "عُبَيْدِ اَللَّهِ بْنِ اَلْحُسَيْنِ",
 "person": "n060689",
 "why": "his entry alone names both neighbours; name shared by 7"
+},
+{
+"hadith": "Man-La-Yahduruh-al-Faqih-Volume-3-Saduq:1272",
+"step": 1,
+"name": "اَلْمَشْرِقِيِّ",
+"person": "n046812",
+"why": "al-Khoei cites this chain, or this name, in the man’s own entry"
+},
+{
+"hadith": "Al-Kafi-Volume-5-Kulayni:1515",
+"step": 3,
+"name": "الْمَشْرِقِيِّ",
+"person": "n046812",
+"why": "al-Khoei cites this chain, or this name, in the man’s own entry"
+},
+{
+"hadith": "Tahdhib-al-Ahkam-Volume-4-Tusi:600",
+"step": 3,
+"name": "اَلْمَشْرِقِيِّ",
+"person": "n046812",
+"why": "al-Khoei cites this chain, or this name, in the man’s own entry"
+},
+{
+"hadith": "Al-Istibsar-Volume-2-Tusi:310",
+"step": 4,
+"name": "المشرقي",
+"person": "n046812",
+"why": "al-Khoei cites this chain, or this name, in the man’s own entry"
+},
+{
+"hadith": "Mujam-al-Ahadith-al-Mutabara-Muhsini:399",
+"step": 3,
+"name": "هشام المشرقي",
+"person": "n046812",
+"why": "al-Khoei cites this chain, or this name, in the man’s own entry"
+},
+{
+"hadith": "Mujam-al-Ahadith-al-Mutabara-Muhsini:552",
+"step": 3,
+"name": "هشام المشرقي",
+"person": "n046812",
+"why": "al-Khoei cites this chain, or this name, in the man’s own entry"
+},
+{
+"hadith": "Maani-al-Akhbar-Saduq:41",
+"step": 3,
+"name": "المشرقي",
+"person": "n046812",
+"why": "al-Khoei cites this chain, or this name, in the man’s own entry"
+},
+{
+"hadith": "Man-La-Yahduruh-al-Faqih-Volume-5-Saduq:123",
+"step": 3,
+"name": "هشام بن إبراهيم صاحب الرّضا",
+"person": "n029472",
+"why": "al-Khoei cites this chain, or this name, in the man’s own entry"
 }
 ]

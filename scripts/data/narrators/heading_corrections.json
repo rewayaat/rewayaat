@@ -1580,12 +1580,6 @@
   "en": "Abu al-Fadl al-Shahbani"
  },
  {
-  "person": "n016191",
-  "heading": "الكتنجي",
-  "why": "al-Khoei heads the entry with this reading and points the other to it; the English follows it",
-  "en": "al-Katanji"
- },
- {
   "person": "n036390",
   "heading": "أحمد بن الحسن بن أسباط",
   "why": "al-Khoei heads the entry with this reading and points the other to it; the English follows it",
@@ -1830,5 +1824,11 @@
   "heading": "جعفر بن محمد أبو القاسم الشاشي",
   "why": "His heading reads like an Imam’s name; his own entry’s words tell him apart",
   "en": "Ja'far ibn Muhammad Abu al-Qasim al-Shashi"
+ },
+ {
+  "person": "n009208",
+  "heading": "منيع بن الحجاج",
+  "why": "al-Khoei calls this the sound reading, and gives the man's other reports under it",
+  "en": "Mani' ibn al-Hajjaj"
  }
 ]

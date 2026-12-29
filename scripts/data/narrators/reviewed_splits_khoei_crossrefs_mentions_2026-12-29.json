@@ -1,0 +1,24 @@
+[
+ {
+  "record": "n077502",
+  "release": [
+   "khoei:20295"
+  ],
+  "attach": {
+   "khoei:20295": "khoei:36589"
+  },
+  "why": "the record is a first reading of this entry of al-Khoei's",
+  "quote": "أبو القاسم بن ناصر بن أبي القاسم: تقدم في ناصر بن أبي القاسم"
+ },
+ {
+  "record": "n067692",
+  "release": [
+   "khoei:19133"
+  ],
+  "attach": {
+   "khoei:19133": "khoei:35709"
+  },
+  "why": "the record is a first reading of this entry of al-Khoei's",
+  "quote": "يوسف بن محمد بن إبراهيم: تقدم في يوسف بن إبراهيم"
+ }
+]

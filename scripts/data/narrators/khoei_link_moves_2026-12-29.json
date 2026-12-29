@@ -284,8 +284,8 @@
 "step": 5,
 "name": "حَبِيبٍ",
 "was": "n005962",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
+"person": "n000392",
+"why": "al-Khoei on this chain: «ولا يبعد أن يكون الواقع في كامل الزيارات هو الخثعمي»; again under him: «هو حبيب بن معلل الخثعمي»"
 },
 {
 "hadith": "Al-Kafi-Volume-3-Kulayni:2133",
@@ -390,5 +390,77 @@
 "was": "n038886",
 "person": null,
 "why": "al-Khoei says several men share this name; the page names no one man"
+},
+{
+"hadith": "Al-Kafi-Volume-3-Kulayni:1153",
+"step": 2,
+"name": "هِشَامُ بْنُ إِبْرَاهِيمَ",
+"was": "n001193",
+"person": "n029472",
+"why": "al-Khoei cites this chain in his entry on the bare name, which he calls one with al-Aḥmar; al-ʿAbbāsī is another man"
+},
+{
+"hadith": "Tahdhib-al-Ahkam-Volume-2-Tusi:207",
+"step": 2,
+"name": "هِشَامُ بْنُ إِبْرَاهِيمَ",
+"was": "n001193",
+"person": "n029472",
+"why": "al-Khoei cites this chain in his entry on the bare name, which he calls one with al-Aḥmar; al-ʿAbbāsī is another man"
+},
+{
+"hadith": "Al-Kafi-Volume-6-Kulayni:36",
+"step": 4,
+"name": "هِشَامُ بْنُ إِبْرَاهِيمَ",
+"was": "n001193",
+"person": "n029472",
+"why": "al-Khoei cites this chain in his entry on the bare name, which he calls one with al-Aḥmar; al-ʿAbbāsī is another man"
+},
+{
+"hadith": "Al-Istibsar-Volume-3-Tusi:185",
+"step": 3,
+"name": "هشام بن إبراهيم",
+"was": "n001193",
+"person": "n029472",
+"why": "al-Khoei cites this chain in his entry on the bare name, which he calls one with al-Aḥmar; al-ʿAbbāsī is another man"
+},
+{
+"hadith": "Mujam-al-Ahadith-al-Mutabara-Muhsini:398",
+"step": 3,
+"name": "هشام بن إبراهيم الختلي",
+"was": "n001193",
+"person": "n046812",
+"why": "al-Khoei: Hishām b. Ibrāhīm al-Khuttalī is al-Mashriqī, and is not al-ʿAbbāsī"
+},
+{
+"hadith": "Mujam-al-Ahadith-al-Mutabara-Muhsini:245",
+"step": 3,
+"name": "هشام بن إبراهيم الختلي",
+"was": "n001193",
+"person": "n046812",
+"why": "al-Khoei: Hishām b. Ibrāhīm al-Khuttalī is al-Mashriqī, and is not al-ʿAbbāsī"
+},
+{
+"hadith": "Al-Istibsar-Volume-4-Tusi:882",
+"step": 1,
+"name": "هشام بن إبراهيم المشرقي",
+"was": "n001193",
+"person": "n046812",
+"why": "al-Khoei: Hishām b. Ibrāhīm al-Khuttalī is al-Mashriqī, and is not al-ʿAbbāsī"
+},
+{
+"hadith": "Al-Tawhid-Saduq:103",
+"step": 4,
+"name": "هشام بن إبراهيم",
+"was": "n001193",
+"person": null,
+"why": "the narrator here quotes al-ʿAbbāsī, so he is not al-ʿAbbāsī; no book says which other Hishām b. Ibrāhīm he is"
+},
+{
+"hadith": "Al-Amali-Mufid:344",
+"step": 3,
+"name": "محمد بن المثنى",
+"was": "n013246",
+"person": null,
+"why": "this man narrates from Shabāba b. Sawwār; al-Khoei’s entry names no such teacher"
 }
 ]
