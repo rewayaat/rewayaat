@@ -55,6 +55,7 @@ from narrator_schema import (imam_generations, is_reasoned, normalize_arabic,  #
 import transliterate  # noqa: E402
 import field_check  # noqa: E402
 import arabic_years  # noqa: E402
+import khoei_headings  # noqa: E402
 import lineage  # noqa: E402
 
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
@@ -635,7 +636,7 @@ def khoei_nisba(entry):
     """The nisba al-Khoei prints after the heading of «entry», as a list of words, or []."""
     if entry.get("book") != "khoei" or not entry.get("heading_ar"):
         return []
-    found = KHOEI_NISBA.match(entry.get("text_ar") or "")
+    found = KHOEI_NISBA.match(khoei_headings.opening(entry["heading_ar"], entry.get("text_ar") or ""))
     if not found or normalize_arabic(found.group(1)) != normalize_arabic(entry["heading_ar"]):
         return []
     words = [w.strip(".،,") for w in found.group(2).replace("،", " ").split()]
@@ -663,7 +664,7 @@ def khoei_lineage(entry):
     """«entry»'s heading with the rest of the name al-Khoei prints after its colon, or None."""
     if entry.get("book") != "khoei" or not entry.get("heading_ar"):
         return None
-    found = KHOEI_LINEAGE.match(entry.get("text_ar") or "")
+    found = KHOEI_LINEAGE.match(khoei_headings.opening(entry["heading_ar"], entry.get("text_ar") or ""))
     if not found or normalize_arabic(found.group(1)) != normalize_arabic(entry["heading_ar"]):
         return None
     rest = HONORIFIC.sub(" ", found.group(2))
@@ -3070,7 +3071,8 @@ def document(person, source, headless):
         else:
             rests_on = "late"
 
-    anchor = source.get(person.get("anchor")) or {}
+    naming = khoei_headings.naming_key(person.get("anchor"), entries)
+    anchor = source.get(naming) or {}
 
     def key_of(book, pages):
         """Which of this man's records a statement was read from."""
@@ -3238,9 +3240,9 @@ def document(person, source, headless):
     raw_display_ar = display_ar
     # A page anchored on a broken entry is headed by the whole name; a name over seven words
     # is still shortened below, to the bare words where they name him alone.
-    lineage_heading = person.get("anchor") in broken
+    lineage_heading = naming in broken
     if lineage_heading:
-        display_ar = broken[person["anchor"]][1]
+        display_ar = broken[naming][1]
     raw_names_ar = [n for n in all_names_ar if not group_kind[n]]
     def split_by_evidence(raw):
         """What the entry's words hold, and what only a record says."""
@@ -3723,6 +3725,14 @@ def main():
             people[position] = fixed
             mended += n
     print(f"{mended:,} pieces of OpenITI damage mended in the identity store as it was read")
+    source, headless = profiles(), not_entries(TMP)
+    # al-Khoei's headings that the extraction ended at a bracket: «سعد (سعيد) بن هبة الله»
+    # was filed as «سعد». Mended before the holders are counted, or the bare word goes on
+    # counting as a name of his.
+    cut_headings = khoei_headings.mend_profiles(source, text_of)
+    carried = sum(khoei_headings.mend_person(person, cut_headings, source) for person in people)
+    print(f"{len(cut_headings):,} of al-Khoei's headings cut at a bracket put back, "
+          f"on {carried:,} entries")
     HOLDERS, ENGLISH_HOLDERS = Counter(), Counter()
     PREFIXES, ENGLISH_PREFIXES = Counter(), Counter()
     for person in people:
@@ -3755,7 +3765,6 @@ def main():
         if found:
             isms[found[0]] += 1
     COMMON_ISMS = {ism for ism, count in isms.items() if count >= COMMON_ISM_AT}
-    source, headless = profiles(), not_entries(TMP)
     UNNAMED.update(unnamed_subjects(TMP))
     # Which books the corpus holds printed entries of, so a grade attributed to a book never
     # extracted can say that rather than look like a gap in our reading of it. Māmaqānī has
@@ -3987,6 +3996,14 @@ def main():
         counts[label] = n
     # The digitisation's slips cleared from the headings, last, so nothing above keys on the
     # corrected form (heading_fixes).
+    # What another copy reads in al-Khoei's headings is found by a name search, and goes in here,
+    # after the dump and the joins, so that it draws nobody's narrations onto the page.
+    other_readings = {p["person_id"]: p["other_readings_ar"] for p in people
+                      if p.get("other_readings_ar")}
+    for doc in documents:
+        if not doc.get("moved_to") and doc.get("person_id") in other_readings:
+            doc["names_ar"] = list(dict.fromkeys(
+                (doc.get("names_ar") or []) + other_readings[doc["person_id"]]))
     for label, n in heading_fixes.apply(documents, slugify).most_common():
         counts[label] = n
     for label, n in counts.most_common():

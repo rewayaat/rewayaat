@@ -1283,5 +1283,257 @@
   "person": "n015445",
   "why": "The English did not say all that the Arabic heading says",
   "en": "Abu Ali"
+ },
+ {
+  "person": "n004019",
+  "heading": "هشام بن إبراهيم صاحب الرضا",
+  "why": "al-Khoei's heading in full: «هشام بن إبراهيم صاحب الرضا عليه السلام»",
+  "en": "Hisham ibn Ibrahim Sahib al-Rida"
+ },
+ {
+  "person": "n004755",
+  "heading": "أحمد بن يحيى المعروف بكرد",
+  "why": "al-Khoei's heading in full: «أحمد بن يحيى المعروف بكرد»",
+  "en": "Ahmad ibn Yahya, known as Kurd"
+ },
+ {
+  "person": "n006334",
+  "heading": "الحسن بن علي المعروف بابن العشرة",
+  "why": "al-Khoei's heading in full: «الحسن بن علي المعروف بابن العشرة»",
+  "en": "al-Hasan ibn Ali, known as Ibn al-Ashara"
+ },
+ {
+  "person": "n007809",
+  "heading": "زويد الفسطاطي الفساطيطي",
+  "why": "al-Khoei's heading in full: «زويد الفسطاطي الفساطيطي»",
+  "en": "Zuwayd al-Fustati al-Fasatiti"
+ },
+ {
+  "person": "n009937",
+  "heading": "عبد الوهاب المعروف بابن قنبر",
+  "why": "al-Khoei's heading in full: «عبد الوهاب المعروف بابن قنبر»",
+  "en": "Abd al-Wahhab, known as Ibn Qanbar"
+ },
+ {
+  "person": "n009938",
+  "heading": "عبد الوهاب المعروف بأبي كثير",
+  "why": "al-Khoei's heading in full: «عبد الوهاب المعروف بأبي كثير»",
+  "en": "Abd al-Wahhab, known as Abu Kathir"
+ },
+ {
+  "person": "n010769",
+  "heading": "علي بن محمد المعروف بابن وهبة",
+  "why": "al-Khoei's heading in full: «علي بن محمد المعروف بابن وهبة»",
+  "en": "Ali ibn Muhammad, known as Ibn Wahba"
+ },
+ {
+  "person": "n011905",
+  "heading": "محمد بن إبراهيم المعروف بابن الكردي",
+  "why": "al-Khoei's heading in full: «محمد بن إبراهيم المعروف بابن الكردي»",
+  "en": "Muhammad ibn Ibrahim, known as Ibn al-Kurdi"
+ },
+ {
+  "person": "n011906",
+  "heading": "محمد بن إبراهيم المعروف بعلان",
+  "why": "al-Khoei's heading in full: «محمد بن إبراهيم المعروف بعلان»",
+  "en": "Muhammad ibn Ibrahim, known as Allan"
+ },
+ {
+  "person": "n012505",
+  "heading": "محمد بن الحكم أخو هشام",
+  "why": "al-Khoei's heading in full: «محمد بن الحكم أخو هشام»",
+  "en": "Muhammad ibn al-Hakam, brother of Hisham"
+ },
+ {
+  "person": "n012510",
+  "heading": "محمد بن حماد أخو أحمد بن حماد",
+  "why": "al-Khoei's heading in full: «محمد بن حماد أخو أحمد بن حماد»",
+  "en": "Muhammad ibn Hammad, brother of Ahmad ibn Hammad"
+ },
+ {
+  "person": "n013106",
+  "heading": "محمد بن عمر الكوفي أخو يحيى",
+  "why": "al-Khoei's heading in full: «محمد بن عمر الكوفي أخو يحيى»",
+  "en": "Muhammad ibn Umar al-Kufi, brother of Yahya"
+ },
+ {
+  "person": "n013358",
+  "heading": "محمد بن معروف أخو عمر",
+  "why": "al-Khoei's heading in full: «محمد بن معروف أخو عمر»",
+  "en": "Muhammad ibn Ma'ruf, brother of Umar"
+ },
+ {
+  "person": "n013424",
+  "heading": "محمد بن هارون المعروف والده بالكال",
+  "why": "al-Khoei's heading in full: «محمد بن هارون المعروف والده بالكال»",
+  "en": "Muhammad ibn Harun, whose father was known as al-Kal"
+ },
+ {
+  "person": "n014301",
+  "heading": "نصر بن حبيب صاحب الخان",
+  "why": "al-Khoei's heading in full: «نصر بن حبيب صاحب الخان»",
+  "en": "Nasr ibn Habib Sahib al-Khan"
+ },
+ {
+  "person": "n014316",
+  "heading": "نصير الخادم أبو حمزة",
+  "why": "al-Khoei's heading in full: «نصير الخادم أبو حمزة»",
+  "en": "Nusayr al-Khadim Abu Hamza"
+ },
+ {
+  "person": "n015005",
+  "heading": "أبو إسحاق صاحب الشعير",
+  "why": "al-Khoei's heading in full: «أبو إسحاق صاحب الشعير»",
+  "en": "Abu Ishaq Sahib al-Sha'ir"
+ },
+ {
+  "person": "n015446",
+  "heading": "أبو علي صاحب الشعير",
+  "why": "al-Khoei's heading in full: «أبو علي صاحب الشعير»",
+  "en": "Abu Ali Sahib al-Sha'ir"
+ },
+ {
+  "person": "n015581",
+  "heading": "أبو القاسم الكوفي صاحب أبي يوسف",
+  "why": "al-Khoei's heading in full: «أبو القاسم الكوفي صاحب أبي يوسف»",
+  "en": "Abu al-Qasim al-Kufi, companion of Abu Yusuf"
+ },
+ {
+  "person": "n015612",
+  "heading": "أبو محمد أخو يونس بن يعقوب",
+  "why": "al-Khoei's heading in full: «أبو محمد أخو يونس بن يعقوب»",
+  "en": "Abu Muhammad, brother of Yunus ibn Ya'qub"
+ },
+ {
+  "person": "n015631",
+  "heading": "أبو محمد رجل من أهل الجزيرة",
+  "why": "al-Khoei's heading in full: «أبو محمد رجل من أهل الجزيرة»",
+  "en": "Abu Muhammad, a man of al-Jazira"
+ },
+ {
+  "person": "n015633",
+  "heading": "أبو محمد العلوي من ولد الأفطس",
+  "why": "al-Khoei's heading in full: «أبو محمد العلوي من ولد الأفطس»",
+  "en": "Abu Muhammad al-Alawi, of the descendants of al-Aftas"
+ },
+ {
+  "person": "n016126",
+  "heading": "السراج خادم أبي عبد الله",
+  "why": "al-Khoei's heading in full: «السراج خادم أبي عبد الله عليه السلام»",
+  "en": "al-Sarraj, servant of Abu Abd Allah"
+ },
+ {
+  "person": "n038622",
+  "heading": "محمد بن إدريس صاحب الكرابيس",
+  "why": "al-Khoei's heading in full: «محمد بن إدريس صاحب»",
+  "en": "Muhammad ibn Idris Sahib al-Karabis"
+ },
+ {
+  "person": "n038862",
+  "heading": "محمد بن نعيم والد حيدر",
+  "why": "al-Khoei's heading in full: «محمد بن نعيم، والد حيدر»",
+  "en": "Muhammad ibn Nu'aym, father of Haydar"
+ },
+ {
+  "person": "n038884",
+  "heading": "محمد بن يحيى أبو الحسن الفارسي",
+  "why": "al-Khoei's heading in full: «محمد بن يحيى يكنى أبا الحسن الفارسي»",
+  "en": "Muhammad ibn Yahya Abu al-Hasan al-Farisi"
+ },
+ {
+  "person": "n048101",
+  "heading": "هذيل بن حنان أخو جعفر بن حنان الصيرفي",
+  "why": "al-Khoei's heading in full: «هذيل بن حنان أخو جعفر بن حنان الصيرفي»",
+  "en": "Hudhayl ibn Hanan, brother of Ja'far ibn Hanan al-Sayrafi"
+ },
+ {
+  "person": "n066754",
+  "heading": "الهيثم أبو روح صاحب الخان",
+  "why": "al-Khoei's heading in full: «الهيثم أبو روح صاحب الخان»",
+  "en": "al-Haytham Abu Rawh Sahib al-Khan"
+ },
+ {
+  "person": "n005314",
+  "heading": "بدل كيا بن شرفشاه بن محمد الحسيني الرازي",
+  "why": "al-Ardabīlī gives the name in full",
+  "en": "Badal Kiya ibn Sharafshah ibn Muhammad al-Husayni al-Razi"
+ },
+ {
+  "person": "n033670",
+  "heading": "عبيد الله بن الحسن بن الحسين بن بابويه القمي",
+  "why": "al-Ardabīlī gives the name in full",
+  "en": "Ubayd Allah ibn al-Hasan ibn al-Husayn ibn Babawayh al-Qummi"
+ },
+ {
+  "person": "n039712",
+  "heading": "عبيد الله بن موسى بن موسى بن أبي المختار العبسي الكوفي",
+  "why": "al-Ṭūsī gives the name in full",
+  "en": "Ubayd Allah ibn Musa ibn Musa ibn Abi al-Mukhtar al-Absi al-Kufi"
+ },
+ {
+  "person": "n047994",
+  "heading": "عبيد الله بن موسى بن موسى بن أبي المختار العبسي الكوفي",
+  "why": "al-Ṭūsī gives the name in full",
+  "en": "Ubayd Allah ibn Musa ibn Musa ibn Abi al-Mukhtar al-Absi al-Kufi"
+ },
+ {
+  "person": "n014722",
+  "heading": "يحيى بن عمرو بن خليفة الزيات",
+  "why": "al-Khoei: «يحيى بن عمرو بن خليفة الزيات», the same man as the entry before it",
+  "en": "Yahya ibn Amr ibn Khalifa al-Zayyat"
+ },
+ {
+  "person": "n026615",
+  "heading": "إبراهيم بن أبي بكر الرازي",
+  "why": "al-Khoei on «إبراهيم: يكنى أبا محمد»: «وهو إبراهيم بن أبي بكر الرازي أبو محمد»",
+  "en": "Ibrahim ibn Abi Bakr al-Razi"
+ },
+ {
+  "person": "n037447",
+  "heading": "قطب الدين الراوندي",
+  "why": "al-Khoei: «قطب الدين الراوندي: تقدم في سعد بن هبة الله»; the name he is known by",
+  "en": "Qutb al-Din al-Rawandi"
+ },
+ {
+  "person": "n015029",
+  "heading": "أبو بردة بن رجاء",
+  "why": "al-Khoei: «أبو بردة هذا، متحد مع أبي بردة بن رجاء الآتي»",
+  "en": "Abu Burda ibn Raja'"
+ },
+ {
+  "person": "n036641",
+  "heading": "بشر بن عبد الله الشيباني الكوفي",
+  "why": "al-Khoei: «بشر بن عبد الله: = بشر بن عبد الله الشيباني»",
+  "en": "Bishr ibn Abd Allah al-Shaybani al-Kufi"
+ },
+ {
+  "person": "n039178",
+  "heading": "أبو حمزة مولى الرضا",
+  "why": "al-Khoei: «أبو حمزة مولاه (الرضا عليه السلام)»",
+  "en": "Abu Hamza Mawla al-Rida"
+ },
+ {
+  "person": "n039327",
+  "heading": "جويرة بنت الحارث",
+  "why": "al-Khoei: «جويرة (جويرية) بنت الحارث»",
+  "en": "Juwayra bint al-Harith"
+ },
+ {
+  "person": "n067939",
+  "heading": "عمر بن عطاء بن وسيلة الكوفي",
+  "why": "English spelling of the same heading",
+  "en": "Umar ibn Ata' ibn Wasila al-Kufi"
+ },
+ {
+  "person": "n036617",
+  "heading": "بريد بن كلثمة",
+  "why": "English spelling of the same heading",
+  "en": "Burayd ibn Kulthuma"
+ },
+ {
+  "person": "n039111",
+  "heading": "يوسف (بن) أبي يعقوب بياع الأرز",
+  "why": "English spelling of the same heading",
+  "en": "Yusuf ibn Abi Ya'qub Bayya' al-Aruzz"
  }
 ]
