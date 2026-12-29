@@ -1,7 +1,7 @@
-import re
 import unittest
 
 import index_people as ip
+import relations_join
 
 
 class ImamPages(unittest.TestCase):
@@ -21,6 +21,15 @@ class ImamPages(unittest.TestCase):
         self.assertTrue(ip.hedged(text, ip.POINTS_ACROSS.match(text).end(1)))
         text = "أحمد بن عمر: تقدم في أحمد بن عمرو الحلال."
         self.assertFalse(ip.hedged(text, ip.POINTS_ACROSS.match(text).end(1)))
+
+    def test_a_name_an_imam_shares_names_no_narrator(self):
+        later = {"person_id": "n026482", "display_ar": "الحسين بن علي"}
+        self.assertIsNone(relations_join.whose({"name": "الحسين بن علي"}, relations_join.lookup([later])))
+
+    def test_the_imams_own_listing_is_the_imam(self):
+        listing = {"person_id": "n010789", "moved_to": "i08", "display_ar": "علي بن موسى الرضا"}
+        tables = relations_join.lookup([listing])
+        self.assertEqual(relations_join.whose({"name": "علي بن موسى الرضا"}, tables), "i08")
 
 
 if __name__ == "__main__":

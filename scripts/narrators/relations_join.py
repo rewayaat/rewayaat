@@ -33,6 +33,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import imams  # noqa: E402
 from narrator_schema import normalize_arabic, normalize_english  # noqa: E402
 
 #: The six lists a narrator page draws its teachers and students from. Each is regrouped on
@@ -79,6 +80,8 @@ def lookup(documents):
         pid = doc.get("person_id")
         if not pid:
             continue
+        if str(doc.get("moved_to") or "").startswith("i"):
+            pid = doc["moved_to"]    # al-Ṭūsī's line on al-Riḍā is al-Riḍā, not a second man
         # «_join_ar», where index_people supplies it, is the names as the books print them,
         # before a run-on heading was cut back to the name: a cut name can be the name of a
         # second record of the same man, and two holders would make it reach nobody.
@@ -97,6 +100,11 @@ def lookup(documents):
             folded = english_key(name)
             if folded and len(folded.split()) >= _LEAST_WORDS:
                 english[folded].add(pid)
+    # An Imam's name is his as well as any narrator's who bears it, whether or not the Imams'
+    # own pages are in this set yet: «الحسين بن علي» among al-Ḥakam's teachers went to the
+    # pupil of Ḥumayd b. Ziyād (d. 310), the one narrator headed so.
+    for name, who in arabic.items():
+        who.update(imams.identify(name))
     return ({name: next(iter(who)) for name, who in arabic.items() if len(who) == 1},
             {name: next(iter(who)) for name, who in english.items() if len(who) == 1})
 
