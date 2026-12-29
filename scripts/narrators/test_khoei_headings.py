@@ -65,11 +65,21 @@ class MendedTest(unittest.TestCase):
                          "حفص بن عمر: ابن بنان")
 
     def test_a_page_is_not_named_from_an_entry_that_only_points(self):
-        entries = [{"source_key": "khoei:1", "text_ar": "بشر بن أرطاة: تقدم في بسر."},
+        entries = [{"source_key": "khoei:1", "heading_ar": "بشر بن أرطاة",
+                    "text_ar": "بشر بن أرطاة: تقدم في بسر."},
                    {"source_key": "khoei:2", "text_ar": "بسر (بشر) بن أرطاة: القرشي: هو الذي قتل"}]
         self.assertEqual(k.naming_key("khoei:1", entries), "khoei:2")
         self.assertEqual(k.naming_key("khoei:2", entries), "khoei:2")
         self.assertEqual(k.naming_key("khoei:1", entries[:1]), "khoei:1")
+        # anchored on a bare record of the pointer's name
+        entries[0]["heading_ar"], entries[1]["heading_ar"] = "بشر بن أرطاة", "بسر بن أرطاة"
+        self.assertEqual(k.naming_key("khoei:9", entries, "بشر بن أرطاة"), "khoei:2")
+        other = [{"source_key": "khoei:3", "heading_ar": "الخليل بن إبراهيم النحوي",
+                  "text_ar": "الخليل بن إبراهيم النحوي: تقدم في الخليل النحوي."},
+                 {"source_key": "khoei:4", "heading_ar": "الخليل النحوي",
+                  "text_ar": "الخليل النحوي: العروضي: فاضل"}]
+        self.assertEqual(k.naming_key("khoei:3", other), "khoei:3")
+        self.assertEqual(k.naming_key("khoei:9", entries, "بسر بن أرطاة"), "khoei:9")
 
 
 if __name__ == "__main__":

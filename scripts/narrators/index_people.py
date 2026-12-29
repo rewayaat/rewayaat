@@ -3071,7 +3071,9 @@ def document(person, source, headless):
         else:
             rests_on = "late"
 
-    naming = khoei_headings.naming_key(person.get("anchor"), entries)
+    naming = khoei_headings.naming_key(
+        person.get("anchor"), entries,
+        (source.get(person.get("anchor")) or {}).get("primary_arabic_name"))
     anchor = source.get(naming) or {}
 
     def key_of(book, pages):

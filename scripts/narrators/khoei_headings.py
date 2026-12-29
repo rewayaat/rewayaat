@@ -142,13 +142,29 @@ ONLY_POINTS = re.compile(
     r"^[^:]{2,70}:(?:[^:.]{0,45}:)?\s*(?:=|(?:قد\s+)?(?:تقدم|تقدمت|يأتي|تأتي|مر|مرت)\s)[^.]{2,110}\.?$")
 
 
-def naming_key(anchor, entries):
+def naming_key(anchor, entries, anchor_name=None):
     """The entry a page takes its name from: his anchor, unless that only sends the reader on.
 
     Joined to the entry it points at, «بشر بن أرطاة: تقدم في بسر» has nothing to say about him,
-    and the page is Busr's, which is how al-Khoei heads the entry that does."""
-    texts = {e["source_key"]: _flat(e.get("text_ar")) for e in entries}
-    if not ONLY_POINTS.match(texts.get(anchor, "")):
+    and the page is Busr's, which is how al-Khoei heads the entry that does. The anchor may
+    also be a record of the name alone, not shown as an entry; it then stands for the entry
+    headed by the same name."""
+    points = {e["source_key"]: bool(ONLY_POINTS.match(_flat(e.get("text_ar")))) for e in entries}
+    if anchor in points:
+        sends_on = points[anchor]
+    else:
+        named = [points[e["source_key"]] for e in entries
+                 if anchor_name and _flat(e.get("heading_ar")) == _flat(anchor_name)]
+        sends_on = bool(named) and all(named)
+    if not sends_on:
         return anchor
-    return next((e["source_key"] for e in entries
-                 if not ONLY_POINTS.match(texts[e["source_key"]])), anchor)
+    # Only an entry that prints this very name as another reading of its own heading: between
+    # two headings that differ in more than that, the page keeps the name it has.
+    said = _flat(next((e.get("heading_ar") for e in entries if e["source_key"] == anchor), None)
+                 or anchor_name)
+    for entry in entries:
+        whole = printed(entry.get("text_ar"))
+        if not points[entry["source_key"]] and whole.count("(") == whole.count(")") and any(
+                said == other or said.startswith(other + " ") for other in readings(whole)[1]):
+            return entry["source_key"]
+    return anchor
