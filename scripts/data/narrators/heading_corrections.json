@@ -1670,12 +1670,6 @@
   "en": "Amr ibn Hubayra"
  },
  {
-  "person": "n011171",
-  "heading": "عمران الميثمي",
-  "why": "al-Khoei points the other heading to this one, or calls this the sound reading",
-  "en": "Imran al-Maythami"
- },
- {
   "person": "n012702",
   "heading": "محمد شاه بن القاسم",
   "why": "al-Khoei points the other heading to this one, or calls this the sound reading",
@@ -1782,5 +1776,59 @@
   "heading": "أحمد بن الحسن القطان",
   "why": "al-Khoei points the other heading to this one, or calls this the sound reading",
   "en": "Ahmad ibn al-Hasan al-Qattan"
+ },
+ {
+  "person": "n077495",
+  "heading": "الحسين بن علي أبو عبد الله المصري",
+  "why": "His heading reads like an Imam’s name; his own entry’s words tell him apart",
+  "en": "al-Husayn ibn Ali Abu Abd Allah al-Misri"
+ },
+ {
+  "person": "n026482",
+  "heading": "الحسين بن علي الراوي عن حميد بن زياد",
+  "why": "His heading reads like an Imam’s name; his own entry’s words tell him apart",
+  "en": "al-Husayn ibn Ali, who narrates from Humayd ibn Ziyad"
+ },
+ {
+  "person": "n006286",
+  "heading": "الحسن بن علي بن أبي طالب الراوي عن جده أبي طالب",
+  "why": "His heading reads like an Imam’s name; his own entry’s words tell him apart",
+  "en": "al-Hasan ibn Ali ibn Abi Talib, who narrates from his grandfather Abu Talib"
+ },
+ {
+  "person": "n038191",
+  "heading": "علي بن أبي طالب الحسني الآملي",
+  "why": "His heading reads like an Imam’s name; his own entry’s words tell him apart",
+  "en": "Ali ibn Abi Talib al-Hasani al-Amuli"
+ },
+ {
+  "person": "n038192",
+  "heading": "رشيد الدين علي بن أبي طالب الخياري",
+  "why": "His heading reads like an Imam’s name; his own entry’s words tell him apart",
+  "en": "Rashid al-Din Ali ibn Abi Talib al-Khayari"
+ },
+ {
+  "person": "n038193",
+  "heading": "شهاب الدين علي بن أبي طالب النرخي",
+  "why": "His heading reads like an Imam’s name; his own entry’s words tell him apart",
+  "en": "Shihab al-Din Ali ibn Abi Talib al-Narkhi"
+ },
+ {
+  "person": "n038223",
+  "heading": "صدر الدين علي بن أبي الفتوح الحسين بن علي",
+  "why": "His heading reads like an Imam’s name; his own entry’s words tell him apart",
+  "en": "Sadr al-Din Ali ibn Abi al-Futuh al-Husayn ibn Ali"
+ },
+ {
+  "person": "n036742",
+  "heading": "جعفر بن محمد شيخ من جرجان",
+  "why": "His heading reads like an Imam’s name; his own entry’s words tell him apart",
+  "en": "Ja'far ibn Muhammad, a shaykh of Jurjan"
+ },
+ {
+  "person": "n029697",
+  "heading": "جعفر بن محمد أبو القاسم الشاشي",
+  "why": "His heading reads like an Imam’s name; his own entry’s words tell him apart",
+  "en": "Ja'far ibn Muhammad Abu al-Qasim al-Shashi"
  }
 ]

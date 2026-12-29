@@ -107,7 +107,7 @@ GRADE_WORDS = {"thiqa": ("thiqa — trustworthy", "for"), "saduq": ("ṣadūq �
                "hasan": ("ḥasan — good", "for"), "qawi": ("qawī — strong", "for"),
                "mukhtalaf_fih": ("disputed", "mixed"), "daif": ("ḍaʿīf — weak", "against"),
                "very_weak": ("very weak", "against"), "kadhdhab": ("a liar", "against"),
-               "non_existent": ("no such narrator", "against"), "muhmal": ("passed over", "mixed")}
+               "non_existent": ("no such narrator", "mixed"), "muhmal": ("passed over", "mixed")}
 # The same verdicts in the words the books themselves use. An Arabic page saying «thiqa —
 # trustworthy» would be transliterating a word its reader already has.
 GRADE_WORDS_AR = {"thiqa": "ثقة", "saduq": "صدوق", "hasan": "حسن", "qawi": "قوي",
@@ -1575,6 +1575,9 @@ def hedged(text, end):
     sentence = re.split(r'[.؛]', after, maxsplit=1)[0]
     if re.search(r'(?:هذا|أنه|انه)\s+غير\s', text):
         return True
+    # «تقدم في إسماعيل بن محمد، أنه سمع أصحابنا منه، مثل … الحسن بن معاوية»: only mentioned there
+    if re.match(r'\s*[،,]?\s*أنه?\s', after):
+        return True
     return bool(re.match(r'\s*:', after)
                 or re.search(r'بناء على|غير\s|ليس\s|لا\s+يبعد\s+أن\s+يكون|يحتمل', sentence))
 
@@ -1759,7 +1762,27 @@ IMAM_LISTINGS = {
     "tusi:1434": "i06",     # the same under al-Bāqir's companions, «ولده»
     "tusi:4527": "i07",     # «موسى بن جعفر بن محمد بن علي بن الحسين …»
     "tusi:5510": "i09",     # «محمد بن علي بن موسى بن جعفر …»
+    "tusi:298": "i02",      # «الحسن بن علي بن أبي طالب … ابن بنت رسول الله»
+    "tusi:5162": "i08",     # «علي بن موسى الرضا، أبو الحسن الثاني»
 }
+
+# Entries headed by nothing but an Imam's kunya or first name, or a list of places where the
+# bare name occurs. No one man is meant, so the reader is still sent to the Imam's page. Any other
+# man whose heading reads like an Imam's («الحسين بن علي» al-Miṣrī, «علي بن أبي طالب» al-Āmulī)
+# has a page: until 2026-12-29 his heading alone sent the reader to the Imam.
+BARE_IMAM_NAMES = {
+    "tusi:5013", "tusi:5014", "tusi:6539", "ardabili:9009", "ardabili:9010", "khoei:36360",
+    "khoei:36361", "khoei:36363", "khoei:25169", "khoei:29734", "khoei:29968", "khoei:34649"}
+
+
+def imam_meant(entries, by_name):
+    """The Imam a page is really about, or None. `by_name`: the Imams its heading could name."""
+    keys = {e.get("source_key") for e in entries or []}
+    listed = {IMAM_LISTINGS[k] for k in keys if k in IMAM_LISTINGS}
+    if len(listed) == 1:
+        return listed.pop()
+    return by_name[0] if len(by_name) == 1 and keys and keys <= BARE_IMAM_NAMES else None
+
 
 
 def retired_in_chains(chain_counts):
@@ -3848,11 +3871,10 @@ def main():
         if NOT_A_MAN.match((doc.get("display_ar") or "").strip()):
             counts["a chapter heading, not a man — left out"] += 1
             continue
-        moved = imams.identify(normalize_arabic(doc.get("display_ar") or ""))
-        listed = {IMAM_LISTINGS[e["source_key"]] for e in doc.get("entries") or []
-                  if e.get("source_key") in IMAM_LISTINGS}
-        if len(moved) == 1 or len(listed) == 1:
-            doc["moved_to"] = moved[0] if len(moved) == 1 else listed.pop()
+        meant = imam_meant(doc.get("entries"),
+                           imams.identify(normalize_arabic(doc.get("display_ar") or "")))
+        if meant:
+            doc["moved_to"] = meant
             counts["one of the fourteen, moved to the roster page"] += 1
         counts["holds an entry" if doc["holds_entry"] else "no entry, left out"] += 1
         if doc["holds_entry"] or args.all:
