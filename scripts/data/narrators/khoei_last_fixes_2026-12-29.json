@@ -12400,5 +12400,232 @@
   "do": "link",
   "link": "n000966",
   "why": "his son is written a second time by his full name, and that row had the link"
+ },
+ {
+  "page": "n013106",
+  "his": "محمد بن عمر الكوفي أخو يحيى",
+  "side": "to",
+  "name": "أحمد بن محمد بن خالد",
+  "do": "drop",
+  "why": "he heard it from another man, who had it from him: «روى عنه …، عن بعض أصحابه، عنه»"
+ },
+ {
+  "page": "n011465",
+  "his": "فلان الكرخي",
+  "side": "to",
+  "name": "عبد الله بن الحسين",
+  "do": "drop",
+  "why": "he heard it from another man, who had it from him: «روى عنه …، عن بعض أصحابه، عنه»"
+ },
+ {
+  "page": "n015175",
+  "his": "أبو الحسن الهاشمي",
+  "side": "to",
+  "name": "أبو يحيى الواسطي",
+  "do": "drop",
+  "why": "he heard it from another man, who had it from him: «روى عنه …، عن بعض أصحابه، عنه»"
+ },
+ {
+  "page": "n038990",
+  "his": "موسى بن عبد الله بن الحسين",
+  "side": "to",
+  "name": "نوح بن شعيب",
+  "do": "drop",
+  "why": "he heard it from another man, who had it from him: «روى عنه …، عن بعض أصحابه، عنه»"
+ },
+ {
+  "page": "n039232",
+  "his": "أبو عمارة",
+  "side": "to",
+  "name": "محمد بن خالد",
+  "do": "drop",
+  "why": "he heard it from another man, who had it from him: «روى عنه …، عن بعض أصحابه، عنه»"
+ },
+ {
+  "page": "n004194",
+  "his": "أحمد بن عبد الرحيم أبو الصخر",
+  "side": "to",
+  "name": "أحمد ابن محمد بن خالد",
+  "do": "drop",
+  "why": "he heard it from another man, who had it from him: «روى عنه …، عن بعض أصحابه، عنه»"
+ },
+ {
+  "page": "n060106",
+  "his": "وهب",
+  "side": "to",
+  "name": "أبو جعفر",
+  "do": "drop",
+  "why": "he heard it from another man, who had it from him: «روى عنه …، عن بعض أصحابه، عنه»"
+ },
+ {
+  "page": "n036533",
+  "his": "إسماعيل بن الحسن المتطبب",
+  "side": "to",
+  "name": "محمد بن يحيى",
+  "do": "drop",
+  "why": "«روى عنه محمد بن يحيى، عن أخيه العلاء»"
+ },
+ {
+  "page": "n036533",
+  "his": "إسماعيل بن الحسن المتطبب",
+  "side": "to",
+  "name": "العلاء أخو محمد بن يحيى",
+  "do": "add",
+  "why": "«روى عنه محمد بن يحيى، عن أخيه العلاء»"
+ },
+ {
+  "page": "n013117",
+  "his": "محمد بن عمرو بن محمد",
+  "side": "from",
+  "name": "عيسى بن يونس",
+  "do": "add",
+  "why": "«عن (محمد بن) عمرو بن محمد، عن عيسى بن يونس»"
+ },
+ {
+  "page": "n014155",
+  "his": "موسى بن الرقي",
+  "side": "to",
+  "name": "أبو الأسود",
+  "do": "drop",
+  "why": "«روى جعفر بن عيسى سؤال موسى بن الرقي لأبي الحسن عليه السلام»"
+ },
+ {
+  "page": "n014155",
+  "his": "موسى بن الرقي",
+  "side": "to",
+  "name": "المشرقي",
+  "do": "drop",
+  "why": "«روى جعفر بن عيسى سؤال موسى بن الرقي لأبي الحسن عليه السلام»"
+ },
+ {
+  "page": "n014155",
+  "his": "موسى بن الرقي",
+  "side": "to",
+  "name": "جعفر بن عيسى",
+  "do": "add",
+  "why": "«روى جعفر بن عيسى سؤال موسى بن الرقي لأبي الحسن عليه السلام»"
+ },
+ {
+  "page": "n014155",
+  "his": "موسى بن الرقي",
+  "side": "imams",
+  "name": "أبو الحسن",
+  "do": "add",
+  "why": "«روى جعفر بن عيسى سؤال موسى بن الرقي لأبي الحسن عليه السلام»"
+ },
+ {
+  "page": "n067609",
+  "his": "القاسم بن محمد",
+  "side": "from",
+  "name": "أبو أيوب",
+  "do": "drop",
+  "why": "«فإن أبا أيوب كنية سليمان بن داود»"
+ },
+ {
+  "page": "n067609",
+  "his": "القاسم بن محمد",
+  "side": "from",
+  "name": "أبوه",
+  "do": "drop",
+  "why": "the chain «عن أبيه، عن جده الحسن بن راشد» is al-Qāsim b. Yaḥyā's"
+ },
+ {
+  "page": "n067609",
+  "his": "القاسم بن محمد",
+  "side": "from",
+  "name": "الحسن بن راشد",
+  "do": "drop",
+  "why": "the chain «عن أبيه، عن جده الحسن بن راشد» is al-Qāsim b. Yaḥyā's"
+ },
+ {
+  "page": "n026258",
+  "his": "محمد بن الفضل البغدادي",
+  "side": "imams",
+  "name": "الحسن بن علي العسكري",
+  "do": "drop",
+  "why": "«أبي الحسن العسكري» is the tenth Imam"
+ },
+ {
+  "page": "n015755",
+  "his": "ابن أبي حمزة",
+  "side": "to",
+  "name": "غسيل الملائكة",
+  "do": "drop",
+  "why": "not in his entry"
+ },
+ {
+  "page": "n037973",
+  "his": "عبد الله بن الحسن",
+  "side": "from",
+  "name": "علي بن جعفر",
+  "do": "drop",
+  "why": "«عن جده علي بن جعفر» is one man"
+ },
+ {
+  "page": "n037973",
+  "his": "عبد الله بن الحسن",
+  "side": "from",
+  "name": "جده",
+  "do": "name",
+  "name_ar": "جده علي بن جعفر",
+  "why": "«عن جده علي بن جعفر» is one man"
+ },
+ {
+  "page": "n016058",
+  "his": "جد الحسين بن ضمرة",
+  "side": "to",
+  "name": "والد الحسين بن ضمرة",
+  "do": "add",
+  "why": "«عن الحسين بن ضمرة، عن أبيه، عن جده»"
+ },
+ {
+  "page": "n059555",
+  "his": "محمد بن حاتم",
+  "side": "from",
+  "name": "حماد بن عمرو",
+  "do": "unlink",
+  "why": "«طريقه في المشيخة إلى حماد بن عمرو، من غير تعيين»"
+ },
+ {
+  "page": "n007154",
+  "his": "حماد بن عمرو الصنعاني",
+  "side": "to",
+  "name": "محمد بن حاتم",
+  "do": "drop",
+  "why": "«طريقه في المشيخة إلى حماد بن عمرو، من غير تعيين»"
+ },
+ {
+  "page": "n038600",
+  "his": "محمد بن أحمد",
+  "side": "from",
+  "why": "al-Khoei prints the two names apart; the kunya alone was taken for a spelling of the full name",
+  "name": "أبو جعفر",
+  "do": "name",
+  "name_ar": "أحمد بن هلال"
+ },
+ {
+  "page": "n038600",
+  "his": "محمد بن أحمد",
+  "side": "from",
+  "why": "al-Khoei prints the two names apart; the kunya alone was taken for a spelling of the full name",
+  "name": "أبو جعفر",
+  "do": "add"
+ },
+ {
+  "page": "n015039",
+  "his": "أبو بصير",
+  "side": "to",
+  "why": "al-Khoei prints the two names apart; the kunya alone was taken for a spelling of the full name",
+  "name": "أبو زكريا",
+  "do": "name",
+  "name_ar": "أحمد بن محمد بن أبي نصر"
+ },
+ {
+  "page": "n015039",
+  "his": "أبو بصير",
+  "side": "to",
+  "why": "al-Khoei prints the two names apart; the kunya alone was taken for a spelling of the full name",
+  "name": "أبو زكريا",
+  "do": "add"
  }
 ]

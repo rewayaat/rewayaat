@@ -95,7 +95,7 @@ class Rows(unittest.TestCase):
         assert doc["imams_from"] == [] and doc["chain_from"] == []
         assert "person_id" not in doc["narrated_from"][0]
         assert [r["person_id"] for r in doc["chain_to"]] == ["n2"]
-        assert counts == {"add": 1, "link": 0, "unlink": 1, "drop": 2}
+        assert counts == {"add": 1, "link": 0, "unlink": 1, "drop": 2, "name": 0, "move": 0}
 
 
 if __name__ == "__main__":

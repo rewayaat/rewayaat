@@ -722,7 +722,7 @@ def last_fixes(documents, items):
     pages = {d["person_id"]: d for d in documents if not d.get("moved_to")}
     went = {d["person_id"]: d["moved_to"] for d in documents if d.get("moved_to")}
     now = lambda pid: pages.get(went.get(pid, pid))
-    counts = {"add": 0, "link": 0, "unlink": 0, "drop": 0}
+    counts = {"add": 0, "link": 0, "unlink": 0, "drop": 0, "name": 0, "move": 0}
     for item in items:
         doc = now(item["page"])
         if not doc:
@@ -751,10 +751,54 @@ def last_fixes(documents, items):
                 doc[field] = [r for r in doc[field] if r is not row]
             elif item["do"] == "unlink":
                 _unlink(row)
+            elif item["do"] in ("name", "move"):
+                if item.get("name_ar"):
+                    row.update(name=item["name_ar"], name_ar=item["name_ar"])
+                if him:
+                    _link(row, him)
+                if item["do"] == "move":
+                    doc[field] = [r for r in doc[field] if r is not row]
+                    there = {"from": "to", "to": "from"}[item["side"]]
+                    if not any(_row_name(r) == _row_name(row) or row.get("person_id") and r.get("person_id") == row["person_id"]
+                               for f in ("narrated_" + there, "chain_" + there) for r in doc.get(f) or []):
+                        doc.setdefault("chain_" + there, []).append(row)
             elif him:
                 _link(row, him)
             counts[item["do"]] += 1
     return counts
+
+
+def bare_names_apart(documents):
+    """«عبد الله» beside «عبد الله بن أحمد» and «عبد الله بن سنان» is not known to be either of them.
+
+    Al-Khoei prints each name as the chain has it. A shorter one was taken for a spelling of a
+    fuller one, though the same list has another man it begins as well.
+    """
+    done = 0
+    words = lambda name: tuple(_fold(name or "").split())
+    begins = lambda short, full: len(short) < len(full) and full[:len(short)] == short
+    for doc in documents:
+        if doc.get("moved_to") or not _only_khoei(doc):
+            continue
+        for side in ("from", "to"):
+            fields = ("narrated_" + side, "chain_" + side)
+            held = [(f, r, {words(n): n for n in [*(r.get("spellings_ar") or []), r.get("name_ar")] if words(n)})
+                    for f in fields for r in doc.get(f) or []]
+            for field, row, names in held:
+                for short, spelt in list(names.items()):
+                    if not any(begins(short, n) for n in names) or not any(
+                            begins(short, n) for _, other, theirs in held if other is not row for n in theirs):
+                        continue
+                    del names[short]
+                    fullest = names[max(names, key=len)]
+                    if words(row.get("name_ar")) == short:
+                        row.update(name=fullest, name_ar=fullest)
+                    row["spellings_ar"] = [s for s in row.get("spellings_ar") or [] if words(s) != short]
+                    if not any(short in theirs for _, other, theirs in held if other is not row):
+                        doc[field].append({"name": spelt, "name_ar": spelt, "kind": "person", "books": row.get("books"),
+                                           "books_ar": row.get("books_ar"), "stated": False, "unsaid": False})
+                    done += 1
+    return done
 
 
 #: «عن أبي بصير», «عن أبيه محمد», «روى عنه أخيه جعفر»: the case the sentence needed, not the name's own.
@@ -1136,6 +1180,9 @@ def finish(documents):
     counts["links set by the entry's words"] = links_set(documents, _data("khoei_links_set_2026-12-29.json"))
     for did, count in last_fixes(documents, _data("khoei_last_fixes_2026-12-29.json")).items():
         counts[f"rows put right at the last reading: {did}"] = count
+    for did, count in last_fixes(documents, _data("khoei_tanqih_rows_2026-12-30.json")).items():
+        counts[f"rows read against the Tanqīḥ's own text: {did}"] = count
+    counts["bare names no longer taken for one fuller name of several"] = bare_names_apart(documents)
     counts["names put in their own case, and spellings another row holds taken off"] = names_tidied(documents)
     joined = joined_entries()
     for doc in documents:

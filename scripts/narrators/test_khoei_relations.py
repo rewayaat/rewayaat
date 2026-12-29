@@ -194,6 +194,19 @@ class EveryPageTest(unittest.TestCase):
         self.assertEqual([(r["name_ar"], r["person_id"]) for r in doc["chain_from"]], [("أبوه", "n1"), ("أبوه", "n2")])
         self.assertEqual(doc["chain_from"][0]["books"], ["A", "B"])
 
+    def test_a_row_is_moved_to_the_side_the_book_puts_it_on(self):
+        doc = {"person_id": "n1", "entries": [], "chain_from": [], "chain_to": [{"name": "x", "name_ar": "محمد بن العيص"}]}
+        k.last_fixes([doc], [{"page": "n1", "side": "to", "name": "محمد بن العيص", "do": "move"}])
+        self.assertEqual(([], ["محمد بن العيص"]), (doc["chain_to"], [r["name_ar"] for r in doc["chain_from"]]))
+
+    def test_a_bare_name_that_begins_two_men_is_neither(self):
+        doc = {"person_id": "n1", "entries": [{"book": "khoei"}], "chain_from": [
+            {"name": "عبد الله", "name_ar": "عبد الله", "person_id": "n9", "spellings_ar": ["عبد الله", "عبد الله بن أحمد النهيكي"]},
+            {"name": "عبد الله بن سنان", "name_ar": "عبد الله بن سنان", "person_id": "n8"}]}
+        self.assertEqual(1, k.bare_names_apart([doc]))
+        self.assertEqual([("عبد الله بن أحمد النهيكي", "n9"), ("عبد الله بن سنان", "n8"), ("عبد الله", None)],
+                         [(r["name_ar"], r.get("person_id")) for r in doc["chain_from"]])
+
     def test_the_tanqihs_second_row_for_a_man_is_joined_to_the_first(self):
         rows = lambda: {"chain_to": [{"name_ar": "الصدوق", "person_id": "n1", "books_ar": ["معجم رجال الحديث"]},
                                      {"name_ar": "الشيخ الصدوق", "person_id": "n1", "books_ar": ["تنقيح المقال"]}]}
