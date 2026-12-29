@@ -1,0 +1,44 @@
+[
+ {
+  "page": "n000385",
+  "side": "to",
+  "name": "أبو عبد الله",
+  "do": "drop",
+  "why": "al-Khoei's «وروى عن» is a misprint for his teachers' list: this is al-Ṣādiq, whom he narrates from"
+ },
+ {
+  "page": "n000451",
+  "side": "to",
+  "name": "أبي الحسن صاحب العسكر",
+  "do": "drop",
+  "why": "al-Najāshī: he lived to al-Hādī's days and has questions put to him; the Imam is no pupil of his"
+ },
+ {
+  "page": "n000451",
+  "side": "imams",
+  "name": "محمد بن علي الباقر",
+  "do": "drop",
+  "why": "al-Najāshī: he narrates from al-Riḍā and lived to al-Hādī's days, so «أبي جعفر محمد بن علي» is al-Jawād"
+ },
+ {
+  "page": "n000324",
+  "side": "to",
+  "name": "أبي جعفر (في القصة)",
+  "do": "drop",
+  "why": "the Imam al-Bāqir in a story al-Khoei quotes, not a pupil"
+ },
+ {
+  "page": "n000779",
+  "side": "to",
+  "name": "أبو جعفر (عبر أبيه)",
+  "do": "drop",
+  "why": "the Imam in a chain al-Khoei compares, not a pupil"
+ },
+ {
+  "page": "n000250",
+  "side": "from",
+  "name": "أحمد بن جعفر بن سفيان البزوفري",
+  "do": "drop",
+  "why": "al-Najāshī and al-Fihrist: he narrates from Aḥmad b. Idrīs; he is his pupil"
+ }
+]

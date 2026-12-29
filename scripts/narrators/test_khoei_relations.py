@@ -199,6 +199,11 @@ class EveryPageTest(unittest.TestCase):
         k.last_fixes([doc], [{"page": "n1", "side": "to", "name": "محمد بن العيص", "do": "move"}])
         self.assertEqual(([], ["محمد بن العيص"]), (doc["chain_to"], [r["name_ar"] for r in doc["chain_from"]]))
 
+    def test_a_sons_name_is_not_among_his_fathers(self):
+        page = {"person_id": "n1", "names_ar": ["المستنير", "محمد ابنه"], "also_named": {"names": [{"ar": "محمد ابنه"}], "variant": []}}
+        self.assertEqual(1, k.relatives_names_off([page], [{"page": "n1", "name": "محمد ابنه"}]))
+        self.assertEqual((["المستنير"], {"names": [], "variant": []}), (page["names_ar"], page["also_named"]))
+
     def test_a_row_under_two_mens_names_is_two_rows(self):
         his = {"person_id": "n2", "slug": "s2", "display_ar": "رفاعة بن موسى"}
         page = {"person_id": "n1", "narrated_from": [], "chain_from": [

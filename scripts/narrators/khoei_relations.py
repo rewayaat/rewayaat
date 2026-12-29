@@ -786,6 +786,19 @@ def last_fixes(documents, items, only=None):
     return counts
 
 
+def relatives_names_off(documents, items):
+    """«علي ابنه», «ولده», «أخوه داود» among a man's own names: his son's or brother's, off his page."""
+    pages, done = {d["person_id"]: d for d in documents if not d.get("moved_to")}, 0
+    for item in items:
+        doc = pages.get(item["page"]) or {}
+        if item["name"] in (doc.get("names_ar") or []):
+            doc["names_ar"] = [n for n in doc["names_ar"] if n != item["name"]]
+            for kind, names in (doc.get("also_named") or {}).items():
+                doc["also_named"][kind] = [n for n in names if _fold(n.get("ar") or "") != _fold(item["name"])]
+            done += 1
+    return done
+
+
 def two_men_apart(documents, items):
     """One row under two men's names («حماد بن عثمان» with «العرزمي» among its spellings): two rows.
 
@@ -1240,6 +1253,10 @@ def finish(documents):
         counts[f"rows read against the Tanqīḥ's own text: {did}"] = count
     for did, count in last_fixes(documents, _data("older_tanqih_rows_2026-12-30.json"), "تنقيح المقال").items():
         counts[f"older pages' rows read against the Tanqīḥ's own text: {did}"] = count
+    for did, count in last_fixes(documents, _data("older_rows_fixed_2026-12-30.json")).items():
+        counts[f"older pages' rows put right one by one: {did}"] = count
+    counts["a relative's name among his own, taken off"] = relatives_names_off(
+        documents, _data("names_of_relatives_2026-12-30.json"))
     counts["rows under two men's names, made two"] = two_men_apart(documents, _data("rows_of_two_men_2026-12-30.json"))
     counts["bare names no longer taken for one fuller name of several"] = bare_names_apart(documents)
     counts["names put in their own case, and spellings another row holds taken off"] = names_tidied(documents)
