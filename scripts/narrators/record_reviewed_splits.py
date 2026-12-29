@@ -45,7 +45,7 @@ def loosened(item, membership, record, run):
     if held != {item["record"]}:
         raise SystemExit(f"{item['record']}: the mentions are held by {sorted(map(str, held))}")
     old = [d["decision_id"] for d in live(record)
-           if d["kind"] == "same" and d["method"] == "mention_names_one_entry"
+           if d["kind"] == "same" and d["method"] in ("mention_names_one_entry", "mention_is_entry")
            and names & set(d["sources"])]
     evidence = {"why": item["why"], "quote": item["quote"], "record": item["record"]}
     out = [make_decision("retract", method="name_is_two_mens", actor="reviewer", confidence="high",

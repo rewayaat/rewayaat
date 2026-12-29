@@ -13,18 +13,35 @@ where his list stops: after the first name each further name opens with «و», 
 * a name he sets against another reading («بدل فلان»), where the copies differ on who it was;
 * people he does not name («رجل», «بعض أصحابنا», «من حدثه») and bare kin («أبيه»).
 """
+import json
 import re
+from pathlib import Path
 
+import imams
+
+DATA = Path(__file__).resolve().parent.parent / "data" / "narrators"
 _MARKS = re.compile(r"[ً-ْٰ]")
-SAID = re.compile(r"(?:^[^:]{2,80}:(?:[^:.]{0,80}:)?|[.،:])\s*(?:و|فقد\s+|وقد\s+)?رو[ىي]\s+(عنه|عن)\s+(?!أنه|ان\b)")
+#: «روت عن … وروت عنها» of a woman; «روى معجزة عن», «روى مكاتبة عن» say it as well.
+SAID = re.compile(r"(?:^[^:]{2,80}:(?:[^:.]{0,80}:)?|[.،:])\s*(?:و|فقد\s+|وقد\s+)?رو[ىيت]"
+                  r"(?:\s+(?:معجزة|دعاء|مكاتبة|توقيعا|بالإجازة))?\s+(عنها?|عن)\s+(?!أنه|ان\b)")
+#: «وروى أحمد بن محمد، عن سلمة، عنه»: the pupil is whoever stands next to «عنه».
+SAID_BEFORE = re.compile(r"(?:^|[.،:])\s*و?رو[ىيت]\s+(?!عن)([^.:\"]{3,140}?)،?\s+عنها?\s*(?=[.،]|$)")
+_ROUTE = re.compile(r"السلام|رضي الله|رحمه|غيره|\bعمن\b|\bممن\b|حدثه|ذكره|بسنده|ب[اإ]سناده|بطريق|أيضا|بعينها|\bهذه\b|\bأنه\b|\bقال\b|\bقد\b|\bعنه\b|رواي|\bفي\b")
+_NO_CHAIN = re.compile(r"\s(?:مرسلا|مرفوعا|مقطوعا|بواسطة|بالواسطة)(?!\S)")
+#: Slips of the print, each read against the rest of the entry.
+_SLIPS = (("هاشم بن بريد: روى الشيخ عن علي", "هاشم بن بريد: روى عن علي"),)
 UNNAMED = re.compile(r"^(?:رجل|رجال|بعض|عدة|جماعة|غير|من\s|عمن|ممن|شيخ\s+من|شيخه|جمع|أحد|واحد|كثير(?! بن)|آخر|غلام|"
                      r"مولى\s+له|امرأة|رسول|النبي|أصحاب|جماعات|جميع|هذا|ذلك|ما\s|(?:ها|هم|هما|كتاب|مشايخ|خلق|سائر|فلان|فضلاء|علماء|أكثر|جملة|تلامذ\S*|أثنى|مترضيا|سورة|بعنوان|تأتي|أنه|الرجلين|على|كل|الثقة|سجستان|احدة|رى|الرحمان)(?:\s|$))")
 #: Words opening with a wāw that is their own; any other is «and».
 _WAW = re.compile(r"^و(?:هب|هيب|هبان|كيل|كيله|اسط|لاء|اصل|ائل|رد|ردان|كيع|ضاح|راق|اقد|ليد|الد|الده|لاد|ابصة|زير|شيكة|لد|رقاء|رقة|ثاب|داعة|حشي|آله)$")
 #: «ابنه محمد» names him and is kept as printed; «أبيه» alone does not.
-KIN = re.compile(r"^(?:أبيه|أبوه|أخيه|أخوه|عمه|جده|خاله|أمه|جدته|عمته|ابنه|ابنته|ابن أخيه|ابن أخته|ابن عمه|"
+KIN = re.compile(r"^(?:(?:ابن (?:أخي|أخت|عم)|ابن|أخي|عم|أم|أبي|خال|جد|زوج)ها|ابن عم ل.*|أبيه|أبوه|أخيه|أخوه|عمه|جده|خاله|أمه|جدته|عمته|ابنه|ابنته|ابن أخيه|ابن أخته|ابن عمه|"
                  r"أبويه|آبائه|زوجته|مولاه|أخته|ابناه|بنوه|ولده|سبطه|حفيده|ابن ابنه|والده|أبي|جدي)$")
-STOPS = re.compile(r"^(?:رو[ىي]|في|عن|قال|ذكر|هو|كان|لم|لا|قد|كذا|فيه|كتاب|باب|الحديث|الجزء|له|عد|عنه|هي|تقدم|يأتي|حدث|أجاز|"
+KIN_SAID = {"أبيه": ("أبوه", "His father"), "جده": ("جده", "His grandfather"), "عمه": ("عمه", "His uncle"),
+            "أخيه": ("أخوه", "His brother"), "خاله": ("خاله", "His maternal uncle"), "ابنه": ("ابنه", "His son"),
+            "أبيها": ("أبوها", "Her father"), "عمها": ("عمها", "Her uncle"), "ابنها": ("ابنها", "Her son")}
+KIN_SAID.update({his: (his, en) for his, en in list(KIN_SAID.values())})
+STOPS = re.compile(r"^(?:رو[ىيت]|في|عن|قال|ذكر|هو|كان|لم|لا|قد|كذا|فيه|كتاب|باب|الحديث|الجزء|له|عد|عنه|هي|تقدم|يأتي|حدث|أجاز|"
                    r"غيره|غيرهم|غيرهما|أخرى|صرح|رأى|توفي|مات|ل[هم]|الكافي|التهذيب|الاستبصار|الفقيه|الوافي|الوسائل|"
                    r"كذلك|أيضا|بعد|تارة|عنهم|عنهما|إلى|منهم|من\b)")
 
@@ -49,6 +66,9 @@ def _listed(rest):
             part = re.sub(r"^عن\s+", "", part[1:].strip())
         if STOPS.match(part):
             break
+        if _NO_CHAIN.search(part) and not re.search(r"\sبلا\s", part):
+            names.append(part)          # not direct: read() sets it aside
+            continue
         part = re.split(r"\s+(?:عن|في|مرسلا|كتابه|كتبه|بواسطة|معجزة|حديث|أنه|قال|جميعا|وغيره\S*|إجازة|بلا|مرفوعا|مضمرا|قوله|كثيرا|ذكره|معنى|نسخته|كلاما|يعن[يى]|رضي|رحمه|قدس|تفسير|كامل الزيارات|على|لكن|أو|أيضا|مكاتبة|دعاء|خبر|كما|كذا|بالكوفة|مع|فيما|عمن|هو|مشيخة|التهذيب|الكافي|الفقيه|الاستبصار|بيت|غلامه|كتاب|-)(?:\s|$)",
                         part)[0].strip(" -")
         if re.search(r"\s(?:ابني|ابنا|ابنتي)\s", part):
@@ -63,12 +83,12 @@ def _listed(rest):
     return names
 
 
-_KIN_WORD = r"(?:ابن (?:أخيه|أخته|عمه|ابنه)|أبيه|أخيه|أخوه|عمه|خاله|جده|ابنه|حفيده|حفيدته|سبطه)"
-_IMAM_TAIL = re.compile(r"\s(?:مولى|غلام|خادم|أخي|أخو|وكيل|صاحب|عم|ابن عم)\s(?=.*(?:السلام|رسول الله)).*$")
+_KIN_WORD = r"(?:(?:ابن (?:أخي|أخت|عم)|ابن|أخي|عم|أم|أبي|خال|جد)ها|ابن (?:أخيه|أخته|عمه|ابنه)|أبيه|أخيه|أخوه|عمه|خاله|جده|ابنه|حفيده|حفيدته|سبطه)"
+_IMAM_TAIL = re.compile(r"\s(?:مولى|غلام|خادم|أخي|أخو|وكيل|صاحب|عم|ابن عم|مسند)\s(?=.*(?:السلام|رسول الله)).*$")
 #: Not a man's name whatever else it holds: counts, routes, descriptions, and pairs of brothers
 #: («الحسين والحسن ابني سعيد») whose father is printed once for both.
 _NOT_ONE = re.compile(r"مورد|رواياته|أحاديث|بواسطة|بطريقه|وصفه|كناه|لقبه|أشياخ|(?:^|\s)(?:ابني|ابنا|ابنتي|أخويه|"
-                      r"أصحابنا|كتبا|عنه|لأبي)(?:\s|$)|^(?:خادم|وكيل|غلام|مولى|آل|صاحبه|أهلها|كلا|يروي)(?:\s|$)")
+                      r"أصحابنا|كتبا|عنه|لأبي)(?:\s|$)|^(?:سلام الله|خادم|وكيل|غلام|مولى|آل|صاحبه|أهلها|كلا|يروي)(?:\s|$)")
 
 
 def _tidy(name):
@@ -81,7 +101,10 @@ def _tidy(name):
     bare = re.sub("^" + _KIN_WORD + r"\s+", "", name)
     if len(bare.split()) > 1:            # «ابنه محمد» would say less without «ابنه»
         name = bare
+    name = re.sub(r"(\S+ بن \S+(?: \S+)*?) من (?:عبد|بني|أهل|ولد)\s.*$", r"\1", name)
     name = _IMAM_TAIL.sub("", name)      # «دلهاث مولى الرضا عليه السلام» is not the Imam
+    if name.count(" بن ") > 3:           # the blessing on his forefathers
+        name = re.sub(r"\s*عليه(?:ما|م)? السلام$", "", name)
     return re.sub(r"عليه(?:ما|م) السلام", "عليه السلام", name)
 
 
@@ -162,8 +185,12 @@ def learn(headings):
 def read(text):
     """(teachers, students, left out) that this entry states, each as al-Khoei prints it."""
     text = _own_words(_flat(text)).split("أقول")[0]
+    for slip, meant in _SLIPS:
+        text = text.replace(slip, meant)
+    # «روى عن جعفر عن أبيه عليهما السلام» is al-Ṣādiq from his father
+    text = re.sub(r"(عن )جعفر(?=،? عن (?:أبيه|آبائه)،? علي?ه(?:ما|م)? السلام)", r"\1جعفر بن محمد عليه السلام", text)
     text = re.sub(r"\(\s*(عليه(?:ما|م)? السلام)\s*\)", r"\1", text)     # an Imam's blessing is kept
-    text = re.sub(r"(?<![،.:])\s+(و?رو[ىي] عنه\s)", r"، \1", text)        # «X وروى عنه Y», no comma
+    text = re.sub(r"(?<![،.:])\s+(و?رو[ىيت] عنها?\s)", r"، \1", text)        # «X وروى عنه Y», no comma
     against = " ".join(re.findall(r"بدل\s+([^.،]{2,60})", text))
     found = {"عن": [], "عنه": []}
     left = []
@@ -172,21 +199,34 @@ def read(text):
         # «روى عن أبي حمزة … وروى عن ابن سنان، وابن محبوب» and no «عنه» anywhere: the second is
         # his pupils with the hāʾ lost in print (ʿAnbasa, al-Naḥḥās). The book does not say which.
         said = said[:1]
-    for m in said:
-        for name in map(_tidy, _listed(text[m.end():])):
-            if _NOT_ONE.search(name):
+    lists = [("عن" if m.group(1) == "عن" else "عنه", _listed(text[m.end():])) for m in said]
+    for m in SAID_BEFORE.finditer(text):
+        nearest = re.split(r"(?<!\S)عن\s", m.group(1))[-1].strip(" ،")
+        if not _ROUTE.search(m.group(1)) and not _NO_CHAIN.search(m.group(1)):
+            lists.append(("عنه", _listed(nearest)))
+    for side, names in lists:
+        for name in names:
+            # «روى عنه الصدوق مرسلا»: quoted without a chain, or through another man
+            if _NO_CHAIN.search(name):
+                left.append((name, "not from him directly"))
+                continue
+            name = _tidy(name)
+            if name in KIN_SAID:         # «روى عن أبيه»: not named, but he says who it was
+                if KIN_SAID[name][0] not in found[side]:
+                    found[side].append(KIN_SAID[name][0])
+            elif _NOT_ONE.search(name):
                 left.append((name, "not one man's name"))
             elif not name or name.startswith("عليه") or UNNAMED.match(name) or KIN.match(name):
                 left.append((name, "unnamed or kin"))
             elif OPENINGS and _opening(name.split()[0]) not in OPENINGS \
                     and name.split()[0] not in _TITLES:
                 left.append((name, "no man is headed by this word"))
-            elif len(name.split()) > 9:
+            elif len(name.split()) > 13:
                 left.append((name, "too long to be one name"))
             elif against and name in against:
                 left.append((name, "the copies differ"))
-            elif name not in found[m.group(1)]:
-                found[m.group(1)].append(name)
+            elif name not in found[side]:
+                found[side].append(name)
     return ([_nominative(n) for n in found["عن"]], [_nominative(n) for n in found["عنه"]], left)
 
 
@@ -274,6 +314,10 @@ def unlink_out_of_time(documents, gap=1):
 
 
 def _row_name(row):
+    for kin, english in KIN_SAID.values():
+        if (row.get("name_ar") or row.get("name")) in (kin, kin.replace("أبو", "أبي").replace("أخو", "أخي")) \
+                or str(row.get("name")).lower() == english.lower():
+            return kin
     return _fold(_tidy(_flat(row.get("name_ar") or row.get("name"))))
 
 
@@ -325,13 +369,122 @@ def say_shared(doc):
     return True
 
 
+def joined_entries():
+    """The entries of al-Khoei read here for their own pages and since put on an older book's page.
+
+    What he says in them of teachers and pupils goes with them: al-Rayyān b. Shabīb's joined
+    al-Najāshī's, and «روى عن الرضا عليه السلام، وروى عنه إبراهيم بن هاشم» was read on neither.
+    """
+    return set(json.loads((DATA / "khoei_entries_joined_2026-12-29.json").read_text(encoding="utf-8")))
+
+
+def _only_khoei(doc):
+    return not doc.get("moved_to") and {e.get("book") for e in doc.get("entries") or []} == {"khoei"}
+
+
+def _plain(text):
+    return _fold(text).replace("عبد الرحمان", "عبد الرحمن")
+
+
+_LINK = ("person_id", "slug", "display_ar", "display_en")
+
+
+def named_back(documents, also=()):
+    """Link a name on an al-Khoei page to the man whose own entry names this one back.
+
+    al-Khoei records a narration from both ends: «عثمان بن سعيد … وروى عنه إبراهيم بن هاشم», and
+    under Ibrāhīm b. Hāshim «وعثمان بن سعيد». A name several men are headed by is his whose entry
+    does that, when one alone does. Where al-Khoei says of that heading that it is shared, or two
+    do, the name stays as printed. ``also``: rows of other pages to go over, (page, side, name).
+    """
+    headed, words, called, shared = {}, {}, {}, set()
+    by_id = {d["person_id"]: d for d in documents if not d.get("moved_to")}
+    for pid, doc in by_id.items():
+        for entry in doc.get("entries") or []:
+            if entry.get("book") != "khoei":
+                continue
+            text = _plain(entry.get("text_ar"))
+            head = " ".join((_plain(entry.get("heading_ar")) or text.split(":")[0]).split())
+            headed.setdefault(head, {})[pid] = True
+            words[pid] = words.get(pid, "") + " " + text.partition(":")[2]
+            called.setdefault(pid, {_plain(doc.get("display_ar"))}).add(head)
+            if "مشترك" in text and doc.get("display_ar") != "أبو بصير":
+                shared.add(pid)
+
+    def names(pid, him):
+        return any(n and n in words[pid] and re.search(
+            r"(?<!\S)[ول]?" + re.escape(n) + r"(?=[،.])", words[pid]) for n in called.get(him, ()))
+
+    counts = {"linked": 0, "moved": 0, "unlinked": 0}
+    also = {(page, side, _plain(name)) for page, side, name in also}
+    pages = {page for page, _, _ in also}
+    for pid, doc in by_id.items():
+        whole = _only_khoei(doc) and pid not in shared
+        if not whole and pid not in pages:
+            continue
+        for field in ("narrated_from", "narrated_to", "chain_from", "chain_to"):
+            for row in doc.get(field) or []:
+                name = _plain(row.get("name_ar"))
+                if "معجم رجال الحديث" not in (row.get("books_ar") or []) or row.get("imam_id") \
+                        or not (whole or (pid, field[-4:].strip("_"), name) in also):
+                    continue
+                now = row.get("person_id")
+                if now and (now not in by_id or (now in words and names(now, pid))):
+                    continue
+                back = [p for p in headed.get(name, ()) if p != pid and names(p, pid)]
+                if len(back) != 1 or back[0] == now:
+                    continue
+                if back[0] in shared:
+                    if now:
+                        for key in (*_LINK, "settled_by"):
+                            row.pop(key, None)
+                        counts["unlinked"] += 1
+                    continue
+                counts["moved" if now else "linked"] += 1
+                him = by_id[back[0]]
+                row.update({k: him.get(k) for k in _LINK}, settled_by="named back")
+    return counts
+
+
+def imams_read(documents, items):
+    """The Imams a man heard in words no pattern reads, each with the words of the entry."""
+    pages = {d["person_id"]: d for d in documents}
+    count = 0
+    for item in items:
+        doc, imam = pages.get(item["page"]), imams.BY_ID[item["imam"]]
+        if not doc or not any(item["words"] in _flat(e.get("text_ar")) for e in doc.get("entries") or []):
+            raise ValueError(f"{item['page']}: the entry does not hold «{item['words']}»")
+        rows = [r for r in doc.get("imams_from") or [] if r.get("name_ar") != item.get("instead_of")]
+        if not any(r.get("imam_id") == item["imam"] for r in rows):
+            rows.append({"name": imam["name_en"], "name_ar": imam["name_ar"], "kind": "imam",
+                         "books": ["Muʿjam Rijāl al-Ḥadīth"], "books_ar": ["معجم رجال الحديث"],
+                         "stated": True, "unsaid": False, "imam_id": item["imam"]})
+            count += 1
+        doc["imams_from"] = rows
+    return count
+
+
+def _data(name):
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
+
+
 def finish(documents):
     """The last pass over the pages known from al-Khoei alone, once every row is in place."""
-    counts = {"rows his sentence puts on the other side, taken off": 0,
+    back = named_back(documents, _data("khoei_rows_older_pages_2026-12-29.json"))
+    pages = {d["person_id"] for d in documents}
+    heard = [i for i in _data("khoei_imams_read_2026-12-29.json") if i["page"] in pages]
+    counts = {"names linked to the man whose entry names him back": back["linked"],
+              "links moved to him": back["moved"], "links to a name he calls shared, taken off": back["unlinked"],
+              "Imams added from the reading": imams_read(documents, heard),
+              "rows his sentence puts on the other side, taken off": 0,
               "teachers and pupils listed twice, made one row": 0,
               "links out of time, left as names": unlink_out_of_time(documents),
               "headings said to be shared by several men": sum(map(say_shared, documents))}
     for doc in documents:
+        for row in (r for f in ("narrated_from", "narrated_to") for r in doc.get(f) or []):
+            for kin, english in KIN_SAID.values():
+                if row.get("name") == kin:
+                    row.update(name=english, name_ar=kin)
         entries = doc.get("entries") or []
         if {e.get("book") for e in entries} != {"khoei"} or any(
                 "مشترك" in (e.get("text_ar") or "") for e in entries):

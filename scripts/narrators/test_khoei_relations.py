@@ -27,7 +27,7 @@ class Relations(unittest.TestCase):
         self.assertEqual(self.read("زيد: روى عن معاوية بن وهب، وروى عنه أحمد بن وهيب.")[0], ["معاوية بن وهب"])
 
     def test_nobody_named(self):
-        self.assertEqual(self.read("زيد: روى عن رجل، وروى عنه أبيه."), ([], []))
+        self.assertEqual(self.read("زيد: روى عن رجل، وروى عنه بعض أصحابه."), ([], []))
         self.assertEqual(self.read("زيد: روى عنه ابنه محمد.")[1], ["ابنه محمد"])
 
     def test_his_discussion_and_differing_copies(self):
@@ -94,6 +94,54 @@ class Relations(unittest.TestCase):
         self.assertTrue(k.say_shared(doc))
         self.assertIn("told apart by", doc["blurb"])
         self.assertFalse(k.say_shared({"display_ar": "زيد", "entries": [{"book": "khoei", "text_ar": "زيد: ثقة."}]}))
+
+    def test_a_woman_and_a_pupil_printed_first(self):
+        self.assertEqual(k.read("أمامة بنت أبي العاص: روت عن علي عليه السلام، وروت عنها فاطمة بنت علي. الكافي")[:2],
+                         (["علي عليه السلام"], ["فاطمة بنت علي"]))
+        self.assertEqual(k.read("الحسن بن أبان: روى عن أبي بصير، وروى محمد بن إسحاق، عن عمرو، عنه. الكافي")[1],
+                         ["عمرو"])
+        self.assertEqual(k.read("يحيى بن بشار: روى الصدوق، عن الحسين بن أحمد رضي الله عنه. العيون")[1], [])
+        self.assertEqual(k.read("الحارث: روى عن علي بن زيد، وروى عمرو بن أبي المقدام عمن حدثه عنه. الكافي")[1], [])
+
+    def test_quoted_without_a_chain_is_no_pupil(self):
+        self.assertEqual(k.read("عبد الله الصنعاني: روى عن جابر، وروى عنه سلام الجعفي. كامل")[1], ["سلام الجعفي"])
+        self.assertEqual(k.read("ابن سيرين: روى عن أبي عبيدة، وروى عنه الصدوق مرسلا. الفقيه")[:2],
+                         (["أبو عبيدة"], []))
+        self.assertEqual(k.read("ميسر بن حفص: روى عنه الصدوق - قدس سره - مرسلا. الفقيه")[1], [])
+
+    def test_his_father_is_kept(self):
+        self.assertEqual(k.read("الحسن بن خفيف: روى عن أبيه، وروى عنه علي بن محمد. الكافي")[:2],
+                         (["أبوه"], ["علي بن محمد"]))
+        self.assertEqual(k._row_name({"name": "His Father", "name_ar": None}), "أبوه")
+
+    def _man(self, pid, name, text, **lists):
+        return dict({"person_id": pid, "slug": pid, "display_ar": name, "display_en": pid, "entries": [
+            {"book": "khoei", "heading_ar": name, "text_ar": f"{name}: {text}"}]}, **lists)
+
+    def test_named_back(self):
+        def row(**more):
+            return dict({"name_ar": "إبراهيم بن هاشم", "books_ar": ["معجم رجال الحديث"]}, **more)
+        mine = self._man("a", "عثمان بن سعيد", "روى عنه إبراهيم بن هاشم.", narrated_to=[row()])
+        his = self._man("b", "إبراهيم بن هاشم", "روى عن عثمان بن سعيد، وعثمان بن عيسى.")
+        other = self._man("c", "إبراهيم بن هاشم", "من أصحاب الرضا عليه السلام.")
+        k.named_back([mine, his, other])
+        self.assertEqual(mine["narrated_to"][0]["person_id"], "b")
+        mine["narrated_to"] = [row(person_id="c")]                     # linked to the wrong one
+        k.named_back([mine, his, other])
+        self.assertEqual(mine["narrated_to"][0]["person_id"], "b")
+        mine["narrated_to"] = [row()]                                  # two name him back
+        k.named_back([mine, his, self._man("c", "إبراهيم بن هاشم", "روى عن عثمان بن سعيد.")])
+        self.assertNotIn("person_id", mine["narrated_to"][0])
+        his = self._man("b", "إبراهيم بن هاشم", "روى عن عثمان بن سعيد. وهو مشترك بين جماعة.")
+        mine["narrated_to"] = [row(person_id="c")]                     # he calls the name shared
+        k.named_back([mine, his, other])
+        self.assertNotIn("person_id", mine["narrated_to"][0])
+
+    def test_an_imam_read_by_hand_needs_the_words(self):
+        him = self._man("a", "عصان", "ممن أدرك أبا جعفر عليه السلام، وروى عنه.")
+        self.assertEqual(k.imams_read([him], [{"page": "a", "imam": "i05", "words": "وروى عنه"}]), 1)
+        with self.assertRaises(ValueError):
+            k.imams_read([him], [{"page": "a", "imam": "i06", "words": "سمعت الصادق"}])
 
 
 if __name__ == "__main__":

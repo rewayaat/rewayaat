@@ -946,6 +946,7 @@ BLESSING = re.compile(r"عليه السلام|عليهما السلام|عليه
                       r"صلى الله عليه وآله|صلى الله عليه وآله وسلم|^الإمام\s+|^الامام\s+|^امام\s+")
 PAREN = re.compile(r"\(([^)]*)\)")
 IMAM_STATS = Counter()
+KHOEI_JOINED = khoei_relations.joined_entries()
 KHOEI_TESTED = Counter()
 HANDED_ON = Counter()  # was also named RELAYED, which shadowed the table of quoted rijālīs
 REREAD = Counter()
@@ -1049,6 +1050,8 @@ def which_imam(name, subject_imams):
     """The one Imam this relation name means for this subject, or None."""
     ids, hinted = _imam_ids(name)
     found = ((hinted & ids) or hinted) if hinted else ids
+    if not found and BLESSING.search(name) and normalize_arabic(BLESSING.sub(" ", name)) == "الحسن بن علي":
+        found = {"i02", "i11"}      # blessed, he is one of the two; the man's own Imams say which
     if len(found) == 1:
         return next(iter(found))
     if found and subject_imams:
@@ -1161,6 +1164,9 @@ def settle_imams(rows, subject_imams, teachers_side):
                     iid = None
             if iid:
                 IMAM_STATS["a human teacher row that was an Imam"] += 1
+        if not iid and teachers_side and row.get("stated") and row["kind"] in ("person", "bare") \
+                and BLESSING.search(said):
+            iid = only_an_imam(said)    # «روى عن موسى بن جعفر عليهما السلام», where no list has him
         if not iid:
             # A chain index row that can only be an Imam, and not one this man could have
             # heard: «علي بن أبي طالب» among Ḥammād b. ʿĪsā's teachers, «أبو الحسن» among
@@ -3138,8 +3144,9 @@ def document(person, source, headless):
     # The first extraction read no teacher or student from al-Khoei's printed entries; where he
     # is the only book a man has, they are read from his sentence (khoei_relations.py).
     read_from, read_to = [], []
-    if entry_keys and all(key.startswith("khoei:") for key in entry_keys):
-        for key in entry_keys:
+    whole = entry_keys and all(key.startswith("khoei:") for key in entry_keys)
+    if entry_keys:
+        for key in entry_keys if whole else [k for k in entry_keys if k in KHOEI_JOINED]:
             teachers, students = khoei_relations.statements(key, source[key], text_of(source[key]))
             read_from += teachers
             read_to += students

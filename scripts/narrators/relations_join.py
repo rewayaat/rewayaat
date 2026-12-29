@@ -236,7 +236,14 @@ def settled_for(settled, subject, field, row):
     kind, key = _spelling(row)
     if kind not in ("arabic", "latin"):
         return None
-    return (settled.get(f"{subject}|{field}|{key}") or {}).get("person_id")
+    # A name that has moved between «his teachers» and «men beside him in a chain» on the same
+    # page is the same name on the same side, and the answer read for it still stands.
+    kinds, side = ("narrated", "chain", "unsaid"), field.rsplit("_", 1)[-1]
+    for kept in (field, *(f"{kind}_{side}" for kind in kinds)):
+        answer = settled.get(f"{subject}|{kept}|{key}")
+        if answer:
+            return answer.get("person_id")
+    return None
 
 
 def join_rows(rows, tables, slugs, displays=None, settled=None, subject=None, field=None):
