@@ -31,7 +31,7 @@ _NO_CHAIN = re.compile(r"\s(?:مرسلا|مرفوعا|مقطوعا|بواسطة|
 #: Slips of the print, each read against the rest of the entry.
 _SLIPS = (("هاشم بن بريد: روى الشيخ عن علي", "هاشم بن بريد: روى عن علي"),
           ("فقد روى عن أبي. جعفر", "فقد روى عن أبي جعفر"), ("الحسين بن ثوير، بن أبي فاختة", "الحسين بن ثوير بن أبي فاختة"))
-UNNAMED = re.compile(r"^(?:رجل|رجال|بعض|عدة|جماعة|غير|من\s|عمن|ممن|شيخ\s+من|شيخه|جمع|أحد|واحد|كثير(?! بن)|آخر|غلام|"
+UNNAMED = re.compile(r"^(?:رجل|رجال|بعض|عدة|الجميع$|جماعة|غير|من\s|عمن|ممن|شيخ\s+من|شيخه|جمع|أحد|واحد|كثير(?! بن)|آخر|غلام|"
                      r"مولى\s+له|امرأة|رسول|النبي|أصحاب|جماعات|جميع|هذا|ذلك|ما\s|(?:ها|هم|هما|كتاب|مشايخ|خلق|سائر|فلان|فضلاء|علماء|أكثر|جملة|تلامذ\S*|أثنى|مترضيا|سورة|بعنوان|تأتي|أنه|الرجلين|على|كل|الثقة|سجستان|احدة|رى|الرحمان)(?:\s|$))")
 #: Words opening with a wāw that is their own; any other is «and».
 _WAW = re.compile(r"^و(?:هب|هيب|هبان|كيل|كيله|اسط|لاء|اصل|ائل|رد|ردان|كيع|ضاح|راق|اقد|ليد|الد|الده|لاد|ابصة|زير|شيكة|لد|رقاء|رقة|ثاب|داعة|حشي|آله)$")
@@ -44,31 +44,67 @@ KIN_SAID = {"أبيه": ("أبوه", "His father"), "جده": ("جده", "His gr
 #: Another man's father, brother or uncle, said by the man himself: «عن أبيه» after «أحمد» is «والد أحمد».
 KIN_OF = {"أبيه": "والد", "أخيه": "أخو", "عمه": "عم", "جده": "جد", "خاله": "خال"}
 KIN_SAID.update({his: (his, en) for his, en in list(KIN_SAID.values())})
-STOPS = re.compile(r"^(?:رو[ىيت]|في|عن|قال|ذكر|هو|كان|لم|لا|قد|كذا|فيه|كتاب|باب|الحديث|الجزء|له|عد|عنه|هي|تقدم|يأتي|حدث|أجاز|"
-                   r"غيره|غيرهم|غيرهما|أخرى|صرح|رأى|توفي|مات|ل[هم]|الكافي|التهذيب|الاستبصار|الفقيه|الوافي|الوسائل|"
-                   r"كذلك|أيضا|بعد|تارة|عنهم|عنهما|إلى|منهم|من\b)")
+#: A word that ends a list. Whole words only: «عنبسة», «فيض», «عدي» and «قدامة» are men, not «عن», «في», «عد» and «قد».
+STOPS = re.compile(r"^(?:(?:رو[ىيت]|في|عن|قال|ذكر|كان|لم|لا|قد|كذا|كتاب|باب|الحديث|الجزء|له|لهم|عد|تقدم|يأتي|حدث|أجاز|"
+                   r"أخرى|صرح|رأى|توفي|مات|الكافي|التهذيب|الاستبصار|الفقيه|الوافي|الوسائل|"
+                   r"كذلك|أيضا|بعد|تارة|إلى)(?:ه|ها|هم|هما|نا|ا|وا|ت|ته)?|هو|هي|من|منه|منها|منهم|غيره|غيرهم|غيرهما)(?![ء-ي])")
 
 
 def _flat(text):
     return " ".join(_MARKS.sub("", text or "").split())
 
 
-def _listed(rest):
-    """The names in a list that has just opened, as far as it runs."""
+def _through(pupil, above):
+    """Who heard him in «أحمد، عن أبيه» or «أحمد، عن عدة من أصحابه»: the one named last."""
+    above = re.split(r"،?\sعن\s", above)[-1].strip()
+    if above in KIN_OF:
+        return pupil if pupil in KIN_SAID or not pupil else KIN_OF[above] + " " + re.sub(r"^أبو ", "أبي ", pupil)
+    return above
+
+
+def _listed(rest, side="", index=False):
+    """The names in a list that has just opened, as far as it runs.
+
+    In his index of a name (index) «وأحمد، عن أبيه، وفلان» goes on behind the father: the pupil is
+    Aḥmad's father, the teacher Aḥmad himself. A stray comma, «والحسين، بن سعيد», and «ابن أخيه» set
+    behind a nephew's name do not end the list either.
+    """
     sentence = re.split(r"[.؛:\"«»\[]", rest, maxsplit=1)[0]
     # a bracket is another copy's reading, or a blessing on an Imam: neither is his name
     sentence = re.sub(r"\([^)]*\)?", " ", sentence)
     names = []
     for i, part in enumerate(sentence.split("،")):
         part = " ".join(part.split())
+        if not part and index:
+            continue
         if not part:
             break
-        if i:
-            if not part.startswith("و"):
+        if i and not part.startswith("و"):
+            above = re.match(r"عن (.+?)(?: عنه)?$", part)
+            if part.startswith("بن ") and names and " " not in names[-1]:
+                names[-1] += " " + part
+                continue
+            if not index:
                 break
+            if above:
+                if side == "عنه" and names:
+                    his, *others = re.split(r"(?<=أبيه) و", above.group(1))
+                    names[-1] = _through(names[-1], his)
+                    names.extend(others)            # «أحمد، عن أبيه وجعفر بن محمد»
+                continue
+            if part == "عنه" or part.startswith("أو ") or re.match("^" + _KIN_WORD + "$", part) \
+                    or _opening(part.split()[0]) not in OPENINGS:
+                continue                # «عمر بن علي، ابن أخيه، وموسى»
+        elif i:
             part = re.sub(r"^عن\s+", "", part[1:].strip())
         if STOPS.match(part):
+            if index and not re.match("رو[ىيت]", part):      # «، وروى عنه …» opens the other list
+                continue
             break
+        if index and side == "عنه" and re.search(r"\sعن\s", part):
+            pupil, above = re.split(r"\sعن\s", part, maxsplit=1)
+            names.append(_through(pupil, re.sub(r"\s+عنه$", "", above)))
+            continue
         if _NO_CHAIN.search(part) and not re.search(r"\sبلا\s", part):
             names.append(part)          # not direct: read() sets it aside
             continue
@@ -150,7 +186,8 @@ def statements(key, profile, text):
     """
     flat = _flat(text)
     shared = "مشترك" in flat
-    listed = re.search(r"وقع (?:بهذا العنوان|بعنوان|في (?:إ|ا)سناد)", flat)
+    listed = min((m for m in (_INDEX.search(flat), re.search(r"وقع (?:بهذا العنوان|بعنوان|في (?:إ|ا)سناد)", flat)) if m),
+                 key=lambda m: m.start(), default=None)
     teachers, students, _ = read(text)
     cut = ([], []) if shared else read(flat[:listed.start()])[:2] if listed else (teachers, students)
     return tuple([{"value": name, "source_book": "khoei",
@@ -248,9 +285,53 @@ def _punctuated(text):
     return re.sub(r"،? والفقيه(?: العسكري)?(?=[^.:]{0,40}عليهم السلام|\s*\(عليهم السلام)", "", text)
 
 
+#: Where his index of a name begins: «طبقته في الحديث: وقع بعنوان فلان في إسناد كثير من الروايات،
+#: تبلغ ... موردا. فقد روى عن ...», and what can only stand behind it.
+_INDEX = re.compile(r"وقع (?:بهذا العنوان|بعنوان|في (?:إ|أ|ا)سناد|[^.،:\"]{3,60}?\.? في (?:إ|أ|ا)سناد)[^:\"]{0,60}?(?:روايات|رواية|موارد|موردا|مورد|موضعا)"
+                    r".{0,600}?[.،:\s](?=(?:فقد،? |وقد |و)?رو[ىي] عنه? )")
+_INDEX_ENDS = re.compile(r"اختلاف (?:الكتب|النسخ)|أقول|(?<!\S)ثم(?!\S)|(?<!\S)و?رو[ىي] (?!عنه?\s|مضمر|في\s|مرسل|مرفوع)|طبقته في|(?:الكافي|التهذيب|الفقيه|الاستبصار): ")
+
+
+def _indices(flat):
+    """(the entry without his indices of its name, each index by itself).
+
+    An index is a list and nothing else, so it is read by itself: a stray quotation mark, an
+    «أقول» or a remark in brackets before it had hidden it whole (al-ʿAbbās b. ʿĀmir, Yūnus)."""
+    rest, found, at = [], [], 0
+    for m in _INDEX.finditer(flat):
+        if m.start() < at or re.search(r"أقول|بقي هنا|(?<!\S)ثم إن|الجزء", m.group(0)):
+            continue
+        end = _INDEX_ENDS.search(flat, m.end() + 12)
+        end = end.start() if end else len(flat)
+        part = flat[m.end():end].replace('"', "")
+        part = re.sub(r"\((?!\s*عليه)[^()]*\)", " ", part)
+        part = re.sub(r"\s-\s*(عليه(?:ما|م)? السلام)\s*-", r" \1", part)
+        part = re.sub(r"\s-\s*(?:و?رواي|على|في|كما|إن|أو)[^-]{0,90}?-(?=[\s،.])", " ", part)   # «- ورواياته عنه تبلغ ستين موردا -»
+        part = re.sub(r"\s+([،.])", r"\1", part)
+        part = re.sub(r"\s(?:عنهما|يسميه [^،.]*)(?=[،.]|\sعنه)", "", part)
+        part = re.sub(r"\.\s*،?\s*و(?!رو[ىي])", "، و", part)               # a full stop inside the list
+        part = re.sub(r"،(?:\s*،)+", "،", part)
+        found.append("وقع بهذا العنوان في إسناد. " + part.strip(" .،") + ".")
+        rest.append(flat[at:m.end()] + " . وقع بهذا العنوان في إسناد")      # so that what follows is still taken up
+        at = end
+    rest.append(flat[at:])
+    return " . ".join(rest), found
+
+
 def read(text):
     """(teachers, students, left out) that this entry states, each as al-Khoei prints it."""
-    text = _own_words(_flat(text))
+    rest, indices = _indices(_flat(text))
+    teachers, students, left = _read(rest, bool(indices))
+    for index in indices:
+        more = _read(index)
+        teachers += [n for n in more[0] if n not in teachers]
+        students += [n for n in more[1] if n not in students]
+        left += more[2]
+    return teachers, students, left
+
+
+def _read(text, indexed=False):
+    text = _own_words(text)
     for slip, meant in _SLIPS:
         text = text.replace(slip, meant)
     text = _punctuated(_without_remarks(text))
@@ -265,15 +346,23 @@ def read(text):
     text = _list_mended(_imams_blessed(text))
     text = re.sub(r"(?<![،.:])\s+(و?رو[ىيت] عنها?\s)", r"، \1", text)        # «X وروى عنه Y», no comma
     # an index of many chains is his own count; one chain read otherwise does not unsay a name in it
-    against = "" if _INDEXED.search(text) else " ".join(re.findall(r"بدل\s+([^.،]{2,60})", text))
+    against = "" if indexed or _INDEXED.search(text) else " ".join(re.findall(r"بدل\s+([^.،]{2,60})", text))
     found = {"عن": [], "عنه": []}
     left = []
     said = list(SAID.finditer(text))
-    if len(said) > 1 and all(m.group(1) == "عن" for m in said) and not re.search(r"عنه", text):
+    index = bool(_INDEXED.search(text))
+    if len(said) == 2 and all(m.group(1) == "عن" for m in said) and not re.search(r"عنه", text) \
+            and not all(re.search(r"السلام|^الأخير", n) or _IMAM_CALLED.match(n) for n in _listed(text[said[0].end():])):
         # «روى عن أبي حمزة … وروى عن ابن سنان، وابن محبوب» and no «عنه» anywhere: the second is
-        # his pupils with the hāʾ lost in print (ʿAnbasa, al-Naḥḥās). The book does not say which.
-        said = said[:1]
-    lists = [("عن" if m.group(1) == "عن" else "عنه", _listed(text[m.end():])) for m in said]
+        # his pupils with the hāʾ lost in print (ʿAnbasa, al-Naḥḥās). The book does not say which,
+        # but for his index of a name, which always runs «روى عن … وروى عنه …» (Dāwūd b. Farqad).
+        if index and re.match(r"[.،:]?\s*(?:فقد )?رو", said[0].group(0)):
+            text = text[:said[1].start()] + text[said[1].start():].replace("وروى عن ", "وروى عنه ", 1)
+            said = list(SAID.finditer(text))
+        elif not index:
+            said = said[:1]
+    lists = [(side, _listed(text[m.end():], side, index))
+             for m in said for side in ["عن" if m.group(1) == "عن" else "عنه"]]
     for m in SAID_BEFORE.finditer(text):
         men = [part.strip(" ،") for part in re.split(r"(?<!\S)عن\s", m.group(1))]
         nearest = men[-1]

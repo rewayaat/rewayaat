@@ -899,9 +899,10 @@ def sources_by_name(statements, stated_keys, key_of, text_for, own_words=None):
         # only 34.4% of 771 were upheld. Set aside the ones the passage does not hold and
         # the rest read 73.3%, at the cost of 7 names in 419 that an auditor would have kept.
         # «أبوه» read from «روى عن أبيه» stands in the entry in another case
-        says = "named" if item.get("read") and name in khoei_relations.KIN_SAID else \
+        # and what khoei_relations read there needs no second test: «كرام», «محسن بن أحمد»
+        says = "named" if item.get("read") else \
             relation_evidence.names_him(name, text_for(key), whole_arabic, fold_english)
-        if says == "named" and own_words is not None and relation_evidence.relayed_only(
+        if says == "named" and not item.get("read") and own_words is not None and relation_evidence.relayed_only(
                 name, text_for(key), whole_arabic, own_words):
             # in the chain the book was handed down by, above the man who heard it from him
             HANDED_ON["a pupil who only hands his book down further up, set aside"] += 1
@@ -928,7 +929,7 @@ def sources_by_name(statements, stated_keys, key_of, text_for, own_words=None):
                      # a book states it, and the entry it states it in does not name the man
                      "unsaid": not held["names"] and bool(held["absent"])})
     return sorted(rows, key=lambda x: (not x["stated"], x["unsaid"],
-                                       -len(x["books"]), x["name"]))[:200]
+                                       -len(x["books"]), x["name"]))[:600]
 
 
 # One Imam, one row. A man's Imams used to be listed exactly as each book spelled them, so

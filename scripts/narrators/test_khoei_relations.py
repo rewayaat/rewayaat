@@ -237,5 +237,46 @@ class ReadsOn(unittest.TestCase):
         self.assertEqual(k.read(text)[:2], (["حماد بن عيسى", "صفوان"], ["أبان بن عثمان", "موسى بن بكر"]))
 
 
+class ListsRunOn(unittest.TestCase):
+    """The great shared headings, whose lists had broken off half way."""
+
+    INDEX = "فلان: وقع بهذا العنوان في إسناد كثير من الروايات. فقد روى عن {}. وروى عنه {}. اختلاف الكتب"
+
+    def both(self, teachers, pupils):
+        return k.read(self.INDEX.format(teachers, pupils))[:2]
+
+    def test_a_man_whose_name_opens_like_a_stop_word(self):
+        said = self.both("عمرو بن شمر، وعنبسة، وفيض بن المختار، وقدامة بن زائدة، ومحمد بن عطية", "أبان، وعدي بن حجر، والوشاء")
+        self.assertEqual(said[0], ["عمرو بن شمر", "عنبسة", "فيض بن المختار", "قدامة بن زائدة", "محمد بن عطية"])
+        self.assertEqual(said[1], ["أبان", "عدي بن حجر", "الوشاء"])
+
+    def test_a_pupil_who_heard_through_his_father(self):
+        said = self.both("زرارة، وأبان", "أبو جعفر، عن أبيه، وأبو جميلة، والقاسم بن يحيى، عن جده عنه، ومالك")
+        self.assertEqual(said[1], ["والد أبي جعفر", "أبو جميلة", "جد القاسم بن يحيى", "مالك"])
+
+    def test_a_stray_comma_and_a_nephew(self):
+        said = self.both("زرارة، وأبان", "الحسن، والحسين، بن سعيد، وعمر بن علي، ابن أخيه، وموسى بن القاسم")
+        self.assertEqual(said[1], ["الحسن", "الحسين بن سعيد", "عمر بن علي", "موسى بن القاسم"])
+
+    def test_an_index_behind_a_stray_quotation_mark_and_with_counts(self):
+        text = ('فلان: قال النجاشي: " ثقة، له كتاب. أقول: طريقه صحيح. طبقته في الحديث وقع بعنوان فلان بن فلان في إسناد كثير من الروايات، '
+                'تبلغ تسعين موردا. فقد روى عن أبي جميلة - ورواياته عنه تبلغ ستين موردا -، وعثمان بن عيسى، (ورواياته عنه تبلغ مائة '
+                'موردا)، والعلاء بن رزين. وروى عنه أحمد بن محمد. وأيوب بن نوح، وسعد، عن عدة من أصحابه، عنه، والبرقي. اختلاف الكتب روى الشيخ بسنده، عن زيد.')
+        said = k.read(text)[:2]
+        self.assertEqual(said[0], ["أبو جميلة", "عثمان بن عيسى", "العلاء بن رزين"])
+        self.assertEqual(said[1], ["أحمد بن محمد", "أيوب بن نوح", "البرقي"])
+
+    def test_his_pupils_where_the_print_lost_the_ha(self):
+        said = k.read(self.INDEX.format("زرارة، وأبان، وأخيه", "ابن فضال، والوشاء").replace("عنه", "عن"))[:2]
+        self.assertEqual(said[1], ["ابن فضال", "الوشاء"])
+
+    def test_the_pupils_open_behind_a_comma(self):
+        said = k.read(self.INDEX.format("زرارة، وأبان", "حريز، وحماد").replace(". وروى عنه", "، وروى عنه"))[:2]
+        self.assertEqual(said, (["زرارة", "أبان"], ["حريز", "حماد"]))
+
+    def test_one_chain_still_ends_at_the_man_above(self):
+        self.assertEqual(k.read("فلان: روى عن أحمد، عن أبيه، وروى عنه محمد بن يحيى.")[:2], (["أحمد"], ["محمد بن يحيى"]))
+
+
 if __name__ == "__main__":
     unittest.main()

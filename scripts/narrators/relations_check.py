@@ -426,7 +426,13 @@ def _one_letter_apart(a, b):
 
 
 def fold_misspellings(doc):
-    """A bare name one letter off a man already on the same list is that man, misprinted."""
+    """A bare name one letter off a man already on the same list is that man, misprinted.
+
+    Not on a page al-Khoei alone fills: his index of a name sets down both «الحسن بن أحمد» and
+    «محسن بن أحمد», «عمار بن مروان» and «عمارة بن مروان», because the chains have both.
+    """
+    if {e.get("book") for e in doc.get("entries") or []} == {"khoei"}:
+        return
     for field in SIDES:
         rows = doc.get(field) or []
         linked = [r for r in rows if r.get("person_id")]
