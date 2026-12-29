@@ -1,0 +1,90 @@
+[
+ {
+  "page": "n010297",
+  "side": "from",
+  "name": "محمد بن مسلم",
+  "link": "n000907",
+  "why": "the link served since the start; his chain in the Rawḍa 332"
+ },
+ {
+  "page": "n015878",
+  "side": "from",
+  "name": "السائي",
+  "link": "n000750",
+  "why": "al-Khoei: «السائي: علي بن سويد السائي … وروى عنه أبو ثابت، وابن عون»"
+ },
+ {
+  "page": "n038783",
+  "side": "to",
+  "name": "النجاشي",
+  "link": "n066789",
+  "why": "al-Khoei: «من مشايخ النجاشي»"
+ },
+ {
+  "page": "n067538",
+  "side": "from",
+  "name": "إسماعيل بن همام",
+  "link": "n000076",
+  "why": "al-Khoei: «عن محمد بن عيسى، عن أبي همام إسماعيل بن همام»"
+ },
+ {
+  "page": "n000220",
+  "side": "from",
+  "name": "المرزبان بن عمران",
+  "link": "n001159",
+  "why": "the only man of the name"
+ },
+ {
+  "page": "n067519",
+  "side": "to",
+  "name": "محمد بن عيسى",
+  "link": "n000922",
+  "name_ar": "محمد بن عيسى اليقطيني",
+  "why": "al-Khoei: «وروى عنه محمد بن عيسى اليقطيني»"
+ },
+ {
+  "page": "n001122",
+  "side": "to",
+  "name": "الحسن بن معاوية",
+  "link": "n042976",
+  "why": "al-Khoei: «الحسن بن معاوية بن وهب: روى عن أبيه»"
+ },
+ {
+  "page": "n000911",
+  "side": "from",
+  "name": "Abu 'Ubaida al-Haddad",
+  "link": "n027389",
+  "name_ar": "أبو عبيدة الحذاء",
+  "why": "al-Khoei: «وعن أبي عبيدة الحذاء»"
+ },
+ {
+  "page": "n039746",
+  "side": "to",
+  "name": "Muhammad ibn Urwa al-Qummi",
+  "link": "n000917",
+  "name_ar": "محمد بن أورمة القمي",
+  "why": "al-Khoei: «ومحمد بن أورمة القمي»"
+ },
+ {
+  "page": "n001232",
+  "side": "to",
+  "name": "مسمع",
+  "link": "n009208",
+  "name_ar": "منيع بن الحجاج",
+  "why": "al-Khoei: «منيع بن الحجاج: روى عن يونس بن عبد الرحمان»; «مسمع» is a misreading"
+ },
+ {
+  "page": "n024729",
+  "side": "to",
+  "name": "إبراهيم بن هاشم",
+  "link": "n000034",
+  "why": "the only man of the name"
+ },
+ {
+  "page": "n000744",
+  "side": "from",
+  "name": "حفص بن سالم أبي الوليد",
+  "link": "n000369",
+  "why": "the link served since the start"
+ }
+]

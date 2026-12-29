@@ -41,6 +41,21 @@ class Rows(unittest.TestCase):
         K.rows_corrected(docs, [item])
         self.assertEqual([r["name"] for r in docs[0]["chain_from"]], ["محمد بن علي"])
 
+    def test_a_son_his_lineage_proves_keeps_his_page(self):
+        docs = [{"person_id": "n1", "display_ar": "زرارة بن أعين", "narrated_to": [row("عبيد ابنه", person_id="n2"),
+                                                                                    row("علي ابنه", person_id="n3")]},
+                {"person_id": "n2", "display_ar": "عبيد بن زرارة بن أعين الشيباني"},
+                {"person_id": "n3", "display_ar": "علي بن إدريس"}]
+        K.links_corrected(docs, [])
+        self.assertEqual([r.get("person_id") for r in docs[0]["narrated_to"]], ["n2", None])
+
+    def test_one_man_twice_is_one_row(self):
+        doc = {"narrated_to": [row("سعد", person_id="n1", narration_ids=["a"], narrations=1)],
+               "chain_to": [row("سعد بن عبد الله", person_id="n1", narration_ids=["a", "b"], narrations=2), row("سعد")]}
+        self.assertEqual(K.same_man_once(doc, False), 0)
+        self.assertEqual(K.same_man_once(doc, True), 1)
+        self.assertEqual((doc["narrated_to"][0]["narrations"], len(doc["chain_to"])), (2, 1))
+
     def test_two_men_stay_two(self):
         doc = {"display_ar": "س", "narrated_to": [row("محمد بن الحسين")], "chain_to": [row("محمد بن الحسن")]}
         self.assertEqual(K.one_row_each(doc), 0)

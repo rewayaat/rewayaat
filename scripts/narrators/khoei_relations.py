@@ -520,6 +520,78 @@ def _link(row, him):
     row.update({k: him.get(k) for k in _LINK})
 
 
+def _runs_together(a, b):
+    """Two lineages that agree as far as the shorter goes."""
+    return bool(a and b) and a[:len(b)] == b[:len(a)]
+
+
+def his_relative(doc, name, him):
+    """«عبيد ابنه» under Zurāra b. Aʿyan is ʿUbayd b. Zurāra b. Aʿyan: his own lineage says so."""
+    page, target = _fold(doc.get("display_ar")).split(), _fold((him or {}).get("display_ar")).split()
+    words = [w for w in _fold(name).split() if w != "بن"]
+    if len(target) < 3 or target[1] != "بن" or len(page) < 1 or target[0] not in words:
+        return False
+    above = page[page.index("بن") + 1:] if "بن" in page else []
+    if re.search(r"(?<!\S)و?ابنه(?!\S)", _flat(name)):
+        return _runs_together(target[2:], page)
+    if re.search(r"(?<!\S)و?أخ[وي]ه(?!\S)", _flat(name)):
+        return _runs_together(target[2:], above)
+    if re.search(r"(?<!\S)و?أب[وي]ه(?!\S)", _flat(name)):
+        return _runs_together(target, above)
+    return False
+
+
+def same_man_once(doc, whole):
+    """A man on one side of the page twice, linked to one page both times: one row.
+
+    ``whole``: an entry of al-Khoei's was put on this page, and its list repeats men the page
+    had. Elsewhere only a name written the same but for its case («أبي بصير», «أبو بصير»)."""
+    merged = 0
+    for side in ("from", "to"):
+        first = {}
+        for field in ("narrated_" + side, "chain_" + side):
+            kept = []
+            for row in doc.get(field) or []:
+                pid, name = row.get("person_id"), _fold(row.get("name_ar"))
+                key = pid if whole else (field, pid)     # what a book says and what the chains show stay apart
+                twin = next((r for r in first.get(key, ()) if whole or _fold(r.get("name_ar")) == name), None) \
+                    if pid else None
+                if not twin:
+                    first.setdefault(key, []).append(row)
+                    kept.append(row)
+                    continue
+                for books in ("books", "books_ar", "spellings_ar"):
+                    if twin.get(books) or row.get(books):
+                        twin[books] = list(dict.fromkeys((twin.get(books) or []) + (row.get(books) or [])))
+                ids = list(dict.fromkeys((twin.get("narration_ids") or []) + (row.get("narration_ids") or [])))
+                most = max(twin.get("narrations") or 0, row.get("narrations") or 0)
+                if ids:
+                    twin["narration_ids"] = ids
+                if ids or most:
+                    twin["narrations"] = max(most, len(ids))
+                merged += 1
+            if field in doc:
+                doc[field] = kept
+    return merged
+
+
+def links_set(documents, items):
+    """Last of all: links a rule took off or never made, each with the words that settle it."""
+    pages = {d["person_id"]: d for d in documents if not d.get("moved_to")}
+    done = 0
+    for item in items:
+        if item["page"] not in pages or item["link"] not in pages:
+            continue
+        row = next((r for f in ("narrated_", "chain_") for r in pages[item["page"]].get(f + item["side"]) or []
+                    if item["name"] in (r.get("name_ar"), r.get("name"))), None)
+        if row:
+            _link(row, pages[item["link"]])
+            if item.get("name_ar"):
+                row.update(name=item["name_ar"], name_ar=item["name_ar"])
+            done += 1
+    return done
+
+
 def links_corrected(documents, items):
     """Names led to the wrong man, on any page: relatives by a first name, and the list read."""
     pages = {d["person_id"]: d for d in documents if not d.get("moved_to")}
@@ -542,7 +614,8 @@ def links_corrected(documents, items):
                 if item:
                     _link(row, pages[item["to"]]) if item["to"] else _unlink(row)
                     counts["corrected"] += 1
-                elif A_RELATIVE.match(_flat(name)) and row.get("books"):
+                elif A_RELATIVE.match(_flat(name)) and row.get("books") \
+                        and not his_relative(doc, name, pages.get(row["person_id"])):
                     _unlink(row)
                     counts["relatives"] += 1
     return counts
@@ -703,12 +776,16 @@ def finish(documents):
               "teachers and pupils listed twice, made one row": 0,
               "links out of time, left as names": unlink_out_of_time(documents),
               "headings said to be shared by several men": sum(map(say_shared, documents))}
+    counts["links set by the entry's words"] = links_set(documents, _data("khoei_links_set_2026-12-29.json"))
+    joined = joined_entries()
     for doc in documents:
         for row in (r for f in ("narrated_from", "narrated_to") for r in doc.get(f) or []):
             for kin, english in KIN_SAID.values():
                 if row.get("name") == kin:
                     row.update(name=english, name_ar=kin)
         entries = doc.get("entries") or []
+        counts["one man listed twice, made one row"] = counts.get("one man listed twice, made one row", 0) \
+            + same_man_once(doc, any(e.get("source_key") in joined for e in entries))
         if any(e.get("book") == "khoei" for e in entries):
             counts["Imams taken out of the teachers"] += imams_apart(doc)
         if {e.get("book") for e in entries} != {"khoei"} or any(
