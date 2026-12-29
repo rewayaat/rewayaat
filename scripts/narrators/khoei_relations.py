@@ -29,7 +29,8 @@ SAID_BEFORE = re.compile(r"(?:^|[.،:])\s*و?رو[ىيت]\s+(?!عن)([^.:\"]{3,1
 _ROUTE = re.compile(r"السلام|رضي الله|رحمه|غيره|\bعمن\b|\bممن\b|حدثه|ذكره|بسنده|ب[اإ]سناده|بطريق|أيضا|بعينها|\bهذه\b|\bأنه\b|\bقال\b|\bقد\b|\bعنه\b|رواي|\bفي\b")
 _NO_CHAIN = re.compile(r"\s(?:مرسلا|مرفوعا|مقطوعا|بواسطة|بالواسطة)(?!\S)")
 #: Slips of the print, each read against the rest of the entry.
-_SLIPS = (("هاشم بن بريد: روى الشيخ عن علي", "هاشم بن بريد: روى عن علي"),)
+_SLIPS = (("هاشم بن بريد: روى الشيخ عن علي", "هاشم بن بريد: روى عن علي"),
+          ("فقد روى عن أبي. جعفر", "فقد روى عن أبي جعفر"), ("الحسين بن ثوير، بن أبي فاختة", "الحسين بن ثوير بن أبي فاختة"))
 UNNAMED = re.compile(r"^(?:رجل|رجال|بعض|عدة|جماعة|غير|من\s|عمن|ممن|شيخ\s+من|شيخه|جمع|أحد|واحد|كثير(?! بن)|آخر|غلام|"
                      r"مولى\s+له|امرأة|رسول|النبي|أصحاب|جماعات|جميع|هذا|ذلك|ما\s|(?:ها|هم|هما|كتاب|مشايخ|خلق|سائر|فلان|فضلاء|علماء|أكثر|جملة|تلامذ\S*|أثنى|مترضيا|سورة|بعنوان|تأتي|أنه|الرجلين|على|كل|الثقة|سجستان|احدة|رى|الرحمان)(?:\s|$))")
 #: Words opening with a wāw that is their own; any other is «and».
@@ -223,11 +224,36 @@ def _list_mended(text):
     return re.sub(r"(ورو[ىي] عنه )(.*?)(?=\.\s*(?!و)|$)", whole, text, count=1)
 
 
+#: Where the entry takes up again after a remark: a full statement of whom he heard and who heard him.
+_TAKEN_UP = re.compile(r"[.]\s*(?=و?رو[ىي] عن\s[^.]{3,120}?،\s*ورو[ىي]\s)|(?=وقع (?:بهذا العنوان|بعنوان) في)")
+
+
+def _without_remarks(text):
+    """The entry without what «أقول» opens. A remark on one chain in the middle of an entry had
+    ended the reading there, and all he states below it was lost (al-Sindī, ʿAbd Allāh b. al-Ḥasan)."""
+    first, *remarks = text.split("أقول")
+    out = [first]
+    for remark in remarks:
+        again = _TAKEN_UP.search(remark)
+        if again:
+            out.append(remark[again.start():].lstrip(". "))
+    return " . ".join(out)
+
+
+def _punctuated(text):
+    """His formulas where the print misplaced a stop: «موردا فقد روى», «فقد، روى», «وروى عنه: فلان»."""
+    text = re.sub(r"[.،]?\s*فقد،?\s+(رو[ىي] عن\s)", r". فقد \1", text)
+    text = re.sub(r"(ورو[ىي] عنه):\s", r"\1 ", text)
+    # «الفقيه» among the Imams is one of them, not the book that ends a list
+    return re.sub(r"،? والفقيه(?: العسكري)?(?=[^.:]{0,40}عليهم السلام|\s*\(عليهم السلام)", "", text)
+
+
 def read(text):
     """(teachers, students, left out) that this entry states, each as al-Khoei prints it."""
-    text = _own_words(_flat(text)).split("أقول")[0]
+    text = _own_words(_flat(text))
     for slip, meant in _SLIPS:
         text = text.replace(slip, meant)
+    text = _punctuated(_without_remarks(text))
     # «روى عن جعفر عن أبيه عليهما السلام» is al-Ṣādiq from his father
     text = re.sub(r"(عن )جعفر(?=،? عن (?:أبيه|آبائه)،? علي?ه(?:ما|م)? السلام)", r"\1جعفر بن محمد عليه السلام", text)
     text = re.sub(r"\(\s*(عليه(?:ما|م)? السلام)\s*\)", r"\1", text)     # an Imam's blessing is kept
@@ -615,6 +641,10 @@ def last_fixes(documents, items):
         fields = ("imams_from",) if item["side"] == "imams" else ("narrated_" + item["side"], "chain_" + item["side"])
         found = [(f, r) for f in fields for r in doc.get(f) or [] if item["name"] in (r.get("name_ar"), r.get("name"))]
         him = now(item.get("link"))
+        if item["do"] == "add" and item["side"] == "imams":
+            _an_imam(doc, item["name"], item.get("imam"))
+            counts["add"] += 1
+            continue
         if item["do"] == "add":
             if any(him and r.get("person_id") == him["person_id"] or _row_name(r) == _row_name(item)
                    for f in fields for r in doc.get(f) or []):
@@ -840,7 +870,8 @@ _IMAM_IN_FULL = {"النبي": "i00", "رسول الله": "i00", "امير ال
                  "العبد الصالح موسي بن جعفر": "i07", "ابو ابراهيم موسي بن جعفر": "i07", "ابو ابراهيم الكاظم": "i07",
                  "ابو الحسن علي بن موسي الرضا": "i08", "الرضا علي بن موسي": "i08", "محمد بن علي الرضا": "i09",
                  "ابو الحسن علي بن محمد": "i10", "ابو محمد الحسن بن علي العسكري": "i11",
-                 "ابو محمد الحسن بن علي": "i11"}
+                 "ابو محمد الحسن بن علي": "i11", "الحسن بن علي بن محمد": "i11",
+                 "ابو جعفر محمد بن علي بن موسي": "i09"}
 _PRAISE = re.compile(r"\s*(?:[(\[](?:مرسلا|بالقراءة|In |Not )[^)\]]*[)\]]|\(?\s*(?:عليه(?:ما|م)? السلام|صلي الله عليه.*?)\s*\)?)\s*$")
 
 
@@ -897,6 +928,65 @@ def one_name_once(documents):
                 count += 1
             if doc.get(field):
                 doc[field] = kept
+    return count
+
+
+_OBLIQUE = {"أبيه": "أبوه", "أخيه": "أخوه"}
+
+
+def one_father(documents):
+    """«أبيه» and «أبوه» in one list are one father, and he is written «أبوه» wherever he stands."""
+    count = 0
+    for doc in documents:
+        for field in ("narrated_from", "narrated_to", "chain_from", "chain_to"):
+            kept, first = [], {}
+            for row in doc.get(field) or []:
+                name = _flat(row.get("name_ar"))
+                if name in _OBLIQUE or name in _OBLIQUE.values():
+                    name = _OBLIQUE.get(name, name)
+                    row["name_ar"] = name
+                    there = first.get(name)
+                    if there and (not there.get("person_id") or not row.get("person_id")
+                                  or there["person_id"] == row["person_id"]):
+                        if row.get("person_id") and not there.get("person_id"):
+                            there.update({k: row[k] for k in _LINK if row.get(k)})
+                        _joined(there, row)
+                        count += 1
+                        continue
+                    first.setdefault(name, row)
+                kept.append(row)
+            if doc.get(field):
+                doc[field] = kept
+    return count
+
+
+def _joined(first, row):
+    """What the second row of one man adds to the first."""
+    for key in ("books", "books_ar", "narration_ids"):
+        if row.get(key):
+            first[key] = list(dict.fromkeys([*(first.get(key) or []), *row[key]]))
+    if first.get("narration_ids"):
+        first["narrations"] = len(first["narration_ids"])
+
+
+def tanqih_row_joined(documents):
+    """The Tanqīḥ's name for a man al-Khoei's list already leads to is his second row, not a second man."""
+    count = 0
+    for doc in documents:
+        if {e.get("book") for e in doc.get("entries") or []} != {"khoei"}:
+            continue
+        for side in ("from", "to"):
+            rows = [r for f in ("narrated_" + side, "chain_" + side) for r in doc.get(f) or [] if r.get("person_id")]
+            for row in [r for r in rows if r.get("books_ar") == ["تنقيح المقال"]]:
+                first = next((r for r in rows if r is not row and r["person_id"] == row["person_id"]), None)
+                if not first:
+                    continue
+                _joined(first, row)
+                rows = [r for r in rows if r is not row]
+                for field in ("narrated_" + side, "chain_" + side):
+                    if doc.get(field):
+                        doc[field] = [r for r in doc[field] if r is not row]
+                count += 1
     return count
 
 
@@ -959,4 +1049,6 @@ def finish(documents):
         doc["chain_only_count"] = len(doc.get("chain_from") or []) + len(doc.get("chain_to") or [])
     counts["Imams written in English among the teachers, put with the Imams"] = imams_in_english(documents)
     counts["names printed twice in one list, made one row"] = one_name_once(documents)
+    counts["fathers written two ways, made one row"] = one_father(documents)
+    counts["the Tanqīḥ's second row for a man already linked, joined to the first"] = tanqih_row_joined(documents)
     return counts

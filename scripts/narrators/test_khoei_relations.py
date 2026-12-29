@@ -187,6 +187,55 @@ class EveryPageTest(unittest.TestCase):
         self.assertEqual([r.get("imam_id") or r["name_ar"] for r in doc["imams_from"]],
                          ["i00", "أبو جعفر", "i08", "رجل من أصحاب رسول الله"])
 
+    def test_a_father_in_two_cases_is_one_row_unless_led_to_two_men(self):
+        doc = {"chain_from": [{"name_ar": "أبيه", "books": ["A"]}, {"name_ar": "أبوه", "books": ["B"], "person_id": "n1"},
+                              {"name_ar": "أبيه", "person_id": "n2"}]}
+        self.assertEqual(k.one_father([doc]), 1)
+        self.assertEqual([(r["name_ar"], r["person_id"]) for r in doc["chain_from"]], [("أبوه", "n1"), ("أبوه", "n2")])
+        self.assertEqual(doc["chain_from"][0]["books"], ["A", "B"])
+
+    def test_the_tanqihs_second_row_for_a_man_is_joined_to_the_first(self):
+        rows = lambda: {"chain_to": [{"name_ar": "الصدوق", "person_id": "n1", "books_ar": ["معجم رجال الحديث"]},
+                                     {"name_ar": "الشيخ الصدوق", "person_id": "n1", "books_ar": ["تنقيح المقال"]}]}
+        doc, older = {**rows(), "entries": [{"book": "khoei"}]}, {**rows(), "entries": [{"book": "najashi"}]}
+        self.assertEqual(k.tanqih_row_joined([doc, older]), 1)
+        self.assertEqual(doc["chain_to"][0]["books_ar"], ["معجم رجال الحديث", "تنقيح المقال"])
+        self.assertEqual(len(older["chain_to"]), 2)
+
+    def test_an_imams_title_goes_with_the_imams(self):
+        doc = {"person_id": "n1", "chain_from": [{"name_ar": "صاحب الدار"}]}
+        k.last_fixes([doc], [{"page": "n1", "side": "from", "name": "صاحب الدار", "do": "drop"},
+                             {"page": "n1", "side": "imams", "name": "صاحب الدار عليه السلام", "do": "add"}])
+        self.assertEqual(doc["chain_from"], [])
+        self.assertEqual([r["name_ar"] for r in doc["imams_from"]], ["صاحب الدار"])
+
+
+class ReadsOn(unittest.TestCase):
+    """Whole lists lost to a remark, a title or a misplaced stop."""
+
+    def test_reads_on_after_a_remark(self):
+        text = ("السندي: روى عن أبان، وروى عنه حماد. الكافي: الحديث 1. أقول: في بعض النسخ السدوسي بدل السندي. "
+                "وروى عن الفضيل بن يسار، وروى عنه علي بن الحسن بن فضال. التهذيب: الحديث 9.")
+        teachers, students, _ = k.read(text)
+        self.assertIn("الفضيل بن يسار", teachers)
+        self.assertIn("علي بن الحسن بن فضال", students)
+
+    def test_a_remark_about_another_man_stays_out(self):
+        text = ("سعد: روى عن أبان، وروى عنه حماد. أقول: هو غير سعد بن علي، فقد روى عنه النجاشي بواسطتين. "
+                "وروى عنه سلمة على ما تقدم.")
+        teachers, students, _ = k.read(text)
+        self.assertEqual((teachers, students), (["أبان"], ["حماد"]))
+
+    def test_the_faqih_among_the_imams_does_not_end_the_list(self):
+        text = ("سليمان بن جعفر: وقع بهذا العنوان في إسناد جملة من الروايات. فقد روى عن أبي عبد الله، والفقيه، "
+                "وأبي الحسن الرضا، عليهم السلام. وعن إسحاق صاحب الحيتان، وهشام بن سالم. وروى عنه بكر بن صالح.")
+        self.assertIn("هشام بن سالم", k.read(text)[0])
+
+    def test_stops_the_print_misplaced(self):
+        text = ("الفضل: وقع بهذا العنوان في إسناد جملة من الروايات تبلغ تسعة عشر موردا فقد روى عن حماد بن عيسى، "
+                "وصفوان. وروى عنه: أبان بن عثمان، وموسى بن بكر.")
+        self.assertEqual(k.read(text)[:2], (["حماد بن عيسى", "صفوان"], ["أبان بن عثمان", "موسى بن بكر"]))
+
 
 if __name__ == "__main__":
     unittest.main()

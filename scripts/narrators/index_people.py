@@ -1481,7 +1481,8 @@ def clean_text(text):
 
 #: The last entry of each volume of the Muʿjam runs into the volume's own back matter: its table
 #: of signs («رموز الكتاب ج: للجزء…»), and in the last volume the author's closing words.
-BOOK_END = re.compile(r"\s*\(?(?:رموز الكتاب\)?\s*:?\s*ج\s*:|الحمد لله على إتمامه\.\s*قد وقع الفراغ).*$", re.S)
+BOOK_END = re.compile(r"\s*\(?(?:رموز الكتاب\)?\s*:?\s*ج\s*:|الحمد لله على إتمامه\.\s*قد وقع الفراغ).*$"
+                      r"|\s*\(\s*[ء-ي]\s*-\s*[ء-ي]\s*\)\s*$", re.S)
 
 
 def text_of(profile, arabic=True):
