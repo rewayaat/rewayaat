@@ -299,6 +299,14 @@ class ListsRunOn(unittest.TestCase):
     def test_one_chain_still_ends_at_the_man_above(self):
         self.assertEqual(k.read("فلان: روى عن أحمد، عن أبيه، وروى عنه محمد بن يحيى.")[:2], (["أحمد"], ["محمد بن يحيى"]))
 
+    def test_man_keeps_his_name_when_an_imams_kunya_was_folded_into_his_row(self):
+        text = "ابن سنان: روى عن أبي الحسن عليه السلام، وعن معاوية بن عمار، وروى عنه يونس. الكافي"
+        doc = {"entries": [{"book": "khoei", "text_ar": text}], "chain_from": [
+            {"name": "أبو الحسن", "name_ar": "أبو الحسن", "person_id": "n1", "books_ar": ["معجم رجال الحديث"],
+             "spellings_ar": ["أبي الحسن", "معاوية بن عمار"]}]}
+        k.imams_apart(doc)
+        self.assertEqual([(r["name_ar"], r["person_id"]) for r in doc["chain_from"]], [("معاوية بن عمار", "n1")])
+
 
 if __name__ == "__main__":
     unittest.main()

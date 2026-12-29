@@ -950,6 +950,13 @@ def imams_apart(doc):
                         re.search(re.escape(bare.split(None, 1)[-1]) + _BLESSED, t) for t in texts))):
                 _an_imam(doc, name)
                 moved += 1
+                # «أبي الحسن» had been taken for a spelling of a man in the same list: he stays
+                own = [n for n in row.get("spellings_ar") or []
+                       if _fold(_BLESSING.sub("", _flat(n))) not in blessed and _fold(n) in plain]
+                if own:
+                    full = max(own, key=len)
+                    row.update(name=full, name_ar=full, spellings_ar=[n for n in own if n != full])
+                    kept.append(row)
             else:
                 kept.append(row)
         if field in doc or kept:

@@ -12446,8 +12446,10 @@
   "his": "أحمد بن عبد الرحيم أبو الصخر",
   "side": "to",
   "name": "أحمد ابن محمد بن خالد",
-  "do": "drop",
-  "why": "he heard it from another man, who had it from him: «روى عنه …، عن بعض أصحابه، عنه»"
+  "do": "name",
+  "why": "direct in his other entry: «وروى مرفوعا، عن أبي الحسن عليه السلام، وروى عنه أحمد بن أبي عبد الله»",
+  "name_ar": "أحمد بن أبي عبد الله",
+  "link": "n000205"
  },
  {
   "page": "n060106",
@@ -12627,5 +12629,441 @@
   "why": "al-Khoei prints the two names apart; the kunya alone was taken for a spelling of the full name",
   "name": "أبو زكريا",
   "do": "add"
+ },
+ {
+  "page": "n039186",
+  "his": "أبو داود",
+  "side": "to",
+  "name": "المسعودي",
+  "do": "unlink",
+  "why": "a pupil of a man who heard Zayd b. Arqam's pupils is not the historian who died in 346"
+ },
+ {
+  "page": "n003825",
+  "his": "إسحاق الأحمر",
+  "side": "to",
+  "name": "والد علي",
+  "do": "unlink",
+  "why": "«روى علي عن أبيه، عنه» does not say which ʿAlī"
+ },
+ {
+  "page": "n024565",
+  "his": "أبو إسماعيل",
+  "side": "from",
+  "name": "الفضليل بن يسار",
+  "do": "drop",
+  "why": "a misprint of «الفضيل بن يسار», already a row"
+ },
+ {
+  "page": "n016046",
+  "his": "الأوزاعي",
+  "side": "to",
+  "name": "الأوزاعي",
+  "do": "drop",
+  "why": "he himself"
+ },
+ {
+  "page": "n008610",
+  "his": "شاذويه بن الحسين",
+  "side": "imams",
+  "name": "محمد بن علي الباقر",
+  "do": "drop",
+  "why": "told in al-Kashshī's account of Muḥammad b. Sinān, of the time of the ninth Imam"
+ },
+ {
+  "page": "n008610",
+  "his": "شاذويه بن الحسين",
+  "side": "imams",
+  "name": "أبو جعفر",
+  "do": "add",
+  "imam": "i09",
+  "why": "told in al-Kashshī's account of Muḥammad b. Sinān, of the time of the ninth Imam"
+ },
+ {
+  "page": "n005509",
+  "his": "تغلب بن الضحاك",
+  "side": "from",
+  "name": "بشر بن جعفر الجعفي",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n006526",
+  "his": "الحسين بن أبي لبابة",
+  "side": "from",
+  "name": "داود أبي هاشم الجعفري",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n036935",
+  "his": "الحسن بن سليمان بن هلال",
+  "side": "from",
+  "name": "عبد الله بن هلال (عمه)",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n003978",
+  "his": "الحسن بن أبي الحسين الفارسي",
+  "side": "from",
+  "name": "عبد اللّه بن الحسن بن زيد",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n003978",
+  "his": "الحسن بن أبي الحسين الفارسي",
+  "side": "from",
+  "name": "عبد اللّه بن الحسين بن زيد بن علي",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n005091",
+  "his": "إسماعيل بن صالح بن عقبة",
+  "side": "from",
+  "name": "صالح ابن عقبة بن قيس",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n006603",
+  "his": "الحسين بن سدير",
+  "side": "from",
+  "name": "سدير",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n006822",
+  "his": "الحسين بن عبد الله البرقي",
+  "side": "from",
+  "name": "عبد الله البرقي",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n004278",
+  "his": "أحمد بن علي بن يقطين",
+  "side": "from",
+  "name": "أبيه علي بن يقطين",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "أبوه",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n004306",
+  "his": "أحمد بن القاسم العجلي",
+  "side": "from",
+  "name": "أحمد ابن يحيى المعروف ب:كرد",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n004605",
+  "his": "أحمد بن محمد بن الحسن بن سهل",
+  "side": "to",
+  "name": "بن قولويه",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n004717",
+  "his": "أحمد بن مسرور",
+  "side": "to",
+  "name": "محمد بن بحر",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n004754",
+  "his": "أحمد بن يحيى الطحان",
+  "side": "to",
+  "name": "أحمد بن سليمان الكوفي",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n005603",
+  "his": "الجارود بن أبي سبرة الهذلي",
+  "side": "to",
+  "name": "ربعي بن عبد اللّه",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n006412",
+  "his": "الحسن بن محمد بن الحسن السيرافي",
+  "side": "to",
+  "name": "وهبان البصري",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n006512",
+  "his": "الحسين بن إبراهيم القزويني",
+  "side": "from",
+  "name": "محمد بن وهبان",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n006595",
+  "his": "الحسين بن ردة",
+  "side": "from",
+  "name": "الحسن بن أبي علي الفضل ابن الحسن الطبرسي",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n008161",
+  "his": "سعيد بن أبي راشد",
+  "side": "from",
+  "name": "يعلى العامري",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n008161",
+  "his": "سعيد بن أبي راشد",
+  "side": "to",
+  "name": "عبد الله بن عثمان",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n008392",
+  "his": "سليمان بن عباد",
+  "side": "to",
+  "name": "علي بن الحسن الميثمي / التيمي",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n008405",
+  "his": "سليمان بن عمر السراج",
+  "side": "to",
+  "name": "رزق اللّه بن أبي العلاء",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n011344",
+  "his": "فرات بن إبراهيم",
+  "side": "from",
+  "name": "الحسين بن سعيد",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n003808",
+  "his": "إبراهيم بن ناجية",
+  "side": "to",
+  "name": "زكريا المؤمن",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n008121",
+  "his": "سعد بن عبد الملك بن عمير",
+  "side": "to",
+  "name": "أنس بن عياض الليثي",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n004127",
+  "his": "أحمد بن الحسن التيمي",
+  "side": "to",
+  "name": "عليّ بن الحسن التيمي",
+  "do": "drop",
+  "why": "the same man as another row of this list"
+ },
+ {
+  "page": "n005091",
+  "his": "إسماعيل بن صالح بن عقبة",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000556",
+  "why": "named in full in his entry"
+ },
+ {
+  "page": "n008161",
+  "his": "سعيد بن أبي راشد",
+  "side": "from",
+  "name": "يعلى بن مرة العامري",
+  "do": "link",
+  "link": "n039109",
+  "why": "named in full in his entry"
+ },
+ {
+  "page": "n003808",
+  "his": "إبراهيم بن ناجية",
+  "side": "to",
+  "name": "أبو عبد الله زكريا المؤمن",
+  "do": "link",
+  "link": "n000478",
+  "why": "named in full in his entry"
+ },
+ {
+  "page": "n008121",
+  "his": "سعد بن عبد الملك بن عمير",
+  "side": "to",
+  "name": "أبو ضمرة أنس بن عياض الليثي",
+  "do": "link",
+  "link": "n000291",
+  "why": "named in full in his entry"
+ },
+ {
+  "page": "n004127",
+  "his": "أحمد بن الحسن التيمي",
+  "side": "to",
+  "name": "علي بن الحسن",
+  "do": "link",
+  "link": "n000702",
+  "why": "named in full in his entry"
+ },
+ {
+  "page": "n010820",
+  "his": "علي بن يوسف بن المطهر",
+  "side": "to",
+  "name": "ابن أخيه فخر الدين محمد بن الحسن بن يوسف",
+  "do": "link",
+  "link": "n003059",
+  "why": "named in full in his entry"
+ },
+ {
+  "page": "n008691",
+  "his": "شهرآشوب المازندراني",
+  "side": "to",
+  "name": "حفيده محمد بن علي بن شهرآشوب",
+  "do": "link",
+  "link": "n015858",
+  "why": "named in full in his entry"
+ },
+ {
+  "page": "n008691",
+  "his": "شهرآشوب المازندراني",
+  "side": "to",
+  "name": "ابنه علي",
+  "do": "link",
+  "link": "n010559",
+  "why": "named in full in his entry"
+ },
+ {
+  "page": "n024388",
+  "his": "سليمان",
+  "side": "from",
+  "name": "علي بن الحسين",
+  "do": "drop",
+  "why": "the fourth Imam: «وعلي بن الحسين، وأبي عبد الله، وأبي الحسن، عليهم السلام»"
+ },
+ {
+  "page": "n037097",
+  "his": "الحسين بن محمد",
+  "side": "from",
+  "name": "احد",
+  "do": "drop",
+  "why": "«عن غير واحد»"
+ },
+ {
+  "page": "n037452",
+  "his": "سعيد",
+  "side": "from",
+  "name": "احد",
+  "do": "drop",
+  "why": "«عن غير واحد»"
+ },
+ {
+  "page": "n026243",
+  "his": "محمد بن حمزة العلوي",
+  "side": "imams",
+  "name": "علي بن محمد الهادي",
+  "do": "drop",
+  "why": "«عن علي بن محمد، أو محمد بن علي الهاشمي»: not the Imam"
+ },
+ {
+  "page": "n067538",
+  "his": "محمد بن عيسى",
+  "side": "from",
+  "name": "علي بن محمد",
+  "do": "unlink",
+  "why": "a name of several men"
+ },
+ {
+  "page": "n013365",
+  "his": "محمد بن مقرن",
+  "side": "from",
+  "name": "أبوه",
+  "do": "add",
+  "why": "«عن محمد بن مقرن ابن عبد الله بن زمعة، عن أبيه، عن جده»"
+ },
+ {
+  "page": "n013365",
+  "his": "محمد بن مقرن",
+  "side": "to",
+  "name": "يونس",
+  "do": "add",
+  "why": "«عن محمد بن عيسى، عن يونس، عن محمد بن مقرن»"
+ },
+ {
+  "page": "n038835",
+  "his": "محمد بن محمد",
+  "side": "from",
+  "name": "علي بن محمد",
+  "do": "add",
+  "why": "«وروى عن علي بن محمد، وروى عنه محمد بن همام»"
+ },
+ {
+  "page": "n038835",
+  "his": "محمد بن محمد",
+  "side": "from",
+  "name": "علي بن محمد بن رباح",
+  "do": "add",
+  "why": "«وروى عن علي بن محمد بن رباح»"
+ },
+ {
+  "page": "n008489",
+  "his": "سهل بن جمهور",
+  "side": "to",
+  "name": "الحسن بن علي العلوي",
+  "do": "add",
+  "link": "n006330",
+  "why": "«وروى عنه الحسن بن علي العلوي»"
+ },
+ {
+  "page": "n011808",
+  "his": "مبارك",
+  "side": "to",
+  "name": "عبد الرحمان بن المهدي",
+  "do": "add",
+  "why": "«وروى عنه عبد الرحمان بن المهدي»"
+ },
+ {
+  "page": "n015849",
+  "his": "ابن سنان",
+  "side": "from",
+  "name": "معاوية بن عمار",
+  "do": "add",
+  "link": "n001121",
+  "why": "«ومسمع كردين البصري، ومعاوية بن عمار»"
+ },
+ {
+  "page": "n005509",
+  "his": "تغلب بن الضحاك",
+  "side": "from",
+  "name": "بشر بن جعفر الجعفي أبي الوليد",
+  "do": "link",
+  "link": "n027331",
+  "why": "his entry: «بشر بن جعفر: الجعفي أبو الوليد … وروى عنه تغلب بن الضحاك»"
  }
 ]
