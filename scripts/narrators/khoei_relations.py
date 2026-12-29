@@ -308,11 +308,29 @@ def one_row_each(doc):
     return merged
 
 
+def say_shared(doc):
+    """Say on a page headed by a name several men share that it is one, in al-Khoei's terms."""
+    entries = doc.get("entries") or []
+    text = entries[0].get("text_ar") or "" if len(entries) == 1 else ""
+    said = re.search(r"[^.]*مشترك[^.]*(?:\.|$)", text)
+    if not said or entries[0].get("book") != "khoei" or doc.get("display_ar") == "أبو بصير":
+        return False    # of «أبو بصير» he says whom it means, not that it is anybody's guess
+    doc["blurb"] = "Several narrators share this name, al-Khoei says"
+    doc["blurb_ar"] = "اسم مشترك بين أكثر من راو عند السيد الخوئي"
+    if "التمييز" in said.group(0):
+        doc["blurb"] += ", and are told apart by who narrates from them and whom they narrate from"
+        doc["blurb_ar"] += "، والتمييز بالراوي والمروي عنه"
+    doc["blurb"] += "."
+    doc["blurb_ar"] += "."
+    return True
+
+
 def finish(documents):
     """The last pass over the pages known from al-Khoei alone, once every row is in place."""
     counts = {"rows his sentence puts on the other side, taken off": 0,
               "teachers and pupils listed twice, made one row": 0,
-              "links out of time, left as names": unlink_out_of_time(documents)}
+              "links out of time, left as names": unlink_out_of_time(documents),
+              "headings said to be shared by several men": sum(map(say_shared, documents))}
     for doc in documents:
         entries = doc.get("entries") or []
         if {e.get("book") for e in entries} != {"khoei"} or any(

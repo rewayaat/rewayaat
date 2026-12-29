@@ -88,6 +88,13 @@ class Relations(unittest.TestCase):
     def test_two_pages_are_two_men(self):
         self.assertFalse(k._same_row({"name": "محمد بن علي", "person_id": "a"}, {"name": "محمد بن علي", "person_id": "b"}))
 
+    def test_a_shared_name_is_said_to_be_shared(self):
+        doc = {"display_ar": "معمر", "blurb": "", "entries": [{"book": "khoei", "text_ar":
+               "معمر: روى عن أبيه. أقول: معمر هذا مشترك بين جماعة، والتمييز إنما بالراوي والمروي عنه."}]}
+        self.assertTrue(k.say_shared(doc))
+        self.assertIn("told apart by", doc["blurb"])
+        self.assertFalse(k.say_shared({"display_ar": "زيد", "entries": [{"book": "khoei", "text_ar": "زيد: ثقة."}]}))
+
 
 if __name__ == "__main__":
     unittest.main()
