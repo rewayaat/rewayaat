@@ -229,6 +229,9 @@ def read(text):
     # «روى عن جعفر عن أبيه عليهما السلام» is al-Ṣādiq from his father
     text = re.sub(r"(عن )جعفر(?=،? عن (?:أبيه|آبائه)،? علي?ه(?:ما|م)? السلام)", r"\1جعفر بن محمد عليه السلام", text)
     text = re.sub(r"\(\s*(عليه(?:ما|م)? السلام)\s*\)", r"\1", text)     # an Imam's blessing is kept
+    if re.search(r"(?<!\S)رويا عن", text):       # two brothers under one heading: «رويا عن أبيهما، وروى عنهما»
+        text = re.sub(r"(?<!\S)(و?)رويا عن", r"\1روى عن", text)
+        text = re.sub(r"(?<!\S)(و?رو[ىي] عنه|أبيه|أخوه|أخيه)ما(?![ء-ي])", r"\1", text)
     text = re.sub(r"(?<!\S)(" + _KIN_WORD + r"):\s", r"\1 ", text)          # «ابن أخيه: علي بن الحسن»
     text = re.sub(r"(?<!\S)بن \(([^)]{3,40})\)(?=\s*(?:[.،]|$))", r"بن \1", text)          # «إسحاق بن (محمد النخعي)»
     text = _list_mended(_imams_blessed(text))
@@ -316,9 +319,13 @@ def bears_out(name, side, texts):
 def tested(rows, side, texts, names_him, title, title_ar):
     """The rows with al-Khoei's name taken off those his entry does not bear out."""
     kept = []
+    # «أبوه» is what the page says and «روى عن أبيه» what he wrote
+    written = {his: kin for kin, (his, _) in KIN_SAID.items() if kin != his}
     for row in rows:
+        kin = written.get(row["name"])
         if title in row["books"] and (
-                all(names_him(row["name"], text) == "absent" for text in texts)
+                (not any(re.search(r"(?<!\S)" + kin + r"(?:ما)?(?![ء-ي])", _flat(text)) for text in texts) if kin
+                 else all(names_him(row["name"], text) == "absent" for text in texts))
                 or (row.get("name_ar") and not bears_out(row["name_ar"], side, texts))):
             row = dict(row, books=[b for b in row["books"] if b != title],
                        books_ar=[b for b in row["books_ar"] if b != title_ar])
@@ -581,6 +588,17 @@ def rows_corrected(documents, items):
             continue
         field = "chain_" + item["side"]
         rows = doc.get(field) or []
+        if item["do"] == "add":              # stated in the entry, and lost on the way to the page
+            if not any(_row_name(r) == _row_name(item) for f in (field, "narrated_" + item["side"])
+                       for r in doc.get(f) or []):
+                added = {"name": item["name"], "name_ar": item["name"], "kind": "person",
+                         "books": ["Muʿjam Rijāl al-Ḥadīth"], "books_ar": ["معجم رجال الحديث"],
+                         "stated": False, "unsaid": False}
+                if item.get("link") in pages:
+                    _link(added, pages[item["link"]])
+                doc[field] = rows + [added]
+                done += 1
+            continue
         row = next((r for r in rows if (r.get("name_ar") or r.get("name")) == item["name"]
                     and r.get("books_ar") == ["معجم رجال الحديث"]), None)
         if not row:

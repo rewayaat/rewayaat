@@ -23,6 +23,24 @@ class Rows(unittest.TestCase):
         self.assertEqual([r["name_ar"] for r in doc["chain_from"]], ["علي بن مهزيار"])
         self.assertEqual(doc["narrated_from"][0]["person_id"], "n1")
 
+    def test_father_stands_in_the_entry_as_abihi(self):
+        rows = [{**row("أبوه"), "stated": True}]
+        held = lambda name, text: "absent"
+        for text in ("بدر: روى عن أبيه، وروى عنه سعد.", "أخوا علي: رويا عن أبيهما، وروى عنهما علي."):
+            self.assertEqual(len(K.tested(rows, "from", [text], held, *KHOEI["books"], *KHOEI["books_ar"])), 1)
+        self.assertEqual(K.tested(rows, "from", ["بدر: روى عن سعد."], held, *KHOEI["books"], *KHOEI["books_ar"]), [])
+
+    def test_two_brothers_under_one_heading(self):
+        self.assertEqual(K.read("أخوا علي بن الحسن: رويا عن أبيهما، وروى عنهما علي بن الحسن أخوهما. التهذيب")[:2],
+                         (["أبوه"], ["علي بن الحسن"]))
+
+    def test_a_stated_name_is_added_once(self):
+        docs = [{"person_id": "n1", "chain_from": []}]
+        item = {"page": "n1", "side": "from", "name": "محمد بن علي", "his": "محمد بن علي", "do": "add"}
+        K.rows_corrected(docs, [item])
+        K.rows_corrected(docs, [item])
+        self.assertEqual([r["name"] for r in docs[0]["chain_from"]], ["محمد بن علي"])
+
     def test_two_men_stay_two(self):
         doc = {"display_ar": "س", "narrated_to": [row("محمد بن الحسين")], "chain_to": [row("محمد بن الحسن")]}
         self.assertEqual(K.one_row_each(doc), 0)

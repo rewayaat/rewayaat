@@ -898,7 +898,9 @@ def sources_by_name(statements, stated_keys, key_of, text_for, own_words=None):
         # audit scored the relation fields lowest of the six, and at the level of one name
         # only 34.4% of 771 were upheld. Set aside the ones the passage does not hold and
         # the rest read 73.3%, at the cost of 7 names in 419 that an auditor would have kept.
-        says = relation_evidence.names_him(name, text_for(key), whole_arabic, fold_english)
+        # «أبوه» read from «روى عن أبيه» stands in the entry in another case
+        says = "named" if item.get("read") and name in khoei_relations.KIN_SAID else \
+            relation_evidence.names_him(name, text_for(key), whole_arabic, fold_english)
         if says == "named" and own_words is not None and relation_evidence.relayed_only(
                 name, text_for(key), whole_arabic, own_words):
             # in the chain the book was handed down by, above the man who heard it from him
