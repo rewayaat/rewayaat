@@ -44,7 +44,7 @@ class Relations(unittest.TestCase):
 
     def test_shared_headings_are_left_and_the_index_is_kept_apart(self):
         self.assertEqual(k.statements("khoei:1", {}, "أحمد: مشترك بين جماعة. روى عن بكر."), ([], []))
-        rows = k.statements("khoei:1", {}, "زيد: روى عن بكر. وقع بهذا العنوان في إسناد عدة. روى عن خالد.")[0]
+        rows = k.statements("khoei:1", {}, "زيد: روى عن بكر، وروى عنه علي. وقع بهذا العنوان في إسناد عدة. روى عن خالد.")[0]
         self.assertEqual([(r["value"], r["key"]) for r in rows], [("بكر", "khoei:1"), ("خالد", None)])
 
     def test_a_servant_of_an_imam_is_not_the_imam(self):
@@ -54,6 +54,25 @@ class Relations(unittest.TestCase):
     def test_brothers_named_with_their_father_once(self):
         self.assertEqual(self.read("زيد: روى عن الحسين والحسن ابني سعيد، وروى عنه بكر.")[0], [])
         self.assertEqual(self.read("زيد: روى عن بكر، والحسين، والحسن ابني سعيد.")[0], ["بكر"])
+
+    def test_what_his_entry_does_not_bear_out(self):
+        text = ["محمد بن الحسين: روى عمن حدثه، عن ربعي بن عبد الله، وروى عنه الحسين بن سعيد. الكافي."]
+        self.assertFalse(k.bears_out("الحسين بن سعيد", "from", text))
+        self.assertTrue(k.bears_out("الحسين بن سعيد", "to", text))
+        text = ["زيد: روى عن أبيه، عن ربعي بن عبد الله، وروى عنه بكر. وروى عن علي بن سعد، وروى عنه خالد."]
+        self.assertFalse(k.bears_out("ربعي بن عبد الله", "from", text))
+        self.assertTrue(k.bears_out("علي بن سعد", "from", text))
+
+    def test_the_pupils_printed_as_teachers(self):
+        self.assertEqual(self.read("عنبسة: روى عن أبي حمزة، وجابر. وروى عن ابن سنان، وابن محبوب."),
+                         (["أبو حمزة", "جابر"], []))
+
+    def test_a_link_out_of_time_is_taken_off(self):
+        docs = [{"person_id": "a", "entries": [{"book": "khoei"}], "imam_ordinals": [4],
+                 "narrated_from": [{"name": "معاوية بن عمار", "person_id": "b"}]},
+                {"person_id": "b", "entries": [{"book": "tusi"}], "imam_ordinals": [6]}]
+        self.assertEqual(k.unlink_out_of_time(docs), 1)
+        self.assertNotIn("person_id", docs[0]["narrated_from"][0])
 
 
 if __name__ == "__main__":

@@ -167,7 +167,12 @@ def read(text):
     against = " ".join(re.findall(r"بدل\s+([^.،]{2,60})", text))
     found = {"عن": [], "عنه": []}
     left = []
-    for m in SAID.finditer(text):
+    said = list(SAID.finditer(text))
+    if len(said) > 1 and all(m.group(1) == "عن" for m in said) and not re.search(r"عنه", text):
+        # «روى عن أبي حمزة … وروى عن ابن سنان، وابن محبوب» and no «عنه» anywhere: the second is
+        # his pupils with the hāʾ lost in print (ʿAnbasa, al-Naḥḥās). The book does not say which.
+        said = said[:1]
+    for m in said:
         for name in map(_tidy, _listed(text[m.end():])):
             if _NOT_ONE.search(name):
                 left.append((name, "not one man's name"))
@@ -183,3 +188,86 @@ def read(text):
             elif name not in found[m.group(1)]:
                 found[m.group(1)].append(name)
     return ([_nominative(n) for n in found["عن"]], [_nominative(n) for n in found["عنه"]], left)
+
+
+def _fold(text):
+    text = re.sub("[أإآ]", "ا", _flat(text)).replace("ى", "ي").replace("ة", "ه")
+    return re.sub(r"(?<!\S)ابن(?!\S)", "بن", re.sub(r"(?<!\S)(?:ابي|ابا)(?!\S)", "ابو", text))
+
+
+def _above_him(text):
+    """What stands behind the first teacher: «روى عن أبيه، *عن فلان عن فلان*»."""
+    return [m.span(1) for m in re.finditer(
+        r"(?<!\S)و?روي عن (?!ه)[^.]*?(?<!و)(?<!\S)(عن [^.]*?)(?=،? ?و?روي|\.|$)", text)]
+
+
+def bears_out(name, side, texts):
+    """Does al-Khoei's entry say this man is his teacher («from») or pupil («to»)?
+
+    The first reading of the book listed names his entry does not hold, men further up the chain
+    than the one he narrated from, and pupils as teachers. Where the entry is whole on the page
+    each can be tested: the name must be there, not on the other side of the sentence only, and
+    not only behind another teacher.
+    """
+    name = _fold(name)
+    own, other = set(), set()
+    for text in texts:
+        teachers, students, _ = read(text)
+        mine, theirs = (teachers, students) if side == "from" else (students, teachers)
+        own |= {_fold(n) for n in mine}
+        other |= {_fold(n) for n in theirs}
+    if name in own:
+        return True
+    if name in other:
+        return False
+    if len(name.split()) < 2:
+        return True                # a bare word cannot be tested by where it stands
+    places = []
+    for text in map(_fold, texts):
+        spans = _above_him(text)
+        for m in re.finditer(r"(?<!\S)" + re.escape(name) + r"(?![ء-ي])", text):
+            places.append(any(a <= m.start() < b for a, b in spans))
+    return not (side == "from" and places and all(places))
+
+
+def tested(rows, side, texts, names_him, title, title_ar):
+    """The rows with al-Khoei's name taken off those his entry does not bear out."""
+    kept = []
+    for row in rows:
+        if title in row["books"] and (
+                all(names_him(row["name"], text) == "absent" for text in texts)
+                or (row.get("name_ar") and not bears_out(row["name_ar"], side, texts))):
+            row = dict(row, books=[b for b in row["books"] if b != title],
+                       books_ar=[b for b in row["books_ar"] if b != title_ar])
+            if not row["books"]:
+                continue
+        kept.append(row)
+    return kept
+
+
+def unlink_out_of_time(documents, gap=1):
+    """A teacher or pupil who kept company with Imams more than a generation off is not linked.
+
+    al-Khoei heads one entry «رشيد» for a man who narrated from the fourth Imam and for one who
+    narrated from Muʿāwiya b. ʿAmmār; the name stays as he prints it, without the link.
+    """
+    when = {d["person_id"]: [i for i in d.get("imam_ordinals") or [] if i] for d in documents}
+    count = 0
+    for doc in documents:
+        books = {e.get("book") for e in doc.get("entries") or []}
+        if books != {"khoei"}:
+            continue
+        mine = when[doc["person_id"]] or [
+            int(r["imam_id"][1:]) for r in doc.get("imams_from") or []
+            if r.get("stated") and re.match(r"i\d\d$", r.get("imam_id") or "") and r["imam_id"] != "i00"]
+        if not mine:
+            continue
+        for field in ("narrated_from", "narrated_to", "chain_from", "chain_to"):
+            for row in doc.get(field) or []:
+                his = when.get(row.get("person_id"))
+                if his and (min(his) - max(mine) > gap if field.endswith("from")
+                            else min(mine) - max(his) > gap):
+                    for key in ("person_id", "slug", "display_ar", "display_en", "settled_by"):
+                        row.pop(key, None)
+                    count += 1
+    return count

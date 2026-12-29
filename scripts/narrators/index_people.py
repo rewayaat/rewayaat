@@ -946,6 +946,7 @@ BLESSING = re.compile(r"عليه السلام|عليهما السلام|عليه
                       r"صلى الله عليه وآله|صلى الله عليه وآله وسلم|^الإمام\s+|^الامام\s+|^امام\s+")
 PAREN = re.compile(r"\(([^)]*)\)")
 IMAM_STATS = Counter()
+KHOEI_TESTED = Counter()
 HANDED_ON = Counter()  # was also named RELAYED, which shadowed the table of quoted rijālīs
 REREAD = Counter()
 #: Grades a reviewer read and quoted from a man's own entry, where no lexicon can read them:
@@ -3147,6 +3148,26 @@ def document(person, source, headless):
 
     all_from = settle_imams(all_from, imams | read_imams, True)
     all_to = settle_imams(all_to, imams | read_imams, False)
+    if whole_khoei and not any("مشترك" in text_of(source[k]) for k in entry_keys):
+        # his whole entry is on the page: what it does not say of the man is not credited to it
+        texts = [text_of(source[k]) for k in entry_keys]
+        held = lambda name, text: relation_evidence.names_him(name, text, whole_arabic, fold_english)
+        named = {"khoei": BOOK_TITLE["khoei"], "ar": BOOK_TITLE_AR["khoei"]}
+
+        def by_his_words(rows, side):
+            people = khoei_relations.tested([r for r in rows if r["kind"] != "imam"], side, texts, held,
+                                            named["khoei"], named["ar"])
+            ours = []
+            for row in (r for r in rows if r["kind"] == "imam"):
+                ordinal = re.match(r"i(\d\d)$", row.get("imam_id") or "")
+                k = int(ordinal.group(1)) if ordinal else None
+                if (side == "to" or row["stated"] or k is None or row["books"] != [named["khoei"]]
+                        or k in imams or imams_said.said(entries, {k})):
+                    ours.append(row)
+            KHOEI_TESTED["not in his entry, taken off"] += len(rows) - len(people) - len(ours)
+            return people + ours
+
+        all_from, all_to = by_his_words(all_from, "from"), by_his_words(all_to, "to")
     narrated_from, chain_from, imams_from, unsaid_from = split(all_from)
     narrated_to, chain_to, imams_to, unsaid_to = split(all_to)
 
@@ -3851,6 +3872,9 @@ def main():
         print(f"  {len(settled):,} rows a judge settled, where no name reaches one man")
     counts["teacher and student rows joined to another naming the same man"] = \
         relations_join.join(documents, settled, registry_moves())
+    print(f"  {khoei_relations.unlink_out_of_time(documents):,} links on al-Khoei-only pages out of "
+          f"time, left as names; {KHOEI_TESTED['not in his entry, taken off']:,} rows his entry "
+          "does not hold taken off")
     named, pointer_pages = points_elsewhere(documents)
     counts[f"of {pointer_pages} pages that are only a pointer, the ones now naming "
            "the man the book points at"] = named
