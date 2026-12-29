@@ -1,466 +1,610 @@
 [
-{
-"hadith": "Al-Amali-Saduq:264",
-"step": 5,
-"name": "عمرو بن زياد",
-"was": "n000805",
-"person": "n011066",
-"why": "the printed name is not the linked man’s"
-},
-{
-"hadith": "Man-La-Yahduruh-al-Faqih-Volume-4-Saduq:899",
-"step": 2,
-"name": "عَمْرِو بْنِ زِيَادٍ",
-"was": "n000805",
-"person": "n011066",
-"why": "the printed name is not the linked man’s"
-},
-{
-"hadith": "Al-Kafi-Volume-6-Kulayni:1491",
-"step": 3,
-"name": "خَالِدِ بْنِ مُحَمَّدٍ",
-"was": "n007388",
-"person": "n007387",
-"why": "al-Khoei files this very chain under another man of the name"
-},
-{
-"hadith": "Man-La-Yahduruh-al-Faqih-Volume-5-Saduq:61",
-"step": 11,
-"name": "الحسين بن موسى النخّاس",
-"was": "n006959",
-"person": "n006958",
-"why": "the printed name is not the linked man’s"
-},
-{
-"hadith": "Man-La-Yahduruh-al-Faqih-Volume-5-Saduq:61",
-"step": 14,
-"name": "إبراهيم بن الحسن",
-"was": "n036354",
-"person": "n036353",
-"why": "al-Khoei files this very chain under another man of the name"
-},
-{
-"hadith": "Tahdhib-al-Ahkam-Volume-1-Tusi:1510",
-"step": 1,
-"name": "مُوسَى بْنِ عِيسَى",
-"was": "n035067",
-"person": "n038997",
-"why": "al-Khoei files this very chain under another man of the name"
-},
-{
-"hadith": "Tahdhib-al-Ahkam-Volume-5-Tusi:1537",
-"step": 1,
-"name": "مُحَمَّدِ بْنِ اَلْحَسَنِ بْنِ عَلاَّنٍ",
-"was": "n003045",
-"person": "n042423",
-"why": "the printed name is not the linked man’s"
-},
-{
-"hadith": "Man-La-Yahduruh-al-Faqih-Volume-5-Saduq:166",
-"step": 5,
-"name": "المسمعيّ",
-"was": "n000590",
-"person": "n016199",
-"why": "the man now linked lived too far from his neighbours"
-},
-{
-"hadith": "Al-Kafi-Volume-1-Kulayni:822",
-"step": 2,
-"name": "ابْنِ مُحْرِزٍ",
-"was": "n006218",
-"person": "n015995",
-"why": "the man now linked lived too far from his neighbours"
-},
-{
-"hadith": "Tahdhib-al-Ahkam-Volume-1-Tusi:1307",
-"step": 2,
-"name": "مُوسَى بْنِ عِيسَى",
-"was": "n035067",
-"person": "n038997",
-"why": "al-Khoei files this very chain under another man of the name"
-},
-{
-"hadith": "Al-Kafi-Volume-1-Kulayni:1242",
-"step": 2,
-"name": "أَحْمَدَ بْنِ مُحَمَّدِ بْنِ عَلِيٍّ",
-"was": "n004265",
-"person": "n004626",
-"why": "the man now linked lived too far from his neighbours"
-},
-{
-"hadith": "Tahdhib-al-Ahkam-Volume-2-Tusi:1448",
-"step": 3,
-"name": "مُوسَى بْنِ عِيسَى",
-"was": "n035067",
-"person": "n038997",
-"why": "al-Khoei files this very chain under another man of the name"
-},
-{
-"hadith": "Al-Kafi-Volume-3-Kulayni:1014",
-"step": 2,
-"name": "مُحَمَّدِ بْنِ الْحَسَنِ بْنِ عَلاَّنٍ",
-"was": "n003045",
-"person": "n042423",
-"why": "the printed name is not the linked man’s"
-},
-{
-"hadith": "Tahdhib-al-Ahkam-Volume-2-Tusi:940",
-"step": 2,
-"name": "مُوسَى بْنِ عِيسَى",
-"was": "n035067",
-"person": "n038997",
-"why": "al-Khoei files this very chain under another man of the name"
-},
-{
-"hadith": "Man-La-Yahduruh-al-Faqih-Volume-3-Saduq:284",
-"step": 1,
-"name": "أَحْمَدَ بْنِ اَلْحَارِثِ",
-"was": "n000269",
-"person": "n036386",
-"why": "the man now linked lived too far from his neighbours"
-},
-{
-"hadith": "Al-Kafi-Volume-8-Kulayni:438",
-"step": 1,
-"name": "حَمْزَةَ بْنِ عُبَيْدٍ",
-"was": "n027751",
-"person": "n007206",
-"why": "the printed name is not the linked man’s"
-},
-{
-"hadith": "Al-Kafi-Volume-2-Kulayni:2088",
-"step": 2,
-"name": "بَدْرٍ",
-"was": "n005301",
-"person": "n005299",
-"why": "the man now linked lived too far from his neighbours"
-},
-{
-"hadith": "Al-Kafi-Volume-4-Kulayni:720",
-"step": 2,
-"name": "أَحْمَدَ بْنِ مُحَمَّدٍ الْقَلانِسِيِّ",
-"was": "n000939",
-"person": "n004706",
-"why": "the printed name is not the linked man’s"
-},
-{
-"hadith": "Al-Kafi-Volume-2-Kulayni:2228",
-"step": 3,
-"name": "جَعْفَرِ بْنِ يُونُسَ",
-"was": "n000328",
-"person": "n005815",
-"why": "the man now linked lived too far from his neighbours"
-},
-{
-"hadith": "Al-Kafi-Volume-8-Kulayni:576",
-"step": 4,
-"name": "أَحْمَدَ بْنِ إِسْمَاعِيلَ",
-"was": "n002202",
-"person": "n036380",
-"why": "the man now linked lived too far from his neighbours"
-},
-{
-"hadith": "Kamil-al-Ziyarat-Qummi:108",
-"step": 11,
-"name": "عَبْدِ الْعَزِيزِ",
-"was": "n009363",
-"person": "n037918",
-"why": "the man now linked lived too far from his neighbours"
-},
-{
-"hadith": "Al-Kafi-Volume-1-Kulayni:1104",
-"step": 3,
-"name": "مُحَمَّدِ بْنِ عِيسَى الْقُمِّيِّ",
-"was": "n000922",
-"person": "n035674",
-"why": "al-Khoei cites this chain: «هذا محمد بن عيسى بن عبد الله بن سعد الأشعري المتقدم»"
-},
-{
-"hadith": "Al-Kafi-Volume-4-Kulayni:1164",
-"step": 3,
-"name": "ابْنِ دَرَّاجٍ",
-"was": "n067510",
-"person": "n000349",
-"why": "al-Khoei on this chain: «ابن دراج … الظاهر أنه جميل بن دراج»"
-},
-{
-"hadith": "Al-Kafi-Volume-5-Kulayni:15",
-"step": 4,
-"name": "مَعْمَرٍ",
-"was": "n024518",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-2-Kulayni:370",
-"step": 5,
-"name": "عِمْرَانَ",
-"was": "n038457",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-2-Kulayni:518",
-"step": 3,
-"name": "مَعْمَرٍ",
-"was": "n024518",
-"person": "n013929",
-"why": "al-Khoei’s entry on Maʿmar b. Rāshid: from al-Zuhrī, and ʿAbd al-Razzāq from him"
-},
-{
-"hadith": "Al-Kafi-Volume-2-Kulayni:1107",
-"step": 6,
-"name": "مَعْمَرٍ",
-"was": "n024518",
-"person": "n013929",
-"why": "al-Khoei’s entry on Maʿmar b. Rāshid: from al-Zuhrī, and ʿAbd al-Razzāq from him"
-},
-{
-"hadith": "Al-Kafi-Volume-5-Kulayni:321",
-"step": 4,
-"name": "حَبِيبٍ",
-"was": "n005962",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-6-Kulayni:1808",
-"step": 2,
-"name": "عَبْدِ اللَّهِ بْنِ أَحْمَدَ",
-"was": "n037940",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-5-Kulayni:84",
-"step": 3,
-"name": "مَعْمَرٍ",
-"was": "n024518",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-6-Kulayni:2029",
-"step": 5,
-"name": "مُحَمَّدِ بْنِ الْفَضْلِ",
-"was": "n038813",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-3-Kulayni:1853",
-"step": 2,
-"name": "عَبْدِ الله بْنِ أَحْمَدَ",
-"was": "n037940",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-2-Kulayni:680",
-"step": 3,
-"name": "عَبْدِ الله بْنِ إِبْرَاهِيمَ",
-"was": "n037935",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-5-Kulayni:457",
-"step": 2,
-"name": "عَبْدِ الرَّحْمَنِ بْنِ مُحَمَّدٍ",
-"was": "n037869",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-1-Kulayni:32",
-"step": 3,
-"name": "مُوسَى بْنِ عَبْدِ الله",
-"was": "n014165",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Kamil-al-Ziyarat-Qummi:443",
-"step": 5,
-"name": "حَبِيبٍ",
-"was": "n005962",
-"person": "n000392",
-"why": "al-Khoei on this chain: «ولا يبعد أن يكون الواقع في كامل الزيارات هو الخثعمي»; again under him: «هو حبيب بن معلل الخثعمي»"
-},
-{
-"hadith": "Al-Kafi-Volume-3-Kulayni:2133",
-"step": 2,
-"name": "عَمْرٍو",
-"was": "n038421",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-4-Kulayni:244",
-"step": 4,
-"name": "مُحَمَّدِ بْنِ يَزِيدَ",
-"was": "n038886",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-3-Kulayni:462",
-"step": 4,
-"name": "عَبْدِ الرَّحْمَنِ بْنِ مُحَمَّدٍ",
-"was": "n037869",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-2-Kulayni:1152",
-"step": 5,
-"name": "مَعْمَرٍ",
-"was": "n024518",
-"person": "n013929",
-"why": "al-Khoei’s entry on Maʿmar b. Rāshid: from al-Zuhrī, and ʿAbd al-Razzāq from him"
-},
-{
-"hadith": "Al-Kafi-Volume-1-Kulayni:1276",
-"step": 2,
-"name": "عَبْدِ الله بْنِ أَحْمَدَ",
-"was": "n037940",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-2-Kulayni:229",
-"step": 4,
-"name": "عَمْرٍو",
-"was": "n038421",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-5-Kulayni:177",
-"step": 2,
-"name": "عَبْدِ الرَّحْمَنِ بْنِ مُحَمَّدٍ",
-"was": "n037869",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-5-Kulayni:1369",
-"step": 3,
-"name": "عَبْدِ الرَّحْمَنِ بْنِ مُحَمَّدٍ",
-"was": "n037869",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-5-Kulayni:1773",
-"step": 1,
-"name": "عَبْدِ اللهِ بْنِ أَحْمَدَ",
-"was": "n037940",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-2-Kulayni:1900",
-"step": 2,
-"name": "مُحَمَّدِ بْنِ عَبْدِ الْعَزِيزِ",
-"was": "n038757",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-6-Kulayni:1736",
-"step": 7,
-"name": "عَمْرٍو",
-"was": "n038421",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-6-Kulayni:1409",
-"step": 4,
-"name": "مُحَمَّدِ بْنِ عَبْدِ الْعَزِيزِ",
-"was": "n038757",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-6-Kulayni:1336",
-"step": 4,
-"name": "مُحَمَّدِ بْنِ يَزِيدَ",
-"was": "n038886",
-"person": null,
-"why": "al-Khoei says several men share this name; the page names no one man"
-},
-{
-"hadith": "Al-Kafi-Volume-3-Kulayni:1153",
-"step": 2,
-"name": "هِشَامُ بْنُ إِبْرَاهِيمَ",
-"was": "n001193",
-"person": "n029472",
-"why": "al-Khoei cites this chain in his entry on the bare name, which he calls one with al-Aḥmar; al-ʿAbbāsī is another man"
-},
-{
-"hadith": "Tahdhib-al-Ahkam-Volume-2-Tusi:207",
-"step": 2,
-"name": "هِشَامُ بْنُ إِبْرَاهِيمَ",
-"was": "n001193",
-"person": "n029472",
-"why": "al-Khoei cites this chain in his entry on the bare name, which he calls one with al-Aḥmar; al-ʿAbbāsī is another man"
-},
-{
-"hadith": "Al-Kafi-Volume-6-Kulayni:36",
-"step": 4,
-"name": "هِشَامُ بْنُ إِبْرَاهِيمَ",
-"was": "n001193",
-"person": "n029472",
-"why": "al-Khoei cites this chain in his entry on the bare name, which he calls one with al-Aḥmar; al-ʿAbbāsī is another man"
-},
-{
-"hadith": "Al-Istibsar-Volume-3-Tusi:185",
-"step": 3,
-"name": "هشام بن إبراهيم",
-"was": "n001193",
-"person": "n029472",
-"why": "al-Khoei cites this chain in his entry on the bare name, which he calls one with al-Aḥmar; al-ʿAbbāsī is another man"
-},
-{
-"hadith": "Mujam-al-Ahadith-al-Mutabara-Muhsini:398",
-"step": 3,
-"name": "هشام بن إبراهيم الختلي",
-"was": "n001193",
-"person": "n046812",
-"why": "al-Khoei: Hishām b. Ibrāhīm al-Khuttalī is al-Mashriqī, and is not al-ʿAbbāsī"
-},
-{
-"hadith": "Mujam-al-Ahadith-al-Mutabara-Muhsini:245",
-"step": 3,
-"name": "هشام بن إبراهيم الختلي",
-"was": "n001193",
-"person": "n046812",
-"why": "al-Khoei: Hishām b. Ibrāhīm al-Khuttalī is al-Mashriqī, and is not al-ʿAbbāsī"
-},
-{
-"hadith": "Al-Istibsar-Volume-4-Tusi:882",
-"step": 1,
-"name": "هشام بن إبراهيم المشرقي",
-"was": "n001193",
-"person": "n046812",
-"why": "al-Khoei: Hishām b. Ibrāhīm al-Khuttalī is al-Mashriqī, and is not al-ʿAbbāsī"
-},
-{
-"hadith": "Al-Tawhid-Saduq:103",
-"step": 4,
-"name": "هشام بن إبراهيم",
-"was": "n001193",
-"person": null,
-"why": "the narrator here quotes al-ʿAbbāsī, so he is not al-ʿAbbāsī; no book says which other Hishām b. Ibrāhīm he is"
-},
-{
-"hadith": "Al-Amali-Mufid:344",
-"step": 3,
-"name": "محمد بن المثنى",
-"was": "n013246",
-"person": null,
-"why": "this man narrates from Shabāba b. Sawwār; al-Khoei’s entry names no such teacher"
-}
+ {
+  "hadith": "Al-Amali-Saduq:264",
+  "step": 5,
+  "name": "عمرو بن زياد",
+  "was": "n000805",
+  "person": "n011066",
+  "why": "the printed name is not the linked man’s"
+ },
+ {
+  "hadith": "Man-La-Yahduruh-al-Faqih-Volume-4-Saduq:899",
+  "step": 2,
+  "name": "عَمْرِو بْنِ زِيَادٍ",
+  "was": "n000805",
+  "person": "n011066",
+  "why": "the printed name is not the linked man’s"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-6-Kulayni:1491",
+  "step": 3,
+  "name": "خَالِدِ بْنِ مُحَمَّدٍ",
+  "was": "n007388",
+  "person": "n007387",
+  "why": "al-Khoei files this very chain under another man of the name"
+ },
+ {
+  "hadith": "Man-La-Yahduruh-al-Faqih-Volume-5-Saduq:61",
+  "step": 11,
+  "name": "الحسين بن موسى النخّاس",
+  "was": "n006959",
+  "person": "n006958",
+  "why": "the printed name is not the linked man’s"
+ },
+ {
+  "hadith": "Man-La-Yahduruh-al-Faqih-Volume-5-Saduq:61",
+  "step": 14,
+  "name": "إبراهيم بن الحسن",
+  "was": "n036354",
+  "person": "n036353",
+  "why": "al-Khoei files this very chain under another man of the name"
+ },
+ {
+  "hadith": "Tahdhib-al-Ahkam-Volume-1-Tusi:1510",
+  "step": 1,
+  "name": "مُوسَى بْنِ عِيسَى",
+  "was": "n035067",
+  "person": "n038997",
+  "why": "al-Khoei files this very chain under another man of the name"
+ },
+ {
+  "hadith": "Tahdhib-al-Ahkam-Volume-5-Tusi:1537",
+  "step": 1,
+  "name": "مُحَمَّدِ بْنِ اَلْحَسَنِ بْنِ عَلاَّنٍ",
+  "was": "n003045",
+  "person": "n042423",
+  "why": "the printed name is not the linked man’s"
+ },
+ {
+  "hadith": "Man-La-Yahduruh-al-Faqih-Volume-5-Saduq:166",
+  "step": 5,
+  "name": "المسمعيّ",
+  "was": "n000590",
+  "person": "n016199",
+  "why": "the man now linked lived too far from his neighbours"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-1-Kulayni:822",
+  "step": 2,
+  "name": "ابْنِ مُحْرِزٍ",
+  "was": "n006218",
+  "person": "n015995",
+  "why": "the man now linked lived too far from his neighbours"
+ },
+ {
+  "hadith": "Tahdhib-al-Ahkam-Volume-1-Tusi:1307",
+  "step": 2,
+  "name": "مُوسَى بْنِ عِيسَى",
+  "was": "n035067",
+  "person": "n038997",
+  "why": "al-Khoei files this very chain under another man of the name"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-1-Kulayni:1242",
+  "step": 2,
+  "name": "أَحْمَدَ بْنِ مُحَمَّدِ بْنِ عَلِيٍّ",
+  "was": "n004265",
+  "person": "n004626",
+  "why": "the man now linked lived too far from his neighbours"
+ },
+ {
+  "hadith": "Tahdhib-al-Ahkam-Volume-2-Tusi:1448",
+  "step": 3,
+  "name": "مُوسَى بْنِ عِيسَى",
+  "was": "n035067",
+  "person": "n038997",
+  "why": "al-Khoei files this very chain under another man of the name"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-3-Kulayni:1014",
+  "step": 2,
+  "name": "مُحَمَّدِ بْنِ الْحَسَنِ بْنِ عَلاَّنٍ",
+  "was": "n003045",
+  "person": "n042423",
+  "why": "the printed name is not the linked man’s"
+ },
+ {
+  "hadith": "Tahdhib-al-Ahkam-Volume-2-Tusi:940",
+  "step": 2,
+  "name": "مُوسَى بْنِ عِيسَى",
+  "was": "n035067",
+  "person": "n038997",
+  "why": "al-Khoei files this very chain under another man of the name"
+ },
+ {
+  "hadith": "Man-La-Yahduruh-al-Faqih-Volume-3-Saduq:284",
+  "step": 1,
+  "name": "أَحْمَدَ بْنِ اَلْحَارِثِ",
+  "was": "n000269",
+  "person": "n036386",
+  "why": "the man now linked lived too far from his neighbours"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-8-Kulayni:438",
+  "step": 1,
+  "name": "حَمْزَةَ بْنِ عُبَيْدٍ",
+  "was": "n027751",
+  "person": "n007206",
+  "why": "the printed name is not the linked man’s"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-2-Kulayni:2088",
+  "step": 2,
+  "name": "بَدْرٍ",
+  "was": "n005301",
+  "person": "n005299",
+  "why": "the man now linked lived too far from his neighbours"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-4-Kulayni:720",
+  "step": 2,
+  "name": "أَحْمَدَ بْنِ مُحَمَّدٍ الْقَلانِسِيِّ",
+  "was": "n000939",
+  "person": "n004706",
+  "why": "the printed name is not the linked man’s"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-2-Kulayni:2228",
+  "step": 3,
+  "name": "جَعْفَرِ بْنِ يُونُسَ",
+  "was": "n000328",
+  "person": "n005815",
+  "why": "the man now linked lived too far from his neighbours"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-8-Kulayni:576",
+  "step": 4,
+  "name": "أَحْمَدَ بْنِ إِسْمَاعِيلَ",
+  "was": "n002202",
+  "person": "n036380",
+  "why": "the man now linked lived too far from his neighbours"
+ },
+ {
+  "hadith": "Kamil-al-Ziyarat-Qummi:108",
+  "step": 11,
+  "name": "عَبْدِ الْعَزِيزِ",
+  "was": "n009363",
+  "person": "n037918",
+  "why": "the man now linked lived too far from his neighbours"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-1-Kulayni:1104",
+  "step": 3,
+  "name": "مُحَمَّدِ بْنِ عِيسَى الْقُمِّيِّ",
+  "was": "n000922",
+  "person": "n035674",
+  "why": "al-Khoei cites this chain: «هذا محمد بن عيسى بن عبد الله بن سعد الأشعري المتقدم»"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-4-Kulayni:1164",
+  "step": 3,
+  "name": "ابْنِ دَرَّاجٍ",
+  "was": "n067510",
+  "person": "n000349",
+  "why": "al-Khoei on this chain: «ابن دراج … الظاهر أنه جميل بن دراج»"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-5-Kulayni:15",
+  "step": 4,
+  "name": "مَعْمَرٍ",
+  "was": "n024518",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-2-Kulayni:370",
+  "step": 5,
+  "name": "عِمْرَانَ",
+  "was": "n038457",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-2-Kulayni:518",
+  "step": 3,
+  "name": "مَعْمَرٍ",
+  "was": "n024518",
+  "person": "n013929",
+  "why": "al-Khoei’s entry on Maʿmar b. Rāshid: from al-Zuhrī, and ʿAbd al-Razzāq from him"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-2-Kulayni:1107",
+  "step": 6,
+  "name": "مَعْمَرٍ",
+  "was": "n024518",
+  "person": "n013929",
+  "why": "al-Khoei’s entry on Maʿmar b. Rāshid: from al-Zuhrī, and ʿAbd al-Razzāq from him"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-5-Kulayni:321",
+  "step": 4,
+  "name": "حَبِيبٍ",
+  "was": "n005962",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-6-Kulayni:1808",
+  "step": 2,
+  "name": "عَبْدِ اللَّهِ بْنِ أَحْمَدَ",
+  "was": "n037940",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-5-Kulayni:84",
+  "step": 3,
+  "name": "مَعْمَرٍ",
+  "was": "n024518",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-6-Kulayni:2029",
+  "step": 5,
+  "name": "مُحَمَّدِ بْنِ الْفَضْلِ",
+  "was": "n038813",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-3-Kulayni:1853",
+  "step": 2,
+  "name": "عَبْدِ الله بْنِ أَحْمَدَ",
+  "was": "n037940",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-2-Kulayni:680",
+  "step": 3,
+  "name": "عَبْدِ الله بْنِ إِبْرَاهِيمَ",
+  "was": "n037935",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-5-Kulayni:457",
+  "step": 2,
+  "name": "عَبْدِ الرَّحْمَنِ بْنِ مُحَمَّدٍ",
+  "was": "n037869",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-1-Kulayni:32",
+  "step": 3,
+  "name": "مُوسَى بْنِ عَبْدِ الله",
+  "was": "n014165",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Kamil-al-Ziyarat-Qummi:443",
+  "step": 5,
+  "name": "حَبِيبٍ",
+  "was": "n005962",
+  "person": "n000392",
+  "why": "al-Khoei on this chain: «ولا يبعد أن يكون الواقع في كامل الزيارات هو الخثعمي»; again under him: «هو حبيب بن معلل الخثعمي»"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-3-Kulayni:2133",
+  "step": 2,
+  "name": "عَمْرٍو",
+  "was": "n038421",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-4-Kulayni:244",
+  "step": 4,
+  "name": "مُحَمَّدِ بْنِ يَزِيدَ",
+  "was": "n038886",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-3-Kulayni:462",
+  "step": 4,
+  "name": "عَبْدِ الرَّحْمَنِ بْنِ مُحَمَّدٍ",
+  "was": "n037869",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-2-Kulayni:1152",
+  "step": 5,
+  "name": "مَعْمَرٍ",
+  "was": "n024518",
+  "person": "n013929",
+  "why": "al-Khoei’s entry on Maʿmar b. Rāshid: from al-Zuhrī, and ʿAbd al-Razzāq from him"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-1-Kulayni:1276",
+  "step": 2,
+  "name": "عَبْدِ الله بْنِ أَحْمَدَ",
+  "was": "n037940",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-2-Kulayni:229",
+  "step": 4,
+  "name": "عَمْرٍو",
+  "was": "n038421",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-5-Kulayni:177",
+  "step": 2,
+  "name": "عَبْدِ الرَّحْمَنِ بْنِ مُحَمَّدٍ",
+  "was": "n037869",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-5-Kulayni:1369",
+  "step": 3,
+  "name": "عَبْدِ الرَّحْمَنِ بْنِ مُحَمَّدٍ",
+  "was": "n037869",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-5-Kulayni:1773",
+  "step": 1,
+  "name": "عَبْدِ اللهِ بْنِ أَحْمَدَ",
+  "was": "n037940",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-2-Kulayni:1900",
+  "step": 2,
+  "name": "مُحَمَّدِ بْنِ عَبْدِ الْعَزِيزِ",
+  "was": "n038757",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-6-Kulayni:1736",
+  "step": 7,
+  "name": "عَمْرٍو",
+  "was": "n038421",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-6-Kulayni:1409",
+  "step": 4,
+  "name": "مُحَمَّدِ بْنِ عَبْدِ الْعَزِيزِ",
+  "was": "n038757",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-6-Kulayni:1336",
+  "step": 4,
+  "name": "مُحَمَّدِ بْنِ يَزِيدَ",
+  "was": "n038886",
+  "person": null,
+  "why": "al-Khoei says several men share this name; the page names no one man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-3-Kulayni:1153",
+  "step": 2,
+  "name": "هِشَامُ بْنُ إِبْرَاهِيمَ",
+  "was": "n001193",
+  "person": "n029472",
+  "why": "al-Khoei cites this chain in his entry on the bare name, which he calls one with al-Aḥmar; al-ʿAbbāsī is another man"
+ },
+ {
+  "hadith": "Tahdhib-al-Ahkam-Volume-2-Tusi:207",
+  "step": 2,
+  "name": "هِشَامُ بْنُ إِبْرَاهِيمَ",
+  "was": "n001193",
+  "person": "n029472",
+  "why": "al-Khoei cites this chain in his entry on the bare name, which he calls one with al-Aḥmar; al-ʿAbbāsī is another man"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-6-Kulayni:36",
+  "step": 4,
+  "name": "هِشَامُ بْنُ إِبْرَاهِيمَ",
+  "was": "n001193",
+  "person": "n029472",
+  "why": "al-Khoei cites this chain in his entry on the bare name, which he calls one with al-Aḥmar; al-ʿAbbāsī is another man"
+ },
+ {
+  "hadith": "Al-Istibsar-Volume-3-Tusi:185",
+  "step": 3,
+  "name": "هشام بن إبراهيم",
+  "was": "n001193",
+  "person": "n029472",
+  "why": "al-Khoei cites this chain in his entry on the bare name, which he calls one with al-Aḥmar; al-ʿAbbāsī is another man"
+ },
+ {
+  "hadith": "Mujam-al-Ahadith-al-Mutabara-Muhsini:398",
+  "step": 3,
+  "name": "هشام بن إبراهيم الختلي",
+  "was": "n001193",
+  "person": "n046812",
+  "why": "al-Khoei: Hishām b. Ibrāhīm al-Khuttalī is al-Mashriqī, and is not al-ʿAbbāsī"
+ },
+ {
+  "hadith": "Mujam-al-Ahadith-al-Mutabara-Muhsini:245",
+  "step": 3,
+  "name": "هشام بن إبراهيم الختلي",
+  "was": "n001193",
+  "person": "n046812",
+  "why": "al-Khoei: Hishām b. Ibrāhīm al-Khuttalī is al-Mashriqī, and is not al-ʿAbbāsī"
+ },
+ {
+  "hadith": "Al-Istibsar-Volume-4-Tusi:882",
+  "step": 1,
+  "name": "هشام بن إبراهيم المشرقي",
+  "was": "n001193",
+  "person": "n046812",
+  "why": "al-Khoei: Hishām b. Ibrāhīm al-Khuttalī is al-Mashriqī, and is not al-ʿAbbāsī"
+ },
+ {
+  "hadith": "Al-Tawhid-Saduq:103",
+  "step": 4,
+  "name": "هشام بن إبراهيم",
+  "was": "n001193",
+  "person": null,
+  "why": "the narrator here quotes al-ʿAbbāsī, so he is not al-ʿAbbāsī; no book says which other Hishām b. Ibrāhīm he is"
+ },
+ {
+  "hadith": "Al-Amali-Mufid:344",
+  "step": 3,
+  "name": "محمد بن المثنى",
+  "was": "n013246",
+  "person": null,
+  "why": "this man narrates from Shabāba b. Sawwār; al-Khoei’s entry names no such teacher"
+ },
+ {
+  "hadith": "Al-Tawhid-Saduq:335",
+  "step": 3,
+  "name": "العباس بن عمرو الفقيمي",
+  "was": "n033298",
+  "person": "n077512",
+  "why": "al-Khoei: al-ʿAbbās b. ʿAmr al-Fuqaymī narrates from Hishām b. al-Ḥakam; al-ʿAbbās b. ʿUmayr has only his own line in al-Ṭūsī"
+ },
+ {
+  "hadith": "Al-Tawhid-Saduq:236",
+  "step": 3,
+  "name": "العباس بن عمرو الفقيمي",
+  "was": "n033298",
+  "person": "n077512",
+  "why": "al-Khoei: al-ʿAbbās b. ʿAmr al-Fuqaymī narrates from Hishām b. al-Ḥakam; al-ʿAbbās b. ʿUmayr has only his own line in al-Ṭūsī"
+ },
+ {
+  "hadith": "Al-Tawhid-Saduq:115",
+  "step": 3,
+  "name": "العباس بن عمرو",
+  "was": "n033298",
+  "person": "n077512",
+  "why": "al-Khoei: al-ʿAbbās b. ʿAmr al-Fuqaymī narrates from Hishām b. al-Ḥakam; al-ʿAbbās b. ʿUmayr has only his own line in al-Ṭūsī"
+ },
+ {
+  "hadith": "Maani-al-Akhbar-Saduq:44",
+  "step": 3,
+  "name": "العباس بن عمرو الفقيمي",
+  "was": "n033298",
+  "person": "n077512",
+  "why": "al-Khoei: al-ʿAbbās b. ʿAmr al-Fuqaymī narrates from Hishām b. al-Ḥakam; al-ʿAbbās b. ʿUmayr has only his own line in al-Ṭūsī"
+ },
+ {
+  "hadith": "Maani-al-Akhbar-Saduq:16",
+  "step": 3,
+  "name": "العباس بن عمرو الفقيمي",
+  "was": "n033298",
+  "person": "n077512",
+  "why": "al-Khoei: al-ʿAbbās b. ʿAmr al-Fuqaymī narrates from Hishām b. al-Ḥakam; al-ʿAbbās b. ʿUmayr has only his own line in al-Ṭūsī"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-1-Kulayni:303",
+  "step": 2,
+  "name": "الْعَبَّاسِ بْنِ عَمْرٍو",
+  "was": "n033298",
+  "person": "n077512",
+  "why": "al-Khoei: al-ʿAbbās b. ʿAmr al-Fuqaymī narrates from Hishām b. al-Ḥakam; al-ʿAbbās b. ʿUmayr has only his own line in al-Ṭūsī"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-1-Kulayni:428",
+  "step": 4,
+  "name": "الْعَبَّاسِ بْنِ عُمَرَ الْفُقَيْمِيِّ",
+  "was": "n033298",
+  "person": "n077512",
+  "why": "al-Khoei: al-ʿAbbās b. ʿAmr al-Fuqaymī narrates from Hishām b. al-Ḥakam; al-ʿAbbās b. ʿUmayr has only his own line in al-Ṭūsī"
+ },
+ {
+  "hadith": "Man-La-Yahduruh-al-Faqih-Volume-5-Saduq:124",
+  "step": 4,
+  "name": "العبّاس بن عمرو الفقيميّ",
+  "was": "n033298",
+  "person": "n077512",
+  "why": "al-Khoei: al-ʿAbbās b. ʿAmr al-Fuqaymī narrates from Hishām b. al-Ḥakam; al-ʿAbbās b. ʿUmayr has only his own line in al-Ṭūsī"
+ },
+ {
+  "hadith": "Al-Amali-Saduq:309",
+  "step": 5,
+  "name": "العباس ابن عمرو الفقيمي",
+  "was": "n033298",
+  "person": "n077512",
+  "why": "al-Khoei: al-ʿAbbās b. ʿAmr al-Fuqaymī narrates from Hishām b. al-Ḥakam; al-ʿAbbās b. ʿUmayr has only his own line in al-Ṭūsī"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-1-Kulayni:297",
+  "step": 2,
+  "name": "الْعَبَّاسِ بْنِ عَمْرٍو",
+  "was": "n033298",
+  "person": "n077512",
+  "why": "al-Khoei: al-ʿAbbās b. ʿAmr al-Fuqaymī narrates from Hishām b. al-Ḥakam; al-ʿAbbās b. ʿUmayr has only his own line in al-Ṭūsī"
+ },
+ {
+  "hadith": "Al-Tawhid-Saduq:187",
+  "step": 3,
+  "name": "العباس بن عمرو",
+  "was": "n033298",
+  "person": "n077512",
+  "why": "al-Khoei: al-ʿAbbās b. ʿAmr al-Fuqaymī narrates from Hishām b. al-Ḥakam; al-ʿAbbās b. ʿUmayr has only his own line in al-Ṭūsī"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-1-Kulayni:218",
+  "step": 2,
+  "name": "عَبَّاسِ بْنِ عَمْرٍو الْفُقَيْمِيِّ",
+  "was": "n033298",
+  "person": "n077512",
+  "why": "al-Khoei: al-ʿAbbās b. ʿAmr al-Fuqaymī narrates from Hishām b. al-Ḥakam; al-ʿAbbās b. ʿUmayr has only his own line in al-Ṭūsī"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-1-Kulayni:225",
+  "step": 2,
+  "name": "الْعَبَّاسِ بْنِ عَمْرٍو الْفُقَيْمِيِّ",
+  "was": "n033298",
+  "person": "n077512",
+  "why": "al-Khoei: al-ʿAbbās b. ʿAmr al-Fuqaymī narrates from Hishām b. al-Ḥakam; al-ʿAbbās b. ʿUmayr has only his own line in al-Ṭūsī"
+ },
+ {
+  "hadith": "Al-Tawhid-Saduq:54",
+  "step": 4,
+  "name": "العباس بن عمرو الفقيمي",
+  "was": "n033298",
+  "person": "n077512",
+  "why": "al-Khoei: al-ʿAbbās b. ʿAmr al-Fuqaymī narrates from Hishām b. al-Ḥakam; al-ʿAbbās b. ʿUmayr has only his own line in al-Ṭūsī"
+ },
+ {
+  "hadith": "Al-Tawhid-Saduq:301",
+  "step": 5,
+  "name": "العباس بن عمرو الفقيمي",
+  "was": "n033298",
+  "person": "n077512",
+  "why": "al-Khoei: al-ʿAbbās b. ʿAmr al-Fuqaymī narrates from Hishām b. al-Ḥakam; al-ʿAbbās b. ʿUmayr has only his own line in al-Ṭūsī"
+ },
+ {
+  "hadith": "Al-Amali-Saduq:105",
+  "step": 7,
+  "name": "سلام المكي",
+  "was": "n008042",
+  "person": "n077511",
+  "why": "al-Khoei has a separate entry for Sallām al-Makkī, naming this narration through ʿAmr b. Nahīk"
+ },
+ {
+  "hadith": "Tahdhib-al-Ahkam-Volume-2-Tusi:404",
+  "step": 4,
+  "name": "سَلاَّمٍ اَلْمَكِّيِّ",
+  "was": "n008042",
+  "person": "n077511",
+  "why": "al-Khoei has a separate entry for Sallām al-Makkī, naming this narration through ʿAmr b. Nahīk"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-8-Kulayni:170",
+  "step": 2,
+  "name": "خَطَّابِ بْنِ مُحَمَّدٍ",
+  "was": "n007436",
+  "person": "n077510",
+  "why": "al-Khoei: «خطاب بن محمد: روى عن الحارث بن المغيرة، وروى عنه ابن محبوب، الروضة: الحديث 169»"
+ }
 ]

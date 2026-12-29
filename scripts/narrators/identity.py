@@ -415,6 +415,9 @@ def registry_state(events):
             state[event["id"]].update(status="redirect", to=event["to"])
         elif event["event"] == "retire":
             state[event["id"]].update(status="retired")
+        elif event["event"] == "anchor":
+            # a split took the entry the identifier hung on: it stays with the man it is known for
+            state[event["id"]]["anchor"] = event["anchor"]
     return state
 
 

@@ -8,6 +8,19 @@ class Relations(unittest.TestCase):
     def read(self, text):
         return k.read(text)[:2]
 
+    def test_name_behind_a_colon_or_in_brackets(self):
+        self.assertEqual(self.read("سعد: روى عن درست، وروى عنه ابن أخيه: علي بن الحسن الطاطري، ذكره النجاشي.")[1],
+                         ["علي بن الحسن الطاطري"])
+        self.assertEqual(self.read("يحيى: روى عن زيد، وروى عنه إسحاق بن (محمد النخعي). الكافي")[1],
+                         ["إسحاق بن محمد النخعي"])
+
+    def test_list_runs_on_behind_several_imams(self):
+        teachers, students = self.read(
+            "محمد بن سليمان: وقع بهذا العنوان في إسناد كثير. فقد روى عن الرضا، وأبي جعفر، عليهما السلام، "
+            "وعن أبي حمزة، وداود. وسماعة بن مهران. وروى عنه إبراهيم بن هاشم، وبكر بن صالح. الكافي")
+        self.assertEqual(teachers, ["الرضا عليه السلام", "أبو جعفر عليه السلام", "أبو حمزة", "داود", "سماعة بن مهران"])
+        self.assertEqual(students, ["إبراهيم بن هاشم", "بكر بن صالح"])
+
     def test_one_of_each_and_the_chain_above_is_not_his(self):
         self.assertEqual(self.read("عمر: روى عن خالد القلانسي، عن أبي عبد الله عليه السلام، وروى عنه "
                                    "عمرو بن عثمان الخزاز. الكافي: الجزء 2، باب الحلم 55، الحديث 9."),

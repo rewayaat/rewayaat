@@ -1,0 +1,191 @@
+[
+ {
+  "record": "n039475",
+  "keep": [
+   "ardabili:4880",
+   "ardabili:4881",
+   "khoei:28030",
+   "khoei:28031",
+   "tusi:3730"
+  ],
+  "apart": [
+   "khoei:30546"
+  ],
+  "why": "ʿAmmār, whom al-Khoei finds to be al-Sābāṭī in all but a few places, is not ʿĀmir b. ʿUmayr.",
+  "quote": "عمار هذا هو عمار بن موسى الساباطي إلا في موارد قليلة"
+ },
+ {
+  "record": "n006325",
+  "keep": [
+   "khoei:24951",
+   "khoei:36659"
+  ],
+  "apart": [
+   "khoei:25392"
+  ],
+  "why": "al-Ḥusayn b. ʿAbd al-Karīm al-Zaʿfarānī, who relates Bakkār b. Aḥmad’s books, is another man.",
+  "quote": "الحسين بن عبد الكريم: الزعفراني: تقدم في بكار بن أحمد"
+ },
+ {
+  "record": "n066577",
+  "keep": [
+   "khoei:25663"
+  ],
+  "apart": [
+   "khoei:34073"
+  ],
+  "why": "al-Khoei reads «al-Mukhtār» here as al-Ḥusayn b. al-Mukhtār, not al-Ḥusayn Ṣāḥib al-Qalānis.",
+  "quote": "عن الحسين بن المختار، عن أبي عبد الله عليه السلام، وهو الصحيح"
+ },
+ {
+  "record": "n001159",
+  "keep": [
+   "ardabili:7814",
+   "kashshi:521",
+   "khoei:34132",
+   "khoei:37617",
+   "najashi:1174",
+   "tusi:5562"
+  ],
+  "apart": [
+   "khoei:34129"
+  ],
+  "why": "Mirdās al-Qazwīnī, who saw the Twelfth Imam, is not al-Marzubān b. ʿImrān.",
+  "quote": "مرداس القزويني: عده الصدوق فيما رواه ممن وقف على معجزات صاحب الزمان"
+ },
+ {
+  "record": "n003357",
+  "keep": [
+   "ardabili:1565",
+   "khoei:34869"
+  ],
+  "apart": [
+   "khoei:25597"
+  ],
+  "why": "al-Ḥusayn b. Mufliḥ al-Ṣaymarī (d. 933) is not the judge Nāṣir b. Abī Jaʿfar.",
+  "quote": "الشيخ حسين بن مفلح الصيمري: فاضل، عالم، محدث"
+ },
+ {
+  "record": "n006483",
+  "keep": [
+   "ardabili:3090",
+   "khoei:25146",
+   "tusi:2588"
+  ],
+  "apart": [
+   "khoei:24606",
+   "khoei:25178"
+  ],
+  "why": "al-Ṭūsī lists al-Ḥasan b. Abjar (321) and al-Ḥasan the seller of Harawī cloth (325) apart.",
+  "quote": "الحسن (الحسين) بن أبجر (أبحر): من أصحاب الصادق (عليه السلام)، رجال الشيخ (321)"
+ },
+ {
+  "record": "n033298",
+  "keep": [
+   "ardabili:4937",
+   "khoei:28126",
+   "tusi:3580"
+  ],
+  "apart": [
+   "khoei:28123",
+   "khoei:28124",
+   "khoei:28125"
+  ],
+  "why": "al-ʿAbbās b. ʿAmr al-Fuqaymī, from whom Ibrāhīm b. Hāshim narrates, is not al-ʿAbbās b. ʿUmayr, al-Ṣādiq’s companion.",
+  "quote": "العباس بن عمرو: = العباس بن عمرو الفقيمي"
+ },
+ {
+  "record": "n007436",
+  "keep": [
+   "ardabili:3802",
+   "khoei:26218",
+   "tusi:2651"
+  ],
+  "apart": [
+   "khoei:26217"
+  ],
+  "why": "Khaṭṭāb b. Muḥammad is headed apart from Khaṭṭāb b. Masrūq.",
+  "quote": "خطاب بن محمد: روى عن الحارث بن المغيرة"
+ },
+ {
+  "record": "n008042",
+  "keep": [
+   "ardabili:4230",
+   "khoei:26903",
+   "tusi:1558"
+  ],
+  "apart": [
+   "khoei:27223"
+  ],
+  "why": "Sallām al-Makkī is headed apart from Sālim al-Makkī.",
+  "quote": "سلام المكي: عده البرقي، من أصحاب الباقر عليه السلام"
+ },
+ {
+  "record": "n005224",
+  "keep": [
+   "ardabili:2429",
+   "khoei:23491",
+   "tusi:1081",
+   "tusi:131"
+  ],
+  "apart": [
+   "khoei:23497"
+  ],
+  "why": "Anas b. Kāhil is headed apart from Anas b. al-Ḥārith, and no book here joins them.",
+  "quote": "أنس بن كاهل: الأسدي"
+ },
+ {
+  "record": "n005656",
+  "keep": [
+   "ardabili:3037",
+   "khoei:24566",
+   "tusi:1095"
+  ],
+  "apart": [
+   "khoei:24033"
+  ],
+  "why": "Jarīr b. Yazīd al-Riyāḥī is headed apart from al-Ḥurr b. Yazīd, and no book here joins them.",
+  "quote": "جرير بن يزيد: الرياحي"
+ },
+ {
+  "record": "n007357",
+  "keep": [
+   "ardabili:8849"
+  ],
+  "apart": [
+   "khoei:26096"
+  ],
+  "why": "Khālid b. Abī ʿAmr, client of Banū Asad, is not the Wāsiṭī known as Abū Khālid.",
+  "quote": "خالد بن أبي عمرو: مولى بني أسد"
+ },
+ {
+  "record": "n001260",
+  "keep": [
+   "ardabili:9263",
+   "fihrist:1598",
+   "khoei:36811",
+   "najashi:1277"
+  ],
+  "apart_groups": [
+   [
+    "khoei:26620"
+   ],
+   [
+    "khoei:36813"
+   ]
+  ],
+  "why": "al-Khoei leaves Zakariyyā Abū Yaḥyā open between two men, and sends al-Mawṣilī to an entry of his own.",
+  "quote": "هو أحد الآتيين"
+ },
+ {
+  "record": "n006109",
+  "keep": [
+   "khoei:24668"
+  ],
+  "apart": [
+   "khoei:24878"
+  ],
+  "why": "al-Ḥasan b. ʿAlī b. Ashnās is headed apart from al-Ḥasan b. Ismāʿīl, known as Ibn al-Ḥammāmī.",
+  "quote": "الحسن بن علي بن أشناس، كان عالما"
+ }
+]

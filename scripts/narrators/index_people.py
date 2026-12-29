@@ -1533,6 +1533,18 @@ def _same_value(value):
     return " ".join(folded.split()) or value.lower()
 
 
+def rijal_entry(book, entry_keys, text_for):
+    """Of a man's several entries in one book, the one that gives his standing, if one does.
+
+    al-Khoei files a man under each name the chains call him by: «درست» lists where the name
+    stands in the four books, «درست بن أبي منصور» quotes al-Najāshī and al-Ṭūsī. A grade read
+    from a record whose pages match neither belongs with the second.
+    """
+    named = [k for k in entry_keys if k.split(":")[0] == book
+             and re.search(r"قال النجاشي|قال الشيخ|رجال الشيخ|في رجاله", text_for(k))]
+    return named[0] if len(named) == 1 else None
+
+
 def entry_key_for(person, book, pages, entry_keys):
     """The entry a statement was read from: its book, and its pages if they say which.
 
@@ -1567,6 +1579,11 @@ POINTS_ACROSS = re.compile(
 # And a third: «جعفر بن قولويه: هو جعفر بن محمد بن قولويه الآتي», «المفيد: هو محمد بن محمد بن
 # النعمان، المتقدم ذكره». Only where «هو» opens the entry and what follows is a name some one
 # man is filed under — «هو من الزيدية» names nobody, and is left alone by the lookup.
+#: «يأتي في سفيان بن يزيد، أخيه», «تقدم في أربد بن حميرة»: al-Khoei sends the reader to where this
+#: man is mentioned, under his brother, his father, his teacher; it is not the same man.
+MENTIONED_THERE = {"khoei:24563", "khoei:33446", "khoei:23171", "khoei:27546", "khoei:25392"}
+
+
 def hedged(text, end):
     """Whether what follows a pointer takes it back: «هو محمد بن أبي القاسم، أو محمد بن القاسم»
     names two men, «بناء على أن …» makes it conditional, «تقدم في عبد الرحمان بن بديل: أنه …»
@@ -2044,7 +2061,8 @@ def fold_pointers(documents):
     stubs = {}
     for doc in documents:
         entries = doc.get("entries") or []
-        if len(entries) != 1 or doc.get("moved_to") or doc.get("kind") != "narrator":
+        if len(entries) != 1 or doc.get("moved_to") or doc.get("kind") != "narrator" \
+                or entries[0].get("source_key") in MENTIONED_THERE:
             continue
         text = (entries[0].get("text_ar") or "").strip()
         found = POINTS_ELSEWHERE.match(text) or POINTS_ACROSS.match(text)
@@ -2063,7 +2081,8 @@ def fold_pointers(documents):
     stubs = {}
     for doc in documents:
         entries = doc.get("entries") or []
-        if not entries or len(entries) > 3 or doc.get("moved_to") or doc.get("kind") != "narrator":
+        if not entries or len(entries) > 3 or doc.get("moved_to") or doc.get("kind") != "narrator" \
+                or any(e.get("source_key") in MENTIONED_THERE for e in entries):
             continue
         pointed = set()
         for entry in entries:
@@ -2641,7 +2660,10 @@ def document(person, source, headless):
         if grade.get("grade") in UNSTATED:
             continue
         book, pages = grade.get("source_book"), grade.get("source_pages") or []
-        entry_key = entry_key_for(person, book, pages, entry_keys)
+        entry_key = (entry_key_for(person, book, pages, entry_keys)
+                     # only where an entry of al-Khoei's was joined to the page after reading
+                     or (rijal_entry(book, entry_keys, lambda k: normalize_arabic(text_of(source[k])))
+                         if KHOEI_JOINED & set(entry_keys) else None))
         if (entry_key, grade.get("grade")) in STRUCK_GRADES:
             continue
         if (entry_key, book_grade(grade.get("grade"), entry_key, text_of(source[entry_key]), book)
