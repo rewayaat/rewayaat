@@ -209,6 +209,15 @@ class EveryPageTest(unittest.TestCase):
         self.assertEqual(doc["chain_from"], [])
         self.assertEqual([r["name_ar"] for r in doc["imams_from"]], ["صاحب الدار"])
 
+    def test_a_name_stands_in_its_own_case_and_on_one_row(self):
+        doc = {"person_id": "n1", "entries": [{"book": "khoei"}], "chain_from": [
+            {"name_ar": "أبي بصير"}, {"name_ar": "أبي بن كعب"}, {"name_ar": "أبيه محمد"},
+            {"name_ar": "الحسن بن زيد", "spellings_ar": ["الحسن بن زيد", "الحسين بن زيد", "أبو عبد الله عليه السلام"]},
+            {"name_ar": "الحسين بن زيد"}]}
+        k.names_tidied([doc])
+        self.assertEqual([r["name_ar"] for r in doc["chain_from"][:3]], ["أبو بصير", "أبي بن كعب", "أبوه محمد"])
+        self.assertEqual(doc["chain_from"][3]["spellings_ar"], ["الحسن بن زيد"])
+
 
 class ReadsOn(unittest.TestCase):
     """Whole lists lost to a remark, a title or a misplaced stop."""

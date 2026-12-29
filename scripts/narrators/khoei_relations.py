@@ -757,6 +757,37 @@ def last_fixes(documents, items):
     return counts
 
 
+#: «عن أبي بصير», «عن أبيه محمد», «روى عنه أخيه جعفر»: the case the sentence needed, not the name's own.
+_CASES = (("أبي", "أبو"), ("أبيه", "أبوه"), ("أبيها", "أبوها"), ("أخيه", "أخوه"))
+
+
+def names_tidied(documents):
+    """On his pages: a name in its own case, and no spelling on a row that another row now holds."""
+    done = 0
+    for doc in documents:
+        if doc.get("moved_to") or not _only_khoei(doc):
+            continue
+        for side in ("from", "to"):
+            rows = [r for f in ("narrated_", "chain_") for r in doc.get(f + side) or []]
+            for row in rows:
+                name = row.get("name_ar") or ""
+                first, _, rest = name.partition(" ")
+                right = dict(_CASES).get(first)
+                if right and (rest or first != "أبي") and not rest.startswith("بن "):      # not Ubayy b. Kaʿb
+                    right = f"{right} {rest}".strip()
+                    if row.get("name") == name:
+                        row["name"] = right
+                    row["name_ar"] = right
+                    done += 1
+            for row in rows:
+                kept = [s for s in row.get("spellings_ar") or [] if not _BLESSING.search(_flat(s))
+                        and not any(o is not row and _fold(o.get("name_ar") or "") == _fold(s) for o in rows)]
+                if len(kept) != len(row.get("spellings_ar") or []):
+                    row["spellings_ar"] = kept
+                    done += 1
+    return done
+
+
 def links_corrected(documents, items):
     """Names led to the wrong man, on any page: relatives by a first name, and the list read."""
     pages = {d["person_id"]: d for d in documents if not d.get("moved_to")}
@@ -1105,6 +1136,7 @@ def finish(documents):
     counts["links set by the entry's words"] = links_set(documents, _data("khoei_links_set_2026-12-29.json"))
     for did, count in last_fixes(documents, _data("khoei_last_fixes_2026-12-29.json")).items():
         counts[f"rows put right at the last reading: {did}"] = count
+    counts["names put in their own case, and spellings another row holds taken off"] = names_tidied(documents)
     joined = joined_entries()
     for doc in documents:
         for row in (r for f in ("narrated_from", "narrated_to") for r in doc.get(f) or []):

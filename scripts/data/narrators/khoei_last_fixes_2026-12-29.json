@@ -11546,5 +11546,859 @@
   "name": "بكار بن بكر",
   "do": "add",
   "why": "his list has both names, which had been put in one row"
+ },
+ {
+  "page": "n003674",
+  "his": "إبراهيم بن حسن الشقيفي",
+  "side": "from",
+  "name": "الشيخ محمد بن محمد بن محمد بن داود العاملي",
+  "do": "add",
+  "link": "n012550",
+  "why": "stated in a chain his entry quotes: «إبراهيم بن حسن الشقيفي: قال الشيخ الحر في أمل الآمل (1): \" إبراهيم بن حسن الشيخ العاملي الشقيفي، فاضل، فقيه، صالح، رأيت »"
+ },
+ {
+  "page": "n008899",
+  "his": "طمآن بن أحمد",
+  "side": "from",
+  "name": "السيد فخار بن معد الموسوي",
+  "do": "add",
+  "link": "n011341",
+  "why": "stated in a chain his entry quotes: «ققا، روى عن الشيخ شمس الدين محمد بن صالح، عن السيد فخار بن معد الموسوي، وغيره من مشايخه. وذكر الشيخ حسن بن الشهيد ا»"
+ },
+ {
+  "page": "n008899",
+  "his": "طمآن بن أحمد",
+  "side": "from",
+  "name": "الشيخ نجيب الدين ابن نما",
+  "do": "add",
+  "why": "stated in a chain his entry quotes: «العاملي، وذكر فيها، أنه يروي عن السيد فخار، والشيخ نجيب الدين بن نما، وجماعة آخرين. وقال عنده ذكره للرواية عن الس»"
+ },
+ {
+  "page": "n008899",
+  "his": "طمآن بن أحمد",
+  "side": "from",
+  "name": "السيد رضي الدين علي بن موسى بن طاوس",
+  "do": "add",
+  "link": "n002881",
+  "why": "stated in a chain his entry quotes: «ه في تواريخ، آخرها سنة 637، وذكر أنه قرأ على السيد رضي الدين علي بن موسى بن طاوس، وأجاز له سنة 634، وفيها توفى. قال: وذكر الش»"
+ },
+ {
+  "page": "n010383",
+  "his": "علي بن الحسين بن حماد",
+  "side": "from",
+  "name": "السيد غياث الدين عبد الكريم بن طاووس",
+  "do": "add",
+  "link": "n009386",
+  "why": "stated in a chain his entry quotes: «ه، زاهد، من مشايخ بن معية، ونقل الشيخ حسن أن السيد غياث الدين عبد الكريم بن طاووس إجازة إجازة، قال فيها: استخرت الله وأجزت للأ»"
+ },
+ {
+  "page": "n010803",
+  "his": "علي بن هبة الله بن عثمان",
+  "side": "to",
+  "name": "المفيد عبد الرحمان النيسابوري",
+  "do": "add",
+  "link": "n002616",
+  "why": "stated in a chain his entry quotes: «برنا بها السيد المرتضى بن الداعي الحسيني، عن المفيد عبد الرحمان النيسابوري، عنه، رحمهم الله \". وتقدم عن النجاشي في ترجم»"
+ },
+ {
+  "page": "n012325",
+  "his": "محمد بن الحسن بن زين الدين",
+  "side": "to",
+  "name": "الشيخ علي بن محمود العاملي",
+  "do": "add",
+  "link": "n010774",
+  "why": "stated in a chain his entry quotes: «لشيخ علي بن محمد بن علي الحر، وعن خال والدي، الشيخ علي بن محمود العاملي، وعن ولده الشيخ زين الدين وغرهم، عنه. وقد ذك»"
+ },
+ {
+  "page": "n012325",
+  "his": "محمد بن الحسن بن زين الدين",
+  "side": "to",
+  "name": "الشيخ زين الدين",
+  "do": "add",
+  "link": "n007960",
+  "why": "stated in a chain his entry quotes: « والدي، الشيخ علي بن محمود العاملي، وعن ولده الشيخ زين الدين وغرهم، عنه. وقد ذكره ولده الشيخ علي، في كتاب»"
+ },
+ {
+  "page": "n012325",
+  "his": "محمد بن الحسن بن زين الدين",
+  "side": "to",
+  "name": "الشيخ علي بن محمد بن علي الحر",
+  "do": "add",
+  "why": "stated in a chain his entry quotes: «ى والفقر، وغير ذلك. وله شعر حسن. أروي عن عمي الشيخ علي بن محمد بن علي الحر، وعن خال والدي، الشيخ علي بن محمود العاملي، »"
+ },
+ {
+  "page": "n012707",
+  "his": "محمد بن شرف الحسيني",
+  "side": "to",
+  "name": "الشيخ الحر العاملي",
+  "do": "add",
+  "link": "n034495",
+  "why": "stated in a chain his entry quotes: «محمد بن شرف الحسيني: قال الشيخ الحر في تذكرة المتبحرين (812): \" السيد ميرزا محمد بن شرف الحسيني الجزائري: كان من فضلاء ا»"
+ },
+ {
+  "page": "n013266",
+  "his": "محمد بن محمد بن الحسين الحر",
+  "side": "from",
+  "name": "أبوه",
+  "do": "add",
+  "why": "stated in a chain his entry quotes: «محمد بن محمد بن الحسين الحر: قال الشيخ الحر في أمل الآمل (181): \" الشيخ محمد بن محمد بن الحسين الحر العاملي المشغري - عم»"
+ },
+ {
+  "page": "n036567",
+  "his": "إسماعيل بن علي",
+  "side": "from",
+  "name": "السيد محمد بن علي بن أبي الحسن العاملي",
+  "do": "add",
+  "link": "n003135",
+  "why": "stated in a chain his entry quotes: « فقيها، يروي عن الشيخ حسن بن الشهيد الثاني، والسيد محمد بن علي بن أبي الحسن العاملي، وقد رأيت من كتبه نحوا من مائة كتاب، فيها آث»"
+ },
+ {
+  "page": "n036979",
+  "his": "الحسن بن علي بن الحسن",
+  "side": "from",
+  "name": "الشيخ نعمة الله بن أحمد بن خاتون العاملي",
+  "do": "add",
+  "link": "n014338",
+  "why": "stated in a chain his entry quotes: «الحسن بن علي بن الحسن: قال الشيخ الحر في تذكرة المتبحرين (193): \" السيد حسن بن علي بن الحسن بن علي بن شدقم الحسيني المدن»"
+ },
+ {
+  "page": "n037523",
+  "his": "سلمان بن الحسن",
+  "side": "to",
+  "name": "جد الشيخ منتجب الدين",
+  "do": "add",
+  "why": "stated in a chain his entry quotes: «سلمان (سليمان) بن الحسن: قال الشيخ منتجب الدين في فهرسته: (الشيخ الثقة، أبو الحسن سلمان (سليمان) بن الحسن بن سلمان الصهر»"
+ },
+ {
+  "page": "n038096",
+  "his": "عبد النبي بن علي",
+  "side": "from",
+  "name": "أخوه الشهيد الثاني",
+  "do": "add",
+  "link": "n002527",
+  "why": "stated in a chain his entry quotes: «عبد النبي بن علي: قال الشيخ الحر في أمل الآمل (112): \" الشيخ عبد النبي بن علي بن أحمد بن محمد العاملي النباطي أخو شيخنا »"
+ },
+ {
+  "page": "n038096",
+  "his": "عبد النبي بن علي",
+  "side": "from",
+  "name": "الشيخ علي بن عبد العالي العاملي الميسي",
+  "do": "add",
+  "link": "n038263",
+  "why": "stated in a chain his entry quotes: «لشيخ حسن بن عبد النبي، ويروى هو عن أخيه، وعن الشيخ علي بن عبد العالي العاملي الميسي، سمعته من جماعة منهم السيد محمد بن محمد العي»"
+ },
+ {
+  "page": "n038263",
+  "his": "علي بن عبد العالي",
+  "side": "to",
+  "name": "السيد حسن بن جعفر بن فخر الدين",
+  "do": "add",
+  "link": "n039648",
+  "why": "stated in a chain his entry quotes: «يل الشهيد الثاني بغير واسطة، وروى عنه بواسطة السيد حسن بن جعفر بن فخر الدين بن حسن بن نجم الدين الأعرج الحسيني، وقال في »"
+ },
+ {
+  "page": "n060655",
+  "his": "الحسن بن زين الدين",
+  "side": "from",
+  "name": "الشيخ حسين بن عبد الصمد العاملي",
+  "do": "add",
+  "link": "n006818",
+  "why": "stated in a chain his entry quotes: « سبع سنين. يروي عن جماعة من تلامذة أبيه منهم الشيخ حسين بن عبد الصمد العاملي، وقد رأيت جماعة من تلامذته، وتلامذة السيد مح»"
+ },
+ {
+  "page": "n060655",
+  "his": "الحسن بن زين الدين",
+  "side": "to",
+  "name": "الشيخ نجيب الدين علي بن محمد بن مكي العاملي",
+  "do": "add",
+  "link": "n060703",
+  "why": "stated in a chain his entry quotes: «ع من تقليد الميت، وله ديوان شعر، جمعه تلميذه الشيخ نجيب الدين علي بن محمد بن مكي العاملي، وغير ذلك من الرسائل والحواشي، والإجازات، وق»"
+ },
+ {
+  "page": "n060655",
+  "his": "الحسن بن زين الدين",
+  "side": "to",
+  "name": "الشيخ عبد السلام بن محمد الحر العاملي",
+  "do": "add",
+  "link": "n009307",
+  "why": "stated in a chain his entry quotes: «نهم عنه مؤلفاته وسائر مروياته منهم: جدي لأمي الشيخ عبد السلام بن محمد الحر العاملي عم أبي. ونرويها أيضا عن الشيخ حسين بن الحسن »"
+ },
+ {
+  "page": "n060655",
+  "his": "الحسن بن زين الدين",
+  "side": "to",
+  "name": "السيد نجم الدين العاملي",
+  "do": "add",
+  "link": "n039793",
+  "why": "stated in a chain his entry quotes: «شرية في الصلاة، وإجازة طويلة مبسوطة أجاز بها السيد نجم الدين العاملي، تشتمل على تحقيقات لا توجد في غيرها، نقلنا م»"
+ },
+ {
+  "page": "n060711",
+  "his": "محمد باقر بن محمد تقي الموسوي",
+  "side": "from",
+  "name": "السيد المهدي بحر العلوم",
+  "do": "add",
+  "why": "stated in a chain his entry quotes: «محمد باقر بن محمد تقي الموسوي: الشفتي، الجيلاني الأصل، الأصبهاني: مدحه صاحب الروضات في كتابه: الجزء 2، رقم 144، في حرف ا»"
+ },
+ {
+  "page": "n060711",
+  "his": "محمد باقر بن محمد تقي الموسوي",
+  "side": "from",
+  "name": "السيد محسن بن السيد حسن الكاظمي",
+  "do": "add",
+  "why": "stated in a chain his entry quotes: « المعظم المهدي، الملقب ببحر العلوم، وكذا على السيد محسن بن السيد حسن الكاظمي المرحوم، وروى بالإجازة عن الشيخ جعفر النجفي،»"
+ },
+ {
+  "page": "n060711",
+  "his": "محمد باقر بن محمد تقي الموسوي",
+  "side": "from",
+  "name": "الميرزا أبو القاسم القمي",
+  "do": "add",
+  "why": "stated in a chain his entry quotes: «خ جعفر النجفي، والأمير السيد علي الكربلائي، والميرزا أبو القاسم القمي وغيرهم، ولما وصل إلى بلدة قم المحروسة بعد قر»"
+ },
+ {
+  "page": "n060712",
+  "his": "محمد باقر بن محمد",
+  "side": "from",
+  "name": "الشيخ حسين بن عبد الصمد العاملي",
+  "do": "add",
+  "link": "n006818",
+  "why": "stated in a chain his entry quotes: «بد العالي العاملي الكركي إجازة، وروى أيضا عن الشيخ حسين بن عبد الصمد العاملي إجازة، وقد رأيت الإجازتين، وهو بن بنت الشيخ »"
+ },
+ {
+  "page": "n060732",
+  "his": "محمد بن هبة الله",
+  "side": "to",
+  "name": "الفقيه أحمد بن محمد بن أحمد القمي",
+  "do": "add",
+  "why": "stated in a chain his entry quotes: «ب الزهد، كتاب النيات، كتاب الفرج، أخبرنا بها الفقيه أحمد بن محمد بن أحمد القمي الشاهد العدل، عنه \". وقال بن شهرآشوب: \" أبو »"
+ },
+ {
+  "page": "n060747",
+  "his": "أبو القاسم بن علي أكبر",
+  "side": "from",
+  "name": "فتح الله شيخ الشريعة الأصفهاني",
+  "do": "add",
+  "why": "stated in a chain his entry quotes: «أبو القاسم بن علي أكبر: بن هاشم الموسوي الخوئي - رضوان الله عليهما - مصنف هذا المعجم. وجريا على عادة الرجاليين في تحرير »"
+ },
+ {
+  "page": "n060747",
+  "his": "أبو القاسم بن علي أكبر",
+  "side": "from",
+  "name": "الشيخ مهدي المازندراني",
+  "do": "add",
+  "why": "stated in a chain his entry quotes: «المعروف بشيخ الشريعة الأصفهاني. 2 - آية الله الشيخ مهدي المازندراني. 3 - آية الله الشيخ ضياء الدين العراقي. 4 - »"
+ },
+ {
+  "page": "n060747",
+  "his": "أبو القاسم بن علي أكبر",
+  "side": "from",
+  "name": "الشيخ ضياء الدين العراقي",
+  "do": "add",
+  "why": "stated in a chain his entry quotes: «ية الله الشيخ مهدي المازندراني. 3 - آية الله الشيخ ضياء الدين العراقي. 4 - آية الله الشيخ محمد حسين الأصفهاني. 5 -»"
+ },
+ {
+  "page": "n060747",
+  "his": "أبو القاسم بن علي أكبر",
+  "side": "from",
+  "name": "الشيخ محمد حسين الأصفهاني",
+  "do": "add",
+  "why": "stated in a chain his entry quotes: « الله الشيخ ضياء الدين العراقي. 4 - آية الله الشيخ محمد حسين الأصفهاني. 5 - آية الله الشيخ محمد حسين النائيني. وإن »"
+ },
+ {
+  "page": "n009526",
+  "his": "عبد الله بن الحسين اليزدي",
+  "side": "to",
+  "name": "الشيخ البهائي",
+  "do": "add",
+  "link": "n012474",
+  "why": "stated in a chain his entry quotes: «لسلافة فقال: عبد الله بن الحسين اليزدي أستاد الشيخ البهائي، كان علامة زمانه، لم يدانه أحد في العلم والو»"
+ },
+ {
+  "page": "n006581",
+  "his": "الحسين بن الحسن العاملي",
+  "side": "to",
+  "name": "الشيخ محمد بن علي الحر العاملي",
+  "do": "add",
+  "link": "n038788",
+  "why": "stated in a chain his entry quotes: «الحسين بن الحسن العاملي: قال الشيخ الحر في أمل الآمل (64): \" الشيخ حسين بن الحسن العاملي المشغري: كان فاضلا، صالحا، جليل»"
+ },
+ {
+  "page": "n037565",
+  "his": "سليمان بن جعفر",
+  "side": "to",
+  "name": "محمد عم الحسن بن علي",
+  "do": "add",
+  "why": "stated in a chain his entry quotes: «سليمان بن جعفر: وقع بهذا العنوان في إسناد جملة من الروايات تبلغ ثمانية عشر موردا. فقد روى عن أبي عبد الله، وأبي الحسن، و»"
+ },
+ {
+  "page": "n066712",
+  "his": "أخوا علي بن الحسن بن فضال",
+  "side": "from",
+  "name": "أبوه",
+  "do": "add",
+  "why": "stated in a chain his entry quotes: «أخوا علي بن الحسن بن فضال: وقعا بهذا العنوان في إسناد جملة من الروايات، تبلغ خمسة عشر موردا. فقد رويا عن أبيهما إلا في م»"
+ },
+ {
+  "page": "n003573",
+  "his": "أبان",
+  "side": "imams",
+  "name": "جعفر بن محمد الصادق",
+  "do": "add",
+  "imam": "i06",
+  "why": "the entry says he narrated from him"
+ },
+ {
+  "page": "n024388",
+  "his": "سليمان",
+  "side": "imams",
+  "name": "علي بن الحسين زين العابدين",
+  "do": "add",
+  "imam": "i04",
+  "why": "the entry says he narrated from him"
+ },
+ {
+  "page": "n005993",
+  "his": "حجاج بن سفيان العبدي",
+  "side": "imams",
+  "name": "الحسن بن علي العسكري",
+  "do": "add",
+  "imam": "i11",
+  "why": "the entry says he narrated from him"
+ },
+ {
+  "page": "n006330",
+  "his": "الحسن بن علي العلوي",
+  "side": "imams",
+  "name": "محمد بن الحسن المهدي",
+  "do": "add",
+  "imam": "i12",
+  "why": "the entry says he narrated from him"
+ },
+ {
+  "page": "n006343",
+  "his": "الحسن بن عيسى العريضي",
+  "side": "imams",
+  "name": "محمد بن الحسن المهدي",
+  "do": "add",
+  "imam": "i12",
+  "why": "the entry says he narrated from him"
+ },
+ {
+  "page": "n007441",
+  "his": "خفيف",
+  "side": "imams",
+  "name": "محمد بن الحسن المهدي",
+  "do": "add",
+  "imam": "i12",
+  "why": "the entry says he narrated from him"
+ },
+ {
+  "page": "n008904",
+  "his": "ظريف الخادم أبو نصر",
+  "side": "imams",
+  "name": "محمد بن الحسن المهدي",
+  "do": "add",
+  "imam": "i12",
+  "why": "the entry says he narrated from him"
+ },
+ {
+  "page": "n010405",
+  "his": "علي بن الحسين اليماني",
+  "side": "imams",
+  "name": "محمد بن الحسن المهدي",
+  "do": "add",
+  "imam": "i12",
+  "why": "the entry says he narrated from him"
+ },
+ {
+  "page": "n012329",
+  "his": "محمد بن الحسن بن عبد الحميد",
+  "side": "imams",
+  "name": "محمد بن الحسن المهدي",
+  "do": "add",
+  "imam": "i12",
+  "why": "the entry says he narrated from him"
+ },
+ {
+  "page": "n015405",
+  "his": "أبو عبد الله النسائي",
+  "side": "imams",
+  "name": "محمد بن الحسن المهدي",
+  "do": "add",
+  "imam": "i12",
+  "why": "the entry says he narrated from him"
+ },
+ {
+  "page": "n003558",
+  "his": "الحسن بن عبد الحميد",
+  "side": "imams",
+  "name": "محمد بن الحسن المهدي",
+  "do": "add",
+  "imam": "i12",
+  "why": "the entry says he narrated from him"
+ },
+ {
+  "page": "n005993",
+  "his": "حجاج بن سفيان العبدي",
+  "side": "imams",
+  "name": "العسكري",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n006330",
+  "his": "الحسن بن علي العلوي",
+  "side": "imams",
+  "name": "صاحب الدار عليه السلام",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n006343",
+  "his": "الحسن بن عيسى العريضي",
+  "side": "imams",
+  "name": "صاحب الدار عليه السلام",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n007441",
+  "his": "خفيف",
+  "side": "imams",
+  "name": "صاحب الدار عليه السلام",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n008904",
+  "his": "ظريف الخادم أبو نصر",
+  "side": "imams",
+  "name": "الحجة (عليه السلام)",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n010405",
+  "his": "علي بن الحسين اليماني",
+  "side": "imams",
+  "name": "صاحب الدار",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n012329",
+  "his": "محمد بن الحسن بن عبد الحميد",
+  "side": "imams",
+  "name": "صاحب الدار",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n015405",
+  "his": "أبو عبد الله النسائي",
+  "side": "imams",
+  "name": "صاحب الدار",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n003558",
+  "his": "الحسن بن عبد الحميد",
+  "side": "imams",
+  "name": "الصاحب عليه السلام",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n010773",
+  "his": "علي بن محمد الهرمزاني",
+  "side": "imams",
+  "name": "أبو عبد الله الحسين بن علي",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n024751",
+  "his": "السياري",
+  "side": "imams",
+  "name": "العسكري عليه السلام",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n026235",
+  "his": "محمد بن أحمد بن علي بن الحسن",
+  "side": "to",
+  "name": "الكشي",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n038051",
+  "his": "عبد الله بن القاسم",
+  "side": "to",
+  "name": "طريق الصدوق إليه",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n047050",
+  "his": "يونس",
+  "side": "to",
+  "name": "علي بن إبراهيم بإسناده",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n047050",
+  "his": "يونس",
+  "side": "to",
+  "name": "محمد بن يعقوب بإسناده",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n037565",
+  "his": "سليمان بن جعفر",
+  "side": "to",
+  "name": "عمه محمد",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n066712",
+  "his": "أخوا علي بن الحسن بن فضال",
+  "side": "from",
+  "name": "أبيه إلا",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n006881",
+  "his": "الحسين بن علي الزيدي",
+  "side": "from",
+  "name": "His father (Ali)",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n003665",
+  "his": "إبراهيم بن بسطام",
+  "side": "from",
+  "name": "رجل من أهل مرو",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n004164",
+  "his": "أحمد بن زكريا الصيدلاني",
+  "side": "from",
+  "name": "رجل من بني حنيفة من أهل بست و سجستان",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n004194",
+  "his": "أحمد بن عبد الرحيم أبو الصخر",
+  "side": "to",
+  "name": "بعض من رواه",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n004754",
+  "his": "أحمد بن يحيى الطحان",
+  "side": "to",
+  "name": "من حدّثه",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n004806",
+  "his": "أسباط بن نصر الهمداني",
+  "side": "from",
+  "name": "شيخ من أهل البصرة",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n005410",
+  "his": "بشير بن حمزة",
+  "side": "from",
+  "name": "رجل من قريش",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n005758",
+  "his": "جعفر بن محبوب",
+  "side": "from",
+  "name": "من ذكره",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n006453",
+  "his": "الحسن بن مقاتل",
+  "side": "from",
+  "name": "من سمع زرارة",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n006560",
+  "his": "الحسين بن الجارود",
+  "side": "from",
+  "name": "من حدّثه",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n008865",
+  "his": "ضوء بن علي العجلي",
+  "side": "from",
+  "name": "رجل من أهل فارس",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n009407",
+  "his": "عبد الله البزاز",
+  "side": "to",
+  "name": "عدة من أصحابنا",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n009736",
+  "his": "عبد الله بن مروان",
+  "side": "from",
+  "name": "رجل من عباد الله الصالحين",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n010677",
+  "his": "علي بن قيس",
+  "side": "from",
+  "name": "خادم من خدم الدار",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n012887",
+  "his": "محمد بن عثمان الخدري",
+  "side": "from",
+  "name": "بعض مشايخه",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n014210",
+  "his": "مهاجر",
+  "side": "from",
+  "name": "رجل من ثقيف",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n036545",
+  "his": "إسماعيل بن الصباح",
+  "side": "from",
+  "name": "شيخ",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n067519",
+  "his": "الحسن بن محمد بن بشار",
+  "side": "from",
+  "name": "شيخ من أهل قطيعة الربيع",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n067519",
+  "his": "الحسن بن محمد بن بشار",
+  "side": "from",
+  "name": "شيخ من أهل قطيعة الربيع من العامة",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n003572",
+  "his": "آدم والد محمد بن آدم",
+  "side": "to",
+  "name": "محمّد بن آدم",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n003762",
+  "his": "إبراهيم بن محمد بن الحسن",
+  "side": "to",
+  "name": "عليّ بن إبراهيم الهاشمي",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n004181",
+  "his": "أحمد بن صالح التميمي",
+  "side": "to",
+  "name": "محمد بن أحمد بن صالح التميمي",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n007789",
+  "his": "زكريا بن موسى",
+  "side": "to",
+  "name": "يحيى بن زكريا",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n008359",
+  "his": "سليم والد صفوان",
+  "side": "to",
+  "name": "صفوان بن سليم",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n014797",
+  "his": "يزيد بن حماد",
+  "side": "to",
+  "name": "يعقوب بن يزيد",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n017766",
+  "his": "أحمد الخراساني",
+  "side": "to",
+  "name": "محمّد بن أحمد الخراساني",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n017847",
+  "his": "أحمد بن عبد الله بن أحمد",
+  "side": "to",
+  "name": "عليّ بن أحمد",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n017847",
+  "his": "أحمد بن عبد الله بن أحمد",
+  "side": "from",
+  "name": "أحمد بن أبي عبد اللّه محمّد بن خالد البرقي",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n036458",
+  "his": "أحمد بن يحيى",
+  "side": "to",
+  "name": "محمد بن أحمد ابن يحيى",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n038154",
+  "his": "عقبة",
+  "side": "to",
+  "name": "صالح بن عقبة",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n038154",
+  "his": "عقبة",
+  "side": "to",
+  "name": "علي بن عقبة",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "محمّد بن الحسن بن علي بن مهزيار (ابنه)",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n066592",
+  "his": "سليم بن داود",
+  "side": "to",
+  "name": "إبراهيم بن داود",
+  "do": "drop",
+  "why": "not him: written twice, on the wrong side, without a chain, or no Imam"
+ },
+ {
+  "page": "n003572",
+  "his": "آدم والد محمد بن آدم",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n011883",
+  "why": "his son is written a second time by his full name, and that row had the link"
+ },
+ {
+  "page": "n003762",
+  "his": "إبراهيم بن محمد بن الحسن",
+  "side": "to",
+  "name": "ابنه علي",
+  "do": "link",
+  "link": "n000713",
+  "why": "his son is written a second time by his full name, and that row had the link"
+ },
+ {
+  "page": "n004181",
+  "his": "أحمد بن صالح التميمي",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n007160",
+  "why": "his son is written a second time by his full name, and that row had the link"
+ },
+ {
+  "page": "n008359",
+  "his": "سليم والد صفوان",
+  "side": "to",
+  "name": "ابنه صفوان",
+  "do": "link",
+  "link": "n008827",
+  "why": "his son is written a second time by his full name, and that row had the link"
+ },
+ {
+  "page": "n014797",
+  "his": "يزيد بن حماد",
+  "side": "to",
+  "name": "ابنه يعقوب",
+  "do": "link",
+  "link": "n001239",
+  "why": "his son is written a second time by his full name, and that row had the link"
+ },
+ {
+  "page": "n017766",
+  "his": "أحمد الخراساني",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n068092",
+  "why": "his son is written a second time by his full name, and that row had the link"
+ },
+ {
+  "page": "n036458",
+  "his": "أحمد بن يحيى",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n000966",
+  "why": "his son is written a second time by his full name, and that row had the link"
  }
 ]
