@@ -199,6 +199,12 @@ class EveryPageTest(unittest.TestCase):
         k.last_fixes([doc], [{"page": "n1", "side": "to", "name": "محمد بن العيص", "do": "move"}])
         self.assertEqual(([], ["محمد بن العيص"]), (doc["chain_to"], [r["name_ar"] for r in doc["chain_from"]]))
 
+    def test_a_row_another_book_also_gives_is_left_when_one_book_was_read(self):
+        doc = {"person_id": "n1", "chain_to": [{"name_ar": "حماد", "books_ar": ["تنقيح المقال"]},
+                                               {"name_ar": "أبان", "books_ar": ["رجال النجاشي", "تنقيح المقال"]}]}
+        k.last_fixes([doc], [{"page": "n1", "side": "to", "name": n, "do": "drop"} for n in ("حماد", "أبان")], "تنقيح المقال")
+        self.assertEqual(["أبان"], [r["name_ar"] for r in doc["chain_to"]])
+
     def test_a_bare_name_that_begins_two_men_is_neither(self):
         doc = {"person_id": "n1", "entries": [{"book": "khoei"}], "chain_from": [
             {"name": "عبد الله", "name_ar": "عبد الله", "person_id": "n9", "spellings_ar": ["عبد الله", "عبد الله بن أحمد النهيكي"]},

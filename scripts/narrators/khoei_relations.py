@@ -714,10 +714,12 @@ def links_set(documents, items):
     return done
 
 
-def last_fixes(documents, items):
+def last_fixes(documents, items, only=None):
     """The reading of random pages: names lost, links and sides that were wrong, over every page.
 
     Runs when all else is done, since the rules above are what put some of these rows there.
+    With `only`, a row is touched if that book alone gives it: another book's word for the same
+    name was not what was read.
     """
     pages = {d["person_id"]: d for d in documents if not d.get("moved_to")}
     went = {d["person_id"]: d["moved_to"] for d in documents if d.get("moved_to")}
@@ -728,7 +730,8 @@ def last_fixes(documents, items):
         if not doc:
             continue
         fields = ("imams_from",) if item["side"] == "imams" else ("narrated_" + item["side"], "chain_" + item["side"])
-        found = [(f, r) for f in fields for r in doc.get(f) or [] if item["name"] in (r.get("name_ar"), r.get("name"))]
+        found = [(f, r) for f in fields for r in doc.get(f) or [] if item["name"] in (r.get("name_ar"), r.get("name"))
+                 and (only is None or r.get("books_ar") == [only])]
         him = now(item.get("link"))
         if item["do"] == "add" and item["side"] == "imams":
             _an_imam(doc, item["name"], item.get("imam"))
@@ -1189,6 +1192,8 @@ def finish(documents):
         counts[f"rows put right at the last reading: {did}"] = count
     for did, count in last_fixes(documents, _data("khoei_tanqih_rows_2026-12-30.json")).items():
         counts[f"rows read against the Tanqīḥ's own text: {did}"] = count
+    for did, count in last_fixes(documents, _data("older_tanqih_rows_2026-12-30.json"), "تنقيح المقال").items():
+        counts[f"older pages' rows read against the Tanqīḥ's own text: {did}"] = count
     counts["bare names no longer taken for one fuller name of several"] = bare_names_apart(documents)
     counts["names put in their own case, and spellings another row holds taken off"] = names_tidied(documents)
     joined = joined_entries()
