@@ -1,0 +1,38 @@
+[
+ {
+  "record": "n001195",
+  "keep": [
+   "najashi:1210",
+   "tusi:4889",
+   "ardabili:1675",
+   "ardabili:8439",
+   "khoei:18535",
+   "khoei:18536",
+   "khoei:20320",
+   "khoei:35295",
+   "khoei:35298",
+   "khoei:35299",
+   "khoei:36615"
+  ],
+  "apart": [
+   "khoei:35294",
+   "khoei:18532"
+  ],
+  "why": "al-Khoei finds this narration from Imam al-Riḍā under al-Haytham b. ʿAbd Allāh al-Rummānī, not under Abū Kahmas, a companion of al-Ṣādiq.",
+  "quote": "ويأتي هذه الرواية في الهيثم بن عبد الله الرماني"
+ },
+ {
+  "record": "n035997",
+  "keep": [
+   "kashshi:608",
+   "tusi:5499",
+   "ardabili:9349",
+   "khoei:28863"
+  ],
+  "apart": [
+   "khoei:28864"
+  ],
+  "why": "The son of Ṭāwūs, who served Sulaymān b. ʿAbd al-Malik, is not the companion of Imam al-Riḍā who lived a hundred years.",
+  "quote": "فإنه كان على خاتم سليمان بن عبد الملك"
+ }
+]

@@ -3210,5 +3210,1199 @@
   "name": "عبّاد بن صهيب البصري",
   "do": "drop",
   "why": "he is the teacher of Aḥmad b. ʿĪsā al-ʿAlawī, who has his own page"
+ },
+ {
+  "page": "n003738",
+  "his": "إبراهيم بن علي بن عبد العالي",
+  "side": "from",
+  "name": "علي بن عبد العالي العاملي الكركي",
+  "do": "link",
+  "link": "n038261",
+  "why": "ʿAlī b. ʿAbd al-ʿĀlī al-Karakī, by his full name"
+ },
+ {
+  "page": "n003738",
+  "his": "إبراهيم بن علي بن عبد العالي",
+  "side": "from",
+  "name": "الشيخ علي بن عبد العالي العاملي الكركي",
+  "do": "link",
+  "link": "n038261",
+  "why": "ʿAlī b. ʿAbd al-ʿĀlī al-Karakī, by his full name"
+ },
+ {
+  "page": "n004040",
+  "his": "أحمد بن أبي جامع",
+  "side": "from",
+  "name": "الشيخ علي بن عبد العالي الكركي",
+  "do": "link",
+  "link": "n038261",
+  "why": "ʿAlī b. ʿAbd al-ʿĀlī al-Karakī, by his full name"
+ },
+ {
+  "page": "n004178",
+  "his": "أحمد بن سليمان العاملي",
+  "side": "to",
+  "name": "الشيخ حسن بن الشهيد الثاني",
+  "do": "link",
+  "link": "n060655",
+  "why": "«الشيخ حسن ابن الشهيد الثاني» is al-Ḥasan b. Zayn al-Dīn"
+ },
+ {
+  "page": "n004214",
+  "his": "أحمد بن عبد الله بن متوج",
+  "side": "from",
+  "name": "الشيخ فخر الدين ابن العلامة",
+  "do": "link",
+  "link": "n003059",
+  "why": "Fakhr al-Dīn, son of al-ʿAllāma"
+ },
+ {
+  "page": "n004262",
+  "his": "أحمد بن علي بن الحسين الثعالبي",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "al-Ṣadūq"
+ },
+ {
+  "page": "n004267",
+  "his": "أحمد بن علي بن سيف الدين",
+  "side": "from",
+  "name": "الشيخ حسن ابن الشهيد الثاني",
+  "do": "link",
+  "link": "n060655",
+  "why": "«الشيخ حسن ابن الشهيد الثاني» is al-Ḥasan b. Zayn al-Dīn"
+ },
+ {
+  "page": "n004272",
+  "his": "أحمد بن علي بن قدامة",
+  "side": "from",
+  "name": "المرتضى",
+  "do": "link",
+  "link": "n000735",
+  "why": "al-Sharīf al-Murtaḍā"
+ },
+ {
+  "page": "n004279",
+  "his": "أحمد بن علي الرازي",
+  "side": "from",
+  "name": "الشيخ أبي عليّ ابن الطوسي",
+  "do": "link",
+  "link": "n032322",
+  "why": "Abū ʿAlī, son of al-Shaykh al-Ṭūsī"
+ },
+ {
+  "page": "n004583",
+  "his": "أحمد بن محمد بن أحمد بن إبراهيم",
+  "side": "from",
+  "name": "العلامة",
+  "do": "link",
+  "link": "n037040",
+  "why": "al-Ḥurr's «العلامة» is al-Ḥasan b. Yūsuf b. al-Muṭahhar"
+ },
+ {
+  "page": "n004592",
+  "his": "أحمد بن محمد بن أحمد الفقيه",
+  "side": "to",
+  "name": "الشيخ منتجب الدين",
+  "do": "link",
+  "link": "n010630",
+  "why": "Muntajab al-Dīn"
+ },
+ {
+  "page": "n004602",
+  "his": "أحمد بن محمد بن الحداد",
+  "side": "to",
+  "name": "الشهيد",
+  "do": "link",
+  "link": "n003213",
+  "why": "al-Ḥurr's «الشهيد» without more is Muḥammad b. Makkī"
+ },
+ {
+  "page": "n004628",
+  "his": "أحمد بن محمد بن علي العلوي",
+  "side": "from",
+  "name": "علي بن موسى بن طاووس",
+  "do": "link",
+  "link": "n002881",
+  "why": "ʿAlī b. Mūsā b. Ṭāwūs"
+ },
+ {
+  "page": "n004690",
+  "his": "أحمد بن محمد بن يحيى الخزاز",
+  "side": "to",
+  "name": "أبو جعفر بن بابويه",
+  "do": "link",
+  "link": "n001075",
+  "why": "al-Ṣadūq"
+ },
+ {
+  "page": "n004718",
+  "his": "أحمد بن مسعود",
+  "side": "to",
+  "name": "والد العلامة",
+  "do": "link",
+  "link": "n014902",
+  "why": "al-ʿAllāma's father, Yūsuf b. ʿAlī b. Muṭahhar"
+ },
+ {
+  "page": "n004757",
+  "his": "أحمد بن يحيى المكتب",
+  "side": "to",
+  "name": "أبو جعفر ابن بابويه القمي",
+  "do": "link",
+  "link": "n001075",
+  "why": "al-Ṣadūq"
+ },
+ {
+  "page": "n005590",
+  "his": "جابر بن عباس",
+  "side": "to",
+  "name": "محمد تقي المجلسي",
+  "do": "link",
+  "link": "n013613",
+  "why": "Muḥammad Taqī al-Majlisī"
+ },
+ {
+  "page": "n005803",
+  "his": "جعفر بن مليك",
+  "side": "to",
+  "name": "والد العلامة",
+  "do": "link",
+  "link": "n014902",
+  "why": "al-ʿAllāma's father, Yūsuf b. ʿAlī b. Muṭahhar"
+ },
+ {
+  "page": "n006099",
+  "his": "الحسن بن أحمد بن محمد",
+  "side": "to",
+  "name": "الشهيد",
+  "do": "link",
+  "link": "n003213",
+  "why": "al-Ḥurr's «الشهيد» without more is Muḥammad b. Makkī"
+ },
+ {
+  "page": "n006148",
+  "his": "الحسن بن الدربي",
+  "side": "to",
+  "name": "المحقق",
+  "do": "link",
+  "link": "n005701",
+  "why": "al-Muḥaqqiq al-Ḥillī, Jaʿfar b. al-Ḥasan"
+ },
+ {
+  "page": "n006168",
+  "his": "الحسن بن السندي",
+  "side": "from",
+  "name": "السيد رضي الدين، علي بن موسى بن طاووس",
+  "do": "link",
+  "link": "n002881",
+  "why": "ʿAlī b. Mūsā b. Ṭāwūs"
+ },
+ {
+  "page": "n006302",
+  "his": "حسن علي بن عبد الله التستري",
+  "side": "from",
+  "name": "الشيخ البهائي",
+  "do": "link",
+  "link": "n012474",
+  "why": "al-Shaykh al-Bahāʾī"
+ },
+ {
+  "page": "n006302",
+  "his": "حسن علي بن عبد الله التستري",
+  "side": "to",
+  "name": "مولانا محمد باقر المجلسي",
+  "do": "link",
+  "link": "n034457",
+  "why": "Muḥammad Bāqir al-Majlisī"
+ },
+ {
+  "page": "n006348",
+  "his": "الحسن بن الفضل بن يزيد",
+  "side": "to",
+  "name": "علان الكليني",
+  "do": "link",
+  "link": "n000708",
+  "why": "ʿAllān al-Kulaynī"
+ },
+ {
+  "page": "n006349",
+  "his": "الحسن بن الفقيه",
+  "side": "to",
+  "name": "علان الكليني",
+  "do": "link",
+  "link": "n000708",
+  "why": "ʿAllān al-Kulaynī"
+ },
+ {
+  "page": "n006462",
+  "his": "الحسن بن نجم الدين",
+  "side": "from",
+  "name": "العلاّمة",
+  "do": "link",
+  "link": "n037040",
+  "why": "al-Ḥurr's «العلامة» is al-Ḥasan b. Yūsuf b. al-Muṭahhar"
+ },
+ {
+  "page": "n006591",
+  "his": "الحسين بن خشرم",
+  "side": "to",
+  "name": "السيد جمال الدين أحمد بن موسى بن طاووس",
+  "do": "link",
+  "link": "n004730",
+  "why": "Aḥmad b. Mūsā b. Ṭāwūs"
+ },
+ {
+  "page": "n006863",
+  "his": "الحسين بن علي بن سليمان",
+  "side": "to",
+  "name": "العلامة",
+  "do": "link",
+  "link": "n037040",
+  "why": "al-Ḥurr's «العلامة» is al-Ḥasan b. Yūsuf b. al-Muṭahhar"
+ },
+ {
+  "page": "n006883",
+  "his": "الحسين بن علي الصوفي",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "al-Ṣadūq"
+ },
+ {
+  "page": "n007218",
+  "his": "حمزة بن محمد بن أحمد بن شهريار",
+  "side": "from",
+  "name": "أبي علي الطوسي",
+  "do": "link",
+  "link": "n032322",
+  "why": "Abū ʿAlī, son of al-Shaykh al-Ṭūsī"
+ },
+ {
+  "page": "n007957",
+  "his": "زين بن الداعي",
+  "side": "from",
+  "name": "المرتضى",
+  "do": "link",
+  "link": "n000735",
+  "why": "al-Sharīf al-Murtaḍā"
+ },
+ {
+  "page": "n007962",
+  "his": "زين العابدين بن محمد",
+  "side": "from",
+  "name": "الشيخ حسن ابن الشهيد الثاني",
+  "do": "link",
+  "link": "n060655",
+  "why": "«الشيخ حسن ابن الشهيد الثاني» is al-Ḥasan b. Zayn al-Dīn"
+ },
+ {
+  "page": "n008036",
+  "his": "سالم بن محفوظ",
+  "side": "to",
+  "name": "والد العلامة",
+  "do": "link",
+  "link": "n014902",
+  "why": "al-ʿAllāma's father, Yūsuf b. ʿAlī b. Muṭahhar"
+ },
+ {
+  "page": "n008633",
+  "his": "شرف الدين الحسيني",
+  "side": "to",
+  "name": "محمد باقر المجلسي",
+  "do": "link",
+  "link": "n034457",
+  "why": "Muḥammad Bāqir al-Majlisī"
+ },
+ {
+  "page": "n008899",
+  "his": "طمآن بن أحمد",
+  "side": "from",
+  "name": "السيد رضي الدين علي بن موسى بن طاووس",
+  "do": "link",
+  "link": "n002881",
+  "why": "ʿAlī b. Mūsā b. Ṭāwūs"
+ },
+ {
+  "page": "n009334",
+  "his": "عبد العزيز بن أبي كامل",
+  "side": "from",
+  "name": "المرتضى",
+  "do": "link",
+  "link": "n000735",
+  "why": "al-Sharīf al-Murtaḍā"
+ },
+ {
+  "page": "n009341",
+  "his": "عبد العزيز بن السرايا",
+  "side": "from",
+  "name": "المحقق نجم الدين جعفر بن الحسن الحلي",
+  "do": "link",
+  "link": "n005701",
+  "why": "al-Muḥaqqiq al-Ḥillī, Jaʿfar b. al-Ḥasan"
+ },
+ {
+  "page": "n009393",
+  "his": "عبد الكريم بن عبد الله",
+  "side": "from",
+  "name": "أبو جعفر محمد بن يعقوب الكليني",
+  "do": "link",
+  "link": "n001052",
+  "why": "al-Kulaynī"
+ },
+ {
+  "page": "n009526",
+  "his": "عبد الله بن الحسين اليزدي",
+  "side": "to",
+  "name": "الشيخ حسن ابن الشهيد الثاني",
+  "do": "link",
+  "link": "n060655",
+  "why": "«الشيخ حسن ابن الشهيد الثاني» is al-Ḥasan b. Zayn al-Dīn"
+ },
+ {
+  "page": "n009713",
+  "his": "عبد الله بن محمد بن علي",
+  "side": "from",
+  "name": "العلامة",
+  "do": "link",
+  "link": "n037040",
+  "why": "al-Ḥurr's «العلامة» is al-Ḥasan b. Yūsuf b. al-Muṭahhar"
+ },
+ {
+  "page": "n009732",
+  "his": "عبد الله بن محمود",
+  "side": "to",
+  "name": "السيد غياث الدين عبد الكريم بن طاووس",
+  "do": "link",
+  "link": "n009386",
+  "why": "ʿAbd al-Karīm b. Ṭāwūs"
+ },
+ {
+  "page": "n009866",
+  "his": "عبد المطلب بن محمد",
+  "side": "from",
+  "name": "العلامة",
+  "do": "link",
+  "link": "n037040",
+  "why": "al-Ḥurr's «العلامة» is al-Ḥasan b. Yūsuf b. al-Muṭahhar"
+ },
+ {
+  "page": "n009913",
+  "his": "عبد النبي الجزائري",
+  "side": "from",
+  "name": "الشيخ علي بن عبد العالي العاملي الكركي",
+  "do": "link",
+  "link": "n038261",
+  "why": "ʿAlī b. ʿAbd al-ʿĀlī al-Karakī, by his full name"
+ },
+ {
+  "page": "n010304",
+  "his": "علي بن أحمد بن طراد",
+  "side": "to",
+  "name": "الشهيد",
+  "do": "link",
+  "link": "n003213",
+  "why": "al-Ḥurr's «الشهيد» without more is Muḥammad b. Makkī"
+ },
+ {
+  "page": "n010313",
+  "his": "علي بن أحمد بن محمد العاملي",
+  "side": "to",
+  "name": "ولده الشهيد الثاني",
+  "do": "link",
+  "link": "n002527",
+  "why": "«والد الشهيد الثاني … قرأ عليه ولده»"
+ },
+ {
+  "page": "n010318",
+  "his": "علي بن أحمد بن يحيى",
+  "side": "from",
+  "name": "العلامة",
+  "do": "link",
+  "link": "n037040",
+  "why": "al-Ḥurr's «العلامة» is al-Ḥasan b. Yūsuf b. al-Muṭahhar"
+ },
+ {
+  "page": "n010398",
+  "his": "علي بن الحسين الجوزي",
+  "side": "from",
+  "name": "أبي جعفر بن بابويه",
+  "do": "link",
+  "link": "n001075",
+  "why": "al-Ṣadūq"
+ },
+ {
+  "page": "n010400",
+  "his": "علي بن الحسين الراوندي",
+  "side": "from",
+  "name": "الشيخ أبي علي الطوسي",
+  "do": "link",
+  "link": "n032322",
+  "why": "Abū ʿAlī, son of al-Shaykh al-Ṭūsī"
+ },
+ {
+  "page": "n010402",
+  "his": "علي بن الحسين الصائغ",
+  "side": "to",
+  "name": "الشيخ حسن ابن الشهيد الثاني",
+  "do": "link",
+  "link": "n060655",
+  "why": "«الشيخ حسن ابن الشهيد الثاني» is al-Ḥasan b. Zayn al-Dīn"
+ },
+ {
+  "page": "n010565",
+  "his": "علي بن طراد",
+  "side": "to",
+  "name": "الشهيد",
+  "do": "link",
+  "link": "n003213",
+  "why": "al-Ḥurr's «الشهيد» without more is Muḥammad b. Makkī"
+ },
+ {
+  "page": "n010645",
+  "his": "علي بن علي بن الحسين",
+  "side": "from",
+  "name": "الشيخ حسن ابن الشهيد الثاني",
+  "do": "link",
+  "link": "n060655",
+  "why": "«الشيخ حسن ابن الشهيد الثاني» is al-Ḥasan b. Zayn al-Dīn"
+ },
+ {
+  "page": "n010671",
+  "his": "علي بن فرج",
+  "side": "to",
+  "name": "والد العلامة",
+  "do": "link",
+  "link": "n014902",
+  "why": "al-ʿAllāma's father, Yūsuf b. ʿAlī b. Muṭahhar"
+ },
+ {
+  "page": "n010766",
+  "his": "علي بن محمد الكليني",
+  "side": "to",
+  "name": "الكليني",
+  "do": "link",
+  "link": "n001052",
+  "why": "al-Kulaynī"
+ },
+ {
+  "page": "n010797",
+  "his": "علي بن نجم الدين",
+  "side": "from",
+  "name": "الشيخ حسن ابن الشهيد الثاني",
+  "do": "link",
+  "link": "n060655",
+  "why": "«الشيخ حسن ابن الشهيد الثاني» is al-Ḥasan b. Zayn al-Dīn"
+ },
+ {
+  "page": "n010806",
+  "his": "علي بن هلال الجزائري",
+  "side": "to",
+  "name": "الشيخ علي بن عبد العالي العاملي الكركي",
+  "do": "link",
+  "link": "n038261",
+  "why": "ʿAlī b. ʿAbd al-ʿĀlī al-Karakī, by his full name"
+ },
+ {
+  "page": "n010809",
+  "his": "علي بن يحيى الخياط",
+  "side": "from",
+  "name": "ابن إدريس",
+  "do": "link",
+  "link": "n034439",
+  "why": "Ibn Idrīs al-Ḥillī"
+ },
+ {
+  "page": "n010820",
+  "his": "علي بن يوسف بن المطهر",
+  "side": "from",
+  "name": "المحقق نجم الدين الحلي",
+  "do": "link",
+  "link": "n005701",
+  "why": "al-Muḥaqqiq al-Ḥillī, Jaʿfar b. al-Ḥasan"
+ },
+ {
+  "page": "n011341",
+  "his": "فخار بن معد",
+  "side": "to",
+  "name": "المحقق",
+  "do": "link",
+  "link": "n005701",
+  "why": "al-Muḥaqqiq al-Ḥillī, Jaʿfar b. al-Ḥasan"
+ },
+ {
+  "page": "n011344",
+  "his": "فرات بن إبراهيم",
+  "side": "to",
+  "name": "أبو الحسن علي بن الحسين بن بابويه",
+  "do": "link",
+  "link": "n000710",
+  "why": "al-Ṣadūq's father, by his full name"
+ },
+ {
+  "page": "n011426",
+  "his": "فضل الله بن علي",
+  "side": "from",
+  "name": "الشيخ أبي علي الطوسي",
+  "do": "link",
+  "link": "n032322",
+  "why": "Abū ʿAlī, son of al-Shaykh al-Ṭūsī"
+ },
+ {
+  "page": "n011426",
+  "his": "فضل الله بن علي",
+  "side": "to",
+  "name": "الشيخ منتجب الدين",
+  "do": "link",
+  "link": "n010630",
+  "why": "Muntajab al-Dīn"
+ },
+ {
+  "page": "n011486",
+  "his": "فيض الله بن عبد القاهر",
+  "side": "from",
+  "name": "الشيخ محمد بن الحسن ابن الشهيد الثاني العاملي",
+  "do": "link",
+  "link": "n012325",
+  "why": "the grandson of al-Shahīd al-Thānī, by his full name"
+ },
+ {
+  "page": "n011591",
+  "his": "القاسم الخياط",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "al-Ṣadūq"
+ },
+ {
+  "page": "n011836",
+  "his": "المجتبى بن حمزة",
+  "side": "from",
+  "name": "الشيخ أبو جعفر الطوسي",
+  "do": "link",
+  "link": "n001093",
+  "why": "al-Shaykh al-Ṭūsī"
+ },
+ {
+  "page": "n011837",
+  "his": "المجتبى بن الداعي",
+  "side": "from",
+  "name": "الشيخ المفيد عبد الرحمان النيسابوري",
+  "do": "link",
+  "link": "n002616",
+  "why": "al-Mufīd ʿAbd al-Raḥmān al-Naysābūrī"
+ },
+ {
+  "page": "n011837",
+  "his": "المجتبى بن الداعي",
+  "side": "to",
+  "name": "الشيخ منتجب الدين",
+  "do": "link",
+  "link": "n010630",
+  "why": "Muntajab al-Dīn"
+ },
+ {
+  "page": "n012314",
+  "his": "محمد بن الحسن بن أبي الرضا",
+  "side": "to",
+  "name": "الشهيد",
+  "do": "link",
+  "link": "n003213",
+  "why": "al-Ḥurr's «الشهيد» without more is Muḥammad b. Makkī"
+ },
+ {
+  "page": "n012326",
+  "his": "محمد بن الحسن بن سعيد الهاشمي الكوفي",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "al-Ṣadūq"
+ },
+ {
+  "page": "n012343",
+  "his": "محمد بن الحسن بن منصور",
+  "side": "from",
+  "name": "الشيخ أبو علي بن أبي جعفر الطوسي",
+  "do": "link",
+  "link": "n032322",
+  "why": "Abū ʿAlī, son of al-Shaykh al-Ṭūsī"
+ },
+ {
+  "page": "n012349",
+  "his": "محمد بن الحسن الشحاذ",
+  "side": "to",
+  "name": "المفيد",
+  "do": "link",
+  "link": "n001092",
+  "why": "al-Shaykh al-Mufīd"
+ },
+ {
+  "page": "n012361",
+  "his": "محمد بن الحسن العاملي",
+  "side": "from",
+  "name": "الشيخ علي ابن عبد العالي العاملي الكركي",
+  "do": "link",
+  "link": "n038261",
+  "why": "ʿAlī b. ʿAbd al-ʿĀlī al-Karakī, by his full name"
+ },
+ {
+  "page": "n012550",
+  "his": "محمد بن محمد بن محمد بن داود العاملي الجزيني",
+  "side": "from",
+  "name": "الشيخ ضياء الدين علي بن الشهيد محمد بن مكي العاملي",
+  "do": "link",
+  "link": "n039725",
+  "why": "ʿAlī b. Muḥammad b. Makkī, Ḍiyāʾ al-Dīn, by his full name"
+ },
+ {
+  "page": "n012667",
+  "his": "محمد بن سليمان الحمداني",
+  "side": "from",
+  "name": "أبو جعفر بن بابويه",
+  "do": "link",
+  "link": "n001075",
+  "why": "al-Ṣadūq"
+ },
+ {
+  "page": "n012785",
+  "his": "محمد بن عبد العلي",
+  "side": "from",
+  "name": "شيخنا الشهيد",
+  "do": "link",
+  "link": "n003213",
+  "why": "al-Ḥurr's «الشهيد» without more is Muḥammad b. Makkī"
+ },
+ {
+  "page": "n012946",
+  "his": "محمد بن علي بن طاووس",
+  "side": "from",
+  "name": "المحقق",
+  "do": "link",
+  "link": "n005701",
+  "why": "al-Muḥaqqiq al-Ḥillī, Jaʿfar b. al-Ḥasan"
+ },
+ {
+  "page": "n013021",
+  "his": "محمد بن علي بن محمد بن أبي القاسم",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "al-Ṣadūq"
+ },
+ {
+  "page": "n013062",
+  "his": "محمد بن علي العاملي",
+  "side": "from",
+  "name": "الشيخ البهائي",
+  "do": "link",
+  "link": "n012474",
+  "why": "al-Shaykh al-Bahāʾī"
+ },
+ {
+  "page": "n013065",
+  "his": "محمد بن علي القاشي",
+  "side": "from",
+  "name": "المحقق",
+  "do": "link",
+  "link": "n005701",
+  "why": "al-Muḥaqqiq al-Ḥillī, Jaʿfar b. al-Ḥasan"
+ },
+ {
+  "page": "n013204",
+  "his": "محمد بن القاسم بن معية",
+  "side": "to",
+  "name": "الشهيد",
+  "do": "link",
+  "link": "n003213",
+  "why": "al-Ḥurr's «الشهيد» without more is Muḥammad b. Makkī"
+ },
+ {
+  "page": "n013274",
+  "his": "محمد بن محمد بن علي",
+  "side": "to",
+  "name": "المحقق الطوسي",
+  "do": "link",
+  "link": "n013263",
+  "why": "al-Muḥaqqiq al-Ṭūsī, Naṣīr al-Dīn"
+ },
+ {
+  "page": "n013285",
+  "his": "محمد بن محمد بن مكي",
+  "side": "from",
+  "name": "أبيه الشهيد",
+  "do": "link",
+  "link": "n003213",
+  "why": "al-Ḥurr's «الشهيد» without more is Muḥammad b. Makkī"
+ },
+ {
+  "page": "n013296",
+  "his": "محمد بن محمود بن عبد الله القزويني",
+  "side": "to",
+  "name": "الكليني",
+  "do": "link",
+  "link": "n001052",
+  "why": "al-Kulaynī"
+ },
+ {
+  "page": "n013356",
+  "his": "محمد بن معد",
+  "side": "to",
+  "name": "والد العلامة",
+  "do": "link",
+  "link": "n014902",
+  "why": "al-ʿAllāma's father, Yūsuf b. ʿAlī b. Muṭahhar"
+ },
+ {
+  "page": "n013603",
+  "his": "محمد بن يوسف بن علي",
+  "side": "to",
+  "name": "ابن بابويه",
+  "do": "link",
+  "link": "n001075",
+  "why": "al-Ṣadūq"
+ },
+ {
+  "page": "n013655",
+  "his": "محمد النائيني",
+  "side": "to",
+  "name": "محمد باقر المجلسي",
+  "do": "link",
+  "link": "n034457",
+  "why": "Muḥammad Bāqir al-Majlisī"
+ },
+ {
+  "page": "n013731",
+  "his": "المرتضى بن المنتهى",
+  "side": "to",
+  "name": "الشيخ منتجب الدين",
+  "do": "link",
+  "link": "n010630",
+  "why": "Muntajab al-Dīn"
+ },
+ {
+  "page": "n014216",
+  "his": "مهدي بن أبي الحرب",
+  "side": "from",
+  "name": "الشيخ أبو علي بن محمد بن الحسن الطوسي",
+  "do": "link",
+  "link": "n032322",
+  "why": "Abū ʿAlī, son of al-Shaykh al-Ṭūsī"
+ },
+ {
+  "page": "n014234",
+  "his": "ميثم بن علي",
+  "side": "to",
+  "name": "السيد عبد الكريم بن أحمد بن طاووس",
+  "do": "link",
+  "link": "n009386",
+  "why": "ʿAbd al-Karīm b. Ṭāwūs"
+ },
+ {
+  "page": "n014482",
+  "his": "هبة الله بن رطبة",
+  "side": "from",
+  "name": "الشيخ أبو علي ابن الشيخ أبي جعفر الطوسي",
+  "do": "link",
+  "link": "n032322",
+  "why": "Abū ʿAlī, son of al-Shaykh al-Ṭūsī"
+ },
+ {
+  "page": "n014510",
+  "his": "هشام بن الياس",
+  "side": "from",
+  "name": "الشيخ أبي علي الطوسي",
+  "do": "link",
+  "link": "n032322",
+  "why": "Abū ʿAlī, son of al-Shaykh al-Ṭūsī"
+ },
+ {
+  "page": "n014896",
+  "his": "يوسف بن حاتم",
+  "side": "from",
+  "name": "المحقق جعفر ابن الحسن بن سعيد",
+  "do": "link",
+  "link": "n005701",
+  "why": "al-Muḥaqqiq al-Ḥillī, Jaʿfar b. al-Ḥasan"
+ },
+ {
+  "page": "n014913",
+  "his": "يوسف العريضي",
+  "side": "to",
+  "name": "المحقق الحلي",
+  "do": "link",
+  "link": "n005701",
+  "why": "al-Muḥaqqiq al-Ḥillī, Jaʿfar b. al-Ḥasan"
+ },
+ {
+  "page": "n015306",
+  "his": "أبو الشرف الأصبهاني",
+  "side": "to",
+  "name": "محمد باقر المجلسي",
+  "do": "link",
+  "link": "n034457",
+  "why": "Muḥammad Bāqir al-Majlisī"
+ },
+ {
+  "page": "n015667",
+  "his": "أبو المغيرة",
+  "side": "to",
+  "name": "الكشي",
+  "do": "link",
+  "link": "n001044",
+  "why": "al-Kashshī"
+ },
+ {
+  "page": "n016880",
+  "his": "محمد بن نما",
+  "side": "from",
+  "name": "ابن إدريس",
+  "do": "link",
+  "link": "n034439",
+  "why": "Ibn Idrīs al-Ḥillī"
+ },
+ {
+  "page": "n026235",
+  "his": "محمد بن أحمد بن علي بن الحسن",
+  "side": "from",
+  "name": "ابن بابويه",
+  "do": "link",
+  "link": "n001075",
+  "why": "al-Ṣadūq"
+ },
+ {
+  "page": "n036464",
+  "his": "أحمد بن يوسف الحسيني",
+  "side": "to",
+  "name": "والد العلامة",
+  "do": "link",
+  "link": "n014902",
+  "why": "al-ʿAllāma's father, Yūsuf b. ʿAlī b. Muṭahhar"
+ },
+ {
+  "page": "n036567",
+  "his": "إسماعيل بن علي",
+  "side": "from",
+  "name": "الشيخ حسن بن الشهيد الثاني",
+  "do": "link",
+  "link": "n060655",
+  "why": "«الشيخ حسن ابن الشهيد الثاني» is al-Ḥasan b. Zayn al-Dīn"
+ },
+ {
+  "page": "n037033",
+  "his": "الحسن بن هبة الله",
+  "side": "to",
+  "name": "ابن إدريس",
+  "do": "link",
+  "link": "n034439",
+  "why": "Ibn Idrīs al-Ḥillī"
+ },
+ {
+  "page": "n037333",
+  "his": "روح ابن الشيخ أبي القاسم",
+  "side": "to",
+  "name": "الحسين ابن علي بن موسى بن بابويه",
+  "do": "link",
+  "link": "n032452",
+  "why": "al-Ṣadūq's brother al-Ḥusayn, by his lineage"
+ },
+ {
+  "page": "n037788",
+  "his": "عبد الجليل بن عيسى",
+  "side": "from",
+  "name": "أبو علي الطوسي",
+  "do": "link",
+  "link": "n032322",
+  "why": "Abū ʿAlī, son of al-Shaykh al-Ṭūsī"
+ },
+ {
+  "page": "n038311",
+  "his": "علي بن محمد بن حيدر",
+  "side": "from",
+  "name": "أبو علي الطوسي",
+  "do": "link",
+  "link": "n032322",
+  "why": "Abū ʿAlī, son of al-Shaykh al-Ṭūsī"
+ },
+ {
+  "page": "n039292",
+  "his": "الشيخ",
+  "side": "from",
+  "name": "محمد بن علي بن الحسين بن بابويه أبي جعفر",
+  "do": "link",
+  "link": "n001075",
+  "why": "al-Ṣadūq"
+ },
+ {
+  "page": "n039606",
+  "his": "أحمد بن الحسين بن أحمد بن محمد دعويدار القاضي القمي",
+  "side": "to",
+  "name": "المفيد عبد الرحمان النيسابوري",
+  "do": "link",
+  "link": "n002616",
+  "why": "al-Mufīd ʿAbd al-Raḥmān al-Naysābūrī"
+ },
+ {
+  "page": "n039670",
+  "his": "الحسين بن علي بن إبراهيم",
+  "side": "from",
+  "name": "العلامة",
+  "do": "link",
+  "link": "n037040",
+  "why": "al-Ḥurr's «العلامة» is al-Ḥasan b. Yūsuf b. al-Muṭahhar"
+ },
+ {
+  "page": "n039723",
+  "his": "علي بن محمد بن أحمد",
+  "side": "from",
+  "name": "علي بن طاووس",
+  "do": "link",
+  "link": "n002881",
+  "why": "ʿAlī b. Mūsā b. Ṭāwūs"
+ },
+ {
+  "page": "n043504",
+  "his": "خالد بن حامد",
+  "side": "to",
+  "name": "الكشي",
+  "do": "link",
+  "link": "n001044",
+  "why": "al-Kashshī"
+ },
+ {
+  "page": "n059420",
+  "his": "كردي بن عكبر",
+  "side": "from",
+  "name": "أبي جعفر محمد ابن الحسن الطوسي",
+  "do": "link",
+  "link": "n001093",
+  "why": "al-Shaykh al-Ṭūsī"
+ },
+ {
+  "page": "n060694",
+  "his": "علي بن عبد الحميد النيلي",
+  "side": "from",
+  "name": "الشيخ فخر الدين محمد بن العلامة",
+  "do": "link",
+  "link": "n003059",
+  "why": "Fakhr al-Dīn, son of al-ʿAllāma"
+ },
+ {
+  "page": "n060712",
+  "his": "محمد باقر بن محمد",
+  "side": "from",
+  "name": "خاله الشيخ عبد العالي بن الشيخ علي بن عبد العالي العاملي الكركي",
+  "do": "link",
+  "link": "n009328",
+  "why": "ʿAbd al-ʿĀlī b. ʿAlī al-Karakī, by his full name"
+ },
+ {
+  "page": "n060725",
+  "his": "محمد بن خاتون العاملي",
+  "side": "from",
+  "name": "الشيخ علي بن عبد العالي العاملي الكركي",
+  "do": "link",
+  "link": "n038261",
+  "why": "ʿAlī b. ʿAbd al-ʿĀlī al-Karakī, by his full name"
+ },
+ {
+  "page": "n066507",
+  "his": "أحمد بن الحسين",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "al-Ṣadūq"
+ },
+ {
+  "page": "n077505",
+  "his": "الحسن بن علي بن أشناس",
+  "side": "from",
+  "name": "الشيخ المفيد",
+  "do": "link",
+  "link": "n001092",
+  "why": "al-Shaykh al-Mufīd"
+ },
+ {
+  "page": "n003699",
+  "his": "إبراهيم بن سهل",
+  "side": "to",
+  "name": "الشيخ",
+  "do": "link",
+  "link": "n001093",
+  "why": "«الاستبصار»: al-Shaykh is al-Ṭūsī"
+ },
+ {
+  "page": "n004685",
+  "his": "أحمد بن محمد بن الهيثم بن أبي مسروق",
+  "side": "to",
+  "name": "الشيخ",
+  "do": "link",
+  "link": "n001093",
+  "why": "al-Shaykh al-Ṭūsī"
+ },
+ {
+  "page": "n011928",
+  "his": "محمد بن أبي خالد",
+  "side": "to",
+  "name": "الشيخ",
+  "do": "link",
+  "link": "n001093",
+  "why": "«التهذيب»: al-Shaykh is al-Ṭūsī"
+ },
+ {
+  "page": "n015136",
+  "his": "أبو الحسن بن أبي جيد القمي",
+  "side": "to",
+  "name": "الشيخ",
+  "do": "link",
+  "link": "n001093",
+  "why": "teacher of al-Ṭūsī"
+ },
+ {
+  "page": "n015179",
+  "his": "أبو الحسين بن أبي جعفر النسابة",
+  "side": "to",
+  "name": "الشيخ",
+  "do": "link",
+  "link": "n001093",
+  "why": "«ذكره في رجاله»: al-Ṭūsī"
+ },
+ {
+  "page": "n024627",
+  "his": "أبو القاسم",
+  "side": "to",
+  "name": "الشيخ",
+  "do": "link",
+  "link": "n001092",
+  "why": "the entry adds «(المفيد)»"
+ },
+ {
+  "page": "n005342",
+  "his": "بزيع بن عمر",
+  "side": "to",
+  "name": "والد ابن أبي البلاد",
+  "do": "drop",
+  "why": "he is «أبو البلاد», already in the list"
+ },
+ {
+  "page": "n014165",
+  "his": "موسى بن عبد الله",
+  "side": "to",
+  "name": "محمد بن سهل",
+  "do": "drop",
+  "why": "«وروى محمد بن سهل، عن أبيه، عنه»: his father is the pupil"
+ },
+ {
+  "page": "n013246",
+  "his": "محمد بن المثنى الحضرمي",
+  "side": "to",
+  "name": "والد الحسين بن سيف",
+  "do": "add",
+  "why": "«وروى الحسين بن سيف، عن أخيه علي، عن أبيه، عنه»"
+ },
+ {
+  "page": "n010387",
+  "his": "علي بن الحسين البرقي أبو الحسن",
+  "side": "to",
+  "name": "والد أحمد بن أبي عبد الله",
+  "do": "link",
+  "link": "n000924",
+  "why": "Aḥmad b. Abī ʿAbd Allāh is al-Barqī, son of Muḥammad b. Khālid"
+ },
+ {
+  "page": "n037254",
+  "his": "خالد بن يزيد",
+  "side": "to",
+  "name": "والد أحمد بن أبي عبد الله",
+  "do": "link",
+  "link": "n000924",
+  "why": "Aḥmad b. Abī ʿAbd Allāh is al-Barqī, son of Muḥammad b. Khālid"
+ },
+ {
+  "page": "n004014",
+  "his": "",
+  "side": "to",
+  "name": "إبراهيم بن هاشم",
+  "do": "link",
+  "link": "n000034",
+  "why": "one well-known man bears this name; the link stood before the shared list was read whole"
+ },
+ {
+  "page": "n043322",
+  "his": "",
+  "side": "to",
+  "name": "إبراهيم بن هاشم",
+  "do": "link",
+  "link": "n000034",
+  "why": "one well-known man bears this name; the link stood before the shared list was read whole"
+ },
+ {
+  "page": "n043322",
+  "his": "",
+  "side": "to",
+  "name": "الحجال",
+  "do": "link",
+  "link": "n000620",
+  "why": "one well-known man bears this name; the link stood before the shared list was read whole"
+ },
+ {
+  "page": "n059035",
+  "his": "",
+  "side": "to",
+  "name": "الحجال",
+  "do": "link",
+  "link": "n000620",
+  "why": "one well-known man bears this name; the link stood before the shared list was read whole"
+ },
+ {
+  "page": "n059433",
+  "his": "",
+  "side": "to",
+  "name": "ابن أبي عمير",
+  "do": "link",
+  "link": "n000912",
+  "why": "one well-known man bears this name; the link stood before the shared list was read whole"
+ },
+ {
+  "page": "n026666",
+  "his": "",
+  "side": "from",
+  "name": "مالك بن عطية",
+  "do": "link",
+  "link": "n001157",
+  "why": "one well-known man bears this name; the link stood before the shared list was read whole"
+ },
+ {
+  "page": "n026666",
+  "his": "",
+  "side": "to",
+  "name": "عبد الله بن حماد",
+  "do": "link",
+  "link": "n000592",
+  "why": "one well-known man bears this name; the link stood before the shared list was read whole"
+ },
+ {
+  "page": "n067559",
+  "his": "",
+  "side": "from",
+  "name": "حماد بن عيسى",
+  "do": "link",
+  "link": "n000394",
+  "why": "one well-known man bears this name; the link stood before the shared list was read whole"
+ },
+ {
+  "page": "n015755",
+  "his": "",
+  "side": "from",
+  "name": "معاوية بن وهب",
+  "do": "link",
+  "link": "n001122",
+  "why": "one well-known man bears this name; the link stood before the shared list was read whole"
  }
 ]

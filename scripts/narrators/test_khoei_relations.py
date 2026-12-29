@@ -56,7 +56,8 @@ class Relations(unittest.TestCase):
                          (["أبو عبد الله عليه السلام"], ["أبان بن عثمان"]))
 
     def test_shared_headings_are_left_and_the_index_is_kept_apart(self):
-        self.assertEqual(k.statements("khoei:1", {}, "أحمد: مشترك بين جماعة. روى عن بكر."), ([], []))
+        shared = k.statements("khoei:1", {}, "أحمد: روى عن بكر، وروى عنه سعد. وهو مشترك بين جماعة.")
+        self.assertEqual([[(r["value"], r["key"]) for r in side] for side in shared], [[("بكر", None)], [("سعد", None)]])
         rows = k.statements("khoei:1", {}, "زيد: روى عن بكر، وروى عنه علي. وقع بهذا العنوان في إسناد عدة. روى عن خالد.")[0]
         self.assertEqual([(r["value"], r["key"]) for r in rows], [("بكر", "khoei:1"), ("خالد", None)])
 
@@ -100,6 +101,11 @@ class Relations(unittest.TestCase):
 
     def test_two_pages_are_two_men(self):
         self.assertFalse(k._same_row({"name": "محمد بن علي", "person_id": "a"}, {"name": "محمد بن علي", "person_id": "b"}))
+
+    def test_the_father_of_the_man_before_is_not_his_own(self):
+        self.assertEqual(k.read("بدر: روى عن بكر، وروى أبو رافع، عن أبيه، عنه. التهذيب")[:2], (["بكر"], ["والد أبي رافع"]))
+        self.assertEqual(k.read("بدر: روى عن بكر، وروى عنه أبوه. التهذيب")[:2], (["بكر"], ["أبوه"]))
+        self.assertTrue(k.bears_out("والد أحمد", "to", ["بدر: وروى أحمد، عن أبيه، عنه."]))
 
     def test_a_shared_name_is_said_to_be_shared(self):
         doc = {"display_ar": "معمر", "blurb": "", "entries": [{"book": "khoei", "text_ar":
@@ -155,6 +161,31 @@ class Relations(unittest.TestCase):
         self.assertEqual(k.imams_read([him], [{"page": "a", "imam": "i05", "words": "وروى عنه"}]), 1)
         with self.assertRaises(ValueError):
             k.imams_read([him], [{"page": "a", "imam": "i06", "words": "سمعت الصادق"}])
+
+
+class EveryPageTest(unittest.TestCase):
+    def test_an_imam_in_english_goes_with_the_imams(self):
+        doc = {"narrated_from": [{"name": "al-Reza", "books": ["Al-Fihrist"]}, {"name": "Ali ibn Musa"}],
+               "chain_to": [{"name": "Imam Ali (as his scribe)"}]}
+        self.assertEqual(k.imams_in_english([doc]), 2)
+        self.assertEqual([r["name"] for r in doc["narrated_from"]], ["Ali ibn Musa"])
+        self.assertEqual([r["imam_id"] for r in doc["imams_from"]], ["i08"])
+        self.assertEqual(doc["chain_to"], [])
+
+    def test_a_name_twice_in_a_list_is_one_row(self):
+        doc = {"chain_to": [{"name_ar": "ابن أذينة", "books": ["A"]}, {"name_ar": "ابن أذينة", "books": ["B"]},
+                            {"name_ar": "ابن أذينة", "person_id": "n1"}, {"name_ar": "أحمد"}, {"name_ar": "أحمد"}]}
+        self.assertEqual(k.one_name_once([doc]), 1)
+        self.assertEqual(doc["chain_to"][0]["books"], ["A", "B"])
+        self.assertEqual(len(doc["chain_to"]), 4)
+
+    def test_an_imam_in_full_is_led_to_him_and_a_kunya_is_not(self):
+        doc = {"imams_from": [{"name_ar": "النبي صلّى اللّه عليه و آله و سلّم"}, {"name_ar": "أبي جعفر (عليه السلام)"},
+                              {"name_ar": "أبو جعفر عليه السلام"}, {"name_ar": "الرضا علي بن موسى عليه السلام"},
+                              {"name_ar": "رجل من أصحاب رسول الله"}]}
+        k.imam_rows([doc])
+        self.assertEqual([r.get("imam_id") or r["name_ar"] for r in doc["imams_from"]],
+                         ["i00", "أبو جعفر", "i08", "رجل من أصحاب رسول الله"])
 
 
 if __name__ == "__main__":

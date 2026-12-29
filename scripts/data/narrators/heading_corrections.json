@@ -1956,5 +1956,47 @@
   "heading": "عبيد الله بن علي",
   "why": "the name as al-Khoei heads it",
   "en": "Ubayd Allah ibn Ali"
+ },
+ {
+  "person": "n032348",
+  "heading": "الحسن بن علي بن أحمد الماهابادي",
+  "why": "al-Ardabīlī's heading; al-Khoei's print has a stray stroke",
+  "en": "al-Hasan ibn Ali ibn Ahmad al-Mahabadi"
+ },
+ {
+  "person": "n033822",
+  "heading": "علي بن الحسن الشريحي",
+  "why": "al-Ardabīlī's heading, and al-Khoei: «علي بن الحسن الشريحي»",
+  "en": "Ali ibn al-Hasan al-Shurayhi"
+ },
+ {
+  "person": "n011902",
+  "heading": "محمد بن محمد بن إبراهيم القائيني",
+  "why": "Muntajab al-Dīn, quoted by al-Khoei: «محمد ابن محمد بن إبراهيم القائيني»",
+  "en": "Muhammad ibn Muhammad ibn Ibrahim al-Qa'ini"
+ },
+ {
+  "person": "n004903",
+  "heading": "إسكندر بن دربيس",
+  "why": "al-Khoei's heading; al-Ardabīlī's print is damaged here",
+  "en": "Iskandar ibn Darbis"
+ },
+ {
+  "person": "n013856",
+  "heading": "مصطفى بن الحسين الحسيني التفرشي",
+  "why": "al-Khoei's heading «مصطفى بن الحسين», with his nisbas",
+  "en": "Mustafa ibn al-Husayn al-Husayni al-Tafrishi"
+ },
+ {
+  "person": "n066815",
+  "heading": "الهيثم بن عبد الله الرماني",
+  "why": "al-Najāshī's heading",
+  "en": "al-Haytham ibn Abd Allah al-Rummani"
+ },
+ {
+  "person": "n033844",
+  "heading": "علي بن عبد العالي الكركي",
+  "why": "al-Ardabīlī's heading; tells al-Karakī from al-Maysī",
+  "en": "Ali ibn Abd al-Ali al-Karaki"
  }
 ]

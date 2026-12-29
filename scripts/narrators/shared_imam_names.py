@@ -47,8 +47,8 @@ def rows(held, item, roster):
     out = []
     for row in held:
         read_as = _ordinal(row)
-        if read_as not in item["shared"] and read_as not in kunyas:
-            out.append(dict(row))
+        if row.get("_by_his_words") or (read_as not in item["shared"] and read_as not in kunyas):
+            out.append(dict(row))       # the entry names him: «أبي الحسن موسى» is not the kunya alone
             continue
         kunya = KUNYA[read_as] if read_as in KUNYA else next(v for v in KUNYA.values() if v[1] == read_as)
         named = [k for k in item["imams"] if KUNYA.get(k) == kunya]
@@ -64,6 +64,9 @@ def rows(held, item, roster):
             new.update(item.get("written") or {})
         _join(new, row)
         out.append(new)
+    # where his entry says which Imam the kunya is, the kunya alone is not a further one
+    told = {KUNYA[_ordinal(r)] for r in out if r.get("_by_his_words") and _ordinal(r) in KUNYA}
+    out = [r for r in out if not (r.get("which_unsaid") and (r["name"], r["name_ar"]) in told)]
     merged = {}
     for row in out:
         key = row.get("imam_id") or _flat(row.get("name_ar") or row.get("name"))
@@ -111,4 +114,7 @@ def apply(documents, imam_names, imam_names_ar, table=None):
             counts["men whose books leave the Imam unnamed, kept in their words"] += 1
         if item.get("quotes"):
             doc["imam_quotes"] = item["quotes"]
+    for doc in documents:
+        for row in doc.get("imams_from") or []:
+            row.pop("_by_his_words", None)
     return counts

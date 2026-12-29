@@ -1479,6 +1479,11 @@ def clean_text(text):
     return text.replace("&quot;", '"').strip()
 
 
+#: The last entry of each volume of the Muʿjam runs into the volume's own back matter: its table
+#: of signs («رموز الكتاب ج: للجزء…»), and in the last volume the author's closing words.
+BOOK_END = re.compile(r"\s*\(?(?:رموز الكتاب\)?\s*:?\s*ج\s*:|الحمد لله على إتمامه\.\s*قد وقع الفراغ).*$", re.S)
+
+
 def text_of(profile, arabic=True):
     """The source's own words: the printed entry where there is one, else what was read.
 
@@ -1503,7 +1508,7 @@ def text_of(profile, arabic=True):
     field = "assessment_ar" if arabic else "assessment_en"
     for assessment in (his or with_text):
         if assessment.get(field):
-            return clean_text(assessment[field])
+            return clean_text(BOOK_END.sub("", assessment[field]))
     return None
 
 
@@ -1625,6 +1630,8 @@ CHAIN_AGE = re.compile(
     r'الكافي|التهذيب|الفقيه|الاستبصار|روى عن|روى عنه|من أصحاب|مشائخ|مشايخ|ابن شهرآشوب|'
     r'المعالم|الطوسي|النجاشي|الصدوق|المفيد|الكشي|الغضائري|الكليني|قولويه|ابن الوليد|عقدة|'
     r'العياشي|البرقي|الصفار|ابن بابويه')
+#: al-Ardabīlī's sign for a man he takes from Muntajab al-Dīn's list.
+MUNTAJAB_SIGN = re.compile(r"[\[(]\s*جب\s*[\])]")
 EARLY_BOOKS = {"najashi", "tusi", "fihrist", "kashshi", "duafa"}
 
 
@@ -2017,8 +2024,11 @@ def is_later_scholar(doc):
         return False
     if {e.get("book") for e in entries} & EARLY_BOOKS:
         return False
-    texts = [e.get("text_ar") or "" for e in entries]
-    return (all(LATER_LISTS.search(t) for t in texts)
+    # behind al-Ardabīlī's sign his next man begins, and what he says there is not of this one
+    texts = [MUNTAJAB_SIGN.split(t)[0] + (MUNTAJAB_SIGN.search(t) or [""])[0]
+             for t in ((e.get("text_ar") or "") for e in entries)]
+    return (any(LATER_LISTS.search(t) for t in texts)
+            and all(LATER_LISTS.search(t) or MUNTAJAB_SIGN.search(t) for t in texts)
             and not any(CHAIN_AGE.search(t) for t in texts))
 
 
@@ -4104,6 +4114,7 @@ def main():
         print(f"  al-Khoei-only pages: {n:,} {label}")
     for label, n in shared_imam_names.apply(documents, IMAM_NAMES, IMAM_NAMES_AR).items():
         counts[label] = n
+    counts["Imams listed twice on a page, made one row"] = khoei_relations.imam_rows(documents)
     # The digitisation's slips cleared from the headings, last, so nothing above keys on the
     # corrected form (heading_fixes).
     # What another copy reads in al-Khoei's headings is found by a name search, and goes in here,

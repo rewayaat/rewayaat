@@ -1,0 +1,712 @@
+[
+ {
+  "group": "quoted2026-12-29:000",
+  "primary": "n004163",
+  "other": "n035428",
+  "page_kept": "n004163",
+  "quote": "أبو جعفر أحمد بن صالح بن سعيد",
+  "khoei_entry": "khoei:22510",
+  "older_entry": "ardabili:8759",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:001",
+  "primary": "n008844",
+  "other": "n033193",
+  "page_kept": "n008844",
+  "quote": "صهيب يكنى أبا حكيم جد حنان بن سدير",
+  "khoei_entry": "khoei:27873",
+  "older_entry": "tusi:753",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:002",
+  "primary": "n032194",
+  "other": "n038680",
+  "page_kept": "n032194",
+  "quote": "بن جمال الدين بن الحسين الخوانساري: جليل القدر، عظيم المنزلة، رفيع الشأن، ثقة، ثبت، عين صدوق، عارف بالاخبار والفقه والأصول والكلام، والحكمة، له تأليفات، منها: شرح مفتاح الفلاح، وحاشية على شرح مختصر الأصول، وحاشية على حاشية الفاضل الزكي ملا ميرزا جان عليه، وحاشية على حاشية الفاضل الزكي الخفري، وله تعليقات على تهذيب الحديث، ومن لا يحضره الفقيه، وشرح اللمعة، وشرح الشرايع والشفاء، وشرح الإشارات وغيرها،",
+  "khoei_entry": "khoei:32528",
+  "older_entry": "ardabili:2919",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:003",
+  "primary": "n007650",
+  "other": "n032795",
+  "page_kept": "n007650",
+  "quote": "الدين محمد بن الحسين بن جمال الدين محمد بن الحسين الخوانساري: متكلم جليل القدر عظيم المنزلة رفيع الشأن دقيق الطبع كثير الحفظ، فاضل متبحر",
+  "khoei_entry": "khoei:26541",
+  "older_entry": "ardabili:4003",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:004",
+  "primary": "n001195",
+  "other": "n015593",
+  "page_kept": "n001195",
+  "quote": "الهيثم بن عبد الله، أبو كهمس: كوفي، عربي، له كتاب، ذكره سعد بن عبد الله في الطبقات",
+  "khoei_entry": "khoei:35295",
+  "older_entry": "najashi:1210",
+  "reason": "al-Khoei sends «الهيثم بن عبيد أبو كهمس» to this entry, and quotes al-Najāshī and al-Ṭūsī on it"
+ },
+ {
+  "group": "quoted2026-12-29:005",
+  "primary": "n006089",
+  "other": "n032293",
+  "page_kept": "n006089",
+  "quote": "(الحسن) بن أبي موسى بن محمد مولى آل محمد، فقيه، صالح",
+  "khoei_entry": "khoei:24640",
+  "older_entry": "ardabili:3075",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:006",
+  "primary": "n015339",
+  "other": "n039217",
+  "page_kept": "n015339",
+  "quote": "المتكلمين، وله كتب كثيرة في الإمامة والفقه وغيرهما من الاخبار وله كتاب زيارة الرضا عليه السلام وفضله ومعجزاته نحوا من",
+  "khoei_entry": "khoei:36315",
+  "older_entry": "fihrist:1606",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:007",
+  "primary": "n013856",
+  "other": "n034944",
+  "page_kept": "n013856",
+  "quote": "السيد الاجل، جليل القدر، رفيع الشأن، عظيم المنزلة، فاضل، كامل، متبحر، وأمره في جلالة قدره، ورفعة شأنه، وعظم منزلته، وتبحره أشهر من أن يذكر",
+  "khoei_entry": "khoei:34291",
+  "older_entry": "ardabili:7900",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:008",
+  "primary": "n033822",
+  "other": "n038221",
+  "page_kept": "n033822",
+  "quote": "الحسن الشريحي من أولاد شريح القاضي،",
+  "khoei_entry": "khoei:29957",
+  "older_entry": "ardabili:5836",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:009",
+  "primary": "n004060",
+  "other": "n031606",
+  "page_kept": "n004060",
+  "quote": "أحمد بن أبي علي بن أبي المعالي بن الزكي",
+  "khoei_entry": "khoei:22352",
+  "older_entry": "ardabili:1974",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:010",
+  "primary": "n007535",
+  "other": "n067005",
+  "page_kept": "n007535",
+  "quote": "الأبهري: فاضل، صالح، له نظم ونثر رائق، وخطب بليغة",
+  "khoei_entry": "khoei:26396",
+  "older_entry": "ardabili:9319",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:011",
+  "primary": "n033322",
+  "other": "n037784",
+  "page_kept": "n033322",
+  "quote": "مثالب النواصب في نقض بعض فضائح الروافض، كتاب البراهين في إمامة أمير المؤمنين، كتاب السؤالات والجوابات سبع مجلدات، كتاب مفتاح التذكير، كتاب تنزيه",
+  "khoei_entry": "khoei:28186",
+  "older_entry": "ardabili:4971",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:012",
+  "primary": "n035997",
+  "other": "n038005",
+  "page_kept": "n035997",
+  "quote": "عبد الله بن طاووس، وكان عمره مائة سنة: وجدت في كتاب محمد بن الحسن بن بندار القمي بخطه: حدثني الحسن بن أحمد المالكي، قال: حدثني عبد الله بن طاووس في سنة ثمان وثلاثين",
+  "khoei_entry": "khoei:28863",
+  "older_entry": "kashshi:608",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:013",
+  "primary": "n001575",
+  "other": "n038231",
+  "page_kept": "n001575",
+  "quote": "الخزاز الرازي: متكلم جليل، له كتب في الكلام، وله أنس بالفقه، وكان مقيما بالري",
+  "khoei_entry": "khoei:30040",
+  "older_entry": "fihrist:450",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:014",
+  "primary": "n006091",
+  "other": "n032319",
+  "page_kept": "n006091",
+  "quote": "الحسن بن السيد عماد الدين أبي القاسم أحمد بن أبي علي الحسيني القمي،",
+  "khoei_entry": "khoei:24644",
+  "older_entry": "ardabili:3146",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:015",
+  "primary": "n033849",
+  "other": "n038271",
+  "page_kept": "n033849",
+  "quote": "طالب صاحب مسجد الرضا عليه السلام بممطير من أرض طبرستان، روى عنه التلعكبري إجازة",
+  "khoei_entry": "khoei:30195",
+  "older_entry": "ardabili:5952",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:016",
+  "primary": "n033854",
+  "other": "n038271",
+  "page_kept": "n033854",
+  "quote": "علي بن عبد الله العلوي أبو طالب صاحب مسجد الرضا عليه السلام بممطير من أرض طبرستان",
+  "khoei_entry": "khoei:30195",
+  "older_entry": "ardabili:5960",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:017",
+  "primary": "n002037",
+  "other": "n037276",
+  "page_kept": "n002037",
+  "quote": "خلف بن محمد بن أبي الحسن الماوردي البصري كان غاليا في مذهبه،",
+  "khoei_entry": "khoei:26258",
+  "older_entry": "ardabili:3825",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:018",
+  "primary": "n002000",
+  "other": "n038884",
+  "page_kept": "n002000",
+  "quote": "محمد بن يحيى، يكنى أبا الحسن الفارسي، يروي عن خلق،",
+  "khoei_entry": "khoei:33934",
+  "older_entry": "tusi:119",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:019",
+  "primary": "n002206",
+  "other": "n004106",
+  "page_kept": "n002206",
+  "quote": "عمن آخذ معالم ديني؟ وكتب أخوه أيضا بذلك، فكتب إليهما: فهمت ما ذكرتما،",
+  "khoei_entry": "khoei:22410",
+  "older_entry": "ardabili:76",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:020",
+  "primary": "n015300",
+  "other": "n035567",
+  "page_kept": "n015300",
+  "quote": "الأنباري، قال: قال لي أبو جعفر الثاني عليه السلام: ما فعل أبو السمهري، لعنه الله، يكذب علينا ويزعم أنه وابن أبي",
+  "khoei_entry": "khoei:36248",
+  "older_entry": "ardabili:8936",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:021",
+  "primary": "n002740",
+  "other": "n038913",
+  "page_kept": "n002740",
+  "quote": "علاء الدين المرتضى بن محمد الحسني (المامطيري):",
+  "khoei_entry": "khoei:34124",
+  "older_entry": "ardabili:774",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:022",
+  "primary": "n035234",
+  "other": "n039074",
+  "page_kept": "n035234",
+  "quote": "يحيى بن الحسين بن إسماعيل الحسني النسابة، الحافظ:",
+  "khoei_entry": "khoei:35384",
+  "older_entry": "ardabili:8484",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:023",
+  "primary": "n033842",
+  "other": "n060697",
+  "page_kept": "n033842",
+  "quote": "علي بن عبد الصمد التميمي السبزواري: فقيه، دين، ثقة،",
+  "khoei_entry": "khoei:30176",
+  "older_entry": "ardabili:5941",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:024",
+  "primary": "n002377",
+  "other": "n036998",
+  "page_kept": "n002377",
+  "quote": "حمدويه، قال: حدثنا الحسن بن موسى، قال: حدثني الحسن بن القاسم، قال: حضر بعض ولد جعفر عليه السلام الموت فأبطأ عليه الرضا عليه السلام قال: فغمني ذلك لابطائه",
+  "khoei_entry": "khoei:24997",
+  "older_entry": "kashshi:624",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:025",
+  "primary": "n035140",
+  "other": "n039039",
+  "page_kept": "n035140",
+  "quote": "حدثني أبو علي المحمودي، قال: حدثني واصل، قال: طليت أبا الحسن",
+  "khoei_entry": "khoei:35026",
+  "older_entry": "ardabili:8283",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:026",
+  "primary": "n012216",
+  "other": "n034455",
+  "page_kept": "n012216",
+  "quote": "محمد بن ايرانشاه بن أبي زيد الحسيني:",
+  "khoei_entry": "khoei:32225",
+  "older_entry": "ardabili:6910",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:027",
+  "primary": "n033807",
+  "other": "n038188",
+  "page_kept": "n033807",
+  "quote": "عالم، ورع، واعظ، له كتاب الجامع في الاخبار، أخبرنا",
+  "khoei_entry": "khoei:29777",
+  "older_entry": "ardabili:5766",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:028",
+  "primary": "n033831",
+  "other": "n060691",
+  "page_kept": "n033831",
+  "quote": "علي بن الشيخ الامام قطب الدين أبي",
+  "khoei_entry": "khoei:30092",
+  "older_entry": "ardabili:5919",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:029",
+  "primary": "n014429",
+  "other": "n035170",
+  "page_kept": "n014429",
+  "quote": "التواريخ، كتاب في النجوم، كتاب معرفة الجهات",
+  "khoei_entry": "khoei:35105",
+  "older_entry": "ardabili:8330",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:030",
+  "primary": "n002215",
+  "other": "n004132",
+  "page_kept": "n002215",
+  "quote": "على السيدين المرتضى والرضي، والشيخ أبي جعفر رحمهم الله، له الأمالي في الأخبار - أربع مجلدات - وكتاب عيون الأحاديث، والروضة - في الفقه والسنن -، والمفتاح - في الأصول والمناسك.",
+  "khoei_entry": "khoei:22450",
+  "older_entry": "ardabili:89",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:031",
+  "primary": "n006517",
+  "other": "n032431",
+  "page_kept": "n006517",
+  "quote": "الشيخ الامام قطب الدين أبي الحسين الراوندي،",
+  "khoei_entry": "khoei:25193",
+  "older_entry": "ardabili:3367",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:032",
+  "primary": "n003478",
+  "other": "n038449",
+  "page_kept": "n003478",
+  "quote": "فيترك الصلاة؟ قال: ربما قال للجارية صليت البارحة؟ فربما قالت له نعم قد صليت ثلاث مرات، وربما قال للجارية: يا فلانة صليت البارحة العتمة؟ فتقول: لا والله ما صليت ولقد أيقظناك وجهدنا بك، فأمسك أبو عبد الله عليه السلام يده على جبهته",
+  "khoei_entry": "khoei:30918",
+  "older_entry": "kashshi:353",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:033",
+  "primary": "n033837",
+  "other": "n038258",
+  "page_kept": "n033837",
+  "quote": "علي بن عبد الجبار بن محمد الطوسي:",
+  "khoei_entry": "khoei:30162",
+  "older_entry": "ardabili:5934",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:034",
+  "primary": "n002942",
+  "other": "n011734",
+  "page_kept": "n002942",
+  "quote": "فاضل، له كتب في النجوم، وكتاب في أوقات الصلوات الخمس، لي عنه إجازة",
+  "khoei_entry": "khoei:31697",
+  "older_entry": "ardabili:1042",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:035",
+  "primary": "n032376",
+  "other": "n039658",
+  "page_kept": "n032376",
+  "quote": "الحسن بن محمد بن الحسن المدعو: خواجة الآبي الساكن بقرية",
+  "khoei_entry": "khoei:25037",
+  "older_entry": "ardabili:3247",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:036",
+  "primary": "n010772",
+  "other": "n067020",
+  "page_kept": "n010772",
+  "quote": "علي بن محمد الوشنوي: نزيل قاشان،",
+  "khoei_entry": "khoei:30443",
+  "older_entry": "ardabili:9360",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:037",
+  "primary": "n012217",
+  "other": "n034456",
+  "page_kept": "n012217",
+  "quote": "محمد بن ايرانشاه بن فخر",
+  "khoei_entry": "khoei:32226",
+  "older_entry": "ardabili:6911",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:038",
+  "primary": "n012484",
+  "other": "n034520",
+  "page_kept": "n012484",
+  "quote": "فقيه، له نظم حسن، وخطب لطيفة: أخبرنا بها الوالد، عنه",
+  "khoei_entry": "khoei:32520",
+  "older_entry": "ardabili:7051",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:039",
+  "primary": "n010802",
+  "other": "n067423",
+  "page_kept": "n010802",
+  "quote": "علي بن هبة الله بن دعويدار:",
+  "khoei_entry": "khoei:30500",
+  "older_entry": "ardabili:6087",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:040",
+  "primary": "n013845",
+  "other": "n030778",
+  "page_kept": "n013845",
+  "quote": "يكنى أبا سعيد، أوصى إلى أمير المؤمنين عليه السلام",
+  "khoei_entry": "khoei:34276",
+  "older_entry": "tusi:956",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:041",
+  "primary": "n032282",
+  "other": "n036841",
+  "page_kept": "n032282",
+  "quote": "الحسن بن إبراهيم بن بندار الجيروي",
+  "khoei_entry": "khoei:24609",
+  "older_entry": "ardabili:3061",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:042",
+  "primary": "n032788",
+  "other": "n037331",
+  "page_kept": "n032788",
+  "quote": "الرضا بن أبي طاهر بن الحسن بن مانكديم الحسني النقيب:",
+  "khoei_entry": "khoei:26531",
+  "older_entry": "ardabili:3996",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:043",
+  "primary": "n010138",
+  "other": "n033828",
+  "page_kept": "n010138",
+  "quote": "السيد الإمام ضياء الدين أبي الرضا فضل الله الحسني الراوندي:",
+  "khoei_entry": "khoei:29610",
+  "older_entry": "ardabili:5912",
+  "reason": "the same book list, quoted from Muntajab al-Dīn"
+ },
+ {
+  "group": "quoted2026-12-29:044",
+  "primary": "n032382",
+  "other": "n047936",
+  "page_kept": "n032382",
+  "quote": "باني الرباط والمساجد بها، صالح خير",
+  "khoei_entry": "khoei:25055",
+  "older_entry": "ardabili:3254",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:045",
+  "primary": "n009057",
+  "other": "n033320",
+  "page_kept": "n009057",
+  "quote": "وابن البراج، وله تصانيف بالعربية والفارسية في الفقه، أخبرنا بها الشيخ الامام جمال الدين أبو الفتوح الخزاعي،",
+  "khoei_entry": "khoei:28176",
+  "older_entry": "ardabili:4967",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:046",
+  "primary": "n014293",
+  "other": "n035097",
+  "page_kept": "n014293",
+  "quote": "محمد بن يعقوب رفعه عن نسيم الخادم خادم أبي محمد عليه السلام، قال: دخلت على صاحب الزمان",
+  "khoei_entry": "khoei:34905",
+  "older_entry": "ardabili:8205",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:047",
+  "primary": "n036161",
+  "other": "n038041",
+  "page_kept": "n036161",
+  "quote": "الحارث، عن عبد الله بن عمرو.",
+  "khoei_entry": "khoei:28965",
+  "older_entry": "tusi:3914",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:048",
+  "primary": "n035193",
+  "other": "n039797",
+  "page_kept": "n035193",
+  "quote": "هبة الله بن أحمد بن هبة الله الأسدي،",
+  "khoei_entry": "khoei:35189",
+  "older_entry": "ardabili:8384",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:049",
+  "primary": "n008635",
+  "other": "n033100",
+  "page_kept": "n008635",
+  "quote": "عالم، فاضل، له نظم رائق ونثر لطيف",
+  "khoei_entry": "khoei:27633",
+  "older_entry": "ardabili:4637",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:050",
+  "primary": "n009449",
+  "other": "n033472",
+  "page_kept": "n009449",
+  "quote": "على الشيخ الجليل أبي عبد الله الحسين بن المظفر الحمداني",
+  "khoei_entry": "khoei:28622",
+  "older_entry": "ardabili:5205",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:051",
+  "primary": "n004788",
+  "other": "n018320",
+  "page_kept": "n004788",
+  "quote": "وقيل أبو محسن، وقيل اسمه سويد، وقال آخرون هما اثنان",
+  "khoei_entry": "khoei:23011",
+  "older_entry": "tusi:195",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:052",
+  "primary": "n004787",
+  "other": "n004788",
+  "page_kept": "n004787",
+  "quote": "وقيل أبو محسن، وقيل اسمه سويد، وقال آخرون هما اثنان",
+  "khoei_entry": "khoei:23011",
+  "older_entry": "ardabili:2168",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:053",
+  "primary": "n002335",
+  "other": "n036891",
+  "page_kept": "n002335",
+  "quote": "بن عبد العزيز، وابن البراج، جميع تصانيفهما، وله تصانيف في الفقه، منها كتاب العبادات، وكتاب الأعمال الصالحة، وكتاب سير الأنبياء والأئمة (عليهم السلام)، أخبرنا بها الوالد عنه",
+  "khoei_entry": "khoei:24709",
+  "older_entry": "ardabili:240",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:054",
+  "primary": "n002806",
+  "other": "n010390",
+  "page_kept": "n002806",
+  "quote": "صالح، حافظ، ثقة، رأى الشيخ أبا علي",
+  "khoei_entry": "khoei:29991",
+  "older_entry": "ardabili:865",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:055",
+  "primary": "n016280",
+  "other": "n031876",
+  "page_kept": "n016280",
+  "quote": "أم خالد: \" حدثني محمد بن مسعود، عن علي بن الحسن، قال: يوسف بن",
+  "khoei_entry": "khoei:37457",
+  "older_entry": "ardabili:2420",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:056",
+  "primary": "n000113",
+  "other": "n037062",
+  "page_kept": "n000113",
+  "quote": "بن زيدان الصرمي، له نوادر. أخبرنا محمد بن علي، قال حدثنا أحمد بن محمد بن يحيى عنه",
+  "khoei_entry": "khoei:25343",
+  "older_entry": "najashi:116",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:057",
+  "primary": "n008906",
+  "other": "n033235",
+  "page_kept": "n008906",
+  "quote": "على الشيخ أبي الفتح الكراجكي",
+  "khoei_entry": "khoei:27969",
+  "older_entry": "ardabili:4841",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:058",
+  "primary": "n032348",
+  "other": "n036978",
+  "page_kept": "n032348",
+  "quote": "متبحر، له تصانيف منها شرح النهج، شرح الشهاب، شرح",
+  "khoei_entry": "khoei:24877",
+  "older_entry": "ardabili:3185",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:059",
+  "primary": "n036453",
+  "other": "n067931",
+  "page_kept": "n036453",
+  "quote": "المعروف، بابن أبي هراسة، يلقب أبوه (هوذة) سمع",
+  "khoei_entry": "khoei:22927",
+  "older_entry": "tusi:6072",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:060",
+  "primary": "n011902",
+  "other": "n034781",
+  "page_kept": "n011902",
+  "quote": "أبو الحسن، مصنف كتاب السابقي في اعتقاد",
+  "khoei_entry": "khoei:31891",
+  "older_entry": "ardabili:7600",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:061",
+  "primary": "n012708",
+  "other": "n034629",
+  "page_kept": "n012708",
+  "quote": "بن محمد بن زيارة الحسيني",
+  "khoei_entry": "khoei:32874",
+  "older_entry": "ardabili:7242",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:062",
+  "primary": "n001166",
+  "other": "n039783",
+  "page_kept": "n001166",
+  "quote": "بسام، بالباء المفردة والسين المهملة المشددة، كذا رأيته بخط الشيخ أبي جعفر رحمه الله",
+  "khoei_entry": "khoei:34457",
+  "older_entry": "ardabili:7991",
+  "reason": "al-Khoei says al-ʿAllāma took this from al-Najāshī, whose entry reads «بن سام»"
+ },
+ {
+  "group": "quoted2026-12-29:063",
+  "primary": "n032201",
+  "other": "n036756",
+  "page_kept": "n032201",
+  "quote": "ابن نمير، عن محمد بن جميل بن عبد الله بن نافع الخياط، فقال: ثقة",
+  "khoei_entry": "khoei:24307",
+  "older_entry": "ardabili:2927",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:064",
+  "primary": "n015739",
+  "other": "n035838",
+  "page_kept": "n015739",
+  "quote": "بن عبد الله بن أحمد الجعفري، قاضي",
+  "khoei_entry": "khoei:36840",
+  "older_entry": "ardabili:9282",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:065",
+  "primary": "n033890",
+  "other": "n060700",
+  "page_kept": "n033890",
+  "quote": "محمد بن الحسن بن الحسين بن بابويه القمي:",
+  "khoei_entry": "khoei:30337",
+  "older_entry": "ardabili:6023",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:066",
+  "primary": "n004903",
+  "other": "n031780",
+  "page_kept": "n004903",
+  "quote": "الخرقاني، من أولاد مالك بن",
+  "khoei_entry": "khoei:23183",
+  "older_entry": "ardabili:2264",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:067",
+  "primary": "n033855",
+  "other": "n038194",
+  "page_kept": "n033855",
+  "quote": "علي بن عبد الله بن علي",
+  "khoei_entry": "khoei:30204",
+  "older_entry": "ardabili:5961",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:068",
+  "primary": "n011630",
+  "other": "n034259",
+  "page_kept": "n011630",
+  "quote": "الحسين بن محمد بن أحمد بن أبي حجر العجلي:",
+  "khoei_entry": "khoei:31563",
+  "older_entry": "ardabili:6587",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:069",
+  "primary": "n007554",
+  "other": "n032742",
+  "page_kept": "n007554",
+  "quote": "على مشايخ العراق وأقام مدة",
+  "khoei_entry": "khoei:26418",
+  "older_entry": "ardabili:3925",
+  "reason": "al-Khoei quotes the older book’s entry on this man, and that entry has a page of its own"
+ },
+ {
+  "group": "quoted2026-12-29:070",
+  "primary": "n033844",
+  "other": "n038261",
+  "page_kept": "n033844",
+  "quote": "شيخ الطائفة وعلامة وقته، صاحب التحقيق والتدقيق، كثير العلم، نقي الكلام جيد التصانيف، من أجلاء هذه الطائفة، له كتب منها: شرح قواعد الحلي",
+  "khoei_entry": "khoei:30178",
+  "older_entry": "ardabili:5943",
+  "reason": "both describe al-Karakī, the author of «شرح القواعد», by the same name"
+ }
+]

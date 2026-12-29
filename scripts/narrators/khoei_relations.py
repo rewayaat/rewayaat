@@ -40,6 +40,8 @@ KIN = re.compile(r"^(?:(?:ابن (?:أخي|أخت|عم)|ابن|أخي|عم|أم|
 KIN_SAID = {"أبيه": ("أبوه", "His father"), "جده": ("جده", "His grandfather"), "عمه": ("عمه", "His uncle"),
             "أخيه": ("أخوه", "His brother"), "خاله": ("خاله", "His maternal uncle"), "ابنه": ("ابنه", "His son"),
             "أبيها": ("أبوها", "Her father"), "عمها": ("عمها", "Her uncle"), "ابنها": ("ابنها", "Her son")}
+#: Another man's father, brother or uncle, said by the man himself: «عن أبيه» after «أحمد» is «والد أحمد».
+KIN_OF = {"أبيه": "والد", "أخيه": "أخو", "عمه": "عم", "جده": "جد", "خاله": "خال"}
 KIN_SAID.update({his: (his, en) for his, en in list(KIN_SAID.values())})
 STOPS = re.compile(r"^(?:رو[ىيت]|في|عن|قال|ذكر|هو|كان|لم|لا|قد|كذا|فيه|كتاب|باب|الحديث|الجزء|له|عد|عنه|هي|تقدم|يأتي|حدث|أجاز|"
                    r"غيره|غيرهم|غيرهما|أخرى|صرح|رأى|توفي|مات|ل[هم]|الكافي|التهذيب|الاستبصار|الفقيه|الوافي|الوسائل|"
@@ -141,15 +143,15 @@ def statements(key, profile, text):
     """The same, as the statements index_people builds a page's lists from.
 
     «وقع بهذا العنوان في إسناد …» opens his index of the chains a name stands in, which the
-    pages keep apart from what a book says of a man. An entry he calls shared between several
-    men is not read: its teachers are not one man's.
+    pages keep apart from what a book says of a man. What he lists in an entry he calls shared
+    between several men is not one man's, so all of it is kept apart the same way: the page says
+    the name is shared, and those names are how he tells the men apart.
     """
     flat = _flat(text)
-    if "مشترك" in flat:
-        return [], []
+    shared = "مشترك" in flat
     listed = re.search(r"وقع (?:بهذا العنوان|بعنوان|في (?:إ|ا)سناد)", flat)
     teachers, students, _ = read(text)
-    cut = read(flat[:listed.start()])[:2] if listed else (teachers, students)
+    cut = ([], []) if shared else read(flat[:listed.start()])[:2] if listed else (teachers, students)
     return tuple([{"value": name, "source_book": "khoei",
                    "source_pages": profile.get("source_pages") or [],
                    "key": key if name in said else None, "read": True} for name in names]
@@ -247,7 +249,11 @@ def read(text):
         said = said[:1]
     lists = [("عن" if m.group(1) == "عن" else "عنه", _listed(text[m.end():])) for m in said]
     for m in SAID_BEFORE.finditer(text):
-        nearest = re.split(r"(?<!\S)عن\s", m.group(1))[-1].strip(" ،")
+        men = [part.strip(" ،") for part in re.split(r"(?<!\S)عن\s", m.group(1))]
+        nearest = men[-1]
+        if nearest in KIN_OF and len(men) > 1:      # «وروى أحمد، عن أبيه، عنه» is Aḥmad's father, not his own
+            before = re.sub(r"^أبو ", "أبي ", _tidy(re.sub(r"\([^)]*\)", " ", men[-2]).strip()))
+            nearest = " ".join(f"{KIN_OF[nearest]} {before}".split())
         if not _ROUTE.search(m.group(1)) and not _NO_CHAIN.search(m.group(1)):
             lists.append(("عنه", _listed(nearest)))
     for side, names in lists:
@@ -325,7 +331,8 @@ def tested(rows, side, texts, names_him, title, title_ar):
         kin = written.get(row["name"])
         if title in row["books"] and (
                 (not any(re.search(r"(?<!\S)" + kin + r"(?:ما)?(?![ء-ي])", _flat(text)) for text in texts) if kin
-                 else all(names_him(row["name"], text) == "absent" for text in texts))
+                 else not row["name"].startswith(tuple(f"{of} " for of in KIN_OF.values()))
+                 and all(names_him(row["name"], text) == "absent" for text in texts))
                 or (row.get("name_ar") and not bears_out(row["name_ar"], side, texts))):
             row = dict(row, books=[b for b in row["books"] if b != title],
                        books_ar=[b for b in row["books_ar"] if b != title_ar])
@@ -783,12 +790,113 @@ def imams_read(documents, items):
         if not doc or not any(item["words"] in _flat(e.get("text_ar")) for e in doc.get("entries") or []):
             raise ValueError(f"{item['page']}: the entry does not hold «{item['words']}»")
         rows = [r for r in doc.get("imams_from") or [] if r.get("name_ar") != item.get("instead_of")]
+        for row in rows:
+            if row.get("imam_id") == item["imam"]:
+                row["_by_his_words"] = True
         if not any(r.get("imam_id") == item["imam"] for r in rows):
             rows.append({"name": imam["name_en"], "name_ar": imam["name_ar"], "kind": "imam",
                          "books": ["Muʿjam Rijāl al-Ḥadīth"], "books_ar": ["معجم رجال الحديث"],
-                         "stated": True, "unsaid": False, "imam_id": item["imam"]})
+                         "stated": True, "unsaid": False, "imam_id": item["imam"], "_by_his_words": True})
             count += 1
         doc["imams_from"] = rows
+    return count
+
+
+#: What the first reading wrote in English for an Imam, on the pages of the older books too.
+_IMAM_IN_ENGLISH = [(re.compile(p, re.I), i) for p, i in (
+    (r"^imam ali(?: \(as his scribe\))?$", "i01"), (r"^abu al-hasan al-awwal$", "i07"),
+    (r"^(?:imam )?musa al-kadhim$|^musa ibn ja'far \((?:imam )?al-kadhim\)$", "i07"),
+    (r"^al-reza$|^abu al-hasan al-thani$", "i08"), (r"^imam abu ja'far al-thani\b", "i09"),
+    (r"^(?:imam )?abu al-hasan al-thalith\b", "i10"), (r"^imam al-hasan al-'askari$", "i11"),
+    (r"^imam al-qa'im\b", "i12"))]
+
+
+def imams_in_english(documents):
+    """«al-Reza» in Latin letters among a man's teachers is the Imam, and goes to the Imams' list.
+    Among his pupils it is the reading's slip: the man wrote for him, or heard from him."""
+    count = 0
+    for doc in documents:
+        for field in ("narrated_from", "chain_from", "narrated_to", "chain_to"):
+            for row in list(doc.get(field) or []):
+                if row.get("name_ar") or row.get("person_id"):
+                    continue
+                which = next((i for p, i in _IMAM_IN_ENGLISH if p.match(_flat(row.get("name")))), None)
+                if not which:
+                    continue
+                doc[field] = [r for r in doc[field] if r is not row]
+                count += 1
+                held = doc.get("imams_from") or []
+                if field.endswith("to") or any(r.get("imam_id") == which for r in held):
+                    continue
+                imam = imams.BY_ID[which]
+                doc["imams_from"] = held + [dict(row, name=imam["name_en"], name_ar=imam["name_ar"],
+                                                 kind="imam", imam_id=which)]
+    return count
+
+
+#: An Imam named in full, though in an order or a case the roster does not list. Never a kunya alone.
+_IMAM_IN_FULL = {"النبي": "i00", "رسول الله": "i00", "امير المومنين": "i01", "ابو جعفر محمد بن علي الباقر": "i05",
+                 "جعفر بن محمد": "i06", "موسي بن جعفر": "i07", "ابو الحسن موسي الكاظم": "i07",
+                 "العبد الصالح موسي بن جعفر": "i07", "ابو ابراهيم موسي بن جعفر": "i07", "ابو ابراهيم الكاظم": "i07",
+                 "ابو الحسن علي بن موسي الرضا": "i08", "الرضا علي بن موسي": "i08", "محمد بن علي الرضا": "i09",
+                 "ابو الحسن علي بن محمد": "i10", "ابو محمد الحسن بن علي العسكري": "i11",
+                 "ابو محمد الحسن بن علي": "i11"}
+_PRAISE = re.compile(r"\s*(?:[(\[](?:مرسلا|بالقراءة|In |Not )[^)\]]*[)\]]|\(?\s*(?:عليه(?:ما|م)? السلام|صلي الله عليه.*?)\s*\)?)\s*$")
+
+
+def imam_rows(documents):
+    """The Imams' lists read alike: a full name leads to its Imam, a kunya is written one way."""
+    count = 0
+    for doc in documents:
+        for field in ("imams_from", "imams_to"):
+            kept, at = [], {}
+            for row in doc.get(field) or []:
+                if not row.get("imam_id") and row.get("name_ar"):
+                    plain = _fold(_MARKS.sub("", row["name_ar"]).replace("ى", "ي").replace("ؤ", "و"))
+                    while _PRAISE.search(plain):
+                        plain = _PRAISE.sub("", plain)
+                    if plain in _IMAM_IN_FULL:
+                        imam = imams.BY_ID[_IMAM_IN_FULL[plain]]
+                        row = dict(row, name=imam["name_en"], name_ar=imam["name_ar"], imam_id=imam["id"])
+                    elif plain in ("ابو جعفر", "ابو الحسن"):
+                        row = dict(row, name={"ابو جعفر": "Abū Jaʿfar", "ابو الحسن": "Abū al-Ḥasan"}[plain],
+                                   name_ar=plain.replace("ابو", "أبو"))
+                key = row.get("imam_id") or row.get("name_ar") or row.get("name")
+                if key in at:
+                    for part in ("books", "books_ar"):
+                        at[key][part] = list(dict.fromkeys([*(at[key].get(part) or []), *(row.get(part) or [])]))
+                    at[key]["stated"] = bool(at[key].get("stated") or row.get("stated"))
+                    count += 1
+                    continue
+                at[key] = row
+                kept.append(row)
+            if doc.get(field):
+                doc[field] = kept
+    return count
+
+
+def one_name_once(documents):
+    """One name, letter for letter, twice in one list and led nowhere: two spellings of its
+    English («Ibn Adaynah», «Ibn Adhina») had kept «ابن أذينة» as two rows."""
+    count = 0
+    for doc in documents:
+        for field in ("narrated_from", "narrated_to", "chain_from", "chain_to"):
+            first, kept = {}, []
+            for row in doc.get(field) or []:
+                name = _fold(row.get("name_ar") or "")
+                if len(name.split()) < 2 or row.get("person_id") or row.get("imam_id") or name not in first:
+                    kept.append(row)
+                    if not row.get("person_id") and not row.get("imam_id"):
+                        first.setdefault(name, row)
+                    continue
+                for key in ("books", "books_ar", "narration_ids"):
+                    if row.get(key):
+                        first[name][key] = list(dict.fromkeys([*(first[name].get(key) or []), *row[key]]))
+                if first[name].get("narration_ids"):
+                    first[name]["narrations"] = len(first[name]["narration_ids"])
+                count += 1
+            if doc.get(field):
+                doc[field] = kept
     return count
 
 
@@ -849,4 +957,6 @@ def finish(documents):
                 doc[field] = [r for r in doc[field] or [] if not CUT_OFF.search(_flat(r.get("name_ar")))]
         counts["teachers and pupils listed twice, made one row"] += one_row_each(doc)
         doc["chain_only_count"] = len(doc.get("chain_from") or []) + len(doc.get("chain_to") or [])
+    counts["Imams written in English among the teachers, put with the Imams"] = imams_in_english(documents)
+    counts["names printed twice in one list, made one row"] = one_name_once(documents)
     return counts
