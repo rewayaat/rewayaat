@@ -791,8 +791,9 @@ def relatives_names_off(documents, items):
     pages, done = {d["person_id"]: d for d in documents if not d.get("moved_to")}, 0
     for item in items:
         doc = pages.get(item["page"]) or {}
-        if item["name"] in (doc.get("names_ar") or []):
-            doc["names_ar"] = [n for n in doc["names_ar"] if n != item["name"]]
+        his = _fold(item["name"])           # the printed vowels go only after this pass
+        if his in map(_fold, doc.get("names_ar") or []):
+            doc["names_ar"] = [n for n in doc["names_ar"] if _fold(n) != his]
             for kind, names in (doc.get("also_named") or {}).items():
                 doc["also_named"][kind] = [n for n in names if _fold(n.get("ar") or "") != _fold(item["name"])]
             done += 1
