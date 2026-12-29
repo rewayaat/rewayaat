@@ -1,0 +1,3214 @@
+[
+ {
+  "page": "n003978",
+  "his": "الحسن بن أبي الحسين الفارسي",
+  "side": "to",
+  "name": "ابن أبي إسحاق",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n004136",
+  "his": "أحمد بن الحسين بن عبد الله",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n004612",
+  "his": "أحمد بن محمد بن خاتون",
+  "side": "to",
+  "name": "الشهيد الثاني",
+  "do": "add",
+  "link": "n002527",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n004612",
+  "his": "أحمد بن محمد بن خاتون",
+  "side": "from",
+  "name": "أبوه",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n006206",
+  "his": "الحسن بن عشرة",
+  "side": "from",
+  "name": "الشهيد",
+  "do": "add",
+  "link": "n003213",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n006393",
+  "his": "الحسن بن محمد الآوي",
+  "side": "to",
+  "name": "ابن معية",
+  "do": "add",
+  "link": "n013204",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n008129",
+  "his": "سعد بن محمد",
+  "side": "from",
+  "name": "الحسين بن سعيد",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n008129",
+  "his": "سعد بن محمد",
+  "side": "from",
+  "name": "عباد بن يعقوب",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n008129",
+  "his": "سعد بن محمد",
+  "side": "to",
+  "name": "محمد بن همام",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n008899",
+  "his": "طمآن بن أحمد",
+  "side": "from",
+  "name": "محمد بن إدريس",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n009632",
+  "his": "عبد الله بن عبد الواحد",
+  "side": "from",
+  "name": "عبد العزيز بن أبي كامل الطرابلسي",
+  "do": "add",
+  "link": "n009334",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n009704",
+  "his": "عبد الله بن محمد بن الحنفية",
+  "side": "to",
+  "name": "الزهري",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n009704",
+  "his": "عبد الله بن محمد بن الحنفية",
+  "side": "to",
+  "name": "عمرو بن دينار",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n010637",
+  "his": "علي بن عرفة",
+  "side": "to",
+  "name": "ابن معية",
+  "do": "add",
+  "link": "n013204",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n011967",
+  "his": "محمد بن أبي القاسم عبد الله",
+  "side": "to",
+  "name": "المحقق",
+  "do": "add",
+  "link": "n005701",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n012383",
+  "his": "محمد بن الحسين البزوفري",
+  "side": "to",
+  "name": "الشيخ المفيد",
+  "do": "add",
+  "link": "n001092",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n012802",
+  "his": "محمد بن عبد الله بن خانبة",
+  "side": "to",
+  "name": "ابن أخيه محمد",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n013106",
+  "his": "محمد بن عمر الكوفي أخو يحيى",
+  "side": "to",
+  "name": "أحمد بن محمد بن خالد",
+  "do": "add",
+  "link": "n000205",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n013164",
+  "his": "محمد بن الغزال",
+  "side": "to",
+  "name": "ابن معية",
+  "do": "add",
+  "link": "n013204",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n013274",
+  "his": "محمد بن محمد بن علي",
+  "side": "from",
+  "name": "الشيخ منتجب الدين",
+  "do": "add",
+  "link": "n010630",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n013274",
+  "his": "محمد بن محمد بن علي",
+  "side": "to",
+  "name": "المحقق الطوسي",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n013378",
+  "his": "محمد بن موسى بن جعفر بن محمد",
+  "side": "from",
+  "name": "جده جعفر بن محمد",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n013418",
+  "his": "محمد بن وضاح",
+  "side": "to",
+  "name": "السجادة",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n013728",
+  "his": "المرتضى بن عبد الحميد",
+  "side": "from",
+  "name": "أبوه",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n013856",
+  "his": "مصطفى بن الحسين",
+  "side": "from",
+  "name": "عبد الله التستري",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n014375",
+  "his": "والد أبي رافع",
+  "side": "to",
+  "name": "ابنه أبو رافع",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n015690",
+  "his": "أبو نعيم الطحان",
+  "side": "to",
+  "name": "محمد بن يعقوب",
+  "do": "add",
+  "link": "n001052",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n015712",
+  "his": "أبو الهيثم بن سيابة",
+  "side": "from",
+  "name": "أحمد بن الحسين بن عمر بن يزيد",
+  "do": "add",
+  "link": "n000222",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n015870",
+  "his": "ابن عرفة",
+  "side": "to",
+  "name": "الحضيني",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n016880",
+  "his": "محمد بن نما",
+  "side": "from",
+  "name": "ابن إدريس",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n016880",
+  "his": "محمد بن نما",
+  "side": "to",
+  "name": "المحقق",
+  "do": "add",
+  "link": "n005701",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n031034",
+  "his": "الحسن بن سيف بن عميرة",
+  "side": "to",
+  "name": "الكرخي",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036368",
+  "his": "إبراهيم بن محمد بن عبد الله بن موسى بن جعفر",
+  "side": "from",
+  "name": "الحسن بن علي النيسابوري",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036400",
+  "his": "أحمد بن خاتون",
+  "side": "from",
+  "name": "الشيخ شمس الدين محمد بن خاتون العاملي",
+  "do": "add",
+  "link": "n060725",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036433",
+  "his": "أحمد بن القاسم",
+  "side": "from",
+  "name": "الشهيد",
+  "do": "add",
+  "link": "n003213",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036464",
+  "his": "أحمد بن يوسف الحسيني",
+  "side": "to",
+  "name": "والد العلامة",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036533",
+  "his": "إسماعيل بن الحسن المتطبب",
+  "side": "to",
+  "name": "محمد بن يحيى",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036567",
+  "his": "إسماعيل بن علي",
+  "side": "from",
+  "name": "الشيخ حسن بن الشهيد الثاني",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036597",
+  "his": "إسماعيل الهاشمي",
+  "side": "to",
+  "name": "القاسم بن محمد",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036890",
+  "his": "الحسن بن الحسين",
+  "side": "from",
+  "name": "علي بن الحكم",
+  "do": "add",
+  "link": "n000744",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036892",
+  "his": "الحسن بن الحسين",
+  "side": "to",
+  "name": "أبو المكارم حمزة بن زهرة",
+  "do": "add",
+  "link": "n037216",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036931",
+  "his": "الحسن بن سعيد",
+  "side": "to",
+  "name": "ولده المحقق جعفر",
+  "do": "add",
+  "link": "n005701",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036963",
+  "his": "الحسن بن عبد الله",
+  "side": "to",
+  "name": "عبيس بن هشام",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036969",
+  "his": "الحسن بن عبد الواحد",
+  "side": "from",
+  "name": "مخول بن إبراهيم",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036979",
+  "his": "الحسن بن علي بن الحسن",
+  "side": "from",
+  "name": "الشيخ حسين بن عبد الصمد العاملي",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n037025",
+  "his": "الحسن بن نور الدين",
+  "side": "from",
+  "name": "الشهيد الثاني",
+  "do": "add",
+  "link": "n002527",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n037033",
+  "his": "الحسن بن هبة الله",
+  "side": "to",
+  "name": "ابن إدريس",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n037121",
+  "his": "الحسين (بن) الغزال الكنتجي",
+  "side": "from",
+  "name": "العياشي",
+  "do": "add",
+  "link": "n000971",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n037154",
+  "his": "حفص بن قرط",
+  "side": "to",
+  "name": "عبد الرحمان",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n037225",
+  "his": "حمزة بن القاسم بن محمد بن عبد الله بن الحسن بن عبيد الله بن العباس بن علي بن أبي طالب",
+  "side": "from",
+  "name": "سعد بن عبد الله",
+  "do": "add",
+  "link": "n000492",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n037245",
+  "his": "حيدر بن محمد",
+  "side": "from",
+  "name": "ابن شهرآشوب",
+  "do": "add",
+  "link": "n026255",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n037262",
+  "his": "خداش",
+  "side": "to",
+  "name": "القمصري",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n037404",
+  "his": "زيد النار",
+  "side": "from",
+  "name": "آباؤه",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n037647",
+  "his": "الشريف الشريف",
+  "side": "to",
+  "name": "محمد بن محمد البصروي",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n037788",
+  "his": "عبد الجليل بن عيسى",
+  "side": "from",
+  "name": "أبو علي الطوسي",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n037824",
+  "his": "عبد الرحمان بن سعيد المكي",
+  "side": "to",
+  "name": "إبراهيم بن محمد",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038034",
+  "his": "عبد الله بن علي",
+  "side": "to",
+  "name": "ولده محيي الدين محمد",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038096",
+  "his": "عبد النبي بن علي",
+  "side": "to",
+  "name": "ولده الشيخ حسن بن عبد النبي",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038206",
+  "his": "علي بن أحمد",
+  "side": "from",
+  "name": "الشهيد الثاني",
+  "do": "add",
+  "link": "n002527",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038258",
+  "his": "علي بن عبد الجبار",
+  "side": "to",
+  "name": "شاذان بن جبرئيل",
+  "do": "add",
+  "link": "n008609",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038261",
+  "his": "علي بن عبد العالي",
+  "side": "from",
+  "name": "الشيخ شمس الدين محمد بن داود",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038261",
+  "his": "علي بن عبد العالي",
+  "side": "from",
+  "name": "الشيخ علي بن هلال الجزائري",
+  "do": "add",
+  "link": "n010806",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038263",
+  "his": "علي بن عبد العالي",
+  "side": "to",
+  "name": "الشهيد الثاني",
+  "do": "add",
+  "link": "n002527",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038303",
+  "his": "علي بن الفضل",
+  "side": "to",
+  "name": "الحسن بن محبوب",
+  "do": "add",
+  "link": "n001405",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038311",
+  "his": "علي بن محمد بن حيدر",
+  "side": "from",
+  "name": "أبو علي الطوسي",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038328",
+  "his": "علي بن ميسرة بن عبد الله النخعي",
+  "side": "to",
+  "name": "محمد بن أورمة",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038328",
+  "his": "علي بن ميسرة بن عبد الله النخعي",
+  "side": "to",
+  "name": "علي بن العباس",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038433",
+  "his": "عمرو بن جميع العبدي",
+  "side": "to",
+  "name": "عثمان بن عيسى",
+  "do": "add",
+  "link": "n000844",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038506",
+  "his": "الفضل بن محمد",
+  "side": "to",
+  "name": "علي",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038577",
+  "his": "محمد أمين",
+  "side": "from",
+  "name": "السيد محمد بن علي بن أبي الحسن الموسوي العاملي",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038577",
+  "his": "محمد أمين",
+  "side": "to",
+  "name": "زين الدين بن محمد بن الحسن العاملي",
+  "do": "add",
+  "link": "n007960",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038605",
+  "his": "محمد بن أحمد بن أبي المعالي",
+  "side": "to",
+  "name": "الشهيد",
+  "do": "add",
+  "link": "n003213",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038622",
+  "his": "محمد بن إدريس صاحب الكرابيس",
+  "side": "from",
+  "name": "جحدرة بن المغيرة",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038791",
+  "his": "محمد بن علي بن المطهر",
+  "side": "to",
+  "name": "ابن معية",
+  "do": "add",
+  "link": "n013204",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038836",
+  "his": "محمد بن (محمد بن) أحمد",
+  "side": "to",
+  "name": "ابن معية",
+  "do": "add",
+  "link": "n013204",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038846",
+  "his": "محمد بن مسلم بن أبي سلمة",
+  "side": "from",
+  "name": "الحسين بن نصر",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038964",
+  "his": "المقداد بن عبد الله",
+  "side": "from",
+  "name": "الشهيد",
+  "do": "add",
+  "link": "n003213",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038994",
+  "his": "موسى بن عمران",
+  "side": "to",
+  "name": "أحمد بن محمد",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039160",
+  "his": "أبو الحسن",
+  "side": "to",
+  "name": "مروان بن مسلم",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039273",
+  "his": "أبو يوسف",
+  "side": "to",
+  "name": "أبو القاسم الكوفي",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039613",
+  "his": "أحمد بن فهد الحلي",
+  "side": "from",
+  "name": "أبوه",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039621",
+  "his": "أحمد بن محمد بن موسى",
+  "side": "to",
+  "name": "الشيخ الطوسي",
+  "do": "add",
+  "link": "n001093",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039648",
+  "his": "الحسن بن جعفر بن الحسن",
+  "side": "to",
+  "name": "الشهيد الثاني",
+  "do": "add",
+  "link": "n002527",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039648",
+  "his": "الحسن بن جعفر بن الحسن",
+  "side": "from",
+  "name": "الشيخ علي بن عبد العالي الميسي",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039670",
+  "his": "الحسين بن علي بن إبراهيم",
+  "side": "from",
+  "name": "العلامة",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039723",
+  "his": "علي بن محمد بن أحمد",
+  "side": "from",
+  "name": "علي بن طاووس",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039723",
+  "his": "علي بن محمد بن أحمد",
+  "side": "from",
+  "name": "أبوه",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039725",
+  "his": "علي بن محمد بن مكي",
+  "side": "to",
+  "name": "الشيخ محمد بن داود المؤذن العاملي الجزيني",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039725",
+  "his": "علي بن محمد بن مكي",
+  "side": "from",
+  "name": "أبوه",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n060694",
+  "his": "علي بن عبد الحميد النيلي",
+  "side": "from",
+  "name": "الشيخ فخر الدين محمد بن العلامة",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n060698",
+  "his": "علي بن عبد الصمد النيسابوري",
+  "side": "to",
+  "name": "ابن شهرآشوب",
+  "do": "add",
+  "link": "n026255",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n060706",
+  "his": "علي بن نصر الله",
+  "side": "to",
+  "name": "الشيخ علي بن يحيى الخياط",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n060712",
+  "his": "محمد باقر بن محمد",
+  "side": "from",
+  "name": "خاله الشيخ عبد العالي بن الشيخ علي بن عبد العالي العاملي الكركي",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n060721",
+  "his": "محمد بن الحسن الطوسي",
+  "side": "to",
+  "name": "ولده",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n060725",
+  "his": "محمد بن خاتون العاملي",
+  "side": "from",
+  "name": "الشيخ علي بن عبد العالي العاملي الكركي",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n066743",
+  "his": "علي بن أحمد بن موسى الدقاق",
+  "side": "from",
+  "name": "محمد بن أبي عبد الله الكوفي",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n067923",
+  "his": "يحيى بن محمد بن يحيى",
+  "side": "from",
+  "name": "ابن شهرآشوب",
+  "do": "add",
+  "link": "n026255",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n067932",
+  "his": "أحمد بن أبي طالب الطبرسي",
+  "side": "from",
+  "name": "السيد أبو جعفر مهدي بن أبي حرب",
+  "do": "add",
+  "link": "n014216",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n077480",
+  "his": "محمد بن علي الطرازي",
+  "side": "from",
+  "name": "أبو الفرج محمد بن موسى القزويني الكاتب",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n009407",
+  "his": "عبد الله البزاز",
+  "side": "to",
+  "name": "عدة من أصحابنا",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036347",
+  "his": "إبراهيم",
+  "side": "to",
+  "name": "ابن محبوب",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n009328",
+  "his": "عبد العالي بن نور الدين",
+  "side": "to",
+  "name": "الأمير محمد باقر الحسيني الداماد",
+  "do": "add",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n004035",
+  "his": "أحمد بن إبراهيم السنسني",
+  "side": "to",
+  "name": "الكشي",
+  "do": "add",
+  "link": "n001044",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n004226",
+  "his": "أحمد بن علي الأشعري",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "add",
+  "link": "n066789",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n004236",
+  "his": "أحمد بن محمد الأهوازي",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "add",
+  "link": "n066789",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n004246",
+  "his": "الحسين بن عبيد الله القزويني",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "add",
+  "link": "n066789",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n004250",
+  "his": "عبد الواحد بن مهدي",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "add",
+  "link": "n066789",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n004254",
+  "his": "علي بن محمد بن يوسف",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "add",
+  "link": "n066789",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n004604",
+  "his": "أحمد بن محمد بن الحسن بن زهرة",
+  "side": "to",
+  "name": "الشهيد",
+  "do": "add",
+  "link": "n003213",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n004608",
+  "his": "أحمد بن محمد بن حمدان",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n004676",
+  "his": "أحمد بن محمد بن عيسى بن أحمد",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n004705",
+  "his": "أحمد بن محمد العلوي",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n005715",
+  "his": "جعفر بن زيد",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n006070",
+  "his": "الحسن بن إبراهيم بن هاشم",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n006095",
+  "his": "الحسن بن أحمد بن الخليل",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n006103",
+  "his": "الحسن بن أحمد المكتب",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n006109",
+  "his": "الحسن بن إسماعيل",
+  "side": "to",
+  "name": "الشيخ الطوسي",
+  "do": "add",
+  "link": "n001093",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n006326",
+  "his": "الحسن بن علي السكوني",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n006547",
+  "his": "الحسين بن أحمد المالكي",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n006553",
+  "his": "الحسين بن إسماعيل الكندي",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n007427",
+  "his": "خضر بن محمد",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n008082",
+  "his": "سعد بن جناح الكشي",
+  "side": "to",
+  "name": "الكشي",
+  "do": "add",
+  "link": "n001044",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n008281",
+  "his": "سلامة بن ذكا",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "add",
+  "link": "n066789",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n009073",
+  "his": "عبد الحميد بن محمد",
+  "side": "to",
+  "name": "الشيخ الطوسي",
+  "do": "add",
+  "link": "n001093",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n009194",
+  "his": "عبد الرحمان بن يوسف",
+  "side": "to",
+  "name": "ابن عقدة",
+  "do": "add",
+  "link": "n000010",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n009534",
+  "his": "عبد الله بن حملات",
+  "side": "to",
+  "name": "ابن معية",
+  "do": "add",
+  "link": "n013204",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n009628",
+  "his": "عبد الله بن عبد الكريم بن هوزان",
+  "side": "to",
+  "name": "ابن معية",
+  "do": "add",
+  "link": "n013204",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n009713",
+  "his": "عبد الله بن محمد بن علي",
+  "side": "to",
+  "name": "الشهيد",
+  "do": "add",
+  "link": "n003213",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n010310",
+  "his": "علي بن أحمد بن متيل",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n010316",
+  "his": "علي بن أحمد بن مهزيار",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n010360",
+  "his": "علي بن الحسن بن إبراهيم",
+  "side": "to",
+  "name": "المحقق",
+  "do": "add",
+  "link": "n005701",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n010377",
+  "his": "علي بن الحسن القزويني",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n010383",
+  "his": "علي بن الحسين بن حماد",
+  "side": "to",
+  "name": "ابن معية",
+  "do": "add",
+  "link": "n013204",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n010392",
+  "his": "علي بن الحسين بن فرج المؤذن",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n010556",
+  "his": "علي بن شبل",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "add",
+  "link": "n066789",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n010604",
+  "his": "علي بن عبد الله بن أحمد بن بابويه",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n011325",
+  "his": "عتاب بن محمد",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n011863",
+  "his": "محمد الآوي",
+  "side": "to",
+  "name": "الشهيد",
+  "do": "add",
+  "link": "n003213",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n011999",
+  "his": "محمد بن أحمد بن إبراهيم بن تميم",
+  "side": "to",
+  "name": "ابن قولويه",
+  "do": "add",
+  "link": "n000339",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n012128",
+  "his": "محمد بن أحمد بن يونس المعاني",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n012268",
+  "his": "محمد بن جعفر بن محمد بن نما",
+  "side": "to",
+  "name": "المحقق",
+  "do": "add",
+  "link": "n005701",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n012317",
+  "his": "محمد بن الحسن بن إسحاق",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n012339",
+  "his": "محمد بن الحسن بن عمر",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n012340",
+  "his": "محمد بن الحسن بن متيل",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n012535",
+  "his": "محمد بن خالد السناني",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n012667",
+  "his": "محمد بن سليمان الحمداني",
+  "side": "to",
+  "name": "الشيخ الطوسي",
+  "do": "add",
+  "link": "n001093",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n012776",
+  "his": "محمد بن عبد الصمد",
+  "side": "to",
+  "name": "ابن شهرآشوب",
+  "do": "add",
+  "link": "n026255",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n012915",
+  "his": "محمد بن علي بن أحمد بن بزرج",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n012945",
+  "his": "محمد بن علي بن شيبان",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n012948",
+  "his": "محمد بن علي بن عبد الصمد",
+  "side": "to",
+  "name": "ابن شهرآشوب",
+  "do": "add",
+  "link": "n026255",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n013351",
+  "his": "محمد بن المظفر بن نفيس",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n013801",
+  "his": "مسعود بن علي الصوابي",
+  "side": "to",
+  "name": "ابن شهرآشوب",
+  "do": "add",
+  "link": "n026255",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n014216",
+  "his": "مهدي بن أبي الحرب",
+  "side": "to",
+  "name": "الشيخ الطبرسي",
+  "do": "add",
+  "link": "n067932",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n014551",
+  "his": "هلال الحفار",
+  "side": "to",
+  "name": "الشيخ الطوسي",
+  "do": "add",
+  "link": "n001093",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n015101",
+  "his": "أبو جعفر المروزي",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n015118",
+  "his": "أبو حازم النيسابوري",
+  "side": "to",
+  "name": "الشيخ الطوسي",
+  "do": "add",
+  "link": "n001093",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n015136",
+  "his": "أبو الحسن بن أبي جيد القمي",
+  "side": "to",
+  "name": "الشيخ الطوسي",
+  "do": "add",
+  "link": "n001093",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n015179",
+  "his": "أبو الحسين بن أبي جعفر النسابة",
+  "side": "to",
+  "name": "الشيخ الطوسي",
+  "do": "add",
+  "link": "n001093",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n015380",
+  "his": "أبو عبد الله الجعفي القاضي",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "add",
+  "link": "n066789",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n015397",
+  "his": "أبو عبد الله الفارسي",
+  "side": "to",
+  "name": "الشيخ الطوسي",
+  "do": "add",
+  "link": "n001093",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036296",
+  "his": "القاسم بن العلاء",
+  "side": "to",
+  "name": "الكليني",
+  "do": "add",
+  "link": "n001052",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036440",
+  "his": "أحمد بن محمد بن أحمد بن الحسين",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036499",
+  "his": "إسحاق بن عيسى",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036670",
+  "his": "بكر بن علي",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036840",
+  "his": "الحسن بن إبراهيم بن أحمد بن المؤدب",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036859",
+  "his": "الحسن بن أحمد بن إبراهيم",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "add",
+  "link": "n066789",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036919",
+  "his": "الحسن بن الزبرقان الطبري",
+  "side": "to",
+  "name": "جعفر بن محمد بن قولويه",
+  "do": "add",
+  "link": "n000339",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n036976",
+  "his": "الحسن بن علي بن أحمد",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n037004",
+  "his": "الحسن بن محمد بن يحيى بن داود الفحام أبو محمد",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "add",
+  "link": "n066789",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n037024",
+  "his": "الحسن بن نما",
+  "side": "to",
+  "name": "الشهيد",
+  "do": "add",
+  "link": "n003213",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038177",
+  "his": "علي بن إبراهيم بن إسحاق الطالقاني",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038212",
+  "his": "علي بن ثابت",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038260",
+  "his": "علي بن عبد الرزاق الدرزاق",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038308",
+  "his": "علي بن محمد",
+  "side": "to",
+  "name": "الكليني",
+  "do": "add",
+  "link": "n001052",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038316",
+  "his": "علي بن محمد بن عبد الله القمي",
+  "side": "to",
+  "name": "الكليني",
+  "do": "add",
+  "link": "n001052",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038319",
+  "his": "علي بن محمد بن عصام",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038586",
+  "his": "محمد بن أبي إسحاق بن أحمد",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038607",
+  "his": "محمد بن أحمد بن إسحاق",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038620",
+  "his": "محمد بن أحمد بن محمد بن عبد الله بن الحسن بن الحسين بن علي بن أبي طالب",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038673",
+  "his": "محمد بن حسان",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038786",
+  "his": "محمد (بن) علي بن أحمد بن محمد",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038790",
+  "his": "محمد بن علي بن مشاط",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n038806",
+  "his": "محمد بن عمرو بن عثمان بن الفضل",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039078",
+  "his": "يحيى بن زيد",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039162",
+  "his": "أبو الحسن بن أحمد",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "add",
+  "link": "n066789",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039223",
+  "his": "أبو العباس الكوفي",
+  "side": "to",
+  "name": "الكليني",
+  "do": "add",
+  "link": "n001052",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039285",
+  "his": "ابن مسعود",
+  "side": "to",
+  "name": "الكشي",
+  "do": "add",
+  "link": "n001044",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039625",
+  "his": "أحمد بن محمد الكوفي",
+  "side": "to",
+  "name": "الكليني",
+  "do": "add",
+  "link": "n001052",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039657",
+  "his": "الحسن بن أشناس",
+  "side": "to",
+  "name": "الشيخ الطوسي",
+  "do": "add",
+  "link": "n001093",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039713",
+  "his": "علي بن أحمد بن محمد",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039740",
+  "his": "محمد بن جعفر البندار",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n039745",
+  "his": "محمد بن جعفر المؤدب",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "add",
+  "link": "n066789",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n057933",
+  "his": "أسد بن إبراهيم",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "add",
+  "link": "n066789",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n058884",
+  "his": "عبد السلام بن الحسين الأديب",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "add",
+  "link": "n066789",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n060635",
+  "his": "أحمد بن الحسين بن أحمد بن عبيد الضبي المرواني أبو نصر النيسابوري",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n060719",
+  "his": "محمد بن بكر بن علي",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n066568",
+  "his": "الحسين بن عبد الله بن سعد العسكري",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n066743",
+  "his": "علي بن أحمد بن موسى الدقاق",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "add",
+  "link": "n001075",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n066880",
+  "his": "محمد بن جعفر الأديب",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "add",
+  "link": "n066789",
+  "why": "al-Khoei’s entry says so"
+ },
+ {
+  "page": "n004592",
+  "side": "to",
+  "name": "الشيخ منتجب الدين",
+  "do": "add",
+  "link": "n010630",
+  "why": "من مشايخ الشيخ منتجب الدين"
+ },
+ {
+  "page": "n004272",
+  "side": "from",
+  "name": "المفيد",
+  "do": "link",
+  "link": "n001092",
+  "why": "his own words name محمد بن محمد بن النعمان"
+ },
+ {
+  "page": "n004272",
+  "side": "from",
+  "name": "الرضي",
+  "do": "link",
+  "link": "n001090",
+  "why": "his own words name محمد بن الحسين بن موسى"
+ },
+ {
+  "page": "n011947",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n012959",
+  "side": "to",
+  "name": "الكشي",
+  "do": "link",
+  "link": "n001044",
+  "why": "his own words name محمد بن عمر بن عبد العزيز الكشي"
+ },
+ {
+  "page": "n037225",
+  "side": "to",
+  "name": "التلعكبري",
+  "do": "link",
+  "link": "n001209",
+  "why": "his own words name هارون بن موسى بن أحمد"
+ },
+ {
+  "page": "n037277",
+  "side": "to",
+  "name": "الكشي",
+  "do": "link",
+  "link": "n001044",
+  "why": "his own words name محمد بن عمر بن عبد العزيز الكشي"
+ },
+ {
+  "page": "n037396",
+  "side": "to",
+  "name": "الشيخ المفيد",
+  "do": "link",
+  "link": "n001092",
+  "why": "his own words name محمد بن محمد بن النعمان"
+ },
+ {
+  "page": "n038271",
+  "side": "to",
+  "name": "التلعكبري",
+  "do": "link",
+  "link": "n001209",
+  "why": "his own words name هارون بن موسى بن أحمد"
+ },
+ {
+  "page": "n038300",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n010333",
+  "side": "to",
+  "name": "أبو جعفر محمد",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n010559",
+  "side": "to",
+  "name": "محمد",
+  "do": "link",
+  "link": "n026255",
+  "why": "his own words name محمد بن علي بن شهرآشوب"
+ },
+ {
+  "page": "n011533",
+  "side": "to",
+  "name": "محمد",
+  "do": "link",
+  "link": "n013204",
+  "why": "his own words name محمد بن القاسم بن معية"
+ },
+ {
+  "page": "n005789",
+  "side": "to",
+  "name": "القاسم بن معية",
+  "do": "link",
+  "link": "n011533",
+  "why": "his own words name القاسم بن حسين بن معية"
+ },
+ {
+  "page": "n005774",
+  "side": "from",
+  "name": "البهائي",
+  "do": "link",
+  "link": "n012474",
+  "why": "his own words name محمد بن الحسين بن عبد الصمد"
+ },
+ {
+  "page": "n013645",
+  "side": "from",
+  "name": "الشيخ البهائي",
+  "do": "link",
+  "link": "n012474",
+  "why": "his own words name محمد بن الحسين بن عبد الصمد"
+ },
+ {
+  "page": "n003794",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "link",
+  "link": "n066789",
+  "why": "his own words name أحمد بن علي بن أحمد بن العباس"
+ },
+ {
+  "page": "n004031",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n004096",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n004133",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n004242",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "link",
+  "link": "n066789",
+  "why": "his own words name أحمد بن علي بن أحمد بن العباس"
+ },
+ {
+  "page": "n004255",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "link",
+  "link": "n066789",
+  "why": "his own words name أحمد بن علي بن أحمد بن العباس"
+ },
+ {
+  "page": "n004297",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n004589",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n004591",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n005043",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n005073",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n005122",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n005779",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n006512",
+  "side": "to",
+  "name": "الشيخ الطوسي",
+  "do": "link",
+  "link": "n001093",
+  "why": "his own words name محمد بن الحسن بن علي الطوسي"
+ },
+ {
+  "page": "n006531",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n006870",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n006927",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n007548",
+  "side": "to",
+  "name": "ابن شهرآشوب",
+  "do": "link",
+  "link": "n026255",
+  "why": "his own words name محمد بن علي بن شهرآشوب"
+ },
+ {
+  "page": "n009171",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n009694",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n010386",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n010628",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "link",
+  "link": "n066789",
+  "why": "his own words name أحمد بن علي بن أحمد بن العباس"
+ },
+ {
+  "page": "n010738",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n010804",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n011416",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n011946",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n011966",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n012263",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n012269",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n012270",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n012467",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n012822",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n013029",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n013031",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n013045",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n013066",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n013277",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n013376",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n014989",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n017847",
+  "side": "to",
+  "name": "الكليني",
+  "do": "link",
+  "link": "n001052",
+  "why": "his own words name محمد بن يعقوب بن إسحاق"
+ },
+ {
+  "page": "n025318",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n043260",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n048046",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n059725",
+  "side": "to",
+  "name": "النجاشي",
+  "do": "link",
+  "link": "n066789",
+  "why": "his own words name أحمد بن علي بن أحمد بن العباس"
+ },
+ {
+  "page": "n059790",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n066523",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n067584",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "link",
+  "link": "n001075",
+  "why": "his own words name محمد بن علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n007484",
+  "side": "to",
+  "name": "ابن شهرآشوب",
+  "do": "link",
+  "link": "n026255",
+  "why": "ابن شهرآشوب: محمد بن علي بن شهرآشوب المازندراني"
+ },
+ {
+  "page": "n012927",
+  "side": "to",
+  "name": "ابن شهرآشوب",
+  "do": "link",
+  "link": "n026255",
+  "why": "ابن شهرآشوب: محمد بن علي بن شهرآشوب المازندراني"
+ },
+ {
+  "page": "n004573",
+  "side": "imams",
+  "name": "جعفر بن محمد الصادق",
+  "do": "drop",
+  "why": "روى عمن حدثه، عن أبي عبد الله"
+ },
+ {
+  "page": "n006507",
+  "side": "imams",
+  "name": "محمد بن علي الباقر",
+  "do": "drop",
+  "why": "روى عمن ذكره، عن أبي جعفر"
+ },
+ {
+  "page": "n008371",
+  "side": "imams",
+  "name": "جعفر بن محمد الصادق",
+  "do": "drop",
+  "why": "روى عن بعض أصحابه، عن أبي عبد الله"
+ },
+ {
+  "page": "n008383",
+  "side": "imams",
+  "name": "أبي جعفر عليه السلام",
+  "do": "drop",
+  "why": "روى عن منيع، عن أبي جعفر"
+ },
+ {
+  "page": "n012336",
+  "side": "imams",
+  "name": "أبي الحسن عليه السلام",
+  "do": "drop",
+  "why": "روى عن نادر الخادم، عن أبي الحسن"
+ },
+ {
+  "page": "n013908",
+  "side": "imams",
+  "name": "أبي الحسن عليه السلام",
+  "do": "drop",
+  "why": "عن علي بن أسباط، عن أبي الحسن"
+ },
+ {
+  "page": "n031124",
+  "side": "imams",
+  "name": "جعفر بن محمد الصادق",
+  "do": "drop",
+  "why": "روى عن بعض أصحابه، عن أبي عبد الله"
+ },
+ {
+  "page": "n016343",
+  "side": "imams",
+  "name": "أبي جعفر عليه السلام",
+  "do": "drop",
+  "why": "عن أبي بصير، عن أبي جعفر: a report about her"
+ },
+ {
+  "page": "n009768",
+  "side": "imams",
+  "name": "الحسن بن علي (عليهما السلام)",
+  "do": "drop",
+  "why": "روى عن رجل، عن أبيه، عن الحسن بن علي"
+ },
+ {
+  "page": "n010233",
+  "side": "imams",
+  "name": "أبي الحسن عليه السلام",
+  "do": "drop",
+  "why": "عن الفتح بن يزيد الجرجاني، عن أبي الحسن"
+ },
+ {
+  "page": "n047050",
+  "side": "imams",
+  "name": "أبي جعفر عليه السلام",
+  "do": "drop",
+  "why": "روى عن أبي بصير، والفضيل، عن أبي جعفر"
+ },
+ {
+  "page": "n067538",
+  "side": "imams",
+  "name": "أبو الحسن علي بن محمد",
+  "do": "drop",
+  "why": "the same as Imam al-Hādī in the row beside it"
+ },
+ {
+  "page": "n000047",
+  "side": "to",
+  "name": "الحسن بن علي",
+  "do": "unlink",
+  "why": "a bare «الحسن بن علي» is several men"
+ },
+ {
+  "page": "n012112",
+  "side": "to",
+  "name": "الحسن بن علي",
+  "do": "unlink",
+  "why": "a bare «الحسن بن علي» is several men"
+ },
+ {
+  "page": "n037285",
+  "side": "to",
+  "name": "الحسن بن علي",
+  "do": "unlink",
+  "why": "a bare «الحسن بن علي» is several men"
+ },
+ {
+  "page": "n066655",
+  "side": "to",
+  "name": "الحسن بن علي",
+  "do": "unlink",
+  "why": "a bare «الحسن بن علي» is several men"
+ },
+ {
+  "page": "n066775",
+  "side": "to",
+  "name": "الحسن بن علي",
+  "do": "unlink",
+  "why": "a bare «الحسن بن علي» is several men"
+ },
+ {
+  "page": "n003049",
+  "side": "from",
+  "name": "الحسن بن علي",
+  "do": "unlink",
+  "why": "a bare «الحسن بن علي» is several men"
+ },
+ {
+  "page": "n037422",
+  "side": "from",
+  "name": "الحسن بن علي",
+  "do": "unlink",
+  "why": "a bare «الحسن بن علي» is several men"
+ },
+ {
+  "page": "n006573",
+  "side": "to",
+  "name": "الحسن بن علي",
+  "do": "unlink",
+  "why": "a bare «الحسن بن علي» is several men"
+ },
+ {
+  "page": "n038175",
+  "side": "to",
+  "name": "الحسن بن علي",
+  "do": "unlink",
+  "why": "a bare «الحسن بن علي» is several men"
+ },
+ {
+  "page": "n000096",
+  "side": "to",
+  "name": "محمد بن عمران",
+  "do": "unlink",
+  "why": "a bare «محمد بن عمران» is several men"
+ },
+ {
+  "page": "n000475",
+  "side": "to",
+  "name": "محمد بن عمران",
+  "do": "unlink",
+  "why": "a bare «محمد بن عمران» is several men"
+ },
+ {
+  "page": "n026166",
+  "side": "from",
+  "name": "محمد بن عمران",
+  "do": "unlink",
+  "why": "a bare «محمد بن عمران» is several men"
+ },
+ {
+  "page": "n005189",
+  "side": "from",
+  "name": "عبد الملك بن هشام الحناط",
+  "do": "unlink",
+  "why": "ʿAbd al-Malik b. Hishām is not Hishām b. Sālim"
+ },
+ {
+  "page": "n003664",
+  "side": "to",
+  "name": "محمد بن مسلم",
+  "do": "unlink",
+  "why": "too early to have narrated from him"
+ },
+ {
+  "page": "n003945",
+  "side": "from",
+  "name": "ابن محبوب",
+  "do": "unlink",
+  "why": "too late to be his teacher"
+ },
+ {
+  "page": "n006557",
+  "side": "to",
+  "name": "عمرو بن عثمان",
+  "do": "link",
+  "why": "the same report as the chain already linked on this page",
+  "link": "n000793"
+ },
+ {
+  "page": "n012833",
+  "side": "to",
+  "name": "عمرو بن عثمان",
+  "do": "link",
+  "why": "the same report as the chain already linked on this page",
+  "link": "n000793"
+ },
+ {
+  "page": "n005056",
+  "side": "from",
+  "name": "إسماعيل بن أبان",
+  "do": "link",
+  "why": "the same report as the chain already linked on this page",
+  "link": "n000083"
+ },
+ {
+  "page": "n012275",
+  "side": "from",
+  "name": "إبراهيم بن عيسى",
+  "do": "link",
+  "why": "the same report as the chain already linked on this page",
+  "link": "n000041"
+ },
+ {
+  "page": "n016259",
+  "side": "from",
+  "name": "موسى بن عيسى",
+  "do": "link",
+  "why": "the same report as the chain already linked on this page",
+  "link": "n035067"
+ },
+ {
+  "page": "n005460",
+  "side": "from",
+  "name": "عبد الله بن المغيرة",
+  "do": "drop",
+  "why": "وروى عنه عبد الله بن المغيرة"
+ },
+ {
+  "page": "n005460",
+  "side": "from",
+  "name": "سعد بن عمرو الزهري",
+  "do": "drop",
+  "why": "وروى عنه سعد بن عمرو الزهري"
+ },
+ {
+  "page": "n004688",
+  "side": "from",
+  "name": "أحمد بن إدريس القمي",
+  "do": "drop",
+  "why": "وروى عنه: أحمد بن إدريس القمي المعلم"
+ },
+ {
+  "page": "n005493",
+  "side": "to",
+  "name": "عبد الله بن فضالة",
+  "do": "drop",
+  "why": "وقع في طريق الصدوق إلى عبد الله بن فضالة: he is above him"
+ },
+ {
+  "page": "n006206",
+  "side": "from",
+  "name": "ابن أبي جمهور",
+  "do": "drop",
+  "why": "يروي عن الشهيد، كما ذكره ابن أبي جمهور"
+ },
+ {
+  "page": "n003573",
+  "side": "from",
+  "name": "Abd al-Aa la",
+  "do": "drop",
+  "why": "the same as «العلاء» in the row beside it"
+ },
+ {
+  "page": "n003573",
+  "side": "from",
+  "name": "Abd al-Rahman ibn Ayn",
+  "do": "drop",
+  "why": "the same as «عبد الرحمان بن أعين» in the row beside it"
+ },
+ {
+  "page": "n003573",
+  "side": "from",
+  "name": "Al-Ahw al",
+  "do": "drop",
+  "why": "the same as «يحيى بن أبي العلاء» in the row beside it"
+ },
+ {
+  "page": "n003573",
+  "side": "from",
+  "name": "Al-Hasan al-A ttar",
+  "do": "drop",
+  "why": "the same as «الحسن بن زياد العطار» in the row beside it"
+ },
+ {
+  "page": "n003573",
+  "side": "from",
+  "name": "Hafs al-Kanani",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n003573",
+  "side": "from",
+  "name": "Ismail ibn Abd al-Rahman al-Jafii",
+  "do": "drop",
+  "why": "the same as «أبو إسماعيل» in the row beside it"
+ },
+ {
+  "page": "n003573",
+  "side": "from",
+  "name": "Ziyad al-Kanani",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n003573",
+  "side": "to",
+  "name": "Al-Nazar",
+  "do": "drop",
+  "why": "the same as «النظر» in the row beside it"
+ },
+ {
+  "page": "n003636",
+  "side": "to",
+  "name": "Husayn ibn Said",
+  "do": "drop",
+  "why": "the same as «الحسين بن سعيد» in the row beside it"
+ },
+ {
+  "page": "n003798",
+  "side": "to",
+  "name": "Ibn Fadl",
+  "do": "drop",
+  "why": "the same as «ابن فضال» in the row beside it"
+ },
+ {
+  "page": "n004014",
+  "side": "from",
+  "name": "Sandala",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n004014",
+  "side": "to",
+  "name": "Ibn Samaa",
+  "do": "drop",
+  "why": "the same as «الحسن بن محمد بن سماعة» in the row beside it"
+ },
+ {
+  "page": "n004014",
+  "side": "to",
+  "name": "Sheikh al-Tusi (in the chain)",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n004287",
+  "side": "from",
+  "name": "Abi (his father)",
+  "do": "drop",
+  "why": "the same as «أبوه» in the row beside it"
+ },
+ {
+  "page": "n004288",
+  "side": "from",
+  "name": "Abi (his father)",
+  "do": "drop",
+  "why": "the same as «أبوه» in the row beside it"
+ },
+ {
+  "page": "n004650",
+  "side": "from",
+  "name": "Mufaddal",
+  "do": "drop",
+  "why": "the same as «المفضل» in the row beside it"
+ },
+ {
+  "page": "n004704",
+  "side": "from",
+  "name": "Ali ibn al-Hasan ibn Musa al-Zarrad",
+  "do": "drop",
+  "why": "the same as «علي بن الحسن بن الزراد» in the row beside it"
+ },
+ {
+  "page": "n004769",
+  "side": "from",
+  "name": "Musbih ibn Hilqam",
+  "do": "drop",
+  "why": "the same as «مصبح بن هلقام» in the row beside it"
+ },
+ {
+  "page": "n004922",
+  "side": "from",
+  "name": "Al-Qasim ibn Urawa",
+  "do": "drop",
+  "why": "the same as «القاسم بن عروة» in the row beside it"
+ },
+ {
+  "page": "n005056",
+  "side": "from",
+  "name": "Faraj ibn Qurrwa",
+  "do": "drop",
+  "why": "the same as «فرج بن قرة أبي روح» in the row beside it"
+ },
+ {
+  "page": "n005516",
+  "side": "from",
+  "name": "Nasr ibn Muzahim al-Manqiri",
+  "do": "drop",
+  "why": "the same as «نصر بن مزاحم» in the row beside it"
+ },
+ {
+  "page": "n005779",
+  "side": "to",
+  "name": "al-Shaykh al-Saduq (Ibn Babawayh)",
+  "do": "drop",
+  "why": "the same as «الصدوق» in the row beside it"
+ },
+ {
+  "page": "n005796",
+  "side": "from",
+  "name": "Yahya al-Hamani",
+  "do": "drop",
+  "why": "the same as «يحيى الحماني» in the row beside it"
+ },
+ {
+  "page": "n006070",
+  "side": "to",
+  "name": "Sheikh al-Saduq (attributed)",
+  "do": "drop",
+  "why": "the same as «الصدوق» in the row beside it"
+ },
+ {
+  "page": "n006286",
+  "side": "from",
+  "name": "Jaddi Abi Talib (His grandfather Abu Talib)",
+  "do": "drop",
+  "why": "the same as «أبو طالب» in the row beside it"
+ },
+ {
+  "page": "n006512",
+  "side": "from",
+  "name": "Abu Abd Allah Muhammad ibn Wahban al-Hanai al-Basri",
+  "do": "drop",
+  "why": "the same as «أبو عبد الله محمد بن وهبان الهناني» in the row beside it"
+ },
+ {
+  "page": "n006526",
+  "side": "from",
+  "name": "Dawud bin Hashim al-Ja'fari",
+  "do": "drop",
+  "why": "the same as «داود أبي هاشم الجعفري» in the row beside it"
+ },
+ {
+  "page": "n006953",
+  "side": "to",
+  "name": "Hafs ibn Sawka",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n007509",
+  "side": "to",
+  "name": "Hanan (or Hayyan) al-Sarraj",
+  "do": "drop",
+  "why": "the same as «حنان بن السراج» in the row beside it"
+ },
+ {
+  "page": "n007518",
+  "side": "from",
+  "name": "al-Mithmi",
+  "do": "drop",
+  "why": "the same as «علي بن إسماعيل الميثمي» in the row beside it"
+ },
+ {
+  "page": "n007821",
+  "side": "to",
+  "name": "Ibrahim b. Abd al-Rahman",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n007869",
+  "side": "from",
+  "name": "His Fathers (AS)",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n007869",
+  "side": "to",
+  "name": "His son Abd al-Rahman",
+  "do": "drop",
+  "why": "the same as «عبد الرحمان» in the row beside it"
+ },
+ {
+  "page": "n009338",
+  "side": "from",
+  "name": "Salih ibn Aqab",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n009867",
+  "side": "to",
+  "name": "Laith",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n009867",
+  "side": "to",
+  "name": "Yazid his son",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n010151",
+  "side": "to",
+  "name": "'Ali",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n010325",
+  "side": "from",
+  "name": "Muhammad ibn Abda al-Naysaburi",
+  "do": "drop",
+  "why": "the same as «محمد بن عبدة النيسابوري» in the row beside it"
+ },
+ {
+  "page": "n010325",
+  "side": "to",
+  "name": "Husayn bin Rashid",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n010325",
+  "side": "to",
+  "name": "Husayn bin Sa'id",
+  "do": "drop",
+  "why": "the same as «الحسين بن سعيد» in the row beside it"
+ },
+ {
+  "page": "n013371",
+  "side": "from",
+  "name": "al-'Abd al-Salih",
+  "do": "drop",
+  "why": "the same as «عبد صالح» in the row beside it"
+ },
+ {
+  "page": "n013375",
+  "side": "from",
+  "name": "'Imarah ibn Muhajir",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n014125",
+  "side": "to",
+  "name": "Falala",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n014499",
+  "side": "to",
+  "name": "Abi Dawud al-Mustaraq",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n015023",
+  "side": "from",
+  "name": "Ibrahim bin Muhammad al-Hamili",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n015023",
+  "side": "from",
+  "name": "Mahzum",
+  "do": "drop",
+  "why": "the same as «مهزم» in the row beside it"
+ },
+ {
+  "page": "n015023",
+  "side": "from",
+  "name": "Sibah",
+  "do": "drop",
+  "why": "the same as «أبو الصباح» in the row beside it"
+ },
+ {
+  "page": "n015023",
+  "side": "to",
+  "name": "Dawud al-Nu'man",
+  "do": "drop",
+  "why": "the same as «داود بن النعمان» in the row beside it"
+ },
+ {
+  "page": "n015111",
+  "side": "from",
+  "name": "Rafi'a",
+  "do": "drop",
+  "why": "the same as «رفاعة» in the row beside it"
+ },
+ {
+  "page": "n015212",
+  "side": "from",
+  "name": "Maruk al-Bayyi' al-Lu'lu'",
+  "do": "drop",
+  "why": "the same as «مروك بياع اللؤلؤ» in the row beside it"
+ },
+ {
+  "page": "n019357",
+  "side": "to",
+  "name": "Taymim ibn Bahlul",
+  "do": "drop",
+  "why": "the same as «تميم» in the row beside it"
+ },
+ {
+  "page": "n024519",
+  "side": "to",
+  "name": "Abd al-Rahman bin Salim",
+  "do": "drop",
+  "why": "the same as «عبد الرحمان» in the row beside it"
+ },
+ {
+  "page": "n024519",
+  "side": "to",
+  "name": "Abu Hanifa Sabil al-Hajj",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n024729",
+  "side": "from",
+  "name": "Abd al-Rahman ibn Muhammad al-Azrami",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n024729",
+  "side": "from",
+  "name": "Abd al-Rahman ibn Sayabah",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n024729",
+  "side": "to",
+  "name": "His son",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n024770",
+  "side": "from",
+  "name": "Abu al-Abbas al-Baqqag",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n026285",
+  "side": "to",
+  "name": "Abd al-Rahman (his son)",
+  "do": "drop",
+  "why": "the same as «عبد الرحمان» in the row beside it"
+ },
+ {
+  "page": "n026285",
+  "side": "to",
+  "name": "His son",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n026666",
+  "side": "from",
+  "name": "Masmu'",
+  "do": "drop",
+  "why": "the same as «مسمع بن عبد الملك» in the row beside it"
+ },
+ {
+  "page": "n026666",
+  "side": "from",
+  "name": "Masmu' Abu Siyar",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n026666",
+  "side": "from",
+  "name": "Masmu' Karadin",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n031365",
+  "side": "from",
+  "name": "Nasr (his father)",
+  "do": "drop",
+  "why": "the same as «أبوه» in the row beside it"
+ },
+ {
+  "page": "n038338",
+  "side": "to",
+  "name": "Ahmad and Muhammad the sons of al-Hasan al-Mitham",
+  "do": "drop",
+  "why": "the same as «أحمد» in the row beside it"
+ },
+ {
+  "page": "n039103",
+  "side": "from",
+  "name": "The trustee of Ali ibn al-Sari",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n043236",
+  "side": "from",
+  "name": "Sufyan al-Huriri",
+  "do": "drop",
+  "why": "the same as «سفيان الحريري» in the row beside it"
+ },
+ {
+  "page": "n043322",
+  "side": "from",
+  "name": "Husayn ibn al-Mukhtar",
+  "do": "drop",
+  "why": "the same as «المختار» in the row beside it"
+ },
+ {
+  "page": "n043322",
+  "side": "from",
+  "name": "Rab'i",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n043322",
+  "side": "from",
+  "name": "Rab'i ibn Abd Allah",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n043322",
+  "side": "to",
+  "name": "Abd al-Rahman ibn Sayyabah",
+  "do": "drop",
+  "why": "the same as «عبد الرحمان» in the row beside it"
+ },
+ {
+  "page": "n043322",
+  "side": "to",
+  "name": "Ahmad ibn Abi Abd Allah ibn Abiha",
+  "do": "drop",
+  "why": "the same as «أبو عبد الله» in the row beside it"
+ },
+ {
+  "page": "n044653",
+  "side": "to",
+  "name": "'Abdullah bin Jabbah",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n059035",
+  "side": "from",
+  "name": "One of the Two (Imams)",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n059035",
+  "side": "to",
+  "name": "Ali ibn al-Hasan ibn Riba",
+  "do": "drop",
+  "why": "the same as «الحسن» in the row beside it"
+ },
+ {
+  "page": "n059035",
+  "side": "to",
+  "name": "Ibn Jibla",
+  "do": "drop",
+  "why": "the same as «عبد الله بن جبلة» in the row beside it"
+ },
+ {
+  "page": "n060106",
+  "side": "from",
+  "name": "Hafiz",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n060106",
+  "side": "from",
+  "name": "Husayn ibn Abd Allah ibn Dumra",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n060309",
+  "side": "from",
+  "name": "Wahab",
+  "do": "drop",
+  "why": "the same as «موسى بن القاسم» in the row beside it"
+ },
+ {
+  "page": "n060309",
+  "side": "from",
+  "name": "al-Harith / 'Imran al-Ja'fari",
+  "do": "drop",
+  "why": "the same as «الحارث» in the row beside it"
+ },
+ {
+  "page": "n066622",
+  "side": "from",
+  "name": "Ayub brother of Adim",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n066622",
+  "side": "from",
+  "name": "Jamra ibn Sa'd al-Khath'ami",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n066622",
+  "side": "to",
+  "name": "Ahmad and Muhammad ibn Abi Nasr al-Bazanti",
+  "do": "drop",
+  "why": "the same as «أحمد» in the row beside it"
+ },
+ {
+  "page": "n066889",
+  "side": "from",
+  "name": "Is-haq ibn Ammar",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n066889",
+  "side": "to",
+  "name": "Falah ibn Ayyub",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n067510",
+  "side": "from",
+  "name": "A'id ibn Hubayb al-Ahmasi",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n067510",
+  "side": "from",
+  "name": "Abu al-Hasan (PBUH)",
+  "do": "drop",
+  "why": "the same as «الحسن بن شهاب» in the row beside it"
+ },
+ {
+  "page": "n067510",
+  "side": "from",
+  "name": "Brida",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n067510",
+  "side": "from",
+  "name": "Mihzam",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n067510",
+  "side": "from",
+  "name": "One of the Two (PBUT)",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n067510",
+  "side": "from",
+  "name": "Unaysa ibn Mus'ab",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n067510",
+  "side": "to",
+  "name": "Hakam ibn Maskin",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n067538",
+  "side": "from",
+  "name": "Abi Muhammad Mu'adhin of Ali ibn Yaqtin",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n067538",
+  "side": "from",
+  "name": "Husayn ibn Ali ibn Yaqtin",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n067679",
+  "side": "from",
+  "name": "Muhammad ibn al-Fajj",
+  "do": "drop",
+  "why": "a first reading of a name his list gives in Arabic"
+ },
+ {
+  "page": "n005203",
+  "side": "to",
+  "name": "Prophet Muhammad",
+  "do": "drop",
+  "why": "he was his servant, not his teacher"
+ },
+ {
+  "page": "n013290",
+  "side": "to",
+  "name": "Abdullah ibn Muhammad (author of the source)",
+  "do": "drop",
+  "why": "no pupil: the writer of the report"
+ },
+ {
+  "page": "n046812",
+  "side": "to",
+  "name": "The author/chain",
+  "do": "drop",
+  "why": "not a man"
+ },
+ {
+  "page": "n004059",
+  "side": "from",
+  "name": "Abu Ja'far al-Thani (Imam Muhammad al-Taqi)",
+  "do": "drop",
+  "why": "the Imam, not a man among the teachers"
+ },
+ {
+  "page": "n004762",
+  "side": "from",
+  "name": "Zayd ibn Thabit (alleged lineage)",
+  "do": "drop",
+  "why": "a line of his descent, not a teacher"
+ },
+ {
+  "page": "n026623",
+  "side": "from",
+  "name": "عبّاد بن صهيب البصري",
+  "do": "drop",
+  "why": "he is the teacher of Aḥmad b. ʿĪsā al-ʿAlawī, who has his own page"
+ }
+]

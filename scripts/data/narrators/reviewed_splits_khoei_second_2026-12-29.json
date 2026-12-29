@@ -1,0 +1,48 @@
+[
+ {
+  "record": "n014188",
+  "keep": [
+   "khoei:34748",
+   "khoei:34755"
+  ],
+  "apart": [
+   "khoei:34749",
+   "khoei:34778"
+  ],
+  "why": "Mūsā al-Mubarqaʿ, son of Imam al-Jawād, is not Mūsā b. Muḥammad al-ʿIjlī.",
+  "quote": "هو موسى بن محمد أخو أبي الحسن الثالث المتقدم"
+ },
+ {
+  "record": "n009338",
+  "keep": [
+   "khoei:28480"
+  ],
+  "apart": [
+   "khoei:28481"
+  ],
+  "why": "al-Khoei gives ʿAbd al-ʿAzīz b. Ḥassān and ʿAbd al-ʿAzīz b. Ḥassān al-Baghdādī an entry each and does not join them; they share no teacher and no student.",
+  "quote": "عبد العزيز بن حسان البغدادي: روى عن صالح بن عقبة، وروى عنه منصور بن العباس"
+ },
+ {
+  "record": "n026623",
+  "keep": [
+   "khoei:22677"
+  ],
+  "apart": [
+   "khoei:22679"
+  ],
+  "why": "al-Khoei gives Aḥmad b. ʿĪsā b. ʿAbd Allāh and Aḥmad b. ʿĪsā al-ʿAlawī an entry each and does not join them; they share no teacher and no student.",
+  "quote": "أحمد بن عيسى العلوي: روى عن عباد بن صهيب البصري، وروى عنه جعفر بن محمد الصيقل"
+ },
+ {
+  "record": "n066624",
+  "keep": [
+   "khoei:28952"
+  ],
+  "apart": [
+   "khoei:29420"
+  ],
+  "why": "ʿUbayd Allāh b. ʿAlī, who narrated from Imam al-Kāẓim, has his own entry; al-Khoei does not join him to ʿAbd Allāh b. ʿAlī al-Ḥalabī.",
+  "quote": "عبيد الله بن علي: روى عن أبي الحسن الأول عليه السلام، وروى عنه محمد بن حمزة العلوي"
+ }
+]

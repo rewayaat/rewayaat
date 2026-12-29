@@ -1442,12 +1442,6 @@
   "en": "Hudhayl ibn Hanan, brother of Ja'far ibn Hanan al-Sayrafi"
  },
  {
-  "person": "n066754",
-  "heading": "الهيثم أبو روح صاحب الخان",
-  "why": "al-Khoei's heading in full: «الهيثم أبو روح صاحب الخان»",
-  "en": "al-Haytham Abu Rawh Sahib al-Khan"
- },
- {
   "person": "n005314",
   "heading": "بدل كيا بن شرفشاه بن محمد الحسيني الرازي",
   "why": "al-Ardabīlī gives the name in full",
@@ -1920,5 +1914,47 @@
   "heading": "الحسن بياع الهروي",
   "why": "al-Ṭūsī, al-Ardabīlī and al-Khoei all: «الحسن بياع الهروي»",
   "en": "Al-Hasan Bayya' al-Harawi"
+ },
+ {
+  "person": "n015858",
+  "heading": "محمد بن علي بن شهرآشوب",
+  "why": "al-Khoei: «ابن شهرآشوب: محمد بن علي بن شهرآشوب المازندراني»",
+  "en": "Muhammad ibn Ali ibn Shahrashub"
+ },
+ {
+  "person": "n012550",
+  "heading": "محمد بن محمد بن محمد بن داود العاملي الجزيني",
+  "why": "al-Khoei: «هو محمد بن محمد بن محمد بن داود الآتي»",
+  "en": "Muhammad ibn Muhammad ibn Muhammad ibn Dawud al-Amili al-Jizzini"
+ },
+ {
+  "person": "n011612",
+  "heading": "قدامة بن أبي يزيد الحمار",
+  "why": "al-Khoei sends «قدامة بن أبي زيد» to this heading",
+  "en": "Qudama ibn Abi Yazid al-Himmar"
+ },
+ {
+  "person": "n039061",
+  "heading": "الهيثم أبو روح صاحب الخان",
+  "why": "al-Khoei's heading in full: «الهيثم أبو روح صاحب الخان»",
+  "en": "al-Haytham Abu Rawh Sahib al-Khan"
+ },
+ {
+  "person": "n008870",
+  "heading": "طالب كيا بن أبي طالب",
+  "why": "al-Khoei sends «طالب بن طالب» to «طالب كيا»",
+  "en": "Talib Kiya ibn Abi Talib"
+ },
+ {
+  "person": "n077518",
+  "heading": "موسى بن محمد المبرقع",
+  "why": "al-Khoei knows him as «موسى المبرقع», son of Imam al-Jawad",
+  "en": "Musa ibn Muhammad al-Mubarqa"
+ },
+ {
+  "person": "n077515",
+  "heading": "عبيد الله بن علي",
+  "why": "the name as al-Khoei heads it",
+  "en": "Ubayd Allah ibn Ali"
  }
 ]

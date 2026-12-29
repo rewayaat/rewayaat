@@ -80,6 +80,23 @@ class Rows(unittest.TestCase):
         K.imams_apart(doc)
         self.assertNotIn("imam_id", doc["imams_from"][0])
 
+    def test_the_last_reading_adds_links_and_drops_what_it_names(self):
+        him = {"person_id": "n2", "slug": "him", "display_ar": "هو", "display_en": "Him"}
+        doc = {"person_id": "n1", "imams_from": [{"name_ar": "جعفر بن محمد الصادق", "imam_id": "i06"}],
+               "narrated_from": [{"name_ar": "زيد", "person_id": "n9"}], "chain_from": [{"name_ar": None, "name": "Zayd"}]}
+        joined = {"person_id": "n3", "moved_to": "n2"}
+        counts = K.last_fixes([doc, him, joined], [
+            {"page": "n1", "side": "imams", "name": "جعفر بن محمد الصادق", "do": "drop"},
+            {"page": "n1", "side": "from", "name": "زيد", "do": "unlink"},
+            {"page": "n1", "side": "from", "name": "Zayd", "do": "drop"},
+            {"page": "n1", "side": "to", "name": "الصدوق", "do": "add", "link": "n3"},
+            {"page": "n1", "side": "to", "name": "ابن بابويه", "do": "add", "link": "n2"},
+            {"page": "n7", "side": "to", "name": "الصدوق", "do": "add"}])
+        assert doc["imams_from"] == [] and doc["chain_from"] == []
+        assert "person_id" not in doc["narrated_from"][0]
+        assert [r["person_id"] for r in doc["chain_to"]] == ["n2"]
+        assert counts == {"add": 1, "link": 0, "unlink": 1, "drop": 2}
+
 
 if __name__ == "__main__":
     unittest.main()

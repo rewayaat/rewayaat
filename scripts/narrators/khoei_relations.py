@@ -592,6 +592,45 @@ def links_set(documents, items):
     return done
 
 
+def last_fixes(documents, items):
+    """The reading of random pages: names lost, links and sides that were wrong, over every page.
+
+    Runs when all else is done, since the rules above are what put some of these rows there.
+    """
+    pages = {d["person_id"]: d for d in documents if not d.get("moved_to")}
+    went = {d["person_id"]: d["moved_to"] for d in documents if d.get("moved_to")}
+    now = lambda pid: pages.get(went.get(pid, pid))
+    counts = {"add": 0, "link": 0, "unlink": 0, "drop": 0}
+    for item in items:
+        doc = now(item["page"])
+        if not doc:
+            continue
+        fields = ("imams_from",) if item["side"] == "imams" else ("narrated_" + item["side"], "chain_" + item["side"])
+        found = [(f, r) for f in fields for r in doc.get(f) or [] if item["name"] in (r.get("name_ar"), r.get("name"))]
+        him = now(item.get("link"))
+        if item["do"] == "add":
+            if any(him and r.get("person_id") == him["person_id"] or _row_name(r) == _row_name(item)
+                   for f in fields for r in doc.get(f) or []):
+                continue
+            row = {"name": item["name"], "name_ar": item["name"], "kind": "person",
+                   "books": ["Muʿjam Rijāl al-Ḥadīth"], "books_ar": ["معجم رجال الحديث"],
+                   "stated": False, "unsaid": False}
+            if him:
+                _link(row, him)
+            doc.setdefault(fields[1], []).append(row)
+            counts["add"] += 1
+            continue
+        for field, row in found:
+            if item["do"] == "drop":
+                doc[field] = [r for r in doc[field] if r is not row]
+            elif item["do"] == "unlink":
+                _unlink(row)
+            elif him:
+                _link(row, him)
+            counts[item["do"]] += 1
+    return counts
+
+
 def links_corrected(documents, items):
     """Names led to the wrong man, on any page: relatives by a first name, and the list read."""
     pages = {d["person_id"]: d for d in documents if not d.get("moved_to")}
@@ -777,6 +816,8 @@ def finish(documents):
               "links out of time, left as names": unlink_out_of_time(documents),
               "headings said to be shared by several men": sum(map(say_shared, documents))}
     counts["links set by the entry's words"] = links_set(documents, _data("khoei_links_set_2026-12-29.json"))
+    for did, count in last_fixes(documents, _data("khoei_last_fixes_2026-12-29.json")).items():
+        counts[f"rows put right at the last reading: {did}"] = count
     joined = joined_entries()
     for doc in documents:
         for row in (r for f in ("narrated_from", "narrated_to") for r in doc.get(f) or []):
