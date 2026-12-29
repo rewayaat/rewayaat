@@ -1137,6 +1137,60 @@ def imam_rows(documents):
     return count
 
 
+#: What names one Imam only, beyond _IMAM_IS; «أبو جعفر» or «أبو الحسن» alone never does.
+_ONE_IMAM = {"أبو الحسن الثاني": "i08", "أبو الحسن الأخير": "i10", "أبو الحسن الهادي": "i10",
+             "أبو محمد العسكري": "i11", "أبو إبراهيم موسى": "i07", "أبو جعفر الجواد": "i09"}
+#: A name on the page under which the kunya he prints is already told.
+_TOLD_BY = {**_MAY_BE, "أبو محمد": {"i11"}, "موسى": {"i07"}, "أبو جعفر محمد بن علي": {"i05", "i09"},
+            "الرجل": {"i07", "i08", "i10", "i11"}}
+
+
+def imams_heard(documents, exceptions=()):
+    """An Imam in his own list of a man's teachers is on the page, whichever rule let him go.
+
+    «روى عن أبي جعفر، وأبي عبد الله عليهما السلام»: the second was shown and the first dropped,
+    since «أبي جعفر» may be two Imams. It says so by staying a name without a link. Only whom the
+    man heard himself: «روى عن رجل، عن أبي عبد الله» gives none, nor does «مرفوعا».
+    """
+    added = 0
+    read_so = {(x["page"], x["name"]): x.get("imam") for x in exceptions if "name" in x}
+    by_hand = {x["page"]: x["add"] for x in exceptions if "add" in x}
+    for doc in documents:
+        page = doc.get("person_id")
+        if doc.get("moved_to") or (page, "*") in read_so:
+            continue
+        if page in by_hand:
+            before = len(doc.get("imams_from") or [])
+            _an_imam(doc, by_hand[page])
+            added += len(doc["imams_from"]) - before
+        for entry in doc.get("entries") or []:
+            if entry.get("book") != "khoei":
+                continue
+            for teacher in read(entry.get("text_ar"))[0]:
+                if not _BLESSING.search(teacher):
+                    continue
+                name = _nominative(_BLESSING.sub("", _flat(teacher))).strip()
+                if not _IMAM_CALLED.match(re.sub("^أبو ", "أبي ", name)):
+                    continue
+                imam = _IMAM_IS.get(name) or _ONE_IMAM.get(name) or _IMAM_IN_FULL.get(_fold(name))
+                if (page, name) in read_so:
+                    imam = read_so[page, name]
+                    if not imam:
+                        continue
+                rows = doc.get("imams_from") or []
+                there = {r.get("imam_id") for r in rows}
+                if any(_fold(_BLESSING.sub("", _flat(r.get("name_ar")))) == _fold(name) for r in rows) \
+                        or (imam in there if imam else
+                            there & _TOLD_BY.get(name, set()) or name in ("موسى", "الرجل")):
+                    continue
+                before = len(rows)
+                _an_imam(doc, name, imam)
+                if len(doc["imams_from"]) > before:
+                    doc["imams_from"][-1]["stated"] = not _INDEXED.search(_flat(entry.get("text_ar")))
+                    added += 1
+    return added
+
+
 def one_name_once(documents):
     """One name, letter for letter, twice in one list and led nowhere: two spellings of its
     English («Ibn Adaynah», «Ibn Adhina») had kept «ابن أذينة» as two rows."""
@@ -1293,6 +1347,8 @@ def finish(documents):
         counts["teachers and pupils listed twice, made one row"] += one_row_each(doc)
         doc["chain_only_count"] = len(doc.get("chain_from") or []) + len(doc.get("chain_to") or [])
     counts["Imams written in English among the teachers, put with the Imams"] = imams_in_english(documents)
+    counts["Imams in his list of teachers that no row showed, added"] = imams_heard(
+        documents, _data("imams_heard_exceptions_2026-12-30.json"))
     counts["names printed twice in one list, made one row"] = one_name_once(documents)
     counts["fathers written two ways, made one row"] = one_father(documents)
     counts["the Tanqīḥ's second row for a man already linked, joined to the first"] = tanqih_row_joined(documents)

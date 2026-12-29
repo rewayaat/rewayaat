@@ -98,5 +98,38 @@ class Rows(unittest.TestCase):
         assert counts == {"add": 1, "link": 0, "unlink": 1, "drop": 2, "name": 0, "move": 0}
 
 
+
+class ImamsHeard(unittest.TestCase):
+    """An Imam al-Khoei lists as the man's own teacher is on the page."""
+
+    @staticmethod
+    def page(text, *ids, exceptions=()):
+        import khoei_relations
+        doc = {"person_id": "n1", "entries": [{"book": "khoei", "text_ar": text}],
+               "imams_from": [{"imam_id": i, "name_ar": i} for i in ids]}
+        khoei_relations.imams_heard([doc], exceptions)
+        return [(r["name_ar"], r.get("imam_id")) for r in doc["imams_from"]][len(ids):]
+
+    def test_a_shared_kunya_stays_as_a_name(self):
+        self.assertEqual([("أبو جعفر", None)], self.page(
+            "أبو خالد: روى عن أبي جعفر، وأبي عبد الله عليهما السلام، وعن حمران.", "i06"))
+
+    def test_a_kunya_already_told_is_not_repeated(self):
+        self.assertEqual([], self.page("فلان: روى عن أبي جعفر عليه السلام.", "i05"))
+
+    def test_an_imam_heard_through_another_is_not_his_teacher(self):
+        self.assertEqual([], self.page("فلان: روى عن رجل، عن أبي عبد الله عليه السلام، وروى عنه حماد."))
+        self.assertEqual([], self.page("فلان: روى عن أبي عبد الله عليه السلام مرفوعا."))
+
+    def test_an_entry_read_by_hand_wins(self):
+        text = "فلان: روى عن الصادق عليه السلام."
+        self.assertEqual([], self.page(text, exceptions=[{"page": "n1", "name": "الصادق"}]))
+        self.assertEqual(["i10"], [i for _, i in self.page(
+            text, exceptions=[{"page": "n1", "name": "الصادق", "imam": "i10"}])])
+
+    def test_a_title_of_one_imam_leads_to_him(self):
+        self.assertEqual(["i08"], [i for _, i in self.page("فلان: روى عن أبي الحسن الثاني عليه السلام.")])
+
+
 if __name__ == "__main__":
     unittest.main()
