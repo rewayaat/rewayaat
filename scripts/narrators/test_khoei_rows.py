@@ -222,5 +222,23 @@ class RelativesOnce(unittest.TestCase):
         self.assertEqual(["أبوه"], [r["name_ar"] for r in doc["chain_from"]])
 
 
+class OthersNames(unittest.TestCase):
+    def test_a_name_of_another_page_no_entry_of_his_gives(self):
+        entry = lambda head, text: {"heading_ar": head, "text_ar": text}
+        safatij = {"person_id": "n1", "display_ar": "إسحاق بن عبد الله", "display_en": "Ishaq ibn Abd Allah",
+                   "names_ar": ["إسحاق بن عبد الله", "إسحاق بن عبد الله بن الحارث", "إسحاق بن عبد الله الكوفي",
+                                "إسحاق بن عبد الله أبو السفاتج"],
+                   "names_en": ["Ishaq ibn Abd Allah ibn al-Harith", "Abu al-Safatij"],
+                   "entries": [entry("إسحاق بن عبد الله", "إسحاق بن عبد الله، أبو السفاتج الكوفي.")]}
+        harith = {"person_id": "n2", "display_ar": "إسحاق بن عبد الله بن الحارث",
+                  "display_en": "Ishaq ibn Abd Allah ibn al-Harith", "names_ar": ["إسحاق بن عبد الله بن الحارث"],
+                  "entries": [entry("إسحاق بن عبد الله بن الحارث", "إسحاق بن عبد الله بن الحارث.")]}
+        self.assertEqual(1, K.others_names_off([safatij, harith]))
+        self.assertEqual(["إسحاق بن عبد الله", "إسحاق بن عبد الله الكوفي", "إسحاق بن عبد الله أبو السفاتج"],
+                         safatij["names_ar"])
+        self.assertEqual(["Abu al-Safatij"], safatij["names_en"])
+        self.assertEqual(["إسحاق بن عبد الله بن الحارث"], harith["names_ar"])
+
+
 if __name__ == "__main__":
     unittest.main()

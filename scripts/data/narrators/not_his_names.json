@@ -8,6 +8,8 @@
     {"entry": "ardabili:3204", "name": "ابن علي بن زياد الوشّاء",
      "why": "The same fragment, from al-Ardabīlī's line «هو ابن زياد - الوشاء المتقدم»."},
     {"entry": "najashi:64", "name": "إسماعيل بن أبي زياد السلمي",
-     "why": "Al-Sulamī is another man with his own entries (al-Najāshī 1359, al-Ardabīlī 2281, al-Khoei 23224); al-Sakūnī's own entries never call him «السلمي». Rijāl audit 2026-12-11, item 12, approved by the project owner."}
+     "why": "Al-Sulamī is another man with his own entries (al-Najāshī 1359, al-Ardabīlī 2281, al-Khoei 23224); al-Sakūnī's own entries never call him «السلمي». Rijāl audit 2026-12-11, item 12, approved by the project owner."},
+    {"entry": "tusi:2761", "name": "راشد بن سعد الحبراني الحمصي", "why": "Rāshid b. Saʿd al-Ḥubrānī (al-Muqrāʾī) of Ḥimṣ narrates from Anas and Muʿāwiya; al-Ṭūsī's man is al-Fazārī, client, of Kufa, Abū Salama, a companion of al-Ṣādiq."},
+    {"entry": "tusi:2761", "name": "راشد بن سعد المقرائي", "why": "Rāshid b. Saʿd al-Ḥubrānī (al-Muqrāʾī) of Ḥimṣ narrates from Anas and Muʿāwiya; al-Ṭūsī's man is al-Fazārī, client, of Kufa, Abū Salama, a companion of al-Ṣādiq."}
   ]
 }

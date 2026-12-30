@@ -798,6 +798,38 @@ def last_fixes(documents, items, only=None):
     return counts
 
 
+def others_names_off(documents):
+    """«Also named» is his own names: not one no entry of his gives, when it heads another's page.
+
+    Abū al-Safātij, «إسحاق بن عبد الله», was also «إسحاق بن عبد الله بن الحارث», «... بن علي» and
+    «... بن أبي طلحة», three men with pages of their own. The English of the same page goes too."""
+    live = [d for d in documents if not d.get("moved_to")]
+    flat = lambda text: " ".join(re.sub(r"[()،,.:؛\"\[\]\d]", " ", _fold(text)).split())
+    heads = {}
+    for doc in live:
+        for name in [doc.get("display_ar")] + [e.get("heading_ar") for e in doc.get("entries") or []]:
+            if name:
+                heads.setdefault(flat(name), set()).add(doc["person_id"])
+    by_id, off = {d["person_id"]: d for d in live}, 0
+    for doc in live:
+        if not doc.get("entries"):
+            continue
+        his = " " + " ".join(flat(e.get("text_ar")) for e in doc["entries"]) + " "
+        gone = {}
+        for name in doc.get("names_ar") or []:
+            words = flat(name)
+            owners = heads.get(words, set())
+            if len(words.split()) >= 3 and owners and doc["person_id"] not in owners and f" {words} " not in his:
+                gone[name] = owners
+        if gone:
+            english = {(by_id[p].get("display_en") or "").casefold() for owners in gone.values() for p in owners}
+            english -= {(doc.get("display_en") or "").casefold(), ""}
+            doc["names_ar"] = [n for n in doc["names_ar"] if n not in gone]
+            doc["names_en"] = [n for n in doc.get("names_en") or [] if n.casefold() not in english]
+            off += len(gone)
+    return off
+
+
 def relatives_once(documents, items):
     """«أبوه» beside his father's own name on one side of the page: one row, under the name.
 
@@ -1602,6 +1634,7 @@ def finish(documents):
         counts[f"older pages' rows read against the Tanqīḥ's own text: {did}"] = count
     for did, count in last_fixes(documents, _data("older_rows_fixed_2026-12-30.json")).items():
         counts[f"older pages' rows put right one by one: {did}"] = count
+    counts["other men's names taken off «also named»"] = others_names_off(documents)
     counts["a relative listed by kinship and by name, made one row"] = relatives_once(
         documents, _data("older_rows_fixed_2026-12-30.json"))
     counts["a relative's name among his own, taken off"] = relatives_names_off(

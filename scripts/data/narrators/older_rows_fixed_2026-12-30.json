@@ -3030,5 +3030,33 @@
   "do": "link",
   "link": "n006680",
   "why": "the same relative as the row beside it"
+ },
+ {
+  "page": "n007555",
+  "side": "from",
+  "name": "أنس بن مالك",
+  "do": "drop",
+  "why": "of Rāshid b. Saʿd al-Ḥubrānī of Ḥimṣ, who narrates from the Companions; this is al-Fazārī of Kufa, among al-Ṣādiq’s companions"
+ },
+ {
+  "page": "n007555",
+  "side": "from",
+  "name": "معاوية بن أبي سفيان",
+  "do": "drop",
+  "why": "of Rāshid b. Saʿd al-Ḥubrānī of Ḥimṣ, who narrates from the Companions; this is al-Fazārī of Kufa, among al-Ṣādiq’s companions"
+ },
+ {
+  "page": "n007555",
+  "side": "from",
+  "name": "يعلى بن مرة",
+  "do": "drop",
+  "why": "of Rāshid b. Saʿd al-Ḥubrānī of Ḥimṣ, who narrates from the Companions; this is al-Fazārī of Kufa, among al-Ṣādiq’s companions"
+ },
+ {
+  "page": "n007555",
+  "side": "to",
+  "name": "معاوية بن صالح",
+  "do": "drop",
+  "why": "of Rāshid b. Saʿd al-Ḥubrānī of Ḥimṣ, who narrates from the Companions; this is al-Fazārī of Kufa, among al-Ṣādiq’s companions"
  }
 ]
