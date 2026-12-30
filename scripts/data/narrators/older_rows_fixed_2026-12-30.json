@@ -4466,6 +4466,13 @@
  {
   "page": "n001395",
   "side": "from",
+  "name": "Muhammad ibn Umayyah ibn al-Qasim al-Hadrami",
+  "do": "drop",
+  "why": "al-Fihrist: «عن محمد بن أمية بن القاسم الحضرمي، عن جعفر بن محمد بن شريح»: he is the pupil, and is listed there"
+ },
+ {
+  "page": "n001395",
+  "side": "from",
   "name": "محمد بن أمية بن القاسم الحضرمي",
   "do": "drop",
   "why": "al-Fihrist: «عن محمد بن أمية بن القاسم الحضرمي، عن جعفر بن محمد بن شريح»: he is the pupil, and is listed there"
@@ -4495,8 +4502,7 @@
   "page": "n000736",
   "side": "from",
   "name": "أبو عبد الله",
-  "do": "move",
-  "name_ar": "الشيخ أبو عبد الله المفيد",
-  "why": "al-Najāshī: «أخبرنا عنه الشيخ أبو عبد الله المفيد»"
+  "do": "drop",
+  "why": "al-Najāshī: «أخبرنا عنه الشيخ أبو عبد الله المفيد»; he is al-Mufīd, already among the pupils"
  }
 ]
