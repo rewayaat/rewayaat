@@ -411,6 +411,18 @@
    "grade": "thiqa",
    "why": "no word of trust or weakness for him stands in the entry",
    "quote": "عبد الله بن موسى بن عبد الله بن الحسن بن الحسن بن أمير المؤمنين عليه السلام. له رسالة إلى المأمون وللمأمون جوابها"
+  },
+  {
+   "source_key": "ardabili:4569",
+   "grade": "thiqa",
+   "why": "the word is of his son ʿAbd Allāh b. Sinān, in the chain of al-Kashshī's report, not of Sinān",
+   "quote": "عن عبد الله بن سنان وكان رحمه الله من ثقات رجال أبى عبد الله عليه السلام"
+  },
+  {
+   "source_key": "khoei:26622",
+   "grade": "daif",
+   "why": "al-Khoei quotes Ibn al-Ghaḍāʾirī's weakening and rejects it: the book is not proven his, and al-Kashshī's praise stands",
+   "quote": "لا مانع من الاخذ بما ذكره الكشي، فإن الحجة لا يعارضها ما لم تثبت حجيته"
   }
  ]
 }

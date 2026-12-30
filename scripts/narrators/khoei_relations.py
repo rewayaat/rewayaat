@@ -833,6 +833,38 @@ def others_names_off(documents):
     return off
 
 
+# A remark or a spelling note that was read as a name: «هذا الصحابي النذل السفاك», «الحسن-مكبّرا»,
+# «أحمد بن هلال العبرتائي الضعيف», «سفيان الثوري ليس»; a hyphen stands in no Arabic name of the books.
+_REMARK = re.compile(
+    r"-|(?<!\S)(?:هذا|المذكور|المزبور|المتقدم|متقدم|المترجم|المعدود|مكبرا|مصغرا|استاذنا|واستاذنا|النذل|السفاك|المدلس"
+    r"|المنافق|الملعون|لعنه|رحمهما|يقال|ليس|قال|وقال|فقال|دخل|توفى|توفي|ينسب|كان|او)(?!\S)"
+    r"|(?<!\S)العنوان$|^هو (?!بن)|\S \S+ (?:الثقه|الضعيف)(?!\S)|^(?:المامون علي|رجل من) ")
+
+
+def remarks_off(documents):
+    """«Also named» holds names: not what a book says of the man, nor how his name is spelt.
+
+    The name the page is headed by stays, whatever it holds."""
+    off = 0
+    for doc in documents:
+        if doc.get("moved_to"):
+            continue
+        names = doc.get("names_ar") or []
+        kept = []
+        for name in names:
+            remark = None if name == doc.get("display_ar") else _REMARK.search(_fold(name))
+            if not remark:
+                kept.append(name)
+                continue
+            off += 1                 # a whole lineage before the remark is his, and stays
+            before = " ".join(name.split()[:len(_fold(name)[:remark.start()].split())])
+            if len(before.split()) > 3 and "-" not in before and before not in names and before not in kept:
+                kept.append(before)
+        if names:
+            doc["names_ar"] = kept
+    return off
+
+
 def relatives_once(documents, items):
     """«أبوه» beside his father's own name on one side of the page: one row, under the name.
 
@@ -1638,6 +1670,7 @@ def finish(documents):
     for did, count in last_fixes(documents, _data("older_rows_fixed_2026-12-30.json")).items():
         counts[f"older pages' rows put right one by one: {did}"] = count
     counts["other men's names taken off «also named»"] = others_names_off(documents)
+    counts["remarks and spelling notes taken off «also named»"] = remarks_off(documents)
     counts["a relative listed by kinship and by name, made one row"] = relatives_once(
         documents, _data("older_rows_fixed_2026-12-30.json"))
     counts["a relative's name among his own, taken off"] = relatives_names_off(

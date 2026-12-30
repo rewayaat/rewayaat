@@ -4163,5 +4163,41 @@
   "name": "عبد الأعلى",
   "do": "drop",
   "why": "one of the brothers of Ibn Bukayr, not his teacher"
+ },
+ {
+  "page": "n000062",
+  "side": "from",
+  "name": "Muhammad ibn Mujahid (father)",
+  "do": "drop",
+  "why": "«روى أبوه عن أبي جعفر وروى هو عن أبي عبد الله»: his father narrated from al-Bāqir, he from al-Ṣādiq; the book does not say he narrated from his father"
+ },
+ {
+  "page": "n000062",
+  "side": "from",
+  "name": "أبوه",
+  "do": "drop",
+  "why": "«روى أبوه عن أبي جعفر وروى هو عن أبي عبد الله»: the same sentence, read as if he narrated from his father"
+ },
+ {
+  "page": "n000062",
+  "side": "to",
+  "name": "حسين بن محمد",
+  "do": "drop",
+  "why": "al-Fihrist: «عن الحسين بن محمد بن علي الأزدي، عن أبيه، عن إسماعيل»: his father heard Ismāʿīl, and this is not al-Ḥusayn b. Muḥammad b. ʿImrān al-Ashʿarī"
+ },
+ {
+  "page": "n015559",
+  "side": "to",
+  "name": "ابن خمام",
+  "do": "drop",
+  "why": "«عن ابن خمام، بإسناده عنه»: the far end of a shortened chain"
+ },
+ {
+  "page": "n015559",
+  "side": "to",
+  "name": "أحمد بن رباح",
+  "do": "add",
+  "link": "n000271",
+  "why": "al-Ṭūsī: «عن القاسم بن إسماعيل، عن أحمد بن رباح، عنه»; al-Ardabīlī the same"
  }
 ]

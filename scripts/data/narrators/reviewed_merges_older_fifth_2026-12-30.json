@@ -2381,18 +2381,6 @@
   "reason": "the entry is of the client of Abū Jaʿfar, the page of the client of Abū ʿAbd Allāh"
  },
  {
-  "group": "older5:160",
-  "primary": "n013221",
-  "other": "n028841",
-  "khoei_entry": "tusi:4392",
-  "sources": [
-   "khoei:33551",
-   "tusi:4392"
-  ],
-  "quote": "محمد بن قيس، أبو قدامة الأسدي، كوفي. = محمد بن قيس أبو قدامة: الأسدي: كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (295).",
-  "reason": "the entry is of Abū Qudāma"
- },
- {
   "group": "older5:161",
   "primary": "n013222",
   "other": "n028841",
@@ -2489,5 +2477,22 @@
   ],
   "quote": "عبد الحميد بن أبي العلاء الأزدي الخفاف: الكوفي: من أصحاب الصادق (عليه السلام)، رجال الشيخ (211). وتقدم عن البرقي: عبد الحميد الأزدي، وتقدم عن النجاشي في ترجمة أخيه الحسين بن أبي العلاء الخفا = عبد الحميد بن أبي العلا الأزدي الخفاف الكوفي.",
   "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older5:169",
+  "primary": "n000655",
+  "other": "n033355",
+  "khoei_entry": "khoei:28294",
+  "sources": [
+   "najashi:662",
+   "fihrist:489",
+   "tusi:3337",
+   "tusi:5163",
+   "ardabili:632",
+   "khoei:28294",
+   "ardabili:5035"
+  ],
+  "quote": "عبد الرحمن بن الحجاج فقال إنه لثقيل على الفواد. = عبد الرحمن بن الحجاج البجلي",
+  "reason": "al-Ardabīlī 5035 is the end of a sentence about ʿAbd al-Raḥmān b. al-Ḥajjāj (al-Kashshī: the Imam said of him «إنه لثقيل على الفؤاد»), cut off as if it were another man"
  }
 ]

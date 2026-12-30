@@ -248,5 +248,33 @@ class OthersNames(unittest.TestCase):
         self.assertEqual(["إسحاق بن عبد الله بن الحارث"], harith["names_ar"])
 
 
+class RemarksAreNoNames(unittest.TestCase):
+    def test_a_remark_or_a_spelling_note_goes_and_the_names_stay(self):
+        page = {"person_id": "n1", "display_ar": "سمرة بن جندب", "names_ar": [
+            "سمرة بن جندب", "هذا الصحابي النذل السفاك", "الحسن-مكبّرا", "أحمد بن هلال العبرتائي الضعيف",
+            "سفيان الثوري ليس", "ثقة الإسلام", "عيسى الضعيف", "هود بن قالون", "المتقدمين", "سمرة الفزاري"]}
+        self.assertEqual(4, K.remarks_off([page, {"person_id": "n2", "moved_to": "n1"}]))
+        self.assertEqual(["سمرة بن جندب", "ثقة الإسلام", "عيسى الضعيف", "هود بن قالون", "المتقدمين",
+                          "سمرة الفزاري"], page["names_ar"])
+
+    def test_the_lineage_before_a_remark_stays(self):
+        page = {"person_id": "n1", "display_ar": "سليمان بن هارون",
+                "names_ar": ["سليمان بن هارون", "سليمان بن هارون النخعي أبو داود يقال"]}
+        self.assertEqual(1, K.remarks_off([page]))
+        self.assertEqual(["سليمان بن هارون", "سليمان بن هارون النخعي أبو داود"], page["names_ar"])
+
+    def test_the_heading_of_the_page_is_never_taken_off(self):
+        page = {"person_id": "n1", "display_ar": "بشير النبال كان", "names_ar": ["بشير النبال كان"]}
+        self.assertEqual(0, K.remarks_off([page]))
+
+
+class JoinedEntriesBringTheirNames(unittest.TestCase):
+    def test_every_entry_joined_since_the_release_is_listed(self):
+        """An entry of al-Khoei put on an older book's page and not listed loses its teachers and pupils."""
+        listed = K.joined_entries()
+        for key in ("khoei:25995", "khoei:28268"):      # al-Talʿukbarī's man; Ibn Abī Laylā and his son
+            self.assertIn(key, listed)
+
+
 if __name__ == "__main__":
     unittest.main()
