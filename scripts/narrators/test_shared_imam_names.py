@@ -62,3 +62,40 @@ def test_an_imam_the_entry_also_names_in_full_stays_beside_the_kunya():
     doc["imams_from"][1]["_by_his_words"] = True
     assert run(doc, shared=[7], named_too=[8]) == [(None, "Abū al-Ḥasan"), ("i08", "Imam 8")]
     assert doc["imams_from"][0]["which_unsaid"] and doc["imam_ordinals"] == [6, 8]
+
+
+def bare(*names):
+    return [{"name": n, "name_ar": n, "kind": "imam", "books": ["C"], "books_ar": ["ج"]} for n in names]
+
+
+def run_two(doc, lines, **item):
+    s.apply_two([doc, *ROSTER], NAMES, NAMES, {"n1": {"source_keys": ["khoei:1"], "lines": lines, **item}})
+    return [(r.get("imam_id"), r["name"], r.get("name_shared")) for r in doc["imams_from"]]
+
+
+def test_two_the_named_imam_joins_his_own_row_and_the_others_stay():
+    doc = man(6, 7, 8, extra=bare("أبو الحسن", "أبو جعفر"))
+    assert run_two(doc, {"أبو الحسن": 7, "أبو جعفر": "shared"}, quotes=[{"quote_ar": "ق"}]) == [
+        ("i06", "Imam 6", None), ("i07", "Imam 7", None), ("i08", "Imam 8", None), (None, "أبو جعفر", True)]
+    assert doc["imams_from"][1]["books"] == ["B", "C"] and doc["imam_ordinals"] == [6, 7]
+    assert doc["imam_quotes"] == [{"quote_ar": "ق"}]
+
+
+def test_two_only_the_bare_line_comes_off():
+    doc = man(5, extra=bare("أبو جعفر", "أبو جعفر الثاني"))
+    assert run_two(doc, {"أبو جعفر": "remove"}) == [("i05", "Imam 5", None), (None, "أبو جعفر الثاني", None)]
+    assert doc["imam_ordinals"] == [6]
+
+
+def test_two_an_unchecked_line_is_left_as_it_was():
+    doc = man(6, extra=bare("أبو جعفر"))
+    before = [dict(r) for r in doc["imams_from"]]
+    run_two(doc, {"أبو جعفر": "unchecked"})
+    assert doc["imams_from"] == before
+
+
+def test_two_a_wrong_link_moves_and_the_entry_is_no_longer_placed():
+    doc = man(9, extra=bare("أبو جعفر"))
+    doc["entries"][0].update(under_imams=["al-Jawād"], generation="Companion of al-Jawad")
+    assert run_two(doc, {"أبو جعفر": 5}, relink={"i09": "i05"}, not_placed=["khoei:1"]) == [("i05", "Imam 5", None)]
+    assert doc["entries"][0]["under_imams"] == [] and doc["entries"][0]["generation"] is None
