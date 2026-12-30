@@ -1,0 +1,35 @@
+[
+ {
+  "record": "n005403",
+  "release": [
+   "khoei:2950"
+  ],
+  "attach": {
+   "khoei:2950": "khoei:23712"
+  },
+  "why": "the reading goes with the entry it was read from",
+  "quote": "هو مشترك بين جماعة، والتمييز إنما هو بالراوي والمروي عنه"
+ },
+ {
+  "record": "n066950",
+  "release": [
+   "khoei:10161"
+  ],
+  "attach": {
+   "khoei:10161": "khoei:29155"
+  },
+  "why": "the reading goes with the entry it was read from",
+  "quote": "عبد الله بن يحيى هذا مشترك بين جماعة، ويميز بينهما بالراوي والمروي عنه"
+ },
+ {
+  "record": "n000518",
+  "release": [
+   "khoei:8026"
+  ],
+  "attach": {
+   "khoei:8026": "najashi:522"
+  },
+  "why": "a reading of the entry on Sahl b. Aḥmad al-Dībājī, not of the shared heading «سهل»",
+  "quote": "سهل بن أحمد بن عبد الله بن أحمد بن سهل الديباجي"
+ }
+]

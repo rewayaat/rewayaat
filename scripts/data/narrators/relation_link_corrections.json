@@ -1,0 +1,357 @@
+[
+ {
+  "name": "السيد المرتضى",
+  "from": "n003313",
+  "to": "n000735",
+  "why": "al-Murtaḍā without more is ʿAlam al-Hudā, not al-Muntahā al-Marʿashī"
+ },
+ {
+  "name": "الشيخ بهاء الدين",
+  "from": "n002979",
+  "to": "n012474",
+  "why": "al-Bahāʾī, whom Amal al-Āmil calls so, not al-Wazīrī"
+ },
+ {
+  "name": "ابن إدريس الحلي",
+  "from": "n030079",
+  "to": "n034439",
+  "why": "the author of al-Sarāʾir, not al-Ḥanẓalī"
+ },
+ {
+  "name": "أبن إدريس الحلي",
+  "from": "n030079",
+  "to": "n034439",
+  "why": "the author of al-Sarāʾir, not al-Ḥanẓalī"
+ },
+ {
+  "name": "الشيخ الصدوق",
+  "from": "n000339",
+  "to": "n001075",
+  "why": "al-Ṣadūq is Ibn Bābawayh, not Ibn Qūlawayh"
+ },
+ {
+  "name": "ابن قدامة",
+  "from": "n000112",
+  "to": "n004272",
+  "why": "the judge Aḥmad b. ʿAlī b. Qudāma, who heard al-Murtaḍā and al-Raḍī"
+ },
+ {
+  "name": "أبو عبيدة",
+  "from": "n036344",
+  "to": null,
+  "why": "a kunya several men share"
+ },
+ {
+  "name": "أبو عبد الله",
+  "from": "n000924",
+  "to": null,
+  "why": "the kunya alone"
+ },
+ {
+  "name": "أبو عبد الله",
+  "from": "n000129",
+  "to": null,
+  "why": "the kunya alone"
+ },
+ {
+  "name": "أبو الحسن موسى",
+  "from": "n001116",
+  "to": null,
+  "why": "the Imam, not Mūsā b. Ismāʿīl"
+ },
+ {
+  "name": "أبو جعفر محمد بن الحسن بن علي الطوسي",
+  "from": "n000911",
+  "to": "n001093",
+  "why": "al-Ṭūsī, not Muʾmin al-Ṭāq"
+ },
+ {
+  "name": "محمد بن علي أبو جعفر",
+  "from": "n000911",
+  "to": null,
+  "why": "too late to be Muʾmin al-Ṭāq"
+ },
+ {
+  "name": "أبو زكريا",
+  "from": "n000203",
+  "to": null,
+  "why": "a kunya several men share"
+ },
+ {
+  "name": "أبو إسماعيل",
+  "from": "n000297",
+  "to": null,
+  "why": "a kunya several men share"
+ },
+ {
+  "name": "أبو الفضل",
+  "from": "n000771",
+  "to": null,
+  "why": "a kunya several men share"
+ },
+ {
+  "name": "عمار",
+  "from": "n039475",
+  "to": null,
+  "why": "ʿĀmir b. ʿUmayr is not ʿAmmār"
+ },
+ {
+  "name": "يعقوب القمي",
+  "from": "n001239",
+  "to": null,
+  "why": "not Yaʿqūb b. Yazīd al-Anbārī"
+ },
+ {
+  "name": "إسماعيل بن أبي عبد الله",
+  "from": "n031804",
+  "to": null,
+  "why": "not said to be the Imam’s son"
+ },
+ {
+  "name": "عبد الله بن أسد",
+  "from": "n002635",
+  "to": null,
+  "why": "another name"
+ },
+ {
+  "name": "أحمد بن أبي عبد الله",
+  "from": "n000220",
+  "to": "n000205",
+  "why": "al-Barqī, not al-Ashʿarī"
+ },
+ {
+  "name": "المعلى أبو عثمان",
+  "from": "n001139",
+  "to": "n001140",
+  "why": "Muʿallā b. ʿUthmān"
+ },
+ {
+  "name": "أبو بكر بن أبي سماك",
+  "from": "n003074",
+  "to": null,
+  "why": "not al-Sāʾī"
+ },
+ {
+  "name": "جعفر بن عثمان",
+  "from": "n000342",
+  "to": null,
+  "why": "not Jaʿfar al-Awdī"
+ },
+ {
+  "name": "العباس بن محمد",
+  "from": "n000769",
+  "to": null,
+  "why": "another father"
+ },
+ {
+  "name": "الحسين بن حماد",
+  "from": "n026639",
+  "to": null,
+  "why": "another father"
+ },
+ {
+  "name": "أحمد بن حماد بن زهير القرشي",
+  "from": "n004141",
+  "to": null,
+  "why": "not al-Marwazī"
+ },
+ {
+  "name": "الشيخ أبو عبد الله",
+  "from": "n039292",
+  "to": null,
+  "why": "not the heading «الشيخ»"
+ },
+ {
+  "name": "عاصم",
+  "from": "n000848",
+  "to": null,
+  "why": "too early for ʿĀṣim b. Ḥumayd",
+  "pages": [
+   "n016211"
+  ]
+ },
+ {
+  "name": "الحارث",
+  "from": "n005885",
+  "to": null,
+  "why": "too late for al-Ḥārith al-Aʿwar",
+  "pages": [
+   "n060309"
+  ]
+ },
+ {
+  "name": "محمد بن يحيى",
+  "from": "n000966",
+  "to": null,
+  "why": "another father",
+  "pages": [
+   "n012007"
+  ]
+ },
+ {
+  "name": "Al-Shaykh al-Saduq",
+  "from": "n000339",
+  "to": "n001075",
+  "why": "al-Ṣadūq is Ibn Bābawayh, not Ibn Qūlawayh"
+ },
+ {
+  "name": "al-Shaykh al-Saduq",
+  "from": "n000339",
+  "to": "n001075",
+  "why": "al-Ṣadūq is Ibn Bābawayh, not Ibn Qūlawayh"
+ },
+ {
+  "name": "Muhammad",
+  "from": "n013766",
+  "to": null,
+  "why": "a son named only Muḥammad"
+ },
+ {
+  "name": "محمد",
+  "from": "n013766",
+  "to": null,
+  "why": "a son named only Muḥammad"
+ },
+ {
+  "name": "محمّد (ابنه)",
+  "from": "n013766",
+  "to": null,
+  "why": "a son named only Muḥammad"
+ },
+ {
+  "name": "'Ali",
+  "from": "n000973",
+  "to": null,
+  "why": "a son named only ʿAlī"
+ },
+ {
+  "name": "Ali",
+  "from": "n000973",
+  "to": null,
+  "why": "a son named only ʿAlī"
+ },
+ {
+  "name": "علي",
+  "from": "n000973",
+  "to": null,
+  "why": "a son named only ʿAlī"
+ },
+ {
+  "name": "His son",
+  "from": "n000085",
+  "to": null,
+  "why": "whose son is not said"
+ },
+ {
+  "name": "الحسن بن علي",
+  "from": "n000097",
+  "to": null,
+  "why": "another father",
+  "pages": [
+   "n000875",
+   "n000326"
+  ]
+ },
+ {
+  "name": "مسمع",
+  "from": "n009208",
+  "to": null,
+  "why": "another name"
+ },
+ {
+  "name": "محمد بن علي",
+  "from": "n000990",
+  "to": null,
+  "why": "another father",
+  "pages": [
+   "n038678"
+  ]
+ },
+ {
+  "name": "Ibn Jibla",
+  "from": "n015164",
+  "to": null,
+  "why": "another name"
+ },
+ {
+  "name": "الجهم",
+  "from": "n000123",
+  "to": null,
+  "why": "the father of al-Ḥasan b. al-Jahm, not he"
+ },
+ {
+  "name": "أبو سعيد",
+  "from": "n000820",
+  "to": null,
+  "why": "al-Khoei lists him apart from al-ʿUṣfurī here",
+  "pages": [
+   "n038678"
+  ]
+ },
+ {
+  "name": "محمد",
+  "from": "n000967",
+  "to": null,
+  "why": "the first name alone",
+  "pages": [
+   "n013155"
+  ]
+ },
+ {
+  "name": "أبو بكر عبد الله بن",
+  "from": "n025392",
+  "to": null,
+  "why": "the name is cut off"
+ },
+ {
+  "name": "علي بن ...",
+  "from": "n000702",
+  "to": null,
+  "why": "the name is cut off"
+ },
+ {
+  "name": "إسماعيل بن عبد الرحمان الجعفي",
+  "from": "n000084",
+  "to": "n012972",
+  "why": "he has his own entry"
+ },
+ {
+  "name": "أحمد بن محمد",
+  "from": "n000250",
+  "to": null,
+  "why": "another father",
+  "pages": [
+   "n000811",
+   "n000929",
+   "n000967"
+  ]
+ },
+ {
+  "name": "يونس",
+  "from": "n067451",
+  "to": null,
+  "why": "the first name alone; al-Khoei names two",
+  "pages": [
+   "n009208"
+  ]
+ },
+ {
+  "name": "ابن أبي عمير",
+  "from": "n015877",
+  "to": "n000912",
+  "pages": [
+   "n000203",
+   "n014608"
+  ],
+  "why": "the companion of the Imams al-Kāẓim and al-Riḍā, Muḥammad b. Abī ʿUmayr"
+ },
+ {
+  "name": "ابن فضال",
+  "from": "n001122",
+  "to": null,
+  "pages": [
+   "n000097"
+  ],
+  "why": "that page is Muʿāwiya b. Wahb's, no Ibn Faḍḍāl"
+ }
+]

@@ -1,0 +1,132 @@
+[
+ {
+  "record": "n039475",
+  "release": [
+   "khoei:12068",
+   "khoei:12092"
+  ],
+  "attach": {
+   "khoei:12068": "khoei:30546",
+   "khoei:12092": "khoei:28031"
+  },
+  "why": "each reading goes with the entry it was read from: ʿAmmār, whom al-Khoei finds to be al-Sābāṭī in all but a few places, is not ʿĀmir b. ʿUmayr.",
+  "quote": "عمار هذا هو عمار بن موسى الساباطي إلا في موارد قليلة"
+ },
+ {
+  "record": "n006325",
+  "release": [
+   "khoei:5277"
+  ],
+  "attach": {
+   "khoei:5277": "khoei:25392"
+  },
+  "why": "each reading goes with the entry it was read from: al-Ḥusayn b. ʿAbd al-Karīm al-Zaʿfarānī, who relates Bakkār b. Aḥmad’s books, is another man.",
+  "quote": "الحسين بن عبد الكريم: الزعفراني: تقدم في بكار بن أحمد"
+ },
+ {
+  "record": "n066577",
+  "release": [
+   "khoei:17037"
+  ],
+  "attach": {
+   "khoei:17037": "khoei:34073"
+  },
+  "why": "each reading goes with the entry it was read from: al-Khoei reads «al-Mukhtār» here as al-Ḥusayn b. al-Mukhtār, not al-Ḥusayn Ṣāḥib al-Qalānis.",
+  "quote": "عن الحسين بن المختار، عن أبي عبد الله عليه السلام، وهو الصحيح"
+ },
+ {
+  "record": "n003357",
+  "release": [
+   "khoei:5501"
+  ],
+  "attach": {
+   "khoei:5501": "khoei:25597"
+  },
+  "why": "each reading goes with the entry it was read from: al-Ḥusayn b. Mufliḥ al-Ṣaymarī (d. 933) is not the judge Nāṣir b. Abī Jaʿfar.",
+  "quote": "الشيخ حسين بن مفلح الصيمري: فاضل، عالم، محدث"
+ },
+ {
+  "record": "n007436",
+  "release": [
+   "khoei:6309",
+   "mamaqani:11345",
+   "khoei:6310",
+   "mamaqani:11346"
+  ],
+  "attach": {
+   "khoei:6309": "khoei:26217",
+   "mamaqani:11345": "khoei:26217",
+   "khoei:6310": "khoei:26218",
+   "mamaqani:11346": "khoei:26218"
+  },
+  "why": "each reading goes with the entry it was read from: Khaṭṭāb b. Muḥammad is headed apart from Khaṭṭāb b. Masrūq.",
+  "quote": "خطاب بن محمد: روى عن الحارث بن المغيرة"
+ },
+ {
+  "record": "n005224",
+  "release": [
+   "khoei:2735"
+  ],
+  "attach": {
+   "khoei:2735": "khoei:23497"
+  },
+  "why": "each reading goes with the entry it was read from: Anas b. Kāhil is headed apart from Anas b. al-Ḥārith, and no book here joins them.",
+  "quote": "أنس بن كاهل: الأسدي"
+ },
+ {
+  "record": "n005656",
+  "release": [
+   "khoei:3294",
+   "khoei:3851",
+   "mamaqani:8083",
+   "mamaqani:8084"
+  ],
+  "attach": {
+   "khoei:3294": "khoei:24033",
+   "khoei:3851": "khoei:24566",
+   "mamaqani:8083": "khoei:24566",
+   "mamaqani:8084": "khoei:24566"
+  },
+  "why": "each reading goes with the entry it was read from: Jarīr b. Yazīd al-Riyāḥī is headed apart from al-Ḥurr b. Yazīd, and no book here joins them.",
+  "quote": "جرير بن يزيد: الرياحي"
+ },
+ {
+  "record": "n007357",
+  "release": [
+   "khoei:6189",
+   "mamaqani:11010"
+  ],
+  "attach": {
+   "khoei:6189": "khoei:26096",
+   "mamaqani:11010": "khoei:26096"
+  },
+  "why": "each reading goes with the entry it was read from: Khālid b. Abī ʿAmr, client of Banū Asad, is not the Wāsiṭī known as Abū Khālid.",
+  "quote": "خالد بن أبي عمرو: مولى بني أسد"
+ },
+ {
+  "record": "n006109",
+  "release": [
+   "khoei:4328",
+   "khoei:3986",
+   "mamaqani:8590"
+  ],
+  "attach": {
+   "khoei:4328": "khoei:24878",
+   "khoei:3986": "khoei:24669",
+   "mamaqani:8590": "khoei:24878"
+  },
+  "why": "each reading goes with the entry it was read from: al-Ḥasan b. ʿAlī b. Ashnās is headed apart from al-Ḥasan b. Ismāʿīl, known as Ibn al-Ḥammāmī.",
+  "quote": "الحسن بن علي بن أشناس، كان عالما"
+ },
+ {
+  "record": "n033298",
+  "release": [
+   "khoei:8927"
+  ],
+  "attach": {
+   "khoei:8927": "khoei:28126"
+  },
+  "why": "the record is a first reading of al-ʿAbbās b. ʿUmayr's entry",
+  "quote": "العباس بن عمير: من أصحاب الصادق (عليه السلام)، رجال الشيخ (368)"
+ }
+]

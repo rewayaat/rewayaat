@@ -32,7 +32,7 @@ _IMAM = {
     3: r"(?:الحسين بن علي(?! بن)|أبي عبد الله الحسين|الحسين(?= ?\(?(?:عليه|ع\))))",
     4: r"(?:علي بن الحسين|السجاد|زين العابدين)" + _BLESSED,
     5: r"(?:أبي جعفر(?! الثاني)|الباقر|محمد بن علي)" + _BLESSED,
-    6: r"(?:أبي عبد الله(?! الحسين)|الصادق|جعفر بن محمد)" + _BLESSED,
+    6: r"(?:أبي عبد الله(?! الحسين)|الصادق|جعفر بن محمد|جعفر(?=،? عن (?:أبيه|آبائه)))" + _BLESSED,
     7: r"(?:أبي الحسن(?! (?:الرضا|الثالث|الثاني|الأخير|علي\b|العسكري))|الكاظم|موسى|أبي إبراهيم|العبد الصالح)" + _BLESSED,
     8: r"(?:أبي الحسن(?! (?:موسى|الأول|الثالث|العسكري|الأخير|علي بن محمد))|الرضا|علي بن موسى)" + _BLESSED,
     9: r"(?:أبي جعفر(?! (?:الأول|الباقر))|الجواد|محمد بن علي)" + _BLESSED,
@@ -44,7 +44,7 @@ _TITLE = r"(?:(?:الإمام|الامام|سيدنا|مولانا|سيدي|مو
 # What follows «روى عن», as far as it is a list of the people he narrated from himself: «عن أبي
 # عبد الله، وأبي الحسن» is one, and a second «عن» without a waw begins the chain behind the first.
 _NARRATED = re.compile(r"(?<!\w)و?(?:(?:فقد )?(?:روى|روت|يروي|روي|رواية|روايته|الرواية|رواياته|يرويها|يرويه"
-                       r"|أسند) (?:أيضا |في جميع ذلك )?عن|له (?:نسخة|كتاب|مسائل|رواية) عن|عنه عن|عنها عن|سمع|سأل) (?=(.{3,260}))")
+                       r"|أسند) (?:أيضا |في جميع ذلك |معجزة |دعاء |مكاتبة |توقيعا )?عن|له (?:نسخة|كتاب|مسائل|رواية) عن|عنه،? عن|عنها،? عن|سمع|سأل) (?=(.{3,260}))")
 _ENDS = re.compile(r"(?<!و)(?<!\w)عن |وروى|وروي|وعنه |[.؛:]|\bفي \(|\bفي \[")
 # What he was to the Imam, said of him where the entry opens; further in, the words are as often a
 # story's or another man's.
@@ -53,7 +53,7 @@ _WITH = (r"(?:خادم|مولى|مواليا|وكيل|وكلاء|صاحب|بوا
          r"|أخو|أم|بنت|زوج|زوجة)")
 OPENING = 130
 # He tells it himself: «عن يحيى بن بشار، قال: دخلت على الرضا».
-_TOLD = r"قال:? (?:دخلت على|أتيت|كتبت إلى|سألت|سمعت|رأيت|قلت ل)"
+_TOLD = r"قال:? (?:دخلت على|كنت مع|كنت عند|أتيت|كتبت إلى|سألت|سمعت|رأيت|قلت ل)"
 
 
 def _patterns(k):
@@ -97,6 +97,7 @@ def said(entries, proposed):
                         keep(SIGLA[w], "listed", m.group(0))
         words = re.split(r"[:،.]", text)[0].split()
         name = " ".join(words[:3] if len(words) > 2 and words[1] == "بن" else words[:2]).strip(" :،.")
+        name = re.sub("^أبو ", "أبي ", name)     # after «عن» his kunya is written so
         # his name in a chain, with the Imam next after it: «عن عبيد بن عبد الرحمان، عن أبي إبراهيم»
         his = re.compile(r"(?<!\w)عن " + re.escape(name) + r"(?:(?!(?<!\w)عن )[^.؛]){0,45}? عن (?=(.{3,260}))")
         for m in [*_NARRATED.finditer(text), *(his.finditer(text) if name else ())]:
@@ -120,3 +121,47 @@ def said(entries, proposed):
     return {k: v for k, v in out.items()
             if v["how"] == "listed" or k not in _WHICH or not _SHARED.search(v["words"])
             or re.search(_WHICH[k], whole)}
+
+
+# al-Khoei files a man under an Imam in one of three plain forms, and no reading proposed it for
+# 199 of the men known from him alone: his entry opens with it («زيد مولى هبيرة: الفزاري: من
+# أصحاب الصادق عليه السلام»), he cites the list and number («… رجال الشيخ (17)»), or he says who
+# counted him («عده البرقي من أصحاب الكاظم»). Elsewhere in an entry «من أصحاب» is as often said of
+# somebody he compares him with, and is not read.
+_HEADS = r"^[^:]{2,90}:"
+_ANOTHER = re.compile(r'رو[ىي]|قال|(?<!\w)عن |ترجمة|"|والد|أخو|أخي|ابنه|أبوه|غير |أن |إن ')
+_OPENS = re.compile(_HEADS + r'(?P<mid>[^".]{0,110}?)(?<!\w)(?P<say>من أصحاب [^،.؛:]{3,60})')
+_CITED = re.compile(_HEADS + r'(?P<mid>[^".]{0,130}?)(?<!\w)(?P<say>من أصحاب [^،.؛:]{3,60})،? '
+                    r"(?:رجال الشيخ \(|ذكره البرقي)")
+_COUNTED = re.compile(r"(?<!\w)و?(?:عده|ذكره) (?:البرقي|الشيخ|الشيخ والبرقي|البرقي والشيخ)(?: \(\d+\))?"
+                      r"(?: أيضا)?(?: في رجاله)?(?: \(\d+\))?(?: أيضا| تارة)? ?"
+                      r"(?P<say>من أصحاب [^،.؛:]{3,60})")
+
+
+_AGAIN = re.compile(r"^[^.]{0,25}?(?<!\w)و ?\(?(?:أخرى|ثانيا|ثالثة|من|في)\)?[^.\"]{0,40}?"
+                    r"(?P<say>(?<!\w)أصحاب [^،.؛:]{3,60})")
+
+
+def filed_by_khoei(text):
+    """{ordinal: his words} for the Imams al-Khoei's own statement puts this man with."""
+    text = re.sub(r"\s+", " ", re.sub(r"[ً-ْـ]", "", text or "")).strip()
+    out = {}
+
+    def take(words, after=""):
+        # «(تارة) من أصحاب علي … و (أخرى) … في أصحاب الحسين»: his second listing of the same man
+        more = _AGAIN.search(re.split(r'["؛]|\. ', after)[0])
+        if more:
+            take(more.group("say"), after[more.end():])
+        for k in imam_generations(re.sub(r"(?<!\w)ابن(?= الحسين| علي| محمد| جعفر| موسى)", "بن", words)):
+            out.setdefault(k, words)
+
+    m = _OPENS.search(text)
+    if m and not _ANOTHER.search(m.group("mid")):
+        take(m.group("say"), text[m.end():m.end() + 160])
+    m = _CITED.search(text)
+    if m and "أقول" not in m.group("mid") and not re.search(r"ترجمة|عمن", m.group("mid")):
+        take(m.group("say"), text[m.end():m.end() + 160])
+    for m in _COUNTED.finditer(text[:400]):
+        if "ترجمة" not in text[max(0, m.start() - 60):m.start()]:
+            take(m.group("say"), text[m.end():m.end() + 160])
+    return out

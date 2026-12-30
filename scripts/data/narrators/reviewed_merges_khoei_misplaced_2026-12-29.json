@@ -1,0 +1,24 @@
+[
+ {
+  "group": "misplaced2026-12-29:000",
+  "sources": [
+   "khoei:34073",
+   "khoei:25670"
+  ],
+  "quote": "عن الحسين بن المختار، عن أبي عبد الله عليه السلام، وهو الصحيح",
+  "reason": "al-Khoei says in this entry who the man is",
+  "primary": "n006990",
+  "other": "n066577"
+ },
+ {
+  "group": "misplaced2026-12-29:001",
+  "sources": [
+   "khoei:36813",
+   "khoei:26622"
+  ],
+  "quote": "أبو يحيى زكريا الموصلي: تقدم في (زكريا أبو يحيى الموصلي)",
+  "reason": "al-Khoei sends the reader to that entry",
+  "primary": "n036001",
+  "other": "n001260"
+ }
+]

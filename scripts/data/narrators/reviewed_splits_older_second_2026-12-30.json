@@ -1,0 +1,33 @@
+[
+ {
+  "record": "n005403",
+  "keep": [
+   "khoei:23713",
+   "tusi:1409"
+  ],
+  "apart": [
+   "khoei:23712"
+  ],
+  "why": "al-Khoei says the name in this index is shared by several men; it is no one man's list",
+  "quote": "هو مشترك بين جماعة، والتمييز إنما هو بالراوي والمروي عنه"
+ },
+ {
+  "record": "n000328",
+  "keep": [
+   "najashi:332",
+   "fihrist:194",
+   "fihrist:879",
+   "tusi:5655",
+   "tusi:5784",
+   "ardabili:222",
+   "khoei:24234"
+  ],
+  "apart": [
+   "fihrist:197",
+   "tusi:6187",
+   "khoei:37645"
+  ],
+  "why": "al-Ṭūsī lists «جعفر بن محمد، يكنى أبا محمد» by himself in both his books, as one who narrated from no Imam, and al-Khoei gives him his own entry; Ibn Yūnus is a companion of al-Jawād",
+  "quote": "جعفر بن محمد، يكنى أبا محمد، روى عنه محمد بن علي بن محبوب"
+ }
+]

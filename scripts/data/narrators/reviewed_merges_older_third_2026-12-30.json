@@ -1,0 +1,2436 @@
+[
+ {
+  "group": "older3:000",
+  "primary": "n001100",
+  "other": "n029598",
+  "khoei_entry": "khoei:34723",
+  "sources": [
+   "khoei:34723",
+   "tusi:5890",
+   "ardabili:8137"
+  ],
+  "quote": "موسى بن عمر: الحضيني، من أصحاب الهادي عليه السلام، رجال الشيخ (20). = موسى بن عمر الحصيني.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:001",
+  "primary": "n002911",
+  "other": "n028576",
+  "khoei_entry": "khoei:31265",
+  "sources": [
+   "khoei:31265",
+   "ardabili:1002",
+   "tusi:3984"
+  ],
+  "quote": "الفضل أبو الربيع: النمري، الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (9). = الفضل، أبو الربيع النميري. 1",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:002",
+  "primary": "n003092",
+  "other": "n028756",
+  "khoei_entry": "khoei:32837",
+  "sources": [
+   "khoei:32837",
+   "tusi:4266"
+  ],
+  "quote": "محمد بن سمعان بن هبيرة: النجاشي الأسدي، من أصحاب الصادق عليه السلام، رجال الشيخ (169). = محمد بن أبي السمان النجاشي، واسم أبي السمان سمعان بن هبيرة النجاشي الأسدي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:003",
+  "primary": "n004088",
+  "other": "n026618",
+  "khoei_entry": "khoei:22389",
+  "sources": [
+   "khoei:22389",
+   "tusi:6096",
+   "ardabili:1983",
+   "khoei:22384",
+   "khoei:22385",
+   "khoei:22387"
+  ],
+  "quote": "أحمد بن بشير البرقي (الرقي): = أحمد بن بشير. روى عنه أحمد بن محمد بن يحيى، ضعيف، ذكره الشيخ منضما إلى أحمد بن الحسين بن سعيد، عن ابن بابويه، في رجاله في من لم يرو عنهم عليهم السلام (55). أقو = أحمد بن بشير البرقي، روى عنهما محمد بن أحمد بن يحيى، وهما ضعيفان، ذكر ذلك ابن بابويه. 2",
+  "reason": "the same man in both books"
+ },
+ {
+  "group": "older3:004",
+  "primary": "n007213",
+  "other": "n021684",
+  "khoei_entry": "khoei:25989",
+  "sources": [
+   "khoei:25989",
+   "tusi:2479",
+   "ardabili:3669"
+  ],
+  "quote": "حمزة بن عمارة: الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (217). = حمزة بن عمارة العامري الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:005",
+  "primary": "n007539",
+  "other": "n027827",
+  "khoei_entry": "khoei:26400",
+  "sources": [
+   "khoei:26400",
+   "ardabili:3911",
+   "tusi:2711"
+  ],
+  "quote": "دينار أبو عمرو: الأسدي الكوفي: روى عنه (الباقر) وعن أبي عبد الله عليه السلام، من أصحاب الباقر عليه السلام، رجال الشيخ (4). وعده في أصحاب الصادق عليه السلام، رجال الشيخ (4). وعده في أصحاب الص = دينار، أبو عمر الأسدي، مولاهم الكوفي 2.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:006",
+  "primary": "n008287",
+  "other": "n023602",
+  "khoei_entry": "khoei:27236",
+  "sources": [
+   "khoei:27236",
+   "khoei:27317",
+   "tusi:3020",
+   "ardabili:4439"
+  ],
+  "quote": "سلم (سلمة) الجواز: الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (136). = سلم الجواز الكوفي. 4",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:007",
+  "primary": "n010915",
+  "other": "n010996",
+  "khoei_entry": "khoei:30726",
+  "sources": [
+   "khoei:30726",
+   "tusi:3705",
+   "ardabili:6220"
+  ],
+  "quote": "عمر (عمرو) بن مدرك: الطائي، الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (493). وذكره البرقي أيضا في أصحاب الصادق عليه السلام، قائلا: \" عمر بن مدرك أبو علي الطائي \". = عمر بن مدرك الطائي الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:008",
+  "primary": "n011617",
+  "other": "n011618",
+  "khoei_entry": "khoei:31551",
+  "sources": [
+   "khoei:31551",
+   "tusi:4053",
+   "ardabili:6579"
+  ],
+  "quote": "قدامة بن سعيد (سعد) الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (34). = قدامة بن سعد الكوفي. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:009",
+  "primary": "n011809",
+  "other": "n028964",
+  "khoei_entry": "khoei:31770",
+  "sources": [
+   "khoei:31770",
+   "tusi:4590"
+  ],
+  "quote": "مبارك أبو عبد الله: الدباغ الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (492). = مبارك، أبو عبد الله الدباغ الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:010",
+  "primary": "n028964",
+  "other": "n011809",
+  "khoei_entry": "ardabili:6704",
+  "sources": [
+   "ardabili:6704",
+   "tusi:4591",
+   "khoei:31773"
+  ],
+  "quote": "مبارك (بن خ) أبو عبد الله مولى بنى أسد كوفي (ق) = مبارك بن عبد الله، مولى بني أسد، كوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:011",
+  "primary": "n012610",
+  "other": "n028729",
+  "khoei_entry": "khoei:32738",
+  "sources": [
+   "khoei:32738",
+   "tusi:4231",
+   "ardabili:7165"
+  ],
+  "quote": "محمد بن سالم الطائي: الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (133). = محمد بن سال الطائي الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:012",
+  "primary": "n012878",
+  "other": "n028805",
+  "khoei_entry": "khoei:33136",
+  "sources": [
+   "khoei:33136",
+   "tusi:4333",
+   "ardabili:7385",
+   "khoei:33102"
+  ],
+  "quote": "محمد بن عبيدة السابري: من أصحاب الصادق عليه السلام، رجال الشيخ (235). كذا في النسخة المطبوعة، وبقية النسخ خالية من ذكره. = محمد بن عبدة السابري.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:013",
+  "primary": "n032826",
+  "other": "n040615",
+  "khoei_entry": "khoei:26621",
+  "sources": [
+   "khoei:26621",
+   "ardabili:475",
+   "tusi:2850",
+   "duafa:52"
+  ],
+  "quote": "زكريا أبو يحيى الدعاء: الحناط (الخياط) الكوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (74). وعده في الكنى من أصحاب الكاظم عليه السلام (11) قائلا: \" أبو يحيى الطحان ويقال: حناط \". وعده البرق = زكريا، أبو يحيى الدعاء الخياط الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:014",
+  "primary": "n032826",
+  "other": "n036001",
+  "khoei_entry": "khoei:36816",
+  "sources": [
+   "khoei:36816",
+   "ardabili:9266",
+   "tusi:2851",
+   "tusi:5628",
+   "kashshi:612",
+   "ardabili:4067",
+   "ardabili:9268",
+   "khoei:26622",
+   "khoei:36813",
+   "khoei:36818"
+  ],
+  "quote": "أبو يحيى كوكب الدم: روى عن أبي عبد الله عليه السلام، وروى عنه ابن محبوب. الروضة: الحديث 396. وتقدمت ترجمته بعنوان (زكريا أبو يحيى كوكب الدم). = زكريا، أبو يحيى كوكب الدم.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:015",
+  "primary": "n009706",
+  "other": "n029514",
+  "khoei_entry": "khoei:29046",
+  "sources": [
+   "khoei:29046",
+   "tusi:5695",
+   "ardabili:5423"
+  ],
+  "quote": "عبد الله بن محمد بن سهل: ابن داود: من أصحاب الجواد (عليه السلام)، رجال الشيخ (1). = عبد الله بن محمد بن سهل بن داود بن داود",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:016",
+  "primary": "n067273",
+  "other": "n040277",
+  "khoei_entry": "khoei:23602",
+  "sources": [
+   "khoei:23602",
+   "ardabili:2502",
+   "tusi:1421",
+   "tusi:2166"
+  ],
+  "quote": "برد الخياط (الحناط): كوفي، ذكره الشيخ في أصحاب الباقر عليه السلام (23)، وفي أصحاب الصادق عليه السلام (94). وذكره البرقي، مع توصيفه بالحناط، في أصحاب الصادق عليه السلام. = برد الخياط، كوفي.",
+  "reason": "the same man in both books"
+ },
+ {
+  "group": "older3:017",
+  "primary": "n033316",
+  "other": "n028232",
+  "khoei_entry": "khoei:28536",
+  "sources": [
+   "khoei:28536",
+   "khoei:28168",
+   "ardabili:4963",
+   "tusi:3462",
+   "ardabili:5156"
+  ],
+  "quote": "عبد القاهر (الباهر) بن محمد: ابن قيس الأسدي الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (251). = عبد القاهر بن محمد بن قيس الأسدي الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:018",
+  "primary": "n009958",
+  "other": "n028252",
+  "khoei_entry": "khoei:29341",
+  "sources": [
+   "khoei:29341",
+   "tusi:3487",
+   "ardabili:5544"
+  ],
+  "quote": "عبيد بن عبد الله بن بشير: الخثعمي الكوفي، وقال بعضهم: عبيدة بن مهاجر البجلي الكوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (276). أقول: الظاهر أن الشيخ أراد أن بعضهم ذكر في أصحاب الصادق علي = عبيد بن عبد الله بن بشر الخثعمي الكوفي، وقال بعضهم: عبيدة.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:019",
+  "primary": "n013220",
+  "other": "n028842",
+  "khoei_entry": "khoei:33549",
+  "sources": [
+   "khoei:33549",
+   "tusi:4394"
+  ],
+  "quote": "محمد بن قيس أبو عبد الله: الأسدي، من أصحاب الصادق عليه السلام، رجال الشيخ (296). ويأتي عن النجاشي في ترجمة محمد بن قيس أبو نصر الأسدي، أنه كان خصيصا ممدوحا. = محمد بن قيس الأسدي، أبو عبد الله.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:021",
+  "primary": "n032147",
+  "other": "n027642",
+  "khoei_entry": "khoei:24107",
+  "sources": [
+   "khoei:24107",
+   "tusi:2200",
+   "ardabili:2833",
+   "khoei:24106"
+  ],
+  "quote": "جعفر بن سويد الجعفري: القيسي، الكوفي: من أصحاب الصادق (عليه السلام)، رجال الشيخ (16). = جعفر بن سويد الجعفري القيسي الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:022",
+  "primary": "n032153",
+  "other": "n005729",
+  "khoei_entry": "tusi:2185",
+  "sources": [
+   "tusi:2185",
+   "ardabili:2839",
+   "khoei:24121"
+  ],
+  "quote": "جعفر بن عبد الله بن جعفر بن محمد بن علي بن أبي طالب عليه السلام، أسند عنه. = جعفر بن عبد الله بن جعفر: ابن محمد بن علي بن أبي طالب (عليهم السلام)، أسند عنه، من أصحاب الصادق (عليه السلام)، رجال الشيخ (1). أقول: هذا هو جعفر الثاني المذكور.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:023",
+  "primary": "n000135",
+  "other": "n006588",
+  "khoei_entry": "tusi:2586",
+  "sources": [
+   "tusi:2586",
+   "ardabili:3336",
+   "khoei:25312"
+  ],
+  "quote": "الحسين بن حمزة. = الحسين بن حمدة (حمزة): من أصحاب الصادق عليه السلام، رجال الشيخ (323).",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:024",
+  "primary": "n067956",
+  "other": "n005446",
+  "khoei_entry": "tusi:2102",
+  "sources": [
+   "tusi:2102",
+   "ardabili:2609",
+   "khoei:23770"
+  ],
+  "quote": "بكر بن حبيب، كوفي. 2 = بكر بن أبي حبيب: كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (31).",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:025",
+  "primary": "n067302",
+  "other": "n013823",
+  "khoei_entry": "tusi:4577",
+  "sources": [
+   "tusi:4577",
+   "ardabili:7880",
+   "khoei:34243"
+  ],
+  "quote": "مسلمة بن سعيد البجلي البصري. = مسلم بن سعيد: البجلي البصري، من أصحاب الصادق عليه السلام، رجال الشيخ (479)",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:026",
+  "primary": "n008204",
+  "other": "n037500",
+  "khoei_entry": "tusi:2933",
+  "sources": [
+   "tusi:2933",
+   "khoei:27131"
+  ],
+  "quote": "سعيد بن هلال الثقفي، كوفي. = سعيد بن هلال: الدمشقي (الثقفي) الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (49).",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:028",
+  "primary": "n002591",
+  "other": "n027075",
+  "khoei_entry": "khoei:27869",
+  "sources": [
+   "ardabili:586",
+   "khoei:27869",
+   "tusi:749"
+  ],
+  "quote": "صلد بن زفر: صاحب عمر، من أصحاب علي (عليه السلام)، رجال الشيخ (3). = صلة بن زفر صاحب عمر. 1",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:029",
+  "primary": "n002614",
+  "other": "n028112",
+  "khoei_entry": "khoei:28269",
+  "sources": [
+   "ardabili:615",
+   "khoei:28269",
+   "tusi:3329"
+  ],
+  "quote": "عبد الرحمان بن أبي الموالي: المدني: مولى بني هاشم، من أصحاب الصادق (عليه السلام)، رجال الشيخ (118). = عبد الرحمان بن أبي الموال المدني، مولى بني هاشم.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:030",
+  "primary": "n002623",
+  "other": "n026952",
+  "khoei_entry": "khoei:28289",
+  "sources": [
+   "ardabili:629",
+   "khoei:28289",
+   "tusi:445"
+  ],
+  "quote": "عبد الرحمان بن جبير (جبر): أبو عنس: من أصحاب رسول الله (صلى الله عليه وآله)، رجال الشيخ (44). = عبد الرحمان بن جبر، أبو عيسى. 3",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:031",
+  "primary": "n002812",
+  "other": "n028293",
+  "khoei_entry": "khoei:30035",
+  "sources": [
+   "ardabili:876",
+   "khoei:30035",
+   "tusi:3546"
+  ],
+  "quote": "علي بن حنان الصيرفي: وأخوه جعفر، من أصحاب الصادق عليه السلام، رجال الشيخ (334). = علي بن حيان الصيرفي، وأخوه جعفر.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:032",
+  "primary": "n002813",
+  "other": "n028294",
+  "khoei_entry": "khoei:30034",
+  "sources": [
+   "ardabili:877",
+   "khoei:30034",
+   "tusi:3547"
+  ],
+  "quote": "علي بن حنان بن موسى: الجعفري، بياع الزطي الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (335). = علي بن حيان بن موسى الجعفي، بياع الزطي، كوفي. 1",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:033",
+  "primary": "n002825",
+  "other": "n028300",
+  "khoei_entry": "khoei:30064",
+  "sources": [
+   "ardabili:892",
+   "khoei:30064",
+   "tusi:3558"
+  ],
+  "quote": "علي بن الزبال: الهمداني المشرقي (المشرفي) الكوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (346). = علي بن الذبال الهمداني المشرقي الكوفي. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:034",
+  "primary": "n003045",
+  "other": "n028683",
+  "khoei_entry": "khoei:37652",
+  "sources": [
+   "ardabili:1171",
+   "ardabili:7044",
+   "khoei:32508",
+   "khoei:37652",
+   "tusi:4162"
+  ],
+  "quote": "محمد بن الحسن (الحسين): ابن العلاء بن حارثة العجلي، من أصحاب الصادق عليه السلام، رجال الشيخ (64). = محمد بن الحسن بن العلا بن حارثة العجلي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:035",
+  "primary": "n003181",
+  "other": "n028833",
+  "khoei_entry": "khoei:33474",
+  "sources": [
+   "ardabili:1329",
+   "khoei:33474",
+   "tusi:4378"
+  ],
+  "quote": "محمد بن الفضل بن يزيد: الثمالي الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (280). = محمد بن الفضل بن يزيد التمار الكوفي. 3",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:036",
+  "primary": "n003198",
+  "other": "n028844",
+  "khoei_entry": "khoei:33512",
+  "sources": [
+   "ardabili:1346",
+   "khoei:33512",
+   "tusi:4397"
+  ],
+  "quote": "محمد بن القاسم بن الحسين: ابن زيد بن الحسن بن علي بن أبي طالب عليه السلام: مدني، من أصحاب الصادق عليه السلام، رجال الشيخ (299). = محمد بن القاسم بن الحسن بن زيد بن الحسن بن علي بن أبي طالب عليهما السلام، مدني، يقال له: محمد البطحاني، معروف. 3",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:037",
+  "primary": "n003409",
+  "other": "n029156",
+  "khoei_entry": "khoei:35256",
+  "sources": [
+   "ardabili:1632",
+   "khoei:35256",
+   "tusi:4877"
+  ],
+  "quote": "هشام الخياط (الحناط): الكوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (23). وعده البرقي هشاما الخياط من أصحاب الصادق عليه السلام أيضا. = هشام الحناط الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:038",
+  "primary": "n003605",
+  "other": "n040384",
+  "khoei_entry": "khoei:21962",
+  "sources": [
+   "khoei:21962",
+   "tusi:1996",
+   "ardabili:1809"
+  ],
+  "quote": "أبان بن أرقم الأسدي: (الأرشدي) الكوفي: من أصحاب الصادق عليه السلام. رجال الشيخ (179). = أبان بن أرقم الأسدي الكوفي. 1",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:039",
+  "primary": "n004771",
+  "other": "n066137",
+  "khoei_entry": "khoei:22988",
+  "sources": [
+   "ardabili:2152",
+   "khoei:22988",
+   "tusi:1974",
+   "ardabili:2150"
+  ],
+  "quote": "إدريس بن عبد الله الأزدي: \" الأودي \" الكوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (157). روى عنه ابنه عبد الله. الكافي: الجزء 1، كتاب الحجة 4، باب مولد الحسين ابن علي عليهما السلام 116، ا = إدريس بن عبد الله الأزدي الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:040",
+  "primary": "n004786",
+  "other": "n026857",
+  "khoei_entry": "khoei:23009",
+  "sources": [
+   "khoei:23009",
+   "tusi:182",
+   "ardabili:2167"
+  ],
+  "quote": "أذينة بن مسلمة \" سلمة \": العبدي، أبو عبد الرحمان بن أذينة من عبد القيس بالبصرة، من أصحاب رسول الله صلى الله عليه وآله، رجال الشيخ (62). أ ر - = أذينة بن سلمة 2 العبدي، أبو عبد الرحمان.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:041",
+  "primary": "n005200",
+  "other": "n018909",
+  "khoei_entry": "khoei:23459",
+  "sources": [
+   "khoei:23459",
+   "tusi:186"
+  ],
+  "quote": "أفلح بن أبي قعيس (نعيس) (عيس): من أصحاب رسول الله صلى الله عليه وآله، رجال الشيخ (67). = أفلح بن أبي القعيس. 4",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:042",
+  "primary": "n005358",
+  "other": "n031948",
+  "khoei_entry": "khoei:23631",
+  "sources": [
+   "khoei:23631",
+   "khoei:23649",
+   "tusi:2154",
+   "ardabili:2518",
+   "ardabili:2538",
+   "khoei:23662"
+  ],
+  "quote": "بسر (بشر) (بشار) بن أبي غيلان: الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (83). = بشر بن أبي غيلان الكوفي. 1",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:043",
+  "primary": "n005423",
+  "other": "n066068",
+  "khoei_entry": "khoei:23736",
+  "sources": [
+   "khoei:23736",
+   "tusi:208"
+  ],
+  "quote": "بشير بن عفرية (عقربة): الجهني، أبو اليمان: نزل الشام، روى حديثا واحدا، من أصحاب رسول الله صلى الله عليه وآله، رجال الشيخ (10). = بشير بن عقربة 1 الجهني، أبو اليمان، نزل الشام، روي حديثا واحدا.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:044",
+  "primary": "n005427",
+  "other": "n026873",
+  "khoei_entry": "khoei:23741",
+  "sources": [
+   "khoei:23741",
+   "tusi:213"
+  ],
+  "quote": "بشير بن معاوية: ابن ثور البكاري (البكائي) الحجازي، من أصحاب رسول الله صلى الله عليه وآله، رجال الشيخ (15). = بشر بن معاوية بن ثور البكائي الحجازي. 4",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:045",
+  "primary": "n005568",
+  "other": "n026886",
+  "khoei_entry": "khoei:23932",
+  "sources": [
+   "khoei:23932",
+   "tusi:253",
+   "ardabili:2722"
+  ],
+  "quote": "ثعلبة بن غنمة (عنمة) (عتمة): ابن عدي من بنى سلمة، من أصحاب رسول الله صلى الله عليه وآله، رجال الشيخ (22). = ثعلبة بن عنمة بن عدي، من بنى سلمة.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:046",
+  "primary": "n005581",
+  "other": "n027645",
+  "khoei_entry": "khoei:23946",
+  "sources": [
+   "ardabili:2732",
+   "khoei:23946",
+   "tusi:2215"
+  ],
+  "quote": "جابر بن أبحر: النخعي الكوفي الصهباني، من أصحاب الصادق عليه السلام، رجال الشيخ (31). = جابر بن أبجر النخعي الكوفي الصهباني. 3",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:047",
+  "primary": "n005588",
+  "other": "n027646",
+  "khoei_entry": "khoei:23953",
+  "sources": [
+   "ardabili:2737",
+   "khoei:23953",
+   "tusi:2218"
+  ],
+  "quote": "جابر بن شمير: الأسدي، كوفي، أبو العلاء، أسند عنه، من أصحاب الصادق عليه السلام، رجال الشيخ (34). = جابر بن سمير الأسدي، كوفي، أبو العلا، أسند عنه. 4",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:048",
+  "primary": "n005646",
+  "other": "n027650",
+  "khoei_entry": "khoei:24023",
+  "sources": [
+   "ardabili:2785",
+   "khoei:24023",
+   "tusi:2229"
+  ],
+  "quote": "جرير بن أحمر: العجلي الكوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (45). = جرير بن أحمد العجلي الكوفي. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:049",
+  "primary": "n005691",
+  "other": "n027640",
+  "khoei_entry": "khoei:24072",
+  "sources": [
+   "khoei:24072",
+   "tusi:2196"
+  ],
+  "quote": "جعفر بن بزار (بزاز) (نزار): ابن حيان (حسان) (جبان) الهاشمي، مولاهم، الصيرفي، من أصحاب الصادق (عليه السلام)، رجال الشيخ (12). = جعفر بن نزار بن حيان الهاشمي، مولاهم الصيرفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:050",
+  "primary": "n007096",
+  "other": "n027250",
+  "khoei_entry": "khoei:25833",
+  "sources": [
+   "khoei:25833",
+   "tusi:1232",
+   "ardabili:3578"
+  ],
+  "quote": "حكيم بن حكم (حيكم): ابن عباد بن حنيف الأنصاري: روى عنه (علي بن الحسين) وعن أبي جعفر وأبي عبد الله عليهم السلام، من أصحاب السجاد عليه السلام، رجال الشيخ (17). = حكيم بن حكيم بن عباد بن حنيف الأنصاري، 2 روى عنه وعن أبي جعفر وأبي عبد الله عليهم السلام.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:051",
+  "primary": "n007118",
+  "other": "n027730",
+  "khoei_entry": "khoei:25857",
+  "sources": [
+   "khoei:25857",
+   "tusi:2427",
+   "ardabili:3590"
+  ],
+  "quote": "حماد بن أشحم (أسحم): التميمي الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (163). = حماد بن أسحم التميمي الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:052",
+  "primary": "n007229",
+  "other": "n057161",
+  "khoei_entry": "khoei:26042",
+  "sources": [
+   "khoei:26037",
+   "khoei:26041",
+   "khoei:26042",
+   "khoei:26057",
+   "tusi:2527"
+  ],
+  "quote": "حنان (حيان) بن معاوية (أبي معاوية): (القمي) (القبي): من أصحاب الصادق عليه السلام، رجال الشيخ (264). = حنان بن أبي معاوية القبي الكوفي. 1",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:053",
+  "primary": "n007413",
+  "other": "n066210",
+  "khoei_entry": "khoei:26188",
+  "sources": [
+   "khoei:26188",
+   "tusi:2670"
+  ],
+  "quote": "خزيمة بن ربيع (ربيعة) (ربيلة): الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (63). = خزيمة بن ربيعة الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:054",
+  "primary": "n007613",
+  "other": "n027853",
+  "khoei_entry": "khoei:26493",
+  "sources": [
+   "ardabili:3973",
+   "khoei:26493",
+   "tusi:2771"
+  ],
+  "quote": "رجاء بن الأسود: الطائي: من أصحاب الصادق عليه السلام، رجال الشيخ (54). = رجاء بن عبد الله الأسود الطائي 2.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:055",
+  "primary": "n008127",
+  "other": "n066096",
+  "khoei_entry": "khoei:27103",
+  "sources": [
+   "khoei:26999",
+   "khoei:27103",
+   "tusi:725",
+   "ardabili:4352"
+  ],
+  "quote": "سعيد (سعد) بن قيس: الهمداني: من أصحاب علي عليه السلام، رجال الشيخ (18). وحكى الكشي في ترجمة صعصعة بن صوحان (19) عن الفضل بن شاذان، عده من التابعين الكبار ورؤسائهم وزهادهم وممن أفناهم الحرب،  = سعيد بن قيس الهمداني. 1",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:056",
+  "primary": "n008266",
+  "other": "n066123",
+  "khoei_entry": "khoei:27206",
+  "sources": [
+   "khoei:27206",
+   "tusi:1569",
+   "ardabili:4424"
+  ],
+  "quote": "سلام بن سعد (سعيد): الأنصاري: من أصحاب الباقر عليه السلام، رجال الشيخ (20). = سلام بن سعيد الأنصاري.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:057",
+  "primary": "n008394",
+  "other": "n027928",
+  "khoei_entry": "khoei:27257",
+  "sources": [
+   "khoei:27257",
+   "khoei:27401",
+   "tusi:2978",
+   "ardabili:4527"
+  ],
+  "quote": "سلمان (سليمان) بن عبد الرحمان: الأزدي البارقي: مولاهم، كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (94). = سليمان بن عبد الرحمان الأزدي البارقي، مولاهم كوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:058",
+  "primary": "n008398",
+  "other": "n066231",
+  "khoei_entry": "khoei:27262",
+  "sources": [
+   "khoei:27262",
+   "khoei:27406",
+   "tusi:2971",
+   "ardabili:4532"
+  ],
+  "quote": "سلمان (سليمان) بن عبد الله: البكري الصائغ الكوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (87). = سليمان بن عبد الله البكري الصائغ الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:059",
+  "primary": "n008408",
+  "other": "n027931",
+  "khoei_entry": "khoei:27266",
+  "sources": [
+   "khoei:27266",
+   "khoei:27419",
+   "tusi:2987",
+   "ardabili:4539"
+  ],
+  "quote": "سلمان (سليمان) بن عمرو: الأزدي الكوفي، أبو عمارة: من أصحاب الصادق عليه السلام، رجال الشيخ (103). = سليمان بن عمرو الأزدي الكوفي، أبو عماره.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:060",
+  "primary": "n008785",
+  "other": "n028015",
+  "khoei_entry": "khoei:27834",
+  "sources": [
+   "khoei:27834",
+   "tusi:3175"
+  ],
+  "quote": "صبيح القرشي (العرشي): الكوفي: أسند عنه، من أصحاب الصادق (عليه السلام)، رجال الشيخ (31). = صبيح العرشي 3 الكوفي، أسند عنه.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:061",
+  "primary": "n008831",
+  "other": "n067077",
+  "khoei_entry": "khoei:28017",
+  "sources": [
+   "khoei:28017",
+   "tusi:1315"
+  ],
+  "quote": "عامر بن السمط: يكنى أبا يحيى، من أصحاب السجاد (عليه السلام)، رجال الشيخ (25). أقول: بناء على صحة نسخة عامر بن السمط، بدل (عامر بن السبط) لا يبعد اتحادهما، والله العالم. ويؤكد ذلك ما في تقريب = عامر بن السمط، يكنى أبا يحيي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:062",
+  "primary": "n008915",
+  "other": "n027126",
+  "khoei_entry": "khoei:27978",
+  "sources": [
+   "khoei:27978",
+   "khoei:28100",
+   "tusi:880",
+   "ardabili:4847"
+  ],
+  "quote": "عابس (عباس) بن ربيعة: النخعي: من أصحاب علي (عليه السلام)، رجال الشيخ (116). = عابس بن ربيعة النخعي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:063",
+  "primary": "n008926",
+  "other": "n028510",
+  "khoei_entry": "khoei:27990",
+  "sources": [
+   "ardabili:4854",
+   "khoei:27990",
+   "tusi:3865"
+  ],
+  "quote": "عاصم بن زكير: الحنفي: كوفي، من أصحاب الصادق (عليه السلام)، رجال الشيخ (654). = عاصم بن زكين الحنفي، كوفي. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:064",
+  "primary": "n009093",
+  "other": "n027127",
+  "khoei_entry": "khoei:28238",
+  "sources": [
+   "ardabili:5003",
+   "khoei:28238",
+   "tusi:882"
+  ],
+  "quote": "عبد خير الخيراني: خيران بن همدان: من أصحاب أمير المؤمنين (عليه السلام)، رجال الشيخ (118)، وعده البرقي من أصحابه (عليه السلام)، من اليمن. = عبد خير الخيواني، خيوان من همدان. 1",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:065",
+  "primary": "n009096",
+  "other": "n028237",
+  "khoei_entry": "khoei:28241",
+  "sources": [
+   "khoei:28241",
+   "tusi:3468",
+   "ardabili:5005"
+  ],
+  "quote": "عبد ربه بن أبي ميمون: ابن يسار الأسدي: مولاهم، كوفي، والد شهاب، من أصحاب الصادق (عليه السلام، رجال الشيخ (257). = عبد ربه بن أبي ميمونة بن يسار الأسدي، مولى كوفي، والد شهاب.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:066",
+  "primary": "n009155",
+  "other": "n066101",
+  "khoei_entry": "khoei:28320",
+  "sources": [
+   "ardabili:5054",
+   "khoei:28320",
+   "tusi:847",
+   "ardabili:5091",
+   "khoei:28397"
+  ],
+  "quote": "عبد الرحمان بن سيار (يسار): من أصحاب علي (عليه السلام)، رجال الشيخ (83). = عبد الرحمان بن يسار. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:067",
+  "primary": "n009496",
+  "other": "n028058",
+  "khoei_entry": "khoei:28697",
+  "sources": [
+   "khoei:28697",
+   "tusi:3229",
+   "ardabili:5249"
+  ],
+  "quote": "عبد الله بن جعفر المخزومي: (المخزمي) المدني: أسند عنه، من أصحاب الصادق (عليه السلام)، رجال الشيخ (16). = عبد الله بن جعفر المخرمي المدني، أسند عنه 1.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:068",
+  "primary": "n009507",
+  "other": "n028089",
+  "khoei_entry": "khoei:28720",
+  "sources": [
+   "ardabili:5259",
+   "khoei:28720",
+   "tusi:3292"
+  ],
+  "quote": "عبد الله بن حرب: الجوزي: من أصحاب الصادق (عليه السلام)، رجال الشيخ (81). = عبد الله بن حوب الجوزي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:069",
+  "primary": "n009745",
+  "other": "n002685",
+  "khoei_entry": "khoei:29104",
+  "sources": [
+   "khoei:29104",
+   "tusi:3297",
+   "ardabili:708"
+  ],
+  "quote": "عبد الله بن معاوية بن مرزد: (مورد) الهاشمي: مدني، من أصحاب الصادق (عليه السلام)، رجال الشيخ (86). = عبد الله بن معاوية بن أبي مزرد الهاشمي، مدني. 4",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:070",
+  "primary": "n009784",
+  "other": "n029430",
+  "khoei_entry": "khoei:29192",
+  "sources": [
+   "ardabili:5288",
+   "khoei:28824",
+   "khoei:29176",
+   "khoei:29192",
+   "tusi:5500"
+  ],
+  "quote": "عبد الله الملقب برأس المذري: = عبد الله رأس المذري. من ولد سلام بن المستنير، من أصحاب الرضا (عليه السلام)، رجال الشيخ (64). أقول: تقدم في ترجمة ابنه جعفر، عن النجاشي أن عبد الله هذا هو ابن ج = عبد الله، الملقب برأس المذري، من ولد سلام بن المستنير. 3",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:071",
+  "primary": "n009858",
+  "other": "n028208",
+  "khoei_entry": "khoei:29203",
+  "sources": [
+   "khoei:29203",
+   "tusi:3436"
+  ],
+  "quote": "عبد المؤمن بن سليمة: الكناني الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (225). = عبد المؤمن بن سلمة الكناني الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:072",
+  "primary": "n009872",
+  "other": "n028154",
+  "khoei_entry": "khoei:29219",
+  "sources": [
+   "ardabili:5486",
+   "khoei:29219",
+   "tusi:3376"
+  ],
+  "quote": "عبد الملك بن إمامة: (يمامة) (ثمامة) (نمامة) النخعي الصيرفي: مولاهم، كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (165). = عبد الملك بن ثمامة النخعي الصيرفي، مولاهم كوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:073",
+  "primary": "n010053",
+  "other": "n028506",
+  "khoei_entry": "khoei:29490",
+  "sources": [
+   "khoei:29490",
+   "tusi:3861"
+  ],
+  "quote": "عتيبة بن سالم: الهلالي: مولاهم الكوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (650). = عتبة بن سالم الهلالي، مولاهم الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:074",
+  "primary": "n010096",
+  "other": "n067295",
+  "khoei_entry": "khoei:29548",
+  "sources": [
+   "khoei:29548",
+   "tusi:3805"
+  ],
+  "quote": "عثمان بن فرقد: أبو سعاد: من أصحاب الصادق عليه السلام، رجال الشيخ (594). كذا في الرجال المطبوع، ولم تحكه عنه سائر الكتب الرجالية. = عثمان بن فرقد، أبو معاد 4.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:075",
+  "primary": "n010195",
+  "other": "n028313",
+  "khoei_entry": "khoei:29692",
+  "sources": [
+   "ardabili:5726",
+   "khoei:29692",
+   "tusi:3576"
+  ],
+  "quote": "العلاء بن حذيفة: الهمداني المرهبي الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (364). = العلا بن حذيفة الهمداني المرهبي الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:076",
+  "primary": "n010213",
+  "other": "n028302",
+  "khoei_entry": "khoei:29713",
+  "sources": [
+   "ardabili:5742",
+   "khoei:29713",
+   "tusi:3563"
+  ],
+  "quote": "العلاء بن المسيب: ابن رافع الكاهلي الكوفي: فيه نظر، رجال الشيخ: في أصحاب الصادق عليه السلام (351). أقول: قوله فيه نظر، يدل على أنه لم يجزم بكونه من أصحاب الصادق عليه السلام. = العلا بن المسيب بن رافع الكاهلي الكوفي، فيه نظر.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:077",
+  "primary": "n010943",
+  "other": "n028389",
+  "khoei_entry": "khoei:30649",
+  "sources": [
+   "ardabili:6169",
+   "khoei:30649",
+   "tusi:3684"
+  ],
+  "quote": "عمر بن حطيم: العجلي الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (471). = عمر بن خطيم 2 العجلي الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:078",
+  "primary": "n011165",
+  "other": "n028436",
+  "khoei_entry": "khoei:30993",
+  "sources": [
+   "ardabili:6277",
+   "khoei:30993",
+   "tusi:3752"
+  ],
+  "quote": "عمران بن نافع: الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (541). = عمران بآن نافع الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:079",
+  "primary": "n011293",
+  "other": "n028523",
+  "khoei_entry": "khoei:31179",
+  "sources": [
+   "khoei:31179",
+   "tusi:3884",
+   "ardabili:6381"
+  ],
+  "quote": "عيص بن أبي شيبة: (أبي شعبة): ذكره الكشي، من أصحاب الصادق عليه السلام، رجال الشيخ 673. وعده البرقي أيضا، في أصحاب الصادق عليه السلام، قائلا: \" عيسى بن أبي شعبة \". = عيص بن أبي شعبة، ذكره الكشي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:080",
+  "primary": "n011679",
+  "other": "n028618",
+  "khoei_entry": "khoei:31620",
+  "sources": [
+   "khoei:31620",
+   "tusi:4041",
+   "ardabili:6622"
+  ],
+  "quote": "قيس بن يعقوب: قيس ويونس ويوسف، بنو يعقوب بن قيس البجلي الدهني الكوفي، مولى أبو عمارة، من أصحاب الصادق عليه السلام، رجال الشيخ (22). = قيس ويونس ويوسف، بنو يعقوب بن قيس البجلي الدهني الكوفي، مولى أبو عماره.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:081",
+  "primary": "n012253",
+  "other": "n028680",
+  "khoei_entry": "khoei:32288",
+  "sources": [
+   "ardabili:6947",
+   "khoei:32288",
+   "tusi:4154"
+  ],
+  "quote": "محمد بن جراح: الهمداني، الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (56). = محمد بن الجراح الهمداني.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:082",
+  "primary": "n012540",
+  "other": "n029463",
+  "khoei_entry": "khoei:32637",
+  "sources": [
+   "ardabili:7110",
+   "khoei:32637",
+   "tusi:5578"
+  ],
+  "quote": "محمد بن الخضيب: أهوازي، من أصحاب الرضا عليه السلام، رجال الشيخ (68). = محمد بن الخصيب الأهوازي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:083",
+  "primary": "n012606",
+  "other": "n028732",
+  "khoei_entry": "khoei:32730",
+  "sources": [
+   "khoei:32730",
+   "tusi:4237"
+  ],
+  "quote": "محمد سالم الأزدي: العامري: مولاهم، كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (139). = محمد بن سالم الأزدي الغامدي، مولاهم كوفي. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:084",
+  "primary": "n012771",
+  "other": "n028791",
+  "khoei_entry": "khoei:32975",
+  "sources": [
+   "khoei:32975",
+   "tusi:4314"
+  ],
+  "quote": "محمد بن عبد الرحمان السلمي: الكوفي: أسند عنه، من أصحاب الصادق عليه السلام، رجال الشيخ (216). = محمد بن عبد الرحمان الكوفي، أسند عنه.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:085",
+  "primary": "n012782",
+  "other": "n028796",
+  "khoei_entry": "khoei:32988",
+  "sources": [
+   "ardabili:7318",
+   "khoei:32988",
+   "tusi:4319"
+  ],
+  "quote": "محمد بن عبد العزيز بن ألهاني: الكلابي الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (221). = محمد بن عبد العزيز بن هاني الكوفي 1.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:086",
+  "primary": "n013138",
+  "other": "n028818",
+  "khoei_entry": "khoei:33418",
+  "sources": [
+   "ardabili:7516",
+   "khoei:33418",
+   "tusi:4356"
+  ],
+  "quote": "محمد بن عياش بن عروة: (عمر) العامري الكوفي: أسند عنه، من أصحاب الصادق عليه السلام، رجال الشيخ (258). = محمد بن عياش بن عمرو العامري الكوفي، أسند عنه. 1",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:087",
+  "primary": "n013241",
+  "other": "n028848",
+  "khoei_entry": "khoei:33573",
+  "sources": [
+   "ardabili:7592",
+   "khoei:33573",
+   "tusi:4404"
+  ],
+  "quote": "محمد بن ليث الهمداني: المسعاري (المشاعري) الكوفي، أسند عنه، من أصحاب الصادق عليه السلام، رجال الشيخ (306). ووقع في طريق الصدوق - قدس سره - في المشيخة إلى جابر بن إسماعيل، وروى سلمة بن الخطاب = محمد بن الليث الهمداني المشعاري الكوفي، أسند عنه.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:088",
+  "primary": "n013429",
+  "other": "n003242",
+  "khoei_entry": "khoei:33879",
+  "sources": [
+   "khoei:33879",
+   "tusi:4460",
+   "ardabili:1418"
+  ],
+  "quote": "محمد بن هلام: ابن أبي هلال المذحجي، مولى بني كعب، حليف بني جمح، المدني، من أصحاب الصادق عليه السلام، رجال الشيخ (362). = محمد بن هلال بن أبي هلال المذحجي، مولى بني كعب، حليف بني جمح، المدني. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:089",
+  "primary": "n013558",
+  "other": "n028896",
+  "khoei_entry": "khoei:33912",
+  "sources": [
+   "khoei:33912",
+   "tusi:4478"
+  ],
+  "quote": "محمد بن يحيى بن طحلاء: المدني، من أصحاب الصادق عليه السلام، رجال الشيخ (380). = محمد بن يحيى بن طحلا المدني. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:090",
+  "primary": "n013702",
+  "other": "n029065",
+  "khoei_entry": "khoei:34084",
+  "sources": [
+   "khoei:34084",
+   "tusi:4728"
+  ],
+  "quote": "المختار بن المنسح: (المسيح) (المنيح) الثقفي، من أصحاب الصادق عليه السلام، رجال الشيخ (631). = المختار بن المنيح الثقفي، كوفي. 3",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:091",
+  "primary": "n013811",
+  "other": "n028955",
+  "khoei_entry": "khoei:34229",
+  "sources": [
+   "ardabili:7873",
+   "khoei:34229",
+   "tusi:4576"
+  ],
+  "quote": "مسلم الأعور: الهمداني الكوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (478). = مسلمة الأعور الهمداني الكوفي. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:092",
+  "primary": "n013817",
+  "other": "n028954",
+  "khoei_entry": "khoei:34236",
+  "sources": [
+   "ardabili:7875",
+   "khoei:34236",
+   "tusi:4575"
+  ],
+  "quote": "مسلم بن جعفر: البجلي الأحمسي الأعشى الكوفي، من أصحاب الصادق عليه السلام. رجال الشيخ (477). = مسلمة بن جعفر البجلي الأحمسي الأعسم الكوفي 1.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:093",
+  "primary": "n014160",
+  "other": "n028927",
+  "khoei_entry": "khoei:34688",
+  "sources": [
+   "khoei:34688",
+   "tusi:4538",
+   "ardabili:8118"
+  ],
+  "quote": "موسى بن سليما الأزدي: كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (439). = موسى بن سليمان الأزدي، كوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:094",
+  "primary": "n014304",
+  "other": "n029104",
+  "khoei_entry": "khoei:34920",
+  "sources": [
+   "ardabili:8212",
+   "khoei:34920",
+   "tusi:4799"
+  ],
+  "quote": "نصر بن ظريف: البصري، أخو جزي، من أصحاب الصادق عليه السلام، رجال الشيخ (9). = نصر بن طريف البصري، أبو جزي. 1",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:095",
+  "primary": "n014417",
+  "other": "n027160",
+  "khoei_entry": "khoei:35084",
+  "sources": [
+   "ardabili:8319",
+   "khoei:35084",
+   "tusi:973"
+  ],
+  "quote": "وهب بن الأجذع بن راشد: من أصحاب علي عليه السلام، رجال الشيخ (4). وعده البرقي من أصحاب علي عليه السلام على نسخة، قائلا: إنه من المجهولين. = وهب بن الأجدع بن راشد. 4",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:096",
+  "primary": "n014498",
+  "other": "n029167",
+  "khoei_entry": "khoei:35211",
+  "sources": [
+   "ardabili:8396",
+   "khoei:35211",
+   "tusi:4898"
+  ],
+  "quote": "هزيم بن سفيان البجلي: الكوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (44). = هريم بن سفيان البجلي الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:097",
+  "primary": "n030214",
+  "other": "n027428",
+  "khoei_entry": "khoei:29727",
+  "sources": [
+   "kashshi:286",
+   "khoei:29727",
+   "tusi:1620",
+   "ardabili:5747"
+  ],
+  "quote": "علباء بن دراع: الأسدي: من أصحاب الباقر عليه السلام، رجال الشيخ (33). وعده البرقي أيضا في أصحاب الباقر عليه السلام. وقال الكشي (80): \" حدثني محمد بن مسعود، قال: حدثني أحمد بن منصور، قال: حدثن = علباء بن ذراع الأسدي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:098",
+  "primary": "n032201",
+  "other": "n020053",
+  "khoei_entry": "khoei:24307",
+  "sources": [
+   "ardabili:2927",
+   "khoei:24307",
+   "tusi:2226"
+  ],
+  "quote": "جميل بن عبد الله: ابن نافع الخثعمي، الخياط (الحناط) الكوفي، من أصحاب الصادق (عليه السلام)، رجال الشيخ (42). وقال العلامة في الخلاصة، القسم الأول 3، من الباب 2، من فصل الجيم: \" روى ابن عقدة ( = جميل بن عبد الله بن نافع الخثعمي الحناط الكوفي. 1",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:099",
+  "primary": "n032868",
+  "other": "n027867",
+  "khoei_entry": "khoei:26774",
+  "sources": [
+   "ardabili:4161",
+   "khoei:26774",
+   "tusi:2804"
+  ],
+  "quote": "زيد بن بكير (بكر): ابن الحسن (حبيس) (حنيس) الكوفي، من أصحاب الصادق عليه السلام، أسند عنه، رجال الشيخ (28). = زيد بن بكر بن حنيس الكوفي، أسند عنه 1.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:100",
+  "primary": "n033325",
+  "other": "n028184",
+  "khoei_entry": "khoei:28195",
+  "sources": [
+   "ardabili:4974",
+   "khoei:28195",
+   "tusi:3410"
+  ],
+  "quote": "عبد الحميد بن أبي جعفر: الفراء الفزاري: مولاهم الكوفي، من أصحاب الصادق (عليه السلام)، رجال الشيخ (199). روى عبد الحميد بن أبي جعفر الفراء، عن أبي جعفر (عليه السلام)، وروى عنه القاسم بن سليما = عبد العزيز بن أبي جعفر الفراء الفزاري، مولاهم الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:101",
+  "primary": "n034540",
+  "other": "n028690",
+  "khoei_entry": "khoei:32599",
+  "sources": [
+   "ardabili:7090",
+   "khoei:32599",
+   "tusi:4170"
+  ],
+  "quote": "محمد بن حيان الكندي: مولاهم، كوفي، أبو إسماعيل، أسند عنه، من أصحاب الصادق عليه السلام، رجال الشيخ (71). = محمد بن حنان الكندي، مولاهم كوفي، أبو إسماعيل، أسند عنه. 3",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:102",
+  "primary": "n036569",
+  "other": "n027556",
+  "khoei_entry": "khoei:23333",
+  "sources": [
+   "khoei:23333",
+   "tusi:1930"
+  ],
+  "quote": "إسماعيل بن علي: المسلى، أبو عبد الرحمن: من أصحاب الصادق عليه السلام. أسند عنه، رجال الشيخ (112). = إسماعيل بن علي المسلي، أبو عبد الرحمان، أسند عنه.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:103",
+  "primary": "n036574",
+  "other": "n018717",
+  "khoei_entry": "khoei:23348",
+  "sources": [
+   "khoei:23348",
+   "tusi:1941",
+   "ardabili:2353"
+  ],
+  "quote": "إسماعيل بن كثير: البكري القيسي الكوفي، أبو الوليد، من أصحاب الصادق عليه السلام، أسند عنه، رجال الشيخ (123). = إسماعيل بن كثير البكري القيسي الكوفي، أبو الوليد، أسند عنه.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:104",
+  "primary": "n036576",
+  "other": "n018718",
+  "khoei_entry": "khoei:23350",
+  "sources": [
+   "khoei:23350",
+   "tusi:1939",
+   "ardabili:2354"
+  ],
+  "quote": "إسماعيل بن كثير: السلمي الكوفي، من أصحاب الصادق عليه السلام، أسند عنه، رجال الشيخ (121). = إسماعيل بن كثير السلمي الكوفي، أسند عنه.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:105",
+  "primary": "n036616",
+  "other": "n031938",
+  "khoei_entry": "khoei:23610",
+  "sources": [
+   "khoei:23610",
+   "tusi:2157",
+   "ardabili:2508",
+   "khoei:23619"
+  ],
+  "quote": "بريد (بريدة) بن عامر: الأسلمي، مولاهم المدني، من أصحاب الصادق عليه السلام، أسند عنه، رجال الشيخ (86). = بريدة بن عامر الأسلمي، مولاهم المدني، أسند عنه.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:106",
+  "primary": "n036622",
+  "other": "n026875",
+  "khoei_entry": "khoei:23632",
+  "sources": [
+   "khoei:23632",
+   "khoei:23663",
+   "tusi:216",
+   "ardabili:2519"
+  ],
+  "quote": "بسر (بشر) بن أرطاة: القرشي: هو الذي قتل ابني عبد الله بن العباس، من أصحاب رسول الله صلى الله عليه وآله، رجال الشيخ (18). = بسر بن ارطاة - وقيل: ابن أبي ارطاة - هو الذي قتل ابني عبد الله 6 بن العباس.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:107",
+  "primary": "n036636",
+  "other": "n026871",
+  "khoei_entry": "khoei:23678",
+  "sources": [
+   "khoei:23678",
+   "tusi:211",
+   "ardabili:2551"
+  ],
+  "quote": "بشر (بشير) بن سحيم (سجيم): الغفاري: من أصحاب رسول الله صلى الله عليه وآله، رجال الشيخ (13). = بشر بن سحيم الغفاري. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:108",
+  "primary": "n036658",
+  "other": "n005444",
+  "khoei_entry": "khoei:23765",
+  "sources": [
+   "khoei:23765",
+   "tusi:2163",
+   "khoei:23812"
+  ],
+  "quote": "بكر (بكير) الأرقط: من أصحاب الصادق عليه السلام، رجال الشيخ (91). وذكره البرقي أيضا في أصحاب الصادق عليه السلام. روى بكر الأرقط عن أبي عبد الله عليه السلام، أو عن شعيب عن أبي عبد الله عليه ال = بكر الأرقط.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:109",
+  "primary": "n036671",
+  "other": "n027611",
+  "khoei_entry": "khoei:23798",
+  "sources": [
+   "khoei:23798",
+   "khoei:23821",
+   "tusi:2113"
+  ],
+  "quote": "بكر (بكير) بن قطر (فطر) (فطرس) (قطرب): ابن خليفة (حنيفة) أبو عمرو مولى عمرو بن حريث الكوفي: من أصحاب الصادق عليه السلام، أسند عنه رجال الشيخ (42). = بكر بن فطر بن خليفة، أبو عمرو، مولى عمرو بن حريث الكوفي، أسند عنه. 5",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:110",
+  "primary": "n036679",
+  "other": "n040414",
+  "khoei_entry": "khoei:23819",
+  "sources": [
+   "khoei:23819",
+   "tusi:2119",
+   "ardabili:2645"
+  ],
+  "quote": "بكير بن عبد (عبيد) الله: الكوفي، (الخزاز) من أصحاب الصادق عليه السلام، رجال الشيخ (48). = بكير بن عبيد الله الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:111",
+  "primary": "n036699",
+  "other": "n002295",
+  "khoei_entry": "khoei:23921",
+  "sources": [
+   "khoei:23921",
+   "tusi:2176",
+   "ardabili:189"
+  ],
+  "quote": "ثبيت (ثبيط) بن نشيط: الكوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (9). أقول: لعله متحد مع ثبيت المتقدم. = ثبيت بن نشيط الكوفي. 3",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:112",
+  "primary": "n036769",
+  "other": "n027652",
+  "khoei_entry": "khoei:24327",
+  "sources": [
+   "khoei:24327",
+   "tusi:2232",
+   "ardabili:2943"
+  ],
+  "quote": "جندب بن رياح (رباح): الأزدي الكوفي، من أصحاب الصادق (عليه السلام)، رجال الشيخ (48). = جندب بن رباح الأزدي الكوفي. 3",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:113",
+  "primary": "n037067",
+  "other": "n057139",
+  "khoei_entry": "khoei:25348",
+  "sources": [
+   "khoei:25348",
+   "khoei:25360",
+   "tusi:2345"
+  ],
+  "quote": "الحسين بن سالم (سلمة) (مسلمة): أبو عمارة الهمداني المحاربي (الخارفي) الكوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (80). = الحسين بن سلمة، أبو عمار الهمداني الخارفي الكوفي. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:114",
+  "primary": "n037149",
+  "other": "n027740",
+  "khoei_entry": "khoei:25738",
+  "sources": [
+   "khoei:25738",
+   "tusi:2451"
+  ],
+  "quote": "حفص بن عمر (عمرو): ابن بنان (بيان) الثعلبي (التغلبي) الكوفي: من أصحاب الصادق عليه السلام، أسند عنه، رجال الشيخ (187). = حفص بن عمر بن بيان التغلبي الكوفي، أسند عنه. 3",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:115",
+  "primary": "n037248",
+  "other": "n057168",
+  "khoei_entry": "khoei:26120",
+  "sources": [
+   "khoei:26120",
+   "tusi:2629",
+   "ardabili:3748"
+  ],
+  "quote": "خالد بن (خليل بن) السري: العبدي، الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (22). = خالد بن السري العبدي الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:116",
+  "primary": "n037263",
+  "other": "n031495",
+  "khoei_entry": "khoei:26181",
+  "sources": [
+   "khoei:26181",
+   "tusi:2674",
+   "khoei:26183",
+   "khoei:26184"
+  ],
+  "quote": "خداش (خراش) بن إبراهيم: الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (67). = خراش بن إبراهيم الكوفي 1.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:117",
+  "primary": "n037308",
+  "other": "n032749",
+  "khoei_entry": "khoei:26432",
+  "sources": [
+   "khoei:26432",
+   "tusi:2752",
+   "ardabili:3934"
+  ],
+  "quote": "رباح (رياح) بن الأسود: التميمي: مولاهم، كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (35). = رباح بن أسود التميمي، مولاهم كوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:118",
+  "primary": "n037310",
+  "other": "n027846",
+  "khoei_entry": "khoei:26434",
+  "sources": [
+   "khoei:26434",
+   "tusi:2753",
+   "ardabili:3935"
+  ],
+  "quote": "رباح (رياح) بن عاصم: التميمي السعدي (السعيدي): مولاهم، كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (36). = رباح بن عاصم التميمي السعيدي، مولاهم كوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:119",
+  "primary": "n037311",
+  "other": "n027256",
+  "khoei_entry": "khoei:26435",
+  "sources": [
+   "khoei:26435",
+   "tusi:1246"
+  ],
+  "quote": "رباح (رياح) بن عبيدة: الهمداني: من أصحاب السجاد عليه السلام، رجال الشيخ (6). = رياح بن عبيدة الهمداني. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:120",
+  "primary": "n037340",
+  "other": "n002503",
+  "khoei_entry": "khoei:26597",
+  "sources": [
+   "khoei:26597",
+   "tusi:2870",
+   "ardabili:462",
+   "khoei:26593"
+  ],
+  "quote": "زحر (زجر) بن مالك: أبو زياد الغنوي: مولاهم، كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (94). = زحر بن مالك، أبو زياد الغنوي، مولاهم كوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:121",
+  "primary": "n037354",
+  "other": "n027880",
+  "khoei_entry": "khoei:26643",
+  "sources": [
+   "khoei:26643",
+   "tusi:2840",
+   "ardabili:4080"
+  ],
+  "quote": "زكريا بن عبد الله: ابن يزيد النخعي الصهبائي الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (64). = زكريا بن عبد الله بن يزيد النخعي الصهباني الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:122",
+  "primary": "n037382",
+  "other": "n027863",
+  "khoei_entry": "khoei:26780",
+  "sources": [
+   "khoei:26779",
+   "khoei:26780",
+   "tusi:2789"
+  ],
+  "quote": "زيد بن الجهم (جهيم): الكوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (13). = زيد بن جهم الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:124",
+  "primary": "n037429",
+  "other": "n057363",
+  "khoei_entry": "khoei:26960",
+  "sources": [
+   "khoei:26960",
+   "tusi:5429",
+   "ardabili:4327"
+  ],
+  "quote": "سعد (سعيد) بن حماد: مجهول، من أصحاب الرضا عليه السلام، رجال الشيخ (10). = سعيد بن حماد، مجهول. 4",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:125",
+  "primary": "n037446",
+  "other": "n037496",
+  "khoei_entry": "khoei:27007",
+  "sources": [
+   "khoei:27007",
+   "tusi:718",
+   "ardabili:4296",
+   "ardabili:9327",
+   "khoei:27126"
+  ],
+  "quote": "سعد (سعيد) بن وهب: الهمداني، من أصحاب علي عليه السلام، رجال الشيخ (11). = سعيد بن وهب الهمداني. 3",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:126",
+  "primary": "n037450",
+  "other": "n008140",
+  "khoei_entry": "khoei:27016",
+  "sources": [
+   "khoei:27016",
+   "tusi:1576"
+  ],
+  "quote": "سعد (سعيد) الحداد: مجهول، من أصحاب الباقر عليه السلام، رجال الشيخ (27). = سعد الحداد. 1",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:127",
+  "primary": "n037521",
+  "other": "n040251",
+  "khoei_entry": "khoei:27241",
+  "sources": [
+   "khoei:27241",
+   "tusi:1266",
+   "ardabili:4447",
+   "khoei:27344"
+  ],
+  "quote": "سلمان (سليمان) بن أبي المغيرة: العبسي، من أصحاب السجاد عليه السلام، رجال الشيخ (14). = سليمان بن أبي المغيرة العبسي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:128",
+  "primary": "n037522",
+  "other": "n002547",
+  "khoei_entry": "khoei:27242",
+  "sources": [
+   "khoei:27242",
+   "tusi:2959",
+   "ardabili:524",
+   "ardabili:4448",
+   "khoei:27348"
+  ],
+  "quote": "سلمان (سليمان) بن بلال: المدني، أسند عنه، من أصحاب الصادق عليه السلام، رجال الشيخ (75). = سليمان بن بلال المدني، أسند عنه.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:129",
+  "primary": "n037524",
+  "other": "n027934",
+  "khoei_entry": "khoei:27245",
+  "sources": [
+   "khoei:27245",
+   "tusi:2995",
+   "ardabili:4450"
+  ],
+  "quote": "سلمان بن حوا (حيوة) (حبوة) (جيوة): الكلابي الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (111). = سلمان بن حياة 2 الكلابي الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:130",
+  "primary": "n037527",
+  "other": "n008380",
+  "khoei_entry": "khoei:27248",
+  "sources": [
+   "khoei:27248",
+   "tusi:5145",
+   "ardabili:4452",
+   "ardabili:4509",
+   "khoei:27376"
+  ],
+  "quote": "سلمان (سليمان) بن ربعي: ابن عبد الله الهمداني: من أصحاب الكاظم عليه السلام، رجال الشيخ (6). = سليمان بن ربعي بن عبد الله الهمداني. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:131",
+  "primary": "n037529",
+  "other": "n008384",
+  "khoei_entry": "khoei:27250",
+  "sources": [
+   "khoei:27250",
+   "tusi:2989",
+   "ardabili:4513",
+   "khoei:27383"
+  ],
+  "quote": "سلمان (سليمان) بن سلمة: الدالاني الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (105). = سليمان بن سلمة الدالاني الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:132",
+  "primary": "n037531",
+  "other": "n027925",
+  "khoei_entry": "khoei:27252",
+  "sources": [
+   "khoei:27252",
+   "tusi:2973"
+  ],
+  "quote": "سلمان (سليمان) بن صالح: المرادي الغامدي: من أصحاب الصادق عليه السلام، رجال الشيخ (89). = سليمان بن صالح الأزدي الغامدي الكوفي 3.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:133",
+  "primary": "n037532",
+  "other": "n008390",
+  "khoei_entry": "khoei:27253",
+  "sources": [
+   "khoei:27253",
+   "tusi:2982",
+   "ardabili:4524",
+   "khoei:27397"
+  ],
+  "quote": "سلمان (سليمان) بن طالب: القرشي: مولاهم، كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (98). = سليمان بن طالب القرشي، مولاهم كوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:134",
+  "primary": "n037533",
+  "other": "n008391",
+  "khoei_entry": "khoei:27254",
+  "sources": [
+   "khoei:27254",
+   "tusi:2981",
+   "ardabili:4525",
+   "khoei:27398"
+  ],
+  "quote": "سلمان (سليمان) بن ظريف (طريف): الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (97). = سليمان بن طريف الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:135",
+  "primary": "n037537",
+  "other": "n023842",
+  "khoei_entry": "khoei:27258",
+  "sources": [
+   "khoei:27258",
+   "khoei:27402",
+   "tusi:2977"
+  ],
+  "quote": "سلمان (سليمان) بن عبد الرحمان: العنزي (العبدي) الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (93). = سليمان بن عبد الرحمان العبدي الكوفي 4.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:136",
+  "primary": "n037538",
+  "other": "n008396",
+  "khoei_entry": "khoei:27259",
+  "sources": [
+   "khoei:27259",
+   "tusi:2979",
+   "ardabili:4529",
+   "khoei:27403"
+  ],
+  "quote": "سلمان (سليمان) بن عبد الرحمان: الهمداني الكوفي (كوفي): من أصحاب الصادق عليه السلام، رجال الشيخ (95). = سليمان بن عبد الرحمان الهمداني، كوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:137",
+  "primary": "n037539",
+  "other": "n023844",
+  "khoei_entry": "khoei:27260",
+  "sources": [
+   "khoei:27260",
+   "khoei:27404",
+   "tusi:2970",
+   "ardabili:4530"
+  ],
+  "quote": "سلمان (سليمان) بن عبد الله: أبو حامد: مولى مزينة الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (86). = سليمان بن عبد الله، أبو حامد، مولى مزينة الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:138",
+  "primary": "n037540",
+  "other": "n002131",
+  "khoei_entry": "khoei:27261",
+  "sources": [
+   "khoei:27261",
+   "tusi:2969",
+   "duafa:188",
+   "ardabili:4531",
+   "khoei:27405"
+  ],
+  "quote": "سلمان (سليمان) بن عبد الله: أبو العلاء الغنوي الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (85). = سليمان بن عبد الله، أبو العلاء الغنوي الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:139",
+  "primary": "n037542",
+  "other": "n008400",
+  "khoei_entry": "khoei:27263",
+  "sources": [
+   "khoei:27263",
+   "tusi:2965",
+   "ardabili:4536",
+   "khoei:27410"
+  ],
+  "quote": "سلمان (سليمان) بن عبد الله: النخعي: مولاهم كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (81). وذكرها البرقي مصغرا في أصحاب الصادق عليه السلام، وفي الرجال المطبوع: سليمان بن عمرو بن عبد الله = سليمان بن عبد الله النخعي، مولاهم كوفي 1.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:140",
+  "primary": "n037544",
+  "other": "n008403",
+  "khoei_entry": "khoei:27265",
+  "sources": [
+   "khoei:27265",
+   "tusi:2988",
+   "ardabili:4538",
+   "khoei:27414"
+  ],
+  "quote": "سلمان (سليمان) بن علي: الأحمسي البجلي، مولاهم الكوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (104). = سليمان بن علي الأحمسي البجلي، مولاهم الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:141",
+  "primary": "n037548",
+  "other": "n027933",
+  "khoei_entry": "khoei:27269",
+  "sources": [
+   "khoei:27269",
+   "tusi:2994"
+  ],
+  "quote": "سلمان (سليمان) بن متوكل: الغزال الكناسي الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (110). = سلمان 1 بن متوكل الغزال الكناسي الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:142",
+  "primary": "n037551",
+  "other": "n027932",
+  "khoei_entry": "khoei:27272",
+  "sources": [
+   "khoei:27272",
+   "tusi:2993"
+  ],
+  "quote": "سلمان (سليمان) بن نصر: أبو عبيدة البكري الذهلي الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (109). = سلمان بن نصر، أبو عبيدة البكري الذهلي الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:143",
+  "primary": "n037552",
+  "other": "n040658",
+  "khoei_entry": "khoei:27273",
+  "sources": [
+   "khoei:27273",
+   "tusi:2991",
+   "ardabili:9329",
+   "khoei:27450"
+  ],
+  "quote": "سلمان (سليمان) بن وهب: العجلي الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (107). = سليمان بن وهب العجلي الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:144",
+  "primary": "n037553",
+  "other": "n066234",
+  "khoei_entry": "khoei:27274",
+  "sources": [
+   "khoei:27274",
+   "tusi:2985",
+   "ardabili:4558",
+   "khoei:27458"
+  ],
+  "quote": "سلمان (سليمان) بن هلال: الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (101). = سليمان بن هلال الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:145",
+  "primary": "n037562",
+  "other": "n000020",
+  "khoei_entry": "khoei:27306",
+  "sources": [
+   "khoei:27306",
+   "khoei:27428",
+   "najashi:20",
+   "fihrist:1076",
+   "tusi:3",
+   "tusi:712",
+   "tusi:1056",
+   "tusi:1258",
+   "tusi:1550",
+   "kashshi:253",
+   "duafa:189",
+   "ardabili:517",
+   "khoei:27328"
+  ],
+  "quote": "سلمة (سليمان) (سليم) بن قيس: الهلالي: من أصحاب الباقر عليه السلام، رجال الشيخ (1). = سليم بن قيس الهلالي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:146",
+  "primary": "n037589",
+  "other": "n057009",
+  "khoei_entry": "khoei:27490",
+  "sources": [
+   "khoei:27490",
+   "tusi:733"
+  ],
+  "quote": "سماك (سمال) بن عبد عوف: من أصحاب أمير المؤمنين عليه السلام، رجال الشيخ (26). أقول: تقدم في ترجمة جرير بن عبد الله رقم 2096: أن من المساجد الملعونة في الكوفة: مسجد سماك. وسماك هذا ليس صاحب ذل = سماك بن عبد عوف.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:147",
+  "primary": "n037620",
+  "other": "n024150",
+  "khoei_entry": "khoei:27612",
+  "sources": [
+   "khoei:27612",
+   "tusi:3136",
+   "ardabili:4620"
+  ],
+  "quote": "شبابة (شباب) بن المعتمر: العجلي: من أصحاب الصادق (عليه السلام)، رجال الشيخ (16). = شبابة بن المعتمر العجلي. 1",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:148",
+  "primary": "n037621",
+  "other": "n033088",
+  "khoei_entry": "khoei:27613",
+  "sources": [
+   "khoei:27613",
+   "tusi:742",
+   "ardabili:4621",
+   "khoei:27701"
+  ],
+  "quote": "شبث (شيث) بن ربعي: من أصحاب أمير المؤمنين (عليه السلام)، رجع إلى الخوارج، رجال الشيخ (6). وجدد مسجده بالكوفة فرحا بقتل الحسين (عليه السلام)!! روى ذلك سالم، عن أبي جعفر (عليه السلام). الكافي: = شبث بن ربعي، رجع إلى الخوارج.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:149",
+  "primary": "n037806",
+  "other": "n028138",
+  "khoei_entry": "khoei:28255",
+  "sources": [
+   "khoei:28255",
+   "tusi:3359"
+  ],
+  "quote": "عبد الرحمان بن أبي: الصيرفي المرادي الكوفي: مولى، من أصحاب الصادق (عليه السلام)، رجال الشيخ (148). = عبد الرحمان بن أمي الصيرفي المرادي الكوفي، مولى.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:150",
+  "primary": "n037902",
+  "other": "n027107",
+  "khoei_entry": "khoei:28411",
+  "sources": [
+   "khoei:28411",
+   "tusi:821"
+  ],
+  "quote": "عبد الرحيم بن خراش: ابن الصمة بن الحارث، من أصحاب علي عليه السلام، رجال الشيخ (57). = عبد الرحيم وعبد الرحمان ابنا خراش بن الصمة بن الحارث.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:151",
+  "primary": "n037953",
+  "other": "n028079",
+  "khoei_entry": "khoei:28656",
+  "sources": [
+   "khoei:28656",
+   "khoei:29161",
+   "tusi:3273",
+   "ardabili:5476"
+  ],
+  "quote": "عبد الله بن بريد (يزيد): البكري الكوفي: من أصحاب الصادق (عليه السلام)، رجال الشيخ (62). = عبد الله بن يزيد البكري الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:152",
+  "primary": "n038045",
+  "other": "n038123",
+  "khoei_entry": "khoei:28972",
+  "sources": [
+   "khoei:28972",
+   "tusi:816",
+   "ardabili:5383",
+   "khoei:29426"
+  ],
+  "quote": "عبد الله (عبيد الله) بن عمرو بن محصن: من أصحاب أمير المؤمنين (عليه السلام)، رجال الشيخ (52). = عبد الله بن عمرو بن محصن.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:153",
+  "primary": "n038151",
+  "other": "n036138",
+  "khoei_entry": "khoei:29642",
+  "sources": [
+   "khoei:29642",
+   "tusi:844",
+   "tusi:1619",
+   "ardabili:5687",
+   "khoei:29643"
+  ],
+  "quote": "عطية العوفي: عده البرقي في أصحاب الباقر عليه السلام. ونسبه الميرزا في رجاليه، والقهبائي إلى رجال الشيخ. ولكن في المطبوع من رجال الشيخ (32): عطية الكوفي. ولا يبعد كونه محرفا. = عطية العوفي، يعرف بالبكالي، بطن من همدان، باللام.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:154",
+  "primary": "n038165",
+  "other": "n028499",
+  "khoei_entry": "khoei:29685",
+  "sources": [
+   "khoei:29685",
+   "tusi:3851"
+  ],
+  "quote": "عكرمة بن بريد: البجلي (العجلي) الأحمسي: كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (640). = عكرمة بن يزيد البجلي الأحمسي، كوفي. 3",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:155",
+  "primary": "n038173",
+  "other": "n002766",
+  "khoei_entry": "khoei:29736",
+  "sources": [
+   "khoei:29736",
+   "tusi:3542",
+   "ardabili:805"
+  ],
+  "quote": "علي (بن) الأحمسي: كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (330). روى عن أبي جعفر عليه السلام، وروى عنه ابن أبي عمير. الكافي: الجزء 2، كتاب الايمان والكفر 1، باب الاعتراف بالذنوب 188، ا = علي الأحمسي، كوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:156",
+  "primary": "n038279",
+  "other": "n028278",
+  "khoei_entry": "khoei:30216",
+  "sources": [
+   "khoei:30216",
+   "tusi:3523",
+   "ardabili:5955"
+  ],
+  "quote": "علي بن عبد الله ا لجرمي: الكوفي: روى عنهما (الصادق والباقر) عليهما السلام. رجال الشيخ، في أصحاب الصادق عليه السلام (311). = علي بن عبد الله الجزمي الكوفي، روى عليهما السلام.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:157",
+  "primary": "n038280",
+  "other": "n033863",
+  "khoei_entry": "khoei:30218",
+  "sources": [
+   "khoei:30218",
+   "tusi:5858",
+   "ardabili:5976",
+   "khoei:30237"
+  ],
+  "quote": "علي بن عبد الله (عبيد الله): الزبيري: من أصحاب الهادي عليه السلام، رجال الشيخ (31). = علي بن عبيد الله الزبيري. 4",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:158",
+  "primary": "n038303",
+  "other": "n028273",
+  "khoei_entry": "khoei:30301",
+  "sources": [
+   "khoei:30301",
+   "tusi:3517"
+  ],
+  "quote": "علي بن الفضل (الفضيل): من أصحاب الصادق عليه السلام، رجال الشيخ (305). أقول: هذا مغاير لمن تقدمت ترجمته عن الفهرست والنجاشي، فإن هذا روى عن الصادق عليه السلام، وروى عنه الحسن بن محبوب. التهذي = علي بن الفضيل.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:159",
+  "primary": "n038328",
+  "other": "n077457",
+  "khoei_entry": "khoei:30478",
+  "sources": [
+   "khoei:30478",
+   "tusi:3522"
+  ],
+  "quote": "علي بن ميسرة بن عبد الله: النخعي: مولاهم، كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (310). أقول: الظاهر أنه مغاير لمن تقدمه، لأن المتقدم يروي عنه أحمد بن محمد ابن خالد المتوفى حدود سنة ( = علي بن ميسر 3 بن عبد الله النخعي، مولاهم كوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:160",
+  "primary": "n038406",
+  "other": "n028376",
+  "khoei_entry": "khoei:30729",
+  "sources": [
+   "khoei:30729",
+   "tusi:3666",
+   "ardabili:6222",
+   "khoei:30916"
+  ],
+  "quote": "عمر (عمرو) بن مزيد: الجعفي، الكوفي: أسند عنه، من أصحاب الصادق عليه السلام، رجال الشيخ (453). = عمر بن مزيد الجعفي الكوفي، أسند عنه.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:161",
+  "primary": "n038425",
+  "other": "n011029",
+  "khoei_entry": "khoei:30776",
+  "sources": [
+   "khoei:30776",
+   "tusi:1642",
+   "khoei:30793"
+  ],
+  "quote": "عمرو بن (أبي) بنان: من أصحاب الباقر عليه السلام، رجال الشيخ (55). = عمرو بن أبي بنان.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:162",
+  "primary": "n038444",
+  "other": "n003510",
+  "khoei_entry": "khoei:30903",
+  "sources": [
+   "khoei:30903",
+   "tusi:1655",
+   "ardabili:1768",
+   "khoei:30713"
+  ],
+  "quote": "عمرو (عمر) بن قيس الماصر: بتري، من أصحاب الباقر عليه السلام، رجال الشيخ (68). وتقدم ذكره عن الكشي في ترجمة ثوير بن أبي فاختة، ويأتي عنه في ترجمة محمد بن إسحاق أنه بتري. قال الوحيد في التعليق = عمر بن قيس الماصر، بتري. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:163",
+  "primary": "n038597",
+  "other": "n026976",
+  "khoei_entry": "khoei:31957",
+  "sources": [
+   "khoei:31957",
+   "tusi:511"
+  ],
+  "quote": "محمد بن أبي عمير (أبي عميرة): عداده في الشاميين، من أصحاب رسول الله صلى الله عليه وآله، رجال الشيخ (29). = محمد بن أبي عميرة، عداده في الشاميين.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:164",
+  "primary": "n038644",
+  "other": "n003010",
+  "khoei_entry": "khoei:32206",
+  "sources": [
+   "khoei:32206",
+   "tusi:4138",
+   "ardabili:1128"
+  ],
+  "quote": "محمد بن الأسود بن عمر: (عمير) الطائي، الكوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (40). = محمد بن الأسود بن عمير 2 الطائي الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:165",
+  "primary": "n038674",
+  "other": "n039746",
+  "khoei_entry": "khoei:32394",
+  "sources": [
+   "khoei:32394",
+   "tusi:5561",
+   "ardabili:6990",
+   "ardabili:7033",
+   "khoei:32383",
+   "khoei:32393",
+   "khoei:32476",
+   "khoei:32486"
+  ],
+  "quote": "محمد بن الحسن بي أبي خالد القمي الأشعري: من أصحاب الرضا عليه السلام، رجال الشيخ (51). وتقدم عن النجاشي في ترجمة ابن إدريس بن عبد الله بن سعد: أنه هو المعروف بشنبولة، وهو راوي كتاب إدريس. وتق = محمد بن الحسن بن أبي خالد القمي الأشعري.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:166",
+  "primary": "n038690",
+  "other": "n036179",
+  "khoei_entry": "khoei:32579",
+  "sources": [
+   "khoei:32579",
+   "tusi:5725"
+  ],
+  "quote": "محمد بن حمزة: من أصحاب الجواد عليه السلام، رجال الشيخ (16). وقد نسب الميرزا في كتابيه، والقهبائي: عد الشيخ إياه، في أصحاب الجواد عليه السلام، مرتين. وعده البرقي أيضا من أصحاب الجواد عليه الس = محمد بن حمزة.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:167",
+  "primary": "n038720",
+  "other": "n012638",
+  "khoei_entry": "khoei:32776",
+  "sources": [
+   "khoei:32776",
+   "tusi:4250",
+   "ardabili:7185"
+  ],
+  "quote": "محمد بن سعيد (سعد) العجلي: الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (152). = محمد بن سعيد 1 العجلي، كوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:168",
+  "primary": "n038741",
+  "other": "n012697",
+  "khoei_entry": "khoei:32859",
+  "sources": [
+   "khoei:32859",
+   "tusi:4248",
+   "ardabili:7234"
+  ],
+  "quote": "محمد بن سهل (سهيل): المزني الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (150). = محمد بن سهيل المزني الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:169",
+  "primary": "n038766",
+  "other": "n000017",
+  "khoei_entry": "khoei:33032",
+  "sources": [
+   "khoei:33032",
+   "najashi:17",
+   "najashi:985",
+   "tusi:4304",
+   "ardabili:7390",
+   "khoei:33118",
+   "khoei:33126"
+  ],
+  "quote": "محمد بن عبد (عبيد) الله بن علي: ابن أبي رافع مولى: مات سنة سبع وخمسين ومائة، من أصحاب الصادق عليه السلام، رجال الشيخ (207). = محمد بن عبيد الله بن علي بن أبي رافع، مولى، مات سنة سبع وخمسين ومائة. 4",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:170",
+  "primary": "n038798",
+  "other": "n003153",
+  "khoei_entry": "khoei:33343",
+  "sources": [
+   "khoei:33343",
+   "tusi:4336",
+   "ardabili:1297",
+   "ardabili:7488",
+   "khoei:33338"
+  ],
+  "quote": "محمد بن عمارة (عمار) الذهلي: الكوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (238). = محمد بن عمار الذهلي الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:171",
+  "primary": "n038801",
+  "other": "n057350",
+  "khoei_entry": "khoei:33346",
+  "sources": [
+   "khoei:33346",
+   "khoei:33378",
+   "tusi:5267"
+  ],
+  "quote": "محمد بن عمر (عمرو): واقفي، من أصحاب الكاظم عليه السلام، رجال الشيخ (46). = محمد بن عمرو، واقفي. 4",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:172",
+  "primary": "n038877",
+  "other": "n026982",
+  "khoei_entry": "khoei:33889",
+  "sources": [
+   "khoei:33889",
+   "khoei:34043",
+   "tusi:521"
+  ],
+  "quote": "محمد بن الهمداني: خادم النبي صلى الله عليه وآله وسلم، من أصحاب الرسول صلى الله عليه وآله، رجال الشيخ (39). = محمد الهمداني خادم النبي صلى الله عليه وآله. 1",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:173",
+  "primary": "n038927",
+  "other": "n067302",
+  "khoei_entry": "khoei:34244",
+  "sources": [
+   "khoei:34244",
+   "tusi:4578",
+   "khoei:34260"
+  ],
+  "quote": "مسلم (مسلمة) بن سعيد: العبدي أبو الأغر الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (480). = مسلمة بن سعيد العبدي، أبو الأزعر الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:174",
+  "primary": "n041398",
+  "other": "n027731",
+  "khoei_entry": "khoei:25899",
+  "sources": [
+   "ardabili:3622",
+   "khoei:25899",
+   "tusi:2431"
+  ],
+  "quote": "حماد بن عمرو بن معروف: العبسي الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (167). = حماد بن عمر بن معروف العبسي الكوفي. 1",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:175",
+  "primary": "n042704",
+  "other": "n067207",
+  "khoei_entry": "khoei:24486",
+  "sources": [
+   "khoei:24486",
+   "khoei:24524",
+   "tusi:668",
+   "ardabili:2989"
+  ],
+  "quote": "حبش (حبيش) (حنش) بن المغيرة (المعتمر): من أصحاب علي (عليه السلام)، رجال الشيخ (37). = حنش بن المعتمر. 5",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:176",
+  "primary": "n043553",
+  "other": "n039517",
+  "khoei_entry": "khoei:26524",
+  "sources": [
+   "khoei:26524",
+   "tusi:1525"
+  ],
+  "quote": "رشد (رشيد) بن سعد: المصري، رجال الشيخ في أصحاب الباقر عليه السلام (7) وفي أصحاب الصادق عليه السلام (50). وعده البرقي في أصحاب الصادق عليه السلام وقال: عربي. = رشد بن سعد المصري. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:177",
+  "primary": "n048028",
+  "other": "n067078",
+  "khoei_entry": "khoei:30811",
+  "sources": [
+   "khoei:30811",
+   "tusi:3605"
+  ],
+  "quote": "عمرو بن حريث أبو خلاد: الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (393). = عمرو بن حريث، أبو خلا د الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:178",
+  "primary": "n059419",
+  "other": "n027142",
+  "khoei_entry": "khoei:31647",
+  "sources": [
+   "khoei:31647",
+   "tusi:909"
+  ],
+  "quote": "كثير بن نمر (نمير): الحضرمي: من أصحاب علي عليه السلام، رجال الشيخ (1). = كثير بن نمير الحضرمي. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:179",
+  "primary": "n066944",
+  "other": "n040806",
+  "khoei_entry": "khoei:33508",
+  "sources": [
+   "khoei:33508",
+   "tusi:4396"
+  ],
+  "quote": "محمد بن القاسم الأسدي: كوفي، أبو إبراهيم، يقال له الكاره (اسكاره)، مات سنة سبع ومائتين، من أصحاب الصادق عليه السلام، رجال الشيخ (298). = محمد بن القاسم الأسدي، كوفي، أبو إبراهيم، يقال له: الكاو، مات سنة سبع ومائتين. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:180",
+  "primary": "n067085",
+  "other": "n008287",
+  "khoei_entry": "khoei:37560",
+  "sources": [
+   "khoei:37560",
+   "tusi:3021",
+   "ardabili:4441",
+   "khoei:27297"
+  ],
+  "quote": "سلم (سلمة): ابن سليمان، مولى كندة: كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (137). = سلم بن سليمان، مولى كندة، كوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:181",
+  "primary": "n067677",
+  "other": "n014173",
+  "khoei_entry": "khoei:34708",
+  "sources": [
+   "khoei:34708",
+   "tusi:4530",
+   "ardabili:8131"
+  ],
+  "quote": "موسى بن عبيدة بن النشيط: الربذي (الزيدي)، من أصحاب الصادق عليه السلام، رجال الشيخ (431). = موسى بن عبيدة بن نشيط الربذي 1.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:182",
+  "primary": "n067939",
+  "other": "n028382",
+  "khoei_entry": "khoei:30700",
+  "sources": [
+   "khoei:30700",
+   "tusi:3597",
+   "tusi:3675",
+   "ardabili:6203",
+   "khoei:30878"
+  ],
+  "quote": "عمر (عمرو) بن عطاء: ابن وسيلة (وشيكة) الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (462). = عمرو بن عطاء بن وشيكة الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:183",
+  "primary": "n077453",
+  "other": "n002958",
+  "khoei_entry": "khoei:31951",
+  "sources": [
+   "khoei:31951",
+   "khoei:31955",
+   "khoei:31956",
+   "tusi:4509",
+   "ardabili:1064"
+  ],
+  "quote": "محمد بن أبي عمر (أبي عمرة) (أبي عمير): البزاز، بياع السابري: يروي عنه الحسن بن محمد بن سماعة، من أصحاب الصادق عليه السلام، رجال الشيخ (411). أقول: الصحيح من هذه النسخ محمد بن أبي عمير، وذلك  = محمد بن أبي عمير البزاز، بياع السابري، يروي عنه الحسن بن محمد ابن سماعة. 4",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:184",
+  "primary": "n077506",
+  "other": "n040563",
+  "khoei_entry": "khoei:24606",
+  "sources": [
+   "khoei:24606",
+   "khoei:25178",
+   "tusi:2584"
+  ],
+  "quote": "الحسن (الحسين) بن أبجر (أبحر): من أصحاب الصادق (عليه السلام)، رجال الشيخ (321). = الحسن بن أبجر. 2",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ },
+ {
+  "group": "older3:185",
+  "primary": "n038741",
+  "other": "n012697",
+  "khoei_entry": "khoei:32859",
+  "sources": [
+   "khoei:32859",
+   "tusi:4248",
+   "ardabili:7234"
+  ],
+  "quote": "محمد بن سهل (سهيل): المزني الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (150). = محمد بن سهيل المزني الكوفي.",
+  "reason": "al-Khoei cites this very line of al-Tusi's Rijal, by its Imam's list and its number, for the man of the other page"
+ }
+]

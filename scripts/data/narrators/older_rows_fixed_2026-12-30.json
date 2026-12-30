@@ -1,0 +1,4508 @@
+[
+ {
+  "page": "n000385",
+  "side": "to",
+  "name": "أبو عبد الله",
+  "do": "drop",
+  "why": "al-Khoei's «وروى عن» is a misprint for his teachers' list: this is al-Ṣādiq, whom he narrates from"
+ },
+ {
+  "page": "n000451",
+  "side": "to",
+  "name": "أبي الحسن صاحب العسكر",
+  "do": "drop",
+  "why": "al-Najāshī: he lived to al-Hādī's days and has questions put to him; the Imam is no pupil of his"
+ },
+ {
+  "page": "n000451",
+  "side": "imams",
+  "name": "محمد بن علي الباقر",
+  "do": "drop",
+  "why": "al-Najāshī: he narrates from al-Riḍā and lived to al-Hādī's days, so «أبي جعفر محمد بن علي» is al-Jawād"
+ },
+ {
+  "page": "n000324",
+  "side": "to",
+  "name": "أبي جعفر (في القصة)",
+  "do": "drop",
+  "why": "the Imam al-Bāqir in a story al-Khoei quotes, not a pupil"
+ },
+ {
+  "page": "n000779",
+  "side": "to",
+  "name": "أبو جعفر (عبر أبيه)",
+  "do": "drop",
+  "why": "the Imam in a chain al-Khoei compares, not a pupil"
+ },
+ {
+  "page": "n000250",
+  "side": "from",
+  "name": "أحمد بن جعفر بن سفيان البزوفري",
+  "do": "drop",
+  "why": "al-Najāshī and al-Fihrist: he narrates from Aḥmad b. Idrīs; he is his pupil"
+ },
+ {
+  "page": "n000402",
+  "side": "to",
+  "name": "الحسين بن الجهم",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000515",
+  "side": "from",
+  "name": "يوسف بن علي",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000583",
+  "side": "from",
+  "name": "الأحول",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n012135",
+  "side": "to",
+  "name": "أحمد بن علي",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000914",
+  "side": "to",
+  "name": "محمد بن الحسن",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000580",
+  "side": "to",
+  "name": "أبو أيوب",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n036080",
+  "side": "from",
+  "name": "أبو أيوب",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000912",
+  "side": "from",
+  "name": "فضيل مولى راشد",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000912",
+  "side": "to",
+  "name": "الزيات",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000912",
+  "side": "to",
+  "name": "ابن إسماعيل",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000912",
+  "side": "from",
+  "name": "عنبسة",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000912",
+  "side": "from",
+  "name": "ابن سنان",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000592",
+  "side": "from",
+  "name": "ابن سنان",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000549",
+  "side": "from",
+  "name": "الخضر",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000583",
+  "side": "from",
+  "name": "وليد بياع الأسفاط",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n001821",
+  "side": "to",
+  "name": "الحجر",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000737",
+  "side": "to",
+  "name": "علي بن الحسان",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n067270",
+  "side": "to",
+  "name": "عتيبة",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000914",
+  "side": "from",
+  "name": "ابن طيار",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n037374",
+  "side": "to",
+  "name": "المثنى",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000582",
+  "side": "to",
+  "name": "الأنصاري",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000914",
+  "side": "from",
+  "name": "أبو عبد الرحمن",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000170",
+  "side": "from",
+  "name": "النهدي",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n000395",
+  "side": "from",
+  "name": "الحلبي",
+  "do": "unlink",
+  "why": "the name alone is not one man's, and no book here says who is meant"
+ },
+ {
+  "page": "n001025",
+  "side": "from",
+  "name": "بن الفضل",
+  "do": "drop",
+  "why": "a name broken off in reading, «إبراهيم بن الفضل»"
+ },
+ {
+  "page": "n000170",
+  "side": "from",
+  "name": "حمدان القلانسي",
+  "do": "add",
+  "link": "n000939",
+  "why": "khoei:25540 «وجعفر بن محمد، وحمدان القلانسي، وعبد الله بن عامر»"
+ },
+ {
+  "page": "n000931",
+  "side": "to",
+  "name": "محمد بن خالد البرقي",
+  "do": "add",
+  "link": "n000924",
+  "why": "khoei:32956 «بل روى عنه محمد بن خالد البرقي»"
+ },
+ {
+  "page": "n002348",
+  "side": "to",
+  "name": "علي بن مهزيار",
+  "do": "add",
+  "link": "n000690",
+  "why": "khoei:36463 «وروى عنه أبو عبد الله البرقي، والحسين بن سعيد، وعلي بن مهزيار»"
+ },
+ {
+  "page": "n000034",
+  "side": "from",
+  "name": "علي بن الحسن التيمي",
+  "do": "add",
+  "why": "khoei:22267, in his list of teachers"
+ },
+ {
+  "page": "n000250",
+  "side": "from",
+  "name": "محمد بن سالم",
+  "do": "add",
+  "why": "khoei:22361 and khoei:36460, in his lists of teachers"
+ },
+ {
+  "page": "n000205",
+  "side": "from",
+  "name": "الهيثم بن عبد الله النهدي",
+  "do": "add",
+  "why": "khoei:22795 «والهيثم بن عبد الله النهدي، والهيثم النهدي»"
+ },
+ {
+  "page": "n000492",
+  "side": "from",
+  "name": "حماد بن عثمان",
+  "do": "add",
+  "why": "khoei:26987, in his list of teachers; the dates do not allow the link"
+ },
+ {
+  "page": "n000317",
+  "side": "to",
+  "name": "محمد بن إسماعيل",
+  "do": "add",
+  "why": "khoei:36093, in his list of pupils"
+ },
+ {
+  "page": "n000023",
+  "side": "to",
+  "name": "أبان بن محمد بن أبان بن تغلب",
+  "do": "unlink",
+  "why": "al-Najāshī names Abān's grandson; the link led to al-Ḥasan b. ʿAlī b. Faḍḍāl"
+ },
+ {
+  "page": "n000097",
+  "side": "from",
+  "name": "أبو جعفر",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n000202",
+  "side": "from",
+  "name": "الحسن بن أبي حمزة",
+  "do": "unlink",
+  "why": "led to al-Ḥusayn b. Ḥamza, another name"
+ },
+ {
+  "page": "n000250",
+  "side": "from",
+  "name": "الحسن بن عبيد الله",
+  "do": "unlink",
+  "why": "led to al-Ḥusayn b. ʿUbayd Allāh; the book prints al-Ḥasan"
+ },
+ {
+  "page": "n000353",
+  "side": "to",
+  "name": "عمرو بن عثمان",
+  "do": "unlink",
+  "why": "led to ʿUmar b. ʿUthmān; al-Kashshī prints ʿAmr"
+ },
+ {
+  "page": "n000402",
+  "side": "to",
+  "name": "أبي القاسم",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n000447",
+  "side": "to",
+  "name": "أبو جعفر",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n015164",
+  "side": "to",
+  "name": "أبو جعفر",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n000459",
+  "side": "from",
+  "name": "أبو محمد",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n000549",
+  "side": "to",
+  "name": "الحجاج",
+  "do": "unlink",
+  "why": "led to al-Ḥajjāl, another name"
+ },
+ {
+  "page": "n000922",
+  "side": "from",
+  "name": "الحجاج",
+  "do": "unlink",
+  "why": "led to al-Ḥajjāl, another name"
+ },
+ {
+  "page": "n000024",
+  "side": "from",
+  "name": "أبي بكر",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n001139",
+  "side": "to",
+  "name": "أبو بكر",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n000065",
+  "side": "to",
+  "name": "أبو زكريا",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n001052",
+  "side": "from",
+  "name": "أبو العباس الكوفي",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n001405",
+  "side": "from",
+  "name": "أبو يعقوب",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n033350",
+  "side": "from",
+  "name": "عمر بن يزيد",
+  "do": "unlink",
+  "why": "led to ʿAmr b. Yazīd, another name"
+ },
+ {
+  "page": "n004805",
+  "side": "to",
+  "name": "أحمد بن عبد اللّه بن نمير",
+  "do": "unlink",
+  "why": "led to his brother Muḥammad"
+ },
+ {
+  "page": "n002800",
+  "side": "to",
+  "name": "أحمد بن محمد الرازي",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n039746",
+  "side": "to",
+  "name": "الحسن بن سعيد",
+  "do": "unlink",
+  "why": "led to al-Ḥusayn b. Saʿīd, another name"
+ },
+ {
+  "page": "n001203",
+  "side": "from",
+  "name": "أبو جعفر",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n000250",
+  "side": "to",
+  "name": "التلعكبري",
+  "do": "link",
+  "link": "n001209",
+  "why": "al-Tallaʿukbarī is Hārūn b. Mūsā"
+ },
+ {
+  "page": "n000514",
+  "side": "from",
+  "name": "الحسن بن مسلم",
+  "do": "link",
+  "link": "n037005",
+  "why": "«الحسن بن مسلم: … وروى عنه سليم الفراء» (khoei)"
+ },
+ {
+  "page": "n000642",
+  "side": "to",
+  "name": "ابن حاشر",
+  "do": "link",
+  "link": "n000233",
+  "why": "«أحمد بن عبدون المعروف بابن الحاشر» (fihrist:461)"
+ },
+ {
+  "page": "n031579",
+  "side": "to",
+  "name": "ابن حاشر",
+  "do": "link",
+  "link": "n000233",
+  "why": "«أحمد بن عبدون المعروف بابن الحاشر» (fihrist:461)"
+ },
+ {
+  "page": "n000974",
+  "side": "from",
+  "name": "عبد الله بن عامر",
+  "do": "link",
+  "link": "n000594",
+  "why": "the name printed; it had been led to ʿAbd Allāh b. ʿUmayr"
+ },
+ {
+  "page": "n001149",
+  "side": "to",
+  "name": "الحسين بن نعيم",
+  "do": "link",
+  "link": "n032505",
+  "why": "«روى عن مسمع أبي سيار» in al-Ḥusayn b. Nuʿaym al-Ṣaḥḥāf"
+ },
+ {
+  "page": "n001223",
+  "side": "to",
+  "name": "جعفر بن يحيى",
+  "do": "link",
+  "link": "n000348",
+  "why": "his son: «جعفر بن يحيى بن العلاء … وأبوه أيضا»"
+ },
+ {
+  "page": "n003313",
+  "side": "to",
+  "name": "السيد كمال الدين المرتضى",
+  "do": "link",
+  "link": "n013731",
+  "why": "«ابنه السيد كمال الدين المرتضى» (ardabili:1510)"
+ },
+ {
+  "page": "n004771",
+  "side": "to",
+  "name": "عبد الله",
+  "do": "link",
+  "link": "n009454",
+  "why": "«عبد الله بن إدريس عن أبيه إدريس بن عبد الله الأودي» (ardabili:2152)"
+ },
+ {
+  "page": "n036032",
+  "side": "from",
+  "name": "الحسن بن سيف",
+  "do": "link",
+  "link": "n031034",
+  "why": "«وروى عنه الحسن بن علي الكوفي» in his entry"
+ },
+ {
+  "page": "n066498",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n025343",
+  "why": "«محمد بن الحسن بن علي بن مهزيار: روى عن أبيه الحسن»"
+ },
+ {
+  "page": "n067356",
+  "side": "to",
+  "name": "الفضيل بن يسار",
+  "do": "link",
+  "link": "n000871",
+  "why": "the name printed; it had been led to al-Faḍl b. Yasār"
+ },
+ {
+  "page": "n001232",
+  "side": "from",
+  "name": "الحسن بن زياد الصيقل",
+  "do": "link",
+  "link": "n031481",
+  "why": "«روى عنه يونس بن عبد الرحمن» in his entry"
+ },
+ {
+  "page": "n005493",
+  "side": "to",
+  "name": "علي بن معبد",
+  "do": "link",
+  "link": "n000742",
+  "why": "the name printed; it had been led to ʿAlī b. Muʿallā"
+ },
+ {
+  "page": "n003654",
+  "side": "to",
+  "name": "أحمد بن إبراهيم بن إدريس",
+  "do": "link",
+  "link": "n036375",
+  "why": "his son, who has an entry of his own"
+ },
+ {
+  "page": "n015700",
+  "side": "to",
+  "name": "علي بن الحسن العبدي",
+  "do": "link",
+  "link": "n002801",
+  "why": "the name printed; it had been led to ʿAlī b. al-Ḥasan b. Faḍḍāl"
+ },
+ {
+  "page": "n000276",
+  "side": "from",
+  "name": "علي بن النعمان الرازي",
+  "do": "link",
+  "link": "n026068",
+  "why": "the name printed; it had been led to ʿAlī b. al-Nuʿmān al-Nakhaʿī"
+ },
+ {
+  "page": "n000779",
+  "side": "to",
+  "name": "حريز",
+  "do": "link",
+  "link": "n000399",
+  "why": "Ḥarīz b. ʿAbd Allāh; it had been led to Yaʿqūb b. Yazīd"
+ },
+ {
+  "page": "n000220",
+  "side": "from",
+  "name": "عنه",
+  "do": "name",
+  "name_ar": "هشام بن سالم الجواليقي",
+  "why": "«عنه» is no name; the row is Hishām b. Sālim’s"
+ },
+ {
+  "page": "n001535",
+  "side": "from",
+  "name": "أبو جعفر",
+  "do": "drop",
+  "why": "the Imam speaks of Salmān; Salmān does not narrate from him"
+ },
+ {
+  "page": "n001144",
+  "side": "imams",
+  "name": "جعفر بن محمد الصادق",
+  "do": "drop",
+  "why": "his father narrated from him, not he: «روى أبوه عن أبي عبد الله» (najashi:1159)"
+ },
+ {
+  "page": "n003321",
+  "side": "imams",
+  "name": "جعفر بن محمد الصادق",
+  "do": "drop",
+  "why": "his father narrated from him, not he: «روى أبوه عن أبي عبد الله» (ardabili:1519)"
+ },
+ {
+  "page": "n032481",
+  "side": "imams",
+  "name": "جعفر بن محمد الصادق",
+  "do": "drop",
+  "why": "his father narrated from him, not he: «روى أبوه عن أبي عبد الله وأبي الحسن» (najashi:148)"
+ },
+ {
+  "page": "n032481",
+  "side": "imams",
+  "name": "موسى بن جعفر الكاظم",
+  "do": "drop",
+  "why": "his father narrated from him, not he: «روى أبوه عن أبي عبد الله وأبي الحسن» (najashi:148)"
+ },
+ {
+  "page": "n000087",
+  "side": "imams",
+  "name": "جعفر بن محمد الصادق",
+  "do": "drop",
+  "why": "his father narrated from him, not he: «وروى أبو قتادة عن أبي عبد الله وأبي الحسن» (najashi:90)"
+ },
+ {
+  "page": "n000087",
+  "side": "imams",
+  "name": "موسى بن جعفر الكاظم",
+  "do": "drop",
+  "why": "his father narrated from him, not he: «وروى أبو قتادة عن أبي عبد الله وأبي الحسن» (najashi:90)"
+ },
+ {
+  "page": "n000060",
+  "side": "from",
+  "name": "أبو شبل",
+  "do": "unlink",
+  "why": "led to ʿAlqama b. Qays, a companion of Imam ʿAlī; the books say only «أبي شبل»"
+ },
+ {
+  "page": "n000556",
+  "side": "from",
+  "name": "أبو شبل",
+  "do": "unlink",
+  "why": "led to ʿAlqama b. Qays, a companion of Imam ʿAlī; the books say only «أبي شبل»"
+ },
+ {
+  "page": "n011643",
+  "side": "from",
+  "name": "محمد بن حمزة العلوي",
+  "do": "drop",
+  "why": "al-Khoei: a fault of the printing; in the other copies it is Ḥamza b. Muḥammad al-ʿAlawī, who narrates from him"
+ },
+ {
+  "page": "n012080",
+  "side": "from",
+  "name": "أبو موسى عيسى بن أحمد بن منصور",
+  "do": "link",
+  "link": "n000833",
+  "why": "al-Najāshī heads that man «عيسى بن أحمد بن عيسى بن المنصور، أبو موسى»"
+ },
+ {
+  "page": "n002874",
+  "side": "from",
+  "name": "عمر",
+  "do": "drop",
+  "why": "al-Najāshī: «روى عن أبي عبد الله عليه السلام وعُمِّر», he lived long; the verb was read as a man's name"
+ },
+ {
+  "page": "n001056",
+  "side": "to",
+  "name": "Hamid",
+  "do": "drop",
+  "why": "a stray phrase of the first reading, not a man any book here names among his pupils"
+ },
+ {
+  "page": "n001056",
+  "side": "to",
+  "name": "Ibn al-Washa",
+  "do": "drop",
+  "why": "a stray phrase of the first reading, not a man any book here names among his pupils"
+ },
+ {
+  "page": "n001056",
+  "side": "to",
+  "name": "al-Tali' al-Kubra",
+  "do": "drop",
+  "why": "a stray phrase of the first reading, not a man any book here names among his pupils"
+ },
+ {
+  "page": "n000509",
+  "side": "to",
+  "name": "حماد بن زياد",
+  "do": "name",
+  "name_ar": "حماد بن زيد",
+  "why": "the row leads to Ḥammād b. Zayd; «زياد» is a misprint"
+ },
+ {
+  "page": "n028836",
+  "side": "from",
+  "name": "عبد الرحمن بن زيد",
+  "do": "link",
+  "link": "n028129",
+  "why": "khoei:28307 names Muḥammad b. al-Fuḍayl among those who narrate from ʿAbd al-Raḥmān b. Zayd b. Aslam"
+ },
+ {
+  "page": "n000854",
+  "side": "from",
+  "name": "علي بن جعفر",
+  "do": "link",
+  "link": "n000688",
+  "why": "the row is ʿAlī b. Jaʿfar b. Muḥammad"
+ },
+ {
+  "page": "n000515",
+  "side": "from",
+  "name": "أحمد بن بشير",
+  "do": "link",
+  "link": "n026618",
+  "why": "Aḥmad b. Bashīr al-Barqī"
+ },
+ {
+  "page": "n000239",
+  "side": "to",
+  "name": "الحسين بن عبيد الله",
+  "do": "drop",
+  "why": "only the first link of the author’s own route to the book, not said to be a pupil: the route goes on through others before it reaches him"
+ },
+ {
+  "page": "n000640",
+  "side": "to",
+  "name": "القاضي أبو الحسين محمد بن عثمان بن الحسن",
+  "do": "drop",
+  "why": "only the first link of the author’s own route to the book, not said to be a pupil: the route goes on through others before it reaches him"
+ },
+ {
+  "page": "n000826",
+  "side": "to",
+  "name": "محمد بن عثمان",
+  "do": "drop",
+  "why": "only the first link of the author’s own route to the book, not said to be a pupil: the route goes on through others before it reaches him"
+ },
+ {
+  "page": "n001173",
+  "side": "to",
+  "name": "محمد بن جعفر",
+  "do": "drop",
+  "why": "only the first link of the author’s own route to the book, not said to be a pupil: the route goes on through others before it reaches him"
+ },
+ {
+  "page": "n001233",
+  "side": "to",
+  "name": "الحسين بن عبيد الله",
+  "do": "drop",
+  "why": "only the first link of the author’s own route to the book, not said to be a pupil: the route goes on through others before it reaches him"
+ },
+ {
+  "page": "n001292",
+  "side": "to",
+  "name": "الحسين بن عبيد الله",
+  "do": "drop",
+  "why": "only the first link of the author’s own route to the book, not said to be a pupil: the route goes on through others before it reaches him"
+ },
+ {
+  "page": "n001427",
+  "side": "to",
+  "name": "الحسين بن عبيد الله",
+  "do": "drop",
+  "why": "only the first link of the author’s own route to the book, not said to be a pupil: the route goes on through others before it reaches him"
+ },
+ {
+  "page": "n037090",
+  "side": "to",
+  "name": "ابن أبي جيد",
+  "do": "drop",
+  "why": "only the first link of the author’s own route to the book, not said to be a pupil: the route goes on through others before it reaches him"
+ },
+ {
+  "page": "n008777",
+  "side": "from",
+  "name": "أبو الحسن",
+  "do": "drop",
+  "why": "khoei:27823: this is his own kunya, not a teacher"
+ },
+ {
+  "page": "n000163",
+  "side": "from",
+  "name": "جده",
+  "do": "link",
+  "link": "n001214",
+  "why": "a relative named by kinship: الحسن بن محمد بن يحيى بن الحسن / يحيى بن الحسن بن جعفر, by the lineage in the books"
+ },
+ {
+  "page": "n000508",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n027635",
+  "why": "a relative named by kinship: سليمان بن جعفر بن إبراهيم / جعفر بن إبراهيم الجعفري الهاشمي المدني, by the lineage in the books"
+ },
+ {
+  "page": "n000631",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000272",
+  "why": "a relative named by kinship: عبد الله بن أحمد بن عامر / أحمد بن عامر بن سليمان, by the lineage in the books"
+ },
+ {
+  "page": "n001116",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000064",
+  "why": "a relative named by kinship: موسى بن إسماعيل / إسماعيل بن موسى بن جعفر, by the lineage in the books"
+ },
+ {
+  "page": "n006857",
+  "side": "to",
+  "name": "محمد ابنه",
+  "do": "link",
+  "link": "n012477",
+  "why": "a relative named by kinship: الحسين بن علي بن الحسين بن علي / محمد بن الحسين بن علي بن الحسين, by the lineage in the books"
+ },
+ {
+  "page": "n009718",
+  "side": "to",
+  "name": "ابنه عيسى",
+  "do": "link",
+  "link": "n000826",
+  "why": "a relative named by kinship: عبد الله بن محمد بن عمر / عيسى بن عبد الله بن عمر, by the lineage in the books"
+ },
+ {
+  "page": "n000519",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n001022",
+  "why": "a relative named by kinship: سهل بن اليسع / محمد بن سهل بن اليسع الأشعري القمي, by the lineage in the books"
+ },
+ {
+  "page": "n000826",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n009718",
+  "why": "a relative named by kinship: عيسى بن عبد الله بن عمر / عبد الله بن محمد بن عمر, by the lineage in the books"
+ },
+ {
+  "page": "n012477",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n006857",
+  "why": "a relative named by kinship: محمد بن الحسين بن علي بن الحسين / الحسين بن علي بن الحسين بن علي, by the lineage in the books"
+ },
+ {
+  "page": "n013095",
+  "side": "to",
+  "name": "ابنه عبد الله",
+  "do": "link",
+  "link": "n009718",
+  "why": "a relative named by kinship: محمد بن عمر بن علي / عبد الله بن محمد بن عمر, by the lineage in the books"
+ },
+ {
+  "page": "n000216",
+  "side": "to",
+  "name": "أخوه على بن الحسن",
+  "do": "link",
+  "link": "n000702",
+  "why": "a relative named by kinship: أحمد بن الحسن بن علي بن فضال / علي بن الحسن بن علي بن فضال, by the lineage in the books"
+ },
+ {
+  "page": "n000220",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n035674",
+  "why": "a relative named by kinship: أحمد بن محمد بن عيسى الأشعري / محمد بن عيسى بن عبد الله الأشعري, by the lineage in the books"
+ },
+ {
+  "page": "n000257",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n001071",
+  "why": "a relative named by kinship: أحمد بن داود بن علي القمي / محمد بن أحمد بن داود بن علي, by the lineage in the books"
+ },
+ {
+  "page": "n000339",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n001996",
+  "why": "a relative named by kinship: جعفر بن محمد بن جعفر بن موسى / محمد بن قولويه الجمال, by the lineage in the books"
+ },
+ {
+  "page": "n000597",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n000975",
+  "why": "a relative named by kinship: عبد الله بن جعفر الحميري / محمد بن عبد الله بن جعفر الحميري, by the lineage in the books"
+ },
+ {
+  "page": "n000702",
+  "side": "from",
+  "name": "أخيه أحمد",
+  "do": "link",
+  "link": "n000216",
+  "why": "a relative named by kinship: علي بن الحسن بن علي بن فضال / أحمد بن الحسن بن علي بن فضال, by the lineage in the books"
+ },
+ {
+  "page": "n000702",
+  "side": "from",
+  "name": "أخيه أحمد بن الحسن بن علي",
+  "do": "link",
+  "link": "n000216",
+  "why": "a relative named by kinship: علي بن الحسن بن علي بن فضال / أحمد بن الحسن بن علي بن فضال, by the lineage in the books"
+ },
+ {
+  "page": "n000702",
+  "side": "from",
+  "name": "أخيه محمد",
+  "do": "link",
+  "link": "n003049",
+  "why": "a relative named by kinship: علي بن الحسن بن علي بن فضال / محمد بن الحسن بن علي بن فضال, by the lineage in the books"
+ },
+ {
+  "page": "n001075",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000710",
+  "why": "a relative named by kinship: محمد بن علي بن الحسين بن بابويه / علي بن الحسين بن موسى بن بابويه, by the lineage in the books"
+ },
+ {
+  "page": "n002363",
+  "side": "from",
+  "name": "أبيه الحسن",
+  "do": "link",
+  "link": "n002358",
+  "why": "a relative named by kinship: علي بن الحسن بن علي الكوفي / الحسن بن علي بن عبد الله, by the lineage in the books"
+ },
+ {
+  "page": "n003049",
+  "side": "to",
+  "name": "علي أخوه",
+  "do": "link",
+  "link": "n000702",
+  "why": "a relative named by kinship: محمد بن الحسن بن علي بن فضال / علي بن الحسن بن علي بن فضال, by the lineage in the books"
+ },
+ {
+  "page": "n009718",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n013095",
+  "why": "a relative named by kinship: عبد الله بن محمد بن عمر / محمد بن عمر بن علي, by the lineage in the books"
+ },
+ {
+  "page": "n039518",
+  "side": "to",
+  "name": "ابنه حنان",
+  "do": "link",
+  "link": "n000402",
+  "why": "a relative named by kinship: سدير بن حكيم بن صهيب الصيرفي / حنان بن سدير بن حكيم بن صهيب, by the lineage in the books"
+ },
+ {
+  "page": "n000034",
+  "side": "to",
+  "name": "ابنه علي",
+  "do": "link",
+  "link": "n000706",
+  "why": "a relative named by kinship: إبراهيم بن هاشم / علي بن إبراهيم بن هاشم, by the lineage in the books"
+ },
+ {
+  "page": "n000048",
+  "side": "to",
+  "name": "ابنه يحيى",
+  "do": "link",
+  "link": "n000943",
+  "why": "a relative named by kinship: إبراهيم بن أبي البلاد / يحيى بن إبراهيم بن أبي البلاد, by the lineage in the books"
+ },
+ {
+  "page": "n000105",
+  "side": "from",
+  "name": "أخيه الحسين",
+  "do": "link",
+  "link": "n006680",
+  "why": "a relative named by kinship: الحسن بن علي بن يقطين بن موسى / الحسين بن علي بن يقطين, by the lineage in the books"
+ },
+ {
+  "page": "n000222",
+  "side": "from",
+  "name": "أبيه الحسين",
+  "do": "link",
+  "link": "n037092",
+  "why": "a relative named by kinship: أحمد بن الحسين بن عمر بن يزيد / الحسين بن عمر, by the lineage in the books"
+ },
+ {
+  "page": "n000290",
+  "side": "to",
+  "name": "ابنه علي بن أسباط",
+  "do": "link",
+  "link": "n036080",
+  "why": "a relative named by kinship: أسباط بن سالم بياع الزطي / علي بن أسباط بن سالم, by the lineage in the books"
+ },
+ {
+  "page": "n000319",
+  "side": "to",
+  "name": "ابنه عمرو",
+  "do": "link",
+  "link": "n000804",
+  "why": "a relative named by kinship: ثابت بن هرمز / عمرو بن ثابت بن هرمز, by the lineage in the books"
+ },
+ {
+  "page": "n000402",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n039518",
+  "why": "a relative named by kinship: حنان بن سدير بن حكيم بن صهيب / سدير بن حكيم بن صهيب الصيرفي, by the lineage in the books"
+ },
+ {
+  "page": "n000402",
+  "side": "from",
+  "name": "أبيه سدير",
+  "do": "link",
+  "link": "n039518",
+  "why": "a relative named by kinship: حنان بن سدير بن حكيم بن صهيب / سدير بن حكيم بن صهيب الصيرفي, by the lineage in the books"
+ },
+ {
+  "page": "n000529",
+  "side": "to",
+  "name": "علي ابنه",
+  "do": "link",
+  "link": "n000756",
+  "why": "a relative named by kinship: سيف بن عميرة النخعي / علي بن سيف بن عميرة النخعي, by the lineage in the books"
+ },
+ {
+  "page": "n000529",
+  "side": "to",
+  "name": "ابنه الحسين",
+  "do": "link",
+  "link": "n066775",
+  "why": "a relative named by kinship: سيف بن عميرة النخعي / الحسين بن سيف بن عميرة, by the lineage in the books"
+ },
+ {
+  "page": "n000529",
+  "side": "to",
+  "name": "ابنه الحسن",
+  "do": "link",
+  "link": "n031034",
+  "why": "a relative named by kinship: سيف بن عميرة النخعي / الحسن بن سيف بن عميرة, by the lineage in the books"
+ },
+ {
+  "page": "n000535",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n000903",
+  "why": "a relative named by kinship: سالم بن أبي سلمة الكندي السجستاني / محمد بن سالم بن أبي سلمة الكندي, by the lineage in the books"
+ },
+ {
+  "page": "n000606",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n027612",
+  "why": "a relative named by kinship: عبد الله بن بكير بن أعين / بكير بن أعين, by the lineage in the books"
+ },
+ {
+  "page": "n000690",
+  "side": "to",
+  "name": "ابنه الحسن",
+  "do": "link",
+  "link": "n066498",
+  "why": "a relative named by kinship: علي بن مهزيار / الحسن بن علي بن مهزيار, by the lineage in the books"
+ },
+ {
+  "page": "n000702",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000085",
+  "why": "a relative named by kinship: علي بن الحسن بن علي بن فضال / الحسن بن علي بن فضال, by the lineage in the books"
+ },
+ {
+  "page": "n000841",
+  "side": "to",
+  "name": "ابنه علي",
+  "do": "link",
+  "link": "n000737",
+  "why": "a relative named by kinship: عقبة بن خالد الأسدي / علي بن عقبة بن خالد الأسدي, by the lineage in the books"
+ },
+ {
+  "page": "n000922",
+  "side": "from",
+  "name": "جعفر بن عيسى أخيه",
+  "do": "link",
+  "link": "n004326",
+  "why": "a relative named by kinship: محمد بن عيسى بن عبيد بن يقطين / جعفر بن عيسى بن عبيد, by the lineage in the books"
+ },
+ {
+  "page": "n000975",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000597",
+  "why": "a relative named by kinship: محمد بن عبد الله بن جعفر الحميري / عبد الله بن جعفر الحميري, by the lineage in the books"
+ },
+ {
+  "page": "n001071",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000257",
+  "why": "a relative named by kinship: محمد بن أحمد بن داود بن علي / أحمد بن داود بن علي القمي, by the lineage in the books"
+ },
+ {
+  "page": "n001163",
+  "side": "to",
+  "name": "محمد ابنه",
+  "do": "link",
+  "link": "n001012",
+  "why": "a relative named by kinship: مرازم بن حكيم / محمد بن مرازم بن حكيم الساباطي الأزدي, by the lineage in the books"
+ },
+ {
+  "page": "n001224",
+  "side": "from",
+  "name": "أبيه عمران بن علي",
+  "do": "link",
+  "link": "n007170",
+  "why": "a relative named by kinship: يحيى بن عمران بن علي / عمران بن علي, by the lineage in the books"
+ },
+ {
+  "page": "n002252",
+  "side": "to",
+  "name": "ابنه الفضل",
+  "do": "link",
+  "link": "n002912",
+  "why": "a relative named by kinship: إسماعيل بن الفضل الهاشمي / الفضل بن إسماعيل الهاشمي, by the lineage in the books"
+ },
+ {
+  "page": "n004230",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000706",
+  "why": "a relative named by kinship: أحمد بن علي بن إبراهيم / علي بن إبراهيم بن هاشم, by the lineage in the books"
+ },
+ {
+  "page": "n006185",
+  "side": "to",
+  "name": "ابنه الحسين",
+  "do": "link",
+  "link": "n006575",
+  "why": "a relative named by kinship: الحسن بن عاصم / الحسين بن الحسن بن عاصم, by the lineage in the books"
+ },
+ {
+  "page": "n006680",
+  "side": "to",
+  "name": "أخوه الحسن",
+  "do": "link",
+  "link": "n000105",
+  "why": "a relative named by kinship: الحسين بن علي بن يقطين / الحسن بن علي بن يقطين بن موسى, by the lineage in the books"
+ },
+ {
+  "page": "n006680",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000741",
+  "why": "a relative named by kinship: الحسين بن علي بن يقطين / علي بن يقطين بن موسى البغدادي, by the lineage in the books"
+ },
+ {
+  "page": "n007784",
+  "side": "to",
+  "name": "ابنه يحيى",
+  "do": "link",
+  "link": "n001215",
+  "why": "a relative named by kinship: زكريا بن شيبان / يحيى بن زكريا بن شيبان, by the lineage in the books"
+ },
+ {
+  "page": "n015164",
+  "side": "to",
+  "name": "ابنه الحسن",
+  "do": "link",
+  "link": "n000086",
+  "why": "a relative named by kinship: علي بن أبي حمزة البطائني / الحسن بن علي بن أبي حمزة, by the lineage in the books"
+ },
+ {
+  "page": "n031678",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n001068",
+  "why": "a relative named by kinship: أحمد بن محمد بن الحسن / محمد بن الحسن بن أحمد بن الوليد, by the lineage in the books"
+ },
+ {
+  "page": "n031678",
+  "side": "from",
+  "name": "أبوه (والده)",
+  "do": "link",
+  "link": "n001068",
+  "why": "a relative named by kinship: أحمد بن محمد بن الحسن / محمد بن الحسن بن أحمد بن الوليد, by the lineage in the books"
+ },
+ {
+  "page": "n031678",
+  "side": "from",
+  "name": "أبيه (محمد بن الحسن بن الوليد)",
+  "do": "link",
+  "link": "n001068",
+  "why": "a relative named by kinship: أحمد بن محمد بن الحسن / محمد بن الحسن بن أحمد بن الوليد, by the lineage in the books"
+ },
+ {
+  "page": "n066619",
+  "side": "to",
+  "name": "محمد ابنه",
+  "do": "link",
+  "link": "n000998",
+  "why": "a relative named by kinship: هيثم بن عروة التميمي كوفي / محمد بن الهيثم بن عروة التميمي, by the lineage in the books"
+ },
+ {
+  "page": "n066775",
+  "side": "from",
+  "name": "أخيه على",
+  "do": "link",
+  "link": "n000756",
+  "why": "a relative named by kinship: الحسين بن سيف بن عميرة / علي بن سيف بن عميرة النخعي, by the lineage in the books"
+ },
+ {
+  "page": "n066775",
+  "side": "from",
+  "name": "علي أخيه",
+  "do": "link",
+  "link": "n000756",
+  "why": "a relative named by kinship: الحسين بن سيف بن عميرة / علي بن سيف بن عميرة النخعي, by the lineage in the books"
+ },
+ {
+  "page": "n066775",
+  "side": "to",
+  "name": "أخوه علي",
+  "do": "link",
+  "link": "n000756",
+  "why": "a relative named by kinship: الحسين بن سيف بن عميرة / علي بن سيف بن عميرة النخعي, by the lineage in the books"
+ },
+ {
+  "page": "n066775",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000529",
+  "why": "a relative named by kinship: الحسين بن سيف بن عميرة / سيف بن عميرة النخعي, by the lineage in the books"
+ },
+ {
+  "page": "n000069",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000786",
+  "why": "a relative named by kinship: إسماعيل بن عمر بن أبان الكلبي / عمر بن أبان الكلبي, by the lineage in the books"
+ },
+ {
+  "page": "n000267",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n007304",
+  "why": "a relative named by kinship: أحمد بن عمر بن أبي شعبة الحلبي / عمر بن أبي شعبة الحلبي, by the lineage in the books"
+ },
+ {
+  "page": "n000389",
+  "side": "from",
+  "name": "أبيه حمران",
+  "do": "link",
+  "link": "n001821",
+  "why": "a relative named by kinship: حمزة بن حمران بن أعين الشيباني / حمران, by the lineage in the books"
+ },
+ {
+  "page": "n000465",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000488",
+  "why": "a relative named by kinship: رومي بن زرارة بن أعين الشيباني / زرارة بن أعين, by the lineage in the books"
+ },
+ {
+  "page": "n000581",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n003352",
+  "why": "a relative named by kinship: عبد الله بن ميمون بن الأسود القداح / ميمون القداح, by the lineage in the books"
+ },
+ {
+  "page": "n000690",
+  "side": "to",
+  "name": "إبراهيم أخوه",
+  "do": "link",
+  "link": "n000033",
+  "why": "a relative named by kinship: علي بن مهزيار / إبراهيم بن مهزيار, by the lineage in the books"
+ },
+ {
+  "page": "n000756",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000529",
+  "why": "a relative named by kinship: علي بن سيف بن عميرة النخعي / سيف بن عميرة النخعي, by the lineage in the books"
+ },
+ {
+  "page": "n000756",
+  "side": "from",
+  "name": "أخيه الحسين",
+  "do": "link",
+  "link": "n066775",
+  "why": "a relative named by kinship: علي بن سيف بن عميرة النخعي / الحسين بن سيف بن عميرة, by the lineage in the books"
+ },
+ {
+  "page": "n000756",
+  "side": "to",
+  "name": "أخوه الحسين",
+  "do": "link",
+  "link": "n066775",
+  "why": "a relative named by kinship: علي بن سيف بن عميرة النخعي / الحسين بن سيف بن عميرة, by the lineage in the books"
+ },
+ {
+  "page": "n000775",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n001186",
+  "why": "a relative named by kinship: عباس بن الوليد بن صبيح / وليد بن صبيح, by the lineage in the books"
+ },
+ {
+  "page": "n000804",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000319",
+  "why": "a relative named by kinship: عمرو بن ثابت بن هرمز / ثابت بن هرمز, by the lineage in the books"
+ },
+ {
+  "page": "n000943",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000048",
+  "why": "a relative named by kinship: يحيى بن إبراهيم بن أبي البلاد / إبراهيم بن أبي البلاد, by the lineage in the books"
+ },
+ {
+  "page": "n000998",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n066619",
+  "why": "a relative named by kinship: محمد بن الهيثم بن عروة التميمي / هيثم بن عروة التميمي كوفي, by the lineage in the books"
+ },
+ {
+  "page": "n001012",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n001163",
+  "why": "a relative named by kinship: محمد بن مرازم بن حكيم الساباطي الأزدي / مرازم بن حكيم, by the lineage in the books"
+ },
+ {
+  "page": "n001231",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n014861",
+  "why": "a relative named by kinship: يونس بن يعقوب بن قيس / يعقوب بن قيس, by the lineage in the books"
+ },
+ {
+  "page": "n001231",
+  "side": "from",
+  "name": "يوسف أخيه",
+  "do": "link",
+  "link": "n040890",
+  "why": "a relative named by kinship: يونس بن يعقوب بن قيس / يوسف بن يعقوب, by the lineage in the books"
+ },
+ {
+  "page": "n040890",
+  "side": "to",
+  "name": "يونس أخوه",
+  "do": "link",
+  "link": "n001231",
+  "why": "a relative named by kinship: يوسف بن يعقوب / يونس بن يعقوب بن قيس, by the lineage in the books"
+ },
+ {
+  "page": "n002058",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n002117",
+  "why": "a relative named by kinship: عبد الرحمان بن سالم الأشل / سالم الأشل, by the lineage in the books"
+ },
+ {
+  "page": "n002912",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n002252",
+  "why": "a relative named by kinship: الفضل بن إسماعيل الهاشمي / إسماعيل بن الفضل الهاشمي, by the lineage in the books"
+ },
+ {
+  "page": "n007564",
+  "side": "to",
+  "name": "أخوه مهران",
+  "do": "link",
+  "link": "n014226",
+  "why": "a relative named by kinship: رباح بن أبي نصر السكوني الكوفي / مهران بن أبي نصر, by the lineage in the books"
+ },
+ {
+  "page": "n014226",
+  "side": "from",
+  "name": "أخيه رباح",
+  "do": "link",
+  "link": "n007564",
+  "why": "a relative named by kinship: مهران بن أبي نصر / رباح بن أبي نصر السكوني الكوفي, by the lineage in the books"
+ },
+ {
+  "page": "n016092",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n003629",
+  "why": "a relative named by kinship: سفيان بن إبراهيم بن مرثد الأزدي الجريري / إبراهيم بن مرثد الكندي الأزدي, by the lineage in the books"
+ },
+ {
+  "page": "n000507",
+  "side": "to",
+  "name": "ابنه محمد بن سليمان",
+  "do": "link",
+  "link": "n001013",
+  "why": "a relative named by kinship: سليمان بن عبد الله الديلمي / محمد بن سليمان بن عبد الله الديلمي, by the lineage in the books"
+ },
+ {
+  "page": "n000507",
+  "side": "to",
+  "name": "محمد ابنه",
+  "do": "link",
+  "link": "n001013",
+  "why": "a relative named by kinship: سليمان بن عبد الله الديلمي / محمد بن سليمان بن عبد الله الديلمي, by the lineage in the books"
+ },
+ {
+  "page": "n000507",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n001013",
+  "why": "a relative named by kinship: سليمان بن عبد الله الديلمي / محمد بن سليمان بن عبد الله الديلمي, by the lineage in the books"
+ },
+ {
+  "page": "n001013",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000507",
+  "why": "a relative named by kinship: محمد بن سليمان بن عبد الله الديلمي / سليمان بن عبد الله الديلمي, by the lineage in the books"
+ },
+ {
+  "page": "n001068",
+  "side": "to",
+  "name": "أحمد ابنه",
+  "do": "link",
+  "link": "n031678",
+  "why": "a relative named by kinship: محمد بن الحسن بن أحمد بن الوليد / أحمد بن محمد بن الحسن, by the lineage in the books"
+ },
+ {
+  "page": "n004326",
+  "side": "to",
+  "name": "محمد بن عيسى بن عبيد أخوه",
+  "do": "link",
+  "link": "n000922",
+  "why": "a relative named by kinship: جعفر بن عيسى بن عبيد / محمد بن عيسى بن عبيد بن يقطين, by the lineage in the books"
+ },
+ {
+  "page": "n034836",
+  "side": "to",
+  "name": "أحمد ابنه",
+  "do": "link",
+  "link": "n016517",
+  "why": "a relative named by kinship: محمد بن يحيى أبو جعفر العطار القمي / أحمد بن محمد بن يحيى العطار القمي, by the lineage in the books"
+ },
+ {
+  "page": "n000033",
+  "side": "from",
+  "name": "أخيه علي",
+  "do": "link",
+  "link": "n000690",
+  "why": "a relative named by kinship: إبراهيم بن مهزيار / علي بن مهزيار, by the lineage in the books"
+ },
+ {
+  "page": "n000033",
+  "side": "from",
+  "name": "علي بن مهزيار أخيه",
+  "do": "link",
+  "link": "n000690",
+  "why": "a relative named by kinship: إبراهيم بن مهزيار / علي بن مهزيار, by the lineage in the books"
+ },
+ {
+  "page": "n000033",
+  "side": "from",
+  "name": "داود أخيه",
+  "do": "link",
+  "link": "n068087",
+  "why": "a relative named by kinship: إبراهيم بن مهزيار / داود بن مهزيار, by the lineage in the books"
+ },
+ {
+  "page": "n000086",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n015164",
+  "why": "a relative named by kinship: الحسن بن علي بن أبي حمزة / علي بن أبي حمزة البطائني, by the lineage in the books"
+ },
+ {
+  "page": "n000445",
+  "side": "to",
+  "name": "علي أخوه",
+  "do": "link",
+  "link": "n000745",
+  "why": "a relative named by kinship: داود بن النعمان / علي بن النعمان الاعلم النخعي, by the lineage in the books"
+ },
+ {
+  "page": "n000706",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000034",
+  "why": "a relative named by kinship: علي بن إبراهيم بن هاشم / إبراهيم بن هاشم, by the lineage in the books"
+ },
+ {
+  "page": "n000706",
+  "side": "from",
+  "name": "أبيه (إبراهيم بن هاشم)",
+  "do": "link",
+  "link": "n000034",
+  "why": "a relative named by kinship: علي بن إبراهيم بن هاشم / إبراهيم بن هاشم, by the lineage in the books"
+ },
+ {
+  "page": "n000709",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000973",
+  "why": "a relative named by kinship: علي بن أبي القاسم عبد الله / محمد بن أبي القاسم عبيد الله, by the lineage in the books"
+ },
+ {
+  "page": "n001037",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n037183",
+  "why": "a relative named by kinship: محمد بن حماد بن زيد الحارثي / حماد بن زيد بن عقيل الحارثي الكوفي, by the lineage in the books"
+ },
+ {
+  "page": "n002316",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000971",
+  "why": "a relative named by kinship: جعفر بن محمد بن مسعود العياشي / محمد بن مسعود بن محمد بن عياش, by the lineage in the books"
+ },
+ {
+  "page": "n003120",
+  "side": "from",
+  "name": "أبيه عثمان بن سعيد",
+  "do": "link",
+  "link": "n002722",
+  "why": "a relative named by kinship: محمد بن عثمان بن سعيد العمري / عثمان بن سعيد العمري, by the lineage in the books"
+ },
+ {
+  "page": "n004447",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n036571",
+  "why": "a relative named by kinship: سعد بن إسماعيل بن عيسى / إسماعيل بن عيسى, by the lineage in the books"
+ },
+ {
+  "page": "n016517",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n034836",
+  "why": "a relative named by kinship: أحمد بن محمد بن يحيى العطار القمي / محمد بن يحيى أبو جعفر العطار القمي, by the lineage in the books"
+ },
+ {
+  "page": "n067268",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n011896",
+  "why": "a relative named by kinship: إبراهيم بن محرز الجعفي / محمد بن إبراهيم الجعفي, by the lineage in the books"
+ },
+ {
+  "page": "n000205",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000924",
+  "why": "a relative named by kinship: أحمد بن محمد بن خالد البرقي / محمد بن خالد بن عبد الرحمن, by the lineage in the books"
+ },
+ {
+  "page": "n000737",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000841",
+  "why": "a relative named by kinship: علي بن عقبة بن خالد الأسدي / عقبة بن خالد الأسدي, by the lineage in the books"
+ },
+ {
+  "page": "n000891",
+  "side": "from",
+  "name": "الحسن بن راشد جده",
+  "do": "link",
+  "link": "n016072",
+  "why": "a relative named by kinship: القاسم بن يحيى بن الحسن بن راشد / الحسن بن راشد, by the lineage in the books"
+ },
+ {
+  "page": "n000891",
+  "side": "from",
+  "name": "جده الحسن بن راشد",
+  "do": "link",
+  "link": "n016072",
+  "why": "a relative named by kinship: القاسم بن يحيى بن الحسن بن راشد / الحسن بن راشد, by the lineage in the books"
+ },
+ {
+  "page": "n009258",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n035674",
+  "why": "a relative named by kinship: عبد الله بن محمد بن عيسى / محمد بن عيسى بن عبد الله الأشعري, by the lineage in the books"
+ },
+ {
+  "page": "n009258",
+  "side": "to",
+  "name": "ابنه الحسن",
+  "do": "link",
+  "link": "n006199",
+  "why": "a relative named by kinship: عبد الله بن محمد بن عيسى / الحسن بن عبد الله بن محمد, by the lineage in the books"
+ },
+ {
+  "page": "n006199",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n009258",
+  "why": "a relative named by kinship: الحسن بن عبد الله بن محمد / عبد الله بن محمد بن عيسى, by the lineage in the books"
+ },
+ {
+  "page": "n066645",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n012671",
+  "why": "a relative named by kinship: علي بن محمد النوفلي / محمد بن سليمان النوفلي, by the lineage in the books"
+ },
+ {
+  "page": "n012671",
+  "side": "to",
+  "name": "ابنه علي",
+  "do": "link",
+  "link": "n066645",
+  "why": "a relative named by kinship: محمد بن سليمان النوفلي / علي بن محمد النوفلي, by the lineage in the books"
+ },
+ {
+  "page": "n005782",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000988",
+  "why": "a relative named by kinship: جعفر بن محمد بن عبد الله / محمد بن عبد الله بن محمد بن عمر بن علي بن أبي طالب, by the lineage in the books"
+ },
+ {
+  "page": "n005782",
+  "side": "to",
+  "name": "ابنه المظفر",
+  "do": "link",
+  "link": "n013878",
+  "why": "a relative named by kinship: جعفر بن محمد بن عبد الله / المظفر بن جعفر بن المظفر, by the lineage in the books"
+ },
+ {
+  "page": "n000129",
+  "side": "to",
+  "name": "ابنه عبد الله",
+  "do": "link",
+  "link": "n009517",
+  "why": "a relative named by kinship: الحسين بن زيد بن علي بن الحسين / عبد الله بن الحسين بن يزيد, by the lineage in the books"
+ },
+ {
+  "page": "n009517",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000129",
+  "why": "a relative named by kinship: عبد الله بن الحسين بن يزيد / الحسين بن زيد بن علي بن الحسين, by the lineage in the books"
+ },
+ {
+  "page": "n004276",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000755",
+  "why": "a relative named by kinship: أحمد بن علي بن مهدي / علي بن مهدي بن صدقة الرقي, by the lineage in the books"
+ },
+ {
+  "page": "n002363",
+  "side": "to",
+  "name": "ابنه جعفر",
+  "do": "link",
+  "link": "n005739",
+  "why": "a relative named by kinship: علي بن الحسن بن علي الكوفي / جعفر بن علي بن الحسن, by the lineage in the books"
+ },
+ {
+  "page": "n000437",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n011522",
+  "why": "a relative named by kinship: داود بن القاسم / القاسم بن إسحاق بن عبد الله, by the lineage in the books"
+ },
+ {
+  "page": "n000955",
+  "side": "to",
+  "name": "ابنه القاسم بن محمد",
+  "do": "link",
+  "link": "n011569",
+  "why": "a relative named by kinship: محمد بن علي بن إبراهيم الهمداني / القاسم بن محمد بن علي, by the lineage in the books"
+ },
+ {
+  "page": "n067169",
+  "side": "to",
+  "name": "ابنه القاسم",
+  "do": "link",
+  "link": "n011569",
+  "why": "a relative named by kinship: محمد بن علي الهمداني / القاسم بن محمد بن علي, by the lineage in the books"
+ },
+ {
+  "page": "n011569",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000955",
+  "why": "a relative named by kinship: القاسم بن محمد بن علي / محمد بن علي بن إبراهيم الهمداني, by the lineage in the books"
+ },
+ {
+  "page": "n010632",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n010006",
+  "why": "a relative named by kinship: علي بن عبيد الله بن محمد / عبيد الله بن محمد بن عمر بن أمير المؤمنين عليه السلام, by the lineage in the books"
+ },
+ {
+  "page": "n029378",
+  "side": "to",
+  "name": "أخوه الحسين",
+  "do": "link",
+  "link": "n067140",
+  "why": "a relative named by kinship: الحسن بن سعيد بن حماد بن مهران / الحسين بن سعيد, by the lineage in the books"
+ },
+ {
+  "page": "n067140",
+  "side": "from",
+  "name": "الحسن بن سعيد أخيه",
+  "do": "link",
+  "link": "n029378",
+  "why": "a relative named by kinship: الحسين بن سعيد / الحسن بن سعيد بن حماد بن مهران, by the lineage in the books"
+ },
+ {
+  "page": "n033059",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n027415",
+  "why": "a relative named by kinship: سليمان بن عبد الله بن الحسن / عبد الله بن الحسن بن الحسن, by the lineage in the books"
+ },
+ {
+  "page": "n040847",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n027415",
+  "why": "a relative named by kinship: يحيى بن عبد الله بن الحسن / عبد الله بن الحسن بن الحسن, by the lineage in the books"
+ },
+ {
+  "page": "n000216",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000085",
+  "why": "a relative named by kinship: أحمد بن الحسن بن علي بن فضال / الحسن بن علي بن فضال, by the lineage in the books"
+ },
+ {
+  "page": "n000339",
+  "side": "from",
+  "name": "علي بن محمد أخيه",
+  "do": "link",
+  "link": "n000711",
+  "why": "a relative named by kinship: جعفر بن محمد بن جعفر بن موسى / علي بن محمد بن جعفر بن موسى, by the lineage in the books"
+ },
+ {
+  "page": "n010662",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n067075",
+  "why": "a relative named by kinship: علي بن عيسى بن عبد الله / محمد بن علي بن عيسى, by the lineage in the books"
+ },
+ {
+  "page": "n010990",
+  "side": "to",
+  "name": "ابنه أحمد",
+  "do": "link",
+  "link": "n004287",
+  "why": "a relative named by kinship: عمر بن محمد بن الحسن / أحمد بن عمر بن محمد بن الحسن, by the lineage in the books"
+ },
+ {
+  "page": "n004287",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n010990",
+  "why": "a relative named by kinship: أحمد بن عمر بن محمد بن الحسن / عمر بن محمد بن الحسن, by the lineage in the books"
+ },
+ {
+  "page": "n012327",
+  "side": "to",
+  "name": "ابنه أحمد",
+  "do": "link",
+  "link": "n004605",
+  "why": "a relative named by kinship: محمد بن الحسن بن سهل / أحمد بن محمد بن الحسن بن سهل, by the lineage in the books"
+ },
+ {
+  "page": "n004605",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n012327",
+  "why": "a relative named by kinship: أحمد بن محمد بن الحسن بن سهل / محمد بن الحسن بن سهل, by the lineage in the books"
+ },
+ {
+  "page": "n017847",
+  "side": "to",
+  "name": "ابنه علي",
+  "do": "link",
+  "link": "n010306",
+  "why": "a relative named by kinship: أحمد بن عبد الله بن أحمد / علي بن أحمد بن عبد الله البرقي, by the lineage in the books"
+ },
+ {
+  "page": "n010306",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n017847",
+  "why": "a relative named by kinship: علي بن أحمد بن عبد الله البرقي / أحمد بن عبد الله بن أحمد, by the lineage in the books"
+ },
+ {
+  "page": "n024273",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n013365",
+  "why": "a relative named by kinship: مقرن بن عبد الله بن زمعة / محمد بن مقرن, by the lineage in the books"
+ },
+ {
+  "page": "n013365",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n024273",
+  "why": "a relative named by kinship: محمد بن مقرن / مقرن بن عبد الله بن زمعة, by the lineage in the books"
+ },
+ {
+  "page": "n024273",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n009565",
+  "why": "a relative named by kinship: مقرن بن عبد الله بن زمعة / عبد الله بن زمعة بن سبيع, by the lineage in the books"
+ },
+ {
+  "page": "n025295",
+  "side": "to",
+  "name": "ابنه إسحاق",
+  "do": "link",
+  "link": "n025428",
+  "why": "a relative named by kinship: عبد الله بن الحارث بن نوفل / إسحاق بن عبد الله بن الحارث, by the lineage in the books"
+ },
+ {
+  "page": "n025428",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n025295",
+  "why": "a relative named by kinship: إسحاق بن عبد الله بن الحارث / عبد الله بن الحارث بن نوفل, by the lineage in the books"
+ },
+ {
+  "page": "n032452",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000710",
+  "why": "a relative named by kinship: الحسين بن علي بن الحسين بن بابويه / علي بن الحسين بن موسى بن بابويه, by the lineage in the books"
+ },
+ {
+  "page": "n037180",
+  "side": "to",
+  "name": "ابنه معاوية",
+  "do": "link",
+  "link": "n029606",
+  "why": "a relative named by kinship: حكيم بن معاوية بن عمار / معاوية بن حكيم بن معاوية بن عمار, by the lineage in the books"
+ },
+ {
+  "page": "n037180",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n001121",
+  "why": "a relative named by kinship: حكيم بن معاوية بن عمار / معاوية بن عمار بن أبي معاوية, by the lineage in the books"
+ },
+ {
+  "page": "n038080",
+  "side": "to",
+  "name": "ابنه عمر",
+  "do": "link",
+  "link": "n000789",
+  "why": "a relative named by kinship: عبد الله بن يعلي بن مرة الثقفي / عمر بن عبد الله بن يعلي, by the lineage in the books"
+ },
+ {
+  "page": "n000789",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n038080",
+  "why": "a relative named by kinship: عمر بن عبد الله بن يعلي / عبد الله بن يعلي بن مرة الثقفي, by the lineage in the books"
+ },
+ {
+  "page": "n000110",
+  "side": "to",
+  "name": "محمد ابنه",
+  "do": "link",
+  "link": "n001028",
+  "why": "a relative named by kinship: الحسن بن زياد العطار / محمد بن الحسن بن زياد العطار, by the lineage in the books"
+ },
+ {
+  "page": "n001028",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000110",
+  "why": "a relative named by kinship: محمد بن الحسن بن زياد العطار / الحسن بن زياد العطار, by the lineage in the books"
+ },
+ {
+  "page": "n000504",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n001043",
+  "why": "a relative named by kinship: سعيد بن غزوان / محمد بن سعيد بن غزوان, by the lineage in the books"
+ },
+ {
+  "page": "n000613",
+  "side": "to",
+  "name": "ابنه عمر",
+  "do": "link",
+  "link": "n010973",
+  "why": "a relative named by kinship: عبد الله بن طلحة النهدي / عمر بن عبد الله بن طلحة النهدي, by the lineage in the books"
+ },
+ {
+  "page": "n010973",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000613",
+  "why": "a relative named by kinship: عمر بن عبد الله بن طلحة النهدي / عبد الله بن طلحة النهدي, by the lineage in the books"
+ },
+ {
+  "page": "n000983",
+  "side": "to",
+  "name": "ابنه جعفر",
+  "do": "link",
+  "link": "n002306",
+  "why": "a relative named by kinship: محمد بن حكيم الخثعمي / جعفر بن محمد بن حكيم, by the lineage in the books"
+ },
+ {
+  "page": "n001167",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n009952",
+  "why": "a relative named by kinship: مروك بن عبيد / عبيد بن سالم بن أبي حفصة العجلي, by the lineage in the books"
+ },
+ {
+  "page": "n001173",
+  "side": "to",
+  "name": "ابنه الحسين",
+  "do": "link",
+  "link": "n031365",
+  "why": "a relative named by kinship: نصر بن مزاحم المنقري العطار / الحسين بن نصر, by the lineage in the books"
+ },
+ {
+  "page": "n031365",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n001173",
+  "why": "a relative named by kinship: الحسين بن نصر / نصر بن مزاحم المنقري العطار, by the lineage in the books"
+ },
+ {
+  "page": "n001821",
+  "side": "to",
+  "name": "محمد ابنه",
+  "do": "link",
+  "link": "n001704",
+  "why": "a relative named by kinship: حمران / محمد بن حمران بن أعين, by the lineage in the books"
+ },
+ {
+  "page": "n002729",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n000992",
+  "why": "a relative named by kinship: عذافر بن عيسى الخزاعي الصيرفي / محمد بن عذافر بن عيسى الصيرفي, by the lineage in the books"
+ },
+ {
+  "page": "n000992",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n002729",
+  "why": "a relative named by kinship: محمد بن عذافر بن عيسى الصيرفي / عذافر بن عيسى الخزاعي الصيرفي, by the lineage in the books"
+ },
+ {
+  "page": "n003059",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n037040",
+  "why": "a relative named by kinship: محمد بن الحسن بن يوسف / الحسن بن يوسف بن علي, by the lineage in the books"
+ },
+ {
+  "page": "n003059",
+  "side": "from",
+  "name": "أبيه العلامة",
+  "do": "link",
+  "link": "n037040",
+  "why": "a relative named by kinship: محمد بن الحسن بن يوسف / الحسن بن يوسف بن علي, by the lineage in the books"
+ },
+ {
+  "page": "n013262",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n003059",
+  "why": "a relative named by kinship: محمد بن محمد بن الحسن بن يوسف / محمد بن الحسن بن يوسف, by the lineage in the books"
+ },
+ {
+  "page": "n003922",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n045928",
+  "why": "a relative named by kinship: الحسين بن كثير / محمد بن الحسين بن كثير الخزاز, by the lineage in the books"
+ },
+ {
+  "page": "n045928",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n003922",
+  "why": "a relative named by kinship: محمد بن الحسين بن كثير الخزاز / الحسين بن كثير, by the lineage in the books"
+ },
+ {
+  "page": "n004066",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n038604",
+  "why": "a relative named by kinship: أحمد بن أبي محمود / محمد بن أحمد بن أبي محمود, by the lineage in the books"
+ },
+ {
+  "page": "n005264",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n006285",
+  "why": "a relative named by kinship: أيوب بن الحسن / الحسن بن علي بن أبي رافع, by the lineage in the books"
+ },
+ {
+  "page": "n006931",
+  "side": "from",
+  "name": "أخوه جعفر",
+  "do": "link",
+  "link": "n000334",
+  "why": "a relative named by kinship: الحسين بن محمد بن مالك / جعفر بن محمد بن مالك, by the lineage in the books"
+ },
+ {
+  "page": "n006931",
+  "side": "to",
+  "name": "أخوه جعفر",
+  "do": "link",
+  "link": "n000334",
+  "why": "a relative named by kinship: الحسين بن محمد بن مالك / جعفر بن محمد بن مالك, by the lineage in the books"
+ },
+ {
+  "page": "n007062",
+  "side": "to",
+  "name": "ابنه علي",
+  "do": "link",
+  "link": "n000744",
+  "why": "a relative named by kinship: الحكم بن الزبير النخعي / علي بن الحكم بن الزبير النخعي, by the lineage in the books"
+ },
+ {
+  "page": "n007460",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n012542",
+  "why": "a relative named by kinship: خلف بن نسطاس / محمد بن خلف بن نسطاس, by the lineage in the books"
+ },
+ {
+  "page": "n007789",
+  "side": "to",
+  "name": "ابنه يحيى",
+  "do": "link",
+  "link": "n014685",
+  "why": "a relative named by kinship: زكريا بن موسى / يحيى بن زكريا بن موسى, by the lineage in the books"
+ },
+ {
+  "page": "n014685",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n007789",
+  "why": "a relative named by kinship: يحيى بن زكريا بن موسى / زكريا بن موسى, by the lineage in the books"
+ },
+ {
+  "page": "n007880",
+  "side": "to",
+  "name": "ابنه عبد الرحمان",
+  "do": "link",
+  "link": "n028129",
+  "why": "a relative named by kinship: زيد بن أسلم العدوي / عبد الرحمان بن زيد بن أسلم, by the lineage in the books"
+ },
+ {
+  "page": "n028129",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n007880",
+  "why": "a relative named by kinship: عبد الرحمان بن زيد بن أسلم / زيد بن أسلم العدوي, by the lineage in the books"
+ },
+ {
+  "page": "n008773",
+  "side": "to",
+  "name": "ابنه خليفة",
+  "do": "link",
+  "link": "n022112",
+  "why": "a relative named by kinship: الصباح بن خليفة / خليفة بن الصباح بن خليفة, by the lineage in the books"
+ },
+ {
+  "page": "n022112",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n008773",
+  "why": "a relative named by kinship: خليفة بن الصباح بن خليفة / الصباح بن خليفة, by the lineage in the books"
+ },
+ {
+  "page": "n009461",
+  "side": "to",
+  "name": "ابنه مالك",
+  "do": "link",
+  "link": "n011794",
+  "why": "a relative named by kinship: عبد الله بن أسلم / مالك بن عبد الله بن أسلم, by the lineage in the books"
+ },
+ {
+  "page": "n011794",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n009461",
+  "why": "a relative named by kinship: مالك بن عبد الله بن أسلم / عبد الله بن أسلم, by the lineage in the books"
+ },
+ {
+  "page": "n009608",
+  "side": "to",
+  "name": "ابنه الحسين",
+  "do": "link",
+  "link": "n006827",
+  "why": "a relative named by kinship: عبد الله بن ضمرة / الحسين بن عبد الله بن ضمرة السلمي, by the lineage in the books"
+ },
+ {
+  "page": "n006827",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n009608",
+  "why": "a relative named by kinship: الحسين بن عبد الله بن ضمرة السلمي / عبد الله بن ضمرة, by the lineage in the books"
+ },
+ {
+  "page": "n009718",
+  "side": "from",
+  "name": "جده",
+  "do": "link",
+  "link": "n038388",
+  "why": "a relative named by kinship: عبد الله بن محمد بن عمر / عمر بن علي بن أبي طالب, by the lineage in the books"
+ },
+ {
+  "page": "n009747",
+  "side": "to",
+  "name": "ابنه علي",
+  "do": "link",
+  "link": "n003265",
+  "why": "a relative named by kinship: عبد الله بن معاوية بن مسيرة / علي بن عبد الله بن معاوية, by the lineage in the books"
+ },
+ {
+  "page": "n009759",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n000969",
+  "why": "a relative named by kinship: عبد الله بن مهران / محمد بن عبد الله بن مهران, by the lineage in the books"
+ },
+ {
+  "page": "n012593",
+  "side": "to",
+  "name": "ابنه يوسف",
+  "do": "link",
+  "link": "n014908",
+  "why": "a relative named by kinship: محمد بن زياد والد يوسف / يوسف بن محمد بن زياد, by the lineage in the books"
+ },
+ {
+  "page": "n014908",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n012593",
+  "why": "a relative named by kinship: يوسف بن محمد بن زياد / محمد بن زياد والد يوسف, by the lineage in the books"
+ },
+ {
+  "page": "n016028",
+  "side": "to",
+  "name": "أخوه الحسن",
+  "do": "link",
+  "link": "n000105",
+  "why": "a relative named by kinship: أخو الحسن بن علي بن يقطين / الحسن بن علي بن يقطين بن موسى, by the lineage in the books"
+ },
+ {
+  "page": "n016025",
+  "side": "to",
+  "name": "أخوه إبراهيم",
+  "do": "link",
+  "link": "n000033",
+  "why": "a relative named by kinship: أخو إبراهيم بن مهزيار / إبراهيم بن مهزيار, by the lineage in the books"
+ },
+ {
+  "page": "n016032",
+  "side": "to",
+  "name": "أخوه داود",
+  "do": "link",
+  "link": "n035968",
+  "why": "a relative named by kinship: أخو داود بن فرقد / داود بن فرقد, by the lineage in the books"
+ },
+ {
+  "page": "n016027",
+  "side": "to",
+  "name": "أخوه الحسن",
+  "do": "link",
+  "link": "n031034",
+  "why": "a relative named by kinship: أخو الحسن بن سيف / الحسن بن سيف بن عميرة, by the lineage in the books"
+ },
+ {
+  "page": "n016031",
+  "side": "to",
+  "name": "أخوه الحسين",
+  "do": "link",
+  "link": "n066775",
+  "why": "a relative named by kinship: أخو الحسين بن سيف / الحسين بن سيف بن عميرة, by the lineage in the books"
+ },
+ {
+  "page": "n066913",
+  "side": "to",
+  "name": "أخوه الحسين",
+  "do": "link",
+  "link": "n067140",
+  "why": "a relative named by kinship: أخو الحسين بن سعيد / الحسين بن سعيد, by the lineage in the books"
+ },
+ {
+  "page": "n025310",
+  "side": "to",
+  "name": "ابنه داود",
+  "do": "link",
+  "link": "n037291",
+  "why": "a relative named by kinship: عبد الله بن محمد الجعفري / داود بن عبد الله بن محمد, by the lineage in the books"
+ },
+ {
+  "page": "n037291",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n025310",
+  "why": "a relative named by kinship: داود بن عبد الله بن محمد / عبد الله بن محمد الجعفري, by the lineage in the books"
+ },
+ {
+  "page": "n025343",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n066498",
+  "why": "a relative named by kinship: محمد بن الحسن بن علي بن مهزيار / الحسن بن علي بن مهزيار, by the lineage in the books"
+ },
+ {
+  "page": "n025343",
+  "side": "from",
+  "name": "أبوه الحسن",
+  "do": "link",
+  "link": "n066498",
+  "why": "a relative named by kinship: محمد بن الحسن بن علي بن مهزيار / الحسن بن علي بن مهزيار, by the lineage in the books"
+ },
+ {
+  "page": "n026217",
+  "side": "to",
+  "name": "ابنه الحسين",
+  "do": "link",
+  "link": "n006865",
+  "why": "a relative named by kinship: علي بن صاعد البربري / الحسين بن علي بن صاعد, by the lineage in the books"
+ },
+ {
+  "page": "n006865",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n026217",
+  "why": "a relative named by kinship: الحسين بن علي بن صاعد / علي بن صاعد البربري, by the lineage in the books"
+ },
+ {
+  "page": "n031034",
+  "side": "from",
+  "name": "أخوه علي",
+  "do": "link",
+  "link": "n000756",
+  "why": "a relative named by kinship: الحسن بن سيف بن عميرة / علي بن سيف بن عميرة النخعي, by the lineage in the books"
+ },
+ {
+  "page": "n031034",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000529",
+  "why": "a relative named by kinship: الحسن بن سيف بن عميرة / سيف بن عميرة النخعي, by the lineage in the books"
+ },
+ {
+  "page": "n037404",
+  "side": "to",
+  "name": "ابنه جعفر",
+  "do": "link",
+  "link": "n005716",
+  "why": "a relative named by kinship: زيد النار / جعفر بن زيد بن موسى, by the lineage in the books"
+ },
+ {
+  "page": "n005716",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n037404",
+  "why": "a relative named by kinship: جعفر بن زيد بن موسى / زيد النار, by the lineage in the books"
+ },
+ {
+  "page": "n038178",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n003673",
+  "why": "a relative named by kinship: علي بن إبراهيم بن الحسن بن عطية / إبراهيم بن الحسن بن عطية الحناط, by the lineage in the books"
+ },
+ {
+  "page": "n003673",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000107",
+  "why": "a relative named by kinship: إبراهيم بن الحسن بن عطية الحناط / الحسن بن عطية الحناط, by the lineage in the books"
+ },
+ {
+  "page": "n066713",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n001960",
+  "why": "a relative named by kinship: أبان بن محمد بن أبان بن تغلب / محمد بن أبان بن تغلب, by the lineage in the books"
+ },
+ {
+  "page": "n000154",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000577",
+  "why": "a relative named by kinship: الحسن بن ظريف بن ناصح / ظريف بن ناصح, by the lineage in the books"
+ },
+ {
+  "page": "n000268",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n002602",
+  "why": "a relative named by kinship: أحمد بن عائذ بن حبيب / عائذ الأحمسي, by the lineage in the books"
+ },
+ {
+  "page": "n000348",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n001223",
+  "why": "a relative named by kinship: جعفر بن يحيى بن العلاء / يحيى بن العلاء البجلي الرازي, by the lineage in the books"
+ },
+ {
+  "page": "n036749",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n066694",
+  "why": "a relative named by kinship: جعفر بن يحيى الخزاعي / يحيى بن أبي العلاء الخزاعي, by the lineage in the books"
+ },
+ {
+  "page": "n036749",
+  "side": "from",
+  "name": "أبيه يحيى بن أبي العلاء",
+  "do": "link",
+  "link": "n066694",
+  "why": "a relative named by kinship: جعفر بن يحيى الخزاعي / يحيى بن أبي العلاء الخزاعي, by the lineage in the books"
+ },
+ {
+  "page": "n000358",
+  "side": "to",
+  "name": "ابنه منذر بن جفير",
+  "do": "link",
+  "link": "n001144",
+  "why": "a relative named by kinship: جفير بن الحكم العبدي / منذر بن جفير بن حكيم, by the lineage in the books"
+ },
+ {
+  "page": "n000413",
+  "side": "from",
+  "name": "أخوه إسحاق بن جرير",
+  "do": "link",
+  "link": "n000190",
+  "why": "a relative named by kinship: خالد بن جرير بن عبد الله البجلي / إسحاق بن جرير, by the lineage in the books"
+ },
+ {
+  "page": "n000556",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n010176",
+  "why": "a relative named by kinship: صالح بن عقبة بن قيس بن سمعان / عقبة بن قيس, by the lineage in the books"
+ },
+ {
+  "page": "n000556",
+  "side": "from",
+  "name": "جده",
+  "do": "link",
+  "link": "n011656",
+  "why": "a relative named by kinship: صالح بن عقبة بن قيس بن سمعان / قيس بن سمعان, by the lineage in the books"
+ },
+ {
+  "page": "n000580",
+  "side": "from",
+  "name": "أخيه عبد الكريم بن أبي يعفور",
+  "do": "link",
+  "link": "n009385",
+  "why": "a relative named by kinship: عبد الله بن أبي يعفور / عبد الكريم بن أبي يعفور, by the lineage in the books"
+ },
+ {
+  "page": "n000758",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n001503",
+  "why": "a relative named by kinship: علي بن الريان بن الصلت الاشعري القمي / الريان بن الصلت, by the lineage in the books"
+ },
+ {
+  "page": "n000792",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n008682",
+  "why": "a relative named by kinship: عمرو بن شمر / شمر بن يزيد, by the lineage in the books"
+ },
+ {
+  "page": "n000812",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n003341",
+  "why": "a relative named by kinship: عمران بن ميثم بن يحيى الأسدي / ميثم التمار, by the lineage in the books"
+ },
+ {
+  "page": "n001121",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n002892",
+  "why": "a relative named by kinship: معاوية بن عمار بن أبي معاوية / عمار بن معاوية الدهني, by the lineage in the books"
+ },
+ {
+  "page": "n002025",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000407",
+  "why": "a relative named by kinship: الحسن بن حذيفة بن منصور الكوفي / حذيفة بن منصور بن كثير بن سلمة, by the lineage in the books"
+ },
+ {
+  "page": "n002046",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n001139",
+  "why": "a relative named by kinship: سليمان بن معلى بن خنيس / معلى بن خنيس, by the lineage in the books"
+ },
+ {
+  "page": "n002351",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000488",
+  "why": "a relative named by kinship: الحسن بن زرارة بن أعين الشيباني الكوفي / زرارة بن أعين, by the lineage in the books"
+ },
+ {
+  "page": "n002620",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n005315",
+  "why": "a relative named by kinship: عبد الرحمن بن بديل بن ورقا / بديل بن ورقاء الخزاعي, by the lineage in the books"
+ },
+ {
+  "page": "n003382",
+  "side": "to",
+  "name": "أخوه جميل",
+  "do": "link",
+  "link": "n000349",
+  "why": "a relative named by kinship: نوح بن دراج النخعي / جميل بن دراج, by the lineage in the books"
+ },
+ {
+  "page": "n006575",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n006185",
+  "why": "a relative named by kinship: الحسين بن الحسن بن عاصم / الحسن بن عاصم, by the lineage in the books"
+ },
+ {
+  "page": "n006605",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000497",
+  "why": "a relative named by kinship: الحسين بن سعيد بن أبي الجهم / سعيد بن أبي الجهم, by the lineage in the books"
+ },
+ {
+  "page": "n007035",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000367",
+  "why": "a relative named by kinship: محمد بن حفص بن غياث / حفص بن غياث بن طلق بن معاوية, by the lineage in the books"
+ },
+ {
+  "page": "n007035",
+  "side": "from",
+  "name": "أبيه (حفص بن غياث)",
+  "do": "link",
+  "link": "n000367",
+  "why": "a relative named by kinship: محمد بن حفص بن غياث / حفص بن غياث بن طلق بن معاوية, by the lineage in the books"
+ },
+ {
+  "page": "n008461",
+  "side": "to",
+  "name": "ابنه جابر",
+  "do": "link",
+  "link": "n005587",
+  "why": "a relative named by kinship: سمرة بن عمرو بن جندب السوائي / جابر بن سمرة السوائي, by the lineage in the books"
+ },
+ {
+  "page": "n009565",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n007804",
+  "why": "a relative named by kinship: عبد الله بن زمعة بن سبيع / زمعة بن سبيع, by the lineage in the books"
+ },
+ {
+  "page": "n011643",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n010554",
+  "why": "a relative named by kinship: قنبرة بن علي بن شاذان / علي بن شاذان, by the lineage in the books"
+ },
+ {
+  "page": "n012825",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000583",
+  "why": "a relative named by kinship: محمد بن عبد الله بن مسكان / عبد الله بن مسكان, by the lineage in the books"
+ },
+ {
+  "page": "n013370",
+  "side": "to",
+  "name": "ابنه المنذر",
+  "do": "link",
+  "link": "n001143",
+  "why": "a relative named by kinship: محمد بن المنذر بن سعيد / منذر بن محمد بن المنذر, by the lineage in the books"
+ },
+ {
+  "page": "n014840",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n003689",
+  "why": "a relative named by kinship: يعقوب بن إبراهيم بن سعد / إبراهيم بن سعد بن إبراهيم, by the lineage in the books"
+ },
+ {
+  "page": "n027700",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n014157",
+  "why": "a relative named by kinship: الحسين بن موسى بن سالم / موسى بن سالم الأسدي, by the lineage in the books"
+ },
+ {
+  "page": "n036860",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000250",
+  "why": "a relative named by kinship: الحسن بن أحمد بن إدريس / أحمد بن إدريس بن أحمد, by the lineage in the books"
+ },
+ {
+  "page": "n000250",
+  "side": "to",
+  "name": "ابنه الحسن",
+  "do": "link",
+  "link": "n036860",
+  "why": "a relative named by kinship: أحمد بن إدريس بن أحمد / الحسن بن أحمد بن إدريس, by the lineage in the books"
+ },
+ {
+  "page": "n000250",
+  "side": "to",
+  "name": "ابنه الحسين",
+  "do": "link",
+  "link": "n002398",
+  "why": "a relative named by kinship: أحمد بن إدريس بن أحمد / الحسين بن أحمد بن إدريس القمي الأشعري, by the lineage in the books"
+ },
+ {
+  "page": "n037020",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n001171",
+  "why": "a relative named by kinship: الحسن بن نصر بن قابوس / نصر بن قابوس اللخمي القابوسي, by the lineage in the books"
+ },
+ {
+  "page": "n039518",
+  "side": "to",
+  "name": "ابنه الحسين",
+  "do": "link",
+  "link": "n006603",
+  "why": "a relative named by kinship: سدير بن حكيم بن صهيب الصيرفي / الحسين بن سدير, by the lineage in the books"
+ },
+ {
+  "page": "n060648",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n001245",
+  "why": "a relative named by kinship: أحمد بن يوسف بن عقيل / يوسف بن عقيل البجلي, by the lineage in the books"
+ },
+ {
+  "page": "n066434",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n005054",
+  "why": "a relative named by kinship: سعد بن إسماعيل بن الأحوص / إسماعيل بن سعد الأحوص الأشعري القمي, by the lineage in the books"
+ },
+ {
+  "page": "n005054",
+  "side": "to",
+  "name": "ابنه سعد",
+  "do": "link",
+  "link": "n066434",
+  "why": "a relative named by kinship: إسماعيل بن سعد الأحوص الأشعري القمي / سعد بن إسماعيل بن الأحوص, by the lineage in the books"
+ },
+ {
+  "page": "n066712",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000085",
+  "why": "a relative named by kinship: أخوا علي بن الحسن بن فضال / الحسن بن علي بن فضال, by the lineage in the books"
+ },
+ {
+  "page": "n000927",
+  "side": "to",
+  "name": "ابنه الحسن",
+  "do": "link",
+  "link": "n000158",
+  "why": "a relative named by kinship: محمد بن جمهور / الحسن بن محمد بن جمهور العمي, by the lineage in the books"
+ },
+ {
+  "page": "n002946",
+  "side": "to",
+  "name": "ابنه جعفر",
+  "do": "link",
+  "link": "n005765",
+  "why": "a relative named by kinship: محمد بن أبي زيد الرازي / جعفر بن محمد بن أبي زيد, by the lineage in the books"
+ },
+ {
+  "page": "n005765",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n002946",
+  "why": "a relative named by kinship: جعفر بن محمد بن أبي زيد / محمد بن أبي زيد الرازي, by the lineage in the books"
+ },
+ {
+  "page": "n000094",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000745",
+  "why": "a relative named by kinship: الحسن بن علي بن النعمان / علي بن النعمان الاعلم النخعي, by the lineage in the books"
+ },
+ {
+  "page": "n000120",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n002751",
+  "why": "a relative named by kinship: الحسن بن علي بن أبي المغيرة / علي بن أبي المغيرة الزبيدي الأزرق, by the lineage in the books"
+ },
+ {
+  "page": "n000653",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n034702",
+  "why": "a relative named by kinship: عبد الرحمن بن محمد بن عبيدالله العرزمي الفزاري / محمد بن عبيد الله الطاهي, by the lineage in the books"
+ },
+ {
+  "page": "n000653",
+  "side": "to",
+  "name": "محمد ابنه",
+  "do": "link",
+  "link": "n012773",
+  "why": "a relative named by kinship: عبد الرحمن بن محمد بن عبيدالله العرزمي الفزاري / محمد بن عبد الرحمان العرزمي الكوفي, by the lineage in the books"
+ },
+ {
+  "page": "n001007",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n000778",
+  "why": "a relative named by kinship: محمد بن عمر بن يزيد بياع السابري / عمر بن محمد بن يزيد, by the lineage in the books"
+ },
+ {
+  "page": "n002891",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n029161",
+  "why": "a relative named by kinship: علي بن هاشم بن البريد / هاشم بن البريد الزبيدي, by the lineage in the books"
+ },
+ {
+  "page": "n007160",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n004181",
+  "why": "a relative named by kinship: محمد بن أحمد بن صالح التميمي / أحمد بن صالح التميمي, by the lineage in the books"
+ },
+ {
+  "page": "n006892",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n026512",
+  "why": "a relative named by kinship: الحسين بن عمرو بن إبراهيم الهمداني / عمرو بن إبراهيم الهمداني, by the lineage in the books"
+ },
+ {
+  "page": "n013422",
+  "side": "from",
+  "name": "أبوه التلعكبري",
+  "do": "link",
+  "link": "n001209",
+  "why": "a relative named by kinship: محمد بن هارون بن موسى / هارون بن موسى بن أحمد, by the lineage in the books"
+ },
+ {
+  "page": "n014527",
+  "side": "from",
+  "name": "أبوه",
+  "do": "link",
+  "link": "n004141",
+  "why": "a relative named by kinship: محمد بن أحمد بن حماد المحمودي / أحمد بن حماد المروزي, by the lineage in the books"
+ },
+ {
+  "page": "n004141",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n014527",
+  "why": "a relative named by kinship: أحمد بن حماد المروزي / محمد بن أحمد بن حماد المحمودي, by the lineage in the books"
+ },
+ {
+  "page": "n032153",
+  "side": "from",
+  "name": "أخيه محمد",
+  "do": "link",
+  "link": "n012834",
+  "why": "a relative named by kinship: جعفر بن عبد الله رأس المذري / محمد بن عبد الله رأس المذري, by the lineage in the books"
+ },
+ {
+  "page": "n012834",
+  "side": "to",
+  "name": "أخوه جعفر",
+  "do": "link",
+  "link": "n032153",
+  "why": "a relative named by kinship: محمد بن عبد الله رأس المذري / جعفر بن عبد الله رأس المذري, by the lineage in the books"
+ },
+ {
+  "page": "n033628",
+  "side": "to",
+  "name": "ابنه الحسين",
+  "do": "link",
+  "link": "n006759",
+  "why": "a relative named by kinship: عبد الملك بن عمرو / الحسين بن عبد الملك الأحول, by the lineage in the books"
+ },
+ {
+  "page": "n000105",
+  "side": "from",
+  "name": "Al-Husayn ibn 'Ali ibn Yaqteen (his brother)",
+  "do": "link",
+  "link": "n006680",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n000319",
+  "side": "to",
+  "name": "His son 'Amr",
+  "do": "link",
+  "link": "n000804",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n000402",
+  "side": "from",
+  "name": "Abihi (his father)",
+  "do": "link",
+  "link": "n039518",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n000507",
+  "side": "to",
+  "name": "His son Muhammad",
+  "do": "link",
+  "link": "n001013",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n000519",
+  "side": "to",
+  "name": "His son Muhammad",
+  "do": "link",
+  "link": "n001022",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n000529",
+  "side": "to",
+  "name": "His son al-Hasan",
+  "do": "link",
+  "link": "n031034",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n000529",
+  "side": "to",
+  "name": "His son al-Husayn",
+  "do": "link",
+  "link": "n066775",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n000529",
+  "side": "to",
+  "name": "al-Husayn his son",
+  "do": "link",
+  "link": "n066775",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n000741",
+  "side": "to",
+  "name": "Al-Husayn (his son)",
+  "do": "link",
+  "link": "n006680",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n000741",
+  "side": "to",
+  "name": "Al-Husayn ibn 'Ali ibn Yaqteen (his son)",
+  "do": "link",
+  "link": "n006680",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n000756",
+  "side": "from",
+  "name": "Al-Husayn his brother",
+  "do": "link",
+  "link": "n066775",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n000756",
+  "side": "from",
+  "name": "Al-Husayn ibn Sayf (his brother)",
+  "do": "link",
+  "link": "n066775",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n000756",
+  "side": "to",
+  "name": "Al-Husayn his brother",
+  "do": "link",
+  "link": "n066775",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n000756",
+  "side": "to",
+  "name": "Al-Hasan his brother",
+  "do": "link",
+  "link": "n031034",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n001173",
+  "side": "to",
+  "name": "His son al-Husayn",
+  "do": "link",
+  "link": "n031365",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n003059",
+  "side": "from",
+  "name": "Al-Allamah al-Hilli (his father)",
+  "do": "link",
+  "link": "n037040",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n007564",
+  "side": "to",
+  "name": "Mihan (his brother)",
+  "do": "link",
+  "link": "n014226",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n015164",
+  "side": "to",
+  "name": "His son al-Hasan",
+  "do": "link",
+  "link": "n000086",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n029378",
+  "side": "to",
+  "name": "His brother al-Husayn ibn Sa'id",
+  "do": "link",
+  "link": "n067140",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n031678",
+  "side": "from",
+  "name": "His father (Muhammad ibn al-Hasan ibn al-Walid)",
+  "do": "link",
+  "link": "n001068",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n033628",
+  "side": "to",
+  "name": "His son al-Husayn",
+  "do": "link",
+  "link": "n006759",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n001224",
+  "side": "from",
+  "name": "Ubayd Allah (his uncle)",
+  "do": "link",
+  "link": "n000637",
+  "why": "a relative named by kinship, by the lineage in the books"
+ },
+ {
+  "page": "n000319",
+  "side": "to",
+  "name": "ابنه",
+  "do": "link",
+  "link": "n000804",
+  "why": "the same relative as the row beside it"
+ },
+ {
+  "page": "n000105",
+  "side": "from",
+  "name": "أخوه",
+  "do": "link",
+  "link": "n006680",
+  "why": "the same relative as the row beside it"
+ },
+ {
+  "page": "n007555",
+  "side": "from",
+  "name": "أنس بن مالك",
+  "do": "drop",
+  "why": "of Rāshid b. Saʿd al-Ḥubrānī of Ḥimṣ, who narrates from the Companions; this is al-Fazārī of Kufa, among al-Ṣādiq’s companions"
+ },
+ {
+  "page": "n007555",
+  "side": "from",
+  "name": "معاوية بن أبي سفيان",
+  "do": "drop",
+  "why": "of Rāshid b. Saʿd al-Ḥubrānī of Ḥimṣ, who narrates from the Companions; this is al-Fazārī of Kufa, among al-Ṣādiq’s companions"
+ },
+ {
+  "page": "n007555",
+  "side": "from",
+  "name": "يعلى بن مرة",
+  "do": "drop",
+  "why": "of Rāshid b. Saʿd al-Ḥubrānī of Ḥimṣ, who narrates from the Companions; this is al-Fazārī of Kufa, among al-Ṣādiq’s companions"
+ },
+ {
+  "page": "n007555",
+  "side": "to",
+  "name": "معاوية بن صالح",
+  "do": "drop",
+  "why": "of Rāshid b. Saʿd al-Ḥubrānī of Ḥimṣ, who narrates from the Companions; this is al-Fazārī of Kufa, among al-Ṣādiq’s companions"
+ },
+ {
+  "page": "khoei:32244",
+  "side": "to",
+  "name": "عبد الله بن مسكان",
+  "do": "drop",
+  "why": "al-Khoei of the extremist: «لم تثبت له رواية أصلا، والمذكور في الروايات غيره»"
+ },
+ {
+  "page": "khoei:32244",
+  "side": "to",
+  "name": "موسى بن إسماعيل بن زياد",
+  "do": "drop",
+  "why": "al-Khoei of the extremist: «لم تثبت له رواية أصلا، والمذكور في الروايات غيره»"
+ },
+ {
+  "page": "khoei:32244",
+  "side": "to",
+  "name": "العباس بن السندي",
+  "do": "drop",
+  "why": "al-Khoei of the extremist: «لم تثبت له رواية أصلا، والمذكور في الروايات غيره»"
+ },
+ {
+  "page": "khoei:32244",
+  "side": "from",
+  "name": "محمد بن أبي عمير",
+  "do": "drop",
+  "why": "al-Khoei of the extremist: «لم تثبت له رواية أصلا، والمذكور في الروايات غيره»"
+ },
+ {
+  "page": "khoei:32244",
+  "side": "imams",
+  "name": "موسى بن جعفر الكاظم",
+  "do": "drop",
+  "why": "al-Khoei of the extremist: «لم تثبت له رواية أصلا، والمذكور في الروايات غيره»"
+ },
+ {
+  "page": "n000049",
+  "side": "to",
+  "name": "Ibn Buta",
+  "do": "drop",
+  "why": "the chain to his book reads: «ن حمزه عن ابن بطه عن احمد بن محمد بن خالد البرقي عنه به ‖ ابراهيم بن قتيبه من اهل اصفهان له كتاب اخبرنا به عده من اصحابنا عن ابي المفضل عن ابن بطه عن احمد بن ابي عبد الله عن ابراهيم بن قتيبه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000021",
+  "side": "to",
+  "name": "الحسين بن علوان",
+  "do": "drop",
+  "why": "the chain to his book reads: «بن الجندي عن ابي علي بن همام عن الحميري عن هارون بن مسلم عن الحسين بن علوان عن سعد بن طريف عن الاصبغ بالعهد واخبرنا عبد السلام بن الحسين الاديب عن ابي بكر الدوري عن محمد بن احمد بن ابي الثلج»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000514",
+  "side": "to",
+  "name": "علي بن العباس",
+  "do": "drop",
+  "why": "the chain to his book reads: «اد بن يعقوب الاسدي قال ابن نوح حدثنا محمد بن محمد قال حدثنا علي بن العباس ومحمد بن الحسين ومحمد بن القاسم قالوا حدثنا عباد بن يعقوب الاسدي عن سليمان مولي طربال بنوادره ‖ سليم الفراء كوفي روي»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000514",
+  "side": "to",
+  "name": "محمد بن القاسم",
+  "do": "drop",
+  "why": "the chain to his book reads: «حدثنا محمد بن محمد قال حدثنا علي بن العباس ومحمد بن الحسين ومحمد بن القاسم قالوا حدثنا عباد بن يعقوب الاسدي عن سليمان مولي طربال بنوادره ‖ سليم الفراء كوفي روي عن ابي عبد الله وابي الحسن علي»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001180",
+  "side": "to",
+  "name": "عبد الله بن جعفر الحميري",
+  "do": "drop",
+  "why": "the chain to his book reads: «ن عمر الكلوذاني قال حدثنا علي بن الحسين بن بابويه قال حدثنا عبد الله بن جعفر الحميري قال حدثنا السندي بن محمد عن ابي البختري وله كتاب الالويه والرايات وكتاب مولد امير المؤمنين عليه السلام وك»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001180",
+  "side": "to",
+  "name": "علي بن الحسين بن بابويه",
+  "do": "drop",
+  "why": "the chain to his book reads: «ه كتاب يرويه جماعه اخبرنا العباس بن عمر الكلوذاني قال حدثنا علي بن الحسين بن بابويه قال حدثنا عبد الله بن جعفر الحميري قال حدثنا السندي بن محمد عن ابي البختري وله كتاب الالويه والرايات وكتاب»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001596",
+  "side": "to",
+  "name": "Ibn Hammam",
+  "do": "drop",
+  "why": "the chain to his book reads: «عبد الله بن عمرو بن الاشعث له كتاب اخبرنا به جماعه عن التلعكبري عن ابن همام عن المالكي عن هارون بن مسلم عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000325",
+  "side": "to",
+  "name": "al-Hasan ibn Mutawakkil",
+  "do": "drop",
+  "why": "the chain to his book reads: «بن ابي جيد عن ابن الوليد عن محمد بن الحسن الصفار والحسن بن متيل عن محمد بن الحسين بن ابي الخطاب عن جعفر بن بشير وله كتاب ينسب الي جعفر بن محمد عليه السلام روايه علي بن موسي الرضا عليه السلام»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000325",
+  "side": "from",
+  "name": "The Trustworthy (Thiqat)",
+  "do": "drop",
+  "why": "the chain to his book reads: «بن ابي جيد عن ابن الوليد عن محمد بن الحسن الصفار والحسن بن متيل عن محمد بن الحسين بن ابي الخطاب عن جعفر بن بشير وله كتاب ينسب الي جعفر بن محمد عليه السلام روايه علي بن موسي الرضا عليه السلام»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000271",
+  "side": "from",
+  "name": "The Men (Authorities)",
+  "do": "drop",
+  "why": "the chain to his book reads: «خبرنا محمد بن عثمان عن جعفر بن محمد عن عبيد الله بن احمد عن علي بن الحسن الطاطري عن احمد بن رباح ‖ احمد بن رباح له كتاب رويناه بالاسناد الاول عن حميد بن زياد عن عبيد الله بن احمد بن نهيك عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000254",
+  "side": "from",
+  "name": "Kufan Shaykhs",
+  "do": "drop",
+  "why": "the chain to his book reads: «ن شيوخ الكوفيين وله كتب منها كتاب النجوم اخبرنا به الشيخ ابو عبد الله محمد بن محمد بن النعمان المفيد رحمه الله واحمد بن عبدون عن محمد بن احمد بن الجنيد ابي علي قال حدثنا العاصمي احمد بن محمد»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000589",
+  "side": "from",
+  "name": "Fathers",
+  "do": "drop",
+  "why": "the chain to his book reads: «بكتاب عبد الله بن ابجر اخبرنا احمد بن عبد الواحد قال حدثنا عبيد الله بن احمد الانباري قال حدثنا الحسن بن احمد المالكي قال حدثنا محمد بن عيسي بن عبيد عن يونس بن عبد الرحمن عن عبد الله بن ابجر»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000921",
+  "side": "from",
+  "name": "Arabs of the desert",
+  "do": "drop",
+  "why": "the chain to his book reads: «وكتاب النواقل من العرب - وهو كتاب المثالب - وكتاب الميسر والقداح قال احمد بن محمد بن عبد الله الجعفي حدثنا ابي قال حدثنا الحسن بن داود النقار قال حدثنا غسان قال حدثنا ابراهيم بن عبد الله عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000317",
+  "side": "to",
+  "name": "al-Aammah",
+  "do": "drop",
+  "why": "the chain to his book reads: «زه واخبرنا احمد بن عبدون عن ابي طالب الانباري عن حميد بن زياد عن يونس بن علي العطار عن ابي حمزه وله كتاب النوادر وكتاب الزهد رواهما حميد بن زياد عن محمد ابن عياش بن عيسي ابي جعفر عن ابي حمزه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000164",
+  "side": "to",
+  "name": "All our shaykhs",
+  "do": "drop",
+  "why": "the chain to his book reads: «اته جماعه من اصحابنا منهم الشيخ المفيد ابو عبد الله محمد بن محمد بن النعمان والحسين بن عبيد الله واحمد بن عبدون عن ابي محمد الحسن بن حمزه العلوي سماعا منه واجازه في سنه ست وخمسين وثلاثمائه 2»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000403",
+  "side": "to",
+  "name": "Abu Abdullah al-Barqi",
+  "do": "drop",
+  "why": "the chain to his book reads: «ي عن محمد بن ابي عمير عنه ‖ وصيه محمد بن الحنفيه اخبرنا بها جماعه عن محمد بن علي بن الحسين عن ابيه وحمزه بن محمد العلوي عن علي بن ابراهيم عن ابيه عن حماد بن عيسي عمن ذكره عن ابي عبد الله 667»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000436",
+  "side": "to",
+  "name": "Ibn 'Asim",
+  "do": "drop",
+  "why": "the chain to his book reads: «ات ؟ قال بعد المائتين قلت بكم ؟ قال بقليل بعد وفاه الرضا عليه السلام روي عن موسي والرضا عليهما السلام ‖ داود بن كثير الرقي له كتاب رويناه بالاسناد الاول عن ابن ابي عمير عن الحسن بن محبوب عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000489",
+  "side": "to",
+  "name": "Ali ibn al-Husayn al-Dinawari",
+  "do": "drop",
+  "why": "the chain to his book reads: «ار بن يحيي الواسطي 1 له كتاب الفضائل وله اصل اخبرنا به جماعه عن ابي جعفر محمد بن بابويه عن ابيه عن الحسن ابن علي بن الحسن الدينوري العلوي عنه وروي الاصل حميد بن زياد عن القاسم بن اسماعيل عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000879",
+  "side": "to",
+  "name": "Ibn Hammam",
+  "do": "drop",
+  "why": "the chain to his book reads: «فرج السندي له كتاب اخبرنا ابن الجندي عن ابن همام عن حميد بن زياد عن القاسم بن اسماعيل عن احمد بن رباح عنه بكتابه باب القاف»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000966",
+  "side": "to",
+  "name": "Husayn ibn 'Ubaydullah",
+  "do": "drop",
+  "why": "the chain to his book reads: « او عن ممويه بن معروف او عن محمد بن عبد الله بن مهران او ينفرد به الحسن بن الحسين بن سعيد اللؤلؤي او جعفر بن محمد الكوفي او جعفر بن محمد بن مالك او يوسف بن الحارث او عبد الله بن محمد الدمشقي»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000966",
+  "side": "to",
+  "name": "ابن أبي جيد",
+  "do": "drop",
+  "why": "the chain to his book reads: « محمد بن احمد بن يحيي واخبرنا بها ايضا الحسين بن عبيد الله وابن ابي جيد جميعا عن احمد ابن محمد بن يحيي عن ابيه عن محمد بن احمد بن يحيي واخبرنا بها جماعه عن ابي جعفر ابن بابويه عن ابيه و محمد»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000967",
+  "side": "to",
+  "name": "Husayn ibn 'Ubaydullah",
+  "do": "drop",
+  "why": "the chain to his book reads: « احمد بن ادريس عنه ‖ له كتب وروايات منها كتاب الجامع وهو يشتمل علي عده كتب اخبرنا بجميع كتبه ورواياته الحسين بن عبيد الله وابن ابي جيد عن احمد بن محمد بن يحيي عن ابيه عن محمد بن علي بن محبوب»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000967",
+  "side": "to",
+  "name": "ابن أبي جيد",
+  "do": "drop",
+  "why": "the chain to his book reads: «كتاب الزمرد اخبرنا بجميع كتبه ورواياته الحسين بن عبيد الله وابن ابي جيد عن احمد بن محمد بن يحيي عن ابيه عن محمد بن علي بن محبوب واخبرنا بها ايضا جماعه عن ابي المفضل عن ابن بطه عنه واخبرنا به»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000976",
+  "side": "to",
+  "name": "Muhammad ibn al-Husayn ibn Hafz al-Kath'ami",
+  "do": "drop",
+  "why": "the chain to his book reads: «يه السلام نسخه روي ذلك عبيد الله بن احمد بن يعقوب بن البواب المقرئ قال حدثنا محمد بن الحسين بن حفص الخثعمي قال حدثنا محمد بن عبيد المحاربي قال حدثنا محمد بن ميمون عن جعفر بن محمد عليه السلام»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000981",
+  "side": "to",
+  "name": "Abu 'Abdullah ibn Ja'far",
+  "do": "drop",
+  "why": "the chain to his book reads: « ابي عبد الله عليه السلام وكان هو وابوه ثقتين له كتاب نوادر اخبرنا ابن شاذان عن احمد بن محمد بن يحيي عن عبد الله بن جعفر عن محمد بن الحسين بن ابي الخطاب عن الحسن بن محبوب عن محمد بن عبد الله»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001176",
+  "side": "to",
+  "name": "Ibn Ayyash",
+  "do": "drop",
+  "why": "the chain to his book reads: «نجيح بن قباء الغافقي قال ابن عياش حدثنا ابو الحسين صالح بن الحسين النوفلي قال حدثنا ابي قال حدثنا نجيح بن قباء عن ابي عبد الله عليه السلام وعن الرجال»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001178",
+  "side": "to",
+  "name": "Al-Sa'dabadi",
+  "do": "drop",
+  "why": "the chain to his book reads: « اخبرنا محمد بن محمد عن الزراري عن السعد ابادي عن احمد بن محمد بن خالد عن ابيه عنه بكتابه ‖ نشيط بن صالح له كتاب اخبرنا به جماعه عن ابي المفضل عن ابن بطه عن احمد ابن ابي عبد الله عن ابيه عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001221",
+  "side": "to",
+  "name": "Abu Hatim al-Razi (in chain)",
+  "do": "drop",
+  "why": "the chain to his book reads: «سلام نسخه اخبرنا محمد بن عثمان بن الحسن قال حدثنا جعفر بن محمد بن ابراهيم قال حدثنا ابو حاتم محمد بن ادريس الحنظلي الرازي قال حدثنا محمد بن بشار قال حدثنا يحيي بن سعيد القطان عن جعفر بن محمد»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001241",
+  "side": "to",
+  "name": "Husayn ibn Ubayd Allah",
+  "do": "drop",
+  "why": "the chain to his book reads: «ن الحسن بن حمزه عن ابن بطه عن البرقي عن الحسن بن محبوب عن يعقوب ‖ يعقوب السراج له كتاب اخبرنا به جماعه عن ابي المفضل عن ابن بطه عن احمد ابن محمد بن عيسي عن ابن ابي عمير عن الحسن بن محبوب عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001250",
+  "side": "to",
+  "name": "Husayn ibn 'Ubaydallah al-Ghadhairi",
+  "do": "drop",
+  "why": "the chain to his book reads: «يزيد بن الحسين قال ابن نوح اخبرنا الحسين بن علي قال حدثنا حميد بن زياد قال سمعت منه نوادره ‖ يزيد بن الحسين له نوادر اخبرنا بها جماعه عن ابي المفضل عن حميد عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001331",
+  "side": "to",
+  "name": "علي بن شبل بن أسد الوكيل",
+  "do": "drop",
+  "why": "the chain to his book reads: « الحسين بن علي عليه السلام اخبرنا بكتبه ورواياته ابو القاسم علي بن شبل بن اسد الوكيل قال اخبرنا بها ابو منصور ظفر بن حمدون بن شداد 2 البادرائي قال حدثنا ابراهيم بن اسحاق الاحمري واخبرنا بها »",
+  "from_chain": 1
+ },
+ {
+  "page": "n000258",
+  "side": "to",
+  "name": "Husayn ibn Ubayd Allah",
+  "do": "drop",
+  "why": "the chain to his book reads: « عبيد الله عن ابي الحسن محمد بن احمد بن داود عن احمد بن محمد بن عمار وله كتاب المبيضه 1 رواه التلعكبري عنه وقال الحسين بن عبيد الله توفي ابو علي احمد بن محمد بن عمار سنه ست واربعين وثلاثمائه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000261",
+  "side": "to",
+  "name": "Husayn ibn Ubayd Allah",
+  "do": "drop",
+  "why": "the chain to his book reads: « اخبار صاحب الزنج كتاب الفرق وهو كتاب حسن غريب كتاب اخبار السيد الحميري وشعره كتاب عجائب العالم اخبرنا بجميع كتبه ورواياته احمد بن عبدون عن ابي طالب الانباري عن ابي بشر احمد بن ابراهيم العمي»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000005",
+  "side": "from",
+  "name": "أحمد بن محمد الجندي",
+  "do": "drop",
+  "why": "the chain to his book reads: «بن محمد بن يحيي قال حدثنا ابي قال حدثنا محمد بن علي بن محبوب عنه به ‖ قمي له كتاب نوادر ‖ احمد بن معروف له كتاب اخبرنا به الحسين بن عبيد الله عن احمد بن محمد بن يحيي عن ابيه عن احمد بن معروف»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000010",
+  "side": "from",
+  "name": "أصحابنا",
+  "do": "drop",
+  "why": "the chain to his book reads: « الحفظ وعظمه وكان كوفيا زيديا جاروديا علي ذلك حتي مات وذكره اصحابنا لاختلاطه بهم ومداخلته اياهم وعظم محله وثقته وامانته له كتب منها كتاب التاريخ وذكر من روي الحديث كتاب السنن كتاب من روي عن »",
+  "from_chain": 1
+ },
+ {
+  "page": "n000010",
+  "side": "to",
+  "name": "احمد بن عبدون",
+  "do": "drop",
+  "why": "the chain to his book reads: « قيس السبيعي الهمداني المعروف بابن عقده الحافظ اخبرنا بنسبه احمد بن عبدون عن محمد بن احمد بن الجنيد وامره في الثقه والجلاله وعظم الحفظ اشهر من ان يذكر وكان زيديا جاروديا وعلي ذلك مات وانما ذ»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000017",
+  "side": "from",
+  "name": "أبي رافع",
+  "do": "drop",
+  "why": "the chain to his book reads: «محمد بن عبيد الله بن ابي رافع قال ابو محمد هارون حدثنا ابن معمر عن عبد الله بن خشيش حشيش ومحمد بن راشد الحبال عن حسن بن حسين عن علي بن القاسم الكندي عن»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000017",
+  "side": "from",
+  "name": "عبيد اللّه بن أبي رافع",
+  "do": "drop",
+  "why": "the chain to his book reads: «محمد بن عبيد الله بن ابي رافع قال ابو محمد هارون حدثنا ابن معمر عن عبد الله بن خشيش حشيش ومحمد بن راشد الحبال عن حسن بن حسين عن علي بن الق»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000023",
+  "side": "to",
+  "name": "أبان بن محمد بن أبان بن تغلب",
+  "do": "drop",
+  "why": "the chain to his book reads: «عفر بن محمد بن هشام قال حدثنا علي بن محمد الجريري قال حدثنا ابان بن محمد بن ابان بن تغلب قال سمعت ابي يقول دخلت مع ابي الي ابي عبد الله عليه السلام فلما بصر به امر بوساده فالقيت له وصافحه وا»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000024",
+  "side": "to",
+  "name": "علي بن الحسن بن فضال",
+  "do": "drop",
+  "why": "the chain to his book reads: « ابو الحسن التميمي قال حدثنا احمد بن محمد بن سعيد قال حدثنا علي بن الحسن بن فضال قال حدثنا محمد بن عبد الله بن زراره قال حدثنا احمد بن محمد بن ابي نصر عن ابان بها واخبرنا احمد بن عبد الواحد »",
+  "from_chain": 1
+ },
+ {
+  "page": "n000043",
+  "side": "from",
+  "name": "إسماعيل بن عبد الحميد",
+  "do": "drop",
+  "why": "the chain to his book reads: «ابراهيم بن عبد الحميد الاسدي مولاهم كوفي انماطي وهو اخو محمد بن عبد الله بن زراره لامه روي عن ابي عبد الله عليه السلام واخواه الصباح واسماعيل ابن»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000043",
+  "side": "from",
+  "name": "صباح بن عبد الحميد",
+  "do": "drop",
+  "why": "the chain to his book reads: «ابراهيم بن عبد الحميد الاسدي مولاهم كوفي انماطي وهو اخو محمد بن عبد الله بن زراره لامه روي عن ابي عبد الله عليه السلام واخواه الصباح واسماعيل ابن»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000059",
+  "side": "to",
+  "name": "الحميري",
+  "do": "drop",
+  "why": "the chain to his book reads: «اصحابنا عن محمد بن علي بن الحسين ابن بابويه عن ابيه عن سعد والحميري عن احمد بن محمد بن عيسي عن ابراهيم بن ابي محمود ورواها 1 عن ابيه عن الحسن بن احمد المالكي عن ابراهيم بن ابي محمود»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000062",
+  "side": "to",
+  "name": "الحسين بن محمد بن علي الأزدي",
+  "do": "drop",
+  "why": "the chain to his book reads: «مد بن محمد بن سعيد قال حدثنا محمد بن سالم بن عبد الرحمان عن الحسين بن محمد بن علي الازدي عن ابيه عن اسماعيل»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000097",
+  "side": "to",
+  "name": "أحمد بن محمد بن يحيى",
+  "do": "drop",
+  "why": "the chain to his book reads: «فر المؤدب قال حدثنا احمد بن محمد قال حدثني ابو جعفر احمد بن يحيي الاودي قال دخلت مسجد الجامع لاصلي الظهر فلما صليت رايت حرب بن الحسن الطحان وجماعه من اصحابنا جلوسا فملت اليهم فسلمت عليهم وجل»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000155",
+  "side": "to",
+  "name": "الحسن بن علي بن أبي عثمان",
+  "do": "drop",
+  "why": "the chain to his book reads: «ريس قال حدثنا الحسين بن عبيد الله بن سهل في حال استقامته عن الحسن بن علي بن ابي عثمان سجاده ‖ الحسن بن علي بن ابي عثمان الملقب بسجاده له كتاب اخبرنا به عده من اصحابنا عن ابي المفضل عن ابن بط»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000224",
+  "side": "to",
+  "name": "الناس",
+  "do": "drop",
+  "why": "the chain to his book reads: « صحب الجلودي عمره وقدم بغداد سنه ثلاث وخمسين وثلاثمائه وسمع الناس منه وكان ثقه في حديثه مسكونا الي روايته غير انه قيل انه يروي عن الضعفاء له كتاب اخبار فاطمه عليها السلام كان يرويه عنه ابو ا»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000261",
+  "side": "from",
+  "name": "الاخباريين",
+  "do": "drop",
+  "why": "the chain to his book reads: « من اصحابه ثقه في حديثه حسن التصنيف واكثر الروايه عن العامه الاخباريين وكان جده المعلي بن اسد فيما ذكره شيخنا ابو عبد الله الحسين بن عبيد الله من اصحاب صاحب الزنج المختصين به وروي عنه وعن عم»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000264",
+  "side": "from",
+  "name": "احمد بن ابي عبد الله البرقي",
+  "do": "drop",
+  "why": "the chain to his book reads: «وله عده كتب لم يصنف مثلها وكان اسماعيل بن عبد الله من غلمان احمد بن ابي عبد الله البرقي وممن تادب عليه وممن كتبه له كتب منها كتاب العباسي وهو كتاب عظيم نحو من عشره الاف ورقه في اخبار الخلفاء»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000265",
+  "side": "to",
+  "name": "الحسين بن عبيد الله",
+  "do": "drop",
+  "why": "the chain to his book reads: «غمشاني بجلي ثقه له كتاب يرويه عنه جماعه اخبرنا احمد بن علي والحسين بن عبيد الله عن ابن ابي رافع قال حدثنا علي بن محمد بن يعقوب قال حدثنا علي بن الحسن حسن بن فضال قال حدثنا عباس بن عامر قال ح»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000268",
+  "side": "to",
+  "name": "محمد بن أحمد بن ثابت",
+  "do": "drop",
+  "why": "the chain to his book reads: «له كتاب اخبرناه محمد بن علي قال حدثنا علي بن حاتم قال حدثنا محمد بن احمد بن ثابت قال حدثنا علي بن الحسين بن عمرو الخزاز عن احمد بن عائذ بكتابه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000270",
+  "side": "to",
+  "name": "عبد الله بن جعفر",
+  "do": "drop",
+  "why": "the chain to his book reads: «اخبرنا محمد بن علي قال حدثنا احمد بن محمد بن يحيي قال حدثنا عبد الله بن جعفر قال حدثنا محمد بن عيسي بن عبيد قال حدثنا عبد الله بن محمد عن احمد بن عمر ‖ احمد بن عمر الحلال له كتاب اخبرنا به ا»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000272",
+  "side": "from",
+  "name": "أبو محمد",
+  "do": "drop",
+  "why": "the chain to his book reads: «ثلثاء لثمان عشره خلون من جمادي الاولي وشاهدت ابا الحسن وابا محمد عليهما السلام وكان ابي مؤذنهما ومات علي بن محمد عليه السلام سنه اربع واربعين ومائتين ومات الحسن عليه السلام سنه ستين ومائتين »",
+  "from_chain": 1
+ },
+ {
+  "page": "n000281",
+  "side": "to",
+  "name": "أبو جرير القمي",
+  "do": "drop",
+  "why": "the chain to his book reads: «ادريس بن عبد الله بن سعد الاشعري ثقه له كتاب وابو جرير القمي هو زكريا بن ادريس هذا وكان وجها يروي عن الرضا عليه السلام له كتاب اخبرناه ابو الحسين علي بن احمد بن محمد بن طاهر ال»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000328",
+  "side": "to",
+  "name": "محمد بن علي بن محبوب",
+  "do": "drop",
+  "why": "the chain to his book reads: «بن بطه عن احمد بن محمد بن خالد قال حدثنا جعفر بنوادره ‖ جعفر بن محمد بن يونس له كتاب اخبرنا به عده من اصحابنا عن ابي المفضل عن ابن بطه عن احمد بن ابي عبد الله عن ابيه عن جعفر بن محمد بن يونس»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001396",
+  "side": "to",
+  "name": "محمد بن علي بن محبوب",
+  "do": "drop",
+  "why": "the chain to his book reads: «جعفر بن محمد بن عبيد الله له كتاب رويناه بالاسناد الاول عن احمد بن ابي عبد الله عن ابيه عن جعفر بن محمد بن عبيد الله»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000348",
+  "side": "from",
+  "name": "يحيى بن العلاء",
+  "do": "drop",
+  "why": "the chain to his book reads: «جعفر بن يحيي بن العلاء ابو محمد الرازي ثقه وابوه ايضا روي ابوه عن ابي عبد الله عليه السلام وهو اخلط بنا من ابيه وادخل فينا وكان ابوه يحيي »",
+  "from_chain": 1
+ },
+ {
+  "page": "n000378",
+  "side": "from",
+  "name": "أبو الحسن",
+  "do": "drop",
+  "why": "the chain to his book reads: « قريش ابو علي جد فقاعه الخمري وهو احمد بن علي بن الحكم وكان ابو الحسن علي بن عبد الواحد الخمري من ولده رحمه الله يذكر انه من ولد نهد بن زيد روي حكم عن ابي عبد الله وابي الحسن عليهما السلام ل»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000514",
+  "side": "to",
+  "name": "محمد بن الحسين",
+  "do": "drop",
+  "why": "the chain to his book reads: «سدي قال ابن نوح حدثنا محمد بن محمد قال حدثنا علي بن العباس ومحمد بن الحسين ومحمد بن القاسم قالوا حدثنا عباد بن يعقوب الاسدي عن سليمان مولي طربال بنوادره ‖ سليم الفراء كوفي روي عن ابي عبد الل»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000549",
+  "side": "to",
+  "name": "الحسين بن سعيد",
+  "do": "drop",
+  "why": "the chain to his book reads: «جلا من اصحاب ابي عبد الله عليه السلام وله كتب كثيره مثل كتب الحسين بن سعيد وله مسائل عن ابي الحسن موسي عليه السلام وروايات اخبرنا بجميعها جماعه عن محمد بن علي بن الحسين عن محمد بن الحسن عنه »",
+  "from_chain": 1
+ },
+ {
+  "page": "n000549",
+  "side": "to",
+  "name": "محمد بن الحسن",
+  "do": "drop",
+  "why": "the chain to his book reads: «ق والتدبير كتاب البشارات نوادر اخبرنا علي بن احمد قال حدثنا محمد بن الحسن قال حدثنا محمد بن الحسن عن محمد بن الحسين بن ابي الخطاب الزيات عن صفوان بسائر كتبه مات صفوان بن يحيي رحمه الله سنه ع»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000549",
+  "side": "to",
+  "name": "علي بن الحسن",
+  "do": "drop",
+  "why": "the chain to his book reads: «ليه السلام وكانت له عنده منزله شريفه ذكره الكشي في رجال ابي الحسن موسي عليه السلام وقد توكل للرضا وابي جعفر عليهما السلام وسلم مذهبه من الوقف وكانت له منزله من الزهد والعباده وكان جماعه الوا»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000588",
+  "side": "to",
+  "name": "عبد الله بن جعفر",
+  "do": "drop",
+  "why": "the chain to his book reads: «سير اخبرني عده من اصحابنا عن احمد بن محمد بن يحيي قال حدثنا عبد الله بن جعفر قال حدثنا علي بن عبد الله بن الصلت عن ابيه ‖ عبد الله بن الصلت القمي يكني ابا طالب له كتاب اخبرنا به جماعه عن ابي»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000589",
+  "side": "to",
+  "name": "أحمد بن محمد بن يحيى",
+  "do": "drop",
+  "why": "the chain to his book reads: «بكتاب عبد الله بن ابجر اخبرنا احمد بن عبد الواحد قال حدثنا عبيد الله بن احمد الانباري قال حدثنا الحسن بن احمد المالكي قال حدثنا محمد بن عيسي بن عبيد عن يونس بن عبد الرحمن عن عبد الله بن ابجر»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000606",
+  "side": "from",
+  "name": "الجهم",
+  "do": "drop",
+  "why": "the chain to his book reads: «ي مولاهم روي عن ابي عبد الله عليه السلام واخوته عبد الحميد والجهم وعمرو عبد الاعلي روي عبد الحميد عن ابي الحسن موسي عليه السلام وولد عبد الحميد محمد والحسين وعلي رووا الحديث له كتاب كثير الر»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000620",
+  "side": "to",
+  "name": "على بن الحسن بن علي بن عبد الله بن المغيرة",
+  "do": "drop",
+  "why": "the chain to his book reads: « بن بابويه قال حدثنا علي بن الحسن حسن بن علي بن عبد الله بن المغيره قال حدثنا ابي عن الحجال بكتابه ‖ عبد الله بن محمد المزخرف الحجال له كتاب اخبرنا به الشيخ المفيد رحمه الله عن ابي جعفر محمد»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000624",
+  "side": "to",
+  "name": "التلعكبري",
+  "do": "drop",
+  "why": "the chain to his book reads: «نسخه ‖ عبد الله بن علي بن الحسين له كتاب اخبرنا به جماعه عن التلعكبري عن ابن عقده عن رجاله عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001596",
+  "side": "to",
+  "name": "التلعكبري",
+  "do": "drop",
+  "why": "the chain to his book reads: «عبد الله بن عمرو بن الاشعث له كتاب اخبرنا به جماعه عن التلعكبري عن ابن همام عن المالكي عن هارون بن مسلم عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000789",
+  "side": "to",
+  "name": "محمد بن خلف بن نسطاس",
+  "do": "drop",
+  "why": "the chain to his book reads: «زكريا بن شيبان من اصل كتابه سنه سبع وستين ومائتين قال حدثنا محمد بن خلف بن نسطاس قال حدثنا ابي قال حدثنا عمر بن عبد الله بن يعلي بها»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000838",
+  "side": "to",
+  "name": "محمد بن ابي الصهبان",
+  "do": "drop",
+  "why": "the chain to his book reads: «ي الكوفي عن محمد بن خالد عن العلا بن رزين القلا ومنها روايه محمد بن ابي الصهبان اخبرنا به ابن ابي جيد عن ابن الوليد عن سعد والحميري عن محمد بن ابي الصهبان عن صفوان عنه ومنها روايه الحسن بن ع»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000912",
+  "side": "to",
+  "name": "ابن بطة",
+  "do": "drop",
+  "why": "the chain to his book reads: « علي بن نوح مذاكره قال حدثنا الحسن بن حمزه الطبري قال حدثنا ابن بطه قال حدثنا احمد بن محمد بن خالد قال صنف محمد بن ابي عمير اربعه وتسعين كتاب منها المغازي اخبرنا محمد بن محمد قال حدثنا جعفر »",
+  "from_chain": 1
+ },
+ {
+  "page": "n000975",
+  "side": "from",
+  "name": "أحمد بن أبي عبد الله البرقي",
+  "do": "drop",
+  "why": "the chain to his book reads: « في تصنيفي هذه الكتب اني تفقدت فهرست كتب المساحه التي صنفها احمد بن ابي عبد الله البرقي ونسختها ورويتها عمن رواها عنه وسقطت هذه السنه الكتب عني فلم اجد لها نسخه فسالت اخواننا بقم وبغداد والر»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000983",
+  "side": "to",
+  "name": "علي بن الحسن بن فضال",
+  "do": "drop",
+  "why": "the chain to his book reads: «حمد بن عمار قال حدثنا ابي قال حدثنا القاسم بن هشام اللؤلؤي وعلي بن الحسن بن فضال جميعا عن جعفر بن محمد بن حكيم عن ابيه محمد بن حكيم بكتابه ‖ محمد بن حكيم 4 له كتاب رويناه بهذا الاسناد عن الح»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001028",
+  "side": "to",
+  "name": "محمد بن زياد",
+  "do": "drop",
+  "why": "the chain to his book reads: «حدثنا علي بن حبشي عن حميد قال حدثنا الحسن بن محمد قال حدثنا محمد بن زياد بكتابه ‖ محمد بن الحسن العطار له كتاب ذكره ابن النديم في فهرسته الذي صنفه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001183",
+  "side": "to",
+  "name": "جعفر بن محمد بن عبيد الله",
+  "do": "drop",
+  "why": "the chain to his book reads: «السلام نسخه اخبرنا ابو الحسين بن محمد بن ابي سعيد قال حدثنا جعفر بن محمد بن عبيد الله بمصر قراءه عليه قال حدثنا ابو حاتم محمد بن ادريس الحنظلي الرازي قال حدثنا ابو سلمه موسي بن اسماعيل السود»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001215",
+  "side": "from",
+  "name": "صفوان بن يحيى",
+  "do": "drop",
+  "why": "the chain to his book reads: «ديث عن الحسين بن ابي العلاء ومحمد بن حمران وكليب بن معاويه وصفوان بن يحيي وروي عنه ابنه يحيي له كتب منها كتاب الفضائل اخبرنا محمد بن جعفر قال حدثنا احمد بن محمد بن سعيد قال حدثنا يحيي بن زكر»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001215",
+  "side": "from",
+  "name": "كليب بن معاوية",
+  "do": "drop",
+  "why": "the chain to his book reads: «ليه روي ابوه الحديث عن الحسين بن ابي العلاء ومحمد بن حمران وكليب بن معاويه وصفوان بن يحيي وروي عنه ابنه يحيي له كتب منها كتاب الفضائل اخبرنا محمد بن جعفر قال حدثنا احمد بن محمد بن سعيد قال ح»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001215",
+  "side": "from",
+  "name": "محمد بن حمران",
+  "do": "drop",
+  "why": "the chain to his book reads: «لصدوق لا يطعن عليه روي ابوه الحديث عن الحسين بن ابي العلاء ومحمد بن حمران وكليب بن معاويه وصفوان بن يحيي وروي عنه ابنه يحيي له كتب منها كتاب الفضائل اخبرنا محمد بن جعفر قال حدثنا احمد بن محم»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001215",
+  "side": "from",
+  "name": "الحسين بن أبي العلاء",
+  "do": "drop",
+  "why": "the chain to his book reads: «ي العلاف الشيخ الثقه الصدوق لا يطعن عليه روي ابوه الحديث عن الحسين بن ابي العلاء ومحمد بن حمران وكليب بن معاويه وصفوان بن يحيي وروي عنه ابنه يحيي له كتب منها كتاب الفضائل اخبرنا محمد بن جعفر»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001233",
+  "side": "to",
+  "name": "الحسين بن عبيد الله",
+  "do": "drop",
+  "why": "the chain to his book reads: «وفه طاق حيان هو بيطار حيان قريب الامر له كتاب المزار اخبرنا الحسين بن عبيد الله قال حدثنا احمد بن جعفر عن حميد عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001237",
+  "side": "to",
+  "name": "الحسين بن عبيد الله",
+  "do": "drop",
+  "why": "the chain to his book reads: «يه السلام وصنف كتابا كتبا في الامامه اخبرنا ال حسين بن عبيد الله قال حدثنا محمد بن عبد الله قال حدثنا ابو نعيم نصر بن عصام بن المغيره الفهري احد بني محارب بن فهر عن يعقوب»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001245",
+  "side": "to",
+  "name": "علي بن الحسين الهمداني",
+  "do": "drop",
+  "why": "the chain to his book reads: «اخبرنا ابو الحسن بن الجندي قال حدثنا محمد بن همام قال حدثنا علي بن الحسين الهمداني قال حدثنا محمد بن خالد البرقي عن يوسف ‖ يوسف بن عقيل له كتاب اخبرنا به جماعه عن ابي جعفر بن بابويه عن ابيه »",
+  "from_chain": 1
+ },
+ {
+  "page": "n001271",
+  "side": "to",
+  "name": "علي بن الحسن الطاطري",
+  "do": "drop",
+  "why": "the chain to his book reads: «جعفر عن احمد بن محمد بن سعيد عن محمد بن عبد الله بن غالب عن علي بن الحسن الطاطري عن ابن ابي عمير عن ابي مخالد السراج بكتابه ‖ ابو مخلد السراج 5 له كتاب»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001291",
+  "side": "to",
+  "name": "الحسن بن محمد بن سماعة",
+  "do": "drop",
+  "why": "the chain to his book reads: «بن عبد الله قال حدثنا حميد بن زياد قال حدثنا حسن بن محمد بن سماعه قال حدثنا محمد بن ابي عمير عن ابي هلال بكتابه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001427",
+  "side": "to",
+  "name": "الحسين بن عبيد الله",
+  "do": "drop",
+  "why": "the chain to his book reads: «الحسن بن علي اللؤلؤي 1 له كتا ب اخبرنا به الحسين بن عبيد الله عن احمد بن محمد بن يحيي عن ابيه عن محمد بن علي بن محبوب عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n002874",
+  "side": "to",
+  "name": "الحسن بن أبي قتادة",
+  "do": "drop",
+  "why": "the chain to his book reads: «ه القمي روي عن ابي عبد الله عليه السلام وعمر وكان ثقه وابنه الحسن بن ابي قتاده الشاعر واحمد بن ابي قتاده اعقب له كتاب اخبرنا احمد بن محمد قال حدثنا محمد بن همام قال حدثنا علي بن الحسين الهمد»",
+  "from_chain": 1
+ },
+ {
+  "page": "n027389",
+  "side": "from",
+  "name": "بنت الحسن",
+  "do": "drop",
+  "why": "the chain to his book reads: « جعفر وابي عبد الله عليهما السلام واخته حماده بنت رجاء وقيل بنت الحسن روت عن ابي عبد الله قاله ابن نوح عن ابن سعيد وقال الحسن بن علي بن فضال ومن اصحاب ابي جعفر ابو عبيده الحذاء واسمه زياد ما»",
+  "from_chain": 1
+ },
+ {
+  "page": "n029378",
+  "side": "from",
+  "name": "سماعة",
+  "do": "drop",
+  "why": "the chain to his book reads: «ميع ما صنفه اخوه عن جميع شيوخه وزاد عليه بروايته عن زرعه عن سماعه فانه يختص به الحسن والحسين انما يرويه عن اخيه عن زرعه والباقي هما متساويان فيه وسنذكر كتب اخيه اذا ذكرناه والطريق الي روايته»",
+  "from_chain": 1
+ },
+ {
+  "page": "n029378",
+  "side": "to",
+  "name": "محمد بن علي بن الفضل بن تمام",
+  "do": "drop",
+  "why": "the chain to his book reads: «معه منه قبل موته واخبرنا علي بن عيسي بن الحسين القمي وحدثني محمد بن علي بن الفضل بن تمام ومحمد بن احمد بن داود وابو جعفر بن هشام قالوا حدثنا واخبرنا محمد بن الحسن بن احمد بن الوليد عن الحسين»",
+  "from_chain": 1
+ },
+ {
+  "page": "n035674",
+  "side": "to",
+  "name": "أحمد بن محمد بن يحيى",
+  "do": "drop",
+  "why": "the chain to his book reads: «لرضا عليه السلام وسمع منه وروي عن ابي جعفر الثاني عليه السلام له كتاب الخطب قال احمد بن محمد بن عبيد الله حدثنا محمد بن احمد بن مصقله قال حدثنا سعد بن عبد الله قال حدثنا احمد بن محمد بن عيسي»",
+  "from_chain": 1
+ },
+ {
+  "page": "n066775",
+  "side": "from",
+  "name": "Father of Ahmad ibn Abi 'Abdullah",
+  "do": "move",
+  "why": "the chain to his book reads: «عن الحسين بن سيف ‖ الحسين بن سيف له كتاب اخبرنا به عده من اصحابنا عن ابي المفضل عن ابن بطه عن احمد بن ابي عبد الله عن ابيه عن الحسين بن سيف البغدادي واحمد بن محمد بن عيسي عن علي بن الحكم عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000120",
+  "side": "from",
+  "name": "Ibn Nuhayk",
+  "do": "move",
+  "why": "the chain to his book reads: «دثنا جعفر بن محمد الشريف الصالح قال حدثنا عبيد الله بن احمد بن نهيك قال حدثنا سعيد بن صالح عن الحسن بن علي ‖ الحسن بن علي بن ابي المغيره له كتاب رويناه بالاسناد الاول عن حميد عن ابن نهيك عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000010",
+  "side": "from",
+  "name": "محمد بن جعفر الأديب",
+  "do": "move",
+  "why": "the chain to his book reads: «و الحسن احمد بن محمد بن موسي الاهوازي وكان معه خط ابي العباس باجازته وشرح رواياته وكتبه عن ابي العباس احمد بن محمد بن سعيد ومات ابو العباس احمد بن سعيد هذا بالكوفه سنه ثلاث وثلاثين وثلاثمائه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000017",
+  "side": "from",
+  "name": "علي بن القاسم الكندي",
+  "do": "move",
+  "why": "the chain to his book reads: «بد الله بن خشيش حشيش ومحمد بن راشد الحبال عن حسن بن حسين عن علي بن القاسم الكندي عنه به ‖ 945 محمد بن عبيد الله بن ابي رافع قال ابو محمد هارون حدثنا ابن معمر عن عبد الله بن خشيش حشيش ومحمد ب»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000080",
+  "side": "from",
+  "name": "احمد اخوه",
+  "do": "move",
+  "why": "the chain to his book reads: «نوح والحسن بن معاويه ومحمد بن الحسين وعلي بن الحسن بن فضال واحمد اخوه 2 وعاد الي مكه واقام بها وقلت الروايه عنه بسبب ذلك وله كتب منها كتاب التوحيد كتاب المعرفه كتاب الصلاه كتاب الامامه كتاب »",
+  "from_chain": 1
+ },
+ {
+  "page": "n000080",
+  "side": "from",
+  "name": "الحسن بن معاوية",
+  "do": "move",
+  "why": "the chain to his book reads: «ثقه فيما يرويه قدم العراق وسمع اصحابنا منه مثل ايوب بن نوح والحسن بن معاويه ومحمد بن الحسين وعلي بن الحسن بن فضال له كتاب التوحيد كتاب المعرفه كتاب الصلاه كتاب الامامه كتاب التجمل والمروه قا»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000080",
+  "side": "from",
+  "name": "علي بن الحسن بن فضال",
+  "do": "move",
+  "why": "the chain to his book reads: «حابنا منه مثل ايوب بن نوح والحسن بن معاويه ومحمد بن الحسين وعلي بن الحسن بن فضال له كتاب التوحيد كتاب المعرفه كتاب الصلاه كتاب الامامه كتاب التجمل والمروه قال ابن الجنيد حدثنا احمد بن محمد ا»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000080",
+  "side": "from",
+  "name": "محمد بن الحسين",
+  "do": "move",
+  "why": "the chain to his book reads: «م العراق وسمع اصحابنا منه مثل ايوب بن نوح والحسن بن معاويه ومحمد بن الحسين وعلي بن الحسن بن فضال له كتاب التوحيد كتاب المعرفه كتاب الصلاه كتاب الامامه كتاب التجمل والمروه قال ابن الجنيد حدثن»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000107",
+  "side": "from",
+  "name": "أحمد بن ميثم",
+  "do": "move",
+  "why": "the chain to his book reads: «ن بن عطيه الحناط 2 له كتاب رويناه بالاسناد الاول عن حميد عن احمد بن ميثم عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000155",
+  "side": "from",
+  "name": "أحمد بن أبي عبد الله",
+  "do": "move",
+  "why": "the chain to his book reads: «ه كتاب اخبرنا به عده من اصحابنا عن ابي المفضل عن ابن بطه عن احمد بن ابي عبد الله عن الحسن بن علي بن ابي عثمان»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000505",
+  "side": "from",
+  "name": "ابن أبي عمير",
+  "do": "move",
+  "why": "the chain to his book reads: « ابن بطه قال حدثنا محمد بن الحسن عن احمد بن محمد بن عيسي عن ابن ابي عمير عن سعيد به ‖ سعيد بن مسلمه له اصل رويناه بالاسناد الاول عن ابن ابي عمير عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000894",
+  "side": "from",
+  "name": "القاسم بن إسماعيل",
+  "do": "move",
+  "why": "the chain to his book reads: «له كتاب اخبرنا به جماعه عن ابي المفضل عن حميد عن القاسم ابن اسماعيل عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001418",
+  "side": "from",
+  "name": "أحمد بن علي الحموي الصيدي",
+  "do": "move",
+  "why": "the chain to his book reads: «بي عقيله 2 له كتاب النوادر رويناه بالاسناد الاول عن حميد عن احمد بن علي الحموي الصيدي عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001420",
+  "side": "from",
+  "name": "ابن نهيك",
+  "do": "move",
+  "why": "the chain to his book reads: «سن بن محمد السراج له نوادر رويناه بالاسناد الاول عن حميد عن ابن نهيك عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001422",
+  "side": "from",
+  "name": "محمد بن أبي الصهبان",
+  "do": "move",
+  "why": "the chain to his book reads: « ابن ابي جيد عن ابن الوليد عن احمد بن ادريس عن محمد ابن ابي الصهبان عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001486",
+  "side": "from",
+  "name": "ابن أبي عمير",
+  "do": "move",
+  "why": "the chain to his book reads: «طه عن احمد بن ابي عبد الله عن ابيه واحمد بن محمد بن عيسي عن ابن ابي عمير وصفوان جميعا عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001486",
+  "side": "from",
+  "name": "صفوان",
+  "do": "move",
+  "why": "the chain to his book reads: «ابي عبد الله عن ابيه واحمد بن محمد بن عيسي عن ابن ابي عمير وصفوان جميعا عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000049",
+  "side": "to",
+  "name": "أحمد بن أبي عبد الله البرقي",
+  "do": "add",
+  "link": "n000205",
+  "why": "the last man of the chain to his book: «بن محمد عن الحسن بن حمزه عن ابن بطه عن احمد بن محمد بن خالد البرقي عنه به ‖ ابراهيم بن قتيبه من اهل اصفهان له كتاب اخبرنا به عده من اصحابنا عن ابي المفضل عن ابن بطه عن احمد بن ابي عبد الله ع»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000403",
+  "side": "to",
+  "name": "محمد بن أبي عمير",
+  "do": "add",
+  "link": "n000912",
+  "why": "the last man of the chain to his book: «حمد بن محمد واحمد بن ابي عبد الله عن ابي عبد الله البرقي عن محمد بن ابي عمير عنه ‖ له كتاب اخبرنا به ابن ابي جيد عن محمد بن الحسن عن احمد بن ادريس وسعد والحميري عن احمد بن محمد واحمد بن ابي »",
+  "from_chain": 1
+ },
+ {
+  "page": "n000489",
+  "side": "to",
+  "name": "الحسن بن علي بن الحسين الدينوري العلوي",
+  "do": "add",
+  "why": "the last man of the chain to his book: «ابنا ثقه له كتاب الفضائل قال علي بن الحسين بن بابويه وحدثنا الحسن بن علي بن الحسين الدينوري العلوي عن زكار بكتابه ‖ زكار بن يحيي الواسطي 1 له كتاب الفضائل وله اصل اخبرنا به جماعه عن ابي جعفر»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000879",
+  "side": "to",
+  "name": "أحمد بن رباح",
+  "do": "add",
+  "why": "the last man of the chain to his book: « الجندي عن ابن همام عن حميد بن زياد عن القاسم بن اسماعيل عن احمد بن رباح عنه بكتابه باب القاف»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000976",
+  "side": "to",
+  "name": "محمد بن عبيد المحاربي",
+  "do": "add",
+  "why": "the last man of the chain to his book: «اب المقرئ قال حدثنا محمد بن الحسين بن حفص الخثعمي قال حدثنا محمد بن عبيد المحاربي قال حدثنا محمد بن ميمون عن جعفر بن محمد عليه السلام»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000981",
+  "side": "to",
+  "name": "الحسن بن محبوب",
+  "do": "add",
+  "link": "n001405",
+  "why": "the last man of the chain to his book: «يحيي عن عبد الله بن جعفر عن محمد بن الحسين بن ابي الخطاب عن الحسن بن محبوب عن محمد بن عبد الله»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001221",
+  "side": "to",
+  "name": "محمد بن بشار",
+  "do": "add",
+  "why": "the last man of the chain to his book: «م قال حدثنا ابو حاتم محمد بن ادريس الحنظلي الرازي قال حدثنا محمد بن بشار قال حدثنا يحيي بن سعيد القطان عن جعفر بن محمد»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001241",
+  "side": "to",
+  "name": "الحسن بن محبوب",
+  "do": "add",
+  "link": "n001405",
+  "why": "the last man of the chain to his book: «كتاب اخبرنا الحسين عن الحسن بن حمزه عن ابن بطه عن البرقي عن الحسن بن محبوب عن يعقوب ‖ يعقوب السراج له كتاب اخبرنا به جماعه عن ابي المفضل عن ابن بطه عن احمد ابن محمد بن عيسي عن ابن ابي عمير ع»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000261",
+  "side": "to",
+  "name": "محمد بن وهبان الدبيلي",
+  "do": "add",
+  "why": "the last man of the chain to his book: «علي ما حكي لم يجمع مثله اخبرنا بكتبه الحسين بن عبيد الله عن محمد بن وهبان الدبيلي عنه بها ‖ احمد بن ابراهيم بن احمد بن معلي بن اسد العمي 1 وهو ابو بشر والعم هو مره بن مالك بن حنظله بن مالك ب»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000059",
+  "side": "to",
+  "name": "أحمد بن محمد بن عيسى",
+  "do": "add",
+  "link": "n000220",
+  "why": "the last man of the chain to his book: « محمود الخراساني ثقه روي عن الرضا عليه السلام له كتاب يرويه احمد بن محمد بن عيسي اخبرنا محمد بن علي قال حدثنا احمد بن محمد بن يحيي قال حدثنا احمد بن ادريس واخبرنا علي بن احمد قال حدثنا محمد »",
+  "from_chain": 1
+ },
+ {
+  "page": "n000062",
+  "side": "to",
+  "name": "محمد بن علي الأزدي",
+  "do": "add",
+  "why": "the last man of the chain to his book: « بن سعيد قال حدثنا محمد بن سالم بن عبد الرحمان عن الحسين بن محمد بن علي الازدي عن ابيه عن اسماعيل»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000268",
+  "side": "to",
+  "name": "علي بن الحسين بن عمرو الخزاز",
+  "do": "add",
+  "why": "the last man of the chain to his book: « حدثنا علي بن حاتم قال حدثنا محمد بن احمد بن ثابت قال حدثنا علي بن الحسين بن عمرو الخزاز عن احمد بن عائذ بكتابه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000270",
+  "side": "to",
+  "name": "عبد الله بن محمد",
+  "do": "add",
+  "why": "the last man of the chain to his book: «ا عبد الله بن جعفر قال حدثنا محمد بن عيسي بن عبيد قال حدثنا عبد الله بن محمد عن احمد بن عمر ‖ احمد بن عمر الحلال له كتاب اخبرنا به ابن ابي جيد عن محمد بن الحسن بن الوليد عن محمد بن ابي القاس»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000514",
+  "side": "to",
+  "name": "عباد بن يعقوب الأسدي",
+  "do": "add",
+  "link": "n000820",
+  "why": "the last man of the chain to his book: « جعفر بن محمد عليه السلام ذكره ابن نوح له نوادر عنه روي عنه عباد بن يعقوب الاسدي قال ابن نوح حدثنا محمد بن محمد قال حدثنا علي بن العباس ومحمد بن الحسين ومحمد بن القاسم قالوا حدثنا عباد بن يع»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001596",
+  "side": "to",
+  "name": "هارون بن مسلم",
+  "do": "add",
+  "why": "the last man of the chain to his book: «كتاب اخبرنا به جماعه عن التلعكبري عن ابن همام عن المالكي عن هارون بن مسلم عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000789",
+  "side": "to",
+  "name": "خلف بن نسطاس",
+  "do": "add",
+  "why": "the last man of the chain to his book: « شيبان من اصل كتابه سنه سبع وستين ومائتين قال حدثنا محمد بن خلف بن نسطاس قال حدثنا ابي قال حدثنا عمر بن عبد الله بن يعلي بها»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000838",
+  "side": "to",
+  "name": "صفوان بن يحيى",
+  "do": "add",
+  "link": "n000549",
+  "why": "the last man of the chain to his book: «بن علي بن فضال عنه وقال ابن بطه العلا بن رزين اكثر روايه من صفوان بن يحيي ‖ العلا بن رزين اكثر روايه من صفوان بن يحيي»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000983",
+  "side": "to",
+  "name": "جعفر بن محمد بن حكيم",
+  "do": "add",
+  "why": "the last man of the chain to his book: «د الله وابي الحسن عليهما السلام يكني ابا جعفر له كتاب يرويه جعفر بن محمد بن حكيم حدثنا محمد بن محمد قال حدثنا جعفر بن محمد قال حدثنا احمد بن محمد بن عمار قال حدثنا ابي قال حدثنا القاسم بن هش»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001245",
+  "side": "to",
+  "name": "محمد بن خالد البرقي",
+  "do": "add",
+  "why": "the last man of the chain to his book: «ثنا محمد بن همام قال حدثنا علي بن الحسين الهمداني قال حدثنا محمد بن خالد البرقي عن يوسف ‖ يوسف بن عقيل له كتاب اخبرنا به جماعه عن ابي جعفر بن بابويه عن ابيه ومحمد ابن الحسن عن سعد والحميري و»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001271",
+  "side": "to",
+  "name": "ابن أبي عمير",
+  "do": "add",
+  "link": "n000912",
+  "why": "the last man of the chain to his book: «سعيد عن محمد بن عبد الله بن غالب عن علي بن الحسن الطاطري عن ابن ابي عمير عن ابي مخالد السراج بكتابه ‖ ابو مخلد السراج 5 له كتاب»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001291",
+  "side": "to",
+  "name": "محمد بن أبي عمير",
+  "do": "add",
+  "link": "n000912",
+  "why": "the last man of the chain to his book: «حدثنا حميد بن زياد قال حدثنا حسن بن محمد بن سماعه قال حدثنا محمد بن ابي عمير عن ابي هلال بكتابه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n001427",
+  "side": "to",
+  "name": "محمد بن علي بن محبوب",
+  "do": "add",
+  "link": "n000967",
+  "why": "the last man of the chain to his book: «ا به الحسين بن عبيد الله عن احمد بن محمد بن يحيي عن ابيه عن محمد بن علي بن محبوب عنه»",
+  "from_chain": 1
+ },
+ {
+  "page": "n000549",
+  "side": "from",
+  "name": "يحيى",
+  "do": "drop",
+  "why": "«روى أبوه عن أبي عبد الله، وروى هو عن الرضا»: his father narrated from al-Ṣādiq, he from al-Riḍā"
+ },
+ {
+  "page": "n000606",
+  "side": "from",
+  "name": "عبد الحميد",
+  "do": "drop",
+  "why": "one of the brothers of Ibn Bukayr, not his teacher"
+ },
+ {
+  "page": "n000606",
+  "side": "from",
+  "name": "عمرو",
+  "do": "drop",
+  "why": "one of the brothers of Ibn Bukayr, not his teacher"
+ },
+ {
+  "page": "n000606",
+  "side": "from",
+  "name": "عبد الأعلى",
+  "do": "drop",
+  "why": "one of the brothers of Ibn Bukayr, not his teacher"
+ },
+ {
+  "page": "n000062",
+  "side": "from",
+  "name": "Muhammad ibn Mujahid (father)",
+  "do": "drop",
+  "why": "«روى أبوه عن أبي جعفر وروى هو عن أبي عبد الله»: his father narrated from al-Bāqir, he from al-Ṣādiq; the book does not say he narrated from his father"
+ },
+ {
+  "page": "n000062",
+  "side": "from",
+  "name": "أبوه",
+  "do": "drop",
+  "why": "«روى أبوه عن أبي جعفر وروى هو عن أبي عبد الله»: the same sentence, read as if he narrated from his father"
+ },
+ {
+  "page": "n000062",
+  "side": "to",
+  "name": "حسين بن محمد",
+  "do": "drop",
+  "why": "al-Fihrist: «عن الحسين بن محمد بن علي الأزدي، عن أبيه، عن إسماعيل»: his father heard Ismāʿīl, and this is not al-Ḥusayn b. Muḥammad b. ʿImrān al-Ashʿarī"
+ },
+ {
+  "page": "n015559",
+  "side": "to",
+  "name": "ابن خمام",
+  "do": "drop",
+  "why": "«عن ابن خمام، بإسناده عنه»: the far end of a shortened chain"
+ },
+ {
+  "page": "n015559",
+  "side": "to",
+  "name": "أحمد بن رباح",
+  "do": "add",
+  "link": "n000271",
+  "why": "al-Ṭūsī: «عن القاسم بن إسماعيل، عن أحمد بن رباح، عنه»; al-Ardabīlī the same"
+ },
+ {
+  "page": "khoei:24576",
+  "side": "to",
+  "name": "عمرو بن شمر",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «بن الحسن بن رباط، وعلي بن الحسين، وعلي بن داود الحداد، وعلي بن رئاب، وعمرو بن شمر، وفضاله ب»",
+  "link": "n000792"
+ },
+ {
+  "page": "n000466",
+  "side": "from",
+  "name": "أبو الحسن",
+  "do": "drop",
+  "why": "the row led to Zurāra under the Imam’s kunya; al-Khoei names Zurāra, put back below under his own name"
+ },
+ {
+  "page": "khoei:26436",
+  "side": "from",
+  "name": "زرارة",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «وسبعين موردا. فقد روي عن ابو عبد الله عليه السلام، وعن بريد العجلي، وزراره، وسماعه،»",
+  "link": "n000488"
+ },
+ {
+  "page": "khoei:29329",
+  "side": "from",
+  "name": "عبد الملك بن أعين",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «عبد الله عليهما السلام، وعن ابو بصير، وابيه، وحمزه بن حمران، وزراره، وعبد الملك بن اعين، ومحمد بن»",
+  "link": "n009871"
+ },
+ {
+  "page": "khoei:30021",
+  "side": "from",
+  "name": "هشام بن الحكم",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «موردا - وموسي بن بكر الواسطي، وموسي بن راشد، ونضر بن قرواش، وهارون، وهشام بن الحكم، وهشام بن»",
+  "link": "n001189"
+ },
+ {
+  "page": "khoei:31709",
+  "side": "from",
+  "name": "عبد الملك",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «بو جميله. التهذيب: الجزء 9، باب الذبائح والاطعمه، الحديث 343. وروي عن عبد الملك، وروي عنه»"
+ },
+ {
+  "page": "khoei:33332",
+  "side": "to",
+  "name": "إبراهيم بن هاشم",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «وعمرو بن عيسي، ومتعب، ووهيب بن حفص الكوفي، المعروف بالمنتوف. وروي عنه ابراهيم بن هاشم، واحمد بن»",
+  "link": "n000034"
+ },
+ {
+  "page": "khoei:24963",
+  "side": "from",
+  "name": "الحسين بن عمرو",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «ن سيف، والحسن بن علي بن فضال، والحسن بن علي بن يوسف، والحسين بن سيف، والحسين بن عمرو، والحسين»"
+ },
+ {
+  "page": "khoei:24963",
+  "side": "from",
+  "name": "الحسين بن يوسف",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «سن بن علي بن يوسف، والحسين بن سيف، والحسين بن عمرو، والحسين بن يزيد، والحسين بن يوسف، والعباس»",
+  "link": "n004615"
+ },
+ {
+  "page": "khoei:24963",
+  "side": "from",
+  "name": "علي بن أسباط",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «بله، وعبد الله بن المغيره الكوفي جده، وعبيس بن هشام، وعثمان بن عيسي، وعلي بن اسباط، وعلي بن»",
+  "link": "n036080"
+ },
+ {
+  "page": "khoei:24963",
+  "side": "from",
+  "name": "موسى بن سعدان",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «ن هشام، وعثمان بن عيسي، وعلي بن اسباط، وعلي بن حسان، وعلي بن مهزيار، وموسي بن سعدان، والنوفلي»",
+  "link": "n001097"
+ },
+ {
+  "page": "khoei:24963",
+  "side": "to",
+  "name": "الحسن بن متيل",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «بن علي بن محبوب، ومحمد بن يحيي. روي عن علي بن حسان الهاشمي، وروي عنه الحسن بن متيل. كامل الز»",
+  "link": "n000117"
+ },
+ {
+  "page": "khoei:27921",
+  "side": "to",
+  "name": "الفضيل بن عثمان",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «لحديث 4. وروي عنه يونس بن يعقوب، الحديث 5، من الباب المزبور. وروي عنه الفضيل بن عثمان، الحديث 6»",
+  "link": "n000867"
+ },
+ {
+  "page": "khoei:27921",
+  "side": "to",
+  "name": "علي بن الحكم",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «طاهر: روي عن ابو جعفر (عليه السلام)، وروي عنه علي بن الحكم. الكافي:»",
+  "link": "n000744"
+ },
+ {
+  "page": "khoei:27921",
+  "side": "to",
+  "name": "يونس بن يعقوب",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «علي ابو عبد الله جعفر بن محمد (عليهما السلام) 70، الحديث 4. وروي عنه يونس بن يعقوب، الحديث 5»",
+  "link": "n001231"
+ },
+ {
+  "page": "khoei:29617",
+  "side": "to",
+  "name": "زياد بن محمد بن سوقة",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «عليه السلام، رجال الشيخ (616). وروي عن ابو جعفر عليه السلام، وروي عنه زياد بن محمد بن سوقه. التهذيب:»",
+  "link": "n007855"
+ },
+ {
+  "page": "khoei:26355",
+  "side": "from",
+  "name": "عمرو بن عثمان الجهني",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «يي ابو الحسن، وصابر مولي بسام، وعبد الاعلي، وعبد الاعلي مولي ال سام، وعمرو بن عثمان الجهني، ومحمد بن»",
+  "link": "n011092"
+ },
+ {
+  "page": "khoei:32383",
+  "side": "to",
+  "name": "محمد بن أورمة القمي",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «احمد بن محمد بن عيسي، والحسين بن سعيد، وعلي بن مهزيار، وعلي بن يوسف، ومحمد بن اورمه القمي، والهيثم»",
+  "link": "n000917"
+ },
+ {
+  "page": "khoei:23387",
+  "side": "from",
+  "name": "عمرو بن يزيد",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «عيل بن بشار الواسطي، والوافي والوسائل موافقان لما في التهذيب. وروي عن عمرو بن يزيد، وروي عنه»"
+ },
+ {
+  "page": "khoei:23387",
+  "side": "to",
+  "name": "محمّد بن علي",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry: «لوافي والوسائل موافقان لما في التهذيب. وروي عن عمرو بن يزيد، وروي عنه محمد بن علي. الكافي:»"
+ },
+ {
+  "page": "khoei:31944",
+  "side": "to",
+  "name": "محمد بن عبد الله",
+  "do": "add",
+  "why": "al-Khoei, of Kāmil al-Ziyārāt: «فروى عن موسى بن عمران النخعي، وروى عنه محمد بن عبد الله»"
+ },
+ {
+  "page": "khoei:28838",
+  "side": "to",
+  "name": "محمد بن سالم",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "khoei:36887",
+  "side": "from",
+  "name": "عمار بن مروان",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "khoei:32830",
+  "side": "from",
+  "name": "محمد بن مروان",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "khoei:33517",
+  "side": "from",
+  "name": "أحمد بن عمر",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "khoei:34431",
+  "side": "to",
+  "name": "موسى بن عمر",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "khoei:36887",
+  "side": "to",
+  "name": "موسى بن عمر",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "khoei:29797",
+  "side": "to",
+  "name": "عبد الله بن إبراهيم",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "khoei:30245",
+  "side": "to",
+  "name": "علي بن حسان",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "khoei:29862",
+  "side": "from",
+  "name": "ابن أبي عمير",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "n000571",
+  "side": "to",
+  "name": "اقد أبو الفضل الدوري",
+  "do": "name",
+  "name_ar": "عباس بن محمد بن حاتم بن واقد أبو الفضل الدوري",
+  "why": "the end of the name of ʿAbbās b. Muḥammad b. Ḥātim b. Wāqid Abū al-Faḍl al-Dūrī, cut in the reading; the page already lists him whole"
+ },
+ {
+  "page": "khoei:27955",
+  "side": "from",
+  "name": "محمد بن إدريس",
+  "do": "add",
+  "why": "al-Khoei: «روى عن الفقيه محمد بن إدريس وغيره من مشايخه»"
+ },
+ {
+  "page": "khoei:24621",
+  "side": "to",
+  "name": "أبو إسحاق",
+  "do": "add",
+  "why": "al-Khoei: the print has «ابن أبي إسحاق», «ولكن في الوسائل أبو إسحاق … وهو الصحيح»"
+ },
+ {
+  "page": "n011524",
+  "side": "from",
+  "name": "حميد بن زياد",
+  "do": "drop",
+  "why": "al-Ṭūsī: «روى عنه حميد بن زياد أصولا كثيرة»; the print of the Muʿjam has «روى عن» by a slip"
+ },
+ {
+  "page": "n011524",
+  "side": "to",
+  "name": "حميد بن زياد",
+  "do": "add",
+  "link": "n000360",
+  "book": "رجال الطوسي",
+  "why": "al-Ṭūsī: «القاسم بن إسماعيل القرشي … روى عنه حميد بن زياد أصولا كثيرة»"
+ },
+ {
+  "page": "n001395",
+  "side": "from",
+  "name": "Muhammad ibn Umayyah ibn al-Qasim al-Hadrami",
+  "do": "drop",
+  "why": "al-Fihrist: «عن محمد بن أمية بن القاسم الحضرمي، عن جعفر بن محمد بن شريح»: he is the pupil, and is listed there"
+ },
+ {
+  "page": "n001395",
+  "side": "from",
+  "name": "محمد بن أمية بن القاسم الحضرمي",
+  "do": "drop",
+  "why": "al-Fihrist: «عن محمد بن أمية بن القاسم الحضرمي، عن جعفر بن محمد بن شريح»: he is the pupil, and is listed there"
+ },
+ {
+  "page": "n015164",
+  "side": "from",
+  "name": "إبراهيم",
+  "do": "drop",
+  "why": "the words are «من بعد أبي إبراهيم عليهما السلام», al-Kāẓim, not a teacher named Ibrāhīm"
+ },
+ {
+  "page": "n028949",
+  "side": "from",
+  "name": "عيسى بن عبد الله",
+  "do": "move",
+  "why": "Jāmiʿ al-Ruwāt: «المغيرة مولى أبي عبد الله … روى عنه عيسى بن عبد الله»"
+ },
+ {
+  "page": "n000492",
+  "side": "from",
+  "name": "الحسين بن عبيد الله",
+  "do": "drop",
+  "why": "he is al-Najāshī’s teacher, quoted about Saʿd’s book, not Saʿd’s teacher"
+ },
+ {
+  "page": "n000736",
+  "side": "from",
+  "name": "أبو عبد الله",
+  "do": "drop",
+  "why": "al-Najāshī: «أخبرنا عنه الشيخ أبو عبد الله المفيد»; he is al-Mufīd, already among the pupils"
+ }
+]

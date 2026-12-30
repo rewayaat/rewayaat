@@ -1,13 +1,105 @@
 {
   "_about": "Names a record carries that are not the man's own, removed by hand. Keyed by an entry the record holds (book:index), so the key survives merges and renumbering of person ids. Each needs the entry's own words showing whose name it is.",
   "names": [
-    {"entry": "khoei:37134", "name": "ضمرة بن أبي ضمرة",
-     "why": "The record is the grandfather of al-Ḥusayn b. Ḍamra («عن الحسين بن ضمرة، عن أبيه، عن جده»), i.e. Abū Ḍamra; «ضمرة بن أبي ضمرة» is his son, al-Ḥusayn's father."},
-    {"entry": "khoei:24954", "name": "ابن علي بن زياد الوشّاء",
-     "why": "A fragment of «هو ابن زياد الوشاء المتقدم» (al-Ardabīlī) read as a name; al-Khoei adds that the identification «لم يثبت»."},
-    {"entry": "ardabili:3204", "name": "ابن علي بن زياد الوشّاء",
-     "why": "The same fragment, from al-Ardabīlī's line «هو ابن زياد - الوشاء المتقدم»."},
-    {"entry": "najashi:64", "name": "إسماعيل بن أبي زياد السلمي",
-     "why": "Al-Sulamī is another man with his own entries (al-Najāshī 1359, al-Ardabīlī 2281, al-Khoei 23224); al-Sakūnī's own entries never call him «السلمي». Rijāl audit 2026-12-11, item 12, approved by the project owner."}
+    {
+      "entry": "khoei:37134",
+      "name": "ضمرة بن أبي ضمرة",
+      "why": "The record is the grandfather of al-Ḥusayn b. Ḍamra («عن الحسين بن ضمرة، عن أبيه، عن جده»), i.e. Abū Ḍamra; «ضمرة بن أبي ضمرة» is his son, al-Ḥusayn's father."
+    },
+    {
+      "entry": "khoei:24954",
+      "name": "ابن علي بن زياد الوشّاء",
+      "why": "A fragment of «هو ابن زياد الوشاء المتقدم» (al-Ardabīlī) read as a name; al-Khoei adds that the identification «لم يثبت»."
+    },
+    {
+      "entry": "ardabili:3204",
+      "name": "ابن علي بن زياد الوشّاء",
+      "why": "The same fragment, from al-Ardabīlī's line «هو ابن زياد - الوشاء المتقدم»."
+    },
+    {
+      "entry": "najashi:64",
+      "name": "إسماعيل بن أبي زياد السلمي",
+      "why": "Al-Sulamī is another man with his own entries (al-Najāshī 1359, al-Ardabīlī 2281, al-Khoei 23224); al-Sakūnī's own entries never call him «السلمي». Rijāl audit 2026-12-11, item 12, approved by the project owner."
+    },
+    {
+      "entry": "tusi:2761",
+      "name": "راشد بن سعد الحبراني الحمصي",
+      "why": "Rāshid b. Saʿd al-Ḥubrānī (al-Muqrāʾī) of Ḥimṣ narrates from Anas and Muʿāwiya; al-Ṭūsī's man is al-Fazārī, client, of Kufa, Abū Salama, a companion of al-Ṣādiq."
+    },
+    {
+      "entry": "tusi:2761",
+      "name": "راشد بن سعد المقرائي",
+      "why": "Rāshid b. Saʿd al-Ḥubrānī (al-Muqrāʾī) of Ḥimṣ narrates from Anas and Muʿāwiya; al-Ṭūsī's man is al-Fazārī, client, of Kufa, Abū Salama, a companion of al-Ṣādiq."
+    },
+    {
+      "entry": "najashi:0",
+      "name": "كليلتك",
+      "why": "a word of the sentence read as a name"
+    },
+    {
+      "entry": "najashi:440",
+      "name": "تمقدد",
+      "why": "a miswriting that is nobody’s name"
+    },
+    {
+      "entry": "najashi:477",
+      "name": "رئيسهم",
+      "why": "«their leader», said of him, not a name"
+    },
+    {
+      "entry": "najashi:511",
+      "name": "كوفة",
+      "why": "the city"
+    },
+    {
+      "entry": "khoei:22246",
+      "name": "أخاه",
+      "why": "«his brother»"
+    },
+    {
+      "entry": "khoei:37097",
+      "name": "أخويه",
+      "why": "«his two brothers»"
+    },
+    {
+      "entry": "khoei:37097",
+      "name": "عنهم",
+      "why": "«from them»"
+    },
+    {
+      "entry": "tusi:2134",
+      "name": "مولاهم",
+      "why": "«their client»"
+    },
+    {
+      "entry": "duafa:51",
+      "name": "الزراد",
+      "why": "Zayd al-Zarrād is another man, with his own book"
+    },
+    {
+      "entry": "najashi:432",
+      "name": "خليلا",
+      "why": "a word of the sentence read as a name"
+    },
+    {
+      "entry": "khoei:29359",
+      "name": "عبيدا",
+      "why": "a word of the sentence read as a name"
+    },
+    {
+      "entry": "tusi:270",
+      "name": "جريرا",
+      "why": "a word of the sentence read as a name"
+    },
+    {
+      "entry": "najashi:235",
+      "name": "شيخنا",
+      "why": "«our teacher», said of him"
+    },
+    {
+      "entry": "najashi:195",
+      "name": "إسحاق بن يزيد بن إسماعيل على ما",
+      "why": "a word of the sentence read as a name"
+    }
   ]
 }

@@ -1,0 +1,4157 @@
+[
+ {
+  "page": "n003545",
+  "his": "عبد الله الكوفي",
+  "side": "from",
+  "name": "أبو القاسم الحسين بن روح",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n003962",
+  "his": "جعفر بن محمد بن أبي الصباح",
+  "side": "from",
+  "name": "عبد الله بن محمد بن أبي عمير",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n005077",
+  "his": "إسماعيل بن دبيس",
+  "side": "from",
+  "name": "من ذكره",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n006807",
+  "his": "يحيى بن عيسى",
+  "side": "from",
+  "name": "من أخبره",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n007096",
+  "his": "حكيم بن حكم",
+  "side": "from",
+  "name": "أبو عبد الله",
+  "do": "imam",
+  "imam": "i06"
+ },
+ {
+  "page": "n007780",
+  "his": "أبو جرير بن إدريس",
+  "side": "from",
+  "name": "علي بن إبراهيم بن هاشم",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n009779",
+  "his": "عبد الله بن يعقوب",
+  "side": "from",
+  "name": "عبد الله بن هلال",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n010130",
+  "his": "عروة بن إسحاق",
+  "side": "from",
+  "name": "من ذكره",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n010643",
+  "his": "علي بن علوان",
+  "side": "from",
+  "name": "الشيخ البهائي (إجازة)",
+  "do": "rename",
+  "name_ar": "الشيخ البهائي",
+  "link": "n012474"
+ },
+ {
+  "page": "n010777",
+  "his": "علي بن مستورد النخعي",
+  "side": "from",
+  "name": "من رواه عن أبي عبد الله",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n011561",
+  "his": "القاسم بن محمد بن أبان",
+  "side": "from",
+  "name": "سعيد بن محمد",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n011561",
+  "his": "القاسم بن محمد بن أبان",
+  "side": "from",
+  "name": "محمد بن القاسم",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n011967",
+  "his": "محمد بن أبي القاسم عبد الله",
+  "side": "from",
+  "name": "ابن شهر آشوب",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n012826",
+  "his": "محمد بن عبد الله الجعفي",
+  "side": "from",
+  "name": "عبد المؤمن الأنصاري (في السند)",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n013281",
+  "his": "محمد بن محمد بن محمد بن زين",
+  "side": "from",
+  "name": "أبو الصلاح",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n013281",
+  "his": "محمد بن محمد بن محمد بن زين",
+  "side": "from",
+  "name": "ابن البراج",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n013966",
+  "his": "المفضل بن زائدة",
+  "side": "from",
+  "name": "المفضل بن عمر",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n015226",
+  "his": "أبو خضيرة",
+  "side": "from",
+  "name": "من سمع علي بن الحسين",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n039716",
+  "his": "علي بن أحمد بن محمد بن عمران",
+  "side": "from",
+  "name": "محمد بن أبي عبد الله الكوفي",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n059103",
+  "his": "علي بن حفص العوسي",
+  "side": "from",
+  "name": "أبي عبد الله (مرفوعا)",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "الحسين بن علي بن يقطين",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "الحسين بن الحسن بن الجهم",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "أبوه علي بن مهزيار",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "إبراهيم بن محمد الأشعري",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "محمد بن زياد بن عيسى",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n003978",
+  "his": "الحسن بن أبي الحسين الفارسي",
+  "side": "to",
+  "name": "علي بن إبراهيم",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n004183",
+  "his": "الحسن بن علي بن بزيع",
+  "side": "to",
+  "name": "محمد بن الحسين بن الحفص الخثعمي",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n004351",
+  "his": "علي بن دويل",
+  "side": "to",
+  "name": "أحمد بن محمد بن عيسى",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n006495",
+  "his": "الحسن الميثمي",
+  "side": "to",
+  "name": "أحمد بن الحسن الميثمي",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n006495",
+  "his": "الحسن الميثمي",
+  "side": "to",
+  "name": "محمد بن الحسن الميثمي",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n006623",
+  "his": "عثمان بن سعيد",
+  "side": "to",
+  "name": "أحمد بن أبي عبد الله",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n006741",
+  "his": "محمد بن أيوب",
+  "side": "to",
+  "name": "الحسن بن الحسين",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n006807",
+  "his": "يحيى بن عيسى",
+  "side": "to",
+  "name": "حسين بن سعيد",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n006867",
+  "his": "الحسين بن علي بن محمد",
+  "side": "to",
+  "name": "والد المؤلف (والدي)",
+  "do": "rename",
+  "name_ar": "والد الشيخ الحر العاملي"
+ },
+ {
+  "page": "n007460",
+  "his": "خلف بن نسطاس",
+  "side": "to",
+  "name": "محمد بن خلف",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n007696",
+  "his": "علي بن إسماعيل بن عيسى",
+  "side": "to",
+  "name": "محمد بن عيسى",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n008577",
+  "his": "محمد بن الوليد شباب الصيرفي",
+  "side": "to",
+  "name": "علي بن محمد",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n008577",
+  "his": "محمد بن الوليد شباب الصيرفي",
+  "side": "to",
+  "name": "محمد بن الحسين",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n008691",
+  "his": "شهرآشوب المازندراني",
+  "side": "to",
+  "name": "ابن ابنه محمد بن علي",
+  "do": "rename",
+  "name_ar": "حفيده محمد بن علي بن شهرآشوب"
+ },
+ {
+  "page": "n009759",
+  "his": "عبد الله بن مهران",
+  "side": "to",
+  "name": "محمد بن عبد الله بن مهران",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n010333",
+  "his": "علي بن بابويه",
+  "side": "to",
+  "name": "الحسين بن علي بن بابويه",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n010387",
+  "his": "علي بن الحسين البرقي أبو الحسن",
+  "side": "to",
+  "name": "أحمد بن أبي عبد الله (عن أبيه)",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n010809",
+  "his": "علي بن يحيى الخياط",
+  "side": "to",
+  "name": "ابن البطريق",
+  "do": "other side"
+ },
+ {
+  "page": "n010872",
+  "his": "امرأة الحسن الصيقل",
+  "side": "to",
+  "name": "الحسن بن علي",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n010872",
+  "his": "امرأة الحسن الصيقل",
+  "side": "to",
+  "name": "الحسن بن علي بن فضال",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n012114",
+  "his": "موسى بن عمرو",
+  "side": "to",
+  "name": "راوي في سند الشيخ",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n012394",
+  "his": "محمد بن ناجية",
+  "side": "to",
+  "name": "أحمد بن محمد بن خالد",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n012772",
+  "his": "محمد بن عبد الرحمان العبدي",
+  "side": "to",
+  "name": "الحسين بن علي بن إبراهيم",
+  "do": "rename",
+  "name_ar": "الحسن بن علي بن إبراهيم"
+ },
+ {
+  "page": "n014778",
+  "his": "يحيى الكندي",
+  "side": "to",
+  "name": "عبد الله بن يحيى الكندي",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n014780",
+  "his": "يحيى والد الفضل",
+  "side": "to",
+  "name": "الفضل بن يحيى",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n015373",
+  "his": "أبو عبد الله بن عبد الرحمان بن محمد",
+  "side": "to",
+  "name": "علي (بن محمد)",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n031075",
+  "his": "سليمان بن عمرو",
+  "side": "to",
+  "name": "حسين بن عثمان",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n031075",
+  "his": "سليمان بن عمرو",
+  "side": "to",
+  "name": "ابن أبي عمير",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n042423",
+  "his": "محمد بن الحسن بن علان",
+  "side": "to",
+  "name": "محمد بن يحيى",
+  "do": "drop",
+  "why": "the entry does not name him"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "أحمد بن الحسن بن علي",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "علي بن إسماعيل الميثمي",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "علي بن محمد بن يحيى",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "علي بن محمد بن يحيى الخزاز الكوفي",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "محمد بن علي",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "محمد بن الحسن الصفار",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "أبو جعفر محمد بن المفضل بن إبراهيم الأشعري",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "أحمد بن الحسين بن علي بن فضال",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "الحسين بن محمد",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "علي بن إسماعيل",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "محمد بن الحسين",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "محمد بن علي بن محبوب",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n004595",
+  "his": "أحمد بن محمد بن الأصبغ",
+  "side": "from",
+  "name": "أبي الحسن",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n004853",
+  "his": "إسحاق بن نجيح",
+  "side": "from",
+  "name": "مجاهد",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n005094",
+  "his": "إسماعيل بن عامر",
+  "side": "from",
+  "name": "حماد بن عثمان",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n005696",
+  "his": "جعفر بن الحسام",
+  "side": "from",
+  "name": "الشهيد",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n005795",
+  "his": "جعفر بن محمد الخزاعي",
+  "side": "from",
+  "name": "جابر",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n006286",
+  "his": "الحسن بن علي بن أبي طالب الراوي عن جده أبي طالب",
+  "side": "from",
+  "name": "الحسن بن علي",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n006304",
+  "his": "الحسن بن علي بن عبد الملك الزيات",
+  "side": "from",
+  "name": "كرام",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n006305",
+  "his": "الحسن بن علي بن عبيدة",
+  "side": "from",
+  "name": "السيد الرضي",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n006305",
+  "his": "الحسن بن علي بن عبيدة",
+  "side": "from",
+  "name": "القاضي ابن قدامة",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n006329",
+  "his": "الحسن بن علي العطار",
+  "side": "from",
+  "name": "منصور",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n006543",
+  "his": "الحسين بن أحمد بن هلال",
+  "side": "from",
+  "name": "أحمد بن هلال",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n006942",
+  "his": "الحسين بن محي الدين",
+  "side": "from",
+  "name": "شيخنا البهائي",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n008709",
+  "his": "صاعد بن مسلم",
+  "side": "from",
+  "name": "علي",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n009428",
+  "his": "عبد الله بن أبي سهل",
+  "side": "from",
+  "name": "عبد الكريم",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n009680",
+  "his": "عبد الله بن الفضيل الهمداني",
+  "side": "from",
+  "name": "جده",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n009768",
+  "his": "عبد الله بن الوليد الجعفي",
+  "side": "from",
+  "name": "أبيه",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n009950",
+  "his": "عبيد بن خنيس",
+  "side": "from",
+  "name": "ليث بن أبي سليم",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n012292",
+  "his": "محمد بن الحسام",
+  "side": "from",
+  "name": "عمه جعفر بن الحسام",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n012328",
+  "his": "محمد بن الحسن بن الصباح",
+  "side": "from",
+  "name": "يونس",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n012545",
+  "his": "محمد بن داذويه",
+  "side": "from",
+  "name": "أبي الحسن",
+  "do": "imam",
+  "imam": null
+ },
+ {
+  "page": "n014397",
+  "his": "الوليد بن عقبة",
+  "side": "from",
+  "name": "شعيب",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n014920",
+  "his": "يونس بن بكار",
+  "side": "from",
+  "name": "جابر",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n015256",
+  "his": "أبو زهرة",
+  "side": "from",
+  "name": "أمير المؤمنين",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n015372",
+  "his": "أبو عبد الله بن صالح",
+  "side": "from",
+  "name": "محمد بن علي بن إبراهيم",
+  "do": "other side"
+ },
+ {
+  "page": "n016076",
+  "his": "جد موفق المديني",
+  "side": "from",
+  "name": "جده",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n016077",
+  "his": "جد موسى بن إسماعيل",
+  "side": "from",
+  "name": "جده",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n016077",
+  "his": "جد موسى بن إسماعيل",
+  "side": "from",
+  "name": "علي",
+  "do": "drop",
+  "why": "he stands behind another man in the chain"
+ },
+ {
+  "page": "n016124",
+  "his": "السدي (السندي)",
+  "side": "from",
+  "name": "أبي جعفر",
+  "do": "imam",
+  "imam": null
+ },
+ {
+  "page": "n067071",
+  "his": "عبد الله بن عطاء بن أبي رباح",
+  "side": "from",
+  "name": "زيد الشحام",
+  "do": "other side"
+ },
+ {
+  "page": "n067592",
+  "his": "علي بن المغيرة",
+  "side": "from",
+  "name": "أبي الحسن",
+  "do": "imam",
+  "imam": null
+ },
+ {
+  "page": "n003633",
+  "his": "إبراهيم الأصم",
+  "side": "from",
+  "name": "Masmia'",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n003673",
+  "his": "إبراهيم بن الحسن بن عطية الحناط",
+  "side": "from",
+  "name": "His father (al-Hasan ibn Atiyya)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n004114",
+  "his": "علي بن عمرو بن سعيد",
+  "side": "from",
+  "name": "Musaddaq ibn Sadiqah",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n004214",
+  "his": "أحمد بن عبد الله بن متوج",
+  "side": "from",
+  "name": "Shaykh Fakhr al-Din ibn al-Allama",
+  "do": "rename",
+  "name_ar": "الشيخ فخر الدين ابن العلامة"
+ },
+ {
+  "page": "n004278",
+  "his": "أحمد بن علي بن يقطين",
+  "side": "from",
+  "name": "Ali ibn Yaqut",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n004351",
+  "his": "علي بن دويل",
+  "side": "from",
+  "name": "Muktal",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n004627",
+  "his": "أحمد بن محمد بن علي بن عيسى",
+  "side": "from",
+  "name": "His grandfather (author of Kashf al-Ghumma)",
+  "do": "rename",
+  "name_ar": "جده"
+ },
+ {
+  "page": "n004650",
+  "his": "إسماعيل بن منصور",
+  "side": "from",
+  "name": "Ibrahim ibn Muhammad ibn Himar",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n005056",
+  "his": "إسماعيل بن إسحاق",
+  "side": "from",
+  "name": "Faraj bin Qarra Abu Rawh",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n005094",
+  "his": "إسماعيل بن عامر",
+  "side": "from",
+  "name": "Mufaddal ibn Umar",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n005311",
+  "his": "بدر الدين بن أحمد",
+  "side": "from",
+  "name": "Shaykh al-Baha'i",
+  "do": "rename",
+  "name_ar": "الشيخ البهائي",
+  "link": "n012474"
+ },
+ {
+  "page": "n006438",
+  "his": "الحسن بن محمد بن الوجناء",
+  "side": "from",
+  "name": "one who saw the Imam",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n006557",
+  "his": "الحسين بن بكر",
+  "side": "from",
+  "name": "Abd al-Rahman ibn Said al-Khazzaz",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n006623",
+  "his": "عثمان بن سعيد",
+  "side": "from",
+  "name": "Sumay'a",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n007132",
+  "his": "حماد بن سلمة",
+  "side": "from",
+  "name": "Jaz'an",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n007399",
+  "his": "خالد الحذاء",
+  "side": "from",
+  "name": "Abd al-Rahman ibn Abi Abdillah al-Basri",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n007780",
+  "his": "أبو جرير بن إدريس",
+  "side": "from",
+  "name": "His father (Ibrahim ibn Hashim)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n007873",
+  "his": "زيد البرسي",
+  "side": "from",
+  "name": "Ubayd bin Zara'a",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n007875",
+  "his": "زيد بن أبي زيد الهروي",
+  "side": "from",
+  "name": "Qutayba bin Said",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n007957",
+  "his": "زين بن الداعي",
+  "side": "from",
+  "name": "al-Shaykh",
+  "do": "rename",
+  "name_ar": "الشيخ الطوسي",
+  "link": "n001093"
+ },
+ {
+  "page": "n008131",
+  "his": "سعد بن مسعود الكناني",
+  "side": "from",
+  "name": "Uthman bin Mughaffal",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n008367",
+  "his": "سليمان بن الأشعث",
+  "side": "from",
+  "name": "Husayn ibn Sa'id",
+  "do": "rename",
+  "name_ar": "الحسين بن سعيد"
+ },
+ {
+  "page": "n008840",
+  "his": "الصقر بن أبي دلف الكرخي",
+  "side": "from",
+  "name": "Abu al-Hasan the Third (AS)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n008899",
+  "his": "طمآن بن أحمد",
+  "side": "from",
+  "name": "Radi al-Din Ali ibn Tawus",
+  "do": "rename",
+  "name_ar": "السيد رضي الدين علي بن موسى بن طاووس"
+ },
+ {
+  "page": "n009049",
+  "his": "عبد الأعلى الثعلبي",
+  "side": "from",
+  "name": "Abu 'Abd al-Rahman al-Sulami",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n009057",
+  "his": "عبد الجبار بن عبد الله",
+  "side": "from",
+  "name": "Ibn al-Barraj",
+  "do": "rename",
+  "name_ar": "ابن البراج",
+  "link": "n009359"
+ },
+ {
+  "page": "n009208",
+  "his": "منيع بن الحجاج",
+  "side": "from",
+  "name": "Al-Mushash'",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n009334",
+  "his": "عبد العزيز بن أبي كامل",
+  "side": "from",
+  "name": "Abu al-Salah",
+  "do": "rename",
+  "name_ar": "أبو الصلاح",
+  "link": "n005512"
+ },
+ {
+  "page": "n009334",
+  "his": "عبد العزيز بن أبي كامل",
+  "side": "from",
+  "name": "Ibn al-Barraj",
+  "do": "rename",
+  "name_ar": "ابن البراج",
+  "link": "n009359"
+ },
+ {
+  "page": "n009375",
+  "his": "عبد الغني بن سعيد",
+  "side": "from",
+  "name": "Musa ibn Abd al-Rahman",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n009488",
+  "his": "عبد الله بن جعفر بن إبراهيم الجعفري",
+  "side": "from",
+  "name": "Abdullah ibn al-Mufaddal",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n009580",
+  "his": "عبد الله بن سعيد الدغشي",
+  "side": "from",
+  "name": "Hashim al-Saydanani",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n009649",
+  "his": "عبد الله بن عقيل بن أبي طالب",
+  "side": "from",
+  "name": "Jabir (ibn Abd Allah al-Ansari)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n010124",
+  "his": "عربي بن مسافر",
+  "side": "from",
+  "name": "Iliyas ibn Hisham al-Hairi",
+  "do": "rename",
+  "name_ar": "إلياس بن هشام الحائري"
+ },
+ {
+  "page": "n010554",
+  "his": "علي بن شاذان",
+  "side": "from",
+  "name": "Fadl ibn Shadhan",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n010653",
+  "his": "علي بن عمرو بن أيمن",
+  "side": "from",
+  "name": "Muhsin ibn Ahmad ibn Mua'wiyah",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n010671",
+  "his": "علي بن فرج",
+  "side": "from",
+  "name": "Al-Allama (al-Hilli?)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n010731",
+  "his": "علي بن محمد بن علي القاشي",
+  "side": "from",
+  "name": "Ibn Miya",
+  "do": "rename",
+  "name_ar": "ابن معية",
+  "link": "n013204"
+ },
+ {
+  "page": "n011185",
+  "his": "عمير بن متوكل",
+  "side": "from",
+  "name": "Father (Mutawakkil ibn Umayr)",
+  "do": "rename",
+  "name_ar": "أبوه"
+ },
+ {
+  "page": "n011185",
+  "his": "عمير بن متوكل",
+  "side": "from",
+  "name": "Yahya ibn Zayd",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n011223",
+  "his": "عياض بن عياض",
+  "side": "from",
+  "name": "Malik ibn Ja'wana",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n011288",
+  "his": "عيسى القطان المدائني",
+  "side": "from",
+  "name": "Mas'ada ibn al-As'ar",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n011363",
+  "his": "فضال بن موسى النهدي",
+  "side": "from",
+  "name": "Al-A'la ibn Sinan",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n011832",
+  "his": "مجاهد",
+  "side": "from",
+  "name": "Ali (upon him be peace)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n011967",
+  "his": "محمد بن أبي القاسم عبد الله",
+  "side": "from",
+  "name": "His Father (Abdallah)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n012014",
+  "his": "محمد بن أحمد بن ركويه",
+  "side": "from",
+  "name": "'Abdan ibn Muhammad al-Juwaymi Abu Ma'adh",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n012019",
+  "his": "محمد بن أحمد بن صالح السيبي",
+  "side": "from",
+  "name": "Fakhr ibn Ma'd",
+  "do": "rename",
+  "name_ar": "فخار"
+ },
+ {
+  "page": "n012019",
+  "his": "محمد بن أحمد بن صالح السيبي",
+  "side": "from",
+  "name": "Ibn Tawus",
+  "do": "rename",
+  "name_ar": "ابن طاووس",
+  "link": "n015860"
+ },
+ {
+  "page": "n012312",
+  "his": "محمد بن الحسن بن إبراهيم",
+  "side": "from",
+  "name": "Baylaq",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n012472",
+  "his": "محمد بن الحسين بن صغير",
+  "side": "from",
+  "name": "Rabi'i bin Abdullah",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n012603",
+  "his": "محمد بن زين العابدين",
+  "side": "from",
+  "name": "Uncle Sheikh Muhammad al-Hurr",
+  "do": "rename",
+  "name_ar": "الشيخ محمد الحر"
+ },
+ {
+  "page": "n012603",
+  "his": "محمد بن زين العابدين",
+  "side": "from",
+  "name": "my father",
+  "do": "rename",
+  "name_ar": "والد الشيخ الحر العاملي"
+ },
+ {
+  "page": "n012624",
+  "his": "محمد بن سعيد البجلي",
+  "side": "from",
+  "name": "Qabisa",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n012859",
+  "his": "محمد بن عبدة الناسب",
+  "side": "from",
+  "name": "Muhammad bin Salma bin Artabil",
+  "do": "rename",
+  "name_ar": "محمد بن سلمة بن أرتبيل"
+ },
+ {
+  "page": "n012946",
+  "his": "محمد بن علي بن طاووس",
+  "side": "from",
+  "name": "al-Muhaqqaq",
+  "do": "rename",
+  "name_ar": "المحقق"
+ },
+ {
+  "page": "n012956",
+  "his": "محمد بن علي بن غني",
+  "side": "from",
+  "name": "Ibn Ma'iya",
+  "do": "rename",
+  "name_ar": "ابن معية",
+  "link": "n013204"
+ },
+ {
+  "page": "n013158",
+  "his": "محمد بن عيسى بن عبد الله",
+  "side": "from",
+  "name": "His father (Abdullah)",
+  "do": "rename",
+  "name_ar": "أبوه"
+ },
+ {
+  "page": "n013232",
+  "his": "محمد بن كشمرد",
+  "side": "from",
+  "name": "al-Qa'im",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n013359",
+  "his": "محمد بن معقل",
+  "side": "from",
+  "name": "Mahzim",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n013365",
+  "his": "محمد بن مقرن",
+  "side": "from",
+  "name": "His father (in conflicting report)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n013422",
+  "his": "محمد بن هارون بن موسى",
+  "side": "from",
+  "name": "His father (al-Tal'kubari)",
+  "do": "rename",
+  "name_ar": "أبوه التلعكبري"
+ },
+ {
+  "page": "n013758",
+  "his": "مزرع مولى أمير المؤمنين عليه السلام",
+  "side": "from",
+  "name": "Ali (a.s)",
+  "do": "imam",
+  "imam": "i01"
+ },
+ {
+  "page": "n014038",
+  "his": "منصور بن النصر المدائني",
+  "side": "from",
+  "name": "Abd al-Rahman ibn Muslim",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n014155",
+  "his": "موسى بن الرقي",
+  "side": "from",
+  "name": "Abu al-Hasan (a.s.)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n014843",
+  "his": "يعقوب بن الياس",
+  "side": "from",
+  "name": "Mubarak al-Khazzaz",
+  "do": "rename",
+  "name_ar": "مبارك الخباز"
+ },
+ {
+  "page": "n015701",
+  "his": "أبو هاشم",
+  "side": "from",
+  "name": "Abu Ja'far the Second",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n015730",
+  "his": "أبو يعقوب الابزاري",
+  "side": "from",
+  "name": "Qaid",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n015853",
+  "his": "ابن سيرين",
+  "side": "from",
+  "name": "Abi 'Ubaydah",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n016039",
+  "his": "أخوا علي بن الحسن",
+  "side": "from",
+  "name": "Asim ibn Hamid",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n016147",
+  "his": "شيخ من ولد عدي بن حاتم",
+  "side": "from",
+  "name": "'Adi ibn Hatim",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n016147",
+  "his": "شيخ من ولد عدي بن حاتم",
+  "side": "from",
+  "name": "Abihi (his father)",
+  "do": "rename",
+  "name_ar": "أبوه"
+ },
+ {
+  "page": "n016198",
+  "his": "المسلي",
+  "side": "from",
+  "name": "Abdullah bin Ubaid",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n016211",
+  "his": "مولى سلمان",
+  "side": "from",
+  "name": "Ali (as)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n016239",
+  "his": "والد عبد الله العلوي",
+  "side": "from",
+  "name": "His father (from 'Ali)",
+  "do": "rename",
+  "name_ar": "أبوه"
+ },
+ {
+  "page": "n024273",
+  "his": "مقرن بن عبد الله بن زمعة",
+  "side": "from",
+  "name": "Abdullah bin Zam'ah",
+  "do": "rename",
+  "name_ar": "أبوه"
+ },
+ {
+  "page": "n024719",
+  "his": "ابن مهران",
+  "side": "from",
+  "name": "Abu Ja'far the Second",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n026179",
+  "his": "محمد بن عيسى الأرمني",
+  "side": "from",
+  "name": "Husayn ibn Alwan",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n026421",
+  "his": "خالد بن يزيد القمي",
+  "side": "from",
+  "name": "Some companions of Abu Abdillah",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n031075",
+  "his": "سليمان بن عمرو",
+  "side": "from",
+  "name": "Abu al-Mighra' al-Khaffaf",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n046781",
+  "his": "النضر بن إسحاق",
+  "side": "from",
+  "name": "Anbasa ibn Sa'id",
+  "do": "rename",
+  "name_ar": "عنبسة بن سعيد",
+  "link": "n038467"
+ },
+ {
+  "page": "n047364",
+  "his": "أبو يوسف القاضي",
+  "side": "from",
+  "name": "The trustee of Ali ibn al-Sari",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n057933",
+  "his": "أسد بن إبراهيم",
+  "side": "from",
+  "name": "Abu Bakr Muhammad ibn al-Husayn ibn Salih al-Sulabi",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Abdul Hamid al-Tai",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Abdul Salam bin Salim",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Abdul Samad bin Bashir",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Abu Abdullah al-Kadhim",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Abu Amara",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Abu Amara al-Tayyar",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Abu Ja'far al-Sayigh",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Abu Khadaja",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Abu Khadash",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Abu Kirhis",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Abu al-Hasan al-Reza",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Abu al-Maghra",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Ali al-Qalla",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Asbat bin Salim Baye al-Zutti",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Basheer al-Ddahan",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Bukkar bin Kurdam",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Fadil bin Maysara",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Ibrahim bin Abdul Hamid",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Ishaq al-Baytahi",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Mafdal bin Salih",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Mu'adh bin Muslim",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Muhammad (his uncle)",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Muhammad bin Abdullah (his uncle)",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Muthanna",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Muthanna bin Abdul Salam",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Rabi'i bin Abdullah",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Suwada",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Umayya bin Ali al-Qaysi",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Wahab al-Hariri",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Walid bin Mudrik",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Yunis bin Ya'qub",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Yunis bin al-Rabi'",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Yusay ibn al-Qasim",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "Yusuf bin Abdul Salam",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066644",
+  "his": "علي بن سكين",
+  "side": "from",
+  "name": "Mish'al ibn Sa'd",
+  "do": "rename",
+  "name_ar": "مشعل بن سعد"
+ },
+ {
+  "page": "n066943",
+  "his": "محسن بن علي بن يوسف",
+  "side": "from",
+  "name": "Muhammad ibn Suman",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n067592",
+  "his": "علي بن المغيرة",
+  "side": "from",
+  "name": "Maysara",
+  "do": "rename",
+  "name_ar": "ميسرة"
+ },
+ {
+  "page": "n004083",
+  "his": "أحمد بن إسماعيل السليماني",
+  "side": "to",
+  "name": "Ali ibn Muhammad al-Khazzar",
+  "do": "rename",
+  "name_ar": "علي بن محمد الخزاز"
+ },
+ {
+  "page": "n004163",
+  "his": "أحمد بن زكريا بن سعيد المكي",
+  "side": "to",
+  "name": "Ibn Abi Sadr",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n004433",
+  "his": "الحسين بن موسى بن جعفر",
+  "side": "to",
+  "name": "Is-haq ibn Muhammad al-Basri (Abu Ya'qub)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n004699",
+  "his": "أحمد بن محمد الخزاعي",
+  "side": "to",
+  "name": "Isma'il ibn Mahr",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n004718",
+  "his": "أحمد بن مسعود",
+  "side": "to",
+  "name": "al-Allamah's father",
+  "do": "rename",
+  "name_ar": "والد العلامة"
+ },
+ {
+  "page": "n005094",
+  "his": "إسماعيل بن عامر",
+  "side": "to",
+  "name": "Hamd ibn Uthman",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n005214",
+  "his": "أميركا بن أبي اللحيم",
+  "side": "to",
+  "name": "Shaykh Imam Rashid al-Din Abd al-Jalil al-Razi",
+  "do": "rename",
+  "name_ar": "الشيخ رشيد الدين عبد الجليل الرازي"
+ },
+ {
+  "page": "n005309",
+  "his": "بدر غلام أحمد بن الحسن",
+  "side": "to",
+  "name": "Al-Ala ibn Raziq Allah",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n005311",
+  "his": "بدر الدين بن أحمد",
+  "side": "to",
+  "name": "Students of al-Hurr",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n005342",
+  "his": "بزيع بن عمر",
+  "side": "to",
+  "name": "Father of Ibn Abi al-Balad",
+  "do": "rename",
+  "name_ar": "أبو البلاد"
+ },
+ {
+  "page": "n006526",
+  "his": "الحسين بن أبي لبابة",
+  "side": "to",
+  "name": "al-Amriki",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n006528",
+  "his": "الحسين بن أبي يعقوب",
+  "side": "to",
+  "name": "Ismail ibn Abbas",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n006546",
+  "his": "الحسين بن أحمد السوراوي",
+  "side": "to",
+  "name": "Sayyid Rida al-Din Ali ibn Musa ibn Tawus",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n006577",
+  "his": "الحسين بن الحسن بن يزيد",
+  "side": "to",
+  "name": "Muhammad ibn Yaqub",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n006623",
+  "his": "عثمان بن سعيد",
+  "side": "to",
+  "name": "Husayn bin Sa'id",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n006623",
+  "his": "عثمان بن سعيد",
+  "side": "to",
+  "name": "Sa'id bin Junayd",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n006989",
+  "his": "الحسين العلوي",
+  "side": "to",
+  "name": "His son Muhammad",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n007105",
+  "his": "حماد بن زياد",
+  "side": "to",
+  "name": "Ibn Mahbub (Hasan ibn Mahbub)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n007160",
+  "his": "محمد بن أحمد بن صالح التميمي",
+  "side": "to",
+  "name": "Abu Yazid Ahmad bin Khalid al-Khalidi",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n007551",
+  "his": "راشد",
+  "side": "to",
+  "name": "Ibnuhu (His son)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n007621",
+  "his": "رحيم عبدوس الخلنجي",
+  "side": "to",
+  "name": "Ahmad ibn Rahim",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n007749",
+  "his": "عبد الرحمان بن بحر",
+  "side": "to",
+  "name": "al-Shaykh (Tusi)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n007780",
+  "his": "أبو جرير بن إدريس",
+  "side": "to",
+  "name": "Muhammad ibn Ali Majilwayh",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n008012",
+  "his": "سابق السندي",
+  "side": "to",
+  "name": "Al-Rahman ibn Abi Hashim",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n008036",
+  "his": "سالم بن محفوظ",
+  "side": "to",
+  "name": "Al-Allama's father",
+  "do": "rename",
+  "name_ar": "والد العلامة"
+ },
+ {
+  "page": "n008218",
+  "his": "سفيان",
+  "side": "to",
+  "name": "Ubayd Allah ibn Musa",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n008653",
+  "his": "شريك العامري",
+  "side": "to",
+  "name": "Abdullah ibn Shariq",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n008899",
+  "his": "طمآن بن أحمد",
+  "side": "to",
+  "name": "Shahid al-Awwal",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n008899",
+  "his": "طمآن بن أحمد",
+  "side": "to",
+  "name": "Shaykh Hasan (son of Shahid al-Thani)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n009337",
+  "his": "عبد العزيز بن الحجاج",
+  "side": "to",
+  "name": "Ibrahim ibn Abd al-Salam ibn Abd al-Rahman ibn Na'im al-Azdi",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n009340",
+  "his": "عبد العزيز بن زكريا اللؤلؤي",
+  "side": "to",
+  "name": "Abd Allah ibn Jafar",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n009526",
+  "his": "عبد الله بن الحسين اليزدي",
+  "side": "to",
+  "name": "Sayyid Muhammad ibn Abi al-Hasan al-Amili",
+  "do": "rename",
+  "name_ar": "السيد محمد بن أبي الحسن العاملي"
+ },
+ {
+  "page": "n009526",
+  "his": "عبد الله بن الحسين اليزدي",
+  "side": "to",
+  "name": "Sheikh Hasan son of al-Shahid al-Thani",
+  "do": "rename",
+  "name_ar": "الشيخ حسن ابن الشهيد الثاني"
+ },
+ {
+  "page": "n009732",
+  "his": "عبد الله بن محمود",
+  "side": "to",
+  "name": "Sayyid Ghiyath al-Din Abd al-Karim ibn Tawus",
+  "do": "rename",
+  "name_ar": "السيد غياث الدين عبد الكريم بن طاووس"
+ },
+ {
+  "page": "n009769",
+  "his": "عبد الله بن الوليد العدني",
+  "side": "to",
+  "name": "Fadl b. Shadhan",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n009769",
+  "his": "عبد الله بن الوليد العدني",
+  "side": "to",
+  "name": "The compilers of Al-Fiqh and Al-Tahdhir",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n009864",
+  "his": "عبد المطلب بن بادشاه",
+  "side": "to",
+  "name": "Ibn Ma'iya",
+  "do": "rename",
+  "name_ar": "ابن معية",
+  "link": "n013204"
+ },
+ {
+  "page": "n009866",
+  "his": "عبد المطلب بن محمد",
+  "side": "to",
+  "name": "Ibn Ma'iya",
+  "do": "rename",
+  "name_ar": "ابن معية",
+  "link": "n013204"
+ },
+ {
+  "page": "n009866",
+  "his": "عبد المطلب بن محمد",
+  "side": "to",
+  "name": "al-Shahid",
+  "do": "rename",
+  "name_ar": "الشهيد",
+  "link": "n003213"
+ },
+ {
+  "page": "n009965",
+  "his": "عبيد بن معاوية",
+  "side": "to",
+  "name": "Isma'il bin Mahrin",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n010318",
+  "his": "علي بن أحمد بن يحيى",
+  "side": "to",
+  "name": "al-Shahid",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n010327",
+  "his": "علي بن إسماعيل بن يقطين",
+  "side": "to",
+  "name": "Harith...",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n010636",
+  "his": "علي بن عثمان الرازي",
+  "side": "to",
+  "name": "Muhammad ibn Mahrin",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n010638",
+  "his": "علي بن العريضي",
+  "side": "to",
+  "name": "Ibn Shahrashub",
+  "do": "rename",
+  "name_ar": "ابن شهرآشوب",
+  "link": "n015858"
+ },
+ {
+  "page": "n010671",
+  "his": "علي بن فرج",
+  "side": "to",
+  "name": "Al-Allama's father",
+  "do": "rename",
+  "name_ar": "والد العلامة"
+ },
+ {
+  "page": "n010774",
+  "his": "علي بن محمود العاملي",
+  "side": "to",
+  "name": "Ayatollah Khoei (as a teacher)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n010784",
+  "his": "علي بن المنذر الزبال",
+  "side": "to",
+  "name": "Salma ibn al-Khattab",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n010828",
+  "his": "علي الزيدي",
+  "side": "to",
+  "name": "Al-Husayn (his son)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n011019",
+  "his": "عمر الحلبي",
+  "side": "to",
+  "name": "His son Ahmad",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n011223",
+  "his": "عياض بن عياض",
+  "side": "to",
+  "name": "Salma ibn Kuhayl",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n011235",
+  "his": "عيسى بن أبي الورد",
+  "side": "to",
+  "name": "Sulayman ibn Ubayd",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n011288",
+  "his": "عيسى القطان المدائني",
+  "side": "to",
+  "name": "Muhammad",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n011889",
+  "his": "محمد بن إبراهيم بن أبي ليلى",
+  "side": "to",
+  "name": "'Abd al-Rahman ibn Ahmad al-Farsi",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n011967",
+  "his": "محمد بن أبي القاسم عبد الله",
+  "side": "to",
+  "name": "Al-Muhaqqiq",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n012600",
+  "his": "محمد بن زيد الهاشمي",
+  "side": "to",
+  "name": "Khaydar ibn Ayyub",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n012602",
+  "his": "محمد بن زين الدين",
+  "side": "to",
+  "name": "Sheikh Ali ibn Ibrahim al-Kaf'ami (as a student)",
+  "do": "rename",
+  "name_ar": "الشيخ علي بن إبراهيم الكفعمي"
+ },
+ {
+  "page": "n012698",
+  "his": "محمد بن سيار",
+  "side": "to",
+  "name": "al-Hasan ibn Mihran al-Farsi",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n012797",
+  "his": "محمد بن عبد الله بن الحسن الأفطس",
+  "side": "to",
+  "name": "Sheikh",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n012867",
+  "his": "محمد بن عبيد العقيقي",
+  "side": "to",
+  "name": "al-Husayn bin Muhammad bin Bunan",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n012872",
+  "his": "محمد بن عبيد الله بن بابويه",
+  "side": "to",
+  "name": "Abu Nasr Ahmad ibn al-Husayn al-Dubbi",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n012927",
+  "his": "محمد بن علي بن الحسن الحلبي",
+  "side": "to",
+  "name": "Ibn Shahrashub",
+  "do": "rename",
+  "name_ar": "ابن شهرآشوب",
+  "link": "n015858"
+ },
+ {
+  "page": "n012956",
+  "his": "محمد بن علي بن غني",
+  "side": "to",
+  "name": "Muhammad ibn al-Qasim ibn Ma'iya",
+  "do": "rename",
+  "name_ar": "محمد بن القاسم بن معية",
+  "link": "n013204"
+ },
+ {
+  "page": "n012959",
+  "his": "محمد بن علي بن القاسم",
+  "side": "to",
+  "name": "Al-Kashi",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n013158",
+  "his": "محمد بن عيسى بن عبد الله",
+  "side": "to",
+  "name": "Abdullah (ibn Muhammad?)",
+  "do": "rename",
+  "name_ar": "عبد الله"
+ },
+ {
+  "page": "n013181",
+  "his": "محمد بن الفضل الطبرسي",
+  "side": "to",
+  "name": "Ibn Shahrashub",
+  "do": "rename",
+  "name_ar": "ابن شهرآشوب",
+  "link": "n015858"
+ },
+ {
+  "page": "n013287",
+  "his": "محمد بن محمد بن يحيى بن سعيد",
+  "side": "to",
+  "name": "Ibn Ma'iya",
+  "do": "rename",
+  "name_ar": "ابن معية",
+  "link": "n013204"
+ },
+ {
+  "page": "n013294",
+  "his": "محمد بن محمد الكوفي",
+  "side": "to",
+  "name": "al-Shahid",
+  "do": "rename",
+  "name_ar": "الشهيد",
+  "link": "n003213"
+ },
+ {
+  "page": "n013356",
+  "his": "محمد بن معد",
+  "side": "to",
+  "name": "Al-Allama (through his father)",
+  "do": "rename",
+  "name_ar": "والد العلامة"
+ },
+ {
+  "page": "n013357",
+  "his": "محمد بن معروف",
+  "side": "to",
+  "name": "Abd al-Rahman ibn Yazid al-Farsi",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n013360",
+  "his": "محمد بن المعلى",
+  "side": "to",
+  "name": "Ali (his brother)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n013365",
+  "his": "محمد بن مقرن",
+  "side": "to",
+  "name": "Yunus",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n013731",
+  "his": "المرتضى بن المنتهى",
+  "side": "to",
+  "name": "The author (Ayatollah Khoei)",
+  "do": "rename",
+  "name_ar": "الشيخ منتجب الدين"
+ },
+ {
+  "page": "n013766",
+  "his": "المستنير",
+  "side": "to",
+  "name": "Muhammad (his son)",
+  "do": "rename",
+  "name_ar": "ابنه محمد"
+ },
+ {
+  "page": "n014007",
+  "his": "مكي الجويلي",
+  "side": "to",
+  "name": "Muhammad",
+  "do": "rename",
+  "name_ar": "ابنه محمد"
+ },
+ {
+  "page": "n014043",
+  "his": "أبو جميل البصري",
+  "side": "to",
+  "name": "Mohammed ibn Ya'qub",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n014311",
+  "his": "نصر الخثعمي",
+  "side": "to",
+  "name": "Muhammad ibn Suman",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n014322",
+  "his": "النضر بن الصباح البجلي",
+  "side": "to",
+  "name": "Ali (ibn Muhammad)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n014362",
+  "his": "نوف البكالي",
+  "side": "to",
+  "name": "Bakr ibn Khusais",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n014362",
+  "his": "نوف البكالي",
+  "side": "to",
+  "name": "Husayn ibn Ahmad ibn Idris",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n014673",
+  "his": "يحيى بن الحسن بن الحسين",
+  "side": "to",
+  "name": "al-Sayyid Fakhr ibn Maad",
+  "do": "rename",
+  "name_ar": "السيد فخار بن معد"
+ },
+ {
+  "page": "n014673",
+  "his": "يحيى بن الحسن بن الحسين",
+  "side": "to",
+  "name": "al-Shahid",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n014698",
+  "his": "يحيى بن سعيد بن مخنف",
+  "side": "to",
+  "name": "Luq' ibn Yahya (son)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n014793",
+  "his": "يزيد بن حاتم",
+  "side": "to",
+  "name": "al-Rahman ibn Muhammad",
+  "do": "rename",
+  "name_ar": "عبد الرحمان بن محمد"
+ },
+ {
+  "page": "n015060",
+  "his": "أبو بكر بن عياش",
+  "side": "to",
+  "name": "Al-Hashimi al-Saydani",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n015116",
+  "his": "أبو الحارث",
+  "side": "to",
+  "name": "Miqal ibn Miqal",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n015195",
+  "his": "أبو حفص الابار",
+  "side": "to",
+  "name": "Ahmad ibn Abi Abd Allah's father",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n015304",
+  "his": "أبو سيار",
+  "side": "to",
+  "name": "Abdullah ibn Mahrum",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n015372",
+  "his": "أبو عبد الله بن صالح",
+  "side": "to",
+  "name": "al-Hujjah (The 12th Imam)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n015731",
+  "his": "أبو يعقوب إسحاق بن عبد الله",
+  "side": "to",
+  "name": "Yunis ibn Abd al-Rahman",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n015743",
+  "his": "ابن أبان",
+  "side": "to",
+  "name": "Yunis ibn Abd al-Rahman",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n015761",
+  "his": "ابن أبي شجرة",
+  "side": "to",
+  "name": "Uthman bin Saffa",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n016060",
+  "his": "جد الحسين بن عبد الله",
+  "side": "to",
+  "name": "Abdullah ibn ...",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n016065",
+  "his": "جد عبد الله بن عبد الرحمان الأصم",
+  "side": "to",
+  "name": "Abdullah ibn Abd al-Rahman",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n016103",
+  "his": "الحمادي",
+  "side": "to",
+  "name": "Al-Shajaji",
+  "do": "rename",
+  "name_ar": "الشجاعي"
+ },
+ {
+  "page": "n016104",
+  "his": "الحميدي",
+  "side": "to",
+  "name": "Hamdawayh",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n016127",
+  "his": "السراد",
+  "side": "to",
+  "name": "Abu Abd Allah al-Barqi",
+  "do": "rename",
+  "name_ar": "أبو عبد الله البرقي"
+ },
+ {
+  "page": "n016169",
+  "his": "عم علي بن أحمد بن بقاح",
+  "side": "to",
+  "name": "Ali bin Ahmad bin Baddah",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n016232",
+  "his": "والد حفص",
+  "side": "to",
+  "name": "Hafs (his son)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n016241",
+  "his": "والد عبيد",
+  "side": "to",
+  "name": "'Ubayd",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n016242",
+  "his": "والد عثمان الحلبي",
+  "side": "to",
+  "name": "'Uthman al-Halabi",
+  "do": "rename",
+  "name_ar": "عثمان الحلبي",
+  "link": "n010110"
+ },
+ {
+  "page": "n016249",
+  "his": "والد محمد الجعفي",
+  "side": "to",
+  "name": "Muhammad",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n024546",
+  "his": "الهيثم",
+  "side": "to",
+  "name": "Muhammad",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n024556",
+  "his": "يحيى",
+  "side": "to",
+  "name": "Ja'far his son",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n026287",
+  "his": "مولى بني شيبان",
+  "side": "to",
+  "name": "Ibn Abi 'Ufayr",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n026522",
+  "his": "محمد بن غالب أبو الهذيل",
+  "side": "to",
+  "name": "Ali (his brother)",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n045500",
+  "his": "محمد بن عبيد الله بن زرارة",
+  "side": "to",
+  "name": "Al-Shaykh",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "Ahmad (his son)",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "Ahmad (ibn Muhammad)",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "Ali bin Sulayman Abu al-Hasan",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "Fadl Abu al-Abbas al-Babbaq",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "His son Muhammad",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "Muhammad bin Abdul Jabbar",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "Muhammad bin Abdullah bin Zurara",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "Muhammad bin Zurara",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066508",
+  "his": "أحمد بن عبد الله بن علي الناقد",
+  "side": "to",
+  "name": "Ja'far ibn Qulawayh",
+  "do": "rename",
+  "name_ar": "جعفر بن قولويه"
+ },
+ {
+  "page": "n066517",
+  "his": "محمد بن عبد الله الأنصاري",
+  "side": "to",
+  "name": "Saad ibn Abd Allah",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n066592",
+  "his": "سليم بن داود",
+  "side": "to",
+  "name": "His brother Ibrahim",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n067592",
+  "his": "علي بن المغيرة",
+  "side": "to",
+  "name": "Dhibyan ibn Hakim al-Awdi",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n068291",
+  "his": "علي ماجيلويه",
+  "side": "to",
+  "name": "Muhammad",
+  "do": "drop",
+  "why": "a misspelt second copy of a name on the page, or not in the entry"
+ },
+ {
+  "page": "n003655",
+  "his": "إبراهيم بن إسحاق الأزدي",
+  "side": "from",
+  "name": "جعفر",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n005033",
+  "his": "إسماعيل بن أبي الصباح",
+  "side": "from",
+  "name": "أبي الصباح",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n005150",
+  "his": "إسماعيل الصيقل",
+  "side": "from",
+  "name": "أبي عمر الحناط",
+  "do": "other side"
+ },
+ {
+  "page": "n006807",
+  "his": "يحيى بن عيسى",
+  "side": "from",
+  "name": "أبي عبد الله",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n007096",
+  "his": "حكيم بن حكم",
+  "side": "from",
+  "name": "أبو جعفر",
+  "do": "imam",
+  "imam": null
+ },
+ {
+  "page": "n007160",
+  "his": "محمد بن أحمد بن صالح التميمي",
+  "side": "from",
+  "name": "أحمد بن صالح التميمي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n007958",
+  "his": "زين الدين بن علي بن محمد",
+  "side": "from",
+  "name": "غيره",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n007960",
+  "his": "زين الدين بن محمد",
+  "side": "from",
+  "name": "جماعة من علماء العرب والعجم",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n007962",
+  "his": "زين العابدين بن محمد",
+  "side": "from",
+  "name": "الشيخ محمد الحر العاملي الجبعي",
+  "do": "other side"
+ },
+ {
+  "page": "n008376",
+  "his": "سليمان بن داود بن سليمان",
+  "side": "from",
+  "name": "داود بن سليمان",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n008515",
+  "his": "محمد بن سيف",
+  "side": "from",
+  "name": "سيف",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n008577",
+  "his": "محمد بن الوليد شباب الصيرفي",
+  "side": "from",
+  "name": "داود بن كثير",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n009334",
+  "his": "عبد العزيز بن أبي كامل",
+  "side": "from",
+  "name": "الشيخ",
+  "do": "rename",
+  "name_ar": "الشيخ الطوسي",
+  "link": "n001093"
+ },
+ {
+  "page": "n009355",
+  "his": "عبد العزيز بن المختار",
+  "side": "from",
+  "name": "جعفر",
+  "do": "imam",
+  "imam": "i06"
+ },
+ {
+  "page": "n010677",
+  "his": "علي بن قيس",
+  "side": "from",
+  "name": "بعض جلاوزة السواد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n010973",
+  "his": "عمر بن عبد الله بن طلحة النهدي",
+  "side": "from",
+  "name": "عبد الله بن طلحة",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n011561",
+  "his": "القاسم بن محمد بن أبان",
+  "side": "from",
+  "name": "أبان",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n012073",
+  "his": "محمد بن أحمد بن العباس",
+  "side": "from",
+  "name": "أبي جعفر بن بابويه",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n012359",
+  "his": "محمد بن الحسن الطاطري",
+  "side": "from",
+  "name": "علي بن النعمان",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n012359",
+  "his": "محمد بن الحسن الطاطري",
+  "side": "from",
+  "name": "عمن ذكره",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n012542",
+  "his": "محمد بن خلف بن نسطاس",
+  "side": "from",
+  "name": "عمر بن عبد الله بن يعلي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n012625",
+  "his": "محمد بن سعيد ابن أخي سهل",
+  "side": "from",
+  "name": "يونس بن عبد الرحمن",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n013035",
+  "his": "أبو مالك الأحمسي",
+  "side": "from",
+  "name": "مؤمن الطاق",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n013281",
+  "his": "محمد بن محمد بن محمد بن زين",
+  "side": "from",
+  "name": "السيد المرتضى",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n013281",
+  "his": "محمد بن محمد بن محمد بن زين",
+  "side": "from",
+  "name": "سلار",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n013359",
+  "his": "محمد بن معقل",
+  "side": "from",
+  "name": "أبو بصير",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n013378",
+  "his": "محمد بن موسى بن جعفر بن محمد",
+  "side": "from",
+  "name": "جعفر بن محمد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n013941",
+  "his": "معمر بن المثنى",
+  "side": "from",
+  "name": "أمير المؤمنين",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n014012",
+  "his": "المنتهى بن أبي زيد",
+  "side": "from",
+  "name": "الرضي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n014043",
+  "his": "أبو جميل البصري",
+  "side": "from",
+  "name": "هشام بن الحكم",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n014362",
+  "his": "نوف البكالي",
+  "side": "from",
+  "name": "أبي عبد الله الشامي",
+  "do": "other side"
+ },
+ {
+  "page": "n014797",
+  "his": "يزيد بن حماد",
+  "side": "from",
+  "name": "ابن سنان",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n014939",
+  "his": "يونس الجزائري",
+  "side": "from",
+  "name": "علي بن عبد العالي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n015373",
+  "his": "أبو عبد الله بن عبد الرحمان بن محمد",
+  "side": "from",
+  "name": "أحمد بن محمد بن عيسى",
+  "do": "other side"
+ },
+ {
+  "page": "n015411",
+  "his": "أبو عتيبة",
+  "side": "from",
+  "name": "أبو جميلة",
+  "do": "other side"
+ },
+ {
+  "page": "n016051",
+  "his": "الجازي",
+  "side": "from",
+  "name": "نضر بن شعيب",
+  "do": "other side"
+ },
+ {
+  "page": "n016111",
+  "his": "الدقاق",
+  "side": "from",
+  "name": "يونس بن عبد الرحمان",
+  "do": "other side"
+ },
+ {
+  "page": "n016201",
+  "his": "المطرفي",
+  "side": "from",
+  "name": "الحجال",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016201",
+  "his": "المطرفي",
+  "side": "from",
+  "name": "عمرو بن عثمان",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016308",
+  "his": "بنت عمر بن يزيد",
+  "side": "from",
+  "name": "عمر بن يزيد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n025343",
+  "his": "محمد بن الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "الحسن بن علي بن مهزيار",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n059808",
+  "his": "محمد بن عمرو بن إبراهيم",
+  "side": "from",
+  "name": "أبي الحسن",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n066668",
+  "his": "محمد بن سيف بن عميرة",
+  "side": "from",
+  "name": "سيف بن عميرة",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n066698",
+  "his": "يونس بن معاوية",
+  "side": "from",
+  "name": "معاوية بن عمار",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n068449",
+  "his": "أبو القاسم الكوفي",
+  "side": "from",
+  "name": "محمد بن الوليد الكرماني",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n003600",
+  "his": "موسى بن القاسم بن الحكم",
+  "side": "to",
+  "name": "أبان",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n003738",
+  "his": "إبراهيم بن علي بن عبد العالي",
+  "side": "to",
+  "name": "شيخنا الشيخ زين الدين بن محمد بن الحسن",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n003738",
+  "his": "إبراهيم بن علي بن عبد العالي",
+  "side": "to",
+  "name": "مولانا محمد أمين الاسترآبادي",
+  "do": "rename",
+  "name_ar": "ميرزا محمد بن علي الأسترآبادي"
+ },
+ {
+  "page": "n003825",
+  "his": "إسحاق الأحمر",
+  "side": "to",
+  "name": "علي بن محمد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n003839",
+  "his": "القاسم بن محمد المنقري",
+  "side": "to",
+  "name": "سليمان بن داود",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n004063",
+  "his": "أحمد بن أبي عمير",
+  "side": "to",
+  "name": "أحمد بن محمد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n004070",
+  "his": "أحمد بن أحمد الكوفي الكاتب",
+  "side": "to",
+  "name": "أبو الحسن العقرائي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n004132",
+  "his": "أحمد بن الحسين بن أحمد النيسابوري",
+  "side": "to",
+  "name": "جمال الدين أبو الفتوح الحسين بن علي بن محمد بن أحمد الخزاعي الرازي النيسابوري",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n004267",
+  "his": "أحمد بن علي بن سيف الدين",
+  "side": "to",
+  "name": "الشيخ الحر",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n004308",
+  "his": "أحمد بن قتيبة الهمداني",
+  "side": "to",
+  "name": "سعيد بن عبد الله",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n004586",
+  "his": "أحمد بن محمد بن أحمد بن الحسين",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n004742",
+  "his": "أحمد بن نعيم",
+  "side": "to",
+  "name": "أبي عبد الله الشاذاني",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n005094",
+  "his": "إسماعيل بن عامر",
+  "side": "to",
+  "name": "ابن أبي عمير",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n005590",
+  "his": "جابر بن عباس",
+  "side": "to",
+  "name": "محمد باقر بن محمد تقي المجلسي",
+  "do": "rename",
+  "name_ar": "محمد تقي المجلسي"
+ },
+ {
+  "page": "n005686",
+  "his": "جعفر بن أحمد بن متيل",
+  "side": "to",
+  "name": "أبو علي أحمد بن جعفر بن سفيان البزوفري",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n005686",
+  "his": "جعفر بن أحمد بن متيل",
+  "side": "to",
+  "name": "أحمد بن علي بن نوح",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n005686",
+  "his": "جعفر بن أحمد بن متيل",
+  "side": "to",
+  "name": "الحسين بن إبراهيم القمي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n005686",
+  "his": "جعفر بن أحمد بن متيل",
+  "side": "to",
+  "name": "محمد بن علي بن الحسين بن بابويه",
+  "do": "rename",
+  "name_ar": "علي بن محمد بن متيل"
+ },
+ {
+  "page": "n005750",
+  "his": "جعفر بن عنبسة",
+  "side": "to",
+  "name": "أبو علي الأشعري",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n006315",
+  "his": "الحسن بن علي بن الوليد",
+  "side": "to",
+  "name": "أحمد بن سليمان",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n006536",
+  "his": "الحسين بن أحمد بن رده",
+  "side": "to",
+  "name": "الشهيد",
+  "do": "rename",
+  "name_ar": "محمد بن جعفر المشهدي"
+ },
+ {
+  "page": "n007220",
+  "his": "حمزة بن المرتفع المشرقي",
+  "side": "to",
+  "name": "محمد بن يعقوب",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n007962",
+  "his": "زين العابدين بن محمد",
+  "side": "to",
+  "name": "الشيخ حسن ابن الشهيد الثاني",
+  "do": "other side"
+ },
+ {
+  "page": "n008136",
+  "his": "سعد بن هشام",
+  "side": "to",
+  "name": "هشام بن الحكم",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n008211",
+  "his": "سعيد الحلي",
+  "side": "to",
+  "name": "جعفر بن الحسن (المحقق الحلي)",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n008454",
+  "his": "سماك بن خرشة",
+  "side": "to",
+  "name": "أبان بن عثمان",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n008745",
+  "his": "صالح بن عمر",
+  "side": "to",
+  "name": "أحمد بن محمد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n008773",
+  "his": "الصباح بن خليفة",
+  "side": "to",
+  "name": "خليفة بن الصباح",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n008783",
+  "his": "صبار مولى أبي عبد الله",
+  "side": "to",
+  "name": "صبيح بن عبد الله",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n009071",
+  "his": "عبد الحميد بن فخار",
+  "side": "to",
+  "name": "الحسن بن سليمان بن خالد الحلي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n009619",
+  "his": "عبد الله بن العباس العلوي",
+  "side": "to",
+  "name": "حنظلة بن زكريا",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n009651",
+  "his": "عبد الله بن العلوي",
+  "side": "to",
+  "name": "الشهيد",
+  "do": "rename",
+  "name_ar": "ابن معية",
+  "link": "n013204"
+ },
+ {
+  "page": "n009904",
+  "his": "عبد الملك بن هارون",
+  "side": "to",
+  "name": "النحلي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n010200",
+  "his": "العلاء بن رزق الله",
+  "side": "to",
+  "name": "علي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n010313",
+  "his": "علي بن أحمد بن محمد العاملي",
+  "side": "to",
+  "name": "ولده",
+  "do": "rename",
+  "name_ar": "ولده الشهيد الثاني"
+ },
+ {
+  "page": "n010326",
+  "his": "علي بن إسماعيل بن جعفر",
+  "side": "to",
+  "name": "أحمد بن عبيد الله بن عمار",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n010567",
+  "his": "علي بن عابس",
+  "side": "to",
+  "name": "الحسن بن محبوب",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n010698",
+  "his": "علي بن محمد بن الجهم",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n010755",
+  "his": "علي بن محمد السمري",
+  "side": "to",
+  "name": "جماعة",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n010797",
+  "his": "علي بن نجم الدين",
+  "side": "to",
+  "name": "الشيخ حسن ابن الشهيد الثاني",
+  "do": "other side"
+ },
+ {
+  "page": "n010809",
+  "his": "علي بن يحيى الخياط",
+  "side": "to",
+  "name": "ابن إدريس",
+  "do": "other side"
+ },
+ {
+  "page": "n010853",
+  "his": "عمار بن مروان الكلبي",
+  "side": "to",
+  "name": "الحسن بن محبوب",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n011400",
+  "his": "الفضل بن عبد الله الهاشمي النوفلي",
+  "side": "to",
+  "name": "عبد الله بن الفضل الهاشمي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n011426",
+  "his": "فضل الله بن علي",
+  "side": "to",
+  "name": "العلامة",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n011486",
+  "his": "فيض الله بن عبد القاهر",
+  "side": "to",
+  "name": "الشيخ محمد بن الحسن ابن الشهيد الثاني العاملي",
+  "do": "other side"
+ },
+ {
+  "page": "n011582",
+  "his": "القاسم بن الوليد العامري",
+  "side": "to",
+  "name": "عبد الرحمان بن القاسم بن الوليد العامري",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n011582",
+  "his": "القاسم بن الوليد العامري",
+  "side": "to",
+  "name": "محمد بن علي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n012218",
+  "his": "محمد بن أيوب بن نوح",
+  "side": "to",
+  "name": "محمد بن عثمان العمري",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n012218",
+  "his": "محمد بن أيوب بن نوح",
+  "side": "to",
+  "name": "معاوية ابن حكيم",
+  "do": "rename",
+  "name_ar": "جعفر بن محمد بن مالك الفزاري"
+ },
+ {
+  "page": "n012275",
+  "his": "محمد بن جعفر النوفلي",
+  "side": "to",
+  "name": "محمد بن يحيى",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n012328",
+  "his": "محمد بن الحسن بن الصباح",
+  "side": "to",
+  "name": "محمد بن أحمد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n012707",
+  "his": "محمد بن شرف الحسيني",
+  "side": "to",
+  "name": "الشيخ الحر",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n012711",
+  "his": "محمد بن شعيب بن صالح",
+  "side": "to",
+  "name": "محمد بن أبي عبد الله الكوفي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n012754",
+  "his": "محمد بن العباس بن الوليد",
+  "side": "to",
+  "name": "محمد بن يحيى",
+  "do": "rename",
+  "name_ar": "محمد بن موسى"
+ },
+ {
+  "page": "n012772",
+  "his": "محمد بن عبد الرحمان العبدي",
+  "side": "to",
+  "name": "علي بن محمد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n012834",
+  "his": "محمد بن عبد الله رأس المذري",
+  "side": "to",
+  "name": "أخيه جعفر",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n012869",
+  "his": "محمد بن عبيد الهمداني",
+  "side": "to",
+  "name": "أحمد بن محمد",
+  "do": "rename",
+  "name_ar": "ابن أبي نجران"
+ },
+ {
+  "page": "n012906",
+  "his": "محمد بن علي البصري",
+  "side": "to",
+  "name": "علي بن محمد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n012909",
+  "his": "محمد بن علي بن إبراهيم بن أبي جمهور",
+  "side": "to",
+  "name": "ابن فهد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n013158",
+  "his": "محمد بن عيسى بن عبد الله",
+  "side": "to",
+  "name": "جعفر بن محمد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n013309",
+  "his": "محمد بن مروان بن مسلم",
+  "side": "to",
+  "name": "أحمد بن الحسن",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n013377",
+  "his": "محمد بن موسى بن جعفر",
+  "side": "to",
+  "name": "الحسن بن يحيى",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n013377",
+  "his": "محمد بن موسى بن جعفر",
+  "side": "to",
+  "name": "هاشمية مولاة رقية بنت موسى",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n013732",
+  "his": "مرثد بن أبي مرثد",
+  "side": "to",
+  "name": "أبو بصير",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n013732",
+  "his": "مرثد بن أبي مرثد",
+  "side": "to",
+  "name": "علي بن رئاب",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n013744",
+  "his": "مروان الأنباري",
+  "side": "to",
+  "name": "أحمد بن محمد بن عبد الله",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n013758",
+  "his": "مزرع مولى أمير المؤمنين عليه السلام",
+  "side": "to",
+  "name": "عبد العزيز ابن صهيب",
+  "do": "rename",
+  "name_ar": "أبو العالية"
+ },
+ {
+  "page": "n013858",
+  "his": "مصطفى بن عبد الواحد",
+  "side": "to",
+  "name": "الشيخ الحر",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n014155",
+  "his": "موسى بن الرقي",
+  "side": "to",
+  "name": "جعفر بن عيسى",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n014293",
+  "his": "نسيم خادم أبي محمد",
+  "side": "to",
+  "name": "محمد بن يعقوب",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n014362",
+  "his": "نوف البكالي",
+  "side": "to",
+  "name": "المغيرة بن محمد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n014375",
+  "his": "والد أبي رافع",
+  "side": "to",
+  "name": "أبو رافع",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n014376",
+  "his": "والد سفيان الجريري",
+  "side": "to",
+  "name": "سفيان الجريري",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n014439",
+  "his": "هارون بن الحسن بن جبلة",
+  "side": "to",
+  "name": "عبد الله",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n014451",
+  "his": "هارون المكي",
+  "side": "to",
+  "name": "إبراهيم",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n014451",
+  "his": "هارون المكي",
+  "side": "to",
+  "name": "مأمون الرقي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n014482",
+  "his": "هبة الله بن رطبة",
+  "side": "to",
+  "name": "الشيخ أبو علي ابن الشيخ أبي جعفر الطوسي",
+  "do": "other side"
+ },
+ {
+  "page": "n014494",
+  "his": "هرثمة بن أعين",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n014658",
+  "his": "يحيى بن بشار",
+  "side": "to",
+  "name": "علي بن إبراهيم بن هاشم",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n014838",
+  "his": "يعقوب البزاز",
+  "side": "to",
+  "name": "محمد بن سنان",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n015071",
+  "his": "أبو تمامة",
+  "side": "to",
+  "name": "علي بن إبراهيم",
+  "do": "rename",
+  "name_ar": "إبراهيم بن هاشم"
+ },
+ {
+  "page": "n015214",
+  "his": "أبو خالد ذو الشامة",
+  "side": "to",
+  "name": "محمد بن عيسى بن عبيد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n015221",
+  "his": "أبو خالد الواسطي",
+  "side": "to",
+  "name": "الحسن بن نصر",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n015289",
+  "his": "أبو سفيان الجريري",
+  "side": "to",
+  "name": "محمد بن الحسين بن أبي الخطاب",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n015373",
+  "his": "أبو عبد الله بن عبد الرحمان بن محمد",
+  "side": "to",
+  "name": "الشيخ",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n015406",
+  "his": "أبو عبد الله النوفلي",
+  "side": "to",
+  "name": "الحسين بن عبد الله القرشي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n015690",
+  "his": "أبو نعيم الطحان",
+  "side": "to",
+  "name": "محمد بن يعقوب",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n015693",
+  "his": "أبو نهشل",
+  "side": "to",
+  "name": "أحمد بن أبي عبد الله",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n015711",
+  "his": "أبو هشام البصري",
+  "side": "to",
+  "name": "الصدوق",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n015855",
+  "his": "ابن شبرمة",
+  "side": "to",
+  "name": "داود بن فرقد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016025",
+  "his": "أخو إبراهيم بن مهزيار",
+  "side": "to",
+  "name": "إبراهيم بن مهزيار",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016027",
+  "his": "أخو الحسن بن سيف",
+  "side": "to",
+  "name": "الحسن بن سيف",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016028",
+  "his": "أخو الحسن بن علي بن يقطين",
+  "side": "to",
+  "name": "الحسن بن علي بن يقطين",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016031",
+  "his": "أخو الحسين بن سيف",
+  "side": "to",
+  "name": "الحسين بن سيف",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016032",
+  "his": "أخو داود بن فرقد",
+  "side": "to",
+  "name": "داود بن فرقد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016034",
+  "his": "أخو علي",
+  "side": "to",
+  "name": "إبراهيم بن مهزيار",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016039",
+  "his": "أخوا علي بن الحسن",
+  "side": "to",
+  "name": "علي بن الحسن",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016061",
+  "his": "جد الحسين الخلال",
+  "side": "to",
+  "name": "الحسين الخلال",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016064",
+  "his": "جد عبد الله بن الحسن",
+  "side": "to",
+  "name": "عبد الله بن الحسن",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016076",
+  "his": "جد موفق المديني",
+  "side": "to",
+  "name": "موفق",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016149",
+  "his": "صاحب ألف دينار",
+  "side": "to",
+  "name": "محمّد بن عبد اللّه الكوفي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016174",
+  "his": "عم محمد",
+  "side": "to",
+  "name": "محمد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016174",
+  "his": "عم محمد",
+  "side": "to",
+  "name": "محمد بن علي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016219",
+  "his": "والد أبي راشد",
+  "side": "to",
+  "name": "أبو أيوب",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016258",
+  "his": "هما",
+  "side": "to",
+  "name": "الجرمي",
+  "do": "rename",
+  "name_ar": "علي الجرمي"
+ },
+ {
+  "page": "n016258",
+  "his": "هما",
+  "side": "to",
+  "name": "علي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016308",
+  "his": "بنت عمر بن يزيد",
+  "side": "to",
+  "name": "عمر بن يزيد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n016343",
+  "his": "سلمى بنت عميس الخثعمية",
+  "side": "to",
+  "name": "أبي بصير",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n024273",
+  "his": "مقرن بن عبد الله بن زمعة",
+  "side": "to",
+  "name": "محمد بن مقرن بن عبد الله بن زمعة",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n026171",
+  "his": "الحسين بن سعيد بن عثمان",
+  "side": "to",
+  "name": "أحمد بن محمد بن سعيد (ابن عقدة)",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n026421",
+  "his": "خالد بن يزيد القمي",
+  "side": "to",
+  "name": "علي بن إبراهيم",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n039238",
+  "his": "أبو عمرو المتطبب",
+  "side": "to",
+  "name": "الحسين الرواسي",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n047253",
+  "his": "أبو عمر الحناط",
+  "side": "to",
+  "name": "القاسم بن إسحاق بن إبراهيم",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n058306",
+  "his": "الحسين بن محمد بن سماعة",
+  "side": "to",
+  "name": "الشيخ",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n060432",
+  "his": "ابن حمران",
+  "side": "to",
+  "name": "جميل بن دراج",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n060543",
+  "his": "الصيقل",
+  "side": "to",
+  "name": "محمد بن عيسى",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "to",
+  "name": "الشيخ",
+  "do": "drop",
+  "why": "not in his entry: read from the heading «الحسن بن علي», which several men share"
+ },
+ {
+  "page": "n066580",
+  "his": "حمزة بن ربيع",
+  "side": "to",
+  "name": "الحسين بن سعيد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n066712",
+  "his": "أخوا علي بن الحسن بن فضال",
+  "side": "to",
+  "name": "علي بن الحسن بن فضال",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n066913",
+  "his": "أخو الحسين بن سعيد",
+  "side": "to",
+  "name": "الحسين بن سعيد",
+  "do": "drop",
+  "why": "the words do not make him a teacher or pupil directly"
+ },
+ {
+  "page": "n014186",
+  "his": "موسى بن القادم",
+  "side": "to",
+  "name": "محمد بن",
+  "do": "drop",
+  "why": "read against his entry"
+ },
+ {
+  "page": "n014990",
+  "his": "أبو أحمد بن راشد",
+  "side": "from",
+  "name": "بعض أهل المدائن",
+  "do": "drop",
+  "why": "read against his entry"
+ },
+ {
+  "page": "n015221",
+  "his": "أبو خالد الواسطي",
+  "side": "from",
+  "name": "أبي جعفر",
+  "do": "imam",
+  "imam": null
+ },
+ {
+  "page": "n015762",
+  "his": "ابن أبي شعبة",
+  "side": "to",
+  "name": "الحلبي",
+  "do": "drop",
+  "why": "read against his entry"
+ },
+ {
+  "page": "n015480",
+  "his": "أبو عمرو الزبيري",
+  "side": "to",
+  "name": "القاسم بن يزيد",
+  "do": "drop",
+  "why": "read against his entry"
+ },
+ {
+  "page": "n036296",
+  "his": "القاسم بن العلاء",
+  "side": "to",
+  "name": "علي ابن موسى بن طاووس",
+  "do": "drop",
+  "why": "read against his entry"
+ },
+ {
+  "page": "n066498",
+  "his": "الحسن بن علي بن مهزيار",
+  "side": "from",
+  "name": "علي",
+  "do": "drop",
+  "why": "read against his entry"
+ },
+ {
+  "page": "n003864",
+  "his": "إبراهيم بن يحيى الثوري",
+  "side": "from",
+  "name": "الهيثم بن بشير",
+  "do": "drop",
+  "why": "read against his entry"
+ },
+ {
+  "page": "n010818",
+  "his": "علي بن يوسف",
+  "side": "to",
+  "name": "محمد بن الحسن (الحسين)",
+  "do": "drop",
+  "why": "read against his entry"
+ },
+ {
+  "page": "n007678",
+  "his": "ريان",
+  "side": "from",
+  "name": "يونس أو غيره",
+  "do": "drop",
+  "why": "read against his entry"
+ },
+ {
+  "page": "n013246",
+  "his": "محمد بن المثنى الحضرمي",
+  "side": "from",
+  "name": "رجل من بني نوفل بن عبد المطلب",
+  "do": "drop",
+  "why": "read against his entry"
+ },
+ {
+  "page": "n038995",
+  "his": "موسى بن عمران النخعي",
+  "side": "from",
+  "name": "عمه الحسين بن يزيد",
+  "do": "drop",
+  "why": "read against his entry"
+ },
+ {
+  "page": "n012394",
+  "his": "محمد بن علي",
+  "side": "from",
+  "name": "محمد بن علي",
+  "do": "add",
+  "why": "وروى عن محمد بن علي، عن مروان بن مسلم"
+ },
+ {
+  "page": "n004922",
+  "his": "علي بن الحسين",
+  "side": "to",
+  "name": "علي بن الحسين",
+  "do": "add",
+  "why": "in his list of those who narrated from him"
+ },
+ {
+  "page": "n037723",
+  "his": "ابنه عبد الوهاب",
+  "side": "to",
+  "name": "ابنه عبد الوهاب",
+  "do": "add",
+  "why": "وروى عنه ابنه عبد الوهاب",
+  "link": "n006378"
+ },
+ {
+  "page": "n077513",
+  "his": "مروان بن مسلم",
+  "side": "to",
+  "name": "مروان بن مسلم",
+  "do": "add",
+  "why": "ومروان بن مسلم، ومصدق",
+  "link": "n001145"
+ },
+ {
+  "page": "n038722",
+  "his": "أبوه",
+  "side": "from",
+  "name": "أبوه",
+  "do": "add",
+  "why": "وأبي محمد، وأبيه"
+ },
+ {
+  "page": "n024751",
+  "his": "علي بن أسباط",
+  "side": "from",
+  "name": "علي بن أسباط",
+  "do": "add",
+  "why": "وعلي بن أسباط، وعلي بن عبد الله",
+  "link": "n036080"
+ },
+ {
+  "page": "n016094",
+  "his": "ابن مسكان",
+  "side": "to",
+  "name": "ابن مسكان",
+  "do": "add",
+  "why": "وابن مسكان، وابن المغيرة",
+  "link": "n000583"
+ }
+]

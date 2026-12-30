@@ -55,6 +55,8 @@ from narrator_schema import (imam_generations, is_reasoned, normalize_arabic,  #
 import transliterate  # noqa: E402
 import field_check  # noqa: E402
 import arabic_years  # noqa: E402
+import khoei_headings  # noqa: E402
+import khoei_relations  # noqa: E402
 import lineage  # noqa: E402
 
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
@@ -105,7 +107,7 @@ GRADE_WORDS = {"thiqa": ("thiqa — trustworthy", "for"), "saduq": ("ṣadūq �
                "hasan": ("ḥasan — good", "for"), "qawi": ("qawī — strong", "for"),
                "mukhtalaf_fih": ("disputed", "mixed"), "daif": ("ḍaʿīf — weak", "against"),
                "very_weak": ("very weak", "against"), "kadhdhab": ("a liar", "against"),
-               "non_existent": ("no such narrator", "against"), "muhmal": ("passed over", "mixed")}
+               "non_existent": ("no such narrator", "mixed"), "muhmal": ("passed over", "mixed")}
 # The same verdicts in the words the books themselves use. An Arabic page saying «thiqa —
 # trustworthy» would be transliterating a word its reader already has.
 GRADE_WORDS_AR = {"thiqa": "ثقة", "saduq": "صدوق", "hasan": "حسن", "qawi": "قوي",
@@ -635,7 +637,7 @@ def khoei_nisba(entry):
     """The nisba al-Khoei prints after the heading of «entry», as a list of words, or []."""
     if entry.get("book") != "khoei" or not entry.get("heading_ar"):
         return []
-    found = KHOEI_NISBA.match(entry.get("text_ar") or "")
+    found = KHOEI_NISBA.match(khoei_headings.opening(entry["heading_ar"], entry.get("text_ar") or ""))
     if not found or normalize_arabic(found.group(1)) != normalize_arabic(entry["heading_ar"]):
         return []
     words = [w.strip(".،,") for w in found.group(2).replace("،", " ").split()]
@@ -663,7 +665,7 @@ def khoei_lineage(entry):
     """«entry»'s heading with the rest of the name al-Khoei prints after its colon, or None."""
     if entry.get("book") != "khoei" or not entry.get("heading_ar"):
         return None
-    found = KHOEI_LINEAGE.match(entry.get("text_ar") or "")
+    found = KHOEI_LINEAGE.match(khoei_headings.opening(entry["heading_ar"], entry.get("text_ar") or ""))
     if not found or normalize_arabic(found.group(1)) != normalize_arabic(entry["heading_ar"]):
         return None
     rest = HONORIFIC.sub(" ", found.group(2))
@@ -887,17 +889,21 @@ def sources_by_name(statements, stated_keys, key_of, text_for, own_words=None):
         elif not ARABIC_RANGE.search(held["name"]) and len(name) > len(held["name"]):
             held["name"] = name          # otherwise the fuller of two Latin spellings
         book = item.get("source_book")
-        key = key_of(book, item.get("source_pages") or [])
+        key = item["key"] if item.get("read") else key_of(book, item.get("source_pages") or [])
         if key not in stated_keys:
             # an index of chains, not a book's statement: it names no passage to test
             held.setdefault("indexed", []).append(book)
+            held["read"] = held.get("read") or bool(item.get("read"))
             continue
         # A book states this of him; the question is whether its entry names the man. The
         # audit scored the relation fields lowest of the six, and at the level of one name
         # only 34.4% of 771 were upheld. Set aside the ones the passage does not hold and
         # the rest read 73.3%, at the cost of 7 names in 419 that an auditor would have kept.
-        says = relation_evidence.names_him(name, text_for(key), whole_arabic, fold_english)
-        if says == "named" and own_words is not None and relation_evidence.relayed_only(
+        # «أبوه» read from «روى عن أبيه» stands in the entry in another case
+        # and what khoei_relations read there needs no second test: «كرام», «محسن بن أحمد»
+        says = "named" if item.get("read") else \
+            relation_evidence.names_him(name, text_for(key), whole_arabic, fold_english)
+        if says == "named" and not item.get("read") and own_words is not None and relation_evidence.relayed_only(
                 name, text_for(key), whole_arabic, own_words):
             # in the chain the book was handed down by, above the man who heard it from him
             HANDED_ON["a pupil who only hands his book down further up, set aside"] += 1
@@ -922,9 +928,10 @@ def sources_by_name(statements, stated_keys, key_of, text_for, own_words=None):
                                   if BOOK_TITLE_AR.get(b)],
                      "stated": bool(held["names"]),
                      # a book states it, and the entry it states it in does not name the man
-                     "unsaid": not held["names"] and bool(held["absent"])})
+                     # unless his index of chains, read here, has the name after all
+                     "unsaid": not held["names"] and bool(held["absent"]) and not held.get("read")})
     return sorted(rows, key=lambda x: (not x["stated"], x["unsaid"],
-                                       -len(x["books"]), x["name"]))[:200]
+                                       -len(x["books"]), x["name"]))[:600]
 
 
 # One Imam, one row. A man's Imams used to be listed exactly as each book spelled them, so
@@ -944,6 +951,26 @@ BLESSING = re.compile(r"عليه السلام|عليهما السلام|عليه
                       r"صلى الله عليه وآله|صلى الله عليه وآله وسلم|^الإمام\s+|^الامام\s+|^امام\s+")
 PAREN = re.compile(r"\(([^)]*)\)")
 IMAM_STATS = Counter()
+KHOEI_JOINED = khoei_relations.joined_entries()
+KHOEI_NAMES_MISSED = khoei_relations.names_missed_data()
+# Titles read against the entry: an English name that was another man's («Hammad» for «حامد»),
+# an Arabic one a misprint had split, or one man's page headed by a line on two or three.
+TITLES_PUT_RIGHT = khoei_relations._data("titles_put_right_2026-12-30.json")
+
+
+def title_put_right(entry_keys, display_ar, display_en, names_en):
+    """(Arabic, English, the names left) for a page one of whose entries had its title read.
+
+    Only while the page still carries the title that was read; the wrong English is not kept
+    among his other names either."""
+    for key in sorted(entry_keys):
+        read = TITLES_PUT_RIGHT.get(key)
+        if read and normalize_arabic(read["was"]) == normalize_arabic(display_ar):
+            wrong = read.get("not") if read.get("en") else None
+            return (read.get("ar") or display_ar, read.get("en") or display_en,
+                    [n for n in names_en if n != wrong])
+    return display_ar, display_en, names_en
+KHOEI_TESTED = Counter()
 HANDED_ON = Counter()  # was also named RELAYED, which shadowed the table of quoted rijālīs
 REREAD = Counter()
 #: Grades a reviewer read and quoted from a man's own entry, where no lexicon can read them:
@@ -1046,6 +1073,8 @@ def which_imam(name, subject_imams):
     """The one Imam this relation name means for this subject, or None."""
     ids, hinted = _imam_ids(name)
     found = ((hinted & ids) or hinted) if hinted else ids
+    if not found and BLESSING.search(name) and normalize_arabic(BLESSING.sub(" ", name)) == "الحسن بن علي":
+        found = {"i02", "i11"}      # blessed, he is one of the two; the man's own Imams say which
     if len(found) == 1:
         return next(iter(found))
     if found and subject_imams:
@@ -1158,6 +1187,9 @@ def settle_imams(rows, subject_imams, teachers_side):
                     iid = None
             if iid:
                 IMAM_STATS["a human teacher row that was an Imam"] += 1
+        if not iid and teachers_side and row.get("stated") and row["kind"] in ("person", "bare") \
+                and BLESSING.search(said):
+            iid = only_an_imam(said)    # «روى عن موسى بن جعفر عليهما السلام», where no list has him
         if not iid:
             # A chain index row that can only be an Imam, and not one this man could have
             # heard: «علي بن أبي طالب» among Ḥammād b. ʿĪsā's teachers, «أبو الحسن» among
@@ -1468,6 +1500,12 @@ def clean_text(text):
     return text.replace("&quot;", '"').strip()
 
 
+#: The last entry of each volume of the Muʿjam runs into the volume's own back matter: its table
+#: of signs («رموز الكتاب ج: للجزء…»), and in the last volume the author's closing words.
+BOOK_END = re.compile(r"\s*\(?(?:رموز الكتاب\)?\s*:?\s*ج\s*:|الحمد لله على إتمامه\.\s*قد وقع الفراغ).*$"
+                      r"|\s*\(\s*[ء-ي]\s*-\s*[ء-ي]\s*\)\s*$", re.S)
+
+
 def text_of(profile, arabic=True):
     """The source's own words: the printed entry where there is one, else what was read.
 
@@ -1492,7 +1530,7 @@ def text_of(profile, arabic=True):
     field = "assessment_ar" if arabic else "assessment_en"
     for assessment in (his or with_text):
         if assessment.get(field):
-            return clean_text(assessment[field])
+            return clean_text(BOOK_END.sub("", assessment[field]))
     return None
 
 
@@ -1522,6 +1560,18 @@ def _same_value(value):
     folded = re.sub(r"\s*\(.*?\)\s*", " ", value).strip().lower()
     folded = re.sub(r"^(al-|el-)", "", folded).strip(" .")
     return " ".join(folded.split()) or value.lower()
+
+
+def rijal_entry(book, entry_keys, text_for):
+    """Of a man's several entries in one book, the one that gives his standing, if one does.
+
+    al-Khoei files a man under each name the chains call him by: «درست» lists where the name
+    stands in the four books, «درست بن أبي منصور» quotes al-Najāshī and al-Ṭūsī. A grade read
+    from a record whose pages match neither belongs with the second.
+    """
+    named = [k for k in entry_keys if k.split(":")[0] == book
+             and re.search(r"قال النجاشي|قال الشيخ|رجال الشيخ|في رجاله", text_for(k))]
+    return named[0] if len(named) == 1 else None
 
 
 def entry_key_for(person, book, pages, entry_keys):
@@ -1558,6 +1608,11 @@ POINTS_ACROSS = re.compile(
 # And a third: «جعفر بن قولويه: هو جعفر بن محمد بن قولويه الآتي», «المفيد: هو محمد بن محمد بن
 # النعمان، المتقدم ذكره». Only where «هو» opens the entry and what follows is a name some one
 # man is filed under — «هو من الزيدية» names nobody, and is left alone by the lookup.
+#: «يأتي في سفيان بن يزيد، أخيه», «تقدم في أربد بن حميرة»: al-Khoei sends the reader to where this
+#: man is mentioned, under his brother, his father, his teacher; it is not the same man.
+MENTIONED_THERE = {"khoei:24563", "khoei:33446", "khoei:23171", "khoei:27546", "khoei:25392"}
+
+
 def hedged(text, end):
     """Whether what follows a pointer takes it back: «هو محمد بن أبي القاسم، أو محمد بن القاسم»
     names two men, «بناء على أن …» makes it conditional, «تقدم في عبد الرحمان بن بديل: أنه …»
@@ -1571,6 +1626,9 @@ def hedged(text, end):
         return False
     sentence = re.split(r'[.؛]', after, maxsplit=1)[0]
     if re.search(r'(?:هذا|أنه|انه)\s+غير\s', text):
+        return True
+    # «تقدم في إسماعيل بن محمد، أنه سمع أصحابنا منه، مثل … الحسن بن معاوية»: only mentioned there
+    if re.match(r'\s*[،,]?\s*أنه?\s', after):
         return True
     return bool(re.match(r'\s*:', after)
                 or re.search(r'بناء على|غير\s|ليس\s|لا\s+يبعد\s+أن\s+يكون|يحتمل', sentence))
@@ -1594,6 +1652,8 @@ CHAIN_AGE = re.compile(
     r'الكافي|التهذيب|الفقيه|الاستبصار|روى عن|روى عنه|من أصحاب|مشائخ|مشايخ|ابن شهرآشوب|'
     r'المعالم|الطوسي|النجاشي|الصدوق|المفيد|الكشي|الغضائري|الكليني|قولويه|ابن الوليد|عقدة|'
     r'العياشي|البرقي|الصفار|ابن بابويه')
+#: al-Ardabīlī's sign for a man he takes from Muntajab al-Dīn's list.
+MUNTAJAB_SIGN = re.compile(r"[\[(]\s*جب\s*[\])]")
 EARLY_BOOKS = {"najashi", "tusi", "fihrist", "kashshi", "duafa"}
 
 
@@ -1756,7 +1816,27 @@ IMAM_LISTINGS = {
     "tusi:1434": "i06",     # the same under al-Bāqir's companions, «ولده»
     "tusi:4527": "i07",     # «موسى بن جعفر بن محمد بن علي بن الحسين …»
     "tusi:5510": "i09",     # «محمد بن علي بن موسى بن جعفر …»
+    "tusi:298": "i02",      # «الحسن بن علي بن أبي طالب … ابن بنت رسول الله»
+    "tusi:5162": "i08",     # «علي بن موسى الرضا، أبو الحسن الثاني»
 }
+
+# Entries headed by nothing but an Imam's kunya or first name, or a list of places where the
+# bare name occurs. No one man is meant, so the reader is still sent to the Imam's page. Any other
+# man whose heading reads like an Imam's («الحسين بن علي» al-Miṣrī, «علي بن أبي طالب» al-Āmulī)
+# has a page: until 2026-12-29 his heading alone sent the reader to the Imam.
+BARE_IMAM_NAMES = {
+    "tusi:5013", "tusi:5014", "tusi:6539", "ardabili:9009", "ardabili:9010", "khoei:36360",
+    "khoei:36361", "khoei:36363", "khoei:25169", "khoei:29734", "khoei:29968", "khoei:34649"}
+
+
+def imam_meant(entries, by_name):
+    """The Imam a page is really about, or None. `by_name`: the Imams its heading could name."""
+    keys = {e.get("source_key") for e in entries or []}
+    listed = {IMAM_LISTINGS[k] for k in keys if k in IMAM_LISTINGS}
+    if len(listed) == 1:
+        return listed.pop()
+    return by_name[0] if len(by_name) == 1 and keys and keys <= BARE_IMAM_NAMES else None
+
 
 
 def retired_in_chains(chain_counts):
@@ -1966,8 +2046,11 @@ def is_later_scholar(doc):
         return False
     if {e.get("book") for e in entries} & EARLY_BOOKS:
         return False
-    texts = [e.get("text_ar") or "" for e in entries]
-    return (all(LATER_LISTS.search(t) for t in texts)
+    # behind al-Ardabīlī's sign his next man begins, and what he says there is not of this one
+    texts = [MUNTAJAB_SIGN.split(t)[0] + (MUNTAJAB_SIGN.search(t) or [""])[0]
+             for t in ((e.get("text_ar") or "") for e in entries)]
+    return (any(LATER_LISTS.search(t) for t in texts)
+            and all(LATER_LISTS.search(t) or MUNTAJAB_SIGN.search(t) for t in texts)
             and not any(CHAIN_AGE.search(t) for t in texts))
 
 
@@ -2012,7 +2095,8 @@ def fold_pointers(documents):
     stubs = {}
     for doc in documents:
         entries = doc.get("entries") or []
-        if len(entries) != 1 or doc.get("moved_to") or doc.get("kind") != "narrator":
+        if len(entries) != 1 or doc.get("moved_to") or doc.get("kind") != "narrator" \
+                or entries[0].get("source_key") in MENTIONED_THERE:
             continue
         text = (entries[0].get("text_ar") or "").strip()
         found = POINTS_ELSEWHERE.match(text) or POINTS_ACROSS.match(text)
@@ -2031,7 +2115,8 @@ def fold_pointers(documents):
     stubs = {}
     for doc in documents:
         entries = doc.get("entries") or []
-        if not entries or len(entries) > 3 or doc.get("moved_to") or doc.get("kind") != "narrator":
+        if not entries or len(entries) > 3 or doc.get("moved_to") or doc.get("kind") != "narrator" \
+                or any(e.get("source_key") in MENTIONED_THERE for e in entries):
             continue
         pointed = set()
         for entry in entries:
@@ -2609,7 +2694,10 @@ def document(person, source, headless):
         if grade.get("grade") in UNSTATED:
             continue
         book, pages = grade.get("source_book"), grade.get("source_pages") or []
-        entry_key = entry_key_for(person, book, pages, entry_keys)
+        entry_key = (entry_key_for(person, book, pages, entry_keys)
+                     # only where an entry of al-Khoei's was joined to the page after reading
+                     or (rijal_entry(book, entry_keys, lambda k: normalize_arabic(text_of(source[k])))
+                         if KHOEI_JOINED & set(entry_keys) else None))
         if (entry_key, grade.get("grade")) in STRUCK_GRADES:
             continue
         if (entry_key, book_grade(grade.get("grade"), entry_key, text_of(source[entry_key]), book)
@@ -2699,6 +2787,9 @@ def document(person, source, headless):
         about the corpus and it is said as one. The rest are books we do hold, where the
         entry we stored does not carry the word.
         """
+        # The connector reads «verdicts» straight, and told a reader «al-Najāshī: reliable»
+        # where his notice says no such thing. What the page does not publish is not stated.
+        verdict["stated"] = False
         if reason == "no_entry" and verdict["book"] not in BOOKS_WITH_TEXT:
             reason = "book_not_held"
         held = unsourced.setdefault(verdict["book"], {
@@ -2746,8 +2837,7 @@ def document(person, source, headless):
                 continue
             REREAD[f"{verdict['grade']} read from the passage as {carried}"] += 1
             if carried != verdict["grade"]:
-                verdict = dict(verdict, grade=carried,
-                               said=GRADE_WORDS.get(carried, (carried,))[0])
+                verdict.update(grade=carried, said=GRADE_WORDS.get(carried, (carried,))[0])
         book = verdict["book"]
         held = stands.setdefault(book, {"book": book, "book_title": verdict["book_title"],
                                         "book_title_ar": verdict["book_title_ar"],
@@ -2804,6 +2894,13 @@ def document(person, source, headless):
             continue
         held["divided"] = len({p["leaning"] for p in held["positions"]}) > 1
         where_books_stand.append(held)
+    # A man known from al-Khoei alone has his whole entry on the page, so a grade the first reading
+    # gave him and the entry does not hold («عالم فاضل», or a bare chain, read as «reliable») is not
+    # a grade the page fails to quote. It is no grade of his.
+    whole_khoei = bool(entry_keys) and all(k.startswith("khoei:") and text_of(source[k])
+                                           for k in entry_keys)
+    if whole_khoei:
+        unsourced.pop("khoei", None)
     reported_without_a_passage = [unsourced[b] for b, *_r in BOOKS if b in unsourced]
 
     # Which Imams he kept company with, on the books' own say-so.
@@ -2847,6 +2944,14 @@ def document(person, source, headless):
     read_imams = (set() if from_books or no_imam_books or leaps > PROSE_IMAM_GAP
                   else set(from_prose))
     from_prose = set(said_of)
+    # al-Khoei files men under the Imams too, in his own words; read where he is a man's only book.
+    if not from_books and not no_imam_books and entries and all(
+            str(e.get("source_key")).startswith("khoei:") for e in entries):
+        filed = {k for e in entries if not khoei_relations.shared_by_many(e.get("text_ar"))
+                 for k in imams_said.filed_by_khoei(e.get("text_ar"))}
+        IMAMS_SAID["filed by al-Khoei, no reading had it"] += len(filed - from_prose)
+        from_prose |= filed
+        read_imams |= filed
     if from_books:
         imams = set(from_books)
     elif no_imam_books:
@@ -3034,7 +3139,11 @@ def document(person, source, headless):
     # al-Ṣadūq himself among them — only not in a passage this page can quote (2026-12-12).
     standing_detail = None
     if standing == "unstated":
-        standing_detail = ("graded_unquoted" if reported_without_a_passage
+        # praise short of a grade («فاضل، جليل») is left without «no verdict on him» beside it
+        praised = whole_khoei and re.search(
+            r"(?<!\w)(?:ال|و|كان )?(?:فاضل|عالم|فقيه|جليل|صالح|زاهد|عابد|ورع|محقق|أديب|مدح|ممدوح|ثقة|ضعيف|مجهول|غال)",
+            " ".join(text_of(source[k]) for k in entry_keys))
+        standing_detail = ("graded_unquoted" if reported_without_a_passage or praised
                            else "no_verdict" if entries else "no_entry")
 
     # Whose authority the one word rests on. The eight books are not eight equal voices: al-
@@ -3070,7 +3179,10 @@ def document(person, source, headless):
         else:
             rests_on = "late"
 
-    anchor = source.get(person.get("anchor")) or {}
+    naming = khoei_headings.naming_key(
+        person.get("anchor"), entries,
+        (source.get(person.get("anchor")) or {}).get("primary_arabic_name"))
+    anchor = source.get(naming) or {}
 
     def key_of(book, pages):
         """Which of this man's records a statement was read from."""
@@ -3087,7 +3199,22 @@ def document(person, source, headless):
     def text_for(key):
         return text_of(source[key]) if key in source else None
 
-    all_from = sources_by_name(values(person, "narrated_from"), stated_keys, key_of, text_for)
+    # The first extraction read no teacher or student from al-Khoei's printed entries; where he
+    # is the only book a man has, they are read from his sentence (khoei_relations.py).
+    read_from, read_to = [], []
+    whole = entry_keys and all(key.startswith("khoei:") for key in entry_keys)
+    if entry_keys:
+        for key in entry_keys if whole else [k for k in entry_keys if k in KHOEI_JOINED]:
+            teachers, students = khoei_relations.statements(key, source[key], text_of(source[key]))
+            read_from += teachers
+            read_to += students
+        # on an older book's page only the names its lists lacked, each read against his text
+        for key in () if whole else entry_keys:
+            teachers, students = khoei_relations.names_missed(key, KHOEI_NAMES_MISSED)
+            read_from += teachers
+            read_to += students
+    all_from = sources_by_name(values(person, "narrated_from") + read_from, stated_keys, key_of,
+                               text_for)
     # Every word of every name he goes by: a chain names him by kunya or nisba as often as by
     # ism — «قال حدثنا أبو ضمرة بكتابه», «عن الوشاء» — and a pupil before that heard from him.
     own_words = {word for n in [e.get("heading_ar") for e in entries]
@@ -3095,7 +3222,7 @@ def document(person, source, headless):
                     for v in values(person, f)]
                  if isinstance(n, str) and ARABIC_RANGE.search(n)
                  for word in relation_evidence.arabic_tokens(n)}
-    all_to = sources_by_name(values(person, "narrated_to"), stated_keys, key_of, text_for,
+    all_to = sources_by_name(values(person, "narrated_to") + read_to, stated_keys, key_of, text_for,
                              own_words)
 
     # Three lists, because they are three different claims and the page may not blur them:
@@ -3114,6 +3241,26 @@ def document(person, source, headless):
 
     all_from = settle_imams(all_from, imams | read_imams, True)
     all_to = settle_imams(all_to, imams | read_imams, False)
+    if whole_khoei and not any(khoei_relations.shared_by_many(text_of(source[k])) for k in entry_keys):
+        # his whole entry is on the page: what it does not say of the man is not credited to it
+        texts = [text_of(source[k]) for k in entry_keys]
+        held = lambda name, text: relation_evidence.names_him(name, text, whole_arabic, fold_english)
+        named = {"khoei": BOOK_TITLE["khoei"], "ar": BOOK_TITLE_AR["khoei"]}
+
+        def by_his_words(rows, side):
+            people = khoei_relations.tested([r for r in rows if r["kind"] != "imam"], side, texts, held,
+                                            named["khoei"], named["ar"])
+            ours = []
+            for row in (r for r in rows if r["kind"] == "imam"):
+                ordinal = re.match(r"i(\d\d)$", row.get("imam_id") or "")
+                k = int(ordinal.group(1)) if ordinal else None
+                if (side == "to" or row["stated"] or k is None or row["books"] != [named["khoei"]]
+                        or k in imams or imams_said.said(entries, {k})):
+                    ours.append(row)
+            KHOEI_TESTED["not in his entry, taken off"] += len(rows) - len(people) - len(ours)
+            return people + ours
+
+        all_from, all_to = by_his_words(all_from, "from"), by_his_words(all_to, "to")
     narrated_from, chain_from, imams_from, unsaid_from = split(all_from)
     narrated_to, chain_to, imams_to, unsaid_to = split(all_to)
 
@@ -3238,9 +3385,9 @@ def document(person, source, headless):
     raw_display_ar = display_ar
     # A page anchored on a broken entry is headed by the whole name; a name over seven words
     # is still shortened below, to the bare words where they name him alone.
-    lineage_heading = person.get("anchor") in broken
+    lineage_heading = naming in broken
     if lineage_heading:
-        display_ar = broken[person["anchor"]][1]
+        display_ar = broken[naming][1]
     raw_names_ar = [n for n in all_names_ar if not group_kind[n]]
     def split_by_evidence(raw):
         """What the entry's words hold, and what only a record says."""
@@ -3338,7 +3485,13 @@ def document(person, source, headless):
         made = True
     ENGLISH_FIXES[english_fix] += 1
     display_en = english_heading_tidy(display_en)
-    if display_ar == nasab_ar:
+    kept_whole, title_was = display_ar == nasab_ar, display_ar
+    display_ar, display_en, names_en = title_put_right(
+        [e["source_key"] for e in entries], display_ar, display_en, names_en)
+    if display_ar != title_was:
+        # «ميسر وعبد الله بن عجلان» is a line on two men, not another name of either
+        headings_ar.discard(title_was)
+    if kept_whole or display_ar == nasab_ar:
         nasab_ar = None
 
     # The blurb opens on the man's name, so it is written after the heading is settled: it
@@ -3723,6 +3876,16 @@ def main():
             people[position] = fixed
             mended += n
     print(f"{mended:,} pieces of OpenITI damage mended in the identity store as it was read")
+    source, headless = profiles(), not_entries(TMP)
+    # al-Khoei's headings that the extraction ended at a bracket: «سعد (سعيد) بن هبة الله»
+    # was filed as «سعد». Mended before the holders are counted, or the bare word goes on
+    # counting as a name of his.
+    cut_headings = khoei_headings.mend_profiles(source, text_of)
+    khoei_relations.learn(text_of(profile).split(":")[0][:90] for key, profile in source.items()
+                          if key.startswith("khoei:") and text_of(profile))
+    carried = sum(khoei_headings.mend_person(person, cut_headings, source) for person in people)
+    print(f"{len(cut_headings):,} of al-Khoei's headings cut at a bracket put back, "
+          f"on {carried:,} entries")
     HOLDERS, ENGLISH_HOLDERS = Counter(), Counter()
     PREFIXES, ENGLISH_PREFIXES = Counter(), Counter()
     for person in people:
@@ -3755,7 +3918,6 @@ def main():
         if found:
             isms[found[0]] += 1
     COMMON_ISMS = {ism for ism, count in isms.items() if count >= COMMON_ISM_AT}
-    source, headless = profiles(), not_entries(TMP)
     UNNAMED.update(unnamed_subjects(TMP))
     # Which books the corpus holds printed entries of, so a grade attributed to a book never
     # extracted can say that rather than look like a gap in our reading of it. Māmaqānī has
@@ -3785,11 +3947,10 @@ def main():
         if NOT_A_MAN.match((doc.get("display_ar") or "").strip()):
             counts["a chapter heading, not a man — left out"] += 1
             continue
-        moved = imams.identify(normalize_arabic(doc.get("display_ar") or ""))
-        listed = {IMAM_LISTINGS[e["source_key"]] for e in doc.get("entries") or []
-                  if e.get("source_key") in IMAM_LISTINGS}
-        if len(moved) == 1 or len(listed) == 1:
-            doc["moved_to"] = moved[0] if len(moved) == 1 else listed.pop()
+        meant = imam_meant(doc.get("entries"),
+                           imams.identify(normalize_arabic(doc.get("display_ar") or "")))
+        if meant:
+            doc["moved_to"] = meant
             counts["one of the fourteen, moved to the roster page"] += 1
         counts["holds an entry" if doc["holds_entry"] else "no entry, left out"] += 1
         if doc["holds_entry"] or args.all:
@@ -3809,6 +3970,7 @@ def main():
         print(f"  {len(settled):,} rows a judge settled, where no name reaches one man")
     counts["teacher and student rows joined to another naming the same man"] = \
         relations_join.join(documents, settled, registry_moves())
+    print(f"  {KHOEI_TESTED['not in his entry, taken off']:,} rows al-Khoei's entry does not hold taken off")
     named, pointer_pages = points_elsewhere(documents)
     counts[f"of {pointer_pages} pages that are only a pointer, the ones now naming "
            "the man the book points at"] = named
@@ -3983,10 +4145,21 @@ def main():
             doc.get("names_ar") or [], doc.get("display_ar"), reviewed.get(doc.get("person_id")),
             lambda arabic: distinct_names.english(arabic, TRANSLITERATION))
     # «أبي جعفر» alone: the Imam a scholar names, quoted, or the book's own words (shared_imam_names).
+    for label, n in khoei_relations.finish(documents).items():
+        print(f"  al-Khoei-only pages: {n:,} {label}")
     for label, n in shared_imam_names.apply(documents, IMAM_NAMES, IMAM_NAMES_AR).items():
         counts[label] = n
+    counts["Imams listed twice on a page, made one row"] = khoei_relations.imam_rows(documents)
     # The digitisation's slips cleared from the headings, last, so nothing above keys on the
     # corrected form (heading_fixes).
+    # What another copy reads in al-Khoei's headings is found by a name search, and goes in here,
+    # after the dump and the joins, so that it draws nobody's narrations onto the page.
+    other_readings = {p["person_id"]: p["other_readings_ar"] for p in people
+                      if p.get("other_readings_ar")}
+    for doc in documents:
+        if not doc.get("moved_to") and doc.get("person_id") in other_readings:
+            doc["names_ar"] = list(dict.fromkeys(
+                (doc.get("names_ar") or []) + other_readings[doc["person_id"]]))
     for label, n in heading_fixes.apply(documents, slugify).most_common():
         counts[label] = n
     for label, n in counts.most_common():

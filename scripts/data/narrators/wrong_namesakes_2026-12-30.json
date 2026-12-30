@@ -1,0 +1,62 @@
+[
+ {
+  "name": "أبو حمزة",
+  "from": "n000291",
+  "to": "n000317",
+  "why": "al-Khoei heads Thābit b. Dīnār «أبو حمزة»; Anas b. ʿIyāḍ is «أبو ضمرة», and «أبو حمزة» is another copy's reading in his entry (khoei:23496)"
+ },
+ {
+  "name": "أبو علي بن راشد",
+  "from": "n000723",
+  "to": "n002348",
+  "why": "khoei:36463 «أبو علي بن راشد» is al-Ḥasan b. Rāshid's entry"
+ },
+ {
+  "name": "معاوية بن وهب",
+  "from": "n016015",
+  "to": "n001122",
+  "why": "n016015 is «ابن وهب» (khoei:37069); Muʿāwiya b. Wahb has his own entry"
+ },
+ {
+  "name": "أبو جعفر الأحول",
+  "from": "n005675",
+  "to": "n000911",
+  "why": "n005675 is «جعفر الأحول» (khoei:24042); Abū Jaʿfar al-Aḥwal is Muḥammad b. ʿAlī b. al-Nuʿmān"
+ },
+ {
+  "name": "أبو البختري",
+  "from": "n032980",
+  "to": "n001180",
+  "only": [
+   "n000924"
+  ],
+  "why": "Wahb b. Wahb's entry names al-Barqī as his pupil; Saʿīd b. Fayrūz was with Imam ʿAlī"
+ },
+ {
+  "name": "أبو بصير",
+  "from": "n015051",
+  "to": "n014653",
+  "why": "khoei:35861 is one chain in which al-Khoei thinks the name misprinted for Abū Naṣr"
+ },
+ {
+  "name": "سلمة أبو حفص",
+  "from": "n058620",
+  "to": "n008317",
+  "why": "al-Khoei heads n008317 «سلمة أبو حفص»"
+ },
+ {
+  "name": "أبو جميلة",
+  "from": "n014043",
+  "to": "n001754",
+  "only": [
+   "n000549"
+  ],
+  "why": "the page's other row of the name is al-Mufaḍḍal b. Ṣāliḥ, Abū Jamīla; n014043 is «أبو جميل البصري»"
+ },
+ {
+  "name": "أبو جميلة",
+  "from": "n014043",
+  "to": "n029209",
+  "why": "khoei:35949 is headed «أبو جميلة»; n014043 is «أبو جميل البصري» (khoei:35947)"
+ }
+]

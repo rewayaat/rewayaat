@@ -1,0 +1,4034 @@
+[
+ {
+  "entry": "khoei:22805",
+  "side": "from",
+  "name": "Ahmad ibn al-Husayn ibn 'Abd al-Malik al-Adawi",
+  "ar": "أحمد بن الحسين بن عبد الملك الأودي",
+  "same": true
+ },
+ {
+  "entry": "khoei:27328",
+  "side": "to",
+  "name": "Umar ibn Dhaynah",
+  "ar": "عمر بن أذينة",
+  "same": false
+ },
+ {
+  "entry": "khoei:23447",
+  "side": "from",
+  "name": "Zadan",
+  "ar": "زاذان",
+  "same": true
+ },
+ {
+  "entry": "najashi:21",
+  "side": "to",
+  "name": "Husayn ibn Alwan",
+  "ar": "الحسين بن علوان",
+  "same": false
+ },
+ {
+  "entry": "najashi:22",
+  "side": "from",
+  "name": "Husayn ibn Ali",
+  "ar": "الحسين بن علي",
+  "same": false
+ },
+ {
+  "entry": "khoei:21965",
+  "side": "to",
+  "name": "Abd al-Rahman ibn al-Hajjaj",
+  "ar": "عبد الرحمان بن الحجاج",
+  "same": false
+ },
+ {
+  "entry": "khoei:21965",
+  "side": "to",
+  "name": "Ali ibn Yahya al-Yarbu'i",
+  "ar": "علي بن يحيى اليربوعي",
+  "same": false
+ },
+ {
+  "entry": "khoei:21965",
+  "side": "to",
+  "name": "Hakim ibn Ayman",
+  "ar": "الحكم بن أيمن",
+  "same": true
+ },
+ {
+  "entry": "khoei:21965",
+  "side": "to",
+  "name": "Abu 'Ali Sahib al-Animaz",
+  "ar": "أبو علي صاحب الأنماط",
+  "same": true
+ },
+ {
+  "entry": "khoei:21965",
+  "side": "to",
+  "name": "Jamil b. Darraj",
+  "ar": "جميل بن دراج",
+  "same": false
+ },
+ {
+  "entry": "khoei:21974",
+  "side": "to",
+  "name": "Haytham ibn Muhammad",
+  "ar": "الهيثم بن محمد",
+  "same": true
+ },
+ {
+  "entry": "khoei:21974",
+  "side": "to",
+  "name": "Husayn ibn Said",
+  "ar": "الحسين بن سعيد",
+  "same": true
+ },
+ {
+  "entry": "khoei:21974",
+  "side": "to",
+  "name": "Falala",
+  "ar": "فضالة",
+  "same": true
+ },
+ {
+  "entry": "khoei:21972",
+  "side": "to",
+  "name": "Ibrahim ibn Muhammad al-Ashari",
+  "ar": "إبراهيم بن محمد الأشعري",
+  "same": false
+ },
+ {
+  "entry": "khoei:36280",
+  "side": "to",
+  "name": "Ibn al-Fadil",
+  "ar": "ابن الفضيل",
+  "same": false
+ },
+ {
+  "entry": "khoei:36276",
+  "side": "to",
+  "name": "Muhammad",
+  "ar": "محمد",
+  "same": false
+ },
+ {
+  "entry": "khoei:36280",
+  "side": "to",
+  "name": "Salma (Sahib al-Sabri)",
+  "ar": "سلمة بن حيان",
+  "same": true
+ },
+ {
+  "entry": "khoei:22126",
+  "side": "from",
+  "name": "Abu Usamah Zayd al-Shahham",
+  "ar": "أبو أسامة الشحام",
+  "same": true
+ },
+ {
+  "entry": "fihrist:56",
+  "side": "to",
+  "name": "Uwana ibn al-Husayn",
+  "ar": "عوانة بن الحسين",
+  "same": false
+ },
+ {
+  "entry": "najashi:49",
+  "side": "to",
+  "name": "Muhammad",
+  "ar": "محمد",
+  "same": true
+ },
+ {
+  "entry": "najashi:49",
+  "side": "to",
+  "name": "Muhammad ibn Sahil ibn al-Yasa'",
+  "ar": "محمد بن سهل بن اليسع",
+  "same": true
+ },
+ {
+  "entry": "fihrist:59",
+  "side": "to",
+  "name": "al-Hamiri",
+  "ar": "الحميري",
+  "same": false
+ },
+ {
+  "entry": "fihrist:75",
+  "side": "to",
+  "name": "Al-Husayn ibn Muhammad ibn Ali al-Azdi",
+  "ar": "الحسين بن محمد بن علي الأزدي",
+  "same": false
+ },
+ {
+  "entry": "khoei:23221",
+  "side": "to",
+  "name": "Sharik",
+  "ar": "شريك",
+  "same": true
+ },
+ {
+  "entry": "khoei:23396",
+  "side": "from",
+  "name": "Hakim ibn Utaybah",
+  "ar": "الحكم بن عتيبة",
+  "same": true
+ },
+ {
+  "entry": "khoei:23223",
+  "side": "to",
+  "name": "Abd Allah ibn al-Maghira",
+  "ar": "عبد الله بن المغيرة",
+  "same": true
+ },
+ {
+  "entry": "khoei:23223",
+  "side": "to",
+  "name": "Jahm ibn al-Hukam al-Mada'ini",
+  "ar": "الجهم بن الحكم المدائني",
+  "same": true
+ },
+ {
+  "entry": "khoei:23378",
+  "side": "from",
+  "name": "Ahmad ibn Muhammad al-Khuza'i",
+  "ar": "أحمد بن محمد الخزاعي",
+  "same": false
+ },
+ {
+  "entry": "khoei:23378",
+  "side": "from",
+  "name": "al-Hasan ibn Sufyan ibn Umayra",
+  "ar": "الحسن بن سيف بن عميرة",
+  "same": true
+ },
+ {
+  "entry": "khoei:23378",
+  "side": "to",
+  "name": "Muhammad ibn Husayn",
+  "ar": "محمد بن حسان",
+  "same": true
+ },
+ {
+  "entry": "khoei:23243",
+  "side": "to",
+  "name": "Hafs ibn Qut",
+  "ar": "حفص بن قرط",
+  "same": true
+ },
+ {
+  "entry": "khoei:23243",
+  "side": "to",
+  "name": "Ubayd ibn Hafs ibn Qut",
+  "ar": "عبيد بن حفص ابن قرط",
+  "same": true
+ },
+ {
+  "entry": "khoei:24921",
+  "side": "from",
+  "name": "Abi Ishaq",
+  "ar": "أبو إسحاق",
+  "same": true
+ },
+ {
+  "entry": "khoei:24921",
+  "side": "from",
+  "name": "Tha'lab",
+  "ar": "ثعلبة",
+  "same": true
+ },
+ {
+  "entry": "khoei:25092",
+  "side": "from",
+  "name": "Ghayath ibn Kulayb",
+  "ar": "غياث بن كلوب",
+  "same": true
+ },
+ {
+  "entry": "khoei:24858",
+  "side": "to",
+  "name": "Yazid ibn Ishaq Shakla",
+  "ar": "يزيد بن إسحاق شعر",
+  "same": true
+ },
+ {
+  "entry": "khoei:24873",
+  "side": "from",
+  "name": "Abi 'Imarah al-Munshid",
+  "ar": "أبو عمارة المنشد",
+  "same": true
+ },
+ {
+  "entry": "khoei:24870",
+  "side": "to",
+  "name": "Al-Husayn ibn 'Ubayd Allah",
+  "ar": "الحسين بن عبيد الله",
+  "same": false
+ },
+ {
+  "entry": "fihrist:241",
+  "side": "to",
+  "name": "Husayn ibn Ubayd Allah",
+  "ar": "الحسين بن عبيد الله",
+  "same": true
+ },
+ {
+  "entry": "khoei:23096",
+  "side": "from",
+  "name": "Abd al-Rahman ibn al-Hajjaj",
+  "ar": "عبد الرحمان بن الحجاج",
+  "same": false
+ },
+ {
+  "entry": "khoei:23096",
+  "side": "from",
+  "name": "Abu al-Atard",
+  "ar": "أبو العطارد",
+  "same": false
+ },
+ {
+  "entry": "khoei:23096",
+  "side": "from",
+  "name": "Ma'mar al-Zayyat",
+  "ar": "معمر الزيات",
+  "same": false
+ },
+ {
+  "entry": "khoei:23096",
+  "side": "to",
+  "name": "Abu al-Maghra",
+  "ar": "أبو المغراء",
+  "same": false
+ },
+ {
+  "entry": "khoei:23096",
+  "side": "to",
+  "name": "Dirst al-Wasiti",
+  "ar": "درست الواسطي",
+  "same": false
+ },
+ {
+  "entry": "khoei:23096",
+  "side": "to",
+  "name": "Nadr ibn Qurwash",
+  "ar": "النضر ابن قرواش",
+  "same": true
+ },
+ {
+  "entry": "khoei:23096",
+  "side": "to",
+  "name": "Ghayath ibn Kulayb",
+  "ar": "غياث بن كلوب",
+  "same": true
+ },
+ {
+  "entry": "khoei:23096",
+  "side": "to",
+  "name": "Ghayath ibn Kulayb al-Bajali",
+  "ar": "غياث بن كلوب البجلي",
+  "same": false
+ },
+ {
+  "entry": "khoei:23096",
+  "side": "to",
+  "name": "Hukm al-A'sha",
+  "ar": "الحكم الأعشى",
+  "same": true
+ },
+ {
+  "entry": "khoei:23096",
+  "side": "to",
+  "name": "Muhammad ibn Ajafur",
+  "ar": "محمد بن عزافر",
+  "same": true
+ },
+ {
+  "entry": "khoei:23096",
+  "side": "to",
+  "name": "Subah al-Hidda'",
+  "ar": "صباح الحذاء",
+  "same": true
+ },
+ {
+  "entry": "khoei:23096",
+  "side": "to",
+  "name": "al-Husayn al-Jamal",
+  "ar": "الحسين الجمال",
+  "same": false
+ },
+ {
+  "entry": "khoei:29875",
+  "side": "from",
+  "name": "Abd al-Ala mawla al-Al Sam",
+  "ar": "عبد الاعلى مولى آل سام",
+  "same": true
+ },
+ {
+  "entry": "khoei:22446",
+  "side": "from",
+  "name": "Ahmad ibn Muhammad ibn Abdullah ibn Zubayr",
+  "ar": "أحمد بن محمد ابن عبد الله بن الزبير",
+  "same": true
+ },
+ {
+  "entry": "khoei:22737",
+  "side": "from",
+  "name": "Dhahak ibn Zayd",
+  "ar": "ضحاك بن زيد",
+  "same": true
+ },
+ {
+  "entry": "khoei:22737",
+  "side": "from",
+  "name": "Muhammad ibn al-Fadl",
+  "ar": "محمد بن الفضيل",
+  "same": false
+ },
+ {
+  "entry": "khoei:22795",
+  "side": "from",
+  "name": "Abd al-Rahman b. Hammad al-Kufi",
+  "ar": "عبد الرحمان بن حماد الكوفي",
+  "same": true
+ },
+ {
+  "entry": "khoei:22347",
+  "side": "from",
+  "name": "Abi Ayyub al-Madani",
+  "ar": "أبو أيوب المديني",
+  "same": true
+ },
+ {
+  "entry": "khoei:22347",
+  "side": "from",
+  "name": "Ali ibn al-Rayyan ibn al-Salt",
+  "ar": "علي بن الريان بن الصلت",
+  "same": false
+ },
+ {
+  "entry": "khoei:22347",
+  "side": "from",
+  "name": "Jahm ibn al-Hukm al-Madani",
+  "ar": "الجهم بن الحكم المدائني",
+  "same": true
+ },
+ {
+  "entry": "najashi:208",
+  "side": "to",
+  "name": "Muhammad b. Jafar b. Bitta",
+  "ar": "محمد بن جعفر بن بطة",
+  "same": true
+ },
+ {
+  "entry": "khoei:22347",
+  "side": "to",
+  "name": "al-Hasan ibn Musayl al-Daqqaq",
+  "ar": "الحسن بن متيل الدقاق",
+  "same": true
+ },
+ {
+  "entry": "khoei:22347",
+  "side": "to",
+  "name": "al-Husayn ibn Sad",
+  "ar": "الحسين بن سعيد",
+  "same": false
+ },
+ {
+  "entry": "khoei:22672",
+  "side": "to",
+  "name": "Husayn ibn Ubayd Allah",
+  "ar": "الحسين بن عبيد الله",
+  "same": false
+ },
+ {
+  "entry": "khoei:22877",
+  "side": "from",
+  "name": "Ali ibn al-Husayn al-Sa'dabadi",
+  "ar": "علي بن الحسين السعد آبادي",
+  "same": false
+ },
+ {
+  "entry": "khoei:22720",
+  "side": "to",
+  "name": "Al-Husayn ibn Ubaydallah",
+  "ar": "الحسين بن عبيد الله",
+  "same": true
+ },
+ {
+  "entry": "najashi:237",
+  "side": "from",
+  "name": "Abu al-Hasan Ali ibn Muhammad al-Qurashi (Ibn al-Zubayr)",
+  "ar": "أبا الحسن علي بن محمد القرشي",
+  "same": false
+ },
+ {
+  "entry": "najashi:240",
+  "side": "to",
+  "name": "Muhammad ibn Ahmad ibn Muhammad ibn Bashir (al-Rahhal)",
+  "ar": "محمد بن أحمد بن محمد بن بشر",
+  "same": false
+ },
+ {
+  "entry": "najashi:257",
+  "side": "to",
+  "name": "Muhammad ibn Ahmad ibn Ishaq",
+  "ar": "محمد بن أحمد بن إسحاق",
+  "same": false
+ },
+ {
+  "entry": "najashi:260",
+  "side": "to",
+  "name": "Husayn ibn Ubayd Allah",
+  "ar": "الحسين بن عبيد الله",
+  "same": false
+ },
+ {
+  "entry": "khoei:22492",
+  "side": "from",
+  "name": "Ahmad ibn Ja'far al-Mu'addib",
+  "ar": "أحمد بن جعفر المؤدب",
+  "same": false
+ },
+ {
+  "entry": "najashi:265",
+  "side": "from",
+  "name": "Abu Ahmad al-Juludi",
+  "ar": "أبي أحمد الجلودي",
+  "same": true
+ },
+ {
+  "entry": "khoei:22730",
+  "side": "to",
+  "name": "al-Tal'ukbari",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "khoei:22500",
+  "side": "to",
+  "name": "Husayn ibn Ubayd Allah",
+  "ar": "الحسين بن عبيد الله",
+  "same": false
+ },
+ {
+  "entry": "najashi:272",
+  "side": "to",
+  "name": "Muhammad ibn Ahmad ibn Thabit",
+  "ar": "محمد بن أحمد بن ثابت",
+  "same": false
+ },
+ {
+  "entry": "najashi:274",
+  "side": "to",
+  "name": "Abd Allah ibn Jafar",
+  "ar": "عبد الله بن جعفر",
+  "same": false
+ },
+ {
+  "entry": "najashi:286",
+  "side": "to",
+  "name": "Ahmad ibn Zayyad",
+  "ar": "أحمد بن زيد",
+  "same": false
+ },
+ {
+  "entry": "khoei:36091",
+  "side": "to",
+  "name": "Abu Asama",
+  "ar": "أبو أسامة",
+  "same": false
+ },
+ {
+  "entry": "khoei:23933",
+  "side": "to",
+  "name": "Muhammad ibn Khalid al-Asamm",
+  "ar": "محمد بن خالد الأصم",
+  "same": false
+ },
+ {
+  "entry": "khoei:24073",
+  "side": "from",
+  "name": "Abu Ayniya",
+  "ar": "أبو عيينة",
+  "same": true
+ },
+ {
+  "entry": "khoei:24073",
+  "side": "from",
+  "name": "Darih al-Muhamiri",
+  "ar": "ذريح المحاربي",
+  "same": true
+ },
+ {
+  "entry": "khoei:24073",
+  "side": "from",
+  "name": "al-Husayn bin Zara'a",
+  "ar": "الحسين بن زرارة",
+  "same": true
+ },
+ {
+  "entry": "khoei:24220",
+  "side": "from",
+  "name": "Al-Hasan ibn Muhammad al-Abzari",
+  "ar": "الحسن ابن محمد الأبزاري",
+  "same": false
+ },
+ {
+  "entry": "khoei:24220",
+  "side": "from",
+  "name": "Ja'far ibn Muhammad ibn Sahil",
+  "ar": "جعفر بن محمد بن سهل",
+  "same": true
+ },
+ {
+  "entry": "khoei:24220",
+  "side": "from",
+  "name": "Muhammad ibn Shihab",
+  "ar": "محمد بن شهاب",
+  "same": false
+ },
+ {
+  "entry": "khoei:24220",
+  "side": "from",
+  "name": "Sa'd ibn 'Amr al-Zuhri",
+  "ar": "سعد بن عمرو الزهري",
+  "same": false
+ },
+ {
+  "entry": "khoei:24220",
+  "side": "to",
+  "name": "Al-Bazawfari",
+  "ar": "البزوفري",
+  "same": true
+ },
+ {
+  "entry": "fihrist:186",
+  "side": "to",
+  "name": "Husayn ibn Ubayd Allah",
+  "ar": "الحسين بن عبيد الله",
+  "same": true
+ },
+ {
+  "entry": "najashi:357",
+  "side": "to",
+  "name": "Mafdal ibn Salih",
+  "ar": "مفضل بن صالح",
+  "same": true
+ },
+ {
+  "entry": "khoei:23965",
+  "side": "to",
+  "name": "Abdullah ibn Ghalib",
+  "ar": "عبد الله بن غالب",
+  "same": true
+ },
+ {
+  "entry": "khoei:23965",
+  "side": "to",
+  "name": "al-Ar'zami",
+  "ar": "العرزمي",
+  "same": true
+ },
+ {
+  "entry": "najashi:361",
+  "side": "to",
+  "name": "Muhammad Ibn Idris",
+  "ar": "محمد بن إدريس",
+  "same": false
+ },
+ {
+  "entry": "fihrist:284",
+  "side": "to",
+  "name": "Ali ibn Habsha",
+  "ar": "علي بن حبشي",
+  "same": false
+ },
+ {
+  "entry": "khoei:26020",
+  "side": "to",
+  "name": "al-Hasan ibn Muhammad ibn Alan",
+  "ar": "الحسن بن محمد بن علان",
+  "same": false
+ },
+ {
+  "entry": "khoei:25817",
+  "side": "from",
+  "name": "Amr bin Abi Nasr al-Annati",
+  "ar": "عمرو بن أبي نصر الأنماطي",
+  "same": true
+ },
+ {
+  "entry": "khoei:25817",
+  "side": "from",
+  "name": "Hamzah al-Tayyar",
+  "ar": "حمزة بن الطيار",
+  "same": true
+ },
+ {
+  "entry": "khoei:25817",
+  "side": "from",
+  "name": "Khalid al-Azamm",
+  "ar": "خالد الأصم",
+  "same": true
+ },
+ {
+  "entry": "khoei:25817",
+  "side": "from",
+  "name": "Khalid al-Azzam",
+  "ar": "خالد الأصم",
+  "same": true
+ },
+ {
+  "entry": "khoei:25817",
+  "side": "from",
+  "name": "Sumamah",
+  "ar": "سماعة",
+  "same": true
+ },
+ {
+  "entry": "khoei:25817",
+  "side": "from",
+  "name": "al-Hasan ibn Rabbah",
+  "ar": "الحسن بن رباط",
+  "same": true
+ },
+ {
+  "entry": "khoei:25817",
+  "side": "to",
+  "name": "Haytham ibn Abi Masruq al-Nahdi",
+  "ar": "الهيثم بن أبي مسروق النهدي",
+  "same": true
+ },
+ {
+  "entry": "khoei:25817",
+  "side": "to",
+  "name": "Ibn Abi Umar",
+  "ar": "ابن أبي عمير",
+  "same": true
+ },
+ {
+  "entry": "khoei:25817",
+  "side": "to",
+  "name": "Muhammad ibn Salim",
+  "ar": "محمد بن علي",
+  "same": true
+ },
+ {
+  "entry": "khoei:25967",
+  "side": "from",
+  "name": "Umar ibn Hanthalah",
+  "ar": "عمر بن حنظلة",
+  "same": true
+ },
+ {
+  "entry": "khoei:25967",
+  "side": "to",
+  "name": "Aba Malik al-Hadrami",
+  "ar": "أبو مالك الحضرمي",
+  "same": true
+ },
+ {
+  "entry": "khoei:25967",
+  "side": "to",
+  "name": "Aba al-Abbas al-Zayyat",
+  "ar": "أبو العباس الزيات",
+  "same": true
+ },
+ {
+  "entry": "khoei:25897",
+  "side": "from",
+  "name": "Al-Hakim ibn al-Hakim",
+  "ar": "حكم بن حكيم",
+  "same": false
+ },
+ {
+  "entry": "tusi:6217",
+  "side": "to",
+  "name": "al-Tal'ukbari",
+  "ar": "التلعكبري",
+  "same": false
+ },
+ {
+  "entry": "khoei:26356",
+  "side": "to",
+  "name": "Muhammad ibn al-Walid",
+  "ar": "محمد بن الوليد",
+  "same": false
+ },
+ {
+  "entry": "khoei:26391",
+  "side": "from",
+  "name": "Abdul A'la Mawla Al Sam",
+  "ar": "عبد الاعلى مولى آل سام",
+  "same": true
+ },
+ {
+  "entry": "khoei:26391",
+  "side": "from",
+  "name": "Abdul Hamid",
+  "ar": "عبد الحميد",
+  "same": true
+ },
+ {
+  "entry": "khoei:26391",
+  "side": "from",
+  "name": "Abdullah ibn Muskhan",
+  "ar": "عبد الله بن مسكان",
+  "same": true
+ },
+ {
+  "entry": "khoei:26392",
+  "side": "from",
+  "name": "Atiyya ibn Akhi al-Aram",
+  "ar": "عطية أخي أبي العرام",
+  "same": true
+ },
+ {
+  "entry": "khoei:26392",
+  "side": "from",
+  "name": "Bari ibn Muawiyah",
+  "ar": "بريد بن معاوية",
+  "same": true
+ },
+ {
+  "entry": "khoei:26391",
+  "side": "from",
+  "name": "Ibn Muskhan",
+  "ar": "ابن مسكان",
+  "same": true
+ },
+ {
+  "entry": "khoei:26391",
+  "side": "from",
+  "name": "Ibrahim ibn Abdul Hamid",
+  "ar": "إبراهيم بن عبد الحميد",
+  "same": true
+ },
+ {
+  "entry": "khoei:26392",
+  "side": "from",
+  "name": "Ubaid Allah ibn Salih",
+  "ar": "عبيد الله بن صالح",
+  "same": true
+ },
+ {
+  "entry": "khoei:26391",
+  "side": "to",
+  "name": "Abdullah al-Dahqan",
+  "ar": "عبد الله الدهقان",
+  "same": true
+ },
+ {
+  "entry": "khoei:26436",
+  "side": "from",
+  "name": "Buraih al-Ajli",
+  "ar": "بريد العجلي",
+  "same": true
+ },
+ {
+  "entry": "khoei:26436",
+  "side": "from",
+  "name": "Ubayd Allah al-Dabbughi",
+  "ar": "عبيد الله الدابقي",
+  "same": true
+ },
+ {
+  "entry": "khoei:26751",
+  "side": "from",
+  "name": "Abu Waki'",
+  "ar": "أبو وكيع",
+  "same": false
+ },
+ {
+  "entry": "khoei:26751",
+  "side": "from",
+  "name": "Abu Waqi'",
+  "ar": "أبو وكيع",
+  "same": false
+ },
+ {
+  "entry": "khoei:26751",
+  "side": "from",
+  "name": "Ammar bin Mubarak",
+  "ar": "عمار بن المبارك",
+  "same": true
+ },
+ {
+  "entry": "khoei:26751",
+  "side": "from",
+  "name": "Durst",
+  "ar": "درست",
+  "same": true
+ },
+ {
+  "entry": "khoei:26751",
+  "side": "from",
+  "name": "al-Husayn al-Saffaf",
+  "ar": "الحسين الصحاف",
+  "same": true
+ },
+ {
+  "entry": "kashshi:601",
+  "side": "to",
+  "name": "Ali ibn al-Musayyib",
+  "ar": "علي بن المسيب",
+  "same": false
+ },
+ {
+  "entry": "khoei:26982",
+  "side": "to",
+  "name": "Salim ibn Abi Amra",
+  "ar": "سلام بن أبي عمرة",
+  "same": true
+ },
+ {
+  "entry": "khoei:26972",
+  "side": "from",
+  "name": "Abd Allah ibn al-Husayn",
+  "ar": "عبد الله بن الحسين",
+  "same": true
+ },
+ {
+  "entry": "khoei:27073",
+  "side": "to",
+  "name": "Al-Husayn ibn al-Husayn ibn Suhayb al-Qummi",
+  "ar": "الحسين بن الحصين بن سحيب القمي",
+  "same": false
+ },
+ {
+  "entry": "khoei:27367",
+  "side": "to",
+  "name": "Hammād ibn Zayd",
+  "ar": "حماد بن زياد",
+  "same": true
+ },
+ {
+  "entry": "khoei:27374",
+  "side": "from",
+  "name": "Abdul Aziz ibn Muhammad",
+  "ar": "عبد العزيز بن محمد",
+  "same": true
+ },
+ {
+  "entry": "khoei:27369",
+  "side": "to",
+  "name": "Ibn Samā'a",
+  "ar": "ابن سماعة",
+  "same": true
+ },
+ {
+  "entry": "khoei:27575",
+  "side": "to",
+  "name": "Abi Qatada",
+  "ar": "أبو قتادة",
+  "same": true
+ },
+ {
+  "entry": "fihrist:386",
+  "side": "to",
+  "name": "Abd al-Rahman bin Abi Hashim al-Bazzaz",
+  "ar": "عبد الرحمان بن أبي هاشم البزاز",
+  "same": false
+ },
+ {
+  "entry": "khoei:27205",
+  "side": "to",
+  "name": "Abdullah ibn Jabbah",
+  "ar": "عبد الله بن جبلة",
+  "same": true
+ },
+ {
+  "entry": "khoei:27594",
+  "side": "from",
+  "name": "Abd al-Rahman al-Arazmi",
+  "ar": "عبد الرحمان العرزمي",
+  "same": true
+ },
+ {
+  "entry": "khoei:27594",
+  "side": "from",
+  "name": "Abu al-Dawanaiq",
+  "ar": "أبو الدوانيق",
+  "same": false
+ },
+ {
+  "entry": "khoei:27588",
+  "side": "to",
+  "name": "Falala",
+  "ar": "فضالة",
+  "same": true
+ },
+ {
+  "entry": "khoei:27594",
+  "side": "to",
+  "name": "Muhammad ibn Humayd al-Nakhai",
+  "ar": "محمد بن الحميد النخعي",
+  "same": true
+ },
+ {
+  "entry": "khoei:27601",
+  "side": "from",
+  "name": "Abu al-Mahruf",
+  "ar": "أبو المرهف",
+  "same": true
+ },
+ {
+  "entry": "khoei:36819",
+  "side": "from",
+  "name": "Diras bin Abi Mansur",
+  "ar": "درست ابن أبي منصور",
+  "same": true
+ },
+ {
+  "entry": "khoei:27025",
+  "side": "from",
+  "name": "Abu Mas'ud",
+  "ar": "أبو مسعود",
+  "same": false
+ },
+ {
+  "entry": "khoei:27027",
+  "side": "from",
+  "name": "Jahim ibn Abi Jahim",
+  "ar": "جهم بن أبي جهم",
+  "same": true
+ },
+ {
+  "entry": "khoei:27025",
+  "side": "from",
+  "name": "Mu'awiya ibn Amr",
+  "ar": "معاوية بن عمار",
+  "same": false
+ },
+ {
+  "entry": "khoei:27025",
+  "side": "to",
+  "name": "Falaha ibn Ayyub",
+  "ar": "فضالة بن أيوب",
+  "same": true
+ },
+ {
+  "entry": "khoei:27481",
+  "side": "to",
+  "name": "Al-Hasan ibn Muhammad ibn Sama'ah",
+  "ar": "الحسن بن محمد ابن سماعة",
+  "same": false
+ },
+ {
+  "entry": "khoei:27645",
+  "side": "from",
+  "name": "Fadl bin Abi Qura",
+  "ar": "الفضل بن أبي قرة السمندي",
+  "same": true
+ },
+ {
+  "entry": "khoei:27851",
+  "side": "from",
+  "name": "Anyub bin Rashid",
+  "ar": "أيوب بن راشد",
+  "same": true
+ },
+ {
+  "entry": "khoei:27858",
+  "side": "from",
+  "name": "Arta'ah ibn Habib al-Asadi",
+  "ar": "أرطأة بن حبيب الأسدي",
+  "same": false
+ },
+ {
+  "entry": "khoei:27851",
+  "side": "from",
+  "name": "Bureid",
+  "ar": "بريد",
+  "same": true
+ },
+ {
+  "entry": "khoei:27851",
+  "side": "from",
+  "name": "Darih al-Muhamiri",
+  "ar": "ذريح المحاربي",
+  "same": false
+ },
+ {
+  "entry": "khoei:27858",
+  "side": "from",
+  "name": "Darih ibn Yazid al-Muhamiri",
+  "ar": "ذريح بن يزيد المحاربي",
+  "same": true
+ },
+ {
+  "entry": "khoei:27858",
+  "side": "from",
+  "name": "Harith bin al-Mughirah",
+  "ar": "الحارث بن المغيرة",
+  "same": true
+ },
+ {
+  "entry": "khoei:27851",
+  "side": "from",
+  "name": "Hukm bin al-Hukm",
+  "ar": "حكم بن حكيم",
+  "same": true
+ },
+ {
+  "entry": "khoei:27858",
+  "side": "from",
+  "name": "Husayn bin Abi Ghundar",
+  "ar": "الحسين بن أبي غندر",
+  "same": true
+ },
+ {
+  "entry": "khoei:27851",
+  "side": "from",
+  "name": "Husayn bin Zarah",
+  "ar": "الحسين بن زرارة",
+  "same": true
+ },
+ {
+  "entry": "khoei:27858",
+  "side": "from",
+  "name": "Ibrahim ibn Muhammad al-Ash'ari",
+  "ar": "إبراهيم بن محمد الأشعري",
+  "same": false
+ },
+ {
+  "entry": "khoei:27858",
+  "side": "from",
+  "name": "Ismail ibn Abd al-Rahman al-Ja'fi",
+  "ar": "إسماعيل بن عبد الرحمان الجعفي الكوفي",
+  "same": false
+ },
+ {
+  "entry": "khoei:27851",
+  "side": "from",
+  "name": "Muwafiya ibn Ammar",
+  "ar": "معاوية بن عمار",
+  "same": true
+ },
+ {
+  "entry": "khoei:27851",
+  "side": "from",
+  "name": "Raba'i",
+  "ar": "ربعي",
+  "same": true
+ },
+ {
+  "entry": "khoei:27858",
+  "side": "from",
+  "name": "Sa'd bin 'Abdullah al-A'raj",
+  "ar": "سعيد بن عبد الله الأعرج",
+  "same": true
+ },
+ {
+  "entry": "khoei:27858",
+  "side": "from",
+  "name": "Salma al-Hannat",
+  "ar": "سلمة الحناط",
+  "same": true
+ },
+ {
+  "entry": "khoei:27858",
+  "side": "from",
+  "name": "al-Khadir",
+  "ar": "الخضر",
+  "same": true
+ },
+ {
+  "entry": "khoei:27851",
+  "side": "to",
+  "name": "Anyub bin Nawh",
+  "ar": "أيوب بن نوح",
+  "same": true
+ },
+ {
+  "entry": "khoei:27851",
+  "side": "to",
+  "name": "Fadl ibn Shadhan",
+  "ar": "الفضل بن شاذان",
+  "same": true
+ },
+ {
+  "entry": "khoei:27851",
+  "side": "to",
+  "name": "al-Hasan ibn Muhammad ibn Sumaa'a",
+  "ar": "الحسن بن محمد بن سماعة",
+  "same": true
+ },
+ {
+  "entry": "khoei:27766",
+  "side": "from",
+  "name": "Abdullah ibn Muhammad al-Jafari",
+  "ar": "عبد الله بن محمد الجعفري",
+  "same": true
+ },
+ {
+  "entry": "khoei:27766",
+  "side": "from",
+  "name": "Abu Harun al-Makhtuf",
+  "ar": "أبو هارون المكفوف",
+  "same": true
+ },
+ {
+  "entry": "khoei:27766",
+  "side": "from",
+  "name": "Yunis al-Nasbani",
+  "ar": "يونس النسباني",
+  "same": true
+ },
+ {
+  "entry": "najashi:566",
+  "side": "to",
+  "name": "Abbas ibn Ma'ruf",
+  "ar": "عباس بن معروف",
+  "same": true
+ },
+ {
+  "entry": "khoei:27962",
+  "side": "from",
+  "name": "Tha'liba",
+  "ar": "ثعلبة",
+  "same": false
+ },
+ {
+  "entry": "khoei:37041",
+  "side": "to",
+  "name": "Abd Allah ibn Bahr",
+  "ar": "عبد الله بن بحر",
+  "same": true
+ },
+ {
+  "entry": "khoei:29108",
+  "side": "from",
+  "name": "Abu al-Yasa",
+  "ar": "أبو اليسع",
+  "same": true
+ },
+ {
+  "entry": "khoei:29108",
+  "side": "from",
+  "name": "Ibn Sannan",
+  "ar": "ابن سنان",
+  "same": true
+ },
+ {
+  "entry": "khoei:29108",
+  "side": "to",
+  "name": "Muhammad ibn al-Hasan Za'lan",
+  "ar": "محمد بن الحسن زعلان",
+  "same": false
+ },
+ {
+  "entry": "khoei:29108",
+  "side": "to",
+  "name": "Ibn Fadl",
+  "ar": "ابن فضال",
+  "same": true
+ },
+ {
+  "entry": "khoei:28678",
+  "side": "to",
+  "name": "Al-Hasan ibn Ma'awiya",
+  "ar": "الحسن بن معاوية",
+  "same": true
+ },
+ {
+  "entry": "khoei:28884",
+  "side": "from",
+  "name": "Haydarah",
+  "ar": "حيدرة",
+  "same": true
+ },
+ {
+  "entry": "khoei:28884",
+  "side": "from",
+  "name": "Masmia",
+  "ar": "مسمع",
+  "same": true
+ },
+ {
+  "entry": "khoei:28884",
+  "side": "from",
+  "name": "Masmu'",
+  "ar": "مسمع",
+  "same": true
+ },
+ {
+  "entry": "khoei:28884",
+  "side": "from",
+  "name": "Masmu' Abu Siyar",
+  "ar": "مسمع أبي سيار",
+  "same": true
+ },
+ {
+  "entry": "khoei:28757",
+  "side": "to",
+  "name": "Abdullah ibn Amr ibn al-Ashath",
+  "ar": "عبد الله بن عمرو بن الأشعث",
+  "same": false
+ },
+ {
+  "entry": "najashi:604",
+  "side": "to",
+  "name": "Ahmad ibn Muhammad ibn Yahya al-Attar",
+  "ar": "أحمد بن محمد بن يحيى العطار",
+  "same": false
+ },
+ {
+  "entry": "khoei:28688",
+  "side": "to",
+  "name": "Muhammad",
+  "ar": "محمد",
+  "same": false
+ },
+ {
+  "entry": "khoei:28667",
+  "side": "to",
+  "name": "Isma'il ibn Abbas",
+  "ar": "إسماعيل بن عباد",
+  "same": true
+ },
+ {
+  "entry": "khoei:28667",
+  "side": "to",
+  "name": "Muhammad ibn Khalid al-Azamm",
+  "ar": "محمد بن خالد الأصم",
+  "same": true
+ },
+ {
+  "entry": "khoei:37351",
+  "side": "from",
+  "name": "Habib al-Kathami",
+  "ar": "حبيب الخثعمي",
+  "same": true
+ },
+ {
+  "entry": "khoei:28717",
+  "side": "from",
+  "name": "Ibrahim ibn Muhammad al-Ash'ari",
+  "ar": "إبراهيم بن محمد الأشعري",
+  "same": false
+ },
+ {
+  "entry": "fihrist:476",
+  "side": "to",
+  "name": "al-Tal'kubri",
+  "ar": "التلعكبري",
+  "same": false
+ },
+ {
+  "entry": "khoei:29415",
+  "side": "from",
+  "name": "Dirar al-Wasiti",
+  "ar": "درست الواسطي",
+  "same": true
+ },
+ {
+  "entry": "khoei:29175",
+  "side": "from",
+  "name": "Dirar bin Abi Mansur",
+  "ar": "درست بن أبي منصور",
+  "same": true
+ },
+ {
+  "entry": "khoei:29451",
+  "side": "from",
+  "name": "Dirar bin Abi Mansur al-Wasiti",
+  "ar": "درست بن أبي منصور الواسطي",
+  "same": true
+ },
+ {
+  "entry": "khoei:29175",
+  "side": "from",
+  "name": "Diras",
+  "ar": "درست",
+  "same": true
+ },
+ {
+  "entry": "khoei:29175",
+  "side": "from",
+  "name": "Diras ibn Abi Mansur",
+  "ar": "درست بن أبي منصور",
+  "same": true
+ },
+ {
+  "entry": "khoei:29329",
+  "side": "to",
+  "name": "Abd al-Rahman ibn al-Hajjaj",
+  "ar": "عبد الرحمان بن الحجاج",
+  "same": false
+ },
+ {
+  "entry": "khoei:29329",
+  "side": "to",
+  "name": "Ali ibn Ismail ibn Ammar",
+  "ar": "علي بن إسماعيل بن عمار",
+  "same": false
+ },
+ {
+  "entry": "khoei:29329",
+  "side": "to",
+  "name": "Burd bin Muhammad al-Mughadiri",
+  "ar": "بريد بن محمد المغاضري",
+  "same": true
+ },
+ {
+  "entry": "khoei:29329",
+  "side": "to",
+  "name": "Hakam ibn Maskin",
+  "ar": "الحكم بن مسكين",
+  "same": true
+ },
+ {
+  "entry": "khoei:29329",
+  "side": "to",
+  "name": "Ibrahim ibn Muhammad al-Ash'ari",
+  "ar": "إبراهيم بن محمد الأشعري",
+  "same": false
+ },
+ {
+  "entry": "najashi:661",
+  "side": "to",
+  "name": "Mundhir ibn Ja'far",
+  "ar": "منذر بن جفير",
+  "same": false
+ },
+ {
+  "entry": "khoei:28294",
+  "side": "to",
+  "name": "Hafsin ibn al-Bukhtari",
+  "ar": "حفص بن البختري",
+  "same": true
+ },
+ {
+  "entry": "najashi:664",
+  "side": "to",
+  "name": "Abu al-Hasan Ishaq al-Kinani",
+  "ar": "أبو الحسن بن إسحاق الكناني",
+  "same": true
+ },
+ {
+  "entry": "khoei:28502",
+  "side": "from",
+  "name": "Yunis ibn Abd al-Rahman",
+  "ar": "يونس بن عبد الرحمان",
+  "same": true
+ },
+ {
+  "entry": "khoei:28551",
+  "side": "from",
+  "name": "Maysara ibn Abd al-Aziz",
+  "ar": "ميسر بن عبد العزيز",
+  "same": true
+ },
+ {
+  "entry": "khoei:28450",
+  "side": "from",
+  "name": "Dhufayf ibn Mansur",
+  "ar": "حذيفة بن منصور",
+  "same": true
+ },
+ {
+  "entry": "khoei:28450",
+  "side": "from",
+  "name": "Hakim Mu'adhdhin Banu 'Isa",
+  "ar": "حكيم مؤذن بني عبس",
+  "same": true
+ },
+ {
+  "entry": "khoei:28450",
+  "side": "from",
+  "name": "Hakim Mu'adhdhin Banu Umaysa",
+  "ar": "حكيم مؤذن بني عبس",
+  "same": true
+ },
+ {
+  "entry": "khoei:30472",
+  "side": "from",
+  "name": "Ahmad ibn Ishaq al-Ahbahi",
+  "ar": "أحمد بن إسحاق الأبهري",
+  "same": true
+ },
+ {
+  "entry": "khoei:30472",
+  "side": "from",
+  "name": "Ali ibn al-Faddal",
+  "ar": "علي بن فضال",
+  "same": false
+ },
+ {
+  "entry": "khoei:30472",
+  "side": "to",
+  "name": "Husayn ibn Sa'id",
+  "ar": "الحسين بن سعيد",
+  "same": false
+ },
+ {
+  "entry": "khoei:30297",
+  "side": "from",
+  "name": "Abi Bakir",
+  "ar": "أبو بكير",
+  "same": true
+ },
+ {
+  "entry": "khoei:29945",
+  "side": "from",
+  "name": "Ibn al-Hukam",
+  "ar": "ابن الحكم",
+  "same": true
+ },
+ {
+  "entry": "khoei:30393",
+  "side": "to",
+  "name": "Abd al-Wahid ibn Muhammad ibn Abdus al-Nisapuri",
+  "ar": "عبد الواحد بن محمد بن عبدوس النيسابوري",
+  "same": false
+ },
+ {
+  "entry": "najashi:717",
+  "side": "from",
+  "name": "Husayn ibn Rawh",
+  "ar": "الحسين بن روح",
+  "same": true
+ },
+ {
+  "entry": "ardabili:869",
+  "side": "from",
+  "name": "Husayn ibn Ali ibn Babawayh",
+  "ar": "الحسين بن علي بن بابويه",
+  "same": true
+ },
+ {
+  "entry": "khoei:30535",
+  "side": "to",
+  "name": "Yunas",
+  "ar": "يونس",
+  "same": false
+ },
+ {
+  "entry": "khoei:30520",
+  "side": "to",
+  "name": "Abd al-Rahman ibn al-Hajjaj",
+  "ar": "عبد الرحمان بن الحجاج",
+  "same": false
+ },
+ {
+  "entry": "khoei:29915",
+  "side": "to",
+  "name": "Husayn ibn Sa'id",
+  "ar": "الحسين بن سعيد",
+  "same": true
+ },
+ {
+  "entry": "khoei:30021",
+  "side": "from",
+  "name": "Abd al-Rahman ibn al-Arzaqi",
+  "ar": "عبد الرحمان بن العرزمي",
+  "same": true
+ },
+ {
+  "entry": "khoei:30021",
+  "side": "from",
+  "name": "Ammar Abu Asim",
+  "ar": "عمار أبي عاصم",
+  "same": false
+ },
+ {
+  "entry": "khoei:30021",
+  "side": "from",
+  "name": "Kulayb ibn Muawiya",
+  "ar": "كليب بن معاوية",
+  "same": false
+ },
+ {
+  "entry": "khoei:30021",
+  "side": "from",
+  "name": "Muawiya ibn Mayssara",
+  "ar": "معاوية بن ميسرة",
+  "same": false
+ },
+ {
+  "entry": "khoei:30021",
+  "side": "from",
+  "name": "Mukharima ibn Rabi",
+  "ar": "مخرمة بن ربعي",
+  "same": true
+ },
+ {
+  "entry": "khoei:30021",
+  "side": "from",
+  "name": "Zar'a",
+  "ar": "زرعة",
+  "same": false
+ },
+ {
+  "entry": "khoei:30021",
+  "side": "from",
+  "name": "Zar'a ibn Muhammad",
+  "ar": "زرعة ابن محمد",
+  "same": true
+ },
+ {
+  "entry": "khoei:30021",
+  "side": "from",
+  "name": "al-Husayn ibn Abi Ulayya",
+  "ar": "الحسين بن أبي العلاء",
+  "same": true
+ },
+ {
+  "entry": "khoei:30122",
+  "side": "to",
+  "name": "Bundar ibn Muhammad al-Tabari",
+  "ar": "بندار بن محمد الطبري",
+  "same": false
+ },
+ {
+  "entry": "khoei:30119",
+  "side": "to",
+  "name": "Hamza bin Baziayr",
+  "ar": "حمزة بن بزيع",
+  "same": true
+ },
+ {
+  "entry": "khoei:30127",
+  "side": "from",
+  "name": "Fadl ibn Malik al-Nakha'i",
+  "ar": "الفضل بن مالك النخعي",
+  "same": true
+ },
+ {
+  "entry": "khoei:30126",
+  "side": "to",
+  "name": "Salma ibn al-Khattab",
+  "ar": "سلمة بن الخطاب",
+  "same": true
+ },
+ {
+  "entry": "khoei:30060",
+  "side": "to",
+  "name": "'Abd Allah ibn Ja'far",
+  "ar": "عبد الله بن جعفر",
+  "same": false
+ },
+ {
+  "entry": "khoei:28134",
+  "side": "from",
+  "name": "Yunis ibn Abd al-Rahman",
+  "ar": "يونس بن عبد الرحمان",
+  "same": false
+ },
+ {
+  "entry": "khoei:30752",
+  "side": "from",
+  "name": "Muhammad ibn al-Hanafiyya",
+  "ar": "محمد بن الحنفية",
+  "same": false
+ },
+ {
+  "entry": "khoei:30631",
+  "side": "from",
+  "name": "'Abd al-Rahman b. Abi 'Abd Allah",
+  "ar": "عبد الرحمان بن أبي عبد الله",
+  "same": true
+ },
+ {
+  "entry": "khoei:30631",
+  "side": "from",
+  "name": "Bureid",
+  "ar": "بريد",
+  "same": true
+ },
+ {
+  "entry": "khoei:30631",
+  "side": "from",
+  "name": "Mismi' Kardin",
+  "ar": "مسمع كردين",
+  "same": true
+ },
+ {
+  "entry": "khoei:30631",
+  "side": "from",
+  "name": "Musmi' Kardin",
+  "ar": "مسمع كردين",
+  "same": true
+ },
+ {
+  "entry": "khoei:36911",
+  "side": "from",
+  "name": "Wahab",
+  "ar": "وهب",
+  "same": true
+ },
+ {
+  "entry": "khoei:30631",
+  "side": "to",
+  "name": "Yunus b. 'Abd al-Rahman",
+  "ar": "يونس بن عبد الرحمان",
+  "same": false
+ },
+ {
+  "entry": "khoei:30613",
+  "side": "from",
+  "name": "Maysara",
+  "ar": "ميسرة",
+  "same": true
+ },
+ {
+  "entry": "najashi:797",
+  "side": "to",
+  "name": "Muhammad ibn Khalaf ibin Nastas",
+  "ar": "محمد بن خلف بن نسطاس",
+  "same": false
+ },
+ {
+  "entry": "khoei:30842",
+  "side": "from",
+  "name": "Saddiq",
+  "ar": "مصدق",
+  "same": true
+ },
+ {
+  "entry": "khoei:30842",
+  "side": "from",
+  "name": "Saddiq ibn Saddiqah",
+  "ar": "مصدق بن صدقة",
+  "same": true
+ },
+ {
+  "entry": "khoei:30780",
+  "side": "to",
+  "name": "Hakam ibn Maskin",
+  "ar": "الحكم بن مسكين",
+  "same": false
+ },
+ {
+  "entry": "khoei:30795",
+  "side": "to",
+  "name": "Husayn ibn Alwan",
+  "ar": "الحسين بن علوان",
+  "same": true
+ },
+ {
+  "entry": "khoei:30780",
+  "side": "to",
+  "name": "Ubada ibn Ziyad",
+  "ar": "عبادة بن زياد",
+  "same": true
+ },
+ {
+  "entry": "khoei:30781",
+  "side": "to",
+  "name": "Al-Hakim ibn Maskin",
+  "ar": "الحكم بن مسكين",
+  "same": true
+ },
+ {
+  "entry": "khoei:30588",
+  "side": "from",
+  "name": "Abu 'Ubaida",
+  "ar": "أبي عبيدة",
+  "same": true
+ },
+ {
+  "entry": "khoei:30588",
+  "side": "to",
+  "name": "Hakam al-A'ma",
+  "ar": "الحكم الأعمى",
+  "same": true
+ },
+ {
+  "entry": "khoei:30588",
+  "side": "to",
+  "name": "Hakam ibn Maskin",
+  "ar": "الحكم بن مسكين",
+  "same": true
+ },
+ {
+  "entry": "ardabili:976",
+  "side": "to",
+  "name": "Musaddiq ibn Sadiq",
+  "ar": "مصدق بن صدقه",
+  "same": true
+ },
+ {
+  "entry": "khoei:30588",
+  "side": "to",
+  "name": "Al-Hakim ibn Maskin",
+  "ar": "الحكم بن مسكين",
+  "same": true
+ },
+ {
+  "entry": "khoei:30588",
+  "side": "to",
+  "name": "Marzam",
+  "ar": "مرازم",
+  "same": true
+ },
+ {
+  "entry": "khoei:31132",
+  "side": "from",
+  "name": "al-Asidi",
+  "ar": "الأسيدي",
+  "same": true
+ },
+ {
+  "entry": "najashi:837",
+  "side": "to",
+  "name": "Muhammad ibn Salma ibn Artabil",
+  "ar": "محمد بن سلمة بن أرتبيل",
+  "same": false
+ },
+ {
+  "entry": "khoei:31135",
+  "side": "to",
+  "name": "Abu Abd Allah al-Barqi",
+  "ar": "أبو عبد الله البرقي",
+  "same": true
+ },
+ {
+  "entry": "khoei:31086",
+  "side": "to",
+  "name": "Muhammad ibn Ahmad ibn Ubayd Allah ibn Ahmad ibn Isa al-Mansur al-Abbasi",
+  "ar": "محمد بن أحمد بن عبيد الله بن أحمد بن عيسى بن المنصور العباسي",
+  "same": false
+ },
+ {
+  "entry": "khoei:29545",
+  "side": "from",
+  "name": "Abd al-Rahman ibn Siyabah",
+  "ar": "عبد الرحمان بن سيابة",
+  "same": false
+ },
+ {
+  "entry": "khoei:29545",
+  "side": "from",
+  "name": "Hammad al-Sarraj",
+  "ar": "حماد السراج",
+  "same": false
+ },
+ {
+  "entry": "khoei:29545",
+  "side": "to",
+  "name": "al-Ahwahl",
+  "ar": "الأحول",
+  "same": true
+ },
+ {
+  "entry": "najashi:855",
+  "side": "to",
+  "name": "Salima ibn al-Khattab",
+  "ar": "سلمة بن الخطاب",
+  "same": true
+ },
+ {
+  "entry": "najashi:866",
+  "side": "to",
+  "name": "Abu Ahmad Muhammad ibn Ahmad ibn Rakuya",
+  "ar": "أبو أحمد محمد بن أحمد بن ركوية",
+  "same": false
+ },
+ {
+  "entry": "khoei:31289",
+  "side": "from",
+  "name": "Hamad",
+  "ar": "حماد",
+  "same": true
+ },
+ {
+  "entry": "khoei:31356",
+  "side": "from",
+  "name": "Abi Ubaydah",
+  "ar": "أبو عبيدة",
+  "same": false
+ },
+ {
+  "entry": "khoei:36332",
+  "side": "to",
+  "name": "al-Mithmi",
+  "ar": "الميثمي",
+  "same": true
+ },
+ {
+  "entry": "khoei:31260",
+  "side": "from",
+  "name": "Abd al-Rahman ibn Abi Abdullah al-Basri",
+  "ar": "عبد الرحمان بن أبي عبد الله البصري",
+  "same": true
+ },
+ {
+  "entry": "khoei:31260",
+  "side": "from",
+  "name": "Abu al-Walad",
+  "ar": "أبو ولاد",
+  "same": true
+ },
+ {
+  "entry": "khoei:31260",
+  "side": "from",
+  "name": "Mu'awiya",
+  "ar": "معاوية",
+  "same": true
+ },
+ {
+  "entry": "khoei:31260",
+  "side": "from",
+  "name": "Mu'awiya ibn Maysara",
+  "ar": "معاوية بن ميسرة",
+  "same": true
+ },
+ {
+  "entry": "khoei:31260",
+  "side": "to",
+  "name": "Al-Husayn b. Sa'id",
+  "ar": "الحسين بن سعيد",
+  "same": true
+ },
+ {
+  "entry": "khoei:31260",
+  "side": "to",
+  "name": "Ibn Ismail",
+  "ar": "ابن إسماعيل",
+  "same": true
+ },
+ {
+  "entry": "najashi:889",
+  "side": "to",
+  "name": "Ahmad ibn Rabah",
+  "ar": "أحمد بن رباح",
+  "same": false
+ },
+ {
+  "entry": "khoei:31457",
+  "side": "from",
+  "name": "Burdah al-Ajli",
+  "ar": "بريد العجلي",
+  "same": true
+ },
+ {
+  "entry": "khoei:31457",
+  "side": "from",
+  "name": "Burdah ibn Muawiyah",
+  "ar": "بريد بن معاوية",
+  "same": false
+ },
+ {
+  "entry": "khoei:31457",
+  "side": "to",
+  "name": "Muhammad ibn Abd Allah ibn Zurarah",
+  "ar": "محمد بن عبد الله بن زرارة",
+  "same": false
+ },
+ {
+  "entry": "najashi:914",
+  "side": "to",
+  "name": "Ahmad ibn 'Ali ibn Nuh",
+  "ar": "أحمد بن علي بن نوح",
+  "same": false
+ },
+ {
+  "entry": "najashi:921",
+  "side": "to",
+  "name": "Abd Allah ibn Muhammad al-Balawi",
+  "ar": "عبد الله بن محمد البلوي",
+  "same": true
+ },
+ {
+  "entry": "khoei:33827",
+  "side": "from",
+  "name": "Ghalib ibn al-Hudhayl",
+  "ar": "غالب بن هذيل",
+  "same": true
+ },
+ {
+  "entry": "khoei:33827",
+  "side": "from",
+  "name": "Salam al-Mustanir",
+  "ar": "سلام بن المستنير",
+  "same": true
+ },
+ {
+  "entry": "khoei:33827",
+  "side": "from",
+  "name": "Salim bin al-Mustanir",
+  "ar": "سلام بن المستنير",
+  "same": true
+ },
+ {
+  "entry": "khoei:32838",
+  "side": "to",
+  "name": "al-Hasan ibn Saida",
+  "ar": "الحسين بن سعيد",
+  "same": true
+ },
+ {
+  "entry": "khoei:32838",
+  "side": "to",
+  "name": "al-Husayn ibn Saida",
+  "ar": "الحسين بن سعيد",
+  "same": true
+ },
+ {
+  "entry": "khoei:32223",
+  "side": "from",
+  "name": "Ibrahim ibn Hakam",
+  "ar": "إبراهيم بن الحكم",
+  "same": false
+ },
+ {
+  "entry": "khoei:33434",
+  "side": "to",
+  "name": "Husayn ibn Sa'id",
+  "ar": "الحسين بن سعيد",
+  "same": false
+ },
+ {
+  "entry": "khoei:32490",
+  "side": "to",
+  "name": "Al-Hamiri",
+  "ar": "الحميري",
+  "same": false
+ },
+ {
+  "entry": "khoei:36367",
+  "side": "from",
+  "name": "Falaka ibn Ayyub",
+  "ar": "فضالة بن أيوب",
+  "same": true
+ },
+ {
+  "entry": "khoei:36367",
+  "side": "from",
+  "name": "Rabi'i",
+  "ar": "ربعي",
+  "same": true
+ },
+ {
+  "entry": "khoei:32348",
+  "side": "from",
+  "name": "Ali ibn Dawud al-Haddad",
+  "ar": "علي بن داود الحداد",
+  "same": false
+ },
+ {
+  "entry": "khoei:32348",
+  "side": "from",
+  "name": "Sulayman ibn Sum'a",
+  "ar": "سليمان بن سماعة",
+  "same": true
+ },
+ {
+  "entry": "khoei:32348",
+  "side": "from",
+  "name": "Sulayman ibn Suma'a",
+  "ar": "سليمان بن سماعة",
+  "same": true
+ },
+ {
+  "entry": "khoei:32348",
+  "side": "to",
+  "name": "Ma'la ibn Muhammad",
+  "ar": "معلى بن محمد",
+  "same": false
+ },
+ {
+  "entry": "najashi:946",
+  "side": "to",
+  "name": "Ubaid al-Uqayqi al-Kindi",
+  "ar": "عبيد العقيقي الكندي",
+  "same": false
+ },
+ {
+  "entry": "khoei:32263",
+  "side": "to",
+  "name": "Husayn ibn Muhammad ibn Amir",
+  "ar": "الحسين بن محمد بن عامر",
+  "same": true
+ },
+ {
+  "entry": "khoei:32093",
+  "side": "from",
+  "name": "Ahmad b. Muhammad b. Ali al-Maysami al-Kufi",
+  "ar": "أحمد بن محمد بن علي الميثمي الكوفي",
+  "same": true
+ },
+ {
+  "entry": "khoei:33254",
+  "side": "from",
+  "name": "al-Amurki",
+  "ar": "العمركي",
+  "same": true
+ },
+ {
+  "entry": "khoei:33254",
+  "side": "from",
+  "name": "al-Amurki al-Bawfiqi",
+  "ar": "العمركي البوفكي",
+  "same": true
+ },
+ {
+  "entry": "khoei:32556",
+  "side": "from",
+  "name": "Maymun al-Banan",
+  "ar": "ميمون ألبان",
+  "same": true
+ },
+ {
+  "entry": "najashi:1008",
+  "side": "to",
+  "name": "Muhammad ibn Bakr iban Janah",
+  "ar": "محمد بن بكر بن جناح",
+  "same": false
+ },
+ {
+  "entry": "khoei:33519",
+  "side": "from",
+  "name": "Hasan ibn Jahm",
+  "ar": "الحسن بن الجهم",
+  "same": false
+ },
+ {
+  "entry": "khoei:33519",
+  "side": "from",
+  "name": "al-Hasan ibn al-Jaham",
+  "ar": "الحسن بن الجهم",
+  "same": false
+ },
+ {
+  "entry": "khoei:33363",
+  "side": "from",
+  "name": "Husayn ibn Umar ibn Yazid",
+  "ar": "الحسين بن عمر ابن يزيد",
+  "same": true
+ },
+ {
+  "entry": "khoei:33363",
+  "side": "to",
+  "name": "Ya'qub ibn Yazi",
+  "ar": "يعقوب بن يزيد",
+  "same": true
+ },
+ {
+  "entry": "khoei:32904",
+  "side": "from",
+  "name": "'Abd al-Rahman ibn al-Hajjaj",
+  "ar": "عبد الرحمن بن الحجاج",
+  "same": false
+ },
+ {
+  "entry": "khoei:33654",
+  "side": "from",
+  "name": "Abu Sulayman the Zahid",
+  "ar": "أبو سليمان الزاهد",
+  "same": true
+ },
+ {
+  "entry": "fihrist:583",
+  "side": "to",
+  "name": "Ibrahim ibn Ishaq al-Nahawandi",
+  "ar": "إبراهيم بن إسحاق النهاوندي",
+  "same": false
+ },
+ {
+  "entry": "khoei:37074",
+  "side": "to",
+  "name": "al-Tall'ukbari",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "khoei:32449",
+  "side": "to",
+  "name": "Abu al-Husayn ibn Abi Jidayd",
+  "ar": "أبو الحسين بن أبي جيد",
+  "same": true
+ },
+ {
+  "entry": "khoei:32034",
+  "side": "from",
+  "name": "Al-Hasan ibn Muhammad ibn 'Alan",
+  "ar": "الحسن بن محمد بن علان",
+  "same": false
+ },
+ {
+  "entry": "khoei:32034",
+  "side": "from",
+  "name": "Muhammad ibn al-Husayn ibn Sajarjala al-Kufi",
+  "ar": "محمد ابن الحسين بن سفرجلة الكوفي",
+  "same": true
+ },
+ {
+  "entry": "khoei:32034",
+  "side": "from",
+  "name": "Salama ibn Muhammad",
+  "ar": "سلامة بن محمد",
+  "same": false
+ },
+ {
+  "entry": "khoei:33248",
+  "side": "to",
+  "name": "Al-Tal'ukbari",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "khoei:33172",
+  "side": "to",
+  "name": "Shaykh",
+  "ar": "الشيخ",
+  "same": false
+ },
+ {
+  "entry": "tusi:6440",
+  "side": "to",
+  "name": "al-Tal'ukbari",
+  "ar": "التلعكبري",
+  "same": false
+ },
+ {
+  "entry": "khoei:34739",
+  "side": "from",
+  "name": "Al-'Amiri",
+  "ar": "العامري",
+  "same": false
+ },
+ {
+  "entry": "khoei:34739",
+  "side": "from",
+  "name": "Al-Maharibi",
+  "ar": "المحاربي",
+  "same": false
+ },
+ {
+  "entry": "khoei:34739",
+  "side": "from",
+  "name": "Muhammad al-Bazzaz",
+  "ar": "محمد البزاز",
+  "same": false
+ },
+ {
+  "entry": "khoei:34644",
+  "side": "from",
+  "name": "Ajalan",
+  "ar": "عجلان",
+  "same": true
+ },
+ {
+  "entry": "khoei:34647",
+  "side": "to",
+  "name": "'Ali b. Husyan",
+  "ar": "علي بن حسان",
+  "same": true
+ },
+ {
+  "entry": "khoei:34644",
+  "side": "to",
+  "name": "Ibrahim b. Abi Bakr al-Nahhas/Nakhkhas",
+  "ar": "إبراهيم بن أبي بكر النحاس",
+  "same": false
+ },
+ {
+  "entry": "khoei:34644",
+  "side": "to",
+  "name": "Ibrahim ibn Abi Bakr al-Nahhas",
+  "ar": "إبراهيم بن أبي بكر النحاس",
+  "same": false
+ },
+ {
+  "entry": "khoei:34644",
+  "side": "to",
+  "name": "Mu'awiyah b. al-Hakim",
+  "ar": "معاوية بن حكيم",
+  "same": true
+ },
+ {
+  "entry": "khoei:34644",
+  "side": "to",
+  "name": "Muhammad b. Sinan",
+  "ar": "محمد بن سنان",
+  "same": false
+ },
+ {
+  "entry": "khoei:34647",
+  "side": "to",
+  "name": "al-Hasan ibn Muhammad ibn Sumaa'a",
+  "ar": "الحسن بن محمد بن سماعة",
+  "same": false
+ },
+ {
+  "entry": "khoei:34638",
+  "side": "to",
+  "name": "Dhabayan",
+  "ar": "ذبيان",
+  "same": true
+ },
+ {
+  "entry": "khoei:34638",
+  "side": "to",
+  "name": "Dhabayan b. Hakim al-Awdi",
+  "ar": "ذبيان بن حكيم الأودي",
+  "same": false
+ },
+ {
+  "entry": "najashi:1128",
+  "side": "to",
+  "name": "Muhammad ibn Husayn",
+  "ar": "محمد بن حسان",
+  "same": true
+ },
+ {
+  "entry": "najashi:1134",
+  "side": "to",
+  "name": "Muhammad ibn al-Hasan ibn Abi al-Khattab",
+  "ar": "محمد بن الحسين بن أبي الخطاب",
+  "same": true
+ },
+ {
+  "entry": "khoei:34380",
+  "side": "from",
+  "name": "Abd al-Rahman bin Hamzah",
+  "ar": "عبد الرحمان بن حمزة",
+  "same": false
+ },
+ {
+  "entry": "khoei:34380",
+  "side": "from",
+  "name": "Abi Turab",
+  "ar": "أبا تراب",
+  "same": false
+ },
+ {
+  "entry": "khoei:34380",
+  "side": "to",
+  "name": "Ghassan al-Basri",
+  "ar": "غسان البصري",
+  "same": false
+ },
+ {
+  "entry": "khoei:34595",
+  "side": "from",
+  "name": "Al-Arhazi",
+  "ar": "العرزمي",
+  "same": true
+ },
+ {
+  "entry": "khoei:34590",
+  "side": "from",
+  "name": "Salih al-La'fafi",
+  "ar": "صالح اللفائفي",
+  "same": true
+ },
+ {
+  "entry": "najashi:1142",
+  "side": "to",
+  "name": "Ahmad ibn Mabandad",
+  "ar": "أحمد بن مابنداذ",
+  "same": false
+ },
+ {
+  "entry": "khoei:34590",
+  "side": "to",
+  "name": "Salma ibn al-Khattab",
+  "ar": "سلمة بن الخطاب",
+  "same": true
+ },
+ {
+  "entry": "khoei:31797",
+  "side": "to",
+  "name": "Muhammad",
+  "ar": "محمد",
+  "same": false
+ },
+ {
+  "entry": "najashi:1146",
+  "side": "to",
+  "name": "Al-Hasan ibn Ali ibn Yusuf ibn Biqqaq",
+  "ar": "الحسن بن علي بن يوسف بن بقاح",
+  "same": false
+ },
+ {
+  "entry": "khoei:34497",
+  "side": "to",
+  "name": "'Abd al-Rahman ibn Salim al-Ashhal",
+  "ar": "عبد الرحمان بن سالم الأشل",
+  "same": true
+ },
+ {
+  "entry": "khoei:34497",
+  "side": "to",
+  "name": "Ibrahim bin Khalaf bin Abbas al-Annati",
+  "ar": "إبراهيم بن خلف ابن عباد الأنماطي",
+  "same": true
+ },
+ {
+  "entry": "khoei:34497",
+  "side": "to",
+  "name": "Isa bin Sulayman al-Nakhkhas",
+  "ar": "عيسى بن سليمان النحاس",
+  "same": true
+ },
+ {
+  "entry": "khoei:34497",
+  "side": "to",
+  "name": "Muala bin Khuways",
+  "ar": "المعلى بن خنيس",
+  "same": true
+ },
+ {
+  "entry": "khoei:31754",
+  "side": "from",
+  "name": "A'id al-Ahmisi",
+  "ar": "عائذ الأحمسي",
+  "same": true
+ },
+ {
+  "entry": "khoei:31825",
+  "side": "to",
+  "name": "Muhammad ibn Ali al-Qurashi",
+  "ar": "محمد بن علي القرشي",
+  "same": false
+ },
+ {
+  "entry": "khoei:34942",
+  "side": "from",
+  "name": "Dhar'ah",
+  "ar": "ذرعة",
+  "same": false
+ },
+ {
+  "entry": "khoei:34949",
+  "side": "to",
+  "name": "Muhammad ibn al-Hasan ibn Abi al-Khattab",
+  "ar": "محمد بن الحسين بن أبي الخطاب",
+  "same": true
+ },
+ {
+  "entry": "khoei:34942",
+  "side": "to",
+  "name": "Husayn ibn Sa'id",
+  "ar": "الحسين بن سعيد",
+  "same": true
+ },
+ {
+  "entry": "khoei:35056",
+  "side": "to",
+  "name": "Ibnuhu",
+  "ar": "ابنه",
+  "same": true
+ },
+ {
+  "entry": "khoei:35230",
+  "side": "to",
+  "name": "al-Abbas ibn Amr al-Qaqa'i",
+  "ar": "العباس بن عمرو الفقيمي",
+  "same": true
+ },
+ {
+  "entry": "khoei:35233",
+  "side": "from",
+  "name": "Abu Amr al-Kindani",
+  "ar": "أبو عمرو الكناني",
+  "same": true
+ },
+ {
+  "entry": "khoei:35233",
+  "side": "from",
+  "name": "Hukm ibn Hukm al-Sayrafi",
+  "ar": "حكم بن حكيم الصيرفي",
+  "same": false
+ },
+ {
+  "entry": "khoei:35233",
+  "side": "from",
+  "name": "Jahm ibn Humayd",
+  "ar": "الجهم بن حميد",
+  "same": false
+ },
+ {
+  "entry": "khoei:35233",
+  "side": "from",
+  "name": "Malik ibn Ayn",
+  "ar": "مالك بن أعين",
+  "same": true
+ },
+ {
+  "entry": "khoei:35233",
+  "side": "from",
+  "name": "Samahah",
+  "ar": "سماعة",
+  "same": false
+ },
+ {
+  "entry": "khoei:35233",
+  "side": "to",
+  "name": "Abu Asama",
+  "ar": "أبو أسامة",
+  "same": false
+ },
+ {
+  "entry": "khoei:35233",
+  "side": "to",
+  "name": "Husayn ibn Sa'id",
+  "ar": "الحسين بن سعيد",
+  "same": true
+ },
+ {
+  "entry": "khoei:35233",
+  "side": "to",
+  "name": "Ibn Abi Amr",
+  "ar": "ابن أبي عمير",
+  "same": true
+ },
+ {
+  "entry": "khoei:35233",
+  "side": "to",
+  "name": "Mundhir ibn Jawfi",
+  "ar": "منذر بن جيفر",
+  "same": true
+ },
+ {
+  "entry": "khoei:37278",
+  "side": "to",
+  "name": "Yahya ibn Abi Imran al-Hamdani",
+  "ar": "يحيى بن أبي عمران الهمداني",
+  "same": false
+ },
+ {
+  "entry": "khoei:35120",
+  "side": "to",
+  "name": "Abdal ibn Malik",
+  "ar": "عبدل بن مالك",
+  "same": true
+ },
+ {
+  "entry": "khoei:35120",
+  "side": "to",
+  "name": "Muhammad ibn Salim",
+  "ar": "محمد بن سليمان",
+  "same": true
+ },
+ {
+  "entry": "khoei:35143",
+  "side": "from",
+  "name": "Ali bin Haysan",
+  "ar": "علي بن حسان",
+  "same": true
+ },
+ {
+  "entry": "khoei:35143",
+  "side": "from",
+  "name": "Burdah bin Muawiyah",
+  "ar": "بريد بن معاوية",
+  "same": true
+ },
+ {
+  "entry": "khoei:35143",
+  "side": "to",
+  "name": "al-Humayri",
+  "ar": "الحميري",
+  "same": false
+ },
+ {
+  "entry": "khoei:35512",
+  "side": "from",
+  "name": "Da'ud al-Abzari",
+  "ar": "داود الابزاري",
+  "same": false
+ },
+ {
+  "entry": "khoei:35512",
+  "side": "from",
+  "name": "Darih al-Muhabbari",
+  "ar": "ذريح المحاربي",
+  "same": true
+ },
+ {
+  "entry": "khoei:35465",
+  "side": "from",
+  "name": "Husayn ibn Abi al-Ala",
+  "ar": "الحسين بن أبي العلاء",
+  "same": true
+ },
+ {
+  "entry": "khoei:35512",
+  "side": "to",
+  "name": "Abdullah ibn Abd al-Rahman",
+  "ar": "عبد الله بن عبد الرحمان",
+  "same": true
+ },
+ {
+  "entry": "khoei:35746",
+  "side": "from",
+  "name": "'Ali ibn 'Isa al-Qammat",
+  "ar": "علي بن عيسى القماط",
+  "same": false
+ },
+ {
+  "entry": "khoei:35746",
+  "side": "from",
+  "name": "Abu 'Ubaida",
+  "ar": "أبو عبيدة",
+  "same": true
+ },
+ {
+  "entry": "khoei:35746",
+  "side": "from",
+  "name": "Ghirra ibn Dinara al-Raqqi",
+  "ar": "غرة بن دينار الرقي",
+  "same": true
+ },
+ {
+  "entry": "khoei:35746",
+  "side": "from",
+  "name": "Mihal",
+  "ar": "منهال",
+  "same": false
+ },
+ {
+  "entry": "khoei:35746",
+  "side": "to",
+  "name": "al-Fadl ibn Yasar",
+  "ar": "الفضيل بن يسار",
+  "same": false
+ },
+ {
+  "entry": "najashi:1248",
+  "side": "to",
+  "name": "Abd Allah ibn Ja'far",
+  "ar": "عبد الله بن جعفر",
+  "same": false
+ },
+ {
+  "entry": "khoei:35735",
+  "side": "to",
+  "name": "Abd al-Rahman ibn Hajjaj",
+  "ar": "عبد الرحمان ابن الحجاج",
+  "same": false
+ },
+ {
+  "entry": "khoei:35739",
+  "side": "to",
+  "name": "Husayn ibn Ubayd Allah",
+  "ar": "الحسين بن عبيد الله",
+  "same": false
+ },
+ {
+  "entry": "khoei:35734",
+  "side": "to",
+  "name": "Dhbiyan ibn Hakim",
+  "ar": "ذبيان بن حكيم",
+  "same": true
+ },
+ {
+  "entry": "khoei:35734",
+  "side": "to",
+  "name": "Husayn ibn Ahmad",
+  "ar": "الحسين بن أحمد",
+  "same": true
+ },
+ {
+  "entry": "khoei:35734",
+  "side": "to",
+  "name": "Husayn ibn Ahmad al-Munqari",
+  "ar": "الحسين بن أحمد المنقري",
+  "same": true
+ },
+ {
+  "entry": "khoei:35734",
+  "side": "to",
+  "name": "Muhammad al-Shaybani",
+  "ar": "محمد الشيباني",
+  "same": false
+ },
+ {
+  "entry": "khoei:35734",
+  "side": "to",
+  "name": "Salih ibn Said al-Qattat",
+  "ar": "صالح بن سعيد القماط",
+  "same": true
+ },
+ {
+  "entry": "khoei:35648",
+  "side": "to",
+  "name": "Husayn ibn Ubayd Allah",
+  "ar": "الحسين بن عبيد الله",
+  "same": false
+ },
+ {
+  "entry": "najashi:1255",
+  "side": "to",
+  "name": "Tha'lab",
+  "ar": "ثعلب",
+  "same": false
+ },
+ {
+  "entry": "najashi:1262",
+  "side": "to",
+  "name": "Ali ibn al-Husayn al-Hamdani",
+  "ar": "علي بن الحسين الهمداني",
+  "same": false
+ },
+ {
+  "entry": "khoei:35538",
+  "side": "from",
+  "name": "Abi Sadik",
+  "ar": "أبو صادق",
+  "same": true
+ },
+ {
+  "entry": "khoei:35540",
+  "side": "to",
+  "name": "al-Hasan ibn Musa al-Khabbab",
+  "ar": "الحسن بن موسى الخشاب",
+  "same": true
+ },
+ {
+  "entry": "khoei:35540",
+  "side": "to",
+  "name": "al-Khabbab",
+  "ar": "الخشاب",
+  "same": true
+ },
+ {
+  "entry": "khoei:35316",
+  "side": "to",
+  "name": "Nu'h ibn Shu'ayb al-Nishaburi",
+  "ar": "نوح بن شعيب النيشابوري",
+  "same": false
+ },
+ {
+  "entry": "khoei:35838",
+  "side": "from",
+  "name": "Abdullah ibn Abd al-Rahman",
+  "ar": "عبد الله بن عبد الرحمان",
+  "same": true
+ },
+ {
+  "entry": "najashi:1277",
+  "side": "to",
+  "name": "Al-Hasan ibn Muhammad ibn Sim'a",
+  "ar": "الحسن بن محمد بن سماعة",
+  "same": false
+ },
+ {
+  "entry": "khoei:36811",
+  "side": "to",
+  "name": "Ibrahim ibn Muhammad al-Ash'ari",
+  "ar": "إبراهيم بن محمد الأشعري",
+  "same": false
+ },
+ {
+  "entry": "khoei:36255",
+  "side": "to",
+  "name": "Abu al-Yasa",
+  "ar": "أبو اليسع",
+  "same": false
+ },
+ {
+  "entry": "khoei:36627",
+  "side": "from",
+  "name": "al-Hasan ibn Imarah",
+  "ar": "الحسن بن عمارة",
+  "same": false
+ },
+ {
+  "entry": "khoei:36835",
+  "side": "to",
+  "name": "Al-Husayn ibn Ubayd Allah",
+  "ar": "الحسين بن عبيد الله",
+  "same": false
+ },
+ {
+  "entry": "fihrist:60",
+  "side": "to",
+  "name": "Ahmad ibn Abi 'Abd Allah al-Barqi",
+  "ar": "أحمد بن أبي عبد الله البرقي",
+  "same": false
+ },
+ {
+  "entry": "fihrist:193",
+  "side": "from",
+  "name": "Muhammad ibn Umayyah ibn al-Qasim al-Hadrami",
+  "ar": "محمد بن أمية بن القاسم الحضرمي",
+  "same": false
+ },
+ {
+  "entry": "khoei:25009",
+  "side": "from",
+  "name": "Abbad ibn Subayh",
+  "ar": "عباد بن صهيب",
+  "same": true
+ },
+ {
+  "entry": "khoei:25009",
+  "side": "from",
+  "name": "Abd Allah ibn Marhun al-Azdi",
+  "ar": "عبد الله بن مرحوم الأزدي",
+  "same": true
+ },
+ {
+  "entry": "khoei:37035",
+  "side": "from",
+  "name": "Abdullah ibn Kulhum",
+  "ar": "عبد الله بن كولوم",
+  "same": true
+ },
+ {
+  "entry": "khoei:25009",
+  "side": "from",
+  "name": "Abu Walad al-Hinna'",
+  "ar": "أبو ولاد الحناط",
+  "same": true
+ },
+ {
+  "entry": "khoei:25009",
+  "side": "from",
+  "name": "Abu Walid",
+  "ar": "أبو ولاد",
+  "same": true
+ },
+ {
+  "entry": "khoei:25009",
+  "side": "from",
+  "name": "Abu Walid al-Hannat",
+  "ar": "أبو ولاد الحناط",
+  "same": true
+ },
+ {
+  "entry": "khoei:25009",
+  "side": "from",
+  "name": "Hafsa ibn Salim al-Hannat Abu Walid",
+  "ar": "حفص بن سالم الحناط أبي ولاد",
+  "same": false
+ },
+ {
+  "entry": "khoei:37035",
+  "side": "from",
+  "name": "Muhammad ibn Qaza'a",
+  "ar": "محمد بن قزعة",
+  "same": false
+ },
+ {
+  "entry": "khoei:25009",
+  "side": "from",
+  "name": "Muthanna al-Hinna",
+  "ar": "مثنى الحناط",
+  "same": true
+ },
+ {
+  "entry": "khoei:25009",
+  "side": "from",
+  "name": "Sayf al-Tammam",
+  "ar": "سيف التمار",
+  "same": true
+ },
+ {
+  "entry": "khoei:25009",
+  "side": "from",
+  "name": "Unaysa al-Abid",
+  "ar": "عنبسة العابد",
+  "same": true
+ },
+ {
+  "entry": "khoei:37035",
+  "side": "from",
+  "name": "Unbasa",
+  "ar": "عنبسة",
+  "same": false
+ },
+ {
+  "entry": "khoei:25009",
+  "side": "to",
+  "name": "Husayn ibn Sa'id",
+  "ar": "الحسين بن سعيد",
+  "same": true
+ },
+ {
+  "entry": "khoei:37035",
+  "side": "to",
+  "name": "Ibn Sama'a",
+  "ar": "ابن سماعة",
+  "same": true
+ },
+ {
+  "entry": "khoei:25009",
+  "side": "to",
+  "name": "al-Hasan ibn Muhammad al-Abzari",
+  "ar": "الحسن بن محمد الابزاري",
+  "same": false
+ },
+ {
+  "entry": "fihrist:238",
+  "side": "to",
+  "name": "Al-Husayn ibn Ubayd Allah",
+  "ar": "الحسين بن عبيد الله",
+  "same": false
+ },
+ {
+  "entry": "khoei:29910",
+  "side": "to",
+  "name": "al-Tal'ukbari",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "fihrist:475",
+  "side": "to",
+  "name": "al-Tal'kubri",
+  "ar": "التلعكبري",
+  "same": false
+ },
+ {
+  "entry": "kashshi:579",
+  "side": "from",
+  "name": "Abu Sa'id",
+  "ar": "أبو سعيد",
+  "same": false
+ },
+ {
+  "entry": "khoei:31937",
+  "side": "from",
+  "name": "Muhammad ibn Bakr iban Janah",
+  "ar": "محمد بن بكر بن جناح",
+  "same": true
+ },
+ {
+  "entry": "ardabili:1343",
+  "side": "to",
+  "name": "al-Hamiri",
+  "ar": "الحميري",
+  "same": true
+ },
+ {
+  "entry": "khoei:34489",
+  "side": "from",
+  "name": "Sa'id bin Tari",
+  "ar": "سعد بن طريف",
+  "same": true
+ },
+ {
+  "entry": "ardabili:383",
+  "side": "to",
+  "name": "Hamza al-Zayyat",
+  "ar": "حمزة الزيات",
+  "same": false
+ },
+ {
+  "entry": "ardabili:383",
+  "side": "to",
+  "name": "Muhammad ibn Sanan",
+  "ar": "محمد بن الحسن",
+  "same": false
+ },
+ {
+  "entry": "khoei:25957",
+  "side": "to",
+  "name": "Abd al-Rahman bin Abi 'Aqabah",
+  "ar": "عبد الرحمان بن أبي عقبة",
+  "same": true
+ },
+ {
+  "entry": "khoei:25957",
+  "side": "to",
+  "name": "Al-Hajar",
+  "ar": "الحجر",
+  "same": true
+ },
+ {
+  "entry": "khoei:25957",
+  "side": "to",
+  "name": "Umar bin Hanzal",
+  "ar": "عمر بن حنظلة",
+  "same": true
+ },
+ {
+  "entry": "khoei:27180",
+  "side": "to",
+  "name": "'Ubayd Allah (Abdullah) ibn Musa al-'Abasi",
+  "ar": "عبيد الله ابن موسى العبسي",
+  "same": true
+ },
+ {
+  "entry": "khoei:27180",
+  "side": "to",
+  "name": "Abi al-'Ala' al-Shami",
+  "ar": "أبو العلاء الشامي",
+  "same": true
+ },
+ {
+  "entry": "khoei:23746",
+  "side": "from",
+  "name": "Kamil al-Tammar",
+  "ar": "كامل النمار",
+  "same": true
+ },
+ {
+  "entry": "khoei:23751",
+  "side": "to",
+  "name": "'Uthman ibn 'Ufman al-Sadusi",
+  "ar": "عثمان بن عفان السدوسي",
+  "same": true
+ },
+ {
+  "entry": "tusi:38",
+  "side": "to",
+  "name": "Abd al-Samad",
+  "ar": "عبد الصمد",
+  "same": false
+ },
+ {
+  "entry": "khoei:25258",
+  "side": "from",
+  "name": "Hinan",
+  "ar": "حنان",
+  "same": true
+ },
+ {
+  "entry": "khoei:24695",
+  "side": "from",
+  "name": "Mu'awiya ibn Amr",
+  "ar": "معاوية بن عمار",
+  "same": true
+ },
+ {
+  "entry": "khoei:24695",
+  "side": "from",
+  "name": "Muʿmar ibn ʿAṭāʾ ibn Washīk",
+  "ar": "معمر بن عطاء بن وشيكة",
+  "same": true
+ },
+ {
+  "entry": "khoei:24695",
+  "side": "to",
+  "name": "Sumayʿah",
+  "ar": "سماعة",
+  "same": true
+ },
+ {
+  "entry": "khoei:33716",
+  "side": "to",
+  "name": "Abu Abd Allah al-Barqi",
+  "ar": "أبو عبد الله البرقي",
+  "same": true
+ },
+ {
+  "entry": "khoei:25104",
+  "side": "from",
+  "name": "Umayyah ibn Amr",
+  "ar": "أمية بن عمرو",
+  "same": false
+ },
+ {
+  "entry": "khoei:32079",
+  "side": "to",
+  "name": "Ibn Naww",
+  "ar": "ابن نوح",
+  "same": true
+ },
+ {
+  "entry": "khoei:22879",
+  "side": "to",
+  "name": "Al-Tal'ukbari",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "khoei:23342",
+  "side": "to",
+  "name": "Al-Hasan ibn Muhammad ibn Samā'ah",
+  "ar": "الحسن بن محمد بن سماعة",
+  "same": false
+ },
+ {
+  "entry": "khoei:25657",
+  "side": "to",
+  "name": "Abu Ishaq",
+  "ar": "أبو إسحاق",
+  "same": false
+ },
+ {
+  "entry": "ardabili:554",
+  "side": "from",
+  "name": "Yusuf bin al-Harith al-Kamidani",
+  "ar": "يوسف بن الحارث الكميداني",
+  "same": true
+ },
+ {
+  "entry": "khoei:28042",
+  "side": "from",
+  "name": "Hudhayfah ibn Asid al-Ghifari",
+  "ar": "حذيفة بن أسيد الغفاري",
+  "same": false
+ },
+ {
+  "entry": "ardabili:4891",
+  "side": "to",
+  "name": "Na'dr ibn Ishaq",
+  "ar": "النضر بن إسحاق",
+  "same": false
+ },
+ {
+  "entry": "khoei:29509",
+  "side": "to",
+  "name": "Al-Kashi",
+  "ar": "الكشي",
+  "same": true
+ },
+ {
+  "entry": "khoei:29526",
+  "side": "to",
+  "name": "Abd Allah ibn Jafar al-Himyari",
+  "ar": "عبد الله بن جعفر الحميري",
+  "same": false
+ },
+ {
+  "entry": "khoei:29556",
+  "side": "to",
+  "name": "Saeed (Muhammad Khl) ibn Masud al-Kinani",
+  "ar": "سعد بن مسعود الكناني",
+  "same": true
+ },
+ {
+  "entry": "khoei:30542",
+  "side": "from",
+  "name": "Haysin",
+  "ar": "حصين",
+  "same": true
+ },
+ {
+  "entry": "khoei:32086",
+  "side": "to",
+  "name": "al-Tal'ukbari",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "khoei:32041",
+  "side": "to",
+  "name": "Al-Kashi",
+  "ar": "الكشي",
+  "same": true
+ },
+ {
+  "entry": "tusi:6373",
+  "side": "to",
+  "name": "Al-Tal'ukbari",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "ardabili:1184",
+  "side": "to",
+  "name": "Al-Tal'ukbari",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "ardabili:1341",
+  "side": "to",
+  "name": "Is-haq ibn Muhammad al-Nakha'i",
+  "ar": "إسحاق بن محمد النخعي",
+  "same": true
+ },
+ {
+  "entry": "khoei:33719",
+  "side": "from",
+  "name": "Mismi'",
+  "ar": "مسمع",
+  "same": false
+ },
+ {
+  "entry": "khoei:33867",
+  "side": "to",
+  "name": "Al-Nasr",
+  "ar": "النصر",
+  "same": false
+ },
+ {
+  "entry": "ardabili:1422",
+  "side": "to",
+  "name": "Muhammad ibn al-Hasan ibn Abi al-Khattab",
+  "ar": "محمد بن الحسين بن أبي الخطاب",
+  "same": false
+ },
+ {
+  "entry": "ardabili:1431",
+  "side": "from",
+  "name": "Abu Matar",
+  "ar": "أبي مطر",
+  "same": false
+ },
+ {
+  "entry": "khoei:34430",
+  "side": "to",
+  "name": "Sa'id bin Khuthaym",
+  "ar": "سعيد بن خثيم",
+  "same": true
+ },
+ {
+  "entry": "ardabili:1550",
+  "side": "to",
+  "name": "Muhammad",
+  "ar": "محمد",
+  "same": true
+ },
+ {
+  "entry": "khoei:34853",
+  "side": "from",
+  "name": "Muhammad ibn al-Fajj",
+  "ar": "محمد بن الفرج",
+  "same": true
+ },
+ {
+  "entry": "khoei:34858",
+  "side": "to",
+  "name": "Subayh al-Muzani",
+  "ar": "الصباح المزني",
+  "same": true
+ },
+ {
+  "entry": "khoei:34950",
+  "side": "from",
+  "name": "Muhammad ibn Fadil",
+  "ar": "محمد بن الفضيل",
+  "same": true
+ },
+ {
+  "entry": "khoei:34983",
+  "side": "to",
+  "name": "Ibn Mahboub",
+  "ar": "ابن محبوب",
+  "same": true
+ },
+ {
+  "entry": "khoei:21953",
+  "side": "from",
+  "name": "Abd Allah ibn Ata",
+  "ar": "عبد الله بن عطا",
+  "same": true
+ },
+ {
+  "entry": "khoei:32909",
+  "side": "from",
+  "name": "Abu al-Adis",
+  "ar": "أبو العديس",
+  "same": false
+ },
+ {
+  "entry": "khoei:23372",
+  "side": "from",
+  "name": "Al-Hasan ibn Abbas al-Maruwi",
+  "ar": "الحسن بن عباس المعروفي",
+  "same": true
+ },
+ {
+  "entry": "khoei:35322",
+  "side": "to",
+  "name": "Ali ibn al-Hasan ibn Ribaba",
+  "ar": "علي بن الحسن بن رباط",
+  "same": true
+ },
+ {
+  "entry": "khoei:35322",
+  "side": "to",
+  "name": "Ibrahim al-Sindi",
+  "ar": "إبراهيم بن السندي",
+  "same": true
+ },
+ {
+  "entry": "khoei:35474",
+  "side": "from",
+  "name": "Ibrahim ibn Abi al-Milad",
+  "ar": "إبراهيم بن أبي البلاد",
+  "same": true
+ },
+ {
+  "entry": "tusi:6074",
+  "side": "to",
+  "name": "al-Telawkubri",
+  "ar": "التلعكبري",
+  "same": false
+ },
+ {
+  "entry": "tusi:6073",
+  "side": "to",
+  "name": "al-Tal'ukbari",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "khoei:22813",
+  "side": "from",
+  "name": "'Abd Allah ibn Hilal",
+  "ar": "عبد الله بن هليل",
+  "same": true
+ },
+ {
+  "entry": "khoei:22846",
+  "side": "to",
+  "name": "Ali ibn Abi Khalis",
+  "ar": "علي بن أبي خليس",
+  "same": false
+ },
+ {
+  "entry": "khoei:22907",
+  "side": "from",
+  "name": "Ali ibn Ja'far al-Hamani",
+  "ar": "علي بن جعفر الهماني",
+  "same": false
+ },
+ {
+  "entry": "khoei:23056",
+  "side": "to",
+  "name": "Muhammad ibn Abd Allah ibn Wasil",
+  "ar": "محمد بن عبد الله بن واسع",
+  "same": true
+ },
+ {
+  "entry": "khoei:23559",
+  "side": "to",
+  "name": "Abd al-Salam bin Harb",
+  "ar": "عبد السلام بن حرب",
+  "same": false
+ },
+ {
+  "entry": "khoei:23581",
+  "side": "to",
+  "name": "Shaykh Ibn Muntajab al-Din",
+  "ar": "الشيخ منتجب الدين",
+  "same": false
+ },
+ {
+  "entry": "khoei:24061",
+  "side": "from",
+  "name": "'Abd al-Karim ibn 'Abd al-Rahim",
+  "ar": "عبد الكريم بن عبد الرحيم",
+  "same": false
+ },
+ {
+  "entry": "khoei:24628",
+  "side": "to",
+  "name": "Salih ibn Sayaba",
+  "ar": "صالح بن سيابة",
+  "same": false
+ },
+ {
+  "entry": "khoei:24660",
+  "side": "from",
+  "name": "Abd al-Rahman ibn Sayyabah",
+  "ar": "عبد الرحمان بن سيابة",
+  "same": false
+ },
+ {
+  "entry": "khoei:24693",
+  "side": "to",
+  "name": "Ali ibn Ishaq",
+  "ar": "علي بن إسحاق",
+  "same": false
+ },
+ {
+  "entry": "khoei:25292",
+  "side": "from",
+  "name": "Yaqub ibn Yasar Abu al-Tayyib al-Muthanna",
+  "ar": "يعقوب بن ياسر أبي الطيب المثنى",
+  "same": false
+ },
+ {
+  "entry": "khoei:25395",
+  "side": "from",
+  "name": "Malik al-Sammi'",
+  "ar": "مالك المسمعي",
+  "same": true
+ },
+ {
+  "entry": "khoei:25395",
+  "side": "to",
+  "name": "Falala",
+  "ar": "فضالة",
+  "same": true
+ },
+ {
+  "entry": "khoei:34334",
+  "side": "to",
+  "name": "Tabyit",
+  "ar": "تبيت",
+  "same": false
+ },
+ {
+  "entry": "khoei:35007",
+  "side": "from",
+  "name": "Nadir",
+  "ar": "نادر",
+  "same": false
+ },
+ {
+  "entry": "khoei:25188",
+  "side": "to",
+  "name": "Shaykh al-Tusi",
+  "ar": "الشيخ الطوسي",
+  "same": false
+ },
+ {
+  "entry": "khoei:25227",
+  "side": "to",
+  "name": "Al-Tal'ukbari",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "khoei:35651",
+  "side": "from",
+  "name": "Ali ibn Yaqtin",
+  "ar": "علي بن يقطين",
+  "same": false
+ },
+ {
+  "entry": "khoei:25411",
+  "side": "from",
+  "name": "Ahmad ibn Abdullah ibn Rubayyah al-Hashimi",
+  "ar": "أحمد بن عبد الله بن ربيعة الهاشمي",
+  "same": true
+ },
+ {
+  "entry": "khoei:30783",
+  "side": "to",
+  "name": "Mahnal",
+  "ar": "منهال",
+  "same": true
+ },
+ {
+  "entry": "kashshi:616",
+  "side": "to",
+  "name": "Husayn ibn Muhammad ibn Amir",
+  "ar": "الحسين بن محمد بن عامر",
+  "same": true
+ },
+ {
+  "entry": "khoei:26411",
+  "side": "from",
+  "name": "al-Sayyid al-Ajal al-Murtada",
+  "ar": "السيد الاجل المرتضى",
+  "same": false
+ },
+ {
+  "entry": "khoei:27942",
+  "side": "to",
+  "name": "Ali ibn Sufyan ibn Umrah",
+  "ar": "علي بن سيف بن عميرة",
+  "same": false
+ },
+ {
+  "entry": "khoei:37246",
+  "side": "to",
+  "name": "Sa'id ibn Muslim",
+  "ar": "صاعد بن مسلم",
+  "same": false
+ },
+ {
+  "entry": "khoei:28167",
+  "side": "to",
+  "name": "Abd al-Rahman al-Naysaburi",
+  "ar": "عبد الرحمان النيسابوري",
+  "same": false
+ },
+ {
+  "entry": "khoei:28489",
+  "side": "to",
+  "name": "al-Tal'ukbari",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "khoei:36792",
+  "side": "to",
+  "name": "Abu Qilaba",
+  "ar": "أبو قلابة",
+  "same": false
+ },
+ {
+  "entry": "khoei:28762",
+  "side": "to",
+  "name": "Husayn ibn Rida",
+  "ar": "الحسين بن ردة",
+  "same": false
+ },
+ {
+  "entry": "khoei:29450",
+  "side": "to",
+  "name": "Rabi'",
+  "ar": "ربعي",
+  "same": true
+ },
+ {
+  "entry": "khoei:29592",
+  "side": "from",
+  "name": "Rab'i",
+  "ar": "ربعي",
+  "same": true
+ },
+ {
+  "entry": "khoei:30217",
+  "side": "from",
+  "name": "Samarah ibn Mihran",
+  "ar": "سماعة بن مهران",
+  "same": false
+ },
+ {
+  "entry": "khoei:30252",
+  "side": "to",
+  "name": "Muhammad ibn Suman",
+  "ar": "محمد بن سنان",
+  "same": true
+ },
+ {
+  "entry": "tusi:6309",
+  "side": "to",
+  "name": "al-Telkabari",
+  "ar": "التلعكبري",
+  "same": false
+ },
+ {
+  "entry": "khoei:30901",
+  "side": "to",
+  "name": "Ibn Dubays al-Kufi",
+  "ar": "ابن دبيس الكوفي",
+  "same": false
+ },
+ {
+  "entry": "khoei:31163",
+  "side": "from",
+  "name": "al-Awza'i",
+  "ar": "الأوزاعي",
+  "same": false
+ },
+ {
+  "entry": "khoei:31522",
+  "side": "to",
+  "name": "Malik al-Sam'a",
+  "ar": "مالك المسمعي",
+  "same": true
+ },
+ {
+  "entry": "khoei:31701",
+  "side": "to",
+  "name": "Sheikh al-Muntajab al-Din",
+  "ar": "الشيخ منتجب الدين",
+  "same": false
+ },
+ {
+  "entry": "khoei:31833",
+  "side": "to",
+  "name": "Muhammad ibn Suman",
+  "ar": "محمد بن سنان",
+  "same": true
+ },
+ {
+  "entry": "khoei:32028",
+  "side": "to",
+  "name": "Al-Talawkbari",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "khoei:32056",
+  "side": "to",
+  "name": "al-Tal'ukbari",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "khoei:32078",
+  "side": "to",
+  "name": "al-Tal'ukbari",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "khoei:32012",
+  "side": "from",
+  "name": "Al-'Amriki",
+  "ar": "العمركي",
+  "same": true
+ },
+ {
+  "entry": "khoei:32109",
+  "side": "from",
+  "name": "Al-'Amriki al-Bufki",
+  "ar": "العمركي البوفكي",
+  "same": false
+ },
+ {
+  "entry": "khoei:32270",
+  "side": "to",
+  "name": "Hakim ibn Ayman",
+  "ar": "الحكم بن أيمن",
+  "same": true
+ },
+ {
+  "entry": "khoei:32384",
+  "side": "to",
+  "name": "Al-Kashi",
+  "ar": "الكشي",
+  "same": true
+ },
+ {
+  "entry": "khoei:32498",
+  "side": "to",
+  "name": "al-Telkibri",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "khoei:32735",
+  "side": "from",
+  "name": "Al-Husayn ibn Muhammad ibn 'Ali al-Azdi",
+  "ar": "الحسين بن محمد بن علي الأزدي",
+  "same": false
+ },
+ {
+  "entry": "ardabili:7346",
+  "side": "to",
+  "name": "Hamdan ibn al-Nadr",
+  "ar": "حمدان بن النضر",
+  "same": false
+ },
+ {
+  "entry": "khoei:37570",
+  "side": "to",
+  "name": "Imam Abu al-Rada Fadl Allah ibn Ali al-Hasani al-Rawandi",
+  "ar": "الإمام أبو الرضا فضل الله بن علي الحسني الراوندي",
+  "same": false
+ },
+ {
+  "entry": "ardabili:7239",
+  "side": "to",
+  "name": "al-Tal'ukbari",
+  "ar": "التلعكبري",
+  "same": false
+ },
+ {
+  "entry": "khoei:34155",
+  "side": "to",
+  "name": "Harith ibn Ya'la ibn Marra",
+  "ar": "الحرث بن يعلى بن مرة",
+  "same": false
+ },
+ {
+  "entry": "khoei:34609",
+  "side": "to",
+  "name": "'Abd al-Rahman ibn al-Hajjaj",
+  "ar": "عبد الرحمن بن الحجاج",
+  "same": false
+ },
+ {
+  "entry": "khoei:34874",
+  "side": "to",
+  "name": "Abu al-Hasan ibn Sa'dawiya al-Qummi",
+  "ar": "أبو الحسن بن سعدويه القمي",
+  "same": false
+ },
+ {
+  "entry": "khoei:34936",
+  "side": "to",
+  "name": "Muhammad ibn Suman",
+  "ar": "محمد بن سنان",
+  "same": true
+ },
+ {
+  "entry": "khoei:34982",
+  "side": "to",
+  "name": "Hisham ibn Khalid",
+  "ar": "هشام بن خالد",
+  "same": true
+ },
+ {
+  "entry": "khoei:34994",
+  "side": "to",
+  "name": "Al-Hasan ibn 'Imarah",
+  "ar": "الحسن بن عمارة",
+  "same": false
+ },
+ {
+  "entry": "khoei:35352",
+  "side": "to",
+  "name": "Sayyid Abd al-Karim bin Ahmad bin Tawus",
+  "ar": "السيد عبد الكريم بن أحمد بن طاووس",
+  "same": false
+ },
+ {
+  "entry": "khoei:35794",
+  "side": "from",
+  "name": "Amr ibn Jamih al-Abdi",
+  "ar": "عمرو بن جميع العبدي",
+  "same": true
+ },
+ {
+  "entry": "khoei:35827",
+  "side": "to",
+  "name": "Suwayd al-Qalla",
+  "ar": "سويد القلا",
+  "same": false
+ },
+ {
+  "entry": "khoei:36096",
+  "side": "from",
+  "name": "Sa'd ibn Tufayl",
+  "ar": "سعد بن طريف",
+  "same": true
+ },
+ {
+  "entry": "khoei:37564",
+  "side": "to",
+  "name": "Zurayf",
+  "ar": "ظريف",
+  "same": false
+ },
+ {
+  "entry": "khoei:35988",
+  "side": "to",
+  "name": "al-Kashi",
+  "ar": "الكشي",
+  "same": true
+ },
+ {
+  "entry": "khoei:36271",
+  "side": "to",
+  "name": "Ibrahim ibn Ishaq al-Khudri",
+  "ar": "إبراهيم بن إسحاق الخدري",
+  "same": false
+ },
+ {
+  "entry": "khoei:36271",
+  "side": "to",
+  "name": "Salma ibn Kuhayl",
+  "ar": "سلمة بن كهيل",
+  "same": true
+ },
+ {
+  "entry": "khoei:36274",
+  "side": "to",
+  "name": "Amro al-Kalbi",
+  "ar": "عمرو الكلبي",
+  "same": true
+ },
+ {
+  "entry": "khoei:36781",
+  "side": "to",
+  "name": "Muhilal al-Abdi",
+  "ar": "مهلهل العبدي",
+  "same": true
+ },
+ {
+  "entry": "khoei:30349",
+  "side": "from",
+  "name": "Ahmad ibn Umar ibn Kayssa Abu al-Malik",
+  "ar": "أحمد بن عمر بن كيسبة أبي الملك",
+  "same": false
+ },
+ {
+  "entry": "khoei:27150",
+  "side": "from",
+  "name": "Harith ibn al-Husayr al-Asadi",
+  "ar": "الحارث بن الحصيرة الأسدي",
+  "same": true
+ },
+ {
+  "entry": "khoei:27182",
+  "side": "to",
+  "name": "al-Husayn ibn 'Abd al-Rahman",
+  "ar": "الحسين بن عبد الرحمان",
+  "same": false
+ },
+ {
+  "entry": "khoei:29649",
+  "side": "from",
+  "name": "Nuh ibn Darraj",
+  "ar": "نوح بن دراج",
+  "same": false
+ },
+ {
+  "entry": "khoei:33864",
+  "side": "to",
+  "name": "Muhammad ibn al-Hasan ibn Shumayl",
+  "ar": "محمد بن الحسن بن شمون",
+  "same": true
+ },
+ {
+  "entry": "khoei:35880",
+  "side": "from",
+  "name": "Al-Ajlah",
+  "ar": "الأجلح",
+  "same": true
+ },
+ {
+  "entry": "khoei:35880",
+  "side": "from",
+  "name": "Salma bin Kahil",
+  "ar": "سلمة بن كهيل",
+  "same": true
+ },
+ {
+  "entry": "khoei:32499",
+  "side": "to",
+  "name": "al-Telkibri",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "kashshi:305",
+  "side": "from",
+  "name": "Ubayayya ibn Rubai",
+  "ar": "عباية بن ربعي",
+  "same": false
+ },
+ {
+  "entry": "kashshi:305",
+  "side": "to",
+  "name": "Abd Allah ibn Jafar al-Hamiri",
+  "ar": "عبد الله بن جعفر الحميري",
+  "same": false
+ },
+ {
+  "entry": "khoei:28927",
+  "side": "to",
+  "name": "Abd al-Rahman ibn Salih al-Azdi",
+  "ar": "عبد الرحمان بن صالح الأزدي",
+  "same": false
+ },
+ {
+  "entry": "khoei:23814",
+  "side": "to",
+  "name": "Abd al-Rahman ibn al-Hajjaj",
+  "ar": "عبد الرحمان بن الحجاج",
+  "same": false
+ },
+ {
+  "entry": "khoei:23814",
+  "side": "to",
+  "name": "al-Qasim ibn Urawa",
+  "ar": "القاسم بن عروة",
+  "same": true
+ },
+ {
+  "entry": "khoei:25611",
+  "side": "from",
+  "name": "Bureid",
+  "ar": "بريد",
+  "same": true
+ },
+ {
+  "entry": "khoei:33482",
+  "side": "from",
+  "name": "Abd al-Rahman ibn Zayd",
+  "ar": "عبد الرحمن بن زيد",
+  "same": true
+ },
+ {
+  "entry": "khoei:33482",
+  "side": "from",
+  "name": "al-Makhzumi",
+  "ar": "المخزومي",
+  "same": false
+ },
+ {
+  "entry": "khoei:25645",
+  "side": "from",
+  "name": "Husayn ibn A'yn",
+  "ar": "الحسين بن أعين",
+  "same": true
+ },
+ {
+  "entry": "khoei:25645",
+  "side": "from",
+  "name": "Yahya ibn Abbas al-Makki",
+  "ar": "يحيى بن عباد المكي",
+  "same": true
+ },
+ {
+  "entry": "khoei:34357",
+  "side": "to",
+  "name": "Husayn ibn Sa'id",
+  "ar": "الحسين بن سعيد",
+  "same": false
+ },
+ {
+  "entry": "khoei:32257",
+  "side": "to",
+  "name": "al-Telkukari",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "khoei:30159",
+  "side": "from",
+  "name": "Bakkar ibn Ahmad",
+  "ar": "بكار بن أحمد",
+  "same": false
+ },
+ {
+  "entry": "khoei:25638",
+  "side": "from",
+  "name": "Abd al-Rahman ibn al-Hajjaj",
+  "ar": "عبد الرحمان بن الحجاج",
+  "same": false
+ },
+ {
+  "entry": "khoei:25638",
+  "side": "from",
+  "name": "Aysa ibn al-Qasim",
+  "ar": "العيص بن القاسم",
+  "same": true
+ },
+ {
+  "entry": "khoei:25130",
+  "side": "to",
+  "name": "Al-Hasan ibn Muhammad ibn Sumaya",
+  "ar": "الحسن بن محمد بن سماعة",
+  "same": true
+ },
+ {
+  "entry": "khoei:25638",
+  "side": "to",
+  "name": "Ali ibn al-Hasan al-Taymili",
+  "ar": "علي بن الحسن التيملي",
+  "same": false
+ },
+ {
+  "entry": "khoei:26725",
+  "side": "from",
+  "name": "Hakim ibn Utaybah",
+  "ar": "الحكم بن عتيبة",
+  "same": true
+ },
+ {
+  "entry": "khoei:29433",
+  "side": "to",
+  "name": "Al-Talkukbari",
+  "ar": "التلعكبري",
+  "same": true
+ },
+ {
+  "entry": "khoei:31959",
+  "side": "to",
+  "name": "Al-Kashi",
+  "ar": "الكشي",
+  "same": true
+ },
+ {
+  "entry": "khoei:31847",
+  "side": "from",
+  "name": "Ma'ruf ibn Kharrabuzh",
+  "ar": "معروف بن خربوذ",
+  "same": true
+ },
+ {
+  "entry": "khoei:33897",
+  "side": "from",
+  "name": "Abd Allah ibn Jafar",
+  "ar": "عبد الله بن جعفر",
+  "same": true
+ },
+ {
+  "entry": "ardabili:437",
+  "side": "to",
+  "name": "Ibrahim ibn Abi Simal",
+  "ar": "إبراهيم بن أبي سمال",
+  "same": false
+ },
+ {
+  "entry": "khoei:29858",
+  "side": "from",
+  "name": "Abdul Samad ibn Bandar",
+  "ar": "عبد الصمد بن بندار",
+  "same": true
+ },
+ {
+  "entry": "khoei:26352",
+  "side": "from",
+  "name": "Falah ibn Ayyub",
+  "ar": "فضالة بن أيوب",
+  "same": true
+ },
+ {
+  "entry": "khoei:36699",
+  "side": "from",
+  "name": "Harun ibn Utayra",
+  "ar": "هارون بن عنترة",
+  "same": true
+ },
+ {
+  "entry": "khoei:32383",
+  "side": "to",
+  "name": "Al-Haytham Abu Masruq al-Nahdi",
+  "ar": "الهيثم بن أبي مسروق النهدي",
+  "same": true
+ },
+ {
+  "entry": "khoei:23240",
+  "side": "to",
+  "name": "Muhammad",
+  "ar": "محمد",
+  "same": false
+ },
+ {
+  "entry": "khoei:31789",
+  "side": "from",
+  "name": "Muhammad ibn Abi al-Hakam",
+  "ar": "محمد ابن أبي الحكم",
+  "same": false
+ },
+ {
+  "entry": "khoei:25243",
+  "side": "from",
+  "name": "Hisham al-Saydani",
+  "ar": "هشام الصيدناني",
+  "same": true
+ },
+ {
+  "entry": "khoei:35294",
+  "side": "to",
+  "name": "Al-Husayn ibn 'Ali ibn Zakariya",
+  "ar": "الحسين بن علي ابن زكريا",
+  "same": true
+ },
+ {
+  "entry": "khoei:23305",
+  "side": "to",
+  "name": "Abdullah ibn Mascan",
+  "ar": "عبد الله بن مسكان",
+  "same": false
+ },
+ {
+  "entry": "khoei:32483",
+  "side": "from",
+  "name": "Fadl ibn Shadhan",
+  "ar": "الفضل بن شاذان",
+  "same": true
+ },
+ {
+  "entry": "ardabili:481",
+  "side": "to",
+  "name": "al-Fadil",
+  "ar": "الفضيل",
+  "same": false
+ },
+ {
+  "entry": "khoei:33421",
+  "side": "from",
+  "name": "Abbas ibn Hilal al-Shami",
+  "ar": "العباس بن هلال الشامي",
+  "same": false
+ },
+ {
+  "entry": "khoei:31515",
+  "side": "to",
+  "name": "Hakim bin Aymn",
+  "ar": "الحكم بن أيمن",
+  "same": true
+ },
+ {
+  "entry": "khoei:36180",
+  "side": "to",
+  "name": "Falah ibn Ayyub",
+  "ar": "فضالة بن أيوب",
+  "same": true
+ }
+]
