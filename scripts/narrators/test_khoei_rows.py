@@ -132,6 +132,14 @@ class ImamsHeard(unittest.TestCase):
 
 
 
+class Passages(unittest.TestCase):
+    def test_another_mans_words_are_taken_off_but_no_page_is_emptied(self):
+        docs = [{"person_id": "a", "entries": [{"source_key": "x:1"}, {"source_key": "x:2"}]},
+                {"person_id": "b", "entries": [{"source_key": "x:3"}]}]
+        self.assertEqual(K.passages_off(docs, [{"entry": "x:1"}, {"entry": "x:3"}]), 1)
+        self.assertEqual([[e["source_key"] for e in d["entries"]] for d in docs], [["x:2"], ["x:3"]])
+
+
 class OneRowAMan(unittest.TestCase):
 
     @staticmethod

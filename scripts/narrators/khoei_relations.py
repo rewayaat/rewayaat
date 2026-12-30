@@ -1369,6 +1369,18 @@ def one_row_a_man(documents):
     return count
 
 
+def passages_off(documents, items):
+    """An older book's entry printed under this man's name with the words of another man's entry."""
+    wrong, count = {i["entry"] for i in items}, 0
+    for doc in documents:
+        entries = doc.get("entries") or []
+        kept = [e for e in entries if e.get("source_key") not in wrong]
+        if kept and len(kept) < len(entries):
+            count += len(entries) - len(kept)
+            doc["entries"] = kept
+    return count
+
+
 def finish(documents):
     """The last pass over the pages known from al-Khoei alone, once every row is in place."""
     read_over = rows_corrected(documents, _data("khoei_rows_corrected_2026-12-29.json"))
@@ -1379,7 +1391,9 @@ def finish(documents):
     pages = {d["person_id"] for d in documents}
     heard = [i for i in _data("khoei_imams_read_2026-12-29.json") if i["page"] in pages]
     links = links_corrected(documents, _data("relation_link_corrections.json"))
+    passages = passages_off(documents, _data("passages_of_others_2026-12-30.json"))
     counts = {"rows put right after reading": read_over,
+              "passages of another man's entry, taken off": passages,
               "relatives by a first name, no longer led to a namesake": links["relatives"],
               "links to the wrong man, corrected": links["corrected"],
               "links to a joined page, taken to the page itself": links["followed"],
