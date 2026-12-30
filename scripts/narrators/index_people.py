@@ -52,6 +52,7 @@ import distinct_names  # noqa: E402
 import heading_fixes  # noqa: E402
 from narrator_schema import (imam_generations, is_reasoned, normalize_arabic,  # noqa: E402
                              normalize_english, says_no_imam)
+import title_notes  # noqa: E402
 import transliterate  # noqa: E402
 import field_check  # noqa: E402
 import arabic_years  # noqa: E402
@@ -4161,6 +4162,10 @@ def main():
             doc["names_ar"] = list(dict.fromkeys(
                 (doc.get("names_ar") or []) + other_readings[doc["person_id"]]))
     for label, n in heading_fixes.apply(documents, slugify).most_common():
+        counts[label] = n
+    # A few words for the <title> of men who share a name, from their entries (title_notes.py).
+    # Last of all: it compares the headings as they will be served.
+    for label, n in title_notes.apply(documents, TRANSLITERATION).most_common():
         counts[label] = n
     for label, n in counts.most_common():
         print(f"  {n:7d}  {label}")
