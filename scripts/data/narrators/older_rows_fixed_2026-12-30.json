@@ -4446,5 +4446,57 @@
   "name": "أبو إسحاق",
   "do": "add",
   "why": "al-Khoei: the print has «ابن أبي إسحاق», «ولكن في الوسائل أبو إسحاق … وهو الصحيح»"
+ },
+ {
+  "page": "n011524",
+  "side": "from",
+  "name": "حميد بن زياد",
+  "do": "drop",
+  "why": "al-Ṭūsī: «روى عنه حميد بن زياد أصولا كثيرة»; the print of the Muʿjam has «روى عن» by a slip"
+ },
+ {
+  "page": "n011524",
+  "side": "to",
+  "name": "حميد بن زياد",
+  "do": "add",
+  "link": "n000360",
+  "book": "رجال الطوسي",
+  "why": "al-Ṭūsī: «القاسم بن إسماعيل القرشي … روى عنه حميد بن زياد أصولا كثيرة»"
+ },
+ {
+  "page": "n001395",
+  "side": "from",
+  "name": "محمد بن أمية بن القاسم الحضرمي",
+  "do": "drop",
+  "why": "al-Fihrist: «عن محمد بن أمية بن القاسم الحضرمي، عن جعفر بن محمد بن شريح»: he is the pupil, and is listed there"
+ },
+ {
+  "page": "n015164",
+  "side": "from",
+  "name": "إبراهيم",
+  "do": "drop",
+  "why": "the words are «من بعد أبي إبراهيم عليهما السلام», al-Kāẓim, not a teacher named Ibrāhīm"
+ },
+ {
+  "page": "n028949",
+  "side": "from",
+  "name": "عيسى بن عبد الله",
+  "do": "move",
+  "why": "Jāmiʿ al-Ruwāt: «المغيرة مولى أبي عبد الله … روى عنه عيسى بن عبد الله»"
+ },
+ {
+  "page": "n000492",
+  "side": "from",
+  "name": "الحسين بن عبيد الله",
+  "do": "drop",
+  "why": "he is al-Najāshī’s teacher, quoted about Saʿd’s book, not Saʿd’s teacher"
+ },
+ {
+  "page": "n000736",
+  "side": "from",
+  "name": "أبو عبد الله",
+  "do": "move",
+  "name_ar": "الشيخ أبو عبد الله المفيد",
+  "why": "al-Najāshī: «أخبرنا عنه الشيخ أبو عبد الله المفيد»"
  }
 ]

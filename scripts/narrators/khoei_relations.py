@@ -741,6 +741,9 @@ def links_set(documents, items):
     return done
 
 
+_BOOKS_AR = {"رجال الطوسي": "Rijāl al-Ṭūsī"}
+
+
 def last_fixes(documents, items, only=None):
     """The reading of random pages: names lost, links and sides that were wrong, over every page.
 
@@ -774,6 +777,8 @@ def last_fixes(documents, items, only=None):
             row = {"name": item["name"], "name_ar": item["name"], "kind": "person",
                    "books": ["Muʿjam Rijāl al-Ḥadīth"], "books_ar": ["معجم رجال الحديث"],
                    "stated": False, "unsaid": False}
+            if item.get("book") in _BOOKS_AR:      # another book's word, where the Muʿjam's print slips
+                row.update(books=[_BOOKS_AR[item["book"]]], books_ar=[item["book"]])
             if him:
                 _link(row, him)
             doc.setdefault(fields[1], []).append(row)
