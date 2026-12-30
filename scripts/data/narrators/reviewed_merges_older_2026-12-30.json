@@ -348,5 +348,19 @@
    "khoei:24246",
    "fihrist:195"
   ]
+ },
+ {
+  "group": "older2026-12-30:lut",
+  "primary": "n000901",
+  "other": "n067023",
+  "page_kept": "n000901",
+  "khoei_entry": "ardabili:9370",
+  "entry_only": true,
+  "sources": [
+   "fihrist:1313",
+   "ardabili:9370"
+  ],
+  "quote": "له كتب كثيرة روى عنه هشام بن محمد الكلبي ونصر بن مزاحم في (ست) … عن أبي مخنف لوط بن يحيى",
+  "reason": "the piece of al-Ardabīlī’s entry on Abū Mikhnaf that had become a page called «له كتب كثيرة»"
  }
 ]

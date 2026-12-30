@@ -1998,5 +1998,56 @@
   "heading": "علي بن عبد العالي الكركي",
   "why": "al-Ardabīlī's heading; tells al-Karakī from al-Maysī",
   "en": "Ali ibn Abd al-Ali al-Karaki"
+ },
+ {
+  "person": "n008675",
+  "from": "شعيب بن واقد وما",
+  "to": "شعيب بن واقد",
+  "why": "«وما كان فيه عن شعيب بن واقد» begins al-Ṣadūq’s next sentence (ardabili:4664)"
+ },
+ {
+  "person": "n013273",
+  "from": "الكليني وما",
+  "to": "الكليني",
+  "why": "«وما كان فيه» begins al-Ṣadūq’s next sentence (ardabili:7615)"
+ },
+ {
+  "person": "n014328",
+  "from": "النعمان بن محمد ليس بإمامي كتبه حسان",
+  "to": "النعمان بن محمد",
+  "why": "«ليس بإمامي كتبه حسان» is Ibn Shahrāshūb’s remark on him, not his name (ardabili:8252, khoei:34975)",
+  "en": "al-Nu'man ibn Muhammad"
+ },
+ {
+  "person": "n026644",
+  "from": "حيان السراج واحتجاج أبي عبد الله",
+  "to": "حيان السراج",
+  "why": "al-Kashshī’s chapter title: «ما روى في حيان السراج واحتجاج أبى عبد الله (ع) عليه» (kashshi:345)"
+ },
+ {
+  "person": "n026644",
+  "from": "حيان السراج واحتجاج أبى عبد الله",
+  "to": "حيان السراج",
+  "why": "the same title"
+ },
+ {
+  "person": "n037759",
+  "from": "العباس بن جعفر بن محمد كان فاضلا نبيلا",
+  "to": "العباس بن جعفر بن محمد",
+  "why": "«كان فاضلا نبيلا» is said of him (khoei:28098)",
+  "en": "al-Abbas ibn Ja'far ibn Muhammad"
+ },
+ {
+  "person": "n000901",
+  "from": "له كتب كثيرة",
+  "to": "لوط بن يحيي الأزدي",
+  "why": "the piece of his entry that had become a page of its own (ardabili:9370)"
+ },
+ {
+  "person": "n000917",
+  "from": "محمد بن اوربمة",
+  "to": "محمد بن أورمة",
+  "why": "a printing slip in al-Najāshī alone; the Fihrist, al-Ṭūsī, Ibn al-Ghaḍāʾirī and al-Khoei all have «أورمة»",
+  "en": "Muhammad ibn Urama"
  }
 ]

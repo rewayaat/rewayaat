@@ -172,6 +172,14 @@ def _all_words(doc):
     return _ALL_WORDS[pid]
 
 
+#: «صفوان بن يحيى بياع السابري ومحمد بن سنان وزكريا ابن آدم»: a chapter of al-Kashshī on three men
+_AND_ANOTHER = re.compile(r"(?<!بن)(?<!أبو)(?<!أبي)(?<!ابو)(?<!ابي)\s+و(?=\S{3,}\s+ا?بن\s)")
+
+
+def _his_alone(name):
+    return _AND_ANOTHER.split(name, maxsplit=1)[0] if name else name
+
+
 def _names_of(doc):
     """His headings and kunyas, and those aliases that can only be his.
 
@@ -183,11 +191,11 @@ def _names_of(doc):
     pid = doc.get("person_id")
     if pid in _NAMES:
         return _NAMES[pid]
-    own = [doc.get("display_ar")] + list(doc.get("headings_ar") or []) \
+    own = [_his_alone(n) for n in [doc.get("display_ar")] + list(doc.get("headings_ar") or [])] \
         + list(doc.get("kunyahs_ar") or [])
     stems = {tuple(words(n)[:3]) for n in own if n and len(words(n)) >= 3 and words(n)[1] == "بن"}
     names = list(own)
-    for alias in doc.get("names_ar") or []:
+    for alias in map(_his_alone, doc.get("names_ar") or []):
         w = words(alias)
         if len(w) >= 3 and w[1] == "بن" and tuple(w[:3]) not in stems:
             continue

@@ -608,5 +608,33 @@
   "name": "موسى بن جعفر الكاظم",
   "do": "drop",
   "why": "his father narrated from him, not he: «روى أبوه عن أبي عبد الله وأبي الحسن» (najashi:148)"
+ },
+ {
+  "page": "n000087",
+  "side": "imams",
+  "name": "جعفر بن محمد الصادق",
+  "do": "drop",
+  "why": "his father narrated from him, not he: «وروى أبو قتادة عن أبي عبد الله وأبي الحسن» (najashi:90)"
+ },
+ {
+  "page": "n000087",
+  "side": "imams",
+  "name": "موسى بن جعفر الكاظم",
+  "do": "drop",
+  "why": "his father narrated from him, not he: «وروى أبو قتادة عن أبي عبد الله وأبي الحسن» (najashi:90)"
+ },
+ {
+  "page": "n000060",
+  "side": "from",
+  "name": "أبو شبل",
+  "do": "unlink",
+  "why": "led to ʿAlqama b. Qays, a companion of Imam ʿAlī; the books say only «أبي شبل»"
+ },
+ {
+  "page": "n000556",
+  "side": "from",
+  "name": "أبو شبل",
+  "do": "unlink",
+  "why": "led to ʿAlqama b. Qays, a companion of Imam ʿAlī; the books say only «أبي شبل»"
  }
 ]
