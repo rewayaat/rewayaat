@@ -36,9 +36,9 @@ class TitleNotes(unittest.TestCase):
     def test_identical_names_told_apart_by_their_imams(self):
         found = notes(man("1", "محمد بن يحيى.", imams=[10], generations=listed(HADI, "1")),
                       man("2", "محمد بن يحيى.", imams=[8], generations=listed(RIDA, "2")))
-        self.assertEqual(said(found, "1"), "companions of al-Hadi")
+        self.assertEqual(said(found, "1"), "listed among the companions of al-Hadi")
         self.assertEqual(said(found, "1", "ar"), "من أصحاب الهادي")
-        self.assertEqual(said(found, "2"), "companions of al-Rida")
+        self.assertEqual(said(found, "2"), "listed among the companions of al-Rida")
         self.assertEqual(found["2"]["ar"]["source_key"], "tusi:2")
 
     def test_an_imam_no_book_lists_him_under_is_not_used(self):

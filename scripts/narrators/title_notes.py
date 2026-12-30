@@ -36,7 +36,7 @@ import lineage  # noqa: E402
 import transliterate  # noqa: E402
 from narrator_schema import imam_generations, normalize_arabic  # noqa: E402
 
-LIMIT = 45
+LIMIT = 50
 RULES = ("lineage", "nisba", "imam", "kunya", "teacher", "pupil")
 
 IMAM_EN = ["the Prophet", "Ali", "al-Hasan", "al-Husayn", "al-Sajjad", "al-Baqir", "al-Sadiq",
@@ -342,7 +342,7 @@ def _imam_notes(man, others, learned):
             words = " | ".join(dict.fromkeys(man.listed[o][0] for o in chosen))
             keys = ", ".join(dict.fromkeys(str(man.listed[o][1]) for o in chosen))
             arabic = "من أصحاب " + " و".join(IMAM_AR[o] for o in chosen)
-            english = "companions of " + " and ".join(IMAM_EN[o] for o in chosen)
+            english = "listed among the companions of " + " and ".join(IMAM_EN[o] for o in chosen)
             yield arabic, english, words, keys
 
 
@@ -396,7 +396,7 @@ def _relations(side, fields):
         rows = []
         for field in fields:
             rows = [r for r in man.doc.get(field) or []
-                    if r.get("name_ar") and len(r["name_ar"].split()) > 1 and r.get("person_id")
+                    if r.get("name_ar") and len(r["name_ar"].split()) > 1 
                     and r.get("kind") != "imam" and not r.get("unsaid")
                     and (not field.startswith("chain") or r.get("books"))
                     and not _ambiguous(r["name_ar"])]
@@ -411,7 +411,7 @@ def _relations(side, fields):
             # «روى عنه أبو بصير», «عن أبي بصير»
             name = re.sub(r"^(?:أبو|أبي|أبا) ", "أبو " if side == "to" else "أبي ", row["name_ar"])
             folded = _folded(name)
-            if any(r.get("person_id") == row["person_id"] or _holds(_folded(r.get("name_ar")), folded)
+            if any((row.get("person_id") and r.get("person_id") == row["person_id"]) or _holds(_folded(r.get("name_ar")), folded)
                    or _holds(folded, _folded(r.get("name_ar")))
                    for other in others for f in both for r in other.doc.get(f) or []):
                 continue
@@ -420,7 +420,9 @@ def _relations(side, fields):
             stated = _stated_in(man, row["name_ar"], side)
             if not stated:
                 continue
-            english = row.get("display_en")
+            # as the entry prints him, not as the page he is linked to is headed: «الحسين بن يسار»
+            # is not to read «al-Husayn ibn Bashshar» here
+            english = _romanise(re.sub(r"^(?:أبي|أبا) ", "أبو ", name), learned)
             yield verb_ar + name, verb_en + english if english else None, stated[0], stated[1]
     return make
 

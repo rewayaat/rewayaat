@@ -11,11 +11,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class NarratorTitleNoteTest {
 
     private static final Map<String, Object> NOTED = Map.of(
-            "title_note_en", "companions of al-Hadi", "title_note_ar", "من أصحاب الهادي");
+            "title_note_en", "listed among the companions of al-Hadi", "title_note_ar", "من أصحاب الهادي");
 
     @Test
     void theNoteOfThePagesLanguageFollowsTheName() {
-        assertEquals("Muhammad ibn Yahya (companions of al-Hadi)",
+        assertEquals("Muhammad ibn Yahya (listed among the companions of al-Hadi)",
                 NarratorPageController.titleName(PageLocale.ENGLISH, "Muhammad ibn Yahya", NOTED));
         assertEquals("محمد بن يحيى (من أصحاب الهادي)",
                 NarratorPageController.titleName(PageLocale.ARABIC, "محمد بن يحيى", NOTED));
