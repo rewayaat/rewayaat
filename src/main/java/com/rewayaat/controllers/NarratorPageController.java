@@ -438,7 +438,8 @@ public class NarratorPageController {
         if (teachersPath) {
             // A page of its own, so it is its own canonical, with its own Arabic twin.
             model.addAttribute("seoTitle", msg(locale, house == null ? "seo.narrator.teachers.title"
-                    : "seo.narrator.house.title", heading));
+                    : "seo.narrator.house.title",
+                    house == null ? titleName(locale, heading, narrator) : heading));
             model.addAttribute("seoDescription", house == null
                     ? msg(locale, "seo.narrator.teachers.description", heading,
                             localeDigits.grouped(menListed(narrator)))
@@ -888,6 +889,16 @@ public class NarratorPageController {
     }
 
     /**
+     * The name a title prints: the heading, and for a man who shares it the few words from his
+     * entries that tell his page from theirs (scripts/narrators/title_notes.py). Titles only:
+     * the page itself and its structured data keep the name alone.
+     */
+    static String titleName(PageLocale locale, String heading, Map<String, Object> narrator) {
+        Object note = narrator.get(locale.isArabic() ? "title_note_ar" : "title_note_en");
+        return note instanceof String words && !words.isBlank() ? heading + " (" + words + ")" : heading;
+    }
+
+    /**
      * The title a search result shows: his name, and where the books leave him.
      *
      * <p>«Zurarah ibn A'yan — a narrator in the Shia Rijāl books» answered nothing a reader
@@ -903,14 +914,15 @@ public class NarratorPageController {
         if ("imam".equals(narrator.get("kind"))) {
             return msg(locale, "seo.narrator.title.imam", heading);
         }
+        String name = titleName(locale, heading, narrator);
         if ("no_entry".equals(narrator.get("standing_detail"))) {
-            return msg(locale, "seo.narrator.title.noEntry", heading);
+            return msg(locale, "seo.narrator.title.noEntry", name);
         }
         String standing = text(narrator.get("standing"));
         return switch (standing) {
             case "trusted", "weakened", "disputed" ->
-                    msg(locale, "seo.narrator.title." + standing, heading);
-            default -> msg(locale, "seo.narrator.title", heading);
+                    msg(locale, "seo.narrator.title." + standing, name);
+            default -> msg(locale, "seo.narrator.title", name);
         };
     }
 

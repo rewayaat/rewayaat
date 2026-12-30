@@ -482,6 +482,16 @@
         "type": "object",
         "enabled": false
       },
+      "title_note_en": {
+        "type": "keyword",
+        "index": false,
+        "doc_values": false
+      },
+      "title_note_ar": {
+        "type": "keyword",
+        "index": false,
+        "doc_values": false
+      },
       "display_en_made": {
         "type": "boolean"
       },
