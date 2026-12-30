@@ -636,5 +636,48 @@
   "name": "أبو شبل",
   "do": "unlink",
   "why": "led to ʿAlqama b. Qays, a companion of Imam ʿAlī; the books say only «أبي شبل»"
+ },
+ {
+  "page": "n011643",
+  "side": "from",
+  "name": "محمد بن حمزة العلوي",
+  "do": "drop",
+  "why": "al-Khoei: a fault of the printing; in the other copies it is Ḥamza b. Muḥammad al-ʿAlawī, who narrates from him"
+ },
+ {
+  "page": "n012080",
+  "side": "from",
+  "name": "أبو موسى عيسى بن أحمد بن منصور",
+  "do": "link",
+  "link": "n000833",
+  "why": "al-Najāshī heads that man «عيسى بن أحمد بن عيسى بن المنصور، أبو موسى»"
+ },
+ {
+  "page": "n002874",
+  "side": "from",
+  "name": "عمر",
+  "do": "drop",
+  "why": "al-Najāshī: «روى عن أبي عبد الله عليه السلام وعُمِّر», he lived long; the verb was read as a man's name"
+ },
+ {
+  "page": "n001056",
+  "side": "to",
+  "name": "Hamid",
+  "do": "drop",
+  "why": "a stray phrase of the first reading, not a man any book here names among his pupils"
+ },
+ {
+  "page": "n001056",
+  "side": "to",
+  "name": "Ibn al-Washa",
+  "do": "drop",
+  "why": "a stray phrase of the first reading, not a man any book here names among his pupils"
+ },
+ {
+  "page": "n001056",
+  "side": "to",
+  "name": "al-Tali' al-Kubra",
+  "do": "drop",
+  "why": "a stray phrase of the first reading, not a man any book here names among his pupils"
  }
 ]

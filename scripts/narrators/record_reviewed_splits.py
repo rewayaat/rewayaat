@@ -13,6 +13,9 @@ distinct is hard at reviewer rank, so no rule, agent or name match joins them ag
 partition is what build_people splits on. The man's other records follow whichever side
 their own decisions reach. The «apart» side is minted a new id (a split, `split_from`).
 
+"not_this_man" names entries on another page that the man taken off is not either: once he is
+off, a name rule would carry him there (Jundab al-Azdī to al-Bajalī, both «ibn ʿAbd Allāh»).
+
 A mention was attached to a page because «every entry carrying this name belongs to one man»,
 which a split makes untrue. An item may name such mentions, once the split is built:
 
@@ -89,6 +92,12 @@ def main():
                 kind, method="reviewed_mixed_record", actor="reviewer", confidence="high",
                 groups=groups, evidence={"why": item["why"], "quote": item["quote"],
                                          "record": item["record"]},
+                origin={"run": run}))
+        if item.get("not_this_man"):
+            decisions.append(make_decision(
+                "distinct", method="reviewed_mixed_record", actor="reviewer", confidence="high",
+                groups=[item["apart"], item["not_this_man"]],
+                evidence={"why": item["why"], "quote": item["quote"], "record": item["record"]},
                 origin={"run": run}))
     print(f"{len(decisions)} decisions for {len(judgements)} records")
     if args.dry_run:

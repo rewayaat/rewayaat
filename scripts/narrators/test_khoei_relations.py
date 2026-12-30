@@ -178,12 +178,31 @@ class EveryPageTest(unittest.TestCase):
         self.assertEqual([r["imam_id"] for r in doc["imams_from"]], ["i08"])
         self.assertEqual(doc["chain_to"], [])
 
+    def test_the_second_abu_jafar_is_al_jawad_and_one_of_the_two_is_nobody(self):
+        doc = {"chain_from": [{"name": "Abu Ja'far the Second (Imam al-Taqiy)"}, {"name": "Abu al-Hasan the First (AS)"},
+                              {"name": "Abu al-Hasan the Third"}, {"name": "Ahadahuma (One of the two Imams)"},
+                              {"name": "Amir al-Mu'minin"}, {"name": "Abu Ja'far al-'Awwar"}]}
+        self.assertEqual(k.imams_in_english([doc]), 5)
+        self.assertEqual([r["name"] for r in doc["chain_from"]], ["Abu Ja'far al-'Awwar"])
+        self.assertEqual([r["imam_id"] for r in doc["imams_from"]], ["i09", "i07", "i10"])
+
     def test_a_name_twice_in_a_list_is_one_row(self):
         doc = {"chain_to": [{"name_ar": "ابن أذينة", "books": ["A"]}, {"name_ar": "ابن أذينة", "books": ["B"]},
                             {"name_ar": "ابن أذينة", "person_id": "n1"}, {"name_ar": "أحمد"}, {"name_ar": "أحمد"}]}
         self.assertEqual(k.one_name_once([doc]), 1)
         self.assertEqual(doc["chain_to"][0]["books"], ["A", "B"])
         self.assertEqual(len(doc["chain_to"]), 4)
+
+    def test_a_full_name_twice_on_one_side_is_one_row_led_to_the_man(self):
+        doc = {"narrated_from": [{"name_ar": "أخيه علي بن مهزيار", "books": ["A"]}],
+               "chain_from": [{"name_ar": "علي بن مهزيار", "person_id": "n1", "books": ["B"]},
+                              {"name_ar": "يونس بن عبد الرحمان"}, {"name_ar": "يونس بن عبد الرحمن", "person_id": "n2"},
+                              {"name_ar": "الدهقان"}, {"name_ar": "الدهقان", "person_id": "n3"},
+                              {"name_ar": "حماد بن زياد", "person_id": "n4"},
+                              {"name_ar": "حماد بن زياد", "person_id": "n5"}, {"name_ar": "حماد بن زياد"}]}
+        self.assertEqual(k.one_full_name_once([doc]), 2)
+        self.assertEqual(doc["narrated_from"], [{"name_ar": "علي بن مهزيار", "person_id": "n1", "books": ["A", "B"]}])
+        self.assertEqual([r.get("person_id") for r in doc["chain_from"]], ["n2", None, "n3", "n4", "n5", None])
 
     def test_an_imam_in_full_is_led_to_him_and_a_kunya_is_not(self):
         doc = {"imams_from": [{"name_ar": "النبي صلّى اللّه عليه و آله و سلّم"}, {"name_ar": "أبي جعفر (عليه السلام)"},

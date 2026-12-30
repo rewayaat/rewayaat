@@ -1080,8 +1080,19 @@ _IMAM_IN_ENGLISH = [(re.compile(p, re.I), i) for p, i in (
     (r"^imam ali(?: \(as his scribe\))?$", "i01"), (r"^abu al-hasan al-awwal$", "i07"),
     (r"^(?:imam )?musa al-kadhim$|^musa ibn ja'far \((?:imam )?al-kadhim\)$", "i07"),
     (r"^al-reza$|^abu al-hasan al-thani$", "i08"), (r"^imam abu ja'far al-thani\b", "i09"),
-    (r"^(?:imam )?abu al-hasan al-thalith\b", "i10"), (r"^imam al-hasan al-'askari$", "i11"),
+    (r"^abu al-hasan the first\b|^abu al-hasan musa al-kadhim$", "i07"),
+    (r"^ali b\. al-husayn \(as\)$", "i04"), (r"^abu ja'far (?:the second|ii)\b", "i09"),
+    (r"^(?:imam )?ab[uū] al-[hḥ]asan (?:al-thalith|the third)\b|^abu al-hasan master of '?askar$", "i10"),
+    (r"^imam al-hasan al-'askari$", "i11"),
     (r"^imam al-qa'im\b", "i12"))]
+
+
+#: Words of a reading for an Imam it does not name, or for ʿAlī in a report handed down without
+#: its chain («Amir al-Mu'minin» among the teachers of al-Riḍā's companions): no man to list.
+_NOBODY_IN_ENGLISH = re.compile(
+    r"^ali \(as\)$|^amir al-mu'min|^(?:ahadahuma \()?one of the two\b|^imams \(plural\)$|^mursal \(imam\)$"
+    r"|^the (?:imams|jurist|scholar|imam of the time)\b|^al-rajul \(the imam\)$|^unspecified\b"
+    r"|^one who informed him\b|^abu al-hasan \(musa\) - disputed$", re.I)
 
 
 def imams_in_english(documents):
@@ -1092,6 +1103,10 @@ def imams_in_english(documents):
         for field in ("narrated_from", "chain_from", "narrated_to", "chain_to"):
             for row in list(doc.get(field) or []):
                 if row.get("name_ar") or row.get("person_id"):
+                    continue
+                if _NOBODY_IN_ENGLISH.match(_flat(row.get("name"))):
+                    doc[field] = [r for r in doc[field] if r is not row]
+                    count += 1
                     continue
                 which = next((i for p, i in _IMAM_IN_ENGLISH if p.match(_flat(row.get("name")))), None)
                 if not which:
@@ -1225,6 +1240,50 @@ def one_name_once(documents):
                 count += 1
             if doc.get(field):
                 doc[field] = kept
+    return count
+
+
+_KINSMAN = re.compile("^(?:عن )?(?:أبيه|أخيه|عمه|جده|خاله) (?=.+ بن )")
+
+
+def _full_name(name):
+    """A name with its father, by one spelling and without the kinship it was cited by, or None:
+    «أخيه علي بن مهزيار» is «علي بن مهزيار». A bare «الدهقان» may be another man each time."""
+    plain = re.sub(r"\bابن\b(?!$)", "بن", _flat(name).replace("الرحمان", "الرحمن"))
+    plain = re.sub("^بن ", "ابن ", plain)
+    plain = _KINSMAN.sub("", plain)
+    return _fold(plain) if re.search(r"^(?!ابن )\S.* بن \S", plain) else None
+
+
+def one_full_name_once(documents):
+    """A full name twice on one side of a page is one row: the one led to a man, where only
+    one man is. Where the two lead to different men both stay."""
+    count = 0
+    for doc in documents:
+        for side in ("from", "to"):
+            fields = ("narrated_" + side, "chain_" + side)
+            by = {}
+            for row in [r for f in fields for r in doc.get(f) or []]:
+                name = None if row.get("imam_id") else _full_name(row.get("name_ar") or "")
+                if name:
+                    by.setdefault(name, []).append(row)
+            gone = set()
+            for rows in by.values():
+                if len(rows) < 2 or len({r["person_id"] for r in rows if r.get("person_id")}) > 1:
+                    continue
+                first, led = rows[0], next((r for r in rows if r.get("person_id")), None)
+                if led and not first.get("person_id"):
+                    first.update({k: led[k] for k in _LINK if led.get(k)})
+                if _KINSMAN.match(_flat(first.get("name_ar"))):
+                    plain = next((r for r in rows if not _KINSMAN.match(_flat(r.get("name_ar")))), first)
+                    first.update({k: plain[k] for k in ("name", "name_ar") if plain.get(k)})
+                for row in rows[1:]:
+                    _joined(first, row)
+                    gone.add(id(row))
+                    count += 1
+            for field in fields:
+                if gone and doc.get(field):
+                    doc[field] = [r for r in doc[field] if id(r) not in gone]
     return count
 
 
@@ -1538,6 +1597,7 @@ def finish(documents):
     counts["Imams in his list of teachers that no row showed, added"] = imams_heard(
         documents, _data("imams_heard_exceptions_2026-12-30.json"))
     counts["names printed twice in one list, made one row"] = one_name_once(documents)
+    counts["full names printed twice on one side, made one row"] = one_full_name_once(documents)
     counts["fathers written two ways, made one row"] = one_father(documents)
     counts["the Tanqīḥ's second row for a man already linked, joined to the first"] = tanqih_row_joined(documents)
     counts["names a misprint led to another man, put right"] = namesakes_put_right(
