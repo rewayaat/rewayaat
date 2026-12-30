@@ -9117,5 +9117,45 @@
   "person": null,
   "name": "َمُوسَى بْنِ عُمَرَ",
   "pass": "second"
+ },
+ {
+  "hadith": "Al-Amali-Saduq:720",
+  "step": 5,
+  "was": "n001966",
+  "why": "named al-Ṣayrafī in the chain",
+  "entry": "khoei:25320",
+  "person": null,
+  "name": "الحسين بن خالد الصيرفي",
+  "pass": "third"
+ },
+ {
+  "hadith": "Al-Istibsar-Volume-3-Tusi:632",
+  "step": 0,
+  "was": "n001966",
+  "why": "named al-Ṣayrafī in the chain",
+  "entry": "khoei:25320",
+  "person": null,
+  "name": "الحسين بن خالد الصيرفي",
+  "pass": "third"
+ },
+ {
+  "hadith": "Al-Kafi-Volume-3-Kulayni:729",
+  "step": 3,
+  "was": "n000072",
+  "why": "named al-Wāsiṭī in the chain; al-Khoei lists this report",
+  "entry": "khoei:23387",
+  "person": null,
+  "name": "إِسْمَاعِيلَ بْنِ يَسَارٍ الْوَاسِطِيِّ",
+  "pass": "third"
+ },
+ {
+  "hadith": "Tahdhib-al-Ahkam-Volume-2-Tusi:1397",
+  "step": 3,
+  "was": "n000725",
+  "why": "al-Khoei lists this report under the companion of al-Riḍā",
+  "entry": "khoei:30205",
+  "person": null,
+  "name": "عَلِيِّ بْنِ عَبْدِ اَللَّهِ بْنِ عِمْرَانَ",
+  "pass": "third"
  }
 ]

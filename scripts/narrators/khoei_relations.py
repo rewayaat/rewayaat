@@ -750,7 +750,10 @@ def last_fixes(documents, items, only=None):
     """
     pages = {d["person_id"]: d for d in documents if not d.get("moved_to")}
     went = {d["person_id"]: d["moved_to"] for d in documents if d.get("moved_to")}
-    now = lambda pid: pages.get(went.get(pid, pid))
+    # a page split off here has no lasting id yet, so it is named by one of its entries
+    holds = {e["source_key"]: d["person_id"] for d in pages.values() for e in d.get("entries") or []
+             if e.get("source_key")}
+    now = lambda pid: pages.get(went.get(holds.get(pid, pid), holds.get(pid, pid)))
     counts = {"add": 0, "link": 0, "unlink": 0, "drop": 0, "name": 0, "move": 0}
     for item in items:
         doc = now(item["page"])

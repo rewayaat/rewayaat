@@ -222,6 +222,14 @@ class RelativesOnce(unittest.TestCase):
         self.assertEqual(["أبوه"], [r["name_ar"] for r in doc["chain_from"]])
 
 
+class PageNamedByEntry(unittest.TestCase):
+    def test_a_fix_finds_a_page_by_one_of_its_entries(self):
+        page = {"person_id": "n77600", "entries": [{"source_key": "khoei:32244"}],
+                "chain_to": [{"name": "عبد الله بن مسكان", "name_ar": "عبد الله بن مسكان"}]}
+        K.last_fixes([page], [{"page": "khoei:32244", "side": "to", "name": "عبد الله بن مسكان", "do": "drop"}])
+        self.assertEqual([], page["chain_to"])
+
+
 class OthersNames(unittest.TestCase):
     def test_a_name_of_another_page_no_entry_of_his_gives(self):
         entry = lambda head, text: {"heading_ar": head, "text_ar": text}
