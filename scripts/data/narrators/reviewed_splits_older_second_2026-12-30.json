@@ -1,0 +1,25 @@
+[
+ {
+  "record": "n005403",
+  "keep": [
+   "khoei:23713",
+   "tusi:1409"
+  ],
+  "apart": [
+   "khoei:23712"
+  ],
+  "why": "al-Khoei says the name in this index is shared by several men; it is no one man's list",
+  "quote": "هو مشترك بين جماعة، والتمييز إنما هو بالراوي والمروي عنه"
+ },
+ {
+  "record": "n066950",
+  "keep": [
+   "fihrist:477"
+  ],
+  "apart": [
+   "khoei:29155"
+  ],
+  "why": "al-Khoei says the name in this index is shared by several men; it is no one man's list",
+  "quote": "عبد الله بن يحيى هذا مشترك بين جماعة، ويميز بينهما بالراوي والمروي عنه"
+ }
+]

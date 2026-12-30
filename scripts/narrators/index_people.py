@@ -2928,7 +2928,7 @@ def document(person, source, headless):
     # al-Khoei files men under the Imams too, in his own words; read where he is a man's only book.
     if not from_books and not no_imam_books and entries and all(
             str(e.get("source_key")).startswith("khoei:") for e in entries):
-        filed = {k for e in entries if "مشترك" not in (e.get("text_ar") or "")
+        filed = {k for e in entries if not khoei_relations.shared_by_many(e.get("text_ar"))
                  for k in imams_said.filed_by_khoei(e.get("text_ar"))}
         IMAMS_SAID["filed by al-Khoei, no reading had it"] += len(filed - from_prose)
         from_prose |= filed
@@ -3222,7 +3222,7 @@ def document(person, source, headless):
 
     all_from = settle_imams(all_from, imams | read_imams, True)
     all_to = settle_imams(all_to, imams | read_imams, False)
-    if whole_khoei and not any("مشترك" in text_of(source[k]) for k in entry_keys):
+    if whole_khoei and not any(khoei_relations.shared_by_many(text_of(source[k])) for k in entry_keys):
         # his whole entry is on the page: what it does not say of the man is not credited to it
         texts = [text_of(source[k]) for k in entry_keys]
         held = lambda name, text: relation_evidence.names_him(name, text, whole_arabic, fold_english)

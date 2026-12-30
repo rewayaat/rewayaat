@@ -185,7 +185,7 @@ def statements(key, profile, text):
     the name is shared, and those names are how he tells the men apart.
     """
     flat = _flat(text)
-    shared = "مشترك" in flat
+    shared = shared_by_many(text)
     listed = min((m for m in (_INDEX.search(flat), re.search(r"وقع (?:بهذا العنوان|بعنوان|في (?:إ|ا)سناد)", flat)) if m),
                  key=lambda m: m.start(), default=None)
     teachers, students, _ = read(text)
@@ -530,12 +530,24 @@ def one_row_each(doc):
     return merged
 
 
+def shared_by_many(text):
+    """Whether al-Khoei says the name he heads this entry with is several men's.
+
+    The word alone does not say so: Abān b. Taghlib and Jamīl b. Darrāj have a book written
+    together («كتاب مشترك»), and under Zurāra it is Muḥammad b. Ḥumrān who is the shared name.
+    """
+    flat = _fold(_flat(text))
+    heading = re.escape(_fold(flat.split(":")[0]).strip())
+    return bool(re.search(rf"(?<!\S)[وف]?(?:هو|هذا|هذه الروايات{'|' + heading if heading else ''})،? مشترك"
+                          r"|(?<!\S)او مشترك بينهم", flat))
+
+
 def say_shared(doc):
     """Say on a page headed by a name several men share that it is one, in al-Khoei's terms."""
     entries = doc.get("entries") or []
     text = entries[0].get("text_ar") or "" if len(entries) == 1 else ""
     said = re.search(r"[^.]*مشترك[^.]*(?:\.|$)", text)
-    if not said or entries[0].get("book") != "khoei" or doc.get("display_ar") == "أبو بصير":
+    if not said or not shared_by_many(text) or entries[0].get("book") != "khoei" or doc.get("display_ar") == "أبو بصير":
         return False    # of «أبو بصير» he says whom it means, not that it is anybody's guess
     doc["blurb"] = "Several narrators share this name, al-Khoei says"
     doc["blurb_ar"] = "اسم مشترك بين أكثر من راو عند السيد الخوئي"
@@ -601,7 +613,7 @@ def named_back(documents, also=()):
             headed.setdefault(head, {})[pid] = True
             words[pid] = words.get(pid, "") + " " + text.partition(":")[2]
             called.setdefault(pid, {_plain(doc.get("display_ar"))}).add(head)
-            if "مشترك" in text and doc.get("display_ar") != "أبو بصير":
+            if shared_by_many(text) and doc.get("display_ar") != "أبو بصير":
                 shared.add(pid)
 
     def names(pid, him):
@@ -1405,7 +1417,7 @@ def finish(documents):
         if any(e.get("book") == "khoei" for e in entries):
             counts["Imams taken out of the teachers"] += imams_apart(doc)
         if {e.get("book") for e in entries} != {"khoei"} or any(
-                "مشترك" in (e.get("text_ar") or "") for e in entries):
+                shared_by_many(e.get("text_ar")) for e in entries):
             continue
         said = {"from": set(), "to": set()}
         for entry in entries:

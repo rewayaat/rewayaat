@@ -137,6 +137,12 @@ class Relations(unittest.TestCase):
         return dict({"person_id": pid, "slug": pid, "display_ar": name, "display_en": pid, "entries": [
             {"book": "khoei", "heading_ar": name, "text_ar": f"{name}: {text}"}]}, **lists)
 
+    def test_the_word_shared_is_not_always_said_of_him(self):
+        self.assertTrue(k.shared_by_many("الحسين بن عبد الله: روى عن أبيه. والحسين بن عبد الله مشترك بين جماعة."))
+        self.assertTrue(k.shared_by_many("هاشم: روى عن أبيه. أقول: هاشم هذا، مشترك بين ابن البريد، وابن المثنى."))
+        self.assertFalse(k.shared_by_many("جميل بن دراج: ثقة، وله ولمحمد بن حمران كتاب مشترك."))
+        self.assertFalse(k.shared_by_many("زرارة بن أعين: أقول: محمد بن حمران مشترك بين الثقة وغير الثقة."))
+
     def test_named_back(self):
         def row(**more):
             return dict({"name_ar": "إبراهيم بن هاشم", "books_ar": ["معجم رجال الحديث"]}, **more)
