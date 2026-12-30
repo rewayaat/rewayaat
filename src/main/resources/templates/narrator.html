@@ -953,6 +953,8 @@
                           th:if="${imam['imam_id'] == null}" th:text="${shown}">Jaʿfar al-Ṣādiq (ʿa)</span></span>
                     <span class="chains__which" th:if="${imam['which_unsaid'] == true}"
                           th:text="#{narrator.chains.whichUnsaid}">the book does not say which Imam</span>
+                    <span class="chains__which" th:if="${imam['name_shared'] == true}"
+                          th:text="#{narrator.chains.nameShared}">a name shared by more than one Imam</span>
                     <span class="chains__books"
                           th:text="${#strings.listJoin(isArabic and !#lists.isEmpty(imam['books_ar'])
                                      ? imam['books_ar'] : imam.books, ' · ')}">al-Najāshī</span>

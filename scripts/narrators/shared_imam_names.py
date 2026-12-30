@@ -19,6 +19,7 @@ from collections import Counter
 from pathlib import Path
 
 TABLE = Path(__file__).resolve().parents[1] / "data" / "narrators" / "shared_imam_names.json"
+TABLE_TWO = TABLE.with_name("shared_imam_names_two.json")
 KUNYA = {5: ("Abū Jaʿfar", "أبو جعفر"), 9: ("Abū Jaʿfar", "أبو جعفر"),
          7: ("Abū al-Ḥasan", "أبو الحسن"), 8: ("Abū al-Ḥasan", "أبو الحسن"),
          10: ("Abū al-Ḥasan", "أبو الحسن")}
@@ -94,7 +95,68 @@ def check(table, documents):
                 raise SystemExit(f"shared_imam_names: {pid}: the quoted words are not in {key}")
 
 
+def _mark(doc, ordinals, imam_names, imam_names_ar):
+    doc["imam_ordinals"] = sorted({*(doc.get("imam_ordinals") or []), *ordinals})
+    life = doc.setdefault("life", {})
+    life["imams"] = [imam_names[n] for n in doc["imam_ordinals"]]
+    life["imams_ar"] = [imam_names_ar[n] for n in doc["imam_ordinals"]]
+
+
+def bare_rows(held, item, roster):
+    """Rows no reading was made of: only the line that is the kunya and nothing more is touched."""
+    out = {}
+    for row in held:
+        row = dict(row)
+        to = (item.get("relink") or {}).get(row.get("imam_id"))
+        bare = None if row.get("imam_id") or row.get("which_unsaid") else _ordinal(row)
+        says = item["lines"].get(bare) if bare else None
+        if says == "remove":
+            continue
+        if says == "shared":
+            row["name_shared"] = True
+        elif isinstance(says, int):
+            to = f"i{says:02d}"
+        if to:
+            imam = roster[to]
+            row.update(name=imam["display_en"], name_ar=imam["display_ar"], imam_id=to,
+                       slug=imam.get("slug"))
+        key = row.get("imam_id") or _flat(row.get("name_ar") or row.get("name"))
+        if key in out:
+            _join(out[key], row)
+        else:
+            out[key] = row
+    return list(out.values())
+
+
+def apply_two(documents, imam_names, imam_names_ar, table=None):
+    """The second table: pages that had the kunya unlinked and unexplained (approved 2026-12-31)."""
+    table = table if table is not None else json.loads(TABLE_TWO.read_text(encoding="utf-8"))["people"]
+    by_id = {d["person_id"]: d for d in documents if d.get("person_id")}
+    counts = Counter()
+    for pid, item in table.items():
+        doc = by_id.get(pid)
+        if doc and doc.get("moved_to"):
+            doc = by_id.get(doc["moved_to"])
+        if not {e.get("source_key") for e in (doc or {}).get("entries") or []} & set(item["source_keys"]):
+            counts["men of the second shared-kunya table not found, LOOK"] += 1
+            continue
+        doc["imams_from"] = bare_rows(doc.get("imams_from") or [], item, by_id)
+        named = [n for n in item["lines"].values() if isinstance(n, int)]
+        if named or item.get("also_marked"):
+            _mark(doc, [*named, *(item.get("also_marked") or [])], imam_names, imam_names_ar)
+        if item.get("quotes"):
+            doc["imam_quotes"] = [*(doc.get("imam_quotes") or []),
+                                  *(q for q in item["quotes"] if q not in (doc.get("imam_quotes") or []))]
+        for entry in doc["entries"]:
+            if entry["source_key"] in (item.get("not_placed") or []):
+                entry.update(under_imams=[], under_imams_ar=[], generation=None)
+        for says in item["lines"].values():
+            counts["kunya lines: " + ("a scholar names the Imam" if isinstance(says, int) else says)] += 1
+    return counts
+
+
 def apply(documents, imam_names, imam_names_ar, table=None):
+    two = table is None
     table = table if table is not None else json.loads(TABLE.read_text(encoding="utf-8"))["people"]
     check(table, documents)
     by_id = {d["person_id"]: d for d in documents if d.get("person_id")}
@@ -110,10 +172,7 @@ def apply(documents, imam_names, imam_names_ar, table=None):
         doc["imams_from"] = rows(doc.get("imams_from") or [], item, by_id)
         marked = [*item["imams"], *(item.get("named_too") or [])]
         if marked:
-            doc["imam_ordinals"] = sorted({*(doc.get("imam_ordinals") or []), *marked})
-            life = doc.setdefault("life", {})
-            life["imams"] = [imam_names[n] for n in doc["imam_ordinals"]]
-            life["imams_ar"] = [imam_names_ar[n] for n in doc["imam_ordinals"]]
+            _mark(doc, marked, imam_names, imam_names_ar)
         if item["imams"]:
             counts["men a scholar names the Imam for, quoted"] += 1
         else:
@@ -123,4 +182,6 @@ def apply(documents, imam_names, imam_names_ar, table=None):
     for doc in documents:
         for row in doc.get("imams_from") or []:
             row.pop("_by_his_words", None)
+    if two:
+        counts.update(apply_two(documents, imam_names, imam_names_ar))
     return counts
