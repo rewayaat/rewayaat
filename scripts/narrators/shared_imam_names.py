@@ -9,6 +9,8 @@ finished documents, so it changes what these pages show and nothing about who is
   an Imam named    he is marked on the strip, the row is his, the scholar is quoted
   nobody says      the row reads as the book does, «Abū Jaʿfar», with no link
   not an Imam      the row says who the book says he is
+  named_too        an Imam the same entry also names in full keeps his own row and his mark:
+                   al-Khoei has Muḥammad al-Ṭabarī from «أبي الحسن» and from «علي بن موسى»
 """
 
 import json
@@ -65,7 +67,9 @@ def rows(held, item, roster):
         _join(new, row)
         out.append(new)
     # where his entry says which Imam the kunya is, the kunya alone is not a further one
-    told = {KUNYA[_ordinal(r)] for r in out if r.get("_by_his_words") and _ordinal(r) in KUNYA}
+    # (unless the entry lists the two apart: named_too)
+    told = {KUNYA[_ordinal(r)] for r in out if r.get("_by_his_words") and _ordinal(r) in KUNYA
+            and _ordinal(r) not in (item.get("named_too") or [])}
     out = [r for r in out if not (r.get("which_unsaid") and (r["name"], r["name_ar"]) in told)]
     merged = {}
     for row in out:
@@ -104,11 +108,13 @@ def apply(documents, imam_names, imam_names_ar, table=None):
             counts["men of the shared-kunya table not found, LOOK"] += 1
             continue
         doc["imams_from"] = rows(doc.get("imams_from") or [], item, by_id)
-        if item["imams"]:
-            doc["imam_ordinals"] = sorted({*(doc.get("imam_ordinals") or []), *item["imams"]})
+        marked = [*item["imams"], *(item.get("named_too") or [])]
+        if marked:
+            doc["imam_ordinals"] = sorted({*(doc.get("imam_ordinals") or []), *marked})
             life = doc.setdefault("life", {})
             life["imams"] = [imam_names[n] for n in doc["imam_ordinals"]]
             life["imams_ar"] = [imam_names_ar[n] for n in doc["imam_ordinals"]]
+        if item["imams"]:
             counts["men a scholar names the Imam for, quoted"] += 1
         else:
             counts["men whose books leave the Imam unnamed, kept in their words"] += 1

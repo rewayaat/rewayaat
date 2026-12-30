@@ -55,3 +55,10 @@ def test_a_quotation_that_is_not_in_the_book_stops_the_build():
     except SystemExit:
         return
     raise AssertionError("the build went on")
+
+
+def test_an_imam_the_entry_also_names_in_full_stays_beside_the_kunya():
+    doc = man(7, 8)
+    doc["imams_from"][1]["_by_his_words"] = True
+    assert run(doc, shared=[7], named_too=[8]) == [(None, "Abū al-Ḥasan"), ("i08", "Imam 8")]
+    assert doc["imams_from"][0]["which_unsaid"] and doc["imam_ordinals"] == [6, 8]
