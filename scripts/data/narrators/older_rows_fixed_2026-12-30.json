@@ -679,5 +679,37 @@
   "name": "al-Tali' al-Kubra",
   "do": "drop",
   "why": "a stray phrase of the first reading, not a man any book here names among his pupils"
+ },
+ {
+  "page": "n000509",
+  "side": "to",
+  "name": "حماد بن زياد",
+  "do": "name",
+  "name_ar": "حماد بن زيد",
+  "why": "the row leads to Ḥammād b. Zayd; «زياد» is a misprint"
+ },
+ {
+  "page": "n028836",
+  "side": "from",
+  "name": "عبد الرحمن بن زيد",
+  "do": "link",
+  "link": "n028129",
+  "why": "khoei:28307 names Muḥammad b. al-Fuḍayl among those who narrate from ʿAbd al-Raḥmān b. Zayd b. Aslam"
+ },
+ {
+  "page": "n000854",
+  "side": "from",
+  "name": "علي بن جعفر",
+  "do": "link",
+  "link": "n000688",
+  "why": "the row is ʿAlī b. Jaʿfar b. Muḥammad"
+ },
+ {
+  "page": "n000515",
+  "side": "from",
+  "name": "أحمد بن بشير",
+  "do": "link",
+  "link": "n026618",
+  "why": "Aḥmad b. Bashīr al-Barqī"
  }
 ]

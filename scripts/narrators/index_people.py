@@ -2770,6 +2770,9 @@ def document(person, source, headless):
         about the corpus and it is said as one. The rest are books we do hold, where the
         entry we stored does not carry the word.
         """
+        # The connector reads «verdicts» straight, and told a reader «al-Najāshī: reliable»
+        # where his notice says no such thing. What the page does not publish is not stated.
+        verdict["stated"] = False
         if reason == "no_entry" and verdict["book"] not in BOOKS_WITH_TEXT:
             reason = "book_not_held"
         held = unsourced.setdefault(verdict["book"], {
@@ -2817,8 +2820,7 @@ def document(person, source, headless):
                 continue
             REREAD[f"{verdict['grade']} read from the passage as {carried}"] += 1
             if carried != verdict["grade"]:
-                verdict = dict(verdict, grade=carried,
-                               said=GRADE_WORDS.get(carried, (carried,))[0])
+                verdict.update(grade=carried, said=GRADE_WORDS.get(carried, (carried,))[0])
         book = verdict["book"]
         held = stands.setdefault(book, {"book": book, "book_title": verdict["book_title"],
                                         "book_title_ar": verdict["book_title_ar"],

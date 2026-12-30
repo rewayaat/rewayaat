@@ -399,6 +399,18 @@
    "grade": "thiqa",
    "why": "Ibn Faḍḍāl's word is of ʿAmr b. Khālid, whose house is named in the same sentence, not of Hārūn b. Saʿd or Muḥammad b. Sālim",
    "quote": "ومنزل عمرو ابن خالد كان عند مسجد سماك، وذكر ابن فضال أنه ثقة"
+  },
+  {
+   "source_key": "khoei:31270",
+   "grade": "thiqa",
+   "why": "al-Khoei concludes the opposite",
+   "quote": "فالمتحصل أنه في نفسه ضعيف، وروايته عن أبي عبد الله لم تثبت"
+  },
+  {
+   "source_key": "fihrist:466",
+   "grade": "thiqa",
+   "why": "no word of trust or weakness for him stands in the entry",
+   "quote": "عبد الله بن موسى بن عبد الله بن الحسن بن الحسن بن أمير المؤمنين عليه السلام. له رسالة إلى المأمون وللمأمون جوابها"
   }
  ]
 }
