@@ -1,0 +1,1627 @@
+[
+ {
+  "group": "older5:000",
+  "primary": "n000479",
+  "other": "n067356",
+  "khoei_entry": "khoei:26642",
+  "sources": [
+   "najashi:483",
+   "tusi:1539",
+   "tusi:2842",
+   "khoei:26641",
+   "khoei:26642",
+   "khoei:26671",
+   "ardabili:481"
+  ],
+  "quote": "زكريا بن عبد الله: النقاض: تقدم آنفا. = زكريا بن عبد الله النقاض عنه وعن أبي عبد الله عليه السلام [قر] الكوفي [ق] الفياض أبو يحيى الذي روى عن أبي عبد الله وأبى الحسن عليهما السلام قال ابن نوح وروى عن أبي جعفر عليه السلام عنه أبان بن عثمان وأبو جعفر الأحول و الفضيل وعمرو",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:001",
+  "primary": "n000955",
+  "other": "n067169",
+  "khoei_entry": "khoei:33184",
+  "sources": [
+   "najashi:968",
+   "duafa:132",
+   "ardabili:1272",
+   "ardabili:1275",
+   "khoei:33179",
+   "khoei:33187",
+   "khoei:33332",
+   "fihrist:609",
+   "ardabili:1293",
+   "khoei:33184"
+  ],
+  "quote": "محمد بن علي بن إبراهيم بن محمد: قال النجاشي: \" محمد بن علي بن إبراهيم بن محمد الهمداني: روى عن أبيه، عن جده، عن الرضا عليه السلام، وروى إبراهيم بن هاشم، عن إبراهيم ابن محمد الهمداني، عن الرضا عليه السلام. أخبرنا أبو العباس أحمد بن = محمد بن علي بن إبراهيم بن محمد الهمداني روى عن أبيه عن جده عن الرضا عليه السلام. وروى إبراهيم بن هاشم، عن إبراهيم بن محمد الهمذاني، عن الرضا عليه السلام. أخبرنا أبو العباس أحمد بن علي بن نوح قال: حدثنا أبو القاسم جعفر بن محمد قال:",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:002",
+  "primary": "n001170",
+  "other": "n066973",
+  "khoei_entry": "ardabili:7865",
+  "sources": [
+   "najashi:1185",
+   "ardabili:7865",
+   "khoei:34223"
+  ],
+  "quote": "مسكين أبو الحكم بن مسكين كوفي ثقة ذكره سعد له كتاب (جش) وفى (صه) بن الحكم ثقة وفى (د) بن الحكم بن مسكين (جش) كوفي ثقة = مسكين [ بن الحكم ] أبو الحكم بن مسكين كوفي، ثقة، ذكره سعد له كتاب. باب النون",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:003",
+  "primary": "n001335",
+  "other": "n031592",
+  "khoei_entry": "ardabili:1953",
+  "sources": [
+   "fihrist:68",
+   "khoei:22272",
+   "khoei:37558",
+   "ardabili:1953"
+  ],
+  "quote": "إبراهيم بن يحيى له أصل روى عنه إبراهيم بن سليمان [ست] والظ انه غير إبراهيم بن يحيى أبى البلاد لأنه ذكرهما (س). = إبراهيم بن يحيى. له أصل، رواه حميد بن زياد، عن إبراهيم بن سليمان، عنه.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:004",
+  "primary": "n001388",
+  "other": "n036689",
+  "khoei_entry": "khoei:23901",
+  "sources": [
+   "fihrist:184",
+   "ardabili:182",
+   "khoei:23916",
+   "khoei:23901"
+  ],
+  "quote": "ثابت (بن) الضرير: له كتاب، ذكره ابن النديم. قاله الشيخ (139). = ثابت الضرير. له كتاب، ذكره ابن النديم.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:005",
+  "primary": "n001419",
+  "other": "n029708",
+  "khoei_entry": "fihrist:227",
+  "sources": [
+   "fihrist:227",
+   "khoei:25067",
+   "tusi:6206"
+  ],
+  "quote": "الحسن بن محمد، الداعي بالخير. له نوادر، رويناه بالاسناد الأول عن حميد، عنه. = الحسن بن محمد، الداعي بالخير.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:006",
+  "primary": "n001446",
+  "other": "n037080",
+  "khoei_entry": "khoei:25402",
+  "sources": [
+   "najashi:1392",
+   "fihrist:265",
+   "tusi:5804",
+   "tusi:6241",
+   "kashshi:529",
+   "ardabili:3171",
+   "ardabili:3379",
+   "ardabili:3388",
+   "khoei:24845",
+   "khoei:25394",
+   "khoei:25408",
+   "khoei:25419",
+   "khoei:25422",
+   "khoei:25427",
+   "khoei:25428",
+   "khoei:25402"
+  ],
+  "quote": "الحسين بن عبد الله (عبيد الله): ابن سهل: يأتي في الحسين بن عبيد الله. = الحسين بن عبد الله بن سهل 137، له كتاب المتعة. أخبرنا به أحمد بن عبدون، عن الحسين بن علي بن شيبان القزويني، عن علي بن حاتم، عنه.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:007",
+  "primary": "n001640",
+  "other": "n029765",
+  "khoei_entry": "fihrist:540",
+  "sources": [
+   "fihrist:540",
+   "tusi:5447",
+   "tusi:5701",
+   "kashshi:579",
+   "ardabili:4968",
+   "khoei:28177",
+   "khoei:28181",
+   "khoei:28185",
+   "khoei:29017",
+   "tusi:6348"
+  ],
+  "quote": "عبد الجبار، من أهل نهاوند 1. له كتاب، رويناه بالاسناد عن أحمد بن أبي عبد الله، عنه. = عبد الجبار، من أهل نهاوند، روى عنه البرقي.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:008",
+  "primary": "n002003",
+  "other": "n011906",
+  "khoei_entry": "khoei:31895",
+  "sources": [
+   "tusi:122",
+   "khoei:31895"
+  ],
+  "quote": "محمد بن إبراهيم المعروف بعلان: الكليني: خير، ذكره الشيخ في رجاله، فيمن لم يرو عنهم عليهم السلام (29). = محمد بن إبراهيم، المعروف بعلان الكليني، خير.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:009",
+  "primary": "n002466",
+  "other": "n042704",
+  "khoei_entry": "ardabili:418",
+  "sources": [
+   "ardabili:418",
+   "khoei:26044",
+   "tusi:668",
+   "ardabili:2989",
+   "khoei:24486",
+   "khoei:24524"
+  ],
+  "quote": "حنش بن المعتمر [ى] = حنش بن المعتمر. 5",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:010",
+  "primary": "n002592",
+  "other": "n008843",
+  "khoei_entry": "khoei:27870",
+  "sources": [
+   "tusi:3190",
+   "ardabili:587",
+   "khoei:27870"
+  ],
+  "quote": "صمد أبو محمد: من أصحاب الصادق (عليه السلام)، رجال الشيخ (45). = صمد أبو محمد [ق]",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:011",
+  "primary": "n003037",
+  "other": "n034547",
+  "khoei_entry": "khoei:32619",
+  "sources": [
+   "tusi:4184",
+   "ardabili:1161",
+   "ardabili:1198",
+   "khoei:32360",
+   "khoei:32361",
+   "khoei:32593",
+   "khoei:32619",
+   "ardabili:7100"
+  ],
+  "quote": "محمد بن خالد بن حنان: الجلاب، تقدم في محمد بن الحباب. = محمد بن خالد بن حنان الجلاب.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:012",
+  "primary": "n003355",
+  "other": "n066488",
+  "khoei_entry": "khoei:34859",
+  "sources": [
+   "tusi:1754",
+   "kashshi:300",
+   "ardabili:1563",
+   "ardabili:1572",
+   "khoei:34858",
+   "khoei:34859",
+   "khoei:34860",
+   "khoei:34862",
+   "khoei:35968",
+   "ardabili:8783"
+  ],
+  "quote": "ناجية أبو حبيب: سأل أبا عبد الله عليه السلام، فقال له: جعلني الله فداك، إن لي رحى أطحن فيها، وربما قمت في ساعة من الليل، وأعرف من الرحى أن الغلام قد نام، فاضرب الحائط لأوقظه، قال: نعم، أنت في طاعة الله عز وجل تطلب رزقه. رواه أحمد  = أبو حبيب ناجية. عنه مثنى الحناط في مشيخة (يه) في طريقه وقال أبو حبيب لأبي عبد الله عليه السلام في (يه) في باب المصلى يريد الحاجة في نسخة وأخرى أبو حبيب فاختة بالفاء ولعل الأول هو الصواب بقرينة المشيخة والله أعلم.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:013",
+  "primary": "n004759",
+  "other": "n031708",
+  "khoei_entry": "khoei:22956",
+  "sources": [
+   "khoei:22956",
+   "ardabili:2140"
+  ],
+  "quote": "أحمد بن يعقوب: الأصبهاني، أبو جعفر، روى عن أبي جعفر أحمد بن علوية، وروى عنه أحمد بن إبراهيم بن أبي رافع. التهذيب: الجزء 3، باب الدعاء في الزيادة تمام المائة ركعة، الحديث 244. = أحمد بن يعقوب الأصبهاني أبو جعفر روى أحمد بن إبراهيم بن أبي رافع عنه عن أبي جعفر أحمد بن علوية في [يب] في باب الدعاء بين الركعات.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:014",
+  "primary": "n005513",
+  "other": "n026881",
+  "khoei_entry": "khoei:23853",
+  "sources": [
+   "khoei:23853",
+   "tusi:230",
+   "ardabili:2662"
+  ],
+  "quote": "تلب (تلد) ابن ثعلبة: التميمي. وقيل: العنبري، من أصحاب رسول الله صلى الله عليه وآله، رجال الشيخ (5). = تلب بن ثعلبة التميمي وقيل العنبري في [ل] في نسخة صحيحة.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:015",
+  "primary": "n005569",
+  "other": "n032070",
+  "khoei_entry": "khoei:23934",
+  "sources": [
+   "khoei:23934",
+   "ardabili:2724"
+  ],
+  "quote": "ثقاف (ثقان) بن عمرو: ابن سميط، حليف بني عبد شمس، من أصحاب رسول الله صلى الله عليه وآله، رجال الشيخ (15). = ثقاف بن عمرو بن سميط حليف بنى عبد شمس [ل]",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:016",
+  "primary": "n005636",
+  "other": "n032109",
+  "khoei_entry": "khoei:24011",
+  "sources": [
+   "tusi:287",
+   "khoei:24011",
+   "ardabili:2777"
+  ],
+  "quote": "جدار: ولم ينسب، من أصحاب النبي صلى الله عليه وآله، رجال الشيخ (34). = جدار ولم ينسب [ل]",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:017",
+  "primary": "n005963",
+  "other": "n027364",
+  "khoei_entry": "khoei:24490",
+  "sources": [
+   "ardabili:2992",
+   "khoei:24490",
+   "tusi:1479",
+   "tusi:2389"
+  ],
+  "quote": "حبيب أبو عميرة: الأسكاف، كوفي تابعي، من أصحاب الباقر (عليه السلام)، رجال الشيخ (36)، وذكره في أصحاب الصادق (عليه السلام) (124). = حبيب، أبو عميرة الإسكاف، كوفي، تابعي.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:018",
+  "primary": "n006395",
+  "other": "n027689",
+  "khoei_entry": "ardabili:3236",
+  "sources": [
+   "ardabili:3236",
+   "khoei:25014",
+   "tusi:2300"
+  ],
+  "quote": "الحسن بن محمد أبو على القطان - الكوفي أسند عنه [ق] قال ابن عقدة قال على بن الحسن انه ثقة [صه] = الحسن بن محمد، أبو علي القطان الكوفي، أسند عنه.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:019",
+  "primary": "n006415",
+  "other": "n037001",
+  "khoei_entry": "khoei:25040",
+  "sources": [
+   "tusi:5798",
+   "ardabili:3438",
+   "khoei:25551",
+   "khoei:25040"
+  ],
+  "quote": "الحسن (الحسين) بن محمد بن حي: من أصحاب الهادي عليه السلام، رجال الشيخ (13). = الحسن بن محمد بن حي.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:020",
+  "primary": "n006899",
+  "other": "n037121",
+  "khoei_entry": "khoei:25669",
+  "sources": [
+   "tusi:6199",
+   "ardabili:3422",
+   "khoei:25520",
+   "khoei:25669"
+  ],
+  "quote": "الحسين (بن) الغزال: الكنتجي: يروي عن العياشي. رجال الشيخ في من لم يرو عنهم عليهم السلام (12). = الحسين الغزال الكنتجي يروى عن - العياشي [لم]",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:021",
+  "primary": "n007056",
+  "other": "n037160",
+  "khoei_entry": "khoei:25780",
+  "sources": [
+   "tusi:2604",
+   "ardabili:3547",
+   "khoei:25827",
+   "khoei:25780"
+  ],
+  "quote": "الحكم (الحكيم) بن أيوب: من أصحاب الصادق عليه السلام، رجال الشيخ (341). وعده البرقي أيضا في أصحاب الصادق عليه السلام. = الحكم بن أيوب [ق]",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:022",
+  "primary": "n007657",
+  "other": "n032800",
+  "khoei_entry": "khoei:26550",
+  "sources": [
+   "tusi:1522",
+   "tusi:2766",
+   "khoei:26550",
+   "ardabili:4010"
+  ],
+  "quote": "رفيد مولى بني هبيرة: من أصحاب الباقر عليه السلام، رجال الشيخ (4) قائلا: \" روى عنه (الباقر) عليه السلام وعن أبي عبد الله عليه السلام، وروى عنه أبو خالد القماط \". وعده في أصحاب الصادق عليه السلام (49) قائلا: \" مولى أبي هبيرة كوفي \". = رفيد (رفيع خ) مولى بنى هبيرة روى عنه وعن أبي عبد الله عليه السلام روى عنه أبو خالد - القماط [قر] كوفي [ق]",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:023",
+  "primary": "n008130",
+  "other": "n037489",
+  "khoei_entry": "khoei:27115",
+  "sources": [
+   "tusi:730",
+   "ardabili:4357",
+   "khoei:27002",
+   "khoei:27115"
+  ],
+  "quote": "سعيد (سعد) بن مسعود: الثقفي: قال النجاشي في ترجمة إبراهيم بن محمد بن سعيد بن هلال: سعد (سعيد) بن مسعود أخو أبي عبيد بن مسعود، عم المختار ولاه أمير المؤمنين عليه السلام المدائن، وهو الذي لجأ إليه الحسن عليه السلام يوم ساباط. وذكر ا = سعيد بن مسعود الثقفي [ى]",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:024",
+  "primary": "n008465",
+  "other": "n008466",
+  "khoei_entry": "khoei:27502",
+  "sources": [
+   "tusi:1566",
+   "tusi:3070",
+   "khoei:27501",
+   "ardabili:4569",
+   "ardabili:4571",
+   "khoei:27502",
+   "khoei:27504",
+   "khoei:27514"
+  ],
+  "quote": "سنان أبو عبد الله بن سنان: مولى قريش، من أصحاب الباقر عليه السلام، رجال الشيخ (17). واستظهر بعضهم أن كلمة (ابن سنان) صفة لعبد الله، والمراد: سنان والد عبد الله بن سنان، فلم يذكر اسم والد سنان وأنه مجهول، واستشهد على ذلك بما ذكره ا = سنان، أبو عبد الله بن سنان، مولى قريش.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:025",
+  "primary": "n037500",
+  "other": "n057572",
+  "khoei_entry": "khoei:27131",
+  "sources": [
+   "tusi:2933",
+   "khoei:27131",
+   "ardabili:4367"
+  ],
+  "quote": "سعيد بن هلال: الدمشقي (الثقفي) الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (49). = سعيد بن هلال الدمشقي الكوفي [ق]",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:026",
+  "primary": "n008714",
+  "other": "n033140",
+  "khoei_entry": "khoei:27722",
+  "sources": [
+   "najashi:567",
+   "fihrist:413",
+   "tusi:6274",
+   "ardabili:4724",
+   "khoei:27722",
+   "khoei:27740",
+   "khoei:27796",
+   "ardabili:4690"
+  ],
+  "quote": "صالح أبو خالد: القماط: يأتي في صالح بن خالد القماط. = صالح أبو خالد القماط [جش] له كتاب [د] ويأتي عن [جش] ابن خالد القماط وعن [ست] صالح القماط",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:027",
+  "primary": "n008796",
+  "other": "n015021",
+  "khoei_entry": "khoei:27846",
+  "sources": [
+   "khoei:27846",
+   "tusi:393",
+   "khoei:35824"
+  ],
+  "quote": "صدى أبو أمامة: من أصحاب رسول الله (صلى الله عليه وآله)، رجال الشيخ (2). وذكره بكنيته في الكنى، في أصحاب علي (عليه السلام) (44)، قائلا: \" أبو أمامة، له صحبة، وكان معاوية وضع عليه الحرس لئلا يهرب إلى علي (عليه السلام) \". أقول: ويظهر = صدي، أبو امامة.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:028",
+  "primary": "n009175",
+  "other": "n067411",
+  "khoei_entry": "ardabili:5077",
+  "sources": [
+   "tusi:5854",
+   "khoei:28365",
+   "khoei:28374",
+   "ardabili:5077"
+  ],
+  "quote": "عبد الرحمن بن محمد (دى) = عبد الرحمان بن محمد.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:029",
+  "primary": "n010220",
+  "other": "n067214",
+  "khoei_entry": "khoei:29729",
+  "sources": [
+   "kashshi:247",
+   "khoei:29729",
+   "tusi:836"
+  ],
+  "quote": "علقمة بن قيس: ذكره الشيخ في أصحاب أمير المؤمنين عليه السلام مرتين فتارة (72)، قائلا: \" علقمة بن قيس \"، وأخرى (115)، قائلا: \" علقمة بن قيس قتل بصفين وأخوه أبي بن قيس \". وقال الكشي (36 - 38) علقمة، وأبي، والحارث بنو قيس. \" روى يحيى  = علقمة بن قيس.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:030",
+  "primary": "n011216",
+  "other": "n026950",
+  "khoei_entry": "khoei:31063",
+  "sources": [
+   "khoei:31063",
+   "tusi:440"
+  ],
+  "quote": "عويمر أبو الدرداء: من أصحاب رسول الله صلى الله عليه وآله، رجال الشيخ (39). = عويمر، أبو الدرداء.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:031",
+  "primary": "n011418",
+  "other": "n038529",
+  "khoei_entry": "khoei:31367",
+  "sources": [
+   "tusi:3992",
+   "ardabili:6458",
+   "ardabili:6480",
+   "khoei:31323",
+   "khoei:31367"
+  ],
+  "quote": "الفضيل (الفضل) بن مرزوق: العنزي الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (17). = الفضيل بن مرزوق العنزي الكوفي (ق)",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:032",
+  "primary": "n011689",
+  "other": "n027461",
+  "khoei_entry": "ardabili:6628",
+  "sources": [
+   "ardabili:6628",
+   "khoei:31633",
+   "tusi:1686",
+   "tusi:4073"
+  ],
+  "quote": "كامل صاحب السابري كوفي (قر. ق) = كامل، صاحب السابري، كوفي.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:033",
+  "primary": "n012771",
+  "other": "n034656",
+  "khoei_entry": "khoei:32975",
+  "sources": [
+   "tusi:4314",
+   "khoei:32975",
+   "ardabili:7305"
+  ],
+  "quote": "محمد بن عبد الرحمان السلمي: الكوفي: أسند عنه، من أصحاب الصادق عليه السلام، رجال الشيخ (216). = محمد بن عبد الرحمن السلمي الكوفي أسند عنه (ق)",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:034",
+  "primary": "n013649",
+  "other": "n028907",
+  "khoei_entry": "khoei:34030",
+  "sources": [
+   "khoei:34030",
+   "tusi:4500"
+  ],
+  "quote": "محمد مولى بني رواس: كوفي، روى عن إسحاق بن يزيد، من أصحاب الصادق عليه السلام، رجال الشيخ (402)، = محمد، مولى بنى رواس، كوفي، روى عنه إسحاق بن يزيد.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:035",
+  "primary": "n013806",
+  "other": "n034919",
+  "khoei_entry": "khoei:34224",
+  "sources": [
+   "tusi:1747",
+   "khoei:34224",
+   "ardabili:7867"
+  ],
+  "quote": "مسكين بن عبد الله: من أصحاب الباقر عليه السلام، رجال الشيخ (55)، = مسكين بن عبد (قر)",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:036",
+  "primary": "n014129",
+  "other": "n028928",
+  "khoei_entry": "ardabili:8084",
+  "sources": [
+   "ardabili:8084",
+   "khoei:34622",
+   "tusi:4539"
+  ],
+  "quote": "موسى أبو الحسن العجلي روى عنهما روى عنه على بن شجرة (ق) = موسى، أبو الحسن العجلي، روى عنهما عليهما السلام، روى عنه علي ابن شجرة.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:037",
+  "primary": "n015326",
+  "other": "n029217",
+  "khoei_entry": "khoei:36288",
+  "sources": [
+   "khoei:36288",
+   "tusi:5004",
+   "ardabili:8964"
+  ],
+  "quote": "أبو الصفر (أبو الصقر): الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (23). = أبو الصفر الكوفي (ق)",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:038",
+  "primary": "n015472",
+  "other": "n029846",
+  "khoei_entry": "ardabili:9093",
+  "sources": [
+   "fihrist:1562",
+   "ardabili:9093",
+   "khoei:36509",
+   "khoei:36517",
+   "tusi:6532"
+  ],
+  "quote": "أبو عمر الضرير عنه حميد لم. ست) له نوادر (ست) = أبو عمر، الضرير، روى عنه حميد.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:039",
+  "primary": "n016276",
+  "other": "n029236",
+  "khoei_entry": "khoei:37452",
+  "sources": [
+   "khoei:37452",
+   "tusi:5031"
+  ],
+  "quote": "أم الحسن بنت عبد الله: ابن محمد بن علي بن الحسين عليهما السلام، من أصحاب الصادق، رجال الشيخ (1). = أم الحسن، بنت عبد الله بن محمد بن علي بن الحسين عليهم السلام.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:040",
+  "primary": "n019223",
+  "other": "n036640",
+  "khoei_entry": "khoei:23687",
+  "sources": [
+   "tusi:214",
+   "ardabili:2557",
+   "ardabili:2588",
+   "khoei:23732",
+   "khoei:23687"
+  ],
+  "quote": "بشر (بشير) بن عاصم: صاحب النبي صلى الله عليه وآله، ذكر الغارات، من أصحاب رسول الله صلى الله عليه وآله، رجال الشيخ (16). = بشر بن عاصم، 5 صاحب النبي صلى الله عليه وآله، ذكر الغارات.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:041",
+  "primary": "n021180",
+  "other": "n036945",
+  "khoei_entry": "khoei:24801",
+  "sources": [
+   "ardabili:3148",
+   "khoei:25364",
+   "khoei:24801"
+  ],
+  "quote": "الحسن (الحسين) بن شاذان: الواسطي: روى الكليني في كتاب الروضة من الكافي: الحديث 346، بسنده عن محمد بن سالم بن أبي سلمة، عن الحسن بن شاذان الواسطي، قال كتبت إلى أبي الحسن الرضا (عليه السلام) أشكوا جفاء أهل واسط، وحملهم علي، وكانت عص = الحسن بن شاذان الواسطي في نسخة و أخرى الحسين روى محمد بن سالم (مسلم خ) بن (عن خ) أبى سلمة عنه عن أبي الحسن الرضا عليه السلام بعد حديث على بن الحسين عليهما السلام مع يزيد عليه اللعنة في كتاب الروضة.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:042",
+  "primary": "n026855",
+  "other": "n036513",
+  "khoei_entry": "khoei:23170",
+  "sources": [
+   "tusi:178",
+   "ardabili:2259",
+   "khoei:23170"
+  ],
+  "quote": "أسعد أبو أمامة: (العرني) بن سهل بن حنيف: من أصحاب رسول الله صلى الله عليه وآله، رجال الشيخ (58). وذكره في الكنى من أصحاب علي عليه السلام (44) قائلا: \" أبو أمامة، له صحبة، وكان معاوية وضع عليه الحرس، لئلا يهرب إلى علي عليه السلام \" = أسعد، أبو امامة بن سهل بن حنيف.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:043",
+  "primary": "n027256",
+  "other": "n057560",
+  "khoei_entry": "khoei:26435",
+  "sources": [
+   "tusi:1246",
+   "khoei:26435",
+   "ardabili:3936"
+  ],
+  "quote": "رباح (رياح) بن عبيدة: الهمداني: من أصحاب السجاد عليه السلام، رجال الشيخ (6). = رباح بن عبيدة الهمداني [ين]",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:044",
+  "primary": "n027261",
+  "other": "n060663",
+  "khoei_entry": "khoei:26909",
+  "sources": [
+   "tusi:1260",
+   "khoei:26909"
+  ],
+  "quote": "سالم مولى عمر (عمرو): ابن عبد الله، من أصحاب السجاد عليه السلام، رجال الشيخ (8). = سالم، مولى عمر بن عبد الله. 1",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:045",
+  "primary": "n028499",
+  "other": "n033770",
+  "khoei_entry": "khoei:29685",
+  "sources": [
+   "tusi:3851",
+   "khoei:29685",
+   "ardabili:5720"
+  ],
+  "quote": "عكرمة بن بريد: البجلي (العجلي) الأحمسي: كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (640). = عكرمة بن بريد البجلي الأحمسي كوفي (ق)",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:046",
+  "primary": "n028573",
+  "other": "n067728",
+  "khoei_entry": "khoei:31286",
+  "sources": [
+   "tusi:3978",
+   "ardabili:6467",
+   "khoei:31349",
+   "khoei:31286"
+  ],
+  "quote": "الفضل (الفضيل) بن سليمان: المدائني: من أصحاب الصادق عليه السلام، رجال الشيخ (3). = الفضل بن سليمان المدائني.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:047",
+  "primary": "n029107",
+  "other": "n039029",
+  "khoei_entry": "khoei:34924",
+  "sources": [
+   "tusi:4801",
+   "tusi:4803",
+   "ardabili:8214",
+   "ardabili:8216",
+   "khoei:34922",
+   "khoei:34924"
+  ],
+  "quote": "نصر بن عبد الرحمن: العبدي الكوفي، عده الشيخ من أصحاب الصادق عليه السلام. كذا في نسخة الميرزا في رجاليه، ونسخة المولى القهبائي، ونسخة الرجال المطبوعة خالية عن ذكره. = نصر بن عبد الرحمن العبدي الكوفي (ق)",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:048",
+  "primary": "n029491",
+  "other": "n039178",
+  "khoei_entry": "khoei:36095",
+  "sources": [
+   "tusi:5630",
+   "khoei:36095"
+  ],
+  "quote": "أبو حمزة مولاه (الرضا عليه السلام): من أصحاب الرضا عليه السلام، رجال الشيخ (14). = أبو حمزة، مولاه.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:049",
+  "primary": "n030143",
+  "other": "n035824",
+  "khoei_entry": "ardabili:9255",
+  "sources": [
+   "fihrist:1586",
+   "ardabili:9255"
+  ],
+  "quote": "أبو همام له مسائل عنه أحمد بن محمد بن عيسى (ست) اسمه إسماعيل بن همام (صه) = أبو همام 5. له مسائل، أخبرنا بها جماعة، عن أبي المفضل، عن ابن بطة، عن أحمد ابن محمد بن عيسى، عنه.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:050",
+  "primary": "n031495",
+  "other": "n066405",
+  "khoei_entry": "khoei:26181",
+  "sources": [
+   "tusi:2674",
+   "khoei:26181",
+   "khoei:26183",
+   "khoei:26184",
+   "ardabili:3780"
+  ],
+  "quote": "خداش (خراش) بن إبراهيم: الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (67). = خداش بن إبراهيم الكوفي [ق]",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:051",
+  "primary": "n031664",
+  "other": "n067336",
+  "khoei_entry": "khoei:22686",
+  "sources": [
+   "ardabili:2066",
+   "tusi:5777",
+   "khoei:22686"
+  ],
+  "quote": "أحمد بن الفضل: من أصحاب الهادي عليه السلام، رجال الشيخ (26). = أحمد بن الفضل [دى]",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:052",
+  "primary": "n031699",
+  "other": "n039568",
+  "khoei_entry": "khoei:33752",
+  "sources": [
+   "ardabili:2128",
+   "khoei:22912",
+   "khoei:22913",
+   "khoei:33752",
+   "khoei:33755",
+   "tusi:5538",
+   "tusi:5566",
+   "ardabili:7673"
+  ],
+  "quote": "محمد بن منصور بن نصر: الخزاعي، عده الشيخ في رجاله من أصحاب الرضا عليه السلام مرتين، مضيفا إليه في الثاني قوله: ويقال أحمد بن منصور (29) و (56). وعده البرقي من أصحاب الكاظم عليه السلام. = محمد بن منصور بن نصر الخزاعي.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:053",
+  "primary": "n031976",
+  "other": "n036647",
+  "khoei_entry": "khoei:23697",
+  "sources": [
+   "ardabili:2563",
+   "khoei:23738",
+   "khoei:23697"
+  ],
+  "quote": "بشر (بشير) بن عمر (عمرو) الهمداني: قال الكشي قبل ترجمة سلمان الفارسي (1) بقليل: \" محمد بن مسعود العياشي وأبو عمرو بن عبد العزيز قالا: حدثنا محمد بن نصير قال: حدثنا محمد ابن عيسى، عن أبي الحسن الغزلي، عن غياث الهمداني، (عن بشير بن  = بشر بن عمر الهمداني في [كش] عن أمير المؤمنين عليه السلام ما يدل على أنه من شرطة الخميس لكن بسند غير تقى",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:054",
+  "primary": "n033141",
+  "other": "n033156",
+  "khoei_entry": "khoei:27723",
+  "sources": [
+   "ardabili:4691",
+   "tusi:5431",
+   "duafa:69",
+   "ardabili:4720",
+   "ardabili:4721",
+   "khoei:27723",
+   "khoei:27770",
+   "khoei:27771",
+   "khoei:27772",
+   "khoei:27798"
+  ],
+  "quote": "صالح أبو محمد: يأتي في صالح المكنى أبا محمد. = صالح أبو محمد له روايات عنه القاسم بن إسماعيل وأحمد بن ميثم [ست]",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:055",
+  "primary": "n033192",
+  "other": "n037727",
+  "khoei_entry": "ardabili:4778",
+  "sources": [
+   "ardabili:4778",
+   "tusi:5161",
+   "khoei:27871",
+   "khoei:27872"
+  ],
+  "quote": "صندل الذي روى عنه الحسن بن علي بن فضال في [ظم] في نسخة قديمة صحيحة. الحسن بن علي بن أبي حمزة عن أبيه عن صندل عن زيد الشحام في [في] في باب الحمام بعد كتاب الدواجن. عنه عن صندل عن عبد الرحمن بن الحجاج في [يب] في باب الديون روى هذا ا = صندل، الذي روى عنه الحسن بن علي بن فضال.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:056",
+  "primary": "n033518",
+  "other": "n036135",
+  "khoei_entry": "khoei:28805",
+  "sources": [
+   "ardabili:5304",
+   "tusi:822",
+   "khoei:28805"
+  ],
+  "quote": "عبد الله بن زيد: من أصحاب أمير المؤمنين (عليه السلام)، رجال الشيخ (58). ونسب الميرزا، والسيد التفريشي، والمولى القهبائي إلى رجال الشيخ: عده من أصحاب رسول الله (صلى الله عليه وآله)، إلا أن الموجود في المطبوع منه عبد الله بن يزيد (4 = عبد الله بن زيد (ل. ى)",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:057",
+  "primary": "n033562",
+  "other": "n038044",
+  "khoei_entry": "khoei:28969",
+  "sources": [
+   "ardabili:5381",
+   "khoei:28969"
+  ],
+  "quote": "عبد الله بن عمرو (عمير): ابن الحارث: يأتي عن الكشي في ترجمة محمد بن أبي زينب رواية داود بن أبي يزيد العطار، عمن حدثه من أصحابنا، عن أبي عبد الله (عليه السلام)، قال في قول الله عز وجل: (هل أنبئكم على من تنزل الشياطين تنزل على كل أف = عبد الله بن عمرو بن الحرث في (كش) قال سعد عن أحمد بن محمد بن عيسى وأحمد بن - الحسن بن فضال ومحمد بن الحسين بن أبي الخطاب ويعقوب بن يزيد عن الحسن بن علي بن فضال عن داود بن أبي يزيد العطار عمن حدثه من أصحابنا عن أبي عبد الله عليه ال",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:058",
+  "primary": "n033771",
+  "other": "n038166",
+  "khoei_entry": "khoei:29686",
+  "sources": [
+   "ardabili:5721",
+   "khoei:29686"
+  ],
+  "quote": "عكرمة بن بريد (يزيد): الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (641). = عكرمة بن بريد الكوفي (ق)",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:059",
+  "primary": "n035266",
+  "other": "n067343",
+  "khoei_entry": "ardabili:8546",
+  "sources": [
+   "ardabili:8546",
+   "tusi:5918",
+   "khoei:35477"
+  ],
+  "quote": "يحيى بن محمد (دى) = يحيى بن محمد.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:060",
+  "primary": "n035639",
+  "other": "n036023",
+  "khoei_entry": "ardabili:9024",
+  "sources": [
+   "ardabili:9024",
+   "khoei:36396",
+   "tusi:5014"
+  ],
+  "quote": "أبو عبد الله الذي روى عنه سيف بن عميرة (ق) = أبو عبد الله، الذي روى عنه سيف بن عميرة.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:061",
+  "primary": "n036157",
+  "other": "n037550",
+  "khoei_entry": "khoei:27436",
+  "sources": [
+   "tusi:2990",
+   "khoei:27271",
+   "khoei:27436"
+  ],
+  "quote": "سليمان بن مروان: تقدم في سلمان بن مروان. = سليمان بن مروان.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:062",
+  "primary": "n036746",
+  "other": "n041337",
+  "khoei_entry": "khoei:24261",
+  "sources": [
+   "khoei:24261",
+   "ardabili:2902"
+  ],
+  "quote": "جعفر بن نجيح: الكندي، روى عن أحمد بن عبيد الله العمري، وروى عنه أبو الحسن الكناني. الكافي: الجزء 1، كتاب الحجة 4، باب أن الأئمة (عليهم السلام) لم يفعلوا شيئا ولا يفعلون إلا بعهد من الله عز وجل، وأمر منه 61، الحديث 2. = جعفر بن نجيح الكندي. روى أبو الحسن الكناني عنه عن محمد بن أحمد بن عبد الله العمرى عن أبيه عن جده عن أبي عبد الله عليه السلام في [في] في باب ان الأئمة عليهم السلام لم يفعلوا شيئا ولا يفعلون الا بعهد من الله عز وجل.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:063",
+  "primary": "n036947",
+  "other": "n036949",
+  "khoei_entry": "khoei:24809",
+  "sources": [
+   "tusi:2305",
+   "ardabili:3152",
+   "ardabili:3365",
+   "khoei:24807",
+   "khoei:25373",
+   "khoei:24809"
+  ],
+  "quote": "الحسن (الحسين) بن شهاب: الواسطي: من أصحاب الصادق (عليه السلام)، رجال الشيخ (40). = الحسن بن شهاب الواسطي.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:064",
+  "primary": "n036976",
+  "other": "n057423",
+  "khoei_entry": "khoei:24875",
+  "sources": [
+   "khoei:24875",
+   "tusi:6233",
+   "ardabili:3184"
+  ],
+  "quote": "الحسن بن علي بن أحمد: الصائغ، رجال الشيخ في من لم يرو عنهم عليهم السلام (46). وهو من مشايخ الصدوق - قدس سره - ترضى عليه، روى عن أحمد بن محمد بن سعيد الكوفي. العلل: الباب 104، العلة التي من أجلها صار النبي صلى الله عليه وآله أفضل ا = الحسن بن علي بن أحمد الصائغ [لم]",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:065",
+  "primary": "n037032",
+  "other": "n040475",
+  "khoei_entry": "khoei:25125",
+  "sources": [
+   "khoei:25125",
+   "tusi:2318",
+   "ardabili:3275",
+   "khoei:25637"
+  ],
+  "quote": "الحسن (الحسين) بن هارون: الكوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (53). = الحسن بن هارون الكوفي [ق. ق]",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:066",
+  "primary": "n037566",
+  "other": "n043932",
+  "khoei_entry": "khoei:27352",
+  "sources": [
+   "khoei:27352",
+   "ardabili:4496"
+  ],
+  "quote": "سليمان بن جعفر: وليس بالجعفري: روى عن أبي عبد الله عليه السلام، وروى عنه الحسن ابن حازم الكلبي ابن أخت هشام بن سالم. الفقيه: الجزء 4، باب رسم الوصية، الحديث 482. ورواها الكليني في الكافي: الجزء 7، كتاب الوصايا 1، باب الوصية، وما أ = سليمان بن جعفر وليس بالجعفري.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:067",
+  "primary": "n039598",
+  "other": "n057079",
+  "khoei_entry": "ardabili:8290",
+  "sources": [
+   "ardabili:8290",
+   "ardabili:8291",
+   "tusi:1764",
+   "tusi:4853"
+  ],
+  "quote": "وردان أبو خالد الكابلي الأصغر روى عنه وعن أبي عبد الله عليه السلام والكبير اسمه = وردان، أبو خالد الكابلي الأصغر، روى عنه وعن أبي عبد الله عليهما السلام، والكبير اسمه كنكر.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:068",
+  "primary": "n066950",
+  "other": "n077555",
+  "khoei_entry": "khoei:29155",
+  "sources": [
+   "fihrist:477",
+   "khoei:29155"
+  ],
+  "quote": "عبد الله بن يحيى: قال الشيخ (462): \" عبد الله بن يحيى، له كتاب، عن أبي البختري وهب ابن وهب صاحب المغازي، وتزوج جعفر الصادق (عليه السلام) (أبو عبد الله خ) بأمه، أعني أم وهب بن وهب، وكان قاضي القضاة ببغداد من قبل الرشيد، وكان ضعيفا  = عبد الله بن يحيى، له كتاب، عن أبي البختري وهب بن وهب، صاحب المغازي 2. وتزوج جعفر الصادق عليه السلام م وهب بن وهب، وكان قاضي القضاة ببغداد من قبل الرشيد، وكان ضعيفا لا يعول على ما ينفرد به. أخبرنا بهذا الكتاب جماعة عن أبي المفضل، ع",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:069",
+  "primary": "n000201",
+  "other": "n073771",
+  "khoei_entry": "khoei:23073",
+  "sources": [
+   "najashi:204",
+   "ardabili:2207",
+   "khoei:23073"
+  ],
+  "quote": "إسحاق بن الحسن: قال النجاشي: \" إسحاق بن الحسن بن بكران، أبو الحسين العقرابي (الفرائي) (العقراني) التمار: كثير السماع، ضعيف في مذهبه، رأيته في الكوفة، وهو مجاور، وكان يروى كتاب الكليني، عنه، وكان في هذا الوقت غلوا (علوا)، فلم أسمع  = إسحاق بن الحسن بن بكران أبو الحسين العقرائي التمار كثير السماع، ضعيف في مذهبه، رأيته بالكوفة وهو مجاور، وكان يروي كتاب الكليني عنه، وكان في هذا الوقت علوا فلم أسمع منه شيئا. له كتاب الرد على الغلاة، وكتاب نفي السهو عن النبي صلى ال",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:070",
+  "primary": "n000978",
+  "other": "n067360",
+  "khoei_entry": "khoei:33163",
+  "sources": [
+   "najashi:992",
+   "tusi:4344",
+   "khoei:33163",
+   "khoei:37610",
+   "ardabili:1266"
+  ],
+  "quote": "محمد بن عطية الحناط: قال النجاشي: \" محمد بن عطية الحناط، أخو الحسن (الحسين) وجعفر: كوفي، روى عن أبي عبد الله عليه السلام، وهو صغير، له كتاب. أخبرنا أحمد بن محمد، قال: حدثنا أحمد بن محمد بن سعيد، قال: حدثنا أحمد بن يوسف بن يعقوب ال = محمد بن عطية الحناط الكوفي أخو الحسن وجعفر كوفي روى عن أبي عبد الله عليه السلام وهو صغير (جش. صه) لكن فيها وفى كتاب ابن داود وهو ضعيف والظاهر أنه تصحيف وانه ثقة كما تقدم هنا وفى أحبه الحسن أيضا ثم",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:071",
+  "primary": "n003455",
+  "other": "n031600",
+  "khoei_entry": "khoei:22312",
+  "sources": [
+   "tusi:4946",
+   "ardabili:1687",
+   "khoei:22312",
+   "khoei:35446",
+   "khoei:37079",
+   "ardabili:1963"
+  ],
+  "quote": "الأجلح بن عبد الله: = يحيى بن عبد الله بن معاوية. ابن معاوية: أبو حجية الكندي، اسمه يحيى. عده الشيخ في أصحاب الصادق عليه السلام (41) في المسمين ب (يحيى). قال الشيخ المفيد في كتاب الكافية، في إبطال توبة الخاطئة، بعد ذكر حديث سنده ه = أجلح بن عبد الله أبو حجية الكندي وثقه ابن معين وغيره وضعفه النسائي وهو شيعي مات سنه 145 ذكره بذلك الذهبي في مختصره",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:072",
+  "primary": "n001291",
+  "other": "n039263",
+  "khoei_entry": "khoei:36796",
+  "sources": [
+   "najashi:1308",
+   "tusi:5010",
+   "ardabili:9254",
+   "khoei:36088",
+   "khoei:36797",
+   "khoei:36798",
+   "khoei:36796"
+  ],
+  "quote": "أبو هلال: له كتاب، رواه أبو المفضل محمد بن عبد الله، قال: حدثنا حميد بن زياد، قال: حدثنا الحسن بن محمد بن سماعة، قال: حدثنا محمد بن أبي عمير، عن أبي هلال بكتابه، ذكره المولى عناية الله القهبائي عن النجاشي، ولم نجد ذلك في شئ من الن = أبو هلال له كتاب رواه أبو المفضل محمد بن عبد الله قال: حدثنا حميد بن زياد قال: حدثنا حسن بن محمد بن سماعة قال: حدثنا محمد بن أبي عمير عن أبي هلال بكتابه.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:073",
+  "primary": "n032056",
+  "other": "n036686",
+  "khoei_entry": "khoei:23875",
+  "sources": [
+   "tusi:617",
+   "ardabili:2681",
+   "khoei:23875"
+  ],
+  "quote": "ثابت (الأنصاري) البناني: يكنى أبا فضالة، من أهل بدر، قتل معه (علي) عليه السلام بصفين، من أصحاب علي عليه السلام، رجال الشيخ (3). ذكره العلامة: (4) من باب 1، من فصل الثاء، وابن داود (271) في القسم الأول من كتابيهما. فإن كان الوجه في = ثابت البناني، يكنى أبا فضالة، من أهل بدر، قتل معه عليه السلام بصفين.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:074",
+  "primary": "n032555",
+  "other": "n037161",
+  "khoei_entry": "khoei:25785",
+  "sources": [
+   "tusi:342",
+   "ardabili:3551",
+   "khoei:25832",
+   "khoei:25785"
+  ],
+  "quote": "الحكم (الحكيم) بن حزام: أبو خالد عم الزبير بن العوام، مات سنة ستين، وكان له مائة وعشرون سنة، من أصحاب رسول الله صلى الله عليه وآله، رجال الشيخ (47). = حكيم بن حزام، أبو خالد، عم الزبير بن العوام، مات سنة ستين وكان له مائة وعشرون سنة.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:075",
+  "primary": "n031943",
+  "other": "n036618",
+  "khoei_entry": "khoei:23617",
+  "sources": [
+   "ardabili:2513",
+   "khoei:23617",
+   "khoei:23618"
+  ],
+  "quote": "بريدة (بريد) الأسلمي: من السابقين الذين رجعوا إلى أمير المؤمنين عليه السلام: قاله المفضل بن شاذان. ذكره الكشي، في ترجمة أبي أيوب الأنصاري (6) وتقدم في البراء بن مالك. وهو من الاثني عشر الذين أنكروا على أبي بكر. ذكره البرقي في آخر  = بريدة الأسلمي من السابقين الذين رجعوا إلى أمير المؤمنين عليه السلام قاله الفضل عنه [كش] وفي [صه] بريد كما تقدم وفي [ل] بريدة بن الخضيب الأسلمي وقيل أبو الخضيب وفي [يه] بريدة بن الخضيب الأسلمي الخزاعي مدني عربي",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:076",
+  "primary": "n033559",
+  "other": "n038031",
+  "khoei_entry": "khoei:28938",
+  "sources": [
+   "ardabili:5372",
+   "khoei:28938"
+  ],
+  "quote": "عبد الله (عبيد الله) بن علي بن أبي رافع: مولى رسول الله (صلى الله عليه وآله)، من أصحاب رسول الله (صلى الله عليه وآله)، نسبه ابن داود في (873) من القسم الأول إلى رجال الشيخ، والظاهر أنه سهو، فقد ذكر الشيخ في أصحاب علي (عليه السلام) = عبد الله بن علي بن أبي رافع مولى رسول الله صلى الله عليه وآله (د)",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:077",
+  "primary": "n012762",
+  "other": "n034655",
+  "khoei_entry": "khoei:32965",
+  "sources": [
+   "tusi:4312",
+   "khoei:32965",
+   "ardabili:7301"
+  ],
+  "quote": "محمد بن عبد الرحمن بن أبي بكر: المليكي الجذعاني، القرشي التيمي، أبو غرارة المكي، أسند عنه، من أصحاب الصادق عليه السلام، رجال الشيخ (214). = محمد بن عبد الرحمن بن أبي بكر المليكي الجذعاني القرشي التميمي أبو غرارة المكي أسند عنه (ق)",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:078",
+  "primary": "n032022",
+  "other": "n036666",
+  "khoei_entry": "khoei:23791",
+  "sources": [
+   "ardabili:2625",
+   "khoei:23791"
+  ],
+  "quote": "بكر بن عبد الله: الأزدي: شريك أبى حمزة الثمالي، روى عن أبي عبد الله عليه السلام، وروى عنه عبد الله بن مسكان. الكافي: الجزء 4، كتاب الحج، باب دعاء الدم 156، الحديث 3. = بكر بن عبد الله الأزدي شريك أبى حمزة الثمالي. عبد الله بن مسكان عنه عن أبي عبد الله عليه السلام في [في] في باب دعاء الدم في كتاب الحج.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:079",
+  "primary": "n067190",
+  "other": "n067357",
+  "khoei_entry": "khoei:28034",
+  "sources": [
+   "tusi:18",
+   "khoei:28034",
+   "khoei:29007",
+   "ardabili:595"
+  ],
+  "quote": "عامر بن كثير السراج: وكان من دعاته (الحسين) (عليه السلام)، من أصحاب الحسين (عليه السلام)، رجال الشيخ (3). وعده البرقي، في أصحاب الحسين (عليه السلام)، الذين هم من أصحاب أبي محمد الحسن (عليه السلام). أقول: ظاهر عبارة النجاشي المتقدم = عامر بن كثير السراج وكان من دعاته عليه السلام (سين. قى) وعنهما (صه) وفي (قى) انه من أصحاب الحسن عليه السلام أيضا وفي (جش) وعنه (صه) زيدي كوفي ثقة ثم (صه) وانا أتوقف في روايته لقول النجاشي فيه ثم (جش) له كتاب الحميري عن أبيه عن محم",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:080",
+  "primary": "n026973",
+  "other": "n038765",
+  "khoei_entry": "khoei:33006",
+  "sources": [
+   "tusi:507",
+   "ardabili:7325",
+   "khoei:33122",
+   "khoei:33006"
+  ],
+  "quote": "محمد بن عبد الله (عبيد الله) بن جحش: الأسدي: حليف (بني نزار) عبد شمس، عداده في المدنيين، من أصحاب رسول الله صلى الله عليه وآله، رجال الحديث (25). = محمد بن عبد الله بن جحش الأسدي، حليف بني عبد الشمس، عداده في المدنيين. 2",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:081",
+  "primary": "n012814",
+  "other": "n034678",
+  "khoei_entry": "khoei:33029",
+  "sources": [
+   "tusi:4302",
+   "khoei:33029",
+   "ardabili:7350"
+  ],
+  "quote": "محمد بن عبد الله بن عبد الرحمن: ابن أبي عقيل الثقفي الكوفي: من أصحاب الصادق عليه السلام، رجال الشيخ (205). = محمد بن عبد الله بن عبد الرحمن بن",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:082",
+  "primary": "n012525",
+  "other": "n057294",
+  "khoei_entry": "khoei:32611",
+  "sources": [
+   "ardabili:7094",
+   "khoei:32611",
+   "tusi:4189"
+  ],
+  "quote": "محمد بن خالد أبو خيبة: الضبي بالضم والفتح جميعا (معا)، من أصحاب الصادق عليه السلام، رجال الشيخ (91). = محمد بن خالد، أبو خيبة الضبي بالضم والفتح معا. 2",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:083",
+  "primary": "n001161",
+  "other": "n001750",
+  "khoei_entry": "khoei:34314",
+  "sources": [
+   "najashi:1176",
+   "ardabili:7912",
+   "khoei:34313",
+   "khoei:34314",
+   "fihrist:712",
+   "tusi:4738"
+  ],
+  "quote": "مطلب بن زياد الزهري: قال النجاشي: \" مطلب بن زياد الزهري، القرشي المدني: ثقة، روى عن جعفر بن محمد عليه السلام نسخة. أخبرنا أحمد بن علي، قال: حدثنا الحسن بن حمزة، قال: حدثنا ابن بطة، قال: حدثنا أحمد بن محمد بن خالد، عن أبيه، عن المط = المطلب بن زياد. له كتاب، رويناه بهذا الاسناد عن أحمد بن أبي عبد الله، عنه 1.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:084",
+  "primary": "n005395",
+  "other": "n036630",
+  "khoei_entry": "khoei:23665",
+  "sources": [
+   "tusi:611",
+   "ardabili:2575",
+   "khoei:23665",
+   "khoei:23717"
+  ],
+  "quote": "بشر (بشير) بن أبي مسعود: الأنصاري: قتل يوم الحرة، من أصحاب علي عليه السلام، رجال الشيخ (6). = بشر بن أبي مسعود الأنصاري، قتل يوم الحرة.",
+  "reason": "the entry of one book is quoted or repeated in the other’s"
+ },
+ {
+  "group": "older5:085",
+  "primary": "n000163",
+  "other": "n032388",
+  "khoei_entry": "khoei:25062",
+  "sources": [
+   "najashi:166",
+   "tusi:6210",
+   "duafa:40",
+   "ardabili:3260",
+   "khoei:25062",
+   "khoei:25135",
+   "khoei:25569",
+   "khoei:36905",
+   "ardabili:3261"
+  ],
+  "quote": "الحسن بن محمد بن يحيى: قال النجاشي: \" الحسن بن محمد بن يحيى بن الحسن ب … وهو من مشايخ الصدوق - قدس سره - ترضى عليه. العيون، الباب 40، الحديث 6، في السبب الذي من أجله قبل علي بن موسى الرضا ولاية العهد من المأمون. وفي الأمالي: المجلس 36، الحديث 12، ذكره الحسين بن محمد بن يحيى بن الحسن. ثم إن السيد التفري = الحسن بن محمد بن يحيى العلوي هو",
+  "reason": "al-Khoei gives the two entries under one heading"
+ },
+ {
+  "group": "older5:086",
+  "primary": "n000138",
+  "other": "n067154",
+  "khoei_entry": "khoei:25309",
+  "sources": [
+   "najashi:141",
+   "tusi:1471",
+   "tusi:2332",
+   "tusi:2365",
+   "khoei:25309",
+   "fihrist:273",
+   "tusi:2567",
+   "ardabili:116"
+  ],
+  "quote": "الحسين بن حماد بن ميمون: قال النجاشي: \" الحسين بن حماد بن ميمون العبدي … وقال الشيخ (228): \" الحسين بن حماد، له كتاب رويناه بالاسناد الأول عن حميد، عن القاسم بن إسماعيل، عنه \". وأراد بالاسناد الأول: أحمد بن عبدون، عن أبي طالب الأنباري عن حميد. وعده في رجاله، من أصحاب الباقر عليه السلام (28)، ومع توصيفه = الحسين بن حماد. له كتاب، رويناه بالاسناد الأول عن حميد، عن القاسم بن إسماعيل، عنه.",
+  "reason": "al-Khoei gives the two entries under one heading"
+ },
+ {
+  "group": "older5:087",
+  "primary": "n000576",
+  "other": "n001556",
+  "khoei_entry": "khoei:27930",
+  "sources": [
+   "najashi:583",
+   "ardabili:4815",
+   "khoei:27930",
+   "fihrist:420"
+  ],
+  "quote": "طاهر غلام أبي الحبيش: قال النجاشي: \" طاهر غلام أبي الحبيش، كان متكلما، … وقال الشيخ (373): \" طاهر غلام أبي الجيش، وكان متكلما وله كتب \". وعده العلامة في القسم الأول (2)، من الفصل (16)، في حرف الطاء. ولعله مبني على ما استظهرناه منه، من بنائه على أصالة العدالة في كل شيعي إمامي لم يقدح فيه. = طاهر، غلام أبي الجيش، وكان متكلما، وله كتب.",
+  "reason": "al-Khoei gives the two entries under one heading"
+ },
+ {
+  "group": "older5:088",
+  "primary": "n000791",
+  "other": "n067166",
+  "khoei_entry": "khoei:30656",
+  "sources": [
+   "najashi:799",
+   "fihrist:514",
+   "tusi:3614",
+   "ardabili:6173",
+   "ardabili:6174",
+   "khoei:30656",
+   "khoei:30768",
+   "khoei:30786",
+   "khoei:30822",
+   "fihrist:527"
+  ],
+  "quote": "عمر بن خالد: = عمرو بن خالد الأفرق الحناط. قال النجاشي: \" عمر بن خالد الحناط (الخياط) لقبه الأفرق، مولى، ثقة، عين، روى عن أبي عبد الله عليه السلام، له كتاب. أخبرنا ابن نوح، قال: حدثنا الحسن بن حمزة، قال: حدثنا محمد بن جعفر ابن بطة = عمر بن خالد 1. له روايات، رويناها بالاسناد عن حميد، عن أحمد بن ميثم، عنه.",
+  "reason": "al-Khoei gives the two entries under one heading"
+ },
+ {
+  "group": "older5:089",
+  "primary": "n000931",
+  "other": "n067170",
+  "khoei_entry": "khoei:32956",
+  "sources": [
+   "najashi:944",
+   "tusi:5519",
+   "tusi:6016",
+   "ardabili:7297",
+   "ardabili:7298",
+   "khoei:32952",
+   "khoei:32954",
+   "khoei:32956",
+   "khoei:32958",
+   "khoei:32959",
+   "khoei:32960",
+   "fihrist:644"
+  ],
+  "quote": "محمد بن عبد الحميد بن سالم: قال النجاشي: \" محمد بن عبد الحميد بن سالم  … وقال الشيخ (689): \" محمد بن عبد الحميد: له كتاب، أخبرنا به جماعة، عن أبي المفضل، عن ابن بطة، عن أحمد بن أبي عبد الله، عنه \". وعده في رجاله (تارة) من أصحاب الرضا عليه السلام (10)، قائلا: \" محمد ابن عبد الحميد العطار، أبوه عبد الحمي = محمد بن عبد الحميد. له كتاب، أخبرنا به جماعة، عن أبي المفضل، عن ابن بطة، عن أحمد ابن أبي عبد الله، عنه.",
+  "reason": "al-Khoei gives the two entries under one heading"
+ },
+ {
+  "group": "older5:090",
+  "primary": "n000143",
+  "other": "n067353",
+  "khoei_entry": "khoei:25538",
+  "sources": [
+   "najashi:146",
+   "fihrist:256",
+   "ardabili:3434",
+   "ardabili:310",
+   "khoei:25006",
+   "khoei:25538"
+  ],
+  "quote": "الحسين بن مبارك: = الحسن بن المبارك. قال النجاشي: \" الحسين بن مبارك، قال ابن بطة: حدثنا أحمد بن محمد بن خالد عن أبيه عن الحسين بن المبارك، بكتابه \". وقال الشيخ: (211): \" الحسين بن المبارك، له كتاب، رويناه بالاسناد الأول، عن أحمد ب = الحسين بن المبارك قال ابن بطة: حدثنا أحمد بن محمد بن خالد، عن أبيه، عن الحسين بن المبارك بكتابه.",
+  "reason": "al-Khoei gives the two entries under one heading"
+ },
+ {
+  "group": "older5:091",
+  "primary": "n000654",
+  "other": "n002058",
+  "khoei_entry": "khoei:28309",
+  "sources": [
+   "najashi:661",
+   "tusi:3923",
+   "duafa:76",
+   "ardabili:623",
+   "ardabili:5047",
+   "khoei:28281",
+   "khoei:28309"
+  ],
+  "quote": "عبد الرحمان بن سالم: = عبد الرحمان بن الأشل. قال النجاشي: \" عبد الرحمان بن سالم بن عبد الرحمان الأشل، الكوفي، العطار - وكان سالم بياع المصاحف - وعبد الرحمان بن سالم أخو عبد الحميد ابن سالم، له كتاب، أخبرني القاضي أبو عبد الله الجع = عبد الرحمن بن سالم بن عبد الرحمن الكوفي العطار، وكان سالم بياع المصاحف وعبد الرحمن أخو عبد الحميد بن سالم. له كتاب أخبرنا القاضي أبو عبد الله الجعفي قال: حدثنا أحمد بن محمد بن سعيد قال: حدثنا محمد بن سالم بن عبد الرحمن قال: حدثنا ",
+  "reason": "al-Khoei gives the two entries under one heading"
+ },
+ {
+  "group": "older5:092",
+  "primary": "n031791",
+  "other": "n066765",
+  "khoei_entry": "khoei:23224",
+  "sources": [
+   "ardabili:2281",
+   "khoei:23224",
+   "najashi:1359"
+  ],
+  "quote": "إسماعيل بن أبي زياد السلمي: قال النجاشي: \" إسماعيل بن أيي زياد السلمي: ثقة، كوفي، روى عن أبي عبد الله عليه السلام، ذكره أصحاب الرجال \". وذكره الشيخ في رجاله، في أصحاب الصادق عليه السلام (87)، إلا أنه قال: \" إسماعيل بن زياد السلمي  = إسمعيل بن أبي زياد السلمي ثقة كوفي، روى عن أبي عبد الله عليه السلام ذكره أصحاب الرجال.",
+  "reason": "al-Khoei gives the two entries under one heading"
+ },
+ {
+  "group": "older5:093",
+  "primary": "n030125",
+  "other": "n035803",
+  "khoei_entry": "khoei:36736",
+  "sources": [
+   "fihrist:1554",
+   "ardabili:9223",
+   "khoei:36736"
+  ],
+  "quote": "أبو منصور الزنادي (الزيادي): قال الشيخ (822): \" أبو منصور الزنادي (الزيادي)، له كتاب الحج \"، وطريقه إليه مجهول. = أبو منصور الزيادي 4، له كتاب الحج.",
+  "reason": "al-Khoei gives the two entries under one heading"
+ },
+ {
+  "group": "older5:094",
+  "primary": "n000121",
+  "other": "n006179",
+  "khoei_entry": "khoei:24811",
+  "sources": [
+   "najashi:124",
+   "fihrist:222",
+   "tusi:85",
+   "tusi:1449",
+   "tusi:2272",
+   "ardabili:254",
+   "ardabili:3154",
+   "ardabili:3155",
+   "ardabili:3156",
+   "khoei:24738",
+   "khoei:24812",
+   "khoei:24813",
+   "khoei:24815",
+   "khoei:25374",
+   "khoei:24811",
+   "khoei:24814"
+  ],
+  "quote": "الحسن بن صالح: من أصحاب الكاظم (عليه السلام)، رجال الشيخ (19). قال الو … أن الظاهر اتحاد من ذكره الشيخ من أصحاب الكاظم (عليه السلام) مع الأحول والثوري الذي هو من أصحاب الباقر (عليه السلام)، فكيف يمكن أن يروي محمد بن أحمد بن يحيى عنه، فلو صحت روايته عن الحسن بن صالح فهو رجل آخر مجهول أو أن الرواية مرسلة = الحسن بن صالح.",
+  "reason": "al-Khoei gives the two entries under one heading"
+ },
+ {
+  "group": "older5:095",
+  "primary": "n013222",
+  "other": "n030081",
+  "khoei_entry": "khoei:33544",
+  "sources": [
+   "najashi:2183",
+   "ardabili:7579",
+   "khoei:33544",
+   "khoei:33552",
+   "fihrist:1373"
+  ],
+  "quote": "محمد بن قيس: قال الشيخ (664): \" محمد بن قيس، له كتاب، رويناه بهذا الاسناد عن ابن أبي عمير، عنه \". وأراد بهذا الاسناد: جماعة، عن أبي المفضل، عن ابن بطة، عن أحمد بن محمد بن عيسى، عن ابن أبي عمير. أقول: الظاهر أنه محمد بن قيس أبو نصر = محمد بن قيس 2. له كتاب، رويناه بهذا الاسناد عن ابن أبي عمير، عنه.",
+  "reason": "al-Khoei gives the two entries under one heading"
+ },
+ {
+  "group": "older5:096",
+  "primary": "n000089",
+  "other": "n016072",
+  "khoei_entry": "khoei:24752",
+  "sources": [
+   "fihrist:930",
+   "khoei:24752"
+  ],
+  "quote": "الحسن بن راشد: مولى بني العباس: كوفي، من أصحاب الصادق (عليه السلام)، رجال الشيخ (29). وقال البرقي، في أصحاب الصادق (عليه السلام): إنه مولى بني العباس وكان وزير المهدي، وموسى، وهارون، بغدادي، وقال عند عده من أصحاب الكاظم في من كان  = الحسن بن راشد 1. له كتاب الراهب والراهبة، أخبرنا به ابن أبي جيد، عن محمد بن الحسن ابن الوليد، عن محمد بن أبي القاسم ماجيلويه، عن أحمد بن أبي عبد الله، عن القاسم بن يحيى، عن جده الحسن بن راشد.",
+  "reason": "al-Khoei quotes this entry under the client of the Abbasids, not under al-Ṭafāwī"
+ },
+ {
+  "group": "older5:097",
+  "primary": "n000511",
+  "other": "n027924",
+  "khoei_entry": "khoei:27392",
+  "sources": [
+   "tusi:6266",
+   "khoei:27392"
+  ],
+  "quote": "سليمان بن صالح الجصاص: قال النجاشي: (سليمان بن صالح الجصاص: روى عن أبي عبد الله عليه السلام، كوفي، ثقة، له كتاب يرويه عنه الحسين بن هاشم، أخبرنا الحسين بن عبيد الله، قال: حدثنا أحمد بن جعفر، قال: حدثنا حميد بن زياد، عن الحسن بن مح = سليمان بن صالح الجصاص، روى عنه الحسن بن محمد بن سماعة.",
+  "reason": "the entry is of al-Jaṣṣāṣ, whose own page is there; the page is of al-Aḥmarī"
+ },
+ {
+  "group": "older5:098",
+  "primary": "n001984",
+  "other": "n067456",
+  "khoei_entry": "tusi:98",
+  "sources": [
+   "ardabili:8983",
+   "tusi:98"
+  ],
+  "quote": "أبو طاهر محمد، وأبو الحسن، وأبو الطيب بنو علي بن بلال. = أبو طاهر محمد وأبو الحسن وأبو الطيب بنو على بن بلال (دى)",
+  "reason": "the entry is of the three sons of ʿAlī b. Bilāl, not of Ṭāhir b. Muḥammad"
+ },
+ {
+  "group": "older5:099",
+  "primary": "n002472",
+  "other": "n037286",
+  "khoei_entry": "tusi:2708",
+  "sources": [
+   "ardabili:427",
+   "tusi:2708"
+  ],
+  "quote": "داود بن صالح الأزدي الكوفي. = داود بن صالح الأزدي الكوفي [ق]",
+  "reason": "the entry is of al-Azdī, the page of al-Tamīmī"
+ },
+ {
+  "group": "older5:100",
+  "primary": "n002661",
+  "other": "n026957",
+  "khoei_entry": "tusi:460",
+  "sources": [
+   "ardabili:677",
+   "ardabili:716",
+   "tusi:460"
+  ],
+  "quote": "عبد الله بن عثمان. = عبد الله بن عثمان (ل)",
+  "reason": "the entry is of a companion of the Prophet, the page of a narrator from the Imams"
+ },
+ {
+  "group": "older5:101",
+  "primary": "n002444",
+  "other": "n037227",
+  "khoei_entry": "tusi:5970",
+  "sources": [
+   "ardabili:392",
+   "tusi:5970"
+  ],
+  "quote": "حمزة بن محمد. = حمزة بن محمد [رى]",
+  "reason": "the entry is of a companion of al-ʿAskarī, the page of al-Ṭayyār, who died before al-Ṣādiq"
+ },
+ {
+  "group": "older5:102",
+  "primary": "n002613",
+  "other": "n037809",
+  "khoei_entry": "khoei:28268",
+  "sources": [
+   "ardabili:5016",
+   "khoei:28268"
+  ],
+  "quote": "عبد الرحمان بن أبي ليلى: روى عن أبي جعفر (عليه السلام)، وروى عنه ابنه محمد. الكافي: الجزء 1، كتاب فضل العلم 2، باب استعمال العلم 13، الحديث 7، والجزء 2، كتاب الايمان والكفر 1، باب الرفق 58، الحديث 1 و 2، وباب الكذب 139، الحديث 4.  = عبد الرحمن بن أبي ليلى روى محمد بن عبد الرحمن بن أبي ليلى عن أبيه عن أبي جعفر عليه السلام في (في) في باب استعمال العلم وفي باب نسبة الاسلام عن أبي عبد الله عليه السلام وفي باب",
+  "reason": "the same reports, from al-Bāqir and al-Ṣādiq through his son Muḥammad; the page is of the companion of ʿAlī"
+ },
+ {
+  "group": "older5:103",
+  "primary": "n003219",
+  "other": "n028879",
+  "khoei_entry": "tusi:4455",
+  "sources": [
+   "ardabili:1392",
+   "tusi:4455"
+  ],
+  "quote": "محمد بن نصر بن عبد الرحمان البارقي الكوفي. = محمد بن نصر بن عبد الرحمن البارقي الكوفي (ق)",
+  "reason": "the entry is of al-Bāriqī of Kufa, the page of a man counted among al-ʿAskarī’s companions"
+ },
+ {
+  "group": "older5:104",
+  "primary": "n003218",
+  "other": "n012394",
+  "khoei_entry": "khoei:33806",
+  "sources": [
+   "ardabili:1390",
+   "khoei:33806"
+  ],
+  "quote": "محمد بن ناجية: روى عن عامر بن كثير، وروى عنه محمد بن الحسين بن أبي الخطاب. كامل الزيارات: الباب 69، في أن زيارة الحسين عليه السلام ينفس بها الكرب، الحديث 7. وروى عن محمد بن علي، عن مروان بن مسلم، وروى عنه محمد بن أحمد. الكافي: الج = محمد بن ناجية روى محمد بن أحمد بن يحيى بن عمران الأشعري عنه عن محمد بن علي عن عبد الرحمن بن سالم عن أبيه عن أبي جعفر عليه السلام في (يه) في باب ضمان الظئر إذا انقلبت على الصبي فمات وفى (يب) في باب ضمان النفوس.",
+  "reason": "the same report; al-Khoei says he is not al-Ṣayrafī: «الظاهر أن هذا مغاير لما يأتي بعده»"
+ },
+ {
+  "group": "older5:105",
+  "primary": "n005341",
+  "other": "n005344",
+  "khoei_entry": "khoei:23628",
+  "sources": [
+   "tusi:2139",
+   "khoei:23628"
+  ],
+  "quote": "بزيع مولى عمرو بن خالد: كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (68). وذكر البرقي: أبا عمر بزيعا، من أصحاب الصادق عليه السلام، ولعله أحد المذكورين. (ب س) = بزيع، مولى عمرو بن خالد، كوفي.",
+  "reason": "the entry is of the client of ʿAmr b. Khālid"
+ },
+ {
+  "group": "older5:106",
+  "primary": "n008085",
+  "other": "n037428",
+  "khoei_entry": "ardabili:4269",
+  "sources": [
+   "tusi:1276",
+   "khoei:26959",
+   "ardabili:4269"
+  ],
+  "quote": "سعد بن حكيم [ين] = سعيد بن حكيم. 2",
+  "reason": "the entry is of the companion of al-Sajjād; the page is of Abū Zayd al-ʿAbsī, a companion of al-Ṣādiq"
+ },
+ {
+  "group": "older5:107",
+  "primary": "n008885",
+  "other": "n008886",
+  "khoei_entry": "khoei:27931",
+  "sources": [
+   "tusi:1584",
+   "khoei:27931"
+  ],
+  "quote": "طاهر مولى أبي جعفر (عليه السلام): من أصحاب الباقر (عليه السلام)، رجال الشيخ (1). وعده البرقي أيضا من أصحاب أبي جعفر الباقر (عليه السلام). = طاهر، مولى أبي جعفر عليه السلام.",
+  "reason": "the entry is of the client of Abū Jaʿfar, the page of the client of Abū ʿAbd Allāh"
+ },
+ {
+  "group": "older5:108",
+  "primary": "n013221",
+  "other": "n028841",
+  "khoei_entry": "tusi:4392",
+  "sources": [
+   "khoei:33551",
+   "tusi:4392"
+  ],
+  "quote": "محمد بن قيس، أبو قدامة الأسدي، كوفي. = محمد بن قيس أبو قدامة: الأسدي: كوفي، من أصحاب الصادق عليه السلام، رجال الشيخ (295).",
+  "reason": "the entry is of Abū Qudāma"
+ },
+ {
+  "group": "older5:109",
+  "primary": "n013222",
+  "other": "n028841",
+  "khoei_entry": "khoei:33552",
+  "sources": [
+   "tusi:4393",
+   "khoei:33552"
+  ],
+  "quote": "محمد بن قيس أبو نصر: قال النجاشي: \" محمد بن قيس أبو نصر الأسدي، أحد بني نصر بن قعين ابن الحرث بن تغلبة بن دودان بن أسد: وجه من وجوه العرب بالكوفة، وكان خصيصا بعمر بن عبد العزيز، ثم يزيد بن عبد الملك، وكان أحدهما أنفذه إلى بلاد الر = محمد بن قيس الأسدي الكوفي، ثقة.",
+  "reason": "al-Khoei: Abū Naṣr al-Asadī al-Kūfī «الذي وثقه الشيخ»"
+ },
+ {
+  "group": "older5:110",
+  "primary": "n026237",
+  "other": "n034450",
+  "khoei_entry": "tusi:1721",
+  "sources": [
+   "ardabili:1111",
+   "tusi:1721"
+  ],
+  "quote": "محمد بن إسماعيل بن جعفر، علوي. = محمد بن إسماعيل بن جعفر علوي (قر)",
+  "reason": "the entry is in al-Bāqir’s companions, as al-Khoei has it"
+ },
+ {
+  "group": "older5:111",
+  "primary": "n027416",
+  "other": "n067955",
+  "khoei_entry": "tusi:1297",
+  "sources": [
+   "ardabili:5368",
+   "tusi:1297"
+  ],
+  "quote": "عبد الله بن عطاء الهاشمي، مولاهم المكي، مولى بني عبد المطلب بن هاشم. = عبد الله بن عطاء الهاشمي مولاهم المكي مولى بني المطلب بن هاشم (ين) الظاهر أن غير الكوفي أو غيره وغير ابن أبي رياح واحمد",
+  "reason": "the entry is of al-Hāshimī, client of the sons of al-Muṭṭalib"
+ },
+ {
+  "group": "older5:112",
+  "primary": "n000601",
+  "other": "n067163",
+  "khoei_entry": "khoei:29135",
+  "sources": [
+   "fihrist:470",
+   "khoei:29135"
+  ],
+  "quote": "عبد الله بن الوليد السمان: قال النجاشي: \" عبد الله بن الوليد السمان النخعي مولى، كوفي، روى عن أبي عبد الله (عليه السلام)، ثقة. له كتاب، رواه عنه جماعة منهم: عبيس بن هشام. أخبرناه أبو الحسن بن الجندي، قال: حدثنا ابن همام، قال: حدثن = عبد الله بن الوليد 1. له كتاب، رويناه بالاسناد الأول عن حميد، عن القاسم بن إسماعيل القرشي، عنه.",
+  "reason": "al-Khoei: «الظاهر أن من ترجمه الشيخ هو بعينه من ترجمه النجاشي»"
+ },
+ {
+  "group": "older5:113",
+  "primary": "n001114",
+  "other": "n067171",
+  "khoei_entry": "khoei:34719",
+  "sources": [
+   "fihrist:682",
+   "khoei:34719"
+  ],
+  "quote": "موسى بن عمر بن بزيع: قال النجاشي، \" موسى بن عمر بن بزيع، مولى المنصور: ثقة، كوفي، له كتاب. أخبرنا محمد بن محمد، قال: حدثنا أبو غالب أحمد بن محمد الزراري، قال: حدثنا محمد بن جعفر الرزاز، قال: حدثنا يحيى بن زكريا، قال: حدثنا موسى بن = موسى بن عمر 3. له كتاب النوادر، أخبرنا به جماعة، عن أبي جعفر بن بابويه، عن أبيه ومحمد بن الحسن، عن سعد والحميري، عن أحمد بن أبي عبد الله، عن عبد الرحمان بن حماد، عنه.",
+  "reason": "al-Khoei quotes this entry under Ibn Bazīʿ"
+ },
+ {
+  "group": "older5:114",
+  "primary": "n001223",
+  "other": "n027489",
+  "khoei_entry": "fihrist:1529",
+  "sources": [
+   "khoei:35341",
+   "khoei:35343",
+   "fihrist:1529"
+  ],
+  "quote": "يحيى بن أبي العلا الرازي 1. له كتاب، رويناه بهذا الاسناد عن القاسم بن إسماعيل، عنه. = يحيى بن أبي العلاء: وقع بهذا العنوان في إسناد عدة من الروايات، تبلغ ثمانية وعشرين موردا. فقد روى في جميع ذلك عن أبي عبد الله عليه السلام. وروى عنه أبان، وأبان بن عثمان، وإسحاق بن عمار، وجعفر بن بشير. أقول: هذا متحد مع يحيى بن أبي ",
+  "reason": "al-Khoei: «الظاهر أن يحيى بن العلاء مغاير ليحيى بن أبي العلاء، وهما رجلان»"
+ }
+]

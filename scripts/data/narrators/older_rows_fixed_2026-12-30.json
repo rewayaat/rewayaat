@@ -711,5 +711,68 @@
   "do": "link",
   "link": "n026618",
   "why": "Aḥmad b. Bashīr al-Barqī"
+ },
+ {
+  "page": "n000239",
+  "side": "to",
+  "name": "الحسين بن عبيد الله",
+  "do": "drop",
+  "why": "only the first link of the author’s own route to the book, not said to be a pupil: the route goes on through others before it reaches him"
+ },
+ {
+  "page": "n000640",
+  "side": "to",
+  "name": "القاضي أبو الحسين محمد بن عثمان بن الحسن",
+  "do": "drop",
+  "why": "only the first link of the author’s own route to the book, not said to be a pupil: the route goes on through others before it reaches him"
+ },
+ {
+  "page": "n000826",
+  "side": "to",
+  "name": "محمد بن عثمان",
+  "do": "drop",
+  "why": "only the first link of the author’s own route to the book, not said to be a pupil: the route goes on through others before it reaches him"
+ },
+ {
+  "page": "n001173",
+  "side": "to",
+  "name": "محمد بن جعفر",
+  "do": "drop",
+  "why": "only the first link of the author’s own route to the book, not said to be a pupil: the route goes on through others before it reaches him"
+ },
+ {
+  "page": "n001233",
+  "side": "to",
+  "name": "الحسين بن عبيد الله",
+  "do": "drop",
+  "why": "only the first link of the author’s own route to the book, not said to be a pupil: the route goes on through others before it reaches him"
+ },
+ {
+  "page": "n001292",
+  "side": "to",
+  "name": "الحسين بن عبيد الله",
+  "do": "drop",
+  "why": "only the first link of the author’s own route to the book, not said to be a pupil: the route goes on through others before it reaches him"
+ },
+ {
+  "page": "n001427",
+  "side": "to",
+  "name": "الحسين بن عبيد الله",
+  "do": "drop",
+  "why": "only the first link of the author’s own route to the book, not said to be a pupil: the route goes on through others before it reaches him"
+ },
+ {
+  "page": "n037090",
+  "side": "to",
+  "name": "ابن أبي جيد",
+  "do": "drop",
+  "why": "only the first link of the author’s own route to the book, not said to be a pupil: the route goes on through others before it reaches him"
+ },
+ {
+  "page": "n008777",
+  "side": "from",
+  "name": "أبو الحسن",
+  "do": "drop",
+  "why": "khoei:27823: this is his own kunya, not a teacher"
  }
 ]
