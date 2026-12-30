@@ -7,13 +7,12 @@
   "quote": "الظاهر اتحاده مع عبدوس بن ابراهيم المتقدم",
   "reason": "al-Khoei says who the man of this heading is",
   "sources": [
-   "fihrist:1278",
-   "khoei:10447",
-   "khoei:29297",
-   "khoei:29299",
    "najashi:858",
+   "fihrist:1278",
+   "khoei:29297",
    "tusi:5861",
-   "tusi:5988"
+   "tusi:5988",
+   "khoei:29299"
   ]
  },
  {
@@ -24,14 +23,13 @@
   "quote": "الظاهر اتحاده مع طربال بن رجاء الاتي",
   "reason": "al-Khoei says who the man of this heading is",
   "sources": [
-   "ardabili:4818",
+   "tusi:3209",
    "ardabili:4820",
    "khoei:27933",
-   "khoei:27934",
    "khoei:27936",
-   "khoei:8733",
    "tusi:1585",
-   "tusi:3209"
+   "ardabili:4818",
+   "khoei:27934"
   ]
  },
  {
@@ -42,22 +40,14 @@
   "quote": "محمد بن حمران هذا، هو محمد بن حمران النهدي الاتي",
   "reason": "al-Khoei says who the man of this heading is",
   "sources": [
-   "ardabili:7073",
-   "ardabili:7074",
-   "khoei:14974",
-   "khoei:15696",
-   "khoei:16789",
-   "khoei:19302",
-   "khoei:21038",
-   "khoei:32574",
-   "khoei:32576",
-   "khoei:32577",
-   "khoei:6745",
-   "khoei:6791",
-   "khoei:6852",
    "najashi:1005",
    "tusi:4181",
-   "tusi:4771"
+   "ardabili:7074",
+   "khoei:32576",
+   "khoei:32577",
+   "tusi:4771",
+   "ardabili:7073",
+   "khoei:32574"
   ]
  },
  {
@@ -68,19 +58,15 @@
   "quote": "الظاهر اتحاده مع من بعده",
   "reason": "al-Khoei says who the man of this heading is",
   "sources": [
-   "ardabili:6389",
-   "fihrist:552",
-   "khoei:10676",
-   "khoei:12842",
-   "khoei:12843",
-   "khoei:13152",
-   "khoei:29547",
-   "khoei:31192",
-   "khoei:31193",
    "najashi:870",
    "tusi:3963",
+   "khoei:31193",
+   "fihrist:552",
    "tusi:5213",
-   "tusi:6353"
+   "tusi:6353",
+   "ardabili:6389",
+   "khoei:29547",
+   "khoei:31192"
   ]
  },
  {
@@ -91,20 +77,15 @@
   "quote": "الظاهر اتحاده مع من بعده",
   "reason": "al-Khoei says who the man of this heading is",
   "sources": [
-   "ardabili:7741",
+   "najashi:1004",
    "fihrist:652",
-   "khoei:15935",
-   "khoei:1650",
-   "khoei:16809",
-   "khoei:16858",
-   "khoei:17641",
+   "ardabili:7741",
    "khoei:33299",
    "khoei:33899",
-   "khoei:33900",
    "khoei:33901",
    "khoei:33918",
-   "najashi:1004",
-   "tusi:5248"
+   "tusi:5248",
+   "khoei:33900"
   ]
  },
  {
@@ -115,19 +96,14 @@
   "quote": "الظاهر ان هذا متحد مع من بعده",
   "reason": "al-Khoei says who the man of this heading is",
   "sources": [
-   "ardabili:5594",
+   "tusi:774",
    "ardabili:5595",
-   "khoei:10577",
-   "khoei:10590",
-   "khoei:10593",
-   "khoei:10594",
-   "khoei:29452",
    "khoei:29465",
-   "khoei:29468",
    "khoei:29469",
-   "mamaqani:918",
    "tusi:1629",
-   "tusi:774"
+   "ardabili:5594",
+   "khoei:29452",
+   "khoei:29468"
   ]
  },
  {
@@ -138,15 +114,13 @@
   "quote": "الظاهر اتحاده مع عبد الله بن علي بن الحسين",
   "reason": "al-Khoei says who the man of this heading is",
   "sources": [
-   "ardabili:5375",
+   "najashi:631",
    "fihrist:476",
-   "khoei:28936",
+   "ardabili:5375",
    "khoei:28942",
    "khoei:28944",
-   "khoei:9926",
-   "khoei:9928",
-   "najashi:631",
-   "tusi:5452"
+   "tusi:5452",
+   "khoei:28936"
   ]
  },
  {
@@ -157,19 +131,16 @@
   "quote": "هو علي بن ابي المغيره المتقدم",
   "reason": "al-Khoei says who the man of this heading is",
   "sources": [
+   "tusi:1652",
+   "tusi:3505",
+   "tusi:3953",
+   "khoei:29804",
+   "khoei:29806",
    "ardabili:786",
    "ardabili:807",
    "ardabili:955",
-   "khoei:10854",
-   "khoei:11152",
    "khoei:29737",
-   "khoei:29804",
-   "khoei:29806",
-   "khoei:29920",
-   "khoei:4209",
-   "tusi:1652",
-   "tusi:3505",
-   "tusi:3953"
+   "khoei:29920"
   ]
  },
  {
@@ -180,37 +151,19 @@
   "quote": "فهو ثعلبه بن ميمون الاتي",
   "reason": "al-Khoei says who the man of this heading is",
   "sources": [
-   "ardabili:195",
-   "ardabili:2719",
-   "ardabili:8688",
-   "ardabili:8690",
-   "kashshi:133",
-   "khoei:19370",
-   "khoei:21708",
-   "khoei:23",
-   "khoei:23922",
-   "khoei:23923",
-   "khoei:23929",
-   "khoei:23933",
-   "khoei:3168",
-   "khoei:3174",
-   "khoei:3178",
-   "khoei:3179",
-   "khoei:3345",
-   "khoei:3346",
-   "khoei:35804",
-   "khoei:7214",
-   "mamaqani:6157",
-   "mamaqani:6159",
-   "mamaqani:6168",
-   "mamaqani:6194",
-   "mamaqani:6195",
-   "mamaqani:7327",
-   "mamaqani:823",
    "najashi:327",
    "tusi:2180",
-   "tusi:5021",
-   "tusi:5082"
+   "tusi:5082",
+   "kashshi:133",
+   "ardabili:195",
+   "ardabili:8688",
+   "ardabili:8690",
+   "khoei:23922",
+   "khoei:23923",
+   "khoei:23933",
+   "khoei:35804",
+   "ardabili:2719",
+   "khoei:23929"
   ]
  },
  {
@@ -221,13 +174,12 @@
   "quote": "فان عبد الله بن سعيد مكني بابي عمر الطبيب",
   "reason": "al-Khoei says who the man of this heading is",
   "sources": [
-   "ardabili:1065",
-   "ardabili:7341",
-   "khoei:15442",
-   "khoei:31952",
-   "khoei:33021",
    "tusi:4295",
-   "tusi:4521"
+   "ardabili:7341",
+   "khoei:33021",
+   "tusi:4521",
+   "ardabili:1065",
+   "khoei:31952"
   ]
  },
  {
@@ -238,11 +190,11 @@
   "quote": "وتقدم بعنوان عمر بن يحيي",
   "reason": "al-Khoei says who the man of this heading is",
   "sources": [
+   "tusi:3689",
    "ardabili:6236",
    "khoei:30748",
-   "khoei:30934",
    "tusi:3616",
-   "tusi:3689"
+   "khoei:30934"
   ]
  },
  {
@@ -253,38 +205,22 @@
   "quote": "تقدم عن التهذيب بعنوان خالد القلانسي",
   "reason": "al-Khoei says who the man of this heading is",
   "sources": [
+   "najashi:416",
+   "fihrist:312",
+   "tusi:2677",
+   "tusi:2680",
    "ardabili:3734",
    "ardabili:3739",
    "ardabili:3745",
    "ardabili:3762",
-   "ardabili:3818",
-   "fihrist:312",
-   "khoei:15756",
    "khoei:26111",
    "khoei:26117",
    "khoei:26142",
    "khoei:26167",
    "khoei:26174",
-   "khoei:26243",
    "khoei:26255",
-   "khoei:6205",
-   "khoei:6211",
-   "khoei:6212",
-   "khoei:6237",
-   "khoei:6238",
-   "khoei:6263",
-   "khoei:6332",
-   "khoei:6340",
-   "mamaqani:11029",
-   "mamaqani:11049",
-   "mamaqani:11145",
-   "mamaqani:11146",
-   "mamaqani:11383",
-   "mamaqani:11406",
-   "mamaqani:6347",
-   "najashi:416",
-   "tusi:2677",
-   "tusi:2680"
+   "ardabili:3818",
+   "khoei:26243"
   ]
  },
  {
@@ -293,21 +229,12 @@
   "other": "n067920",
   "khoei_entry": "khoei:34039",
   "quote": "الظاهر محمد الواسطي هذا، هو محمد بن الحسن الواسطي المتقدم",
-  "reason": "al-Khoei says who the man of this heading is",
+  "reason": "al-Khoei's entry on «محمد الواسطي» is this man, he says; al-Ṭūsī's companion of al-Ṣādiq of that name keeps his own page",
   "sources": [
-   "ardabili:1183",
-   "ardabili:1401",
-   "kashshi:562",
-   "khoei:14628",
-   "khoei:17003",
    "khoei:32483",
-   "khoei:34039",
-   "khoei:699",
-   "khoei:7949",
-   "mamaqani:15176",
-   "tusi:4505",
-   "tusi:5739"
-  ]
+   "khoei:34039"
+  ],
+  "entry_only": true
  },
  {
   "group": "older2026-12-30:13",
@@ -317,8 +244,8 @@
   "quote": "the same sentence in Jami al-Ruwat as in al-Tusi",
   "reason": "the same sentence in both books",
   "sources": [
-   "ardabili:8705",
-   "tusi:1033"
+   "tusi:1033",
+   "ardabili:8705"
   ]
  },
  {
@@ -329,10 +256,9 @@
   "quote": "مسيب بن حزن (حرب)، يكني ابا سعيد، اوصي",
   "reason": "al-Khoei says who the man of this heading is",
   "sources": [
-   "ardabili:7893",
-   "khoei:17251",
+   "tusi:956",
    "khoei:34276",
-   "tusi:956"
+   "ardabili:7893"
   ]
  },
  {
@@ -343,23 +269,13 @@
   "quote": "وقد تقدمت ترجمته في عنوان عبد الله بن محمد الحضرمي",
   "reason": "al-Khoei heads him «أبو بكر الحضرمي» and sends the reader to ʿAbd Allāh b. Muḥammad; al-Kashshī’s heading is the same kunya",
   "sources": [
+   "tusi:3238",
    "ardabili:5406",
    "ardabili:8736",
-   "kashshi:99",
-   "khoei:10011",
-   "khoei:19467",
-   "khoei:19481",
-   "khoei:20858",
    "khoei:29025",
    "khoei:35866",
    "khoei:35880",
-   "khoei:7089",
-   "khoei:8291",
-   "mamaqani:13096",
-   "mamaqani:14633",
-   "mamaqani:5776",
-   "tusi:3238",
-   "tusi:5022"
+   "kashshi:99"
   ]
  },
  {
@@ -371,10 +287,6 @@
   "reason": "al-Khoei corrects «عجلان بن أبي صالح» and «عجلان بن صالح» to «عجلان أبو صالح»",
   "sources": [
    "kashshi:452",
-   "khoei:10702",
-   "khoei:10703",
-   "khoei:18663",
-   "khoei:19845",
    "khoei:29572",
    "khoei:29573",
    "khoei:29577",
@@ -390,11 +302,8 @@
   "quote": "روى عن أحمد بن علي بن محمد بن عبد الله بن عمر بن علي بن أبي طالب عليه السلام، وروى عنه الحسين بن عبد الله الصغير",
   "reason": "one heading and one chain in al-Khoei and in Jāmiʿ al-ruwāt",
   "sources": [
-   "ardabili:6754",
-   "khoei:13728",
    "khoei:31883",
-   "khoei:909",
-   "mamaqani:3105"
+   "ardabili:6754"
   ]
  },
  {
@@ -427,6 +336,17 @@
   "other": "n001396",
   "khoei_entry": "khoei:24212",
   "quote": "وقال الشيخ (150): \" له كتاب رويناه عن عدة من أصحابنا، عن أبي المفضل، عن ابن بطة، عن أحمد بن أبي عبد الله، عن أبيه عن جعفر بن محمد ابن عبيد الله",
-  "reason": "al-Khoei quotes al-Fihrist’s entry on him under this heading"
+  "reason": "al-Khoei quotes al-Fihrist’s entry on him under this heading",
+  "sources": [
+   "fihrist:880",
+   "ardabili:209",
+   "ardabili:1761",
+   "ardabili:2873",
+   "khoei:24178",
+   "khoei:24212",
+   "khoei:24213",
+   "khoei:24246",
+   "fihrist:195"
+  ]
  }
 ]
