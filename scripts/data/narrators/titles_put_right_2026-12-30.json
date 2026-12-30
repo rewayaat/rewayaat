@@ -1,0 +1,858 @@
+{
+ "najashi:74": {
+  "was": "إسماعيل بن يسار الهاشمي",
+  "en": "Isma'il ibn Yasar al-Hashimi",
+  "not": "Isma'il ibn Yasir al-Hashimi"
+ },
+ "najashi:1039": {
+  "was": "محمد بن أسلم الطبري الجبلي",
+  "en": "Muhammad ibn Aslam al-Tabari al-Jabali",
+  "not": "Muhammad ibn Salam al-Tabari al-Jabali"
+ },
+ "najashi:1176": {
+  "was": "مطلب بن زياد",
+  "en": "Muttalib ibn Ziyad",
+  "not": "Talha ibn Ziyad"
+ },
+ "fihrist:236": {
+  "was": "الحسن بن علي الكلبي",
+  "en": "Al-Hasan ibn Ali al-Kalbi",
+  "not": "Al-Hasan ibn Ali al-Kalabi"
+ },
+ "tusi:19": {
+  "was": "عبد الله وعبيدالله، معروفان",
+  "en": "Abd Allah and Ubayd Allah",
+  "not": "Abdullah and Ubaydullah, known ones"
+ },
+ "tusi:2870": {
+  "was": "زحر بن مالك",
+  "en": "Zahr ibn Malik",
+  "not": "Zahar ibn Malik Abu Ziyad al-Ghanawi"
+ },
+ "tusi:2868": {
+  "was": "زحر بن النعمان الأسدي",
+  "en": "Zahr ibn al-Nu'man al-Asadi",
+  "not": "Zahar ibn al-Nu'man Abu al-Khattab al-Asadi"
+ },
+ "tusi:5819": {
+  "was": "سليمان بن حفصويه",
+  "en": "Sulayman ibn Hafsawayh",
+  "not": "Sulayman ibn Hafzawiya"
+ },
+ "ardabili:611": {
+  "was": "عبد الرحمن بن أبي العطارد الخياط",
+  "en": "Abd al-Rahman ibn Abi al-'Utarid al-Khayyat",
+  "not": "Abdurrahman ibn Abi al-Altar al-Khayyat"
+ },
+ "ardabili:613": {
+  "was": "عبد الرحمن بن أبي الغنائم الماهداني الأسدي",
+  "en": "Abd al-Rahman ibn Abi al-Ghana'im al-Mahadani al-Asadi",
+  "not": "Abdurrahman ibn Abi al-Ghana'im al-Mahaydani al-Asadi"
+ },
+ "tusi:6285": {
+  "was": "عثمان بن حامد",
+  "en": "Uthman ibn Hamid",
+  "not": "Uthman bin Hammad"
+ },
+ "tusi:3800": {
+  "was": "عثمان بن زياد الضبي الكوفي",
+  "en": "Uthman ibn Ziyad al-Dabbi al-Kufi",
+  "not": "Uthman ibn Zayd al-Dabbi al-Kufi"
+ },
+ "tusi:3821": {
+  "was": "عثمان بن زياد الهمداني الكوفي",
+  "en": "Uthman ibn Ziyad al-Hamdani al-Kufi",
+  "not": "Uthman ibn Zayd al-Hamdani al-Kufi"
+ },
+ "tusi:3549": {
+  "was": "علي بن الحسن العبدي الكوفي",
+  "en": "Ali ibn al-Hasan al-Abdi al-Kufi",
+  "not": "Ali ibn al-Husayn al-Abdi al-Kufi"
+ },
+ "tusi:5494": {
+  "was": "علي بن سعيد المدائني",
+  "en": "Ali ibn Sa'id al-Mada'ini",
+  "not": "Ali ibn Sa'id al-Madani"
+ },
+ "tusi:3725": {
+  "was": "عمر",
+  "ar": "عمر والد يحيى بن عمر الكوفي",
+  "en": "Umar, the father of Yahya ibn Umar al-Kufi",
+  "not": "Amr"
+ },
+ "kashshi:365": {
+  "was": "الفضيل بن الزبير الرسان وأخويه",
+  "ar": "فضيل بن الزبير الرسان",
+  "not": "Al-Fudayl bin al-Zubayr al-Rassan"
+ },
+ "tusi:3991": {
+  "was": "الفضيل بن غزوان الضبي",
+  "en": "al-Fudayl ibn Ghazwan al-Dabbi",
+  "not": "al-Fadl bin Ghazwan al-Dabbi mawlahum"
+ },
+ "tusi:4513": {
+  "was": "محمد بن أبي زياد الأعجمي الكوفي",
+  "en": "Muhammad ibn Abi Ziyad al-A'jami al-Kufi",
+  "not": "Muhammad ibn Abi Zayd al-Ajami al-Kufi"
+ },
+ "tusi:4161": {
+  "was": "محمد بن الحسن بن عمارة المدني الكوفي",
+  "en": "Muhammad ibn al-Hasan ibn 'Umara al-Madani al-Kufi",
+  "not": "Muhammad ibn al-Hasan ibn 'Umara al-Madini al-Kufi"
+ },
+ "tusi:5531": {
+  "was": "محمد بن عمارة بن أشعث",
+  "en": "Muhammad ibn 'Umara ibn Ash'ath",
+  "not": "Muhammad ibn Ammar ibn al-Ashath al-Nahdi"
+ },
+ "tusi:4397": {
+  "was": "محمد بن القاسم بن الحسن بن زيد بن الحسن بن علي بن أبي طالب عليهما السلام",
+  "en": "Muhammad ibn al-Qasim ibn al-Hasan ibn Zayd ibn al-Hasan ibn Ali ibn Abi Talib",
+  "not": "Muhammad ibn al-Qasim ibn al-Husayn ibn Zayd ibn al-Hasan ibn Ali ibn Abi Talib"
+ },
+ "tusi:4622": {
+  "was": "معقل بن عمرو الكناني",
+  "en": "Ma'qil ibn Amr al-Kinani",
+  "not": "Ma'qil bin Umar al-Kinani"
+ },
+ "tusi:491": {
+  "was": "معقل بن يسار",
+  "en": "Ma'qil ibn Yasar",
+  "not": "Ma'qil bin Yasir"
+ },
+ "kashshi:320": {
+  "was": "ميسر وعبد الله بن عجلان",
+  "ar": "ميسر بن عبد العزيز النخعي المدائني",
+  "not": "Maysir ibn 'Abd al-'Aziz al-Nakha'i al-Mada'ini"
+ },
+ "tusi:1346": {
+  "was": "ميمون البان",
+  "en": "Maymun al-Ban",
+  "not": "Maymun Aylan"
+ },
+ "tusi:4699": {
+  "was": "ميمون الجبان",
+  "en": "Maymun al-Jabban",
+  "not": "Maymun al-Hayyan"
+ },
+ "tusi:4879": {
+  "was": "هشام بن الحارث بن عمرو الخثعمي",
+  "en": "Hisham ibn al-Harith ibn Amr al-Khath'ami",
+  "not": "Hisham ibn al-Harith ibn Umar"
+ },
+ "tusi:1767": {
+  "was": "هاشم الرماني",
+  "en": "Hashim al-Rummani",
+  "not": "Hisham al-Rummani"
+ },
+ "tusi:166": {
+  "was": "أبيض بن حمال المآربي",
+  "en": "Abyad ibn Hammal al-Ma'aribi",
+  "not": "Abyad ibn Hammad"
+ },
+ "tusi:2024": {
+  "was": "أسد بن عمار القيسي",
+  "en": "Asad ibn 'Ammar al-Qaysi",
+  "not": "Asad ibn Amir"
+ },
+ "tusi:5328": {
+  "was": "إسماعيل بن سعد الأحوص الأشعري القمي",
+  "en": "Isma'il ibn Sa'd al-Ahwas al-Ash'ari al-Qummi",
+  "not": "Ismail bin al-Ahwas"
+ },
+ "tusi:224": {
+  "was": "بحاث بن ثعلبة",
+  "en": "Bahhath ibn Tha'laba",
+  "not": "Bathath bin Tha'labah"
+ },
+ "kashshi:438": {
+  "was": "بشار الشعيري",
+  "en": "Bashshar al-Sha'iri",
+  "not": "Bashshar al-Ash'ari"
+ },
+ "tusi:1425": {
+  "was": "بشير بن سلمان المدني",
+  "en": "Bashir ibn Salman al-Madani",
+  "not": "Bashir ibn Sulayman"
+ },
+ "tusi:208": {
+  "was": "بشير بن عقربة الجهني",
+  "en": "Bashir ibn 'Aqraba al-Juhani",
+  "not": "Bashir ibn Ufriyah"
+ },
+ "tusi:213": {
+  "was": "بشر بن معاوية بن ثور البكائي الحجازي",
+  "en": "Bishr ibn Mu'awiya ibn Thawr al-Bakka'i al-Hijazi",
+  "not": "Bashir ibn Muawiyah"
+ },
+ "tusi:1046": {
+  "was": "الجارود بن أبي بشر",
+  "en": "al-Jarud ibn Abi Bishr",
+  "not": "al-Jarud ibn Abi Bashir"
+ },
+ "tusi:622": {
+  "was": "جعيد الهمداني",
+  "en": "Ju'ayd al-Hamdani",
+  "not": "Ju'ayd Hamdan"
+ },
+ "kashshi:255": {
+  "was": "جويرية بن مسهر العبدي",
+  "en": "Juwayriya ibn Mus'hir al-Abdi",
+  "not": "Juwayriyya ibn Mushir"
+ },
+ "khoei:24708": {
+  "was": "الحسن بن الحسين الأنصاري",
+  "en": "Al-Hasan ibn al-Husayn al-Ansari",
+  "not": "Al-Hassan ibn al-Husayn al-Ansari"
+ },
+ "khoei:24721": {
+  "was": "الحسن بن الحسين العمري",
+  "en": "Al-Hasan ibn al-Husayn al-Umari",
+  "not": "Al-Hassan ibn al-Husayn al-Umari"
+ },
+ "khoei:24722": {
+  "was": "الحسن بن الحسين الفارسي",
+  "en": "Al-Hasan ibn al-Husayn al-Farsi",
+  "not": "Al-Hassan ibn al-Husayn al-Farsi"
+ },
+ "khoei:24902": {
+  "was": "الحسن بن علي بن سلمان",
+  "en": "al-Hasan ibn Ali ibn Salman",
+  "not": "al-Hasan ibn 'Ali ibn Sulayman"
+ },
+ "tusi:6221": {
+  "was": "الحسن بن محمد بن الحسن السكوني الكوفي",
+  "en": "Al-Hasan ibn Muhammad ibn al-Hasan al-Sakuni al-Kufi",
+  "not": "Al-Hassan ibn Muhammad ibn al-Hasan al-Sakuni"
+ },
+ "tusi:5798": {
+  "was": "الحسن بن محمد بن حي",
+  "en": "Al-Hasan ibn Muhammad ibn Hayy",
+  "not": "Al-Hassan ibn Muhammad ibn Hayy"
+ },
+ "khoei:25042": {
+  "was": "الحسن بن محمد بن خالد بن يزيد",
+  "en": "Al-Hasan ibn Muhammad ibn Khalid ibn Yazid",
+  "not": "Al-Hassan ibn Muhammad ibn Khalid ibn Yazid"
+ },
+ "khoei:25044": {
+  "was": "الحسن بن محمد بن سلام",
+  "en": "Al-Hasan ibn Muhammad ibn Salam",
+  "not": "Al-Hassan ibn Muhammad ibn Salam"
+ },
+ "ardabili:3390": {
+  "was": "الحسين بن عبيد الله العبدوي",
+  "en": "Al-Husayn ibn Ubayd Allah al-'Abdawi",
+  "not": "Al-Husayn ibn 'Abdullah al-'Abdawi"
+ },
+ "tusi:5799": {
+  "was": "الحسين بن محمد المدائني",
+  "en": "Al-Husayn ibn Muhammad al-Mada'ini",
+  "not": "Al-Husayn ibn Muhammad al-Madani"
+ },
+ "tusi:2572": {
+  "was": "الحسين بن المنذر",
+  "en": "Al-Husayn ibn al-Mundhir",
+  "not": "Al-Husayn ibn al-Munadir, brother of Abu Hasan"
+ },
+ "tusi:2459": {
+  "was": "حفص",
+  "ar": "حفص أبو النعمان الكوفي",
+  "en": "Hafs Abu al-Nu'man al-Kufi",
+  "not": "Hafsa ibn al-Nu'man"
+ },
+ "tusi:1232": {
+  "was": "حكيم بن حكيم بن عباد بن حنيف الأنصاري",
+  "en": "Hakim ibn Hakim ibn 'Abbad ibn Hunayf al-Ansari",
+  "not": "Hakim ibn Hakam"
+ },
+ "tusi:1492": {
+  "was": "حماد بن بشر اللحام",
+  "en": "Hammad ibn Bishr al-Lahham",
+  "not": "Hammad ibn Bashir"
+ },
+ "tusi:2670": {
+  "was": "خزيمة بن ربيعة الكوفي",
+  "en": "Khuzayma ibn Rabi'a al-Kufi",
+  "not": "Khuzaymah ibn Rabi'"
+ },
+ "tusi:2638": {
+  "was": "خلاد بن عمر البكري الكوفي",
+  "en": "Khallad ibn Umar al-Bakri al-Kufi",
+  "not": "Khallad bin Amr"
+ },
+ "khoei:26394": {
+  "was": "الدلهاث",
+  "en": "al-Dilhath",
+  "not": "al-Dulath"
+ },
+ "tusi:704": {
+  "was": "زيد بن ربيعة",
+  "en": "Zayd ibn Rabi'a",
+  "not": "Ziyad ibn Rabi'a"
+ },
+ "tusi:2796": {
+  "was": "زيد بن أبي الحلال المزني",
+  "en": "Zayd ibn Abi al-Hallal al-Muzani",
+  "not": "Zayd bin Abi al-Hilal"
+ },
+ "tusi:725": {
+  "was": "سعيد بن قيس الهمداني",
+  "en": "Sa'id ibn Qays al-Hamdani",
+  "not": "Sa'd ibn Qays"
+ },
+ "tusi:730": {
+  "was": "سعيد بن مسعود الثقفي",
+  "en": "Sa'id ibn Mas'ud al-Thaqafi",
+  "not": "Sa'd bin Mas'ud"
+ },
+ "tusi:2910": {
+  "was": "سعيد بن حسان المكي",
+  "en": "Sa'id ibn Hassan al-Makki",
+  "not": "Sa'id ibn Hasan"
+ },
+ "tusi:2901": {
+  "was": "سعيد بن سفيان الأسلمي المدني",
+  "en": "Sa'id ibn Sufyan al-Aslami al-Madani",
+  "not": "Sa'id ibn Safwan"
+ },
+ "tusi:2903": {
+  "was": "سعيد بن عمرو الجعفي الكوفي",
+  "en": "Sa'id ibn Amr al-Ju'fi al-Kufi",
+  "not": "Sa'id bin Umar al-Ju'fi"
+ },
+ "tusi:1569": {
+  "was": "سلام بن سعيد الأنصاري",
+  "en": "Salam ibn Sa'id al-Ansari",
+  "not": "Salam bin Sa'd"
+ },
+ "tusi:3014": {
+  "was": "سلا م بن مسلم الخثعمي الكوفي",
+  "ar": "سلام بن مسلم الخثعمي الكوفي",
+  "en": "Salam ibn Muslim al-Khath'ami al-Kufi",
+  "not": "Salam bin Salmah"
+ },
+ "tusi:3018": {
+  "was": "سلا م بن يسار الكوفي",
+  "ar": "سلام بن يسار الكوفي",
+  "en": "Salam ibn Yasar al-Kufi",
+  "not": "Salam bin Yasir"
+ },
+ "kashshi:366": {
+  "was": "سلام ومثنى بن الوليد والمثنى بن عبد السلام",
+  "ar": "سلام بن غانم الحناط",
+  "en": "Salam ibn Ghanim al-Hannat",
+  "not": "Salam bin Ghanm"
+ },
+ "tusi:3021": {
+  "was": "سلم بن سليمان",
+  "en": "Salm ibn Sulayman",
+  "not": "Salam ibn Sulayman Mawla Kinda al-Kufi"
+ },
+ "tusi:735": {
+  "was": "سليمان بن مسهر",
+  "en": "Sulayman ibn Mus'hir",
+  "not": "Sulayman ibn Mushir"
+ },
+ "tusi:1280": {
+  "was": "صالح بن أبي حسان المدني",
+  "en": "Salih ibn Abi Hassan al-Madani",
+  "not": "Salih ibn Abi Hasan"
+ },
+ "tusi:3175": {
+  "was": "صبيح العرشي الكوفي",
+  "en": "Subayh al-'Arshi al-Kufi",
+  "not": "Subayh al-Qurashi"
+ },
+ "tusi:1585": {
+  "was": "طربال",
+  "en": "Tirbal",
+  "not": "Tarbal ibn Raja'"
+ },
+ "tusi:3865": {
+  "was": "عاصم بن زكين الحنفي",
+  "en": "Asim ibn Zakin al-Hanafi",
+  "not": "Asim ibn Zakir"
+ },
+ "tusi:827": {
+  "was": "عمرو بن حزم النجاري",
+  "en": "Amr ibn Hazm al-Najjari",
+  "not": "Amir ibn Hazm"
+ },
+ "tusi:1135": {
+  "was": "عمار بن حسان",
+  "en": "Ammar ibn Hassan",
+  "not": "Amir ibn Hassan"
+ },
+ "ardabili:5041": {
+  "was": "عبد الرحمن بن خثيل الجمحي",
+  "en": "Abd al-Rahman ibn Khuthayl al-Jumahi",
+  "not": "Abdurrahman ibn Kathir"
+ },
+ "tusi:3292": {
+  "was": "عبد الله بن حوب الجوزي",
+  "en": "Abdullah ibn Hawb al-Jawzi",
+  "not": "Abdullah ibn Harb"
+ },
+ "ardabili:6656": {
+  "was": "الكلبي النسابة",
+  "en": "al-Kalbi al-Nassaba",
+  "not": "al-Kalabi al-Nassaba"
+ },
+ "khoei:29250": {
+  "was": "عبد الملك بن القذة",
+  "en": "Abd al-Malik ibn al-Qudhdha",
+  "not": "Abdul Malik ibn al-Qudah"
+ },
+ "khoei:29614": {
+  "was": "عزيزي بن العراقي",
+  "en": "'Azizi ibn al-'Iraqi",
+  "not": "Izz al-Din Ibn al-Iraqi"
+ },
+ "khoei:30419": {
+  "was": "علي بن محمد الحسني",
+  "en": "Ali ibn Muhammad al-Hasani",
+  "not": "Ali bin Muhammad al-Husayni"
+ },
+ "khoei:30575": {
+  "was": "عمار بن مروان الكلبي",
+  "en": "Ammar ibn Marwan al-Kalbi",
+  "not": "Ammar ibn Marwan al-Kalabi"
+ },
+ "tusi:3684": {
+  "was": "عمر بن خطيم العجلي الكوفي",
+  "en": "Umar ibn Khutaym al-'Ijli al-Kufi",
+  "not": "Umar ibn Hatim"
+ },
+ "tusi:3589": {
+  "was": "عمرو بن دينار الكوفي",
+  "en": "Amr ibn Dinar al-Kufi",
+  "not": "Umar ibn Dinar"
+ },
+ "tusi:3632": {
+  "was": "عمرو الكرابيسي",
+  "en": "Amr al-Karabisi",
+  "not": "Umar Sahib al-Karabis"
+ },
+ "kashshi:358": {
+  "was": "عمران وعيسى ابني عبد الله القميين",
+  "ar": "عمران بن عبد الله الأشعري القمي",
+  "en": "Imran ibn Abd Allah al-Ash'ari al-Qummi",
+  "not": "Imran ibn 'Abd Allah al-Ash'ari"
+ },
+ "tusi:3766": {
+  "was": "عيسى بن شيرة المدني",
+  "en": "Isa ibn Shira al-Madani",
+  "not": "Isa ibn Sabra"
+ },
+ "tusi:3786": {
+  "was": "عيسى بن عمرو",
+  "en": "Isa ibn Amr",
+  "not": "Isa ibn Umar mawla al-Ansar"
+ },
+ "tusi:3884": {
+  "was": "عيص بن أبي شعبة",
+  "en": "'Is ibn Abi Shu'ba",
+  "not": "'Is ibn Abi Shaybah"
+ },
+ "tusi:1150": {
+  "was": "قيس بن مسهر الصيداوي",
+  "en": "Qays ibn Mus'hir al-Saydawi",
+  "not": "Qays ibn Mushir al-Saydawi"
+ },
+ "tusi:4041": {
+  "was": "قيس ويونس ويوسف",
+  "ar": "قيس بن يعقوب",
+  "not": "Qays ibn Ya'qub"
+ },
+ "khoei:31663": {
+  "was": "كرش بن الزهير التغلبي",
+  "en": "Karsh ibn al-Zuhayr al-Taghlibi",
+  "not": "Karash ibn al-Zahir al-Taghlibi"
+ },
+ "tusi:4704": {
+  "was": "محبوب بن حسان",
+  "en": "Mahbub ibn Hassan",
+  "not": "Mahbub ibn Hasan"
+ },
+ "khoei:34725": {
+  "was": "موسى بن عمرو",
+  "en": "Musa ibn Amr",
+  "not": "Musa ibn Umar"
+ },
+ "tusi:6020": {
+  "was": "محمد بن حفص بن عمرو بن العمري",
+  "en": "Muhammad ibn Hafs ibn Amr ibn al-Amri",
+  "not": "Muhammad ibn Hafs ibn Umar"
+ },
+ "ardabili:7394": {
+  "was": "محمد بن عبيد الله الحلبي",
+  "en": "Muhammad ibn Ubayd Allah al-Halabi",
+  "not": "Muhammad ibn Abdullah al-Halabi"
+ },
+ "tusi:4333": {
+  "was": "محمد بن عبدة السابري",
+  "en": "Muhammad ibn 'Abda al-Sabiri",
+  "not": "Muhammad bin Ubayda al-Sabiri"
+ },
+ "khoei:33572": {
+  "was": "محمد بن ليث المكي",
+  "en": "Muhammad ibn Layth al-Makki",
+  "not": "Muhammad ibn Lays al-Makki"
+ },
+ "tusi:4404": {
+  "was": "محمد بن الليث الهمداني المشعاري الكوفي",
+  "en": "Muhammad ibn al-Layth al-Hamdani al-Mish'ari al-Kufi",
+  "not": "Muhammad ibn Lays al-Hamdani"
+ },
+ "ardabili:7781": {
+  "was": "محمود الغفاري",
+  "en": "Mahmud al-Ghifari",
+  "not": "Muhammad al-Ghifari"
+ },
+ "tusi:950": {
+  "was": "مرداس بن أثيبة",
+  "en": "Mirdas ibn Uthayba",
+  "not": "Mirdas bin Athiyah"
+ },
+ "tusi:933": {
+  "was": "مسطح بن أثاثة",
+  "en": "Mistah ibn Uthatha",
+  "not": "Mishrah ibn Uthatha"
+ },
+ "tusi:4763": {
+  "was": "مسهر بن عبد الملك",
+  "en": "Mus'hir ibn Abd al-Malik",
+  "not": "Mushir ibn Abd al-Malik"
+ },
+ "ardabili:8223": {
+  "was": "نصير أبو الحكم الخثعمي",
+  "en": "Nusayr Abu al-Hakam al-Khath'ami",
+  "not": "al-Nasr Abu al-Hakam al-Khath'ami"
+ },
+ "ardabili:8222": {
+  "was": "نصر بن هبة الله بن نصر الزنجاني",
+  "en": "Nasr ibn Hibat Allah ibn Nasr al-Zanjani",
+  "not": "Nasr ibn Hubab Allah"
+ },
+ "tusi:4930": {
+  "was": "يحيى بن سعيد بن أبا ن القرشي الكوفي",
+  "ar": "يحيى بن سعيد بن أبان القرشي الكوفي",
+  "not": "Yahya ibn Sa'id ibn Aban"
+ },
+ "tusi:5612": {
+  "was": "يزيد بن عمر بن بنت عثمان",
+  "en": "Yazid ibn Umar ibn Bint Uthman",
+  "not": "Yazid ibn Uthman"
+ },
+ "tusi:5745": {
+  "was": "أبو الحصين بن الحصين الحصيني",
+  "en": "Abu al-Husayn ibn al-Husayn al-Husayni",
+  "not": "Abu al-Hasan bin al-Husayn"
+ },
+ "ardabili:9081": {
+  "was": "أبو عمار السراج",
+  "en": "Abu 'Ammar al-Sarraj",
+  "not": "Abu Amir al-Sarraj"
+ },
+ "ardabili:9058": {
+  "was": "أبو عصمة",
+  "en": "Abu 'Isma",
+  "not": "Abu 'Asma Qadi Marw"
+ },
+ "tusi:1791": {
+  "was": "أبو عمرو البزاز",
+  "en": "Abu Amr al-Bazzaz",
+  "not": "Abu Umar al-Bazzaz"
+ },
+ "tusi:5927": {
+  "was": "أبو عمرو الحذاء",
+  "en": "Abu Amr al-Hadhdha'",
+  "not": "Abu Umar al-Hadhdha'"
+ },
+ "ardabili:9094": {
+  "was": "أبو عمر العبدي",
+  "en": "Abu Umar al-Abdi",
+  "not": "Abu Amr al-Abdi"
+ },
+ "ardabili:9248": {
+  "was": "أبو هاشم بن يحيى المدني",
+  "en": "Abu Hashim ibn Yahya al-Madani",
+  "not": "Abu Hashim ibn Yahya al-Mada'ini"
+ },
+ "khoei:37130": {
+  "was": "جد أحمد بن أبي عبد الله",
+  "en": "Grandfather of Ahmad ibn Abi Abd Allah",
+  "not": "Jadd Ahmad ibn Abi Allah"
+ },
+ "khoei:37136": {
+  "was": "جد الحسين بن عبد الله",
+  "en": "Grandfather of al-Husayn ibn Abd Allah",
+  "not": "Jadd al-Husayn ibn Allah"
+ },
+ "khoei:37140": {
+  "was": "جد عبد الله بن الحسن",
+  "en": "Grandfather of Abd Allah ibn al-Hasan",
+  "not": "Jadd Allah ibn al-Hasan"
+ },
+ "khoei:37141": {
+  "was": "جد عبد الله بن عبد الرحمان الأصم",
+  "en": "Grandfather of Abd Allah ibn Abd al-Rahman al-Asamm",
+  "not": "Jadd Allah ibn Abd al-Rahman al-Asamm"
+ },
+ "khoei:37513": {
+  "was": "سالمة مولاة ولد أبي عبد الله عليه السلام",
+  "en": "Salima, client of a son of Abu Abd Allah (ʿa)",
+  "not": "Salama mawlat walad Abu Abdullah (ʿa)"
+ },
+ "tusi:212": {
+  "was": "بشر الغنوي",
+  "en": "Bishr al-Ghanawi",
+  "not": "Bashir al-Ghanawi"
+ },
+ "ardabili:3148": {
+  "was": "الحسن بن شاذان الواسطي",
+  "en": "Al-Hasan ibn Shadhan al-Wasiti",
+  "not": "Al-Husayn ibn Shadhan"
+ },
+ "khoei:27006": {
+  "was": "سعد بن المنذر بن محمد",
+  "en": "Sa'd ibn al-Mundhir ibn Muhammad",
+  "not": "Sa'id bin al-Mundhir"
+ },
+ "khoei:37054": {
+  "was": "ابن مهران",
+  "en": "Ibn Mihran",
+  "not": "Ibn Mihram"
+ },
+ "tusi:4200": {
+  "was": "محمد بن رفاعة النخعي الوهبيلي الكوفي",
+  "en": "Muhammad ibn Rifa'a al-Nakha'i al-Wahbili al-Kufi",
+  "not": "Muhammad bin Rafi'"
+ },
+ "tusi:215": {
+  "was": "بشر بن البراء بن معرور",
+  "en": "Bishr ibn al-Bara' ibn Ma'rur",
+  "not": "Bashir ibn al-Bara'"
+ },
+ "tusi:533": {
+  "was": "نفيع يكنى أبا بكرة",
+  "ar": "نفيع أبو بكرة",
+  "en": "Nufay' Abu Bakra",
+  "not": "Nufay' Ykna Aba Bakra"
+ },
+ "tusi:765": {
+  "was": "عبد الله وعبد الرحمان ابنا بديل بن ورقاء",
+  "en": "Abd Allah and Abd al-Rahman, sons of Budayl ibn Warqa",
+  "not": "Abd Allah W'bad al-Rahman Abna Budayl ibn Warqa"
+ },
+ "tusi:1131": {
+  "was": "عبد الله وعبد الرحمان ابنا عرزة",
+  "en": "Abd Allah and Abd al-Rahman, sons of 'Arza",
+  "not": "Abd Allah W'bad al-Rahman Abna 'Arza"
+ },
+ "tusi:1133": {
+  "was": "عبد الله وعبيد الله",
+  "en": "Abd Allah and Ubayd Allah",
+  "not": "Abd Allah W'bid Allah"
+ },
+ "tusi:1321": {
+  "was": "عبد الملك وعبد الله",
+  "en": "Abd al-Malik and Abd Allah",
+  "not": "Abd al-Malik W'bad Allah"
+ },
+ "tusi:1588": {
+  "was": "عيسى وعبد الملك وعبد الجبار",
+  "en": "Isa, Abd al-Malik and Abd al-Jabbar",
+  "not": "Isa W'bad al-Malik W'bad al-Jabbar"
+ },
+ "kashshi:286": {
+  "was": "علباء بن دراع الأسدي وأبى بصير",
+  "ar": "علباء بن ذراع الأسدي",
+  "en": "'Alba' ibn Dhira' al-Asadi",
+  "not": "Alba' ibn Dirar"
+ },
+ "tusi:2431": {
+  "was": "حماد بن عمر بن معروف العبسي الكوفي",
+  "en": "Hammad ibn Umar ibn Ma'ruf al-'Absi al-Kufi",
+  "not": "Hammad bin Amr bin Ma'ruf"
+ },
+ "tusi:3487": {
+  "was": "عبيد بن عبد الله بن بشر الخثعمي الكوفي",
+  "en": "Ubayd ibn Abd Allah ibn Bishr al-Khath'ami al-Kufi",
+  "not": "Ubayd bin Abdullah bin Bashir"
+ },
+ "tusi:3666": {
+  "was": "عمر بن مزيد الجعفي الكوفي",
+  "en": "Umar ibn Mazyad al-Ju'fi al-Kufi",
+  "not": "Amr ibn Muzayd"
+ },
+ "tusi:3894": {
+  "was": "عبد الرحيم وعبد الملك ابنا عتبة اللهبيان",
+  "en": "Abd al-Rahim and Abd al-Malik, sons of Utba al-Lahabi",
+  "not": "Abd al-Rahim W'bad al-Malik Abna Utba al-Lahbyan"
+ },
+ "tusi:3952": {
+  "was": "عمرو وعلي",
+  "en": "Amr and Ali",
+  "not": "Amr W'li"
+ },
+ "tusi:4231": {
+  "was": "محمد بن سال الطائي الكوفي",
+  "ar": "محمد بن سالم الطائي الكوفي",
+  "not": "Muhammad ibn Salim al-Tai"
+ },
+ "tusi:4895": {
+  "was": "هذيل ويونس",
+  "en": "Hudhayl and Yunus",
+  "not": "Hudhayl Wywnas"
+ },
+ "tusi:5075": {
+  "was": "إبراهيم وإسماعيل ابنا السمال",
+  "en": "Ibrahim and Isma'il, sons of al-Sammal",
+  "not": "Ibrahim Wisma'il Abna al-Sammal"
+ },
+ "tusi:5660": {
+  "was": "الحسن والحسين ابنا سعيد الأهوازيان",
+  "en": "al-Hasan and al-Husayn, sons of Sa'id al-Ahwazi",
+  "not": "al-Hasan Walhasin Abna Sa'id al-Ahwazyan"
+ },
+ "tusi:6357": {
+  "was": "الفضل وإبراهيم ابنا محمد الأشعريان",
+  "en": "al-Fadl and Ibrahim, sons of Muhammad al-Ash'ari",
+  "not": "al-Fadl Wibrahim Abna Muhammad al-Ash'ariyyan"
+ },
+ "tusi:5195": {
+  "was": "عبد الله بن صالح",
+  "en": "Abd Allah ibn Salih",
+  "not": "Ubayd Allah bin Salih"
+ },
+ "fihrist:1617": {
+  "was": "أبو كهمش",
+  "en": "Abu Kahmash",
+  "not": "Abu Khamash"
+ },
+ "kashshi:215": {
+  "was": "حذيفة وعبد الله بن مسعود",
+  "en": "Hudhayfa and Abd Allah ibn Mas'ud",
+  "not": "Hudhayfah W'bad Allah ibn Mas'ud"
+ },
+ "kashshi:216": {
+  "was": "بلال وصهيب موليان",
+  "ar": "بلال مولى رسول الله صلى الله عليه وآله",
+  "en": "Bilal",
+  "not": "Bilal Wshib Mulyan"
+ },
+ "kashshi:239": {
+  "was": "أبو عبد الله الجدلي وأبو داود",
+  "en": "Abu Abd Allah al-Jadali and Abu Dawud",
+  "not": "Abu Abd Allah al-Jadali Wabw Dawud"
+ },
+ "kashshi:292": {
+  "was": "أبي الفضل سدير بن حكيم وعبد السلام بن عبد الرحمن",
+  "en": "Abu al-Fadl Sadir ibn Hukaym and Abd al-Salam ibn Abd al-Rahman",
+  "not": "Abu al-Fadl Sudayr ibn Hakim W'bad al-Salam ibn Abd al-Rahman"
+ },
+ "kashshi:297": {
+  "was": "عبد الله وعبد الملك ابني عطاء",
+  "en": "Abd Allah and Abd al-Malik, sons of 'Ata'",
+  "not": "Abd Allah W'bad al-Malik Abni Ata'"
+ },
+ "kashshi:409": {
+  "was": "بشير النبال وشجرة أخيه ومحمد بن زيد الشحام",
+  "en": "Bashir al-Nabbal, his brother Shajara, and Muhammad ibn Zayd al-Shahham",
+  "not": "Bashir al-Nabbal Wshjara Akhih Wmhamad ibn Zayd al-Shahham"
+ },
+ "kashshi:442": {
+  "was": "إسحاق وإسماعيل ابني عمار",
+  "en": "Ishaq and Isma'il, sons of 'Ammar",
+  "not": "Ishaq Wisma'il Abni Ammar"
+ },
+ "kashshi:445": {
+  "was": "ابن أبي حمزة الثمالي والحسين ومحمد",
+  "en": "Ibn Abi Hamza al-Thumali, al-Husayn and Muhammad",
+  "not": "Ibn Abi Hamza al-Thumali Walhasin Wmhamad"
+ },
+ "kashshi:451": {
+  "was": "سنان وعبد الله",
+  "en": "Sinan and Abd Allah",
+  "not": "Sinan W'bad Allah"
+ },
+ "kashshi:498": {
+  "was": "ابن السراج وابن المكارى وعلي بن أبي حمزة",
+  "en": "Ibn al-Sarraj, Ibn al-Mukari and Ali ibn Abi Hamza",
+  "not": "Ibn al-Sarraj Waban al-Makara W'li ibn Abi Hamza"
+ },
+ "kashshi:535": {
+  "was": "موسى السواق ومحمد بن موسى الشريقي وعلي بن حسكة",
+  "en": "Musa al-Sawwaq, Muhammad ibn Musa al-Shariqi and Ali ibn Hasaka",
+  "not": "Musa al-Sawwaq Wmhamad ibn Musa al-Shariqi W'li ibn Hasaka"
+ },
+ "kashshi:539": {
+  "was": "علي وأحمد ابني الحسن بن علي بن فضال الكوفيين",
+  "en": "Ali and Ahmad, sons of al-Hasan ibn Ali ibn Faddal",
+  "not": "Ali Wahmad Abni al-Hasan ibn Ali ibn Faddal al-Kufiyyin"
+ },
+ "ardabili:2244": {
+  "was": "أسد بن أبي العلاء",
+  "en": "Asad ibn Abi al-'Ala'",
+  "not": "Usayd ibn Abi al-'Ala'"
+ },
+ "ardabili:5707": {
+  "was": "عقبة بن عمر وأبو مسعود",
+  "en": "Uqba ibn Umar and Abu Mas'ud",
+  "not": "'Uqba ibn Umar Wabw Mas'ud"
+ },
+ "ardabili:8752": {
+  "was": "أبو الجحاف وأبو حيان",
+  "en": "Abu al-Jahhaf and Abu Hayyan",
+  "not": "Abu al-Jahhaf Wabw Hayyan"
+ },
+ "ardabili:8844": {
+  "was": "أبو حيان وأبو الحجاف",
+  "en": "Abu Hayyan and Abu al-Hajjaf",
+  "not": "Abu Hayyan Wabw al-Hajaf"
+ },
+ "kashshi:387": {
+  "was": "الطيار وابنه",
+  "en": "al-Tayyar and his son",
+  "not": "al-Tayyar Wabnah"
+ },
+ "tusi:2851": {
+  "was": "أبو يحيى الموصلي ولقبه كوكب الدم",
+  "ar": "زكريا أبو يحيى الموصلي كوكب الدم",
+  "not": "Zakariyya Abu Yahya Kawkab al-Dam"
+ },
+ "khoei:23201": {
+  "was": "إسماعيل يكنى أبا العلاء",
+  "ar": "إسماعيل أبو العلاء",
+  "en": "Isma'il Abu al-'Ala'",
+  "not": "Isma'il Ykna Aba al-'Ala'"
+ },
+ "khoei:30765": {
+  "was": "عمرو يكنى أبا حبيب",
+  "ar": "عمرو أبو حبيب",
+  "en": "Amr Abu Habib",
+  "not": "Amr Ykna Aba Habib"
+ },
+ "khoei:24717": {
+  "was": "الحسن بن الحسين الضرير",
+  "en": "Al-Hasan ibn al-Husayn al-Darir",
+  "not": "Al-Hassan ibn al-Husayn al-Darir"
+ },
+ "tusi:649": {
+  "was": "حبيب بن أسلم",
+  "en": "Habib ibn Aslam",
+  "not": "Habib ibn al-Salam"
+ },
+ "tusi:2584": {
+  "was": "الحسن بن أبجر",
+  "en": "Al-Hasan ibn Abjar",
+  "not": "Al-Husayn ibn Abjar"
+ },
+ "ardabili:3838": {
+  "was": "خليلان بن هشام",
+  "en": "Khulaylan ibn Hisham",
+  "not": "Khalaylan ibn Hashim"
+ }
+}

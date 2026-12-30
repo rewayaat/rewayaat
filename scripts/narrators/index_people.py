@@ -953,6 +953,23 @@ PAREN = re.compile(r"\(([^)]*)\)")
 IMAM_STATS = Counter()
 KHOEI_JOINED = khoei_relations.joined_entries()
 KHOEI_NAMES_MISSED = khoei_relations.names_missed_data()
+# Titles read against the entry: an English name that was another man's («Hammad» for «حامد»),
+# an Arabic one a misprint had split, or one man's page headed by a line on two or three.
+TITLES_PUT_RIGHT = khoei_relations._data("titles_put_right_2026-12-30.json")
+
+
+def title_put_right(entry_keys, display_ar, display_en, names_en):
+    """(Arabic, English, the names left) for a page one of whose entries had its title read.
+
+    Only while the page still carries the title that was read; the wrong English is not kept
+    among his other names either."""
+    for key in sorted(entry_keys):
+        read = TITLES_PUT_RIGHT.get(key)
+        if read and normalize_arabic(read["was"]) == normalize_arabic(display_ar):
+            wrong = read.get("not") if read.get("en") else None
+            return (read.get("ar") or display_ar, read.get("en") or display_en,
+                    [n for n in names_en if n != wrong])
+    return display_ar, display_en, names_en
 KHOEI_TESTED = Counter()
 HANDED_ON = Counter()  # was also named RELAYED, which shadowed the table of quoted rijālīs
 REREAD = Counter()
@@ -3468,7 +3485,13 @@ def document(person, source, headless):
         made = True
     ENGLISH_FIXES[english_fix] += 1
     display_en = english_heading_tidy(display_en)
-    if display_ar == nasab_ar:
+    kept_whole, title_was = display_ar == nasab_ar, display_ar
+    display_ar, display_en, names_en = title_put_right(
+        [e["source_key"] for e in entries], display_ar, display_en, names_en)
+    if display_ar != title_was:
+        # «ميسر وعبد الله بن عجلان» is a line on two men, not another name of either
+        headings_ar.discard(title_was)
+    if kept_whole or display_ar == nasab_ar:
         nasab_ar = None
 
     # The blurb opens on the man's name, so it is written after the heading is settled: it
