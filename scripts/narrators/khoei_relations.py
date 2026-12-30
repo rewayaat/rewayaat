@@ -838,6 +838,33 @@ def others_names_off(documents):
     return off
 
 
+def names_off_everywhere(documents, held, waiting=()):
+    """A name taken off `names_ar` leaves the list the page prints and the words the search reads.
+
+    The page prints `also_named`, made before the names are cleaned: Samura b. Jundab's kept
+    «هذا الصحابي النذل السفاك» after it had left `names_ar`. A name the page still gives as a
+    variant, a guess or a group's name stays in the search. `waiting` are names not yet approved
+    for removal: they stay as they are.
+    """
+    key, off = lambda name: " ".join(_fold(name or "").split()), 0
+    keep = {(w["page"], key(w["name"])) for w in waiting}
+    for doc in documents:
+        gone = {key(n) for n in held.get(doc["person_id"]) or []} - {key(n) for n in doc.get("names_ar") or []}
+        gone = {n for n in gone - {key(doc.get("display_ar")), ""} if (doc["person_id"], n) not in keep}
+        if doc.get("moved_to") or not gone:
+            continue
+        also = doc.get("also_named") or {}
+        if also.get("names"):
+            kept = [n for n in also["names"] if key(n.get("ar")) not in gone]
+            off += len(also["names"]) - len(kept)
+            also["names"] = kept
+        still = {key(n.get("ar")) for kind in also.values() for n in kind if isinstance(n, dict)}
+        still |= {key(n.get("value")) for n in doc.get("names_group_ar") or []}
+        if doc.get("normalized_ar"):
+            doc["normalized_ar"] = [n for n in doc["normalized_ar"] if key(n) not in gone or key(n) in still]
+    return off
+
+
 # A remark or a spelling note that was read as a name: «هذا الصحابي النذل السفاك», «الحسن-مكبّرا»,
 # «أحمد بن هلال العبرتائي الضعيف», «سفيان الثوري ليس»; a hyphen stands in no Arabic name of the books.
 _REMARK = re.compile(
@@ -1674,12 +1701,15 @@ def finish(documents):
         counts[f"older pages' rows read against the Tanqīḥ's own text: {did}"] = count
     for did, count in last_fixes(documents, _data("older_rows_fixed_2026-12-30.json")).items():
         counts[f"older pages' rows put right one by one: {did}"] = count
+    held = {d["person_id"]: list(d.get("names_ar") or []) for d in documents if not d.get("moved_to")}
     counts["other men's names taken off «also named»"] = others_names_off(documents)
     counts["remarks and spelling notes taken off «also named»"] = remarks_off(documents)
     counts["a relative listed by kinship and by name, made one row"] = relatives_once(
         documents, _data("older_rows_fixed_2026-12-30.json"))
     counts["a relative's name among his own, taken off"] = relatives_names_off(
         documents, _data("names_of_relatives_2026-12-30.json"))
+    counts["names taken off, taken off the page's own list and the search too"] = names_off_everywhere(
+        documents, held, _data("names_awaiting_approval_2026-12-30.json"))
     counts["rows under two men's names, made two"] = two_men_apart(documents, _data("rows_of_two_men_2026-12-30.json"))
     counts["bare names no longer taken for one fuller name of several"] = bare_names_apart(documents)
     counts["names put in their own case, and spellings another row holds taken off"] = names_tidied(documents)

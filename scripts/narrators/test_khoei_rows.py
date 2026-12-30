@@ -248,6 +248,24 @@ class OthersNames(unittest.TestCase):
         self.assertEqual(["إسحاق بن عبد الله بن الحارث"], harith["names_ar"])
 
 
+class ANameTakenOffIsOffEverywhere(unittest.TestCase):
+    def test_the_printed_list_and_the_search_follow(self):
+        doc = {"person_id": "n1", "display_ar": "سمرة بن جندب", "names_ar": ["سمرة بن جندب", "ابن جندب"],
+               "also_named": {"names": [{"ar": "هذا الصحابي النذل السفاك"}, {"ar": "ابن جندب"}],
+                              "variant": [{"ar": "سمرة بن جندل"}]},
+               "normalized_ar": ["ابن جندب", "سمرة بن جندل", "هذا الصحابي النذل السفاك"]}
+        held = {"n1": ["سمرة بن جندب", "ابن جندب", "هذا الصحابي النذل السفاك", "سمرة بن جندل"]}
+        self.assertEqual(K.names_off_everywhere([doc], held), 1)
+        self.assertEqual([n["ar"] for n in doc["also_named"]["names"]], ["ابن جندب"])
+        self.assertEqual(doc["normalized_ar"], ["ابن جندب", "سمرة بن جندل"])
+
+    def test_a_name_awaiting_approval_stays(self):
+        doc = {"person_id": "n1", "display_ar": "دينار", "names_ar": ["دينار"],
+               "also_named": {"names": [{"ar": "دينار بن عمرو"}]}}
+        held, waiting = {"n1": ["دينار", "دينار بن عمرو"]}, [{"page": "n1", "name": "دينار بن عمرو"}]
+        self.assertEqual(K.names_off_everywhere([doc], held, waiting), 0)
+
+
 class RemarksAreNoNames(unittest.TestCase):
     def test_a_remark_or_a_spelling_note_goes_and_the_names_stay(self):
         page = {"person_id": "n1", "display_ar": "سمرة بن جندب", "names_ar": [
