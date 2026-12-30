@@ -293,5 +293,70 @@
   "name": "عبد الرحمان",
   "stays": "يونس مولى علي بن يقطين",
   "why": "two men's names on one row"
+ },
+ {
+  "page": "n000023",
+  "side": "to",
+  "name": "أبو أيّوب",
+  "stays": "منصور بن حازم",
+  "why": "two men's names on one row"
+ },
+ {
+  "page": "n000447",
+  "side": "from",
+  "name": "أبو أيوب",
+  "stays": "منصور بن حازم",
+  "why": "two men's names on one row"
+ },
+ {
+  "page": "n000295",
+  "side": "from",
+  "name": "خيثمة",
+  "stays": "عيثمة",
+  "why": "two men's names on one row"
+ },
+ {
+  "page": "n000912",
+  "side": "from",
+  "name": "سيف التمار",
+  "stays": "سيف بن عميرة النخعي",
+  "why": "two men's names on one row",
+  "link": "n000530"
+ },
+ {
+  "page": "n000456",
+  "side": "to",
+  "name": "محمد بن علي",
+  "stays": "محمد بن المعلى",
+  "why": "two men's names on one row"
+ },
+ {
+  "page": "n000966",
+  "side": "from",
+  "name": "علي بن الحسان",
+  "stays": "علي بن الحسن بن فضال",
+  "why": "two men's names on one row"
+ },
+ {
+  "page": "n001106",
+  "side": "to",
+  "name": "علي بن الحسن",
+  "stays": "علي بن حسان",
+  "why": "two men's names on one row"
+ },
+ {
+  "page": "n000495",
+  "side": "to",
+  "name": "أحمد البرقي",
+  "stays": "محمد بن خالد البرقي",
+  "why": "two men's names on one row",
+  "link": "n000205"
+ },
+ {
+  "page": "n000220",
+  "side": "from",
+  "name": "أبي الحسن",
+  "stays": "أيوب بن نوح",
+  "why": "two men's names on one row"
  }
 ]

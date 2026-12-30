@@ -140,6 +140,42 @@ class Passages(unittest.TestCase):
         self.assertEqual([[e["source_key"] for e in d["entries"]] for d in docs], [["x:2"], ["x:3"]])
 
 
+class KunyasAndEnglish(unittest.TestCase):
+    def page(self, text, rows, book="najashi"):
+        return {"person_id": "n1", "entries": [{"book": book, "source_key": book + ":1", "text_ar": text}],
+                "narrated_from": rows}
+
+    def test_the_kunya_with_the_blessing_is_the_imam(self):
+        doc = self.page("سعيد بن يسار روى عن أبي عبد الله وأبي الحسن عليهما السلام، ثقة.",
+                        [{"name": "أبي الحسن", "name_ar": "أبي الحسن", "person_id": "n2", "books_ar": ["رجال النجاشي"]}])
+        self.assertEqual(K.kunyas_of_imams([doc]), 1)
+        self.assertEqual(doc["narrated_from"], [])
+        self.assertEqual([(r["name_ar"], r.get("imam_id"), r["books_ar"]) for r in doc["imams_from"]],
+                         [("أبو الحسن", None, ["رجال النجاشي"])])
+
+    def test_the_kunya_without_it_stays_a_man(self):
+        doc = self.page("فلان روى عن أبي الحسن، وروى عنه حماد.", [{"name": "أبي الحسن", "name_ar": "أبي الحسن"}])
+        self.assertEqual(K.kunyas_of_imams([doc]), 0)
+        self.assertEqual(len(doc["narrated_from"]), 1)
+
+    def test_a_row_of_two_imams_is_two_and_a_client_is_a_man(self):
+        doc = {"person_id": "n1", "imams_from": [{"name_ar": "موسى والرضا عليهما السلام"}, {"name_ar": "رجل عن فلان"},
+                                                 {"name_ar": "معتب مولى الصادق"}]}
+        K.imam_rows_put_right([doc], {"موسى والرضا عليهما السلام": {"imams": ["i07", "i08"]},
+                                      "رجل عن فلان": {"drop": True}, "معتب مولى الصادق": {"man": True}})
+        self.assertEqual([r["imam_id"] for r in doc["imams_from"]], ["i07", "i08"])
+        self.assertEqual([(r["name_ar"], r["kind"]) for r in doc["chain_from"]], [("معتب مولى الصادق", "person")])
+
+    def test_an_english_name_is_given_its_arabic_or_goes(self):
+        doc = self.page("", [{"name": "Hisham al-Saydani"}, {"name": "Husayn bin Sa'id"},
+                             {"name": "الحسين بن سعيد", "name_ar": "الحسين بن سعيد"}])
+        counts = K.arabic_given([doc], [
+            {"entry": "najashi:1", "side": "from", "name": "Hisham al-Saydani", "ar": "هشام الصيدناني"},
+            {"entry": "najashi:1", "side": "from", "name": "Husayn bin Sa'id", "ar": "الحسين بن سعيد"}])
+        self.assertEqual(counts, {"given": 1, "already there": 1})
+        self.assertEqual([r["name_ar"] for r in doc["narrated_from"]], ["هشام الصيدناني", "الحسين بن سعيد"])
+
+
 class OneRowAMan(unittest.TestCase):
 
     @staticmethod

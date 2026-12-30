@@ -1381,6 +1381,87 @@ def passages_off(documents, items):
     return count
 
 
+def arabic_given(documents, items):
+    """A name the first reading wrote in English only, given the Arabic its entry prints.
+
+    ``same``: the entry's Arabic name is on that side of the page already, so the English one is
+    the same man over again and goes, unless it alone is led to a page.
+    """
+    at = {e.get("source_key"): d for d in documents if not d.get("moved_to") for e in d.get("entries") or []}
+    counts = {"given": 0, "already there": 0}
+    for item in items:
+        doc = at.get(item["entry"]) or {}
+        fields = ("narrated_" + item["side"], "chain_" + item["side"])
+        for field in fields:
+            for row in list(doc.get(field) or []):
+                if row.get("name") != item["name"] or row.get("name_ar"):
+                    continue
+                printed = [r for f in fields for r in doc.get(f) or [] if _fold(_nominative(item["ar"])) in
+                           {_fold(_nominative(n)) for n in [r.get("name_ar"), *(r.get("spellings_ar") or [])] if n}]
+                if printed and not row.get("person_id"):
+                    doc[field] = [r for r in doc[field] if r is not row]
+                    counts["already there"] += 1
+                else:
+                    row["name_ar"] = _nominative(item["ar"])
+                    counts["given"] += 1
+    return counts
+
+
+def kunyas_of_imams(documents):
+    """«روى عن أبي عبد الله وأبي الحسن عليهما السلام», in whichever book: the Imam, and no man of that
+    kunya. Which Imam is not said where the kunya is shared. A name al-Khoei also lists without the
+    blessing (al-Barqī's «أبي عبد الله», his father) stays as it is."""
+    count = 0
+    for doc in documents:
+        if doc.get("moved_to"):
+            continue
+        texts, plain = [_flat(e.get("text_ar")) for e in doc.get("entries") or []], None
+        for field in ("narrated_from", "chain_from"):
+            for row in list(doc.get(field) or []):
+                called = re.match(r"^[أا]ب[يىو] (عبد الله|جعفر|الحسن)$", _BLESSING.sub("", _flat(row.get("name_ar"))))
+                if not called or row.get("kind") == "imam":
+                    continue
+                said = re.compile(r"رو[ىي] (?:هو )?عن [^.:\"]{0,60}?[أا]ب[يى] " + called[1] + _BLESSED)
+                if not any(said.search(t) for t in texts):
+                    continue
+                if plain is None:
+                    plain = {_fold(_nominative(n)) for e in doc["entries"] if e.get("book") == "khoei"
+                             for n in read(e.get("text_ar"))[0] if not _BLESSING.search(n)}
+                name = "أبو " + called[1]
+                if _fold(name) in plain:
+                    continue
+                before = len(doc.get("imams_from") or [])
+                _an_imam(doc, name)
+                if len(doc["imams_from"]) > before:
+                    doc["imams_from"][-1].update(books=row.get("books"), books_ar=row.get("books_ar"))
+                doc[field] = [r for r in doc[field] if r is not row]
+                count += 1
+    return count
+
+
+def imam_rows_put_right(documents, items):
+    """Among the Imams: a client of one, «a man, from him», two in one row. Each settled by its words."""
+    count = 0
+    for doc in documents:
+        for row in list(doc.get("imams_from") or []) if not doc.get("moved_to") else ():
+            item = None if row.get("imam_id") else items.get(row.get("name_ar") or row.get("name"))
+            if not item:
+                continue
+            doc["imams_from"] = [r for r in doc["imams_from"] if r is not row]
+            count += 1
+            if item.get("man"):
+                rows = [r for f in ("narrated_from", "chain_from") for r in doc.get(f) or []]
+                if not any(_row_name(r) == _row_name(row) for r in rows):
+                    doc.setdefault("chain_from", []).append({**row, "kind": "person"})
+            for imam in item.get("imams", ()):
+                before = len(doc["imams_from"])
+                known = imam in imams.BY_ID
+                _an_imam(doc, imams.BY_ID[imam]["name_ar"] if known else imam, imam if known else None)
+                if len(doc["imams_from"]) > before:
+                    doc["imams_from"][-1].update(books=row.get("books"), books_ar=row.get("books_ar"))
+    return count
+
+
 def finish(documents):
     """The last pass over the pages known from al-Khoei alone, once every row is in place."""
     read_over = rows_corrected(documents, _data("khoei_rows_corrected_2026-12-29.json"))
@@ -1458,5 +1539,10 @@ def finish(documents):
     counts["the Tanqīḥ's second row for a man already linked, joined to the first"] = tanqih_row_joined(documents)
     counts["names a misprint led to another man, put right"] = namesakes_put_right(
         documents, _data("wrong_namesakes_2026-12-30.json"))
+    counts["Imams by their kunya among the teachers, put with the Imams"] = kunyas_of_imams(documents)
+    counts["rows among the Imams that were not one Imam, put right"] = imam_rows_put_right(
+        documents, _data("imam_rows_put_right_2026-12-30.json")["rows"])
+    for did, count in arabic_given(documents, _data("english_names_2026-12-30.json")).items():
+        counts[f"names read in English only, their Arabic {did}"] = count
     counts["a man on one side of a page twice, made one row"] = one_row_a_man(documents)
     return counts

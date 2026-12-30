@@ -281,5 +281,332 @@
   "name": "أبان بن محمد بن أبان بن تغلب",
   "do": "unlink",
   "why": "al-Najāshī names Abān's grandson; the link led to al-Ḥasan b. ʿAlī b. Faḍḍāl"
+ },
+ {
+  "page": "n000097",
+  "side": "from",
+  "name": "أبو جعفر",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n000202",
+  "side": "from",
+  "name": "الحسن بن أبي حمزة",
+  "do": "unlink",
+  "why": "led to al-Ḥusayn b. Ḥamza, another name"
+ },
+ {
+  "page": "n000250",
+  "side": "from",
+  "name": "الحسن بن عبيد الله",
+  "do": "unlink",
+  "why": "led to al-Ḥusayn b. ʿUbayd Allāh; the book prints al-Ḥasan"
+ },
+ {
+  "page": "n000353",
+  "side": "to",
+  "name": "عمرو بن عثمان",
+  "do": "unlink",
+  "why": "led to ʿUmar b. ʿUthmān; al-Kashshī prints ʿAmr"
+ },
+ {
+  "page": "n000402",
+  "side": "to",
+  "name": "أبي القاسم",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n000447",
+  "side": "to",
+  "name": "أبو جعفر",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n015164",
+  "side": "to",
+  "name": "أبو جعفر",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n000459",
+  "side": "from",
+  "name": "أبو محمد",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n000549",
+  "side": "to",
+  "name": "الحجاج",
+  "do": "unlink",
+  "why": "led to al-Ḥajjāl, another name"
+ },
+ {
+  "page": "n000922",
+  "side": "from",
+  "name": "الحجاج",
+  "do": "unlink",
+  "why": "led to al-Ḥajjāl, another name"
+ },
+ {
+  "page": "n000024",
+  "side": "from",
+  "name": "أبي بكر",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n001139",
+  "side": "to",
+  "name": "أبو بكر",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n000065",
+  "side": "to",
+  "name": "أبو زكريا",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n001052",
+  "side": "from",
+  "name": "أبو العباس الكوفي",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n001405",
+  "side": "from",
+  "name": "أبو يعقوب",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n033350",
+  "side": "from",
+  "name": "عمر بن يزيد",
+  "do": "unlink",
+  "why": "led to ʿAmr b. Yazīd, another name"
+ },
+ {
+  "page": "n004805",
+  "side": "to",
+  "name": "أحمد بن عبد اللّه بن نمير",
+  "do": "unlink",
+  "why": "led to his brother Muḥammad"
+ },
+ {
+  "page": "n002800",
+  "side": "to",
+  "name": "أحمد بن محمد الرازي",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n039746",
+  "side": "to",
+  "name": "الحسن بن سعيد",
+  "do": "unlink",
+  "why": "led to al-Ḥusayn b. Saʿīd, another name"
+ },
+ {
+  "page": "n001203",
+  "side": "from",
+  "name": "أبو جعفر",
+  "do": "unlink",
+  "why": "the entry gives the name alone, and nothing says it is the man it was led to"
+ },
+ {
+  "page": "n000250",
+  "side": "to",
+  "name": "التلعكبري",
+  "do": "link",
+  "link": "n001209",
+  "why": "al-Tallaʿukbarī is Hārūn b. Mūsā"
+ },
+ {
+  "page": "n000514",
+  "side": "from",
+  "name": "الحسن بن مسلم",
+  "do": "link",
+  "link": "n037005",
+  "why": "«الحسن بن مسلم: … وروى عنه سليم الفراء» (khoei)"
+ },
+ {
+  "page": "n000642",
+  "side": "to",
+  "name": "ابن حاشر",
+  "do": "link",
+  "link": "n000233",
+  "why": "«أحمد بن عبدون المعروف بابن الحاشر» (fihrist:461)"
+ },
+ {
+  "page": "n031579",
+  "side": "to",
+  "name": "ابن حاشر",
+  "do": "link",
+  "link": "n000233",
+  "why": "«أحمد بن عبدون المعروف بابن الحاشر» (fihrist:461)"
+ },
+ {
+  "page": "n000974",
+  "side": "from",
+  "name": "عبد الله بن عامر",
+  "do": "link",
+  "link": "n000594",
+  "why": "the name printed; it had been led to ʿAbd Allāh b. ʿUmayr"
+ },
+ {
+  "page": "n001149",
+  "side": "to",
+  "name": "الحسين بن نعيم",
+  "do": "link",
+  "link": "n032505",
+  "why": "«روى عن مسمع أبي سيار» in al-Ḥusayn b. Nuʿaym al-Ṣaḥḥāf"
+ },
+ {
+  "page": "n001223",
+  "side": "to",
+  "name": "جعفر بن يحيى",
+  "do": "link",
+  "link": "n000348",
+  "why": "his son: «جعفر بن يحيى بن العلاء … وأبوه أيضا»"
+ },
+ {
+  "page": "n003313",
+  "side": "to",
+  "name": "السيد كمال الدين المرتضى",
+  "do": "link",
+  "link": "n013731",
+  "why": "«ابنه السيد كمال الدين المرتضى» (ardabili:1510)"
+ },
+ {
+  "page": "n004771",
+  "side": "to",
+  "name": "عبد الله",
+  "do": "link",
+  "link": "n009454",
+  "why": "«عبد الله بن إدريس عن أبيه إدريس بن عبد الله الأودي» (ardabili:2152)"
+ },
+ {
+  "page": "n036032",
+  "side": "from",
+  "name": "الحسن بن سيف",
+  "do": "link",
+  "link": "n031034",
+  "why": "«وروى عنه الحسن بن علي الكوفي» in his entry"
+ },
+ {
+  "page": "n066498",
+  "side": "to",
+  "name": "ابنه محمد",
+  "do": "link",
+  "link": "n025343",
+  "why": "«محمد بن الحسن بن علي بن مهزيار: روى عن أبيه الحسن»"
+ },
+ {
+  "page": "n067356",
+  "side": "to",
+  "name": "الفضيل بن يسار",
+  "do": "link",
+  "link": "n000871",
+  "why": "the name printed; it had been led to al-Faḍl b. Yasār"
+ },
+ {
+  "page": "n001232",
+  "side": "from",
+  "name": "الحسن بن زياد الصيقل",
+  "do": "link",
+  "link": "n031481",
+  "why": "«روى عنه يونس بن عبد الرحمن» in his entry"
+ },
+ {
+  "page": "n005493",
+  "side": "to",
+  "name": "علي بن معبد",
+  "do": "link",
+  "link": "n000742",
+  "why": "the name printed; it had been led to ʿAlī b. Muʿallā"
+ },
+ {
+  "page": "n003654",
+  "side": "to",
+  "name": "أحمد بن إبراهيم بن إدريس",
+  "do": "link",
+  "link": "n036375",
+  "why": "his son, who has an entry of his own"
+ },
+ {
+  "page": "n015700",
+  "side": "to",
+  "name": "علي بن الحسن العبدي",
+  "do": "link",
+  "link": "n002801",
+  "why": "the name printed; it had been led to ʿAlī b. al-Ḥasan b. Faḍḍāl"
+ },
+ {
+  "page": "n000276",
+  "side": "from",
+  "name": "علي بن النعمان الرازي",
+  "do": "link",
+  "link": "n026068",
+  "why": "the name printed; it had been led to ʿAlī b. al-Nuʿmān al-Nakhaʿī"
+ },
+ {
+  "page": "n000779",
+  "side": "to",
+  "name": "حريز",
+  "do": "link",
+  "link": "n000399",
+  "why": "Ḥarīz b. ʿAbd Allāh; it had been led to Yaʿqūb b. Yazīd"
+ },
+ {
+  "page": "n000220",
+  "side": "from",
+  "name": "عنه",
+  "do": "name",
+  "name_ar": "هشام بن سالم الجواليقي",
+  "why": "«عنه» is no name; the row is Hishām b. Sālim’s"
+ },
+ {
+  "page": "n001535",
+  "side": "from",
+  "name": "أبو جعفر",
+  "do": "drop",
+  "why": "the Imam speaks of Salmān; Salmān does not narrate from him"
+ },
+ {
+  "page": "n001144",
+  "side": "imams",
+  "name": "جعفر بن محمد الصادق",
+  "do": "drop",
+  "why": "his father narrated from him, not he: «روى أبوه عن أبي عبد الله» (najashi:1159)"
+ },
+ {
+  "page": "n003321",
+  "side": "imams",
+  "name": "جعفر بن محمد الصادق",
+  "do": "drop",
+  "why": "his father narrated from him, not he: «روى أبوه عن أبي عبد الله» (ardabili:1519)"
+ },
+ {
+  "page": "n032481",
+  "side": "imams",
+  "name": "جعفر بن محمد الصادق",
+  "do": "drop",
+  "why": "his father narrated from him, not he: «روى أبوه عن أبي عبد الله وأبي الحسن» (najashi:148)"
+ },
+ {
+  "page": "n032481",
+  "side": "imams",
+  "name": "موسى بن جعفر الكاظم",
+  "do": "drop",
+  "why": "his father narrated from him, not he: «روى أبوه عن أبي عبد الله وأبي الحسن» (najashi:148)"
  }
 ]
