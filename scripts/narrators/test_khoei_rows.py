@@ -202,5 +202,25 @@ class OneRowAMan(unittest.TestCase):
             [("محمد بن عجلان", None, "a")], [("محمد بن عجلان", "n2", "b"), ("محمد بن عجلان", "n3", "b")])))
 
 
+class RelativesOnce(unittest.TestCase):
+    ITEM = {"page": "n1", "side": "from", "name": "أبوه", "do": "link", "link": "n2",
+            "why": "a relative named by kinship: by the lineage"}
+
+    def test_said_by_a_book_as_his_father_and_seen_in_chains_by_name(self):
+        father = {"person_id": "n2", "display_ar": "إبراهيم بن هاشم"}
+        doc = {"person_id": "n1", "display_ar": "علي بن إبراهيم بن هاشم",
+               "narrated_from": [row("أبوه", person_id="n2", stated=True, books_ar=["رجال النجاشي"])],
+               "chain_from": [row("إبراهيم بن هاشم", person_id="n2", stated=False), row("صالح بن السندي", person_id="n3")]}
+        self.assertEqual(1, K.relatives_once([doc, father], [self.ITEM]))
+        self.assertEqual([("إبراهيم بن هاشم", True, ["معجم رجال الحديث", "رجال النجاشي"])],
+                         [(r["name_ar"], r["stated"], r["books_ar"]) for r in doc["narrated_from"]])
+        self.assertEqual(["صالح بن السندي"], [r["name_ar"] for r in doc["chain_from"]])
+
+    def test_listed_once_stays_as_it_is(self):
+        doc = {"person_id": "n1", "display_ar": "أحمد", "chain_from": [row("أبوه", person_id="n2")]}
+        self.assertEqual(0, K.relatives_once([doc, {"person_id": "n2", "display_ar": "محمد"}], [self.ITEM]))
+        self.assertEqual(["أبوه"], [r["name_ar"] for r in doc["chain_from"]])
+
+
 if __name__ == "__main__":
     unittest.main()

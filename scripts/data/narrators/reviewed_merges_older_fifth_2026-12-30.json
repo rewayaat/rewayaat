@@ -1202,6 +1202,31 @@
  },
  {
   "group": "older5:085",
+  "primary": "n006759",
+  "other": "n032440",
+  "khoei_entry": "khoei:25414",
+  "sources": [
+   "khoei:25414",
+   "ardabili:3383"
+  ],
+  "quote": "الحسين بن عبد الملك: الأحول: روى عن أبي عبد الله عليه السلام، وروى عنه … باب العمل في ليلة الجمعة ويومها، الحديث 17، والاستبصار: الجزء 1، باب القراءة في الجمعة، الحديث 1584. = الحسين بن عبد الملك الأحول الحسين بن سعيد عنه عن أبيه عن أبي عبد الله عليه السلام في [يب] في باب العمل في ليلة الجمعة ويومها",
+  "reason": "al-Khoei gives the two entries under one heading"
+ },
+ {
+  "group": "older5:086",
+  "primary": "n003922",
+  "other": "n021319",
+  "khoei_entry": "khoei:25530",
+  "sources": [
+   "khoei:25529",
+   "khoei:25530",
+   "tusi:2356"
+  ],
+  "quote": "الحسين بن كثير الخزاز: (الخزاز) (الكوفي): من أصحاب الصادق عليه السلام، … رجال الشيخ (91). وروى بعنوان الحسين بن كثير الخزاز عن أبي عبد الله عليه السلام، وروى عنه ابنه محمد. الكافي: الجزء 6، كتاب الزي والتجمل 8، باب لبس الصوف والشعر والوبر 8، الحديث 4. = الحسين بن كثير الخزاز الكوفي.",
+  "reason": "al-Khoei gives the two entries under one heading"
+ },
+ {
+  "group": "older5:087",
   "primary": "n000163",
   "other": "n032388",
   "khoei_entry": "khoei:25062",
@@ -1220,7 +1245,7 @@
   "reason": "al-Khoei gives the two entries under one heading"
  },
  {
-  "group": "older5:086",
+  "group": "older5:088",
   "primary": "n000138",
   "other": "n067154",
   "khoei_entry": "khoei:25309",
@@ -1238,7 +1263,7 @@
   "reason": "al-Khoei gives the two entries under one heading"
  },
  {
-  "group": "older5:087",
+  "group": "older5:089",
   "primary": "n000576",
   "other": "n001556",
   "khoei_entry": "khoei:27930",
@@ -1252,7 +1277,7 @@
   "reason": "al-Khoei gives the two entries under one heading"
  },
  {
-  "group": "older5:088",
+  "group": "older5:090",
   "primary": "n000791",
   "other": "n067166",
   "khoei_entry": "khoei:30656",
@@ -1272,7 +1297,7 @@
   "reason": "al-Khoei gives the two entries under one heading"
  },
  {
-  "group": "older5:089",
+  "group": "older5:091",
   "primary": "n000931",
   "other": "n067170",
   "khoei_entry": "khoei:32956",
@@ -1294,7 +1319,7 @@
   "reason": "al-Khoei gives the two entries under one heading"
  },
  {
-  "group": "older5:090",
+  "group": "older5:092",
   "primary": "n000143",
   "other": "n067353",
   "khoei_entry": "khoei:25538",
@@ -1310,7 +1335,7 @@
   "reason": "al-Khoei gives the two entries under one heading"
  },
  {
-  "group": "older5:091",
+  "group": "older5:093",
   "primary": "n000654",
   "other": "n002058",
   "khoei_entry": "khoei:28309",
@@ -1327,7 +1352,7 @@
   "reason": "al-Khoei gives the two entries under one heading"
  },
  {
-  "group": "older5:092",
+  "group": "older5:094",
   "primary": "n031791",
   "other": "n066765",
   "khoei_entry": "khoei:23224",
@@ -1340,7 +1365,7 @@
   "reason": "al-Khoei gives the two entries under one heading"
  },
  {
-  "group": "older5:093",
+  "group": "older5:095",
   "primary": "n030125",
   "other": "n035803",
   "khoei_entry": "khoei:36736",
@@ -1353,7 +1378,7 @@
   "reason": "al-Khoei gives the two entries under one heading"
  },
  {
-  "group": "older5:094",
+  "group": "older5:096",
   "primary": "n000121",
   "other": "n006179",
   "khoei_entry": "khoei:24811",
@@ -1379,7 +1404,7 @@
   "reason": "al-Khoei gives the two entries under one heading"
  },
  {
-  "group": "older5:095",
+  "group": "older5:097",
   "primary": "n013222",
   "other": "n030081",
   "khoei_entry": "khoei:33544",
@@ -1394,7 +1419,7 @@
   "reason": "al-Khoei gives the two entries under one heading"
  },
  {
-  "group": "older5:096",
+  "group": "older5:098",
   "primary": "n000089",
   "other": "n016072",
   "khoei_entry": "khoei:24752",
@@ -1406,7 +1431,7 @@
   "reason": "al-Khoei quotes this entry under the client of the Abbasids, not under al-Ṭafāwī"
  },
  {
-  "group": "older5:097",
+  "group": "older5:099",
   "primary": "n000511",
   "other": "n027924",
   "khoei_entry": "khoei:27392",
@@ -1418,7 +1443,7 @@
   "reason": "the entry is of al-Jaṣṣāṣ, whose own page is there; the page is of al-Aḥmarī"
  },
  {
-  "group": "older5:098",
+  "group": "older5:100",
   "primary": "n001984",
   "other": "n067456",
   "khoei_entry": "tusi:98",
@@ -1430,7 +1455,7 @@
   "reason": "the entry is of the three sons of ʿAlī b. Bilāl, not of Ṭāhir b. Muḥammad"
  },
  {
-  "group": "older5:099",
+  "group": "older5:101",
   "primary": "n002472",
   "other": "n037286",
   "khoei_entry": "tusi:2708",
@@ -1442,7 +1467,7 @@
   "reason": "the entry is of al-Azdī, the page of al-Tamīmī"
  },
  {
-  "group": "older5:100",
+  "group": "older5:102",
   "primary": "n002661",
   "other": "n026957",
   "khoei_entry": "tusi:460",
@@ -1455,7 +1480,7 @@
   "reason": "the entry is of a companion of the Prophet, the page of a narrator from the Imams"
  },
  {
-  "group": "older5:101",
+  "group": "older5:103",
   "primary": "n002444",
   "other": "n037227",
   "khoei_entry": "tusi:5970",
@@ -1467,7 +1492,7 @@
   "reason": "the entry is of a companion of al-ʿAskarī, the page of al-Ṭayyār, who died before al-Ṣādiq"
  },
  {
-  "group": "older5:102",
+  "group": "older5:104",
   "primary": "n002613",
   "other": "n037809",
   "khoei_entry": "khoei:28268",
@@ -1479,7 +1504,7 @@
   "reason": "the same reports, from al-Bāqir and al-Ṣādiq through his son Muḥammad; the page is of the companion of ʿAlī"
  },
  {
-  "group": "older5:103",
+  "group": "older5:105",
   "primary": "n003219",
   "other": "n028879",
   "khoei_entry": "tusi:4455",
@@ -1491,7 +1516,7 @@
   "reason": "the entry is of al-Bāriqī of Kufa, the page of a man counted among al-ʿAskarī’s companions"
  },
  {
-  "group": "older5:104",
+  "group": "older5:106",
   "primary": "n003218",
   "other": "n012394",
   "khoei_entry": "khoei:33806",
@@ -1503,7 +1528,7 @@
   "reason": "the same report; al-Khoei says he is not al-Ṣayrafī: «الظاهر أن هذا مغاير لما يأتي بعده»"
  },
  {
-  "group": "older5:105",
+  "group": "older5:107",
   "primary": "n005341",
   "other": "n005344",
   "khoei_entry": "khoei:23628",
@@ -1515,7 +1540,7 @@
   "reason": "the entry is of the client of ʿAmr b. Khālid"
  },
  {
-  "group": "older5:106",
+  "group": "older5:108",
   "primary": "n008085",
   "other": "n037428",
   "khoei_entry": "ardabili:4269",
@@ -1528,7 +1553,7 @@
   "reason": "the entry is of the companion of al-Sajjād; the page is of Abū Zayd al-ʿAbsī, a companion of al-Ṣādiq"
  },
  {
-  "group": "older5:107",
+  "group": "older5:109",
   "primary": "n008885",
   "other": "n008886",
   "khoei_entry": "khoei:27931",
@@ -1540,7 +1565,7 @@
   "reason": "the entry is of the client of Abū Jaʿfar, the page of the client of Abū ʿAbd Allāh"
  },
  {
-  "group": "older5:108",
+  "group": "older5:110",
   "primary": "n013221",
   "other": "n028841",
   "khoei_entry": "tusi:4392",
@@ -1552,7 +1577,7 @@
   "reason": "the entry is of Abū Qudāma"
  },
  {
-  "group": "older5:109",
+  "group": "older5:111",
   "primary": "n013222",
   "other": "n028841",
   "khoei_entry": "khoei:33552",
@@ -1564,7 +1589,7 @@
   "reason": "al-Khoei: Abū Naṣr al-Asadī al-Kūfī «الذي وثقه الشيخ»"
  },
  {
-  "group": "older5:110",
+  "group": "older5:112",
   "primary": "n026237",
   "other": "n034450",
   "khoei_entry": "tusi:1721",
@@ -1576,7 +1601,7 @@
   "reason": "the entry is in al-Bāqir’s companions, as al-Khoei has it"
  },
  {
-  "group": "older5:111",
+  "group": "older5:113",
   "primary": "n027416",
   "other": "n067955",
   "khoei_entry": "tusi:1297",
@@ -1588,7 +1613,7 @@
   "reason": "the entry is of al-Hāshimī, client of the sons of al-Muṭṭalib"
  },
  {
-  "group": "older5:112",
+  "group": "older5:114",
   "primary": "n000601",
   "other": "n067163",
   "khoei_entry": "khoei:29135",
@@ -1600,7 +1625,7 @@
   "reason": "al-Khoei: «الظاهر أن من ترجمه الشيخ هو بعينه من ترجمه النجاشي»"
  },
  {
-  "group": "older5:113",
+  "group": "older5:115",
   "primary": "n001114",
   "other": "n067171",
   "khoei_entry": "khoei:34719",
@@ -1612,7 +1637,7 @@
   "reason": "al-Khoei quotes this entry under Ibn Bazīʿ"
  },
  {
-  "group": "older5:114",
+  "group": "older5:116",
   "primary": "n001223",
   "other": "n027489",
   "khoei_entry": "fihrist:1529",
@@ -1623,5 +1648,17 @@
   ],
   "quote": "يحيى بن أبي العلا الرازي 1. له كتاب، رويناه بهذا الاسناد عن القاسم بن إسماعيل، عنه. = يحيى بن أبي العلاء: وقع بهذا العنوان في إسناد عدة من الروايات، تبلغ ثمانية وعشرين موردا. فقد روى في جميع ذلك عن أبي عبد الله عليه السلام. وروى عنه أبان، وأبان بن عثمان، وإسحاق بن عمار، وجعفر بن بشير. أقول: هذا متحد مع يحيى بن أبي ",
   "reason": "al-Khoei: «الظاهر أن يحيى بن العلاء مغاير ليحيى بن أبي العلاء، وهما رجلان»"
+ },
+ {
+  "group": "older5:117",
+  "primary": "n003479",
+  "other": "n056792",
+  "khoei_entry": "tusi:6054",
+  "sources": [
+   "khoei:22946",
+   "tusi:6054"
+  ],
+  "quote": "أحمد بن يحيى، يكنى أبا نصر، من غلمان العياشي. = أحمد بن يحيى: يكنى أبا نصر بن عثمان العياشي، رجال الشيخ، في من لم يرو عنهم عليهم السلام (13). ولعله هو أبو نصر بن يحيى الفقيه الذي ذكره الشيخ، في باب الكنى، في من لم يرو عنهم عليهم السلام (18)، وقال: \" من أهل سمرقند، ثقة، خير، فاض",
+  "reason": "al-Khoei quotes this very entry, and only says «لعله» of Abū Naṣr the jurist of Samarqand"
  }
 ]

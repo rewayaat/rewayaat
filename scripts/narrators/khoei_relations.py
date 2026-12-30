@@ -798,6 +798,51 @@ def last_fixes(documents, items, only=None):
     return counts
 
 
+def relatives_once(documents, items):
+    """«أبوه» beside his father's own name on one side of the page: one row, under the name.
+
+    Only rows linked by the reading of the relatives. What either book said is kept: the books of
+    both, and «said by a book» if either was."""
+    pages, folded = {d["person_id"]: d for d in documents if not d.get("moved_to")}, 0
+    went = {d["person_id"]: d["moved_to"] for d in documents if d.get("moved_to")}
+    kin = {}
+    for item in items:
+        if item["do"] == "link" and item["why"].startswith(("a relative named by kinship", "the same relative")):
+            page, him = went.get(item["page"], item["page"]), went.get(item["link"], item["link"])
+            kin.setdefault((page, item["side"], him), set()).add(item["name"])
+    for (page, side, him), names in kin.items():
+        doc = pages.get(page)
+        rows = [(f, r) for f in ("narrated_" + side, "chain_" + side) for r in (doc or {}).get(f) or []
+                if r.get("person_id") == him]
+        if len(rows) < 2:
+            continue
+        by_kin = [x for x in rows if x[1].get("name_ar") in names or x[1].get("name") in names]
+        if not by_kin:
+            continue
+        kept = next((r for _, r in rows if r.get("name_ar") and not any(r is k for _, k in by_kin)), None)
+        if kept is None:
+            kept = by_kin[0][1]
+            kept.update(name=pages[him].get("display_name") or pages[him]["display_ar"], name_ar=pages[him]["display_ar"])
+        gone = [r for _, r in by_kin if r is not kept]
+        for row in gone:
+            for field in ("books", "books_ar", "spellings_ar", "narration_ids"):
+                if kept.get(field) or row.get(field):
+                    kept[field] = list(dict.fromkeys((kept.get(field) or []) + (row.get(field) or [])))
+            if kept.get("narrations") or row.get("narrations"):
+                kept["narrations"] = max(kept.get("narrations") or 0, row.get("narrations") or 0,
+                                         len(kept.get("narration_ids") or []))
+            kept["stated"] = bool(kept.get("stated") or row.get("stated"))
+        said = any(f.startswith("narrated_") for f, r in rows if r is kept or any(r is g for g in gone))
+        for field in ("narrated_" + side, "chain_" + side):
+            if field in doc:
+                doc[field] = [r for r in doc[field] if not any(r is g for g in gone)]
+        if said and not any(r is kept for r in doc.get("narrated_" + side) or []):
+            doc["chain_" + side] = [r for r in doc["chain_" + side] if r is not kept]
+            doc.setdefault("narrated_" + side, []).append(kept)
+        folded += len(gone)
+    return folded
+
+
 def relatives_names_off(documents, items):
     """«علي ابنه», «ولده», «أخوه داود» among a man's own names: his son's or brother's, off his page."""
     pages, done = {d["person_id"]: d for d in documents if not d.get("moved_to")}, 0
@@ -1557,6 +1602,8 @@ def finish(documents):
         counts[f"older pages' rows read against the Tanqīḥ's own text: {did}"] = count
     for did, count in last_fixes(documents, _data("older_rows_fixed_2026-12-30.json")).items():
         counts[f"older pages' rows put right one by one: {did}"] = count
+    counts["a relative listed by kinship and by name, made one row"] = relatives_once(
+        documents, _data("older_rows_fixed_2026-12-30.json"))
     counts["a relative's name among his own, taken off"] = relatives_names_off(
         documents, _data("names_of_relatives_2026-12-30.json"))
     counts["rows under two men's names, made two"] = two_men_apart(documents, _data("rows_of_two_men_2026-12-30.json"))
