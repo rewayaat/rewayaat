@@ -274,5 +274,12 @@
   "name": "محمد بن إسماعيل",
   "do": "add",
   "why": "khoei:36093, in his list of pupils"
+ },
+ {
+  "page": "n000023",
+  "side": "to",
+  "name": "أبان بن محمد بن أبان بن تغلب",
+  "do": "unlink",
+  "why": "al-Najāshī names Abān's grandson; the link led to al-Ḥasan b. ʿAlī b. Faḍḍāl"
  }
 ]

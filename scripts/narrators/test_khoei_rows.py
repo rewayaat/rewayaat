@@ -131,5 +131,32 @@ class ImamsHeard(unittest.TestCase):
         self.assertEqual(["i08"], [i for _, i in self.page("فلان: روى عن أبي الحسن الثاني عليه السلام.")])
 
 
+
+class OneRowAMan(unittest.TestCase):
+
+    @staticmethod
+    def rows(narrated, chain):
+        import khoei_relations
+        make = lambda l: [{"name": n, "name_ar": n, "person_id": p, "books_ar": [b]} for n, p, b in l]
+        doc = {"person_id": "n1", "narrated_to": make(narrated), "chain_to": make(chain)}
+        khoei_relations.one_row_a_man([doc])
+        return [(r["name_ar"], r.get("person_id"), r["books_ar"]) for f in ("narrated_to", "chain_to") for r in doc[f]]
+
+    def test_one_page_is_one_row_with_both_books(self):
+        self.assertEqual([("الحسن بن محبوب", "n2", ["a", "b"])], self.rows(
+            [("الحسن بن محبوب", "n2", "a")], [("ابن محبوب", "n2", "b")]))
+
+    def test_a_full_name_without_a_link_joins_the_linked_one(self):
+        self.assertEqual([("المفضل بن عمر", "n2", ["a", "b"])], self.rows(
+            [("المفضل بن عمر", None, "a")], [("المفضل بن عمر", "n2", "b")]))
+
+    def test_a_bare_kunya_is_not_joined_to_a_linked_one(self):
+        self.assertEqual(2, len(self.rows([("أبو بصير", None, "a")], [("أبو بصير", "n2", "b")])))
+
+    def test_one_name_led_to_two_men_stays_two(self):
+        self.assertEqual(3, len(self.rows(
+            [("محمد بن عجلان", None, "a")], [("محمد بن عجلان", "n2", "b"), ("محمد بن عجلان", "n3", "b")])))
+
+
 if __name__ == "__main__":
     unittest.main()

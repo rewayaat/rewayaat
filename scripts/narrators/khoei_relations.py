@@ -1279,6 +1279,84 @@ def _data(name):
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
+def namesakes_put_right(documents, items):
+    """A name one copy's misprint gave to another man («أبو حمزة» in the entry of Abū Ḍamra) had
+    drawn other men's teachers and pupils to him: each led to the man al-Khoei heads by it."""
+    pages = {d["person_id"]: d for d in documents if not d.get("moved_to")}
+    count = 0
+    for doc in pages.values():
+        for field in ("narrated_from", "narrated_to", "chain_from", "chain_to"):
+            for row in doc.get(field) or []:
+                item = next((i for i in items if i["from"] == row.get("person_id") and i["to"] in pages
+                             and _fold(i["name"]) == _fold(row.get("name_ar"))
+                             and doc["person_id"] in i.get("only", [doc["person_id"]])), None)
+                if item and item["to"] != doc["person_id"]:
+                    _link(row, pages[item["to"]])
+                    count += 1
+    return count
+
+
+def _tells_him(name):
+    """Two words at least that are his own: «المفضل بن عمر», not «أبو بصير» or «أحمد»."""
+    words = [w for w in _fold(name).split() if w not in ("بن", "ابو", "عبد")]
+    return len(words) > 1
+
+
+def one_row_a_man(documents):
+    """On each side of a page a man stands once, with every book that gives him.
+
+    A row led to his page and another led to the same page are one. So are two rows printing one
+    name, where neither is led anywhere, or where one is and the name is full enough to be his.
+    One name led to two men stays two rows. The first row stands: what a book says comes before
+    what an index of chains shows.
+    """
+    count = 0
+    for doc in documents:
+        if doc.get("moved_to"):
+            continue
+        for side in ("from", "to"):
+            fields = ("narrated_" + side, "chain_" + side)
+            rows = [(f, r) for f in fields for r in doc.get(f) or []]
+            led = {}
+            for _, row in rows:
+                if row.get("person_id") and row.get("name_ar"):
+                    led.setdefault(_fold(row["name_ar"]), set()).add(row["person_id"])
+            first, gone = {}, set()
+            for _, row in rows:
+                name, pid = _fold(row.get("name_ar") or ""), row.get("person_id")
+                if not pid and name and len(led.get(name, ())) == 1 and _tells_him(name):
+                    pid = next(iter(led[name]))
+                key = pid or (name and "name " + name) or id(row)
+                twin = first.setdefault(key, row)
+                if twin is row:
+                    continue
+                spelt = [twin.get("name_ar"), *(twin.get("spellings_ar") or []),
+                         row.get("name_ar"), *(row.get("spellings_ar") or [])]
+                spelt = list({_fold(n): n for n in reversed(spelt) if n}.values())[::-1]
+                for part in ("books", "books_ar"):
+                    twin[part] = list(dict.fromkeys((twin.get(part) or []) + (row.get(part) or [])))
+                if not twin.get("name_ar") and row.get("name_ar"):
+                    twin.update(name=row.get("name") or row["name_ar"], name_ar=row["name_ar"])
+                if len(spelt) > 1:
+                    twin["spellings_ar"] = spelt
+                if row.get("person_id") and not twin.get("person_id"):
+                    twin.update({k: row[k] for k in _LINK if row.get(k)})
+                ids = list(dict.fromkeys((twin.get("narration_ids") or []) + (row.get("narration_ids") or [])))
+                most = max(twin.get("narrations") or 0, row.get("narrations") or 0, len(ids))
+                if ids:
+                    twin["narration_ids"] = ids
+                if most:
+                    twin["narrations"] = most
+                gone.add(id(row))
+                count += 1
+            if gone:
+                for field in fields:
+                    if field in doc:
+                        doc[field] = [r for r in doc[field] or [] if id(r) not in gone]
+        doc["chain_only_count"] = len(doc.get("chain_from") or []) + len(doc.get("chain_to") or [])
+    return count
+
+
 def finish(documents):
     """The last pass over the pages known from al-Khoei alone, once every row is in place."""
     read_over = rows_corrected(documents, _data("khoei_rows_corrected_2026-12-29.json"))
@@ -1352,4 +1430,7 @@ def finish(documents):
     counts["names printed twice in one list, made one row"] = one_name_once(documents)
     counts["fathers written two ways, made one row"] = one_father(documents)
     counts["the Tanqīḥ's second row for a man already linked, joined to the first"] = tanqih_row_joined(documents)
+    counts["names a misprint led to another man, put right"] = namesakes_put_right(
+        documents, _data("wrong_namesakes_2026-12-30.json"))
+    counts["a man on one side of a page twice, made one row"] = one_row_a_man(documents)
     return counts

@@ -1,0 +1,158 @@
+[
+ {
+  "record": "n003753",
+  "release": [
+   "khoei:397"
+  ],
+  "attach": {
+   "khoei:397": "khoei:22181"
+  },
+  "why": "the reading goes with the entry it was read from",
+  "quote": "هو مشترك بين جماعة ولابد في التعيين، من ملاحظة الراوي والمروي عنه"
+ },
+ {
+  "record": "n000197",
+  "release": [
+   "khoei:921"
+  ],
+  "attach": {
+   "khoei:921": "khoei:22364"
+  },
+  "why": "the reading goes with the entry it was read from",
+  "quote": "أحمد بن إسحاق في إسناد هذه الروايات مشترك بين الأشعري والرازي الآتيين"
+ },
+ {
+  "record": "n004812",
+  "release": [
+   "khoei:2078"
+  ],
+  "attach": {
+   "khoei:2078": "khoei:23043"
+  },
+  "why": "the reading goes with the entry it was read from",
+  "quote": "إسحاق بن إبراهيم هذا مشترك، والتمييز إنما هو بالراوي والمروى عنه"
+ },
+ {
+  "record": "n000518",
+  "release": [
+   "khoei:8023"
+  ],
+  "attach": {
+   "khoei:8023": "khoei:27554"
+  },
+  "why": "the reading goes with the entry it was read from",
+  "quote": "سهل في إسناد هذه الروايات مشترك بين جماعة، والتمييز إنما هو بالراوي والمروي عنه"
+ },
+ {
+  "record": "n000640",
+  "release": [
+   "khoei:10519"
+  ],
+  "attach": {
+   "khoei:10519": "khoei:29373"
+  },
+  "why": "the reading goes with the entry it was read from",
+  "quote": "هذا مشترك بين جماعة، التمييز إنما هو بالراوي والمروى عنه"
+ },
+ {
+  "record": "n000807",
+  "release": [
+   "khoei:12094"
+  ],
+  "attach": {
+   "khoei:12094": "khoei:30573"
+  },
+  "why": "the reading goes with the entry it was read from",
+  "quote": "عمار بن مروان هذا مشترك، والتمييز إنما هو بالراوي"
+ },
+ {
+  "record": "n013122",
+  "release": [
+   "khoei:16032"
+  ],
+  "attach": {
+   "khoei:16032": "khoei:33398"
+  },
+  "why": "the reading goes with the entry it was read from",
+  "quote": "محمد بن عمران هذا مشترك بين جماعة، والتمييز إنما بالراوي والمروي عنه"
+ },
+ {
+  "record": "n000999",
+  "release": [
+   "khoei:16184"
+  ],
+  "attach": {
+   "khoei:16184": "khoei:33504"
+  },
+  "why": "the reading goes with the entry it was read from",
+  "quote": "محمد بن القاسم هذا مشترك، يعرف بالراوي والمروي عنه"
+ },
+ {
+  "record": "n003331",
+  "release": [
+   "khoei:17587"
+  ],
+  "attach": {
+   "khoei:17587": "khoei:34575"
+  },
+  "why": "the reading goes with the entry it was read from",
+  "quote": "منصور هذا مشترك بين جماعة، والتمييز إنما بالراوي والمروي عنه"
+ },
+ {
+  "record": "n000527",
+  "release": [
+   "khoei:7649"
+  ],
+  "attach": {
+   "khoei:7649": "khoei:27202"
+  },
+  "why": "the reading goes with the entry it was read from",
+  "quote": "سلام: روى عن أبي جعفر عليه السلام، وروى عنه محمد بن النعمان"
+ },
+ {
+  "record": "n001151",
+  "release": [
+   "khoei:17260"
+  ],
+  "attach": {
+   "khoei:17260": "khoei:34286"
+  },
+  "why": "the reading goes with the entry it was read from",
+  "quote": "من المحتمل اتحاده مع من بعده"
+ },
+ {
+  "record": "n011298",
+  "release": [
+   "khoei:12837"
+  ],
+  "attach": {
+   "khoei:12837": "khoei:31187"
+  },
+  "why": "the reading goes with the entry it was read from",
+  "quote": "يحتمل اتحاده مع ما بعده"
+ },
+ {
+  "record": "n029066",
+  "release": [
+   "khoei:17950"
+  ],
+  "attach": {
+   "khoei:17950": "khoei:34813"
+  },
+  "why": "the reading goes with the entry it was read from",
+  "quote": "الظاهر اتحاده مع من بعده"
+ },
+ {
+  "record": "n015260",
+  "release": [
+   "khoei:19766",
+   "khoei:19767"
+  ],
+  "attach": {
+   "khoei:19766": "khoei:36179",
+   "khoei:19767": "khoei:36180"
+  },
+  "why": "the reading goes with the entry it was read from",
+  "quote": "لا يبعد اتحاده مع ما بعده"
+ }
+]
