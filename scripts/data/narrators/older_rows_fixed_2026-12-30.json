@@ -4209,9 +4209,16 @@
   "link": "n000792"
  },
  {
+  "page": "n000466",
+  "side": "from",
+  "name": "أبو الحسن",
+  "do": "drop",
+  "why": "the row led to Zurāra under the Imam’s kunya; al-Khoei names Zurāra, put back below under his own name"
+ },
+ {
   "page": "khoei:26436",
   "side": "from",
-  "name": "زراره",
+  "name": "زرارة",
   "do": "add",
   "why": "al-Khoei lists him in this entry: «وسبعين موردا. فقد روي عن ابو عبد الله عليه السلام، وعن بريد العجلي، وزراره، وسماعه،»",
   "link": "n000488"
@@ -4354,5 +4361,90 @@
   "name": "محمد بن عبد الله",
   "do": "add",
   "why": "al-Khoei, of Kāmil al-Ziyārāt: «فروى عن موسى بن عمران النخعي، وروى عنه محمد بن عبد الله»"
+ },
+ {
+  "page": "khoei:28838",
+  "side": "to",
+  "name": "محمد بن سالم",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "khoei:36887",
+  "side": "from",
+  "name": "عمار بن مروان",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "khoei:32830",
+  "side": "from",
+  "name": "محمد بن مروان",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "khoei:33517",
+  "side": "from",
+  "name": "أحمد بن عمر",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "khoei:34431",
+  "side": "to",
+  "name": "موسى بن عمر",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "khoei:36887",
+  "side": "to",
+  "name": "موسى بن عمر",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "khoei:29797",
+  "side": "to",
+  "name": "عبد الله بن إبراهيم",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "khoei:30245",
+  "side": "to",
+  "name": "علي بن حسان",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "khoei:29862",
+  "side": "from",
+  "name": "ابن أبي عمير",
+  "do": "add",
+  "why": "al-Khoei lists him in this entry; the chain link that had stood for him was another man’s and is gone"
+ },
+ {
+  "page": "n000571",
+  "side": "to",
+  "name": "اقد أبو الفضل الدوري",
+  "do": "name",
+  "name_ar": "عباس بن محمد بن حاتم بن واقد أبو الفضل الدوري",
+  "why": "the end of the name of ʿAbbās b. Muḥammad b. Ḥātim b. Wāqid Abū al-Faḍl al-Dūrī, cut in the reading; the page already lists him whole"
+ },
+ {
+  "page": "khoei:27955",
+  "side": "from",
+  "name": "محمد بن إدريس",
+  "do": "add",
+  "why": "al-Khoei: «روى عن الفقيه محمد بن إدريس وغيره من مشايخه»"
+ },
+ {
+  "page": "khoei:24621",
+  "side": "to",
+  "name": "أبو إسحاق",
+  "do": "add",
+  "why": "al-Khoei: the print has «ابن أبي إسحاق», «ولكن في الوسائل أبو إسحاق … وهو الصحيح»"
  }
 ]
