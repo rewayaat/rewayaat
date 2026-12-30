@@ -854,5 +854,195 @@
   "was": "خليلان بن هشام",
   "en": "Khulaylan ibn Hisham",
   "not": "Khalaylan ibn Hashim"
+ },
+ "tusi:1212": {
+  "was": "جعفر بن اياس",
+  "en": "Ja'far bin Iyas",
+  "not": "Ja'far bin Ayyash"
+ },
+ "khoei:4558": {
+  "was": "الحسن بن محمد بن الحسن السيرافي",
+  "en": "Al-Hasan ibn Muhammad ibn al-Hasan al-Sirafi",
+  "not": "Al-Hassan ibn Muhammad ibn al-Hasan al-Sirafi"
+ },
+ "tusi:6199": {
+  "was": "الحسين الغزال الكتنجي",
+  "en": "Al-Husayn al-Ghazzal",
+  "not": "Al-Husayn ibn al-Ghazal"
+ },
+ "tusi:1276": {
+  "was": "سعيد بن حكيم",
+  "en": "Sa'id b. Hakim",
+  "not": "Sa'd b. Hakim"
+ },
+ "khoei:12727": {
+  "was": "عيثمة",
+  "en": "'Aythama",
+  "not": "Uthayma"
+ },
+ "tusi:2453": {
+  "was": "حفص",
+  "en": "Hafs Nasib Bani Ammar",
+  "not": "Hafsa Nasiab Bani 'Imarah"
+ },
+ "tusi:2449": {
+  "was": "حفص بن مسلم البجلي",
+  "en": "Hafs ibn Muslim",
+  "not": "Hafsa ibn Muslim"
+ },
+ "tusi:2447": {
+  "was": "حفص بن ميمون الحماني الكوفي",
+  "en": "Hafs ibn Maymun",
+  "not": "Hafsa ibn Maymun"
+ },
+ "tusi:1503": {
+  "was": "حفص بن وهب الأقرعي",
+  "en": "Hafs ibn Wahb",
+  "not": "Hafsa ibn Wahb"
+ },
+ "tusi:2595": {
+  "was": "حفص بن الهيثم الأعور",
+  "en": "Hafs ibn al-Haytham",
+  "not": "Hafsa ibn al-Haytham"
+ },
+ "tusi:5669": {
+  "was": "حفص الجوهري",
+  "en": "Hafs al-Jawhari",
+  "not": "Hafsa al-Jawhari"
+ },
+ "tusi:2579": {
+  "was": "حفص الدهان",
+  "en": "Hafs al-Dahhan",
+  "not": "Hafsa al-Dahhan"
+ },
+ "tusi:2602": {
+  "was": "حفص الضبي",
+  "en": "Hafs al-Dabbi",
+  "not": "Hafsa al-Dabbi"
+ },
+ "tusi:5794": {
+  "was": "حفص المروزي",
+  "en": "Hafs al-Marwazi",
+  "not": "Hafsa al-Marwazi"
+ },
+ "khoei:5654": {
+  "was": "حفص المزني",
+  "en": "Hafs al-Muzani",
+  "not": "Hafsa al-Muzani"
+ },
+ "tusi:3365": {
+  "was": "عبد السلام بن حفص المزني",
+  "en": "Abd al-Salam bin Hafs",
+  "not": "Abd al-Salam bin Hafsa"
+ },
+ "khoei:12268": {
+  "was": "عمر بن أبي حفص",
+  "en": "Umar ibn Abi Hafs",
+  "not": "Umar ibn Abi Hafsa"
+ },
+ "tusi:2600": {
+  "was": "حفص المؤذن",
+  "en": "Hafs al-Mu'adhdhin",
+  "not": "Hafsa al-Mu'adhdhin"
+ },
+ "najashi:538": {
+  "was": "سالم الحناط",
+  "en": "Salim al-Hannat",
+  "not": "Salam al-Hannat"
+ },
+ "najashi:539": {
+  "was": "سالم بن أبي سلمة الكندي السجستاني",
+  "en": "Salim ibn Abi Salama al-Kindi al-Sijistani",
+  "not": "Salam ibn Abi Salama al-Kindi al-Sijistani"
+ },
+ "tusi:3007": {
+  "was": "سالم أبو رافع",
+  "en": "Salim Abu Rafi'",
+  "not": "Salam Abu Rafi'"
+ },
+ "tusi:716": {
+  "was": "سالم بن أبي الجعد",
+  "en": "Salim ibn Abi al-Ja'd",
+  "not": "Salam ibn Abi al-Ja'd"
+ },
+ "ardabili:507": {
+  "was": "سالم البرار",
+  "en": "Salim al-Barrar",
+  "not": "Salam al-Barrar"
+ },
+ "ardabili:2315": {
+  "was": "إسماعيل بن سالم",
+  "en": "Ismail ibn Salim",
+  "not": "Ismail ibn Salam"
+ },
+ "khoei:6414": {
+  "was": "داود بن سالم",
+  "en": "Dawud ibn Salim",
+  "not": "Dawud ibn Salam"
+ },
+ "khoei:7291": {
+  "was": "سالم بن الأسد",
+  "en": "Salim ibn al-Asad",
+  "not": "Salam ibn al-Asad"
+ },
+ "ardabili:4220": {
+  "was": "سالم بن سعيد الكوفي",
+  "en": "Salim ibn Sa'id",
+  "not": "Salam ibn Sa'id"
+ },
+ "tusi:3002": {
+  "was": "سالم بن عطية",
+  "en": "Salim ibn 'Atiyya",
+  "not": "Salam ibn 'Atiyya"
+ },
+ "tusi:3008": {
+  "was": "سالم بن عمار الصائدي الهمداني الكوفي",
+  "en": "Salim bin Ammar",
+  "not": "Salam bin Ammar"
+ },
+ "khoei:7304": {
+  "was": "سالم بن قهارويه",
+  "en": "Salim bin Qaharawiya",
+  "not": "Salam bin Qaharawiya"
+ },
+ "khoei:7305": {
+  "was": "سالم بن محفوظ",
+  "en": "Salim bin Mahfuz",
+  "not": "Salam bin Mahfuz"
+ },
+ "khoei:7308": {
+  "was": "سالم بن هذيل",
+  "en": "Salim ibn Hudhayl",
+  "not": "Salam ibn Hudhayl"
+ },
+ "tusi:3005": {
+  "was": "سالم العطار",
+  "en": "Salim al-'Attar",
+  "not": "Salam al-'Attar"
+ },
+ "tusi:1558": {
+  "was": "سالم المكي",
+  "en": "Salim al-Makki",
+  "not": "Salam al-Makki"
+ },
+ "tusi:380": {
+  "was": "سالم",
+  "en": "Salim Mawla Abi Hudhayfah",
+  "not": "Salam Mawla Abi Hudhayfah"
+ },
+ "khoei:7319": {
+  "was": "سالم مولى بني مدينة الكلبي",
+  "en": "Salim mawla Baní Madina al-Kalbí",
+  "not": "Salam mawla Baní Madina al-Kalbí"
+ },
+ "khoei:7320": {
+  "was": "سالم مولى عامر بن مسلم",
+  "en": "Salim mawla Ámir ibn Muslim",
+  "not": "Salam mawla Ámir ibn Muslim"
+ },
+ "tusi:3493": {
+  "was": "عباد بن سالم",
+  "en": "Abbad ibn Salim",
+  "not": "Abbad ibn Salam"
  }
 }
