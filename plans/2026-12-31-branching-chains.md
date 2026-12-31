@@ -8,7 +8,7 @@
 
 **Discovery evidence:** [`discovery-receipt.md`](2026-12-31-branching-chains/discovery-receipt.md) (R1–R5)
 
-**Status:** approved 2026-12-31. Phases 1 to 3 done except the cross-book net, the misprint list and the last 150 of the 300-chain gold set (receipt R6). Nothing on any index has changed. Next: phase 4.
+**Status:** approved 2026-12-31. Phases 1 to 4, 6 (page and search results) and 7 done; the list of link changes approved by the user the same day. Phase 8: update rehearsed locally (`scripts/narrators/branching/ship.py`), nothing live yet. Phase 5 and the narrator index rebuild come after the release.
 
 **Execution policy:** One PR per code phase. Ask before any agent reading, and before any production write. Change of a man's identity needs a rijal book's words behind it (standing rule, 2026-12-29). No AI attribution on commits.
 

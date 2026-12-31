@@ -11,3 +11,17 @@ Run in order, in the work folder that holds `prod.jsonl` (a copy of the live cha
 Checks: `gone.py` (live links lost), `residue.py` (boxes still holding two), `joints.py` (arrows against the words between the names), `every.py` (opens every changed page).
 
 `full.sh` runs all of it, checks and preview load included. Always start again from `merge.py`: `unstick.py` writes over `merged.jsonl`. `spellings.py` must have run once (the names each narrator's page carries). `versus.py` sets every live link beside the repaired one, `same.py` sets the preview index beside the data, and `page.py` writes the review page.
+
+## Putting it live
+
+Code first: without `chain_shape` a chain is drawn as one line, as before. Then the data, in place:
+
+1. `drift.py` against the served index (reads only). Where a narration has changed since `prod.jsonl`
+   was taken: `moved.py`, `refresh.py`, `full.sh`, and `drift.py` again.
+2. Take a snapshot.
+3. `ship.py check`, `ship.py write --save FILE`, `ship.py verify`. It refuses to write anything if one
+   narration has changed since, and FILE holds the old values.
+4. Restart the site and the connector (narrator pages are held for six hours).
+5. Open pages of each kind on the site, in search and through the connector.
+
+Undo: `ship.py undo --save FILE`, then restart.
