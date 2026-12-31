@@ -1,5 +1,6 @@
 package com.rewayaat.mcp;
 
+import com.rewayaat.core.ChainShape;
 import com.rewayaat.core.KulayniGroups;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -29,6 +30,8 @@ import java.util.Set;
  *       author's chains is taken to mean one particular man ({@code convention}). The audits
  *       measured them at different accuracies, so the output keeps them apart.</li>
  * </ul>
+ *
+ * <p>A chain that splits says so step by step ({@code takes_from}), from {@code chain_shape}.
  *
  * <p>Steps keep the order the chain is printed in, which is the reverse of the order the
  * report travelled: the first is the compiler's own source and the last is nearest the Imam.
@@ -61,13 +64,21 @@ public final class ChainView {
             + "is the compiler's own source and the last is nearest the Imam. The report "
             + "travelled the other way.";
 
+    private static final String SPLIT_ORDER = "This chain splits into routes. Steps are numbered "
+            + "in the order the chain is printed, from the compiler's side towards the Imam, but "
+            + "a step did not always take from the one after it: takes_from says whom each step "
+            + "took the report from. A step with no takes_from is where a route begins.";
+    private static final String UNCLEAR_ORDER = "This chain splits into routes, and the text does "
+            + "not show how they join. Steps are in the order the chain is printed, from the "
+            + "compiler's side towards the Imam. Do not say who took from whom.";
+
     private ChainView() {
     }
 
     /** One step of a chain before it is given names. */
     record Step(int index, String person, String slug, String kind, String outcome,
                 String arabic, String english, String refersTo, String refNumber,
-                String quotedFrom, int alsoAnswering, Object members, boolean either) {
+                String quotedFrom, int alsoAnswering, Object members, boolean either, int at) {
 
         /** The five things a step can be, decided only from what the resolver stored. */
         String status() {
@@ -193,7 +204,7 @@ public final class ChainView {
             rows.add(row);
         }
 
-        out.put("order", ORDER);
+        out.put("order", order(source.get(ChainShape.FIELD), steps, rows));
         out.put("steps", rows);
         out.put("summary", summary(steps.size(), identified, bases, unanswered));
         Map<String, String> explained = new LinkedHashMap<>();
@@ -209,6 +220,37 @@ public final class ChainView {
                     + "separately.");
         }
         return out;
+    }
+
+    /**
+     * How the steps join, and, on a chain that splits, whom each step took from. Printed order
+     * alone would make a model say that the last man of one route heard from the first of the next.
+     */
+    private static String order(Object shape, List<Step> steps, List<Map<String, Object>> rows) {
+        if (!(shape instanceof Map<?, ?>)) {
+            return ORDER;
+        }
+        List<Set<Integer>> from = ChainShape.takesFrom(shape, steps.stream().map(Step::at).toList());
+        if (from == null) {
+            return UNCLEAR_ORDER;
+        }
+        for (int i = 0; i < rows.size(); i++) {
+            if (!from.get(i).isEmpty()) {
+                rows.get(i).put("takes_from", numbered(from.get(i)));
+            }
+        }
+        for (Set<Integer> pair : ChainShape.printedTwice(shape)) {
+            int first = pair.iterator().next();
+            pair.stream().skip(1).forEach(i -> rows.get(i).put("same_man_as_step", first + 1));
+        }
+        for (Set<Integer> group : ChainShape.alternatives(shape)) {
+            group.forEach(i -> rows.get(i).put("one_or_the_other", numbered(group)));
+        }
+        return SPLIT_ORDER;
+    }
+
+    private static List<Integer> numbered(Set<Integer> steps) {
+        return steps.stream().map(i -> i + 1).toList();
     }
 
     private static final String MEMBERS_FROM = "Al-Kulayni's own list for this source, reported by "
@@ -398,7 +440,7 @@ public final class ChainView {
                     words, englishWords, NarrationView.str(row.get("r")),
                     NarrationView.str(row.get("rn")), NarrationView.str(row.get("qf")),
                     count(row.get("a")), row.get(KulayniGroups.MEMBERS),
-                    row.get(KulayniGroups.EITHER) != null));
+                    row.get(KulayniGroups.EITHER) != null, number(row.get("s"))));
         }
         return steps;
     }

@@ -58,6 +58,34 @@ public final class ChainShape {
      * @param offsets where each drawn step starts, which must be the offsets the shape was made for
      */
     public static List<Block> blocks(Object stored, List<Integer> offsets) {
+        List<Set<Integer>> to = takesFrom(stored, offsets);
+        if (to == null) {
+            return null;
+        }
+        List<Set<Integer>> either = alternatives(stored);
+        List<Set<Integer>> pairs = printedTwice(stored);
+
+        // A man the text prints twice is drawn once where that leaves a chain that can be
+        // drawn, and in both places where it does not.
+        List<Block> once = pairs.isEmpty() ? null : lay(merged(to, pairs), dropped(pairs), either);
+        return once != null ? once : lay(to, Set.of(), either);
+    }
+
+    /** Steps joined by «أو»: one of each group, and the text does not know which. */
+    public static List<Set<Integer>> alternatives(Object stored) {
+        return stored instanceof Map<?, ?> shape ? groups(shape.get("alt")) : List.of();
+    }
+
+    /** Steps that are one man the text prints more than once. */
+    public static List<Set<Integer>> printedTwice(Object stored) {
+        return stored instanceof Map<?, ?> shape ? groups(shape.get("same")) : List.of();
+    }
+
+    /**
+     * For each step, the steps he took from; or null where the shape was not made for these
+     * steps, or the text leaves a joint open.
+     */
+    public static List<Set<Integer>> takesFrom(Object stored, List<Integer> offsets) {
         if (!(stored instanceof Map<?, ?> shape) || !offsets.equals(numbers(shape.get("at")))
                 || unsettled(shape)
                 || !(shape.get("to") instanceof List<?> edges) || edges.size() != offsets.size()) {
@@ -73,13 +101,7 @@ public final class ChainShape {
             }
             to.add(next);
         }
-        List<Set<Integer>> either = groups(shape.get("alt"));
-        List<Set<Integer>> pairs = groups(shape.get("same"));
-
-        // A man the text prints twice is drawn once where that leaves a chain that can be
-        // drawn, and in both places where it does not.
-        List<Block> once = pairs.isEmpty() ? null : lay(merged(to, pairs), dropped(pairs), either);
-        return once != null ? once : lay(to, Set.of(), either);
+        return to;
     }
 
     /**

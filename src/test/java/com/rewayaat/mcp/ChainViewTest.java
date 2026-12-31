@@ -367,4 +367,33 @@ class ChainViewTest {
         assertTrue(legend.get("filed_under").contains("other men's entries mention"),
                 "the legend must say what the weaker claim rests on: " + legend);
     }
+
+    // ---- a chain that splits ----
+
+    /** Al-Kulayni had it from Muhammad b. Yahya, from Ahmad, and from Ali, from his father; both from Ibn Mahbub. */
+    @Test
+    void aChainThatSplitsSaysWhoTookFromWhom() {
+        String id = "Al-Kafi-Volume-2-Kulayni:12";
+        List<Map<String, Object>> steps = steps(id, "en");
+        assertEquals(List.of(2), steps.get(0).get("takes_from"));
+        assertEquals(List.of(5), steps.get(1).get("takes_from"), "Ahmad from Ibn Mahbub, not from the man printed next");
+        assertEquals(List.of(5), steps.get(3).get("takes_from"));
+        assertNull(steps.get(6).get("takes_from"));
+        assertTrue(String.valueOf(isnad(id, "en").get("order")).contains("splits into routes"));
+    }
+
+    @Test
+    void joinsTheTextLeavesOpenAreNotStated() {
+        String id = "Al-Istibsar-Volume-4-Tusi:978";
+        assertTrue(steps(id, "en").stream().noneMatch(step -> step.containsKey("takes_from")));
+        assertTrue(String.valueOf(isnad(id, "en").get("order")).contains("does not show how they join"));
+    }
+
+    @Test
+    void aShapeMadeForOtherStepsIsNotUsed() {
+        Map<String, Object> moved = new java.util.LinkedHashMap<>(NARRATIONS.get("Al-Kafi-Volume-2-Kulayni:12"));
+        moved.put("chain_people", ((List<?>) moved.get("chain_people")).subList(0, 5));
+        Map<String, Object> isnad = ChainView.isnad(moved, "en", NARRATORS, BASE);
+        assertFalse(String.valueOf(isnad.get("steps")).contains("takes_from"));
+    }
 }

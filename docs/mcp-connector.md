@@ -111,6 +111,10 @@ Every name in an isnād is resolved offline to a man and stored on the narration
   (`narrator-system.md`), so the connector does not merge them.
 - **Printed order, not travel order.** Step 1 is the compiler's own source and the last step is
   nearest the Imam; the output says so.
+- **A chain that splits says so.** `chain_shape` gives each step a `takes_from` (step numbers), so
+  the last man of one route is not reported as hearing from the first of the next. A man printed
+  twice carries `same_man_as_step`, «أو» carries `one_or_the_other`, and where the text leaves the
+  joins open `order` says so and no step has `takes_from`.
 - **English is aligned, not resolved.** `chain_links_en` holds spans only for names that were
   linked, so a step the translation drops, or the Arabic left unanswered, comes back in Arabic
   with `words_language: "ar"`. Spans are matched to steps by person, walking forward, never by

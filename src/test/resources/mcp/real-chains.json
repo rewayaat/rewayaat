@@ -610,5 +610,296 @@
   "arabic": "وَلَقَدْ بَلَغَنِي أَنَّ الرَّجُلَ مِنْهُمْ كَانَ يَدْخُلُ عَلَى المَرْأَةِ المُسْلِمَةِ، وَالاْخْرَى المُعَاهَدَةِ فيَنْتَزِعُ حِجْلَهَا وَقُلْبَهَا وَقَلاَئِدَهَا، وَرِعَاثَهَا ما تَمْتَنِعُ مِنْهُ إِلاَّ بِالاسْتِرْجَاعِ وَالاِسْتِرْحَامِ ثُمَّ انْصَرَفُوا وَافِرِينَ مَا نَالَ رَجُلاً مِنْهُمْ كَلْمٌ وَلاَ أُرِيقَ لَهُمْ دَمٌ، فَلَوْ أَنَّ امْرَأً مُسْلِماً مَاتَ مِن بَعْدِ هَذا أَسَفاً مَا كَانَ بِهِ مَلُوماً، بَلْ كَانَ بِهِ عِنْدِي جَدِيراً.",
   "english": "I have come to know that every one of them entered upon Muslim women and other women under protection of Islam and took away their ornaments from legs, arms, necks and ears and no woman could resist it except by pronouncing the verse, “We are for Allāh and to Him we shall return.” (Qur’ān, 2:156) Then they got back laden with wealth without any wound or loss of life. If any Muslim dies of grief after all this he is not to be blamed but rather there is justification for him before me.",
   "volume": "1"
+ },
+ "Al-Kafi-Volume-2-Kulayni:12": {
+  "chain_people": [
+   {
+    "p": "n034836",
+    "s": 3,
+    "t": "مُحَمَّدُ بْنُ يَحْيَى",
+    "e": 25,
+    "g": "muhammad-ibn-yahya-al-attar",
+    "k": "name",
+    "o": "convention"
+   },
+   {
+    "p": "n000220",
+    "s": 31,
+    "t": "أَحْمَدَ بْنِ مُحَمَّدٍ",
+    "e": 54,
+    "g": "ahmad-ibn-muhammad-ibn-isa-al-ashari",
+    "k": "name",
+    "o": "convention"
+   },
+   {
+    "p": "n000706",
+    "s": 57,
+    "t": "عَلِيُّ بْنُ إِبْرَاهِيمَ",
+    "e": 82,
+    "g": "ali-ibn-ibrahim-ibn-hashim",
+    "k": "name",
+    "o": "convention"
+   },
+   {
+    "p": "n000034",
+    "s": 88,
+    "t": "أَبِيهِ",
+    "e": 95,
+    "g": "ibrahim-ibn-hashim",
+    "k": "relative",
+    "o": "chosen"
+   },
+   {
+    "p": "n001405",
+    "s": 101,
+    "t": "الْحَسَنِ بْنِ مَحْبُوبٍ",
+    "e": 125,
+    "g": "al-hasan-ibn-mahbub-al-sarrad",
+    "k": "name",
+    "o": "one"
+   },
+   {
+    "p": "n001190",
+    "s": 131,
+    "t": "هِشَامِ بْنِ سَالِمٍ",
+    "e": 151,
+    "g": "hisham-ibn-salim-al-jawaliqi",
+    "k": "name",
+    "o": "one"
+   },
+   {
+    "p": "n005983",
+    "s": 157,
+    "t": "حَبِيبٍ السِّجِسْتَانِيِّ",
+    "e": 182,
+    "g": "habib-al-sijistani",
+    "k": "name",
+    "o": "one"
+   }
+  ],
+  "chain_links_en": [
+   {
+    "p": "n034836",
+    "s": 3,
+    "t": "Muhammad ibn Yahya",
+    "e": 21,
+    "g": "muhammad-ibn-yahya-al-attar"
+   },
+   {
+    "p": "n000220",
+    "s": 40,
+    "t": "Ahmad ibn Muhammad",
+    "e": 58,
+    "g": "ahmad-ibn-muhammad-ibn-isa-al-ashari"
+   },
+   {
+    "p": "n000706",
+    "s": 63,
+    "t": "Ali ibn Ibrahim",
+    "e": 78,
+    "g": "ali-ibn-ibrahim-ibn-hashim"
+   },
+   {
+    "p": "n000034",
+    "s": 97,
+    "t": "his father",
+    "e": 107,
+    "g": "ibrahim-ibn-hashim"
+   },
+   {
+    "p": "n001405",
+    "s": 113,
+    "t": "al-Hassan ibn Mahbub",
+    "e": 133,
+    "g": "al-hasan-ibn-mahbub-al-sarrad"
+   },
+   {
+    "p": "n001190",
+    "s": 139,
+    "t": "Hisham ibn Salim",
+    "e": 155,
+    "g": "hisham-ibn-salim-al-jawaliqi"
+   },
+   {
+    "p": "n005983",
+    "s": 161,
+    "t": "Habib al-Sajistani",
+    "e": 179,
+    "g": "habib-al-sijistani"
+   }
+  ],
+  "chain_shape": {
+   "v": 1,
+   "at": [
+    3,
+    31,
+    57,
+    88,
+    101,
+    131,
+    157
+   ],
+   "to": [
+    [
+     1
+    ],
+    [
+     4
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    []
+   ],
+   "alt": [],
+   "same": [],
+   "closed": [],
+   "unclear": []
+  }
+ },
+ "Al-Istibsar-Volume-4-Tusi:978": {
+  "chain_people": [
+   {
+    "p": "n067140",
+    "s": 9,
+    "t": "الحسين بن سعيد",
+    "e": 23,
+    "g": "al-husayn-ibn-said",
+    "k": "name",
+    "o": "one"
+   },
+   {
+    "p": "n000912",
+    "s": 27,
+    "t": "ابن أبي عمير",
+    "e": 39,
+    "g": "muhammad-ibn-abi-umayr-ziyad-ibn-isa",
+    "k": "name",
+    "o": "convention"
+   },
+   {
+    "p": "n000395",
+    "s": 43,
+    "t": "حماد",
+    "e": 47,
+    "g": "hammad-ibn-uthman",
+    "k": "name",
+    "o": "chosen"
+   },
+   {
+    "p": "n000637",
+    "s": 51,
+    "t": "الحلبي",
+    "e": 57,
+    "g": "ubayd-allah-ibn-ali-ibn-abi-shuba",
+    "k": "name",
+    "o": "chosen"
+   },
+   {
+    "k": "name",
+    "s": 59,
+    "e": 79,
+    "t": "عبد الله ابن المغيرة",
+    "p": "n000585",
+    "g": "abdullah-ibn-al-mughira",
+    "o": "one"
+   },
+   {
+    "k": "name",
+    "s": 81,
+    "e": 94,
+    "t": "النضر بن سويد",
+    "p": "n001172",
+    "g": "al-nadr-ibn-suwayd-al-sayrafi",
+    "o": "one"
+   },
+   {
+    "p": "n000582",
+    "s": 104,
+    "t": "عبد الله بن سنان",
+    "e": 120,
+    "g": "abdullah-ibn-sinan-ibn-tarif",
+    "k": "name",
+    "o": "one"
+   }
+  ],
+  "chain_links_en": [
+   {
+    "p": "n067140",
+    "s": 25,
+    "t": "al-Ḥusayn b. Saʿīd",
+    "e": 43,
+    "g": "al-husayn-ibn-said"
+   },
+   {
+    "p": "n000912",
+    "s": 50,
+    "t": "Ibn Abī ʿUmayr",
+    "e": 64,
+    "g": "muhammad-ibn-abi-umayr-ziyad-ibn-isa"
+   },
+   {
+    "p": "n000395",
+    "s": 71,
+    "t": "Ḥammād",
+    "e": 77,
+    "g": "hammad-ibn-uthman"
+   },
+   {
+    "p": "n000582",
+    "s": 158,
+    "t": "ʿAbd Allāh b. Sinān",
+    "e": 177,
+    "g": "abdullah-ibn-sinan-ibn-tarif"
+   }
+  ],
+  "chain_shape": {
+   "v": 1,
+   "at": [
+    9,
+    27,
+    43,
+    51,
+    59,
+    81,
+    104
+   ],
+   "to": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     6
+    ],
+    [
+     6
+    ],
+    [
+     6
+    ],
+    []
+   ],
+   "alt": [],
+   "same": [],
+   "closed": [],
+   "unclear": [
+    4
+   ]
+  }
  }
 }
