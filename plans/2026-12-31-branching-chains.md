@@ -177,7 +177,7 @@ Two routes (al-Kafi 2:12)               Pairs (al-Faqih 5:238)
 
 Changed the same day at the user's word: the tree reads from the Imam down to the book, with arrowheads,
 and every chain is drawn this way, split or not. Only the `unclear` ones stay a list. An Imam named in
-the narration and not in the chain stands at the top, marked so (`ImamInBody`): only where the words
+the narration and not in the chain stands at the top, with no note (removed at the user's word) (`ImamInBody`): only where the words
 before his name show he was met; «أبا جعفر» and «أبا الحسن» alone are shown as the shared name, never
 as one Imam. Still to do: the search-result card (Vue).
 Then, also with the user: «narrated by» (Arabic «برواية») beside the first arrow only, never "narrated to" or

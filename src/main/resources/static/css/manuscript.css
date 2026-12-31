@@ -16520,18 +16520,6 @@ div.ledger__cell {
     color: #fff;
 }
 
-.rijal__in-body-note {
-    display: block;
-    margin-top: 0.15rem;
-    font-size: 0.7rem;
-    font-style: italic;
-    color: rgba(238, 243, 250, 0.5);
-}
-
-[dir="rtl"] .rijal__in-body-note {
-    font-style: normal;
-}
-
 [dir="rtl"] .rijal__in-body-lede {
     text-transform: none;
     letter-spacing: 0;

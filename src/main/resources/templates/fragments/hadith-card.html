@@ -165,18 +165,16 @@
                     <div class="rijal-tree" th:if="${narration['chainBlocks'] != null}" tabindex="0" role="group"
                          th:attr="aria-label=#{rijal.tree.aria}">
                         <ol class="rijal-tree__line" th:style="'--by:&quot;' + #{rijal.tree.by} + '&quot;'">
-                            <!--/* Named in the narration and not in the chain, so his box says so. */-->
+                            <!--/* Named in the narration and not in the chain. */-->
                             <li class="rijal-tree__step" th:if="${narration['chainEndsInBody'] != null and narration['chainFromImam']}">
                                 <a class="rijal-node rijal-node--imam chain-name" th:href="${narration['chainEndsInBody']['href']}">
                                     <span class="rijal-node__name" th:text="${narration['chainEndsInBody']['words']}">Ja'far al-Sadiq</span>
-                                    <span class="rijal-node__who" th:text="#{rijal.inBody.note}">named in the narration</span>
                                 </a>
                             </li>
                             <!--/* «أبا جعفر»: an Imam, and the name does not say which, so neither do we. */-->
                             <li class="rijal-tree__step" th:if="${narration['chainHeard'] != null and narration['chainFromImam']}">
                                 <span class="rijal-node rijal-node--imam">
                                     <span class="rijal-node__name"><th:block th:text="${narration['chainHeard']}">Abu Ja'far</th:block> <th:block th:text="'(' + #{rijal.salutation} + ')'">(a.s.)</th:block></span>
-                                    <span class="rijal-node__who" th:text="#{rijal.inBody.note}">named in the narration</span>
                                 </span>
                             </li>
                             <th:block th:insert="~{fragments/hadith-card :: rijalBlocks(${narration['chainBlocks']})}"></th:block>
@@ -203,7 +201,6 @@
                         <a class="rijal__in-body-name"
                            th:href="${narration['chainEndsInBody']['href']}"
                            th:text="${narration['chainEndsInBody']['words']}">Ja'far al-Sadiq</a>
-                        <span class="rijal__in-body-note" th:text="#{rijal.inBody.note}">named in the narration, not in the chain</span>
                     </p>
                 </div>
                 <div class="hadith-sidecar__panel-body d-none" data-hub-panel-body="similar"></div>
