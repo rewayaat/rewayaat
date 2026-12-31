@@ -198,6 +198,23 @@ public class HadithPageController {
         return "hadith";
     }
 
+    /**
+     * The rijāl panel alone, for a card in the search results: the browser builds that card, and
+     * asks for this when the tab is opened, so that a chain is drawn in one place.
+     */
+    @RequestMapping(value = "/{id}/rijal", method = RequestMethod.GET)
+    public String rijalPanel(@PathVariable("id") String id, Model model, HttpServletResponse response,
+                             HttpServletRequest request) throws IOException {
+        Map<String, Object> source = rawSource(id);
+        if (!(source.get("chain_people") instanceof List<?> people) || people.isEmpty()) {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND);
+            return null;
+        }
+        response.setHeader("X-Robots-Tag", "noindex");
+        model.addAttribute("narration", cards.build(id, source, null, BASE_URL, PageLocale.of(request)));
+        return "fragments/hadith-card :: rijalPanel(narration=${narration})";
+    }
+
     /** The raw document, which the card factory shapes. */
     private Map<String, Object> rawSource(String id) {
         try (ESClientProvider provider = new ESClientProvider()) {

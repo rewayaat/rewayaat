@@ -760,15 +760,13 @@
                                     </button>
                                     <!--/* The chain as a chain. The server-rendered card has
                                          carried this panel since the rijāl tab was built;
-                                         the search results are drawn here in the browser
-                                         instead, from the same chain_people the API already
-                                         sends, so a reader searching for a man met his
-                                         narrations with no way into their isnāds. */-->
+                                         the search results ask the server for the same
+                                         panel when this is pressed. */-->
                                     <button type="button"
                                             class="hadith-sidecar__rail-btn"
                                             data-hub-panel="rijal"
-                                            v-bind:data-rijal-for="narration._id"
-                                            v-if="chainOf(narration).length"
+                                            data-rijal-asked
+                                            v-if="namedInChain(narration)"
                                             v-bind:class="{'is-active': isNarrationSidecarTabActive(narration, 'rijal')}"
                                             v-bind:aria-selected="isNarrationSidecarTabActive(narration, 'rijal') ? 'true' : 'false'"
                                             v-bind:title="t('rijal.title', 'The men of the chain')"
@@ -823,94 +821,15 @@
                                         <hadith-details v-bind:narration="narration"
                                                         v-bind:hadith-number="narration.number"></hadith-details>
                                     </div>
-                                    <!--/* The same markup the server renders, so rijal-chain.js
-                                         fills it here exactly as it does there: it reads the
-                                         ids off the panel and asks for the briefs once. */-->
+                                    <!--/* Drawn by the server, by the fragment the hadith page
+                                         itself uses, and asked for when the tab is opened. */-->
+                                    <div v-if="activeNarrationSidecarTab(narration) === 'rijal' && narration.rijalPanel"
+                                         class="rijal-host" v-html="narration.rijalPanel"></div>
                                     <div class="hadith-sidecar__panel-body rijal"
-                                         v-if="activeNarrationSidecarTab(narration) === 'rijal'"
-                                         v-bind:data-rijal-for="narration._id"
-                                         v-bind:data-rijal-ids="chainIdsOf(narration)">
-                                        <p class="rijal__summary">
-                                            <strong>{{ narratorCount(chainOf(narration).length, 'rijal.summary.links') }}</strong>
-                                            <span class="rijal__dot" aria-hidden="true">·</span>
-                                            <span>{{ narratorCount(identifiedInChain(narration), 'rijal.summary.identified') }}</span>
-                                            <template v-if="imamsInChain(narration) > 0">
-                                                <span class="rijal__dot" aria-hidden="true">&middot;</span>
-                                                <span>{{ narratorCount(imamsInChain(narration), 'rijal.summary.imams') }}</span>
-                                            </template>
-                                            <template v-if="notFoundInChain(narration) > 0">
-                                                <span class="rijal__dot" aria-hidden="true">&middot;</span>
-                                                <span>{{ narratorCount(notFoundInChain(narration), 'rijal.summary.notFound') }}</span>
-                                            </template>
-                                            <template v-if="severalInChain(narration) > 0">
-                                                <span class="rijal__dot" aria-hidden="true">&middot;</span>
-                                                <span>{{ narratorCount(severalInChain(narration), 'rijal.summary.several') }}</span>
-                                            </template>
-                                            <template v-if="namedGroupsInChain(narration) > 0">
-                                                <span class="rijal__dot" aria-hidden="true">&middot;</span>
-                                                <span>{{ narratorCount(namedGroupsInChain(narration), 'rijal.summary.namedGroups') }}</span>
-                                            </template>
-                                            <template v-if="groupsInChain(narration) > 0">
-                                                <span class="rijal__dot" aria-hidden="true">&middot;</span>
-                                                <span>{{ narratorCount(groupsInChain(narration), 'rijal.summary.groups') }}</span>
-                                            </template>
-                                            <span class="rijal__ends" data-rijal-ends hidden>
-                                                <span class="rijal__dot" aria-hidden="true">·</span>
-                                                <span data-rijal-ends-text></span>
-                                            </span>
-                                        </p>
-                                        <p class="rijal__status" data-rijal-status role="status" hidden></p>
-                                        <ol class="rijal__chain">
-                                            <li v-for="(link, at) in chainOf(narration)"
-                                                class="rijal-link"
-                                                v-bind:class="'rijal-link--' + link.kind + (link.open ? ' is-open' : '')"
-                                                v-bind:data-rijal-id="link.person"
-                                                v-bind:style="'--i:' + at">
-                                                <span class="rijal-link__mark" aria-hidden="true"></span>
-                                                <div class="rijal-link__card">
-                                                    <a v-if="link.href" class="rijal-link__words arabic-text"
-                                                       v-bind:class="{'chain-name': link.kind !== 'backref'}"
-                                                       dir="rtl" lang="ar" v-bind:href="link.href">{{ link.words }}</a>
-                                                    <span v-else class="rijal-link__words arabic-text"
-                                                          dir="rtl" lang="ar">{{ link.words }}</span>
-                                                    <p class="rijal-link__who" data-rijal-who hidden></p>
-                                                    <p class="rijal-link__life" data-rijal-life hidden></p>
-                                                    <!--/* Men the resolver found and would not
-                                                         choose between. Each is a link to his
-                                                         own page, so the reader can settle it.
-                                                         The server twin is in hadith-card.html. */-->
-                                                    <p class="rijal-link__candidates" v-if="link.kind === 'several'">
-                                                        <span class="rijal-link__candidates-lede">{{ t('rijal.several.lede', '').replace('{0}', localeDigits(link.candidates.length)) }}</span>
-                                                        <a class="rijal-link__candidate arabic-text" dir="rtl" lang="ar"
-                                                           v-for="c in link.candidates" v-bind:key="c.person"
-                                                           v-bind:href="c.href"><span>{{ c.name }}</span><span
-                                                              class="rijal-link__candidate-title" v-if="c.title">{{ c.title }}</span></a>
-                                                    </p>
-                                                    <p class="rijal-link__note" v-if="link.kind === 'collective' || link.either">{{ t(link.either ? 'rijal.group.either' : 'rijal.collective', '') }}</p>
-                                                    <p class="rijal-link__candidates" v-if="link.members && link.members.length">
-                                                        <span class="rijal-link__candidates-lede">{{ t('rijal.group.lede', '') }}</span>
-                                                        <template v-for="m in link.members"><a class="rijal-link__candidate"
-                                                           v-if="m.href" v-bind:href="m.href">{{ m.name }}</a><span
-                                                           class="rijal-link__member" v-else>{{ m.name }}</span></template>
-                                                    </p>
-                                                    <p class="rijal-link__note" v-if="link.kind === 'backref'">
-                                                        <span v-if="link.quotedFrom">{{ t('rijal.backref.quoted', '') }}
-                                                            <bdi lang="ar">{{ link.quotedFrom }}</bdi></span>
-                                                        <a v-else-if="link.href" v-bind:href="link.href">{{ t('rijal.backref', '').replace('{0}', link.number) }}</a>
-                                                        <span v-else>{{ t('rijal.backref.unknown', '') }}</span>
-                                                    </p>
-                                                </div>
-                                            </li>
-                                        </ol>
-                                        <!--/* The Imam the report rests on, where the isnād
-                                             did not name him and the narration does. The
-                                             server works him out: the roster of the
-                                             fourteen lives in one place. */-->
-                                        <p class="rijal__in-body" v-if="narration.chainEndsInBody">
-                                            <span class="rijal__in-body-lede">{{ t('rijal.inBody.lede', 'Reported from') }}</span>
-                                            <a class="rijal__in-body-name"
-                                               v-bind:href="narration.chainEndsInBody.href">{{ imamWords(narration.chainEndsInBody) }}</a>
-                                        </p>
+                                         v-else-if="activeNarrationSidecarTab(narration) === 'rijal'">
+                                        <p class="rijal__status" role="status">{{ narration.rijalFailed
+                                            ? t('rijal.failed', 'Could not load what the books say of these men.')
+                                            : t('rijal.loading', 'Fetching what the books say') }}</p>
                                     </div>
                                     <div class="hadith-sidecar__panel-body hadith-sidecar__panel-body--split"
                                          v-else-if="activeNarrationSidecarTab(narration) === 'similar'">

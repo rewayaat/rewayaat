@@ -154,7 +154,7 @@ class HadithCardFactoryChainTest {
         String card = Files.readString(SEARCH_CARD);
         int button = card.indexOf("data-hub-panel=\"rijal\"");
         assertTrue(button > 0);
-        assertTrue(card.substring(button, card.indexOf('>', button)).contains("v-if=\"chainOf(narration).length\""));
+        assertTrue(card.substring(button, card.indexOf('>', button)).contains("v-if=\"namedInChain(narration)\""));
         // The panel only exists while its tab is the active one, and the active tab falls
         // back below, so a narration without a chain can never be showing it.
         String script = Files.readString(SEARCH_SCRIPT);

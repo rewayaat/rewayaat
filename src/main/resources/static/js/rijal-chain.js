@@ -229,50 +229,33 @@
         }, total);
     }
 
-    document.addEventListener("click", function (event) {
-        var button = event.target.closest && event.target.closest('[data-hub-panel="rijal"]');
-        if (!button) {
-            return;
-        }
-        var card = button.closest(".hadith-card");
-        // The server renders the panel with the page; the search results draw it in the
-        // browser a tick after the click, from the same chain_people. So the panel is
-        // looked for by its ids attribute as well as by its hub name, and if it is not
-        // there yet it is waited for rather than given up on.
-        var body = card && (card.querySelector('[data-hub-panel-body="rijal"]')
-                || card.querySelector('[data-rijal-ids]'));
-        if (!body) {
-            // Vue replaces the card's subtree when it draws the panel, so the card element
-            // caught at click time is detached a moment later and anything found through it
-            // is found in a document fragment nobody is looking at. The button and the panel
-            // carry the narration's own id for that reason, and the panel is looked up by it.
-            var mine = button.getAttribute("data-rijal-for");
-            var waited = 0;
-            var waiting = window.setInterval(function () {
-                var late = mine
-                    ? document.querySelector('[data-rijal-for="' + mine + '"][data-rijal-ids]')
-                    : (card && card.querySelector('[data-rijal-ids]'));
-                if (late && !late.getAttribute("data-rijal-opened")) {
-                    window.clearInterval(waiting);
-                    late.setAttribute("data-rijal-opened", "1");
-                    assemble(late);
-                    fetchBriefs(late);
-                } else if (++waited > 40) {
-                    window.clearInterval(waiting);
-                }
-            }, 25);
-            return;
-        }
-        if (body.getAttribute("data-rijal-opened")) {
-            return;
-        }
+    /* A panel come into view. `first` is false where it was opened before and only drawn
+       again, which the search results do on every return to the tab. */
+    function opened(body, first) {
         body.setAttribute("data-rijal-opened", "1");
         // hub-pages.js unhides the panel in its own click handler, which runs after this
         // one on the document; waiting a frame lets the animation start on a visible chain.
         window.requestAnimationFrame(function () {
-            assemble(body);
+            if (first) {
+                assemble(body);
+            }
             centre(body);
         });
         fetchBriefs(body);
+    }
+
+    // The search results ask the server for the panel, and say here when it has come.
+    window.rijalPanelShown = opened;
+
+    document.addEventListener("click", function (event) {
+        var button = event.target.closest && event.target.closest('[data-hub-panel="rijal"]');
+        if (!button || button.hasAttribute("data-rijal-asked")) {
+            return;
+        }
+        var card = button.closest(".hadith-card");
+        var body = card && card.querySelector('[data-hub-panel-body="rijal"]');
+        if (body && !body.getAttribute("data-rijal-opened")) {
+            opened(body, true);
+        }
     });
 }());

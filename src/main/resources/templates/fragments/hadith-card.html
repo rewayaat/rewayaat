@@ -107,102 +107,7 @@
                 <!--/* Related and Tafsir load on demand from the same endpoints the search
                      card uses; rendering them for every narration up front would put two
                      more queries per hadith in front of every crawler. */-->
-                <!--/* The chain is drawn here by the server, so a crawler and a reader without
-                     script get every link and the page it leads to. rijal-chain.js adds what
-                     the books say of each man the first time the panel is opened. */-->
-                <div class="hadith-sidecar__panel-body d-none rijal" data-hub-panel-body="rijal"
-                     th:if="${!#lists.isEmpty(narration.chain)}"
-                     th:classappend="${narration['chainBlocks'] != null} ? ' rijal--tree'"
-                     th:attr="data-rijal-ids=${narration.chainIds},style=${narration['chainWidth'] != null} ? '--across:' + ${narration['chainWidth']} : null">
-                    <!--/* What the drawing says, in a sentence. rijal-chain.js adds the man the routes go
-                         back to once it has his name. */-->
-                    <p class="rijal__story" th:if="${narration['chainRoutes'] != null or narration['chainNarrators'] != null}">
-                        <th:block th:text="#{rijal.story.reached(${narration.chainBook})}">Reached al-Kafi</th:block>
-                        <th:block th:text="${narration['chainRoutes'] != null}
-                            ? ${@counts.of(narration['chainRoutes'], 'rijal.story.routes')}
-                            : ${@counts.of(narration['chainNarrators'], 'rijal.story.narrators')}">by 2 routes</th:block><span
-                            th:if="${narration['chainRoutesFrom'] != null and !#strings.isEmpty(narration['chainRoutesFrom'])}"
-                            th:attr="data-rijal-from=${narration['chainRoutesFrom']},data-rijal-both=${narration['chainRoutes'] == 2} ? 'yes' : null"></span>
-                    </p>
-                    <p class="rijal__summary">
-                        <strong th:text="${@counts.of(#lists.size(narration.chain), 'rijal.summary.links')}">8 links</strong>
-                        <th:block th:if="${narration['chainSplits'] != null and narration['chainRoutes'] == null}">
-                            <span class="rijal__dot" aria-hidden="true">&middot;</span>
-                            <span th:text="${@counts.of(narration['chainSplits'], 'rijal.summary.splits')}">splits in 1 place</span>
-                        </th:block>
-                        <span class="rijal__dot" aria-hidden="true">&middot;</span>
-                        <span th:text="${@counts.of(narration.chainIdentified, 'rijal.summary.identified')}">5 identified</span>
-                        <th:block th:if="${narration.chainImams > 0}">
-                            <span class="rijal__dot" aria-hidden="true">&middot;</span>
-                            <span th:text="${@counts.of(narration.chainImams, 'rijal.summary.imams')}">2 Imams</span>
-                        </th:block>
-                        <th:block th:if="${narration.chainNotFound > 0}">
-                            <span class="rijal__dot" aria-hidden="true">&middot;</span>
-                            <span th:text="${@counts.of(narration.chainNotFound, 'rijal.summary.notFound')}">1 not found</span>
-                        </th:block>
-                        <th:block th:if="${narration.chainSeveral > 0}">
-                            <span class="rijal__dot" aria-hidden="true">&middot;</span>
-                            <span th:text="${@counts.of(narration.chainSeveral, 'rijal.summary.several')}">1 undecided</span>
-                        </th:block>
-                        <th:block th:if="${narration.chainNamedGroups > 0}">
-                            <span class="rijal__dot" aria-hidden="true">&middot;</span>
-                            <span th:text="${@counts.of(narration.chainNamedGroups, 'rijal.summary.namedGroups')}">1 named group</span>
-                        </th:block>
-                        <th:block th:if="${narration.chainGroups > 0}">
-                            <span class="rijal__dot" aria-hidden="true">&middot;</span>
-                            <span th:text="${@counts.of(narration.chainGroups, 'rijal.summary.groups')}">1 unnamed group</span>
-                        </th:block>
-                        <span class="rijal__ends" data-rijal-ends hidden>
-                            <span class="rijal__dot" aria-hidden="true">&middot;</span>
-                            <span data-rijal-ends-text></span>
-                        </span>
-                    </p>
-                    <p class="rijal__status" data-rijal-status role="status" hidden></p>
-                    <p class="rijal__status" th:if="${narration['chainUnsettled'] == true}"
-                       th:text="#{rijal.unsettled}">This chain splits, but the text does not show how its routes join.</p>
-                    <p class="rijal__status" th:if="${narration['chainBlocks'] != null}" th:text="#{rijal.tree.hint}">Read down.</p>
-                    <!--/* A chain that splits is a tree: the line itself parts and meets again. */-->
-                    <div class="rijal-tree" th:if="${narration['chainBlocks'] != null}" tabindex="0" role="group"
-                         th:attr="aria-label=#{rijal.tree.aria}">
-                        <ol class="rijal-tree__line" th:style="'--by:&quot;' + #{rijal.tree.by} + '&quot;'">
-                            <!--/* Named in the narration and not in the chain. */-->
-                            <li class="rijal-tree__step" th:if="${narration['chainEndsInBody'] != null and narration['chainFromImam']}">
-                                <a class="rijal-node rijal-node--imam chain-name" th:href="${narration['chainEndsInBody']['href']}">
-                                    <span class="rijal-node__name" th:text="${narration['chainEndsInBody']['words']}">Ja'far al-Sadiq</span>
-                                </a>
-                            </li>
-                            <!--/* «أبا جعفر»: an Imam, and the name does not say which, so neither do we. */-->
-                            <li class="rijal-tree__step" th:if="${narration['chainHeard'] != null and narration['chainFromImam']}">
-                                <span class="rijal-node rijal-node--imam">
-                                    <span class="rijal-node__name"><th:block th:text="${narration['chainHeard']}">Abu Ja'far</th:block> <th:block th:text="'(' + #{rijal.salutation} + ')'">(a.s.)</th:block></span>
-                                </span>
-                            </li>
-                            <th:block th:insert="~{fragments/hadith-card :: rijalBlocks(${narration['chainBlocks']})}"></th:block>
-                            <li class="rijal-tree__step">
-                                <span class="rijal-node rijal-node--book">
-                                    <th:block th:if="${narration['chainCompiler'] != null}"
-                                              th:text="#{rijal.tree.recorded(${narration['chainCompiler']})}">Recorded by al-Kulaynī in</th:block>
-                                    <strong th:text="${narration['chainCompiler'] != null} ? #{rijal.tree.inBook(${narration.chainBook})} : ${narration.chainBook}">in Al-Kāfi</strong>
-                                </span>
-                            </li>
-                        </ol>
-                    </div>
-                    <ol class="rijal__chain" th:if="${narration['chainBlocks'] == null}" th:classappend="${narration['chainUndrawn'] == true} ? ' rijal__chain--undrawn'"
-                        th:aria-label="#{rijal.aria}" aria-label="The chain of narrators">
-                        <th:block th:each="link, state : ${narration.chain}">
-                            <li th:replace="~{fragments/hadith-card :: rijalLink(${link}, ${state.index})}"></li>
-                        </th:block>
-                    </ol>
-                    <!--/* The Imam the report rests on, where the isnād did not name him and
-                         the narration does. Below the chain rather than inside it: he is
-                         not a step, and the counts above count steps. */-->
-                    <p class="rijal__in-body" th:if="${narration['chainEndsInBody'] != null and narration['chainFromImam'] != true}">
-                        <span class="rijal__in-body-lede" th:text="#{rijal.inBody.lede}">Reported from</span>
-                        <a class="rijal__in-body-name"
-                           th:href="${narration['chainEndsInBody']['href']}"
-                           th:text="${narration['chainEndsInBody']['words']}">Ja'far al-Sadiq</a>
-                    </p>
-                </div>
+                <div th:replace="~{fragments/hadith-card :: rijalPanel(${narration})}"></div>
                 <div class="hadith-sidecar__panel-body d-none" data-hub-panel-body="similar"></div>
                 <div class="hadith-sidecar__panel-body d-none" data-hub-panel-body="quran"></div>
             </div>
@@ -374,6 +279,104 @@
     </div>
     </div>
 </article>
+
+<!--/* The rijāl panel, drawn here once for both cards: the server's card takes it in with the
+     page, and the card in the search results asks for it by itself (HadithPageController,
+     /hadith/{id}/rijal) when its tab is opened. A crawler and a reader without script get every
+     link and the page it leads to; rijal-chain.js adds what the books say of each man. */-->
+<div th:fragment="rijalPanel(narration)" class="hadith-sidecar__panel-body d-none rijal" data-hub-panel-body="rijal"
+     th:if="${!#lists.isEmpty(narration.chain)}"
+     th:classappend="${narration['chainBlocks'] != null} ? ' rijal--tree'"
+     th:attr="data-rijal-ids=${narration.chainIds},style=${narration['chainWidth'] != null} ? '--across:' + ${narration['chainWidth']} : null">
+    <!--/* What the drawing says, in a sentence. rijal-chain.js adds the man the routes go
+         back to once it has his name. */-->
+    <p class="rijal__story" th:if="${narration['chainRoutes'] != null or narration['chainNarrators'] != null}">
+        <th:block th:text="#{rijal.story.reached(${narration.chainBook})}">Reached al-Kafi</th:block>
+        <th:block th:text="${narration['chainRoutes'] != null}
+            ? ${@counts.of(narration['chainRoutes'], 'rijal.story.routes')}
+            : ${@counts.of(narration['chainNarrators'], 'rijal.story.narrators')}">by 2 routes</th:block><span
+            th:if="${narration['chainRoutesFrom'] != null and !#strings.isEmpty(narration['chainRoutesFrom'])}"
+            th:attr="data-rijal-from=${narration['chainRoutesFrom']},data-rijal-both=${narration['chainRoutes'] == 2} ? 'yes' : null"></span>
+    </p>
+    <p class="rijal__summary">
+        <strong th:text="${@counts.of(#lists.size(narration.chain), 'rijal.summary.links')}">8 links</strong>
+        <th:block th:if="${narration['chainSplits'] != null and narration['chainRoutes'] == null}">
+            <span class="rijal__dot" aria-hidden="true">&middot;</span>
+            <span th:text="${@counts.of(narration['chainSplits'], 'rijal.summary.splits')}">splits in 1 place</span>
+        </th:block>
+        <span class="rijal__dot" aria-hidden="true">&middot;</span>
+        <span th:text="${@counts.of(narration.chainIdentified, 'rijal.summary.identified')}">5 identified</span>
+        <th:block th:if="${narration.chainImams > 0}">
+            <span class="rijal__dot" aria-hidden="true">&middot;</span>
+            <span th:text="${@counts.of(narration.chainImams, 'rijal.summary.imams')}">2 Imams</span>
+        </th:block>
+        <th:block th:if="${narration.chainNotFound > 0}">
+            <span class="rijal__dot" aria-hidden="true">&middot;</span>
+            <span th:text="${@counts.of(narration.chainNotFound, 'rijal.summary.notFound')}">1 not found</span>
+        </th:block>
+        <th:block th:if="${narration.chainSeveral > 0}">
+            <span class="rijal__dot" aria-hidden="true">&middot;</span>
+            <span th:text="${@counts.of(narration.chainSeveral, 'rijal.summary.several')}">1 undecided</span>
+        </th:block>
+        <th:block th:if="${narration.chainNamedGroups > 0}">
+            <span class="rijal__dot" aria-hidden="true">&middot;</span>
+            <span th:text="${@counts.of(narration.chainNamedGroups, 'rijal.summary.namedGroups')}">1 named group</span>
+        </th:block>
+        <th:block th:if="${narration.chainGroups > 0}">
+            <span class="rijal__dot" aria-hidden="true">&middot;</span>
+            <span th:text="${@counts.of(narration.chainGroups, 'rijal.summary.groups')}">1 unnamed group</span>
+        </th:block>
+        <span class="rijal__ends" data-rijal-ends hidden>
+            <span class="rijal__dot" aria-hidden="true">&middot;</span>
+            <span data-rijal-ends-text></span>
+        </span>
+    </p>
+    <p class="rijal__status" data-rijal-status role="status" hidden></p>
+    <p class="rijal__status" th:if="${narration['chainUnsettled'] == true}"
+       th:text="#{rijal.unsettled}">This chain splits, but the text does not show how its routes join.</p>
+    <p class="rijal__status" th:if="${narration['chainBlocks'] != null}" th:text="#{rijal.tree.hint}">Read down.</p>
+    <!--/* A chain that splits is a tree: the line itself parts and meets again. */-->
+    <div class="rijal-tree" th:if="${narration['chainBlocks'] != null}" tabindex="0" role="group"
+         th:attr="aria-label=#{rijal.tree.aria}">
+        <ol class="rijal-tree__line" th:style="'--by:&quot;' + #{rijal.tree.by} + '&quot;'">
+            <!--/* Named in the narration and not in the chain. */-->
+            <li class="rijal-tree__step" th:if="${narration['chainEndsInBody'] != null and narration['chainFromImam']}">
+                <a class="rijal-node rijal-node--imam chain-name" th:href="${narration['chainEndsInBody']['href']}">
+                    <span class="rijal-node__name" th:text="${narration['chainEndsInBody']['words']}">Ja'far al-Sadiq</span>
+                </a>
+            </li>
+            <!--/* «أبا جعفر»: an Imam, and the name does not say which, so neither do we. */-->
+            <li class="rijal-tree__step" th:if="${narration['chainHeard'] != null and narration['chainFromImam']}">
+                <span class="rijal-node rijal-node--imam">
+                    <span class="rijal-node__name"><th:block th:text="${narration['chainHeard']}">Abu Ja'far</th:block> <th:block th:text="'(' + #{rijal.salutation} + ')'">(a.s.)</th:block></span>
+                </span>
+            </li>
+            <th:block th:insert="~{fragments/hadith-card :: rijalBlocks(${narration['chainBlocks']})}"></th:block>
+            <li class="rijal-tree__step">
+                <span class="rijal-node rijal-node--book">
+                    <th:block th:if="${narration['chainCompiler'] != null}"
+                              th:text="#{rijal.tree.recorded(${narration['chainCompiler']})}">Recorded by al-Kulaynī in</th:block>
+                    <strong th:text="${narration['chainCompiler'] != null} ? #{rijal.tree.inBook(${narration.chainBook})} : ${narration.chainBook}">in Al-Kāfi</strong>
+                </span>
+            </li>
+        </ol>
+    </div>
+    <ol class="rijal__chain" th:if="${narration['chainBlocks'] == null}" th:classappend="${narration['chainUndrawn'] == true} ? ' rijal__chain--undrawn'"
+        th:aria-label="#{rijal.aria}" aria-label="The chain of narrators">
+        <th:block th:each="link, state : ${narration.chain}">
+            <li th:replace="~{fragments/hadith-card :: rijalLink(${link}, ${state.index})}"></li>
+        </th:block>
+    </ol>
+    <!--/* The Imam the report rests on, where the isnād did not name him and
+         the narration does. Below the chain rather than inside it: he is
+         not a step, and the counts above count steps. */-->
+    <p class="rijal__in-body" th:if="${narration['chainEndsInBody'] != null and narration['chainFromImam'] != true}">
+        <span class="rijal__in-body-lede" th:text="#{rijal.inBody.lede}">Reported from</span>
+        <a class="rijal__in-body-name"
+           th:href="${narration['chainEndsInBody']['href']}"
+           th:text="${narration['chainEndsInBody']['words']}">Ja'far al-Sadiq</a>
+    </p>
+</div>
 
 <!--/* One man of the chain. */-->
 <li th:fragment="rijalLink(link, index)" class="rijal-link"
