@@ -87,6 +87,8 @@ JOINERS = {
     "دخلت", "سالت", "وسالته", "سالته", "كنت", "ذكر", "وذكر", "يقال", "سال", "وسال", "اخاه", "اخاها",
     # The year a man was heard from is not a step: «بالأهواز سنة سبع وعشرين ومائتين».
     "سنة", "وسنة",
+    # «وقد حدثني فلان», «وعبد الله بن الصلت واللفظ له»
+    "وقد", "فقد", "واللفظ",
 }
 
 # «و هو يعرف بكذا» — the words a rijālī uses to give a man a second name. They do not join
@@ -228,15 +230,26 @@ KINDRED = {bare(w) for w in ("آله", "أهل", "آبائه", "أهله")}
 OTHERS = {bare(w) for w in ("غيره", "غيرهما", "غير", "جماعة", "عدة", "بعض")}
 
 
+#: «وأخوه معاذ بن يعقوب», «والشيخ أبو بكر». «وجده» is left out: it is also "he found it".
+BESIDE_TOO = {bare(w) for w in ("اخوه", "اخيه", "اخوته", "ابوه", "ابيه", "عمه", "عمي", "خاله", "ابنه",
+                                "الشيخ", "السيد", "الشريف")}
+
+
 def beside(folded):
     """Whether a word is «و» written onto the name of another man."""
     rest = folded[1:]
-    return folded.startswith("و") and folded not in WHOLE and (rest in OPENERS or rest in NAME_WORDS or rest in OTHERS)
+    if not folded.startswith("و") or folded in WHOLE:
+        return False
+    if rest in OPENERS or rest in NAME_WORDS or rest in OTHERS or rest in BESIDE_TOO:
+        return True
+    # The space left out: «وأبوعروبة», «وأحمدبن إدريس», «وعبدالرحمن».
+    return (len(rest) > 5 and (rest[:3] in ("ابو", "ابي") or rest[:5] == "عبدال")
+            or rest.endswith("بن") and (rest[:-2] in OPENERS or rest[:-2] in NAME_WORDS))
 
 
-def blessed_run(run):
-    """Whether the words so far hold a blessing: «صلى الله عليه وعلى آله» names no ʿAlī."""
-    return any(bare(word[2]) in BLESSINGS for word in run)
+def ali(folded_all, at):
+    """Whether «وعلى» is ʿAlī and not the «وعلى آله» of a blessing: the letters are the same."""
+    return folded_all[at] == bare("وعلى") and folded_all[at + 1:at + 2] and folded_all[at + 1] not in KINDRED
 
 
 LINK = {"بن", "ابن"}
@@ -590,9 +603,7 @@ def segment(chain):
         if folded in ("و", "او"):
             close()
             continue
-        if run and beside(folded) and not (
-                folded == bare("وعلى") and blessed_run(run) and folded_all[at + 1:at + 2]
-                and folded_all[at + 1] in KINDRED):
+        if (run or mentions) and (ali(folded_all, at) if folded == bare("وعلى") else beside(folded)):
             # a co-narrator standing beside the one before him
             close()
             start += word.index("و") + 1

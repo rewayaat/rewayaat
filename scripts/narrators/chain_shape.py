@@ -96,9 +96,17 @@ def case(words):
 
 def _place(chain, step):
     """Where a stored step stands in this text; its offset can count from another origin."""
-    words = step["t"]
-    found = [m.start() for m in re.finditer(re.escape(words), chain)]
-    return found
+    return [m.start() for m in re.finditer(f"(?<![ء-ي{_MARK}])" + re.escape(step["t"]) + f"(?![ء-ي{_MARK}])",
+                                           chain)] or \
+        [m.start() for m in re.finditer(re.escape(step["t"]), chain)]
+
+
+def named(mention):
+    """Whether these words open as a name does. «يبول فيها الصبي» after «أو» does not."""
+    words = [cm.bare(w) for w in mention["text"].split()]
+    return mention["kind"] != "name" or bool(words) and (
+        words[0] in ("احدهما", "لقاسم") or bool(cm.LINK & set(words))
+        or words[0] in cm.OPENERS or words[0] in cm.NAME_WORDS or cm.beside("و" + words[0]))
 
 
 def steps_of(chain, people):
@@ -107,12 +115,17 @@ def steps_of(chain, people):
     A stored step is kept as it is, with the man it was given. Only a step that holds a joining
     «و» is cut again, and its pieces carry no man: the link belonged to words nobody bears.
     """
-    cut = [m for m in map(cm.tidied, cm.segment(chain)) if m["kind"] != "text"]
+    cut = [m for m in map(cm.tidied, cm.segment(chain)) if m["kind"] != "text" and named(m)]
     kept, at = [], -1
     for step in sorted(people or [], key=lambda s: s.get("s", 0)):
         spots = [s for s in _place(chain, step) if s >= at]
         if not spots or not step["t"].strip():
             continue
+        # «أبي» also stands inside «أحمد بن أبي عبد الله»: a place where a name opens comes first.
+        opens = [s for s in spots if any(m["start"] - 3 <= s <= m["start"] + 1 for m in cut)]
+        if not opens and any(m["start"] < s < m["end"] for m in cut for s in spots):
+            continue
+        spots = opens or spots
         # A name printed twice: the copy nearest the stored offset, allowing for the origin.
         start = min(spots, key=lambda s: (abs(s - step["s"]) if step["s"] <= len(chain) else 0, s))
         end = start + len(step["t"])
@@ -122,7 +135,11 @@ def steps_of(chain, people):
                       "new": "split"} for m in inside]
         else:
             lead = re.match(f"[{_MARK}]*", step["t"]).end()   # «َعلي»: the vowel of the «و»
-            kept.append({**step, "s": start + lead, "e": end, "t": step["t"][lead:]})
+            if inside and 0 < inside[0]["start"] - start <= 3:
+                lead = inside[0]["start"] - start             # «عنه وأحمد»: the «و» is not his
+            tail = re.search(r"\s+(?:وقد|واللفظ)$", step["t"])   # «أبي الخطاب وقد حدثني فلان»
+            stop = tail.start() if tail else len(step["t"])
+            kept.append({**step, "s": start + lead, "e": start + stop, "t": step["t"][lead:stop]})
         at = end
     for m in cut:
         if not any(s["s"] < m["end"] and s["e"] > m["start"] for s in kept):
@@ -137,7 +154,7 @@ def joins(chain, steps):
               "said": False}]
     for before, step in zip(steps, steps[1:]):
         gap = [cm.bare(m.group()) for m in cm.WORD.finditer(chain[before["e"]:step["s"]])]
-        gap = [w for w in gap if w]
+        gap = [{"وقد": "و", "فقد": "و"}.get(w, w) for w in gap if w and w != "قد"]
         rel = "from"
         if LIKE_IT & set(gap):
             rel = "second chain"

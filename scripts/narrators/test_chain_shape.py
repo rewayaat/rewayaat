@@ -163,6 +163,29 @@ def test_a_longer_nasab_is_not_the_same_man():
     assert cs.one_man({"t": "سلام بن عبد الله", "k": "name"}, {"t": "سلام بن عبد الله الهاشمي", "k": "name"})
 
 
+def test_the_man_beside_a_pointer():
+    for name in ("وأحمد", "وعلي بن عبد الله", "وأبوعروبة", "وأحمدبن إدريس", "والشيخ أبو بكر"):
+        got = cs.read(f"عنه {name} جميعا عن ابن محبوب عن هشام بن سالم", [], "", cs.Evidence())
+        assert got["to"] == [[2], [2], [3], []], name
+        assert not got["steps"][1]["t"].startswith("و")
+
+
+def test_a_blessing_with_his_family_is_not_ali():
+    got = cs.read("سهل عن زيد عن النبي صلى الله عليه وعلى آله وسلم", [], "", cs.Evidence())
+    assert len(got["steps"]) == 3
+
+
+def test_and_he_had_told_me():
+    got = cs.read("حدثنا محمد بن همام قال حدثني جعفر بن محمد عن محمد بن الحسين وقد حدثني عبد الله بن جعفر "
+                  "عن أحمد بن محمد قالا جميعا حدثنا محمد بن سنان", [], "", cs.Evidence())
+    assert got["to"] == [[1], [2], [5], [4], [5], []]
+
+
+def test_the_question_is_not_a_man():
+    got = cs.read("زرارة عن أبي عبد الله (عليه السلام) في البئر يبول فيها الصبي أو يصب فيها خمر", [], "", cs.Evidence())
+    assert got["form"] == "single" and len(got["steps"]) == 2
+
+
 def test_three_of_the_compilers_own_sources():
     got = read("kamil_690")
     assert got["to"][:3] == [[3], [3], [3]]
