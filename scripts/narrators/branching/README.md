@@ -9,3 +9,5 @@ Run in order, in the work folder that holds `prod.jsonl` (a copy of the live cha
 5. `load.py` writes a preview index. It is not for the live one.
 
 Checks: `gone.py` (live links lost), `residue.py` (boxes still holding two), `joints.py` (arrows against the words between the names), `every.py` (opens every changed page).
+
+`full.sh` runs all of it, checks and preview load included. Always start again from `merge.py`: `unstick.py` writes over `merged.jsonl`. `spellings.py` must have run once (the names each narrator's page carries). `versus.py` sets every live link beside the repaired one, `same.py` sets the preview index beside the data, and `page.py` writes the review page.

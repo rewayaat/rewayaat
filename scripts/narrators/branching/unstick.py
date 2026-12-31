@@ -112,6 +112,67 @@ for r in R:
         m=re.match(r"[.،,:؛«\"\-—\s]+",p["t"]); e=re.search(r"[،,:\s]+$",p["t"])
         if m and m.end()<len(p["t"]): p["s"]+=m.end(); p["t"]=p["t"][m.end():]; n["stray mark in front"]+=1
         if e and re.search(r"[،,:\s]+$",p["t"]): k=len(p["t"])-len(re.sub(r"[،,:\s]+$","",p["t"])); p["t"]=p["t"][:-k]; p["e"]-=k; n["stray mark behind"]+=1
+# the last boxes that held two, read one by one: (words of the box, the names in it, how they stand)
+HAND={"Al-Khisal-Saduq:750":("محمد بن الحسن الصفار",["محمد بن الحسن الصفار","إبراهيم بن هاشم"],"from"),
+ "Uyun-akhbar-al-Rida-Volume-2-Saduq:499":("محمد بن جعفر بن بطه",["مُحَمَّدِ بْنِ جَعْفَرِ بْنِ بطة","مُحَمَّدِ بْنِ الحَسَن الصَفَّار"],"from"),
+ "Kitab-al-Ghayba-Tusi:317":("الناجي",["الناجي","أبي سعيد"],"from"),
+ "Al-Khisal-Saduq:1249":("مولاه حمزه",["مولاة حمزة بن رافع","ام سلمة زوجة النبي"],"from"),
+ "Al-Khisal-Saduq:357":("الحسن بن علي الوشا",["الحسن بن علي الوشاء","أحمد بن عائذ"],"from"),
+ "Uyun-akhbar-al-Rida-Volume-2-Saduq:447":("اسمه",["أَبي الحَسَن الرِّضا"],"from"),
+ "Kitab-al-Ghayba-Tusi:398":("محمد بن ابراهيم العمري",["محمد بن إبراهيم العمري","غيرهم"],"and"),
+ "Al-Amali-Saduq:163":("ابان بن ارقم",["أبان بن أرقم","غيرهم"],"and"),
+ "Al-Kafi-Volume-7-Kulayni:109":("ابن بكير",["ابْنِ بُكَيْرٍ","غَيْرِهِمْ"],"and"),
+ "Al-Kafi-Volume-4-Kulayni:940":("معاويه بن عمار",["مُعَاوِيَةَ بْنِ عَمَّارٍ","غَيْرِهِمْ"],"and"),
+ "Al-Istibsar-Volume-1-Tusi:735":("النوفلي",["النوفلي","السكوني"],"and"),
+ "Uyun-akhbar-al-Rida-Volume-1-Saduq:176":("عبد العزيز",["عَبْد العَزِيز","مَعاذَ بْنِ المُثَنّى"],"and")}
+CUTOFF={"Al-Kafi-Volume-7-Kulayni:359":"عمه","Uyun-akhbar-al-Rida-Volume-2-Saduq:447":"المامون"}   # words of the report, not of its chain
+done=set()
+def lett(x): return re.compile(r"\s*".join(M.join({"ا":"[اأإٱآ]","أ":"[اأإٱآ]","إ":"[اأإٱآ]"}.get(c,re.escape(c)) for c in w)+M for w in re.sub("[\u064b-\u0655\u0670\u0640]","",x).split()))
+for r in R:
+    P=r["people"]; to=r["to"]
+    if r["id"]=="Uyun-akhbar-al-Rida-Volume-2-Saduq:437": r["people"]=[];r["to"]=[];r["alt"]=[];r["same"]=[];r["unclear"]=[];r["outcome"]="straight"; continue   # a letter, not a chain
+    if r["id"] in CUTOFF:
+        assert N(P[-1]["t"]).startswith(CUTOFF[r["id"]]),P[-1]["t"]; P.pop(); to.pop(); to[:]=[[y for y in x if y<len(P)] for x in to]
+    if r["id"] in HAND:
+        w,parts,how=HAND[r["id"]]; I=[i for i,p in enumerate(P) if N(p["t"]).startswith(w) and lett(parts[-1]).search(p["t"]) and N(p["t"]) not in [N(x) for x in parts]]; assert len(I)==1,(r["id"],[p["t"] for p in P])
+        i=I[0]; p=P[i]; Q=[]; at=0
+        for k,x in enumerate(parts):
+            m=lett(x).search(p["t"],at); assert m,(r["id"],x,p["t"]); at=m.start(); x=m.group(); q={"k":"collective" if N(x)=="غيرهم" else "name","s":p["s"]+at,"e":p["s"]+at+len(x),"t":x,"from":[{"t":p["t"],"p":p.get("p",""),"g":p.get("g","")}]}; at+=len(x)
+            if k==0 and p.get("p"): q.update({f:p[f] for f in("p","g","o") if f in p})
+            Q.append(q)
+        d=len(Q)-1; sh=lambda y:y+d if y>i else y
+        new=[[sh(y) for y in x] for x in to]
+        if how=="and": new=[x+[i+1] if i in x else x for x in new]; mine=[list(new[i]),list(new[i])]; r["outcome"]="branched" if r["outcome"]=="straight" else r["outcome"]
+        else: mine=[[i+1],new[i]] if d else [new[i]]
+        for x in new: x.sort()
+        r["to"]=new[:i]+mine+new[i+1:]; r["people"]=P[:i]+Q+P[i+1:]
+        for k in("alt","same"): r[k]=[[sh(y) for y in x] for x in r.get(k) or []]
+        r["unclear"]=[sh(y) if not isinstance(y,list) else [sh(z) for z in y] for y in r.get("unclear") or []]
+        done.add(r["id"]); n["read one by one"]+=1
+assert len(done)==len(HAND),set(HAND)-done
+# «أبي» put on «درست بن أبي منصور» where it is al-Saduq's father a few words on (al-Faqih vol. 5; so on the live site too),
+# and names cut to their first word where the live box holds the whole
+FATHER=re.compile(rf"(?<=[\s.])[أا]{M}ب{M}[يى]{M}(?=\s*[-–؛،,;]|\s+و{M}\s|\s+ر{M}[ضح]{M}|\s+ع{M}ن{M}\s)")
+WHOLE={"Al-Khisal-Saduq:943","Mujam-al-Ahadith-al-Mutabara-Muhsini:349","Mujam-al-Ahadith-al-Mutabara-Muhsini:350","Mujam-al-Ahadith-al-Mutabara-Muhsini:75","Mujam-al-Ahadith-al-Mutabara-Muhsini:76"}
+V5={r["id"] for r in R if r["id"].startswith("Man-La-Yahduruh-al-Faqih-Volume-5") and any(N(p["t"])=="ابي" for p in r["people"])}
+LV={}
+for l in open("prod.jsonl"):
+    d=json.loads(l)
+    if d["id"] in V5|WHOLE: LV[d["id"]]=d
+for r in R:
+    P=r["people"]
+    if r["id"]=="Al-Kafi-Volume-1-Kulayni:438": assert N(P[3]["t"])=="النبي"; r["people"]=P[:3]; r["to"]=[[1],[2],[]]; r["outcome"]="straight"; r["alt"]=r["same"]=r["unclear"]=[]
+    if r["id"] in WHOLE:
+        for p in P:
+            q=next((q for q in LV[r["id"]]["chain_people"] if q["s"]==p["s"] and q["e"]>p["e"]),None)
+            if q: p.update({k:q[k] for k in("t","e","p","g","k") if k in q}); n["name made whole"]+=1
+    if r["id"] in V5:
+        a=LV[r["id"]]["arabic"]
+        for i,p in enumerate(P):
+            if N(p["t"])!="ابي" or FATHER.match(a,p["s"]): continue
+            lim=P[i+1]["s"] if i+1<len(P) else len(a); m=FATHER.search(a,p["e"],lim+30)
+            if m and m.end()<=lim: p.update(s=m.start(),e=m.end(),t=m.group()); n["al-Saduq's father moved to his place"]+=1
+            else: n["father not placed"]+=1; print("FATHER",r["id"],a[:200])
 with open("merged2.jsonl","w") as o:
     for r in R: o.write(json.dumps(r,ensure_ascii=False)+"\n")
 shutil.move("merged2.jsonl","merged.jsonl")

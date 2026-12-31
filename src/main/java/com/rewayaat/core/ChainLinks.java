@@ -154,11 +154,24 @@ public final class ChainLinks {
      * did not. {@code raw} is the stored English, before any highlight was put on it.
      */
     public static void linkEnglishBody(Map<String, Object> narration, Object raw, String prefix) {
+        linkBodies(narration, raw, "chain_links_en", List.of("englishContent", "english"), prefix);
+    }
+
+    /**
+     * The same for the Arabic, where a chain runs on past the point the segmenter ended it:
+     * «… عن الصفار قال حدثني أحمد بن إسحاق عن بكر بن محمد» leaves its last men in the body.
+     */
+    public static void linkArabicBody(Map<String, Object> narration, Object raw, String prefix) {
+        linkBodies(narration, raw, "chain_links", List.of("arabicContent", "arabic"), prefix);
+    }
+
+    private static void linkBodies(Map<String, Object> narration, Object raw, String field,
+                                   List<String> keys, String prefix) {
         if (!(raw instanceof String stored)) {
             return;
         }
-        Object links = narration.get("chain_links_en");
-        for (String key : List.of("englishContent", "english")) {
+        Object links = narration.get(field);
+        for (String key : keys) {
             if (narration.get(key) instanceof String body) {
                 narration.put(key, linkBody(body, stored, links, prefix));
             }

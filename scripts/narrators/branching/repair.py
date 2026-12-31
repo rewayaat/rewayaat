@@ -7,6 +7,13 @@ L=defaultdict(Counter)
 for r,i,p,t,up,dn in rows:
     if p.get("p"): L[t][p["p"]]+=1
 vocab=Counter(w for t,c in L.items() for w in t.split() for _ in range(sum(c.values())))
+SP=json.load(open("spellings.json")); SW={}
+def bare(w): return re.sub("^ال","",w).replace("ا","")
+def bears(p,t):
+    """his page carries every word of the printed name"""
+    if p not in SP: return p.startswith("i")
+    if p not in SW: SW[p]={bare(w) for x in SP[p] for w in N(x).split()}
+    return all(bare(w) in SW[p] for w in t.split() if w not in("بن","ابن","ابي","ابو"))
 def who(t): return L[t].most_common(1)[0][0] if L[t] else None
 slug={}
 for r in R:
@@ -21,6 +28,7 @@ hs=who("الحسن بن سعيد"); mah=who("علي بن مهزيار")
 B={ # (name, the man he told): the man, the book's words
  ("الحسن","n067140","n000520"):None,
 }
+TOP={"النبي":"i00","رسول الله":"i00","امير المومنين":"i01","الصادق":"i06","الرضا":"i08","الصادق جعفر بن محمد":"i06"}
 def hand(r,t,up,dn,p):
     d=next(iter(dn),""); 
     if (r["id"],p["t"]) in SALMAN: return "n001535","he hears the Prophet, or is blessed as Salman"
@@ -37,6 +45,9 @@ def hand(r,t,up,dn,p):
     if t=="عبد السلام بن سالم" : return "n000670","Najashi: «عبد السلام بن سالم البجلي»"
     if t=="الوشا" and any("mualla" in slug.get(x,"") or "mu-alla" in slug.get(x,"") for x in dn): return "n000093","Khoei: «الوشاء… روى عنه معلى بن محمد»"
     if t=="اسماعيل بن مسلم" and "i06" in up: return "n000063","Tusi: «إسماعيل بن مسلم، وهو ابن أبي زياد السكوني»"
+    if t in("ابي علي بن راشد","ابو علي بن راشد"): return "n002348","Tusi: «الحسن بن راشد، يكنى أبا علي… بغدادي، ثقة»; Khoei has «أبو علي بن راشد» as the same man"
+    if not up and t in TOP: return TOP[t],"the Prophet or the Imam by his own title, at the head of the chain"
+    if t in("ابي","حدثنا ابي") and "Saduq" in r["id"] and (not dn or dn=={"n000920"} or dn=={"~الكتاب"}): return "n000710","al-Saduq's own «my father», at the start of his chain"
     if t=="علي بن الحسين السعدابادي": return "n002800","Tusi: «علي بن الحسين السعد آبادي»"
     if t=="علي" and "~ابيه" in up|{"~"+N(x) for x in ()} and (dn=={"n001052"} or not dn) and (r["id"].startswith("Al-Kafi") or dn): return "n000706","al-Kulayni's teacher Ali b. Ibrahim, from his father: Najashi and Khoei list his narrations from Ibrahim b. Hashim"
     return None
@@ -117,13 +128,18 @@ def main():
                     if f:
                         kin=[k for k in range(len(P)) if any(x.get("p")==f["p"] and x["t"]==f["t"] for x in P[k].get("from") or [])]
                         man=[k for k in kin if not P[k].get("p") and P[k].get("k")!="collective" and N(P[k]["t"]) not in GENERIC and not re.match(r"ابي (?:عبد الله|جعفر|الحسن|ابراهيم)",N(P[k]["t"]))]
-                        fits=[k for k in man if L[N(P[k]["t"])][f["p"]]>0]
+                        man=[k for k in man if bears(f["p"],N(P[k]["t"]))]; fits=[k for k in man if L[N(P[k]["t"])][f["p"]]>0]
                         if i in (fits if len(fits)==1 else man if len(man)==1 else []): g=(f["p"],"the link the shared box had"); why="kept"
                 if g and g[0]:
                     chg.write(json.dumps({"id":r["id"],"what":"named","t":p["t"],"to":g[0],"g":slug.get(g[0],""),"why":g[1],"rule":why,"was":[c["p"] for c in p.get("c") or []],"from":p.get("from")},ensure_ascii=False)+"\n")
                     n["named: "+why]+=1; p.update(p=g[0],g=slug.get(g[0],""),o="one"); p.pop("c",None); p.pop("rf",None); moved=True
                     if g[0].startswith("i"): p["k"]="imam"
             if not moved: break
+        if r["id"] in("Tahdhib-al-Ahkam-Volume-2-Tusi:70","Tahdhib-al-Ahkam-Volume-2-Tusi:82"):
+            for p in P:
+                if N(p["t"])=="داود بن ابي يزيد":
+                    chg.write(json.dumps({"id":r["id"],"what":"named","t":p["t"],"to":"n035968","g":slug.get("n035968",""),"why":"the chain's own words: «داود بن أبي يزيد وهو داود بن فرقد» (it links to another page now)","rule":"book","was":[p.get("p","")]},ensure_ascii=False)+"\n")
+                    p.update(p="n035968",g=slug.get("n035968","")); n["the chain says who he is"]+=1
         for i,p in enumerate(P):
             if N(p["t"])=="احمد بن محمد" and not p.get("p") and r["id"].startswith("Al-Kafi") and any(i in x and (P[k].get("k")=="collective" or "عده من اصحابنا" in N(P[k]["t"])) for k,x in enumerate(to)):
                 was=[c["p"] for c in p.get("c") or []]

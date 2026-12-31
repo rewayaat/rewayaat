@@ -155,6 +155,7 @@ public class SimilarHadithService {
                         stringValue(mutableSource.get("englishChain")),
                         mutableSource.get("chain_links_en"), linkPrefix));
                 ChainLinks.linkEnglishBody(mutableSource, doc.get("english"), linkPrefix);
+                ChainLinks.linkArabicBody(mutableSource, doc.get("arabic"), linkPrefix);
                 results.add(mapper.convertValue(mutableSource, HadithObject.class));
             }
 

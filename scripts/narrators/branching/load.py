@@ -20,10 +20,17 @@ def send():
         x=json.load(u.urlopen(u.Request("http://localhost:9202/"+IX+"/_bulk",data=("\n".join(B)+"\n").encode(),headers={"Content-Type":"application/x-ndjson"}),timeout=60))
         bad=[i for i in x["items"] if list(i.values())[0].get("error")]; assert not bad,str(bad[0])[:400]
     B=[]
-out=open("final.jsonl","w"); cnt=Counter()
-for l in open("prod.jsonl"):
+K,OF=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (0,1)
+WAS=set(open("ever.txt").read().split())   # written to the preview before; put back as live when no longer changed
+out=open(f"final.{K}.jsonl","w"); cnt=Counter()
+for at,l in enumerate(open("prod.jsonl")):
+    if at%OF!=K: continue
     d=json.loads(l); r=R.get(d["id"])
-    if not r or not(d["id"] in C or r.get("cut") or r["outcome"] in("branched","unclear")): continue
+    if not r or not(d["id"] in C or r.get("cut") or r["outcome"] in("branched","unclear")):
+        if d["id"] in WAS:
+            i=d.pop("id"); d.pop("idx",None); d.setdefault("chain_shape",None); n["put back as live"]+=1
+            B+=[json.dumps({"update":{"_id":i}}),json.dumps({"doc":d,"doc_as_upsert":True},ensure_ascii=False)]
+        continue
     P=[{k:v for k,v in p.items()} for p in r["people"]]
     for p in P: p.setdefault("p",""); p.setdefault("g","")
     new={"chain_people":P,"chain_links":sorted([{k:p[k] for k in("p","s","t","e","g")} for p in P if p["p"]],key=lambda x:x["s"])}

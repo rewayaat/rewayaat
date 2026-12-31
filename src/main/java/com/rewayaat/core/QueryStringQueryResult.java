@@ -290,6 +290,8 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
         if (endsInBody != null) {
             result.put("chainEndsInBody", endsInBody);
         }
+        // Last, because the line above reads the Arabic body as plain text.
+        ChainLinks.linkArabicBody(result, source.get("arabic"), linkPrefix);
         hadithes.add(mapper.convertValue(result, HadithObject.class));
     }
 

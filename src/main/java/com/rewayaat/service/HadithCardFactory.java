@@ -129,7 +129,9 @@ public class HadithCardFactory {
                 str(source.get("english")), chainLinksEn, locale.prefix()));
         row.put("arabicChain", ChainLinks.render(str(segmented.get("arabicChain")),
                 chainLinks, locale.prefix()));
-        row.put("arabic", firstNonBlank(str(segmented.get("arabicContent")), str(source.get("arabic"))));
+        String arabicBody = firstNonBlank(str(segmented.get("arabicContent")), str(source.get("arabic")));
+        row.put("arabic", ChainLinks.linkBody(arabicBody, str(source.get("arabic")), chainLinks,
+                locale.prefix()));
         row.put("notes", notesFor(source, locale));
         // An entry of al-Ṣadūq's mashyakha: part of the book, not a narration.
         // The English, never the narration: the card says who translated it, not who said it.
@@ -148,7 +150,7 @@ public class HadithCardFactory {
         row.put("shareUrl", baseUrl + "/hadith/" + id);
         addChain(row, KulayniGroups.name(source.get("chain_people"), str(source.get("book")),
                 str(source.get("arabic")), locale.prefix()), source.get(ChainShape.FIELD),
-                str(row.get("arabic")), locale);
+                arabicBody, locale);
         String bookAr = locale.isArabic() ? ArabicNames.book(str(source.get("book"))) : null;
         row.put("chainBook", bookAr == null ? bookLabel : bookAr);
         Compilers.Compiler compiler = Compilers.of(id);

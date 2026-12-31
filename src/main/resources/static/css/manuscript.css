@@ -18297,6 +18297,7 @@ button.chains__open[aria-expanded="true"] {
    took the browser's default blue in the middle of running prose. Same colour and gold rule as
    a name in the isnād; the report's own weight, not the chain's 600, since it sits in prose. */
 .hadith-english .chain-name,
+.hadith-arabic .chain-name,
 .similar-full-english .chain-name {
     color: #1b4a7a;
     text-decoration: none;
@@ -18307,6 +18308,8 @@ button.chains__open[aria-expanded="true"] {
 
 .hadith-english .chain-name:hover,
 .hadith-english .chain-name:focus-visible,
+.hadith-arabic .chain-name:hover,
+.hadith-arabic .chain-name:focus-visible,
 .similar-full-english .chain-name:hover,
 .similar-full-english .chain-name:focus-visible {
     color: #8a6420;
