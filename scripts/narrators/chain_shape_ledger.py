@@ -33,15 +33,40 @@ def hidden(text):
     return head if first and first["s"] <= lead + 25 and len(steps) >= 3 else ""
 
 
+def as_read(decision, chain):
+    """The shape two readers gave a chain the rules left open, in the form `read` gives, or None."""
+    if decision["chain"] != chain or decision["to"] is None:
+        return None                          # the text has changed since, or it cannot be settled
+    men = [i for i in range(len(decision["steps"])) if i not in decision["not_men"]]
+    place = {old: new for new, old in enumerate(men)}
+    steps = [{"s": s, "e": e, "t": chain[s:e], "k": "name"} for s, e in (decision["steps"][i] for i in men)]
+    to = [sorted(place[t] for t in decision["to"][i] if t in place) for i in men]
+    same = []
+    for first in range(len(to)):
+        later = next((k for k in range(first + 1, len(to))
+                      if cs.one_man(steps[first], steps[k]) and to[k] == to[first]), None)
+        if later:
+            same.append([first, later])
+    taken = Counter(t for ts in to for t in ts)
+    line = all(ts == [i + 1] for i, ts in enumerate(to[:-1]))
+    return {"steps": steps, "to": to, "alt": [], "unclear": [], "same": same,
+            "closed": [i for i, ts in enumerate(to[:-1]) if not ts],
+            "text": [decision["steps"][i] for i in decision["not_men"]], "aka": [],
+            "why": {"by": decision["by"], "confidence": decision["confidence"]},
+            "form": "single" if line or not taken else "branched"}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("corpus"), ap.add_argument("export"), ap.add_argument("lexicon")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--read", help="the readers' decisions, chain_shape_read.json")
     args = ap.parse_args()
     rows = [json.loads(line) for line in open(args.export)]
     evidence = evidence_from(rows, json.load(open(args.lexicon))["pairs"])
     shapes = {row["id"]: shape for row, shape, _ in readings(rows, evidence)}
     chains = {row["id"]: row for row in rows}
+    decisions = json.load(open(args.read)) if args.read else {}
     count, books = Counter(), defaultdict(Counter)
     with open(args.out, "w") as out:
         for line in open(args.corpus):
@@ -60,6 +85,16 @@ def main():
                 together = {cm.bare(m.group()) for m in cm.WORD.finditer(chain)} & {"جميعا", "كلاهما"}
                 if outcome == "straight" and together:
                     why = "says together, but no «و»"
+            if doc["id"] in decisions and chain:
+                settled = as_read(decisions[doc["id"]], chain)
+                if settled:
+                    shape, why = settled, "read"
+                    if row:
+                        outcome = "straight" if settled["form"] == "single" else "branched"
+                    else:
+                        why = settled["form"]
+                elif decisions[doc["id"]]["chain"] == chain and row:
+                    outcome, why = "unclear", "read, and the text does not settle it"
             count[outcome, why] += 1
             books[doc["book"]][outcome] += 1
             out.write(json.dumps({"id": doc["id"], "book": doc["book"], "outcome": outcome, "why": why,

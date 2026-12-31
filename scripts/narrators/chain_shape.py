@@ -124,6 +124,8 @@ def steps_of(chain, people):
         spots = [s for s in _place(chain, step) if s >= at]
         if not spots or not step["t"].strip():
             continue
+        if NO_MAN.match(" ".join(cm.bare(m.group()) for m in cm.WORD.finditer(step["t"]))):
+            continue                         # «و آله», «وزاد فيه» stored as if they were men
         # «أبي» also stands inside «أحمد بن أبي عبد الله»: a place where a name opens comes first.
         opens = [s for s in spots if any(m["start"] - 3 <= s <= m["start"] + 1 for m in cut)]
         if not opens and any(m["start"] < s < m["end"] for m in cut for s in spots):
@@ -161,7 +163,7 @@ def joins(chain, steps):
         rel = "from"
         if LIKE_IT & set(gap):
             rel = "second chain"
-        elif "او" in gap:
+        elif "او" in gap and "عمن" not in gap:   # «عن حريز أو عمن رواه عن محمد»: one route, unsure
             rel = "or"
         elif gap and gap[-1] == "و" or not gap and re.search("و", chain[before["e"]:step["s"]]):
             rel = "and"
@@ -180,6 +182,16 @@ def joins(chain, steps):
                       "told": bool(gap) and gap[-1] == "عن",
                       "said": gap == ["قال"]})
     return found
+
+
+# A closed list on purpose: asking whether the words look like a name also throws out «هشيم», «الوشا»
+NO_MAN = re.compile(r"و?(?:اله|زاد فيه|نص اخر|خبر اخر|حديث اخر|حديث طويل|قد|فقد|الا)$")
+
+
+def by_name(gap):
+    """«المعروف بابن مقبرة», «داود بن أبي يزيد وهو داود بن فرقد»: the man just named, named again."""
+    words = [w for w in (cm.bare(m.group()) for m in cm.WORD.finditer(gap)) if w]
+    return bool(words) and (words[-1] in cm.ALIAS or words[-1] in ("وهو", "هو"))
 
 
 ASKED = re.compile(r"^و?(?:سال|سيل)")
@@ -210,6 +222,8 @@ def read(chain, people, book, evidence, hide_together=False):
     question = asked_from(chain, steps) if steps else None
     text = steps[question:] if question else []
     steps = steps[:question] if question else steps
+    known_as = [b for a, b in zip(steps, steps[1:]) if by_name(chain[a["e"]:b["s"]])]
+    steps = [s for s in steps if s not in known_as]
     ties = joins(chain, steps)
     if hide_together:
         for tie in ties:
@@ -297,6 +311,7 @@ def read(chain, people, book, evidence, hide_together=False):
     result = {"steps": steps, "to": [sorted(s) for s in to], "alt": alt,
               "unclear": sorted(unclear), "same": sorted(map(list, same.items())),
               "text": [[s["s"], s["e"]] for s in text],      # words of the question, not men
+              "aka": [[s["s"], s["e"]] for s in known_as],   # another name of the man before
               "closed": sorted(closed), "why": {str(k): v for k, v in sorted(why.items())}}
     split = any(tie["rel"] != "from" for tie in ties[1:])
     result["form"] = "unclear" if unclear else "branched" if split else "single"

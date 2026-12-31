@@ -8,7 +8,7 @@
 
 **Discovery evidence:** [`discovery-receipt.md`](2026-12-31-branching-chains/discovery-receipt.md) (R1–R5)
 
-**Status:** approved 2026-12-31. Phase 1 reader built and scored (receipt R6); its gold set and phase 2 are next. Reading of the open chains waits for the user's go-ahead on cost.
+**Status:** approved 2026-12-31. Phases 1 to 3 done except the cross-book net, the misprint list and the last 150 of the 300-chain gold set (receipt R6). Nothing on any index has changed. Next: phase 4.
 
 **Execution policy:** One PR per code phase. Ask before any agent reading, and before any production write. Change of a man's identity needs a rijal book's words behind it (standing rule, 2026-12-29). No AI attribution on commits.
 
@@ -92,7 +92,7 @@ A second chain printed after the text (R2) is a separate chain, not a branch. Ph
 - [x] **Step 2 (Structured): split merged names** in `chain_mentions.py` («صفوان وفضالة» → two). Split when the word after و opens a name in the corpus. Never split وهب, وهيب, واصل, الوليد, واقد, وكيع, ولاد, وضاح, or «عالم الغيب والشهادة».
 - [x] **Step 3 (Structured): decide each join in order**: "or" → "together" word → case ending → pair attested → two routes attested and equal length → otherwise `unclear`. Evidence counts come only from unbranched chains.
 - [ ] **Step 4 (Structured): gold set.** 300 chains read by hand, spread by book, shape, and vowels/no vowels. Not used to tune.
-- [ ] **Step 5: score** per rule and per book; drop any rule under 98% to "read".
+- [x] **Step 5: score** per rule and per book; drop any rule under 98% to "read".
 
 **Done when:** [REQUIRED] every R2 shape has a passing test. [REQUIRED] each accepted rule is ≥98% on the «جميعا» answer key and on the gold set. [REQUIRED] existing narrator tests pass.
 
@@ -102,7 +102,7 @@ A second chain printed after the text (R2) is a separate chain, not a branch. Ph
 
 **Files:** create `scripts/narrators/chain_shape_ledger.py` + test; modify `chain_check.py`.
 
-- [ ] **Step 1 (Exact): outcomes.** `no_chain`, `single`, `branched`, `to_read`, `body_text`. No default: an unexplained record fails the run.
+- [x] **Step 1 (Exact): outcomes.** `no_chain`, `single`, `branched`, `to_read`, `body_text`. No default: an unexplained record fails the run.
 - [ ] **Step 2: three nets**, each independent of the reader:
   1. every word starting with و in a chain is a known join, part of a name, or on a reviewed list of non-names (913 words today);
   2. every "together" or dual word («جميعا», «قالا») has a split before it (28 today);
@@ -117,8 +117,8 @@ A second chain printed after the text (R2) is a separate chain, not a branch. Ph
 **Objective:** settle the 968 chains rules cannot (1,815 before phase 1).
 
 - [x] **Step 1: trial batch of 40**, two independent readers (Sonnet), planted known answers. Report accuracy and tokens, then **ask before the rest**.
-- [ ] **Step 2: remaining batches.** Two readings each. They see text, steps and evidence, not the rule's guess. Agreement → accepted. Disagreement → main model reads. Still open → `unclear`.
-- [ ] **Step 3: audit** 150 accepted at random.
+- [x] **Step 2: remaining batches.** Two readings each. They see text, steps and evidence, not the rule's guess. Agreement → accepted. Disagreement → main model reads. Still open → `unclear`.
+- [x] **Step 3: audit** 150 accepted at random.
 
 **Done when:** [REQUIRED] ≥98% on planted answers and on the audit. [REQUIRED] no `to_read` rows left.
 
@@ -128,6 +128,7 @@ A second chain printed after the text (R2) is a separate chain, not a branch. Ph
 
 **Files:** modify `chain_resolve.py`, `chain_links_en.py`, `isnad_neighbours.py`, `relations_check.py` and their tests.
 
+- [ ] **Step 0: remove stored steps that are not men** (question text, «و آله», «وزاد فيه»). About 1 in 15 rule-settled splits is only this (receipt R6), so it comes before anything is drawn.
 - [ ] **Step 1: apply split and missing steps** (up to about 1,900 hadith). Update `chain_people`, `chain_links`, then re-align English.
 - [ ] **Step 2 (Structured): neighbours from edges.** `resolve_chain` replaces `keys[position ± 1]` with the men above and below on the route. Straight chains must resolve exactly as before.
 - [ ] **Step 3: recheck the 1,493 links** that touch a join. Output: kept, changed, no longer supported.

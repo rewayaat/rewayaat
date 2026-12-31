@@ -75,24 +75,32 @@ Joins: plain pair 2,102; marked "together" 1,409; pair at the end 798; strong ru
 Every word in a chain starting with و that the parser did not explain: 913 distinct words, 3,427 uses, 1,760 hadith not already listed. Most are not names (وجل, وما, وثلاثمائة), but real misses sit there (ووهيب, وغيرهما, والسري, ومحرز). 28 chains say "together" with no "and" found; at least 8 of 14 sampled were real misses.
 Second-chain candidates after the text: 230, mixed with false matches.
 
-## R6. Phase 1 results (2026-12-31)
-Reader: `scripts/narrators/chain_shape.py`; scorer: `chain_shape_score.py`. Final output: `shapes6.jsonl`, `score6.txt` in the working folder.
+## R6. Phases 1 to 3 results (2026-12-31)
+Reader: `scripts/narrators/chain_shape.py`; scorer: `chain_shape_score.py`; ledger: `chain_shape_ledger.py --read scripts/data/narrators/chain_shape_read.json`. Outputs in the working folder: `score12.txt`, `ledger12.jsonl`, `ledger12.txt`.
 
-| | chains |
+Every one of the 62,605 records has one outcome:
+
+| | records |
 |---|---|
-| straight | 35,997 |
-| split, settled by rule | 3,876 |
-| split, left open for reading | 968 |
-| structurally invalid | 0 |
+| straight | 36,043 (99 of them after reading; 11 say "together" with no «و») |
+| split | 4,447 (3,648 by rule, 799 by reading) |
+| cannot be settled from the text | 78 |
+| no chain | 21,685 |
+| chain area with no names | 273 |
+| chain found in text the site shows without one | 79 (62 straight, 16 split, 1 unclear) |
+| still open / structurally invalid | 0 / 0 |
 
-Answer key («جميعا» hidden, every «و» scored): 1,211 right, 17 wrong (98.6%), 278 left open. Most of the 17 cannot be settled without the hidden word. Reason groups under 98% are small (7 to 189 joins); the phase 2 audit samples them separately.
-A split chain here can still be body text or a biographical note («و كنيته أبو ضريس»); phase 2 sorts those out.
+**Answer key** («جميعا» hidden, every «و» scored): 1,231 right, 17 wrong (98.6%), 272 left open.
 
-**Reader trial**, 40 chains, two independent Sonnet readers:
-- same answer on 40 of 40;
-- main-model check of all 40: 39 right. The miss was a planted chain with «جميعا» removed, marked "likely".
-- cost: 78,303 and 78,577 tokens, about 75 seconds each.
-- both readers corrected a rule: a genitive after «محمد بن يعقوب عن A عن B» belongs to al-Kulayni as easily as to A.
-Limit: agreement between two readers of the same model is not proof. The audit in phase 3 stays.
+**Readings.** 40-chain trial: 39 of 40 right. Then 985 open chains (975 distinct) plus 63 settled ones as hidden checks, two Sonnet readers each, 42 agents, about 3.65M tokens.
+- Same answer on 922 of 975. Of those, 38 agree that the text does not settle it.
+- 53 differed: 16 settled by the main model from the text, 37 recorded as unclear.
+- Hidden checks: readers agree on 62 of 63, and match the rules on 56 of those 62. Of the 7 mismatches, 2 were rule faults now fixed (a by-name taken for a second man, «أو عمن رواه»), 3 came from question text or merged names in the stored steps, 1 is unclear, 1 is two ways of writing the same split.
+- 3 chains that opened after the batches were made were read by the main model alone.
 
-**Still to do in phase 1:** the 300-chain gold set read by hand (steps 4 and 5).
+**Hand checks by the main model** (same model family as the readers, so not an outside check; long chains were seen up to 430 characters):
+- 90 random reading results: no wrong one found; about 10 rest on a judgement the text allows but does not force.
+- 60 random rule-settled splits: 55 right. The 5 wrong are not splits at all: the stored steps hold words that are not men. One is fixed; 4 remain (Kafi 6:1672, Tahdhib 56, Faqih 1082, Uyun 329). So roughly 1 in 15 rule-settled "splits" may be question text. Phase 4 must clean the stored steps before anything is drawn.
+- Earlier: 150 read before the rules were final; its faults were fixed.
+
+**Hidden chains (79):** mostly «… مثله» in al-Istibsar and Tahdhib and Saduq's mashyakha. False alarms: Kitab al-Duafa biographies (7), Nahj al-Balagha 1074, Mizan 1979.

@@ -211,6 +211,20 @@ def test_whose_uncle():
     assert cs.read(chain, [], "", cs.Evidence())["unclear"]
 
 
+def test_a_by_name_is_not_a_second_man():
+    got = cs.read("حدثنا علي بن محمد بن الحسن المعروف بابن مقبرة القزويني قال حدثنا سعد بن عبد الله", [], "", cs.Evidence())
+    assert got["to"] == [[1], []] and got["form"] == "single"
+    got = cs.read("الحسن بن علي عن داود بن أبي يزيد و هو داود بن فرقد عن زرارة", [], "", cs.Evidence())
+    assert got["to"] == [[1], [2], []] and len(got["aka"]) == 1
+
+
+def test_words_that_are_no_man_go_and_a_one_word_man_stays():
+    chain = "علي عن أبيه عن هشيم وزاد فيه"
+    people = [{"s": chain.index(w), "e": chain.index(w) + len(w), "t": w} for w in ("علي", "أبيه", "هشيم", "زاد فيه")]
+    got = cs.read(chain, people, "", cs.Evidence())
+    assert [s["t"] for s in got["steps"]] == ["علي", "أبيه", "هشيم"] and got["form"] == "single"
+
+
 def test_three_of_the_compilers_own_sources():
     got = read("kamil_690")
     assert got["to"][:3] == [[3], [3], [3]]
