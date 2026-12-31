@@ -14915,7 +14915,7 @@ a.rijal-link__words:focus-visible {
    branch, and across the bottom the same way. Logical properties throughout: the Arabic page
    is the same tree from the other side. */
 .rijal-tree {
-    --stem: 1.15rem;
+    --stem: 1.35rem;
     --bend: 0.7rem;
     --stroke: 2px solid var(--rijal-line);
     overflow-x: auto;
@@ -14971,7 +14971,11 @@ a.rijal-link__words:focus-visible {
     flex-direction: column;
     flex: 1 1 0;
     min-width: 0;
-    padding: var(--stem) 0.22rem 0;
+    padding: 0 0.22rem var(--stem);
+}
+
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm {
+    padding-block-start: var(--stem);
 }
 
 /* A branch with branches of its own needs their room. */
@@ -14979,77 +14983,83 @@ a.rijal-link__words:focus-visible {
 .rijal-fork__arm:has(.rijal-fork__arm:nth-child(3)) { flex-grow: 3; }
 .rijal-fork__arm:has(.rijal-fork__arm:nth-child(4)) { flex-grow: 4; }
 
-.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm {
-    padding-block-end: var(--stem);
+/* The bottom of a fork is always joined: the branches come down to one man, or to the book.
+   Its top is joined only where they all left the same man. */
+.rijal-fork__arm > .rijal-tree__line::after {
+    content: "";
+    flex: 1 0 auto;
+    height: calc(var(--stem) - var(--bend));
+    margin-block-end: calc(var(--bend) - var(--stem));
+    border-inline-start: var(--stroke);
 }
 
-/* Down into the branch. */
-.rijal-fork__arm > .rijal-tree__line::before {
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm > .rijal-tree__line::before {
     content: "";
     position: absolute;
-    top: 0;
-    height: var(--stem);
+    top: var(--bend);
+    height: calc(var(--stem) - var(--bend));
     inset-inline-start: calc(50% - 1px);
     border-inline-start: var(--stroke);
 }
 
-/* Down out of it, past the end of a branch shorter than its neighbour. */
-.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm > .rijal-tree__line::after {
-    content: "";
-    flex: 1 0 0;
-    margin-block-end: calc(-1 * var(--stem));
-    min-height: var(--stem);
-    border-inline-start: var(--stroke);
-}
-
-/* Across the top, and across the bottom where the branches meet. */
-.rijal-fork__arm::before,
-.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm::after {
+.rijal-fork__arm::after,
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm::before {
     content: "";
     position: absolute;
     inset-inline: 0;
     height: var(--bend);
 }
 
-.rijal-fork__arm::before {
-    top: 0;
-    border-block-start: var(--stroke);
-}
-
-.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm::after {
+.rijal-fork__arm::after {
     bottom: 0;
     border-block-end: var(--stroke);
 }
 
-/* The outer branches turn a corner instead of crossing one. */
-.rijal-fork__arms > .rijal-fork__arm:first-child::before,
-.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm:first-child::after {
-    inset-inline-start: calc(50% - 1px);
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm::before {
+    top: 0;
+    border-block-start: var(--stroke);
+}
+
+/* The outer branches turn a corner; one between them crosses the bar, so its own line runs on
+   to it. */
+.rijal-fork__arm:first-child::before,
+.rijal-fork__arm:first-child::after {
+    inset-inline-start: calc(50% - 1px) !important;
     border-inline-start: var(--stroke);
 }
 
-.rijal-fork__arms > .rijal-fork__arm:last-child::before,
-.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm:last-child::after {
-    inset-inline-end: calc(50% - 1px);
+.rijal-fork__arm:last-child::before,
+.rijal-fork__arm:last-child::after {
+    inset-inline-end: calc(50% - 1px) !important;
     border-inline-end: var(--stroke);
 }
 
-.rijal-fork__arms > .rijal-fork__arm:first-child::before { border-start-start-radius: var(--bend); }
-.rijal-fork__arms > .rijal-fork__arm:last-child::before { border-start-end-radius: var(--bend); }
-.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm:first-child::after { border-end-start-radius: var(--bend); }
-.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm:last-child::after { border-end-end-radius: var(--bend); }
+.rijal-fork__arm:first-child::before { border-start-start-radius: var(--bend); }
+.rijal-fork__arm:last-child::before { border-start-end-radius: var(--bend); }
+.rijal-fork__arm:first-child::after { border-end-start-radius: var(--bend); }
+.rijal-fork__arm:last-child::after { border-end-end-radius: var(--bend); }
 
-/* So the straight strokes of an outer branch start where its corner ends. */
-.rijal-fork__arm:first-child > .rijal-tree__line::before,
-.rijal-fork__arm:last-child > .rijal-tree__line::before {
-    top: var(--bend);
-    height: calc(var(--stem) - var(--bend));
+.rijal-fork__arm:not(:first-child):not(:last-child) > .rijal-tree__line::after {
+    height: var(--stem);
+    margin-block-end: calc(-1 * var(--stem));
 }
 
-.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm:first-child > .rijal-tree__line::after,
-.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm:last-child > .rijal-tree__line::after {
-    margin-block-end: calc(var(--bend) - var(--stem));
-    min-height: calc(var(--stem) - var(--bend));
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm:not(:first-child):not(:last-child) > .rijal-tree__line::before {
+    top: 0;
+    height: var(--stem);
+}
+
+/* Arrowheads: which way the report came. */
+.rijal-tree__step + .rijal-tree__step > .rijal-node::before,
+.is-meeting > .rijal-fork__arms > .rijal-fork__arm > .rijal-tree__line > .rijal-tree__step:first-child > .rijal-node::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    border: 6px solid transparent;
+    border-block-start: 8px solid var(--gold, #c8a23d);
+    border-block-end: 0;
+    transform: translateX(-50%);
 }
 
 .rijal-fork__or {
@@ -15066,6 +15076,7 @@ a.rijal-link__words:focus-visible {
 .rijal-fork__arms.is-either { --stroke: 2px dashed rgba(200, 162, 61, 0.7); }
 
 .rijal-node {
+    position: relative;
     display: block;
     box-sizing: border-box;
     width: 100%;
@@ -15110,6 +15121,13 @@ details.rijal-node:hover {
     font-size: 0.72rem;
     line-height: 1.35;
     color: rgba(243, 229, 184, 0.88);
+}
+
+.rijal-node__name {
+    display: block;
+    font-size: 0.86rem;
+    line-height: 1.4;
+    color: #fff;
 }
 
 .rijal-node__who[hidden] { display: none; }

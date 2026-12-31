@@ -306,15 +306,24 @@ public class HadithCardFactory {
                 ends.put("words", ends.get("wordsAr"));
             }
             row.put("chainEndsInBody", ends);
+        } else if (imams == 0) {
+            ImamInBody.Kunya heard = ImamInBody.kunyaInOpening(body);
+            if (heard != null) {
+                row.put("chainHeard", locale.isArabic() ? heard.ar() : heard.en());
+            }
         }
         row.put("chain", links);
-        List<ChainShape.Block> blocks = shape == null ? null : ChainShape.blocks(shape, offsets);
-        if (blocks != null) {
+        List<ChainShape.Block> blocks = shape == null ? ChainShape.line(links.size())
+                : ChainShape.blocks(shape, offsets);
+        if (blocks != null && !blocks.isEmpty()) {
             row.put("chainBlocks", ChainShape.draw(blocks, links));
-            row.put("chainSplits", ChainShape.splits(blocks));
+            int splits = ChainShape.splits(blocks);
+            if (splits > 0) {
+                row.put("chainSplits", splits);
+            }
             row.put("chainWidth", ChainShape.width(blocks));
-            // A chain that is split from its first word hangs from the book that prints it.
-            row.put("chainFromBook", !blocks.get(0).isMan());
+            // The Imam the narration names stands above the man who heard him, if there is one such man.
+            row.put("chainFromImam", blocks.get(blocks.size() - 1).isMan());
         }
         // A shape that no longer fits its chain: the names still stand, the line does not.
         row.put("chainUndrawn", shape != null && blocks == null);

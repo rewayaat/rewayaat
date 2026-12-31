@@ -45,12 +45,82 @@ public final class ImamInBody {
 
     /** «عليه السلام» and its kin, which is what marks a name as one of the fourteen's. */
     private static final Pattern BLESSED = Pattern.compile(
-            "(عليه|عليها|عليهم|عليهما|صلوات|صلى)" + MARKS + "\\s*(ال)?" + MARKS
-                    + "(سلام|الله|اللّه)");
+            "(عليه|عليها|عليهم|عليهما|صلوات|صلى)\\s*(ال)?(سلام|الله)"
+                    + "|(?<![\\p{L}])ع(?![\\p{L}])");
+
+    /**
+     * «أبا جعفر», «أبا الحسن»: more than one Imam has the name, so it says that an Imam was heard
+     * and not which.
+     */
+    private static final Pattern SHARED = Pattern.compile(
+            arabic("اب") + "[اأيىو]" + MARKS + "\\s+(" + arabic("جعفر") + "|" + arabic("الحسن") + ")"
+                    + "(?=[^\\p{L}]*(?:[(]?ع[)]?(?![\\p{L}])|" + arabic("علي") + "))");
 
     private static final List<Imam> ROSTER = load();
 
     private ImamInBody() {
+    }
+
+    /**
+     * The words that put a man in front of an Imam: he heard him, asked him, came to him. «خاتم
+     * رسول الله» and «على عهد رسول الله» name the Prophet and hear nothing from him.
+     */
+    private static final Pattern MET = Pattern.compile(
+            "(?:^|\\P{L})(?:[وف]?(?:قال|سمع|سمعت|سمعنا|سال|سالت|سالنا|يسال|سئل|رايت|راي|لقيت|اتيت|كتبت|كتب|ذكر|شهدت)"
+                    + "|عند|عن|مع|لي|لنا|(?:دخل|كتب|جئ|بعث|ارسل|قدم|انتهي|نظر)(?:ت|نا)\\s+(?:علي|الي))[^\\p{L}]*$");
+
+    /** The same for the twelve, of whom more is said in passing: a title, «كان أبو عبد الله», «رجل». */
+    private static final Pattern MET_AN_IMAM = Pattern.compile(
+            "(?:^|\\P{L})(?:الي|علي|كان|رجل|الصادق|الرضا|المؤمنين|الحسن|جعفر|يعني)[^\\p{L}]*$");
+
+    /** «أبا جعفر وأبا عبد الله»: two were heard, and one name on the chain would drop the other. */
+    private static final Pattern AND_ANOTHER = Pattern.compile(
+            "^[^\\p{L}]*(?:(?:ع|عليه السلام)[^\\p{L}]+)?و\\s*اب[ايو] (?:عبد الله|جعفر|الحسن|ابراهيم).*", Pattern.DOTALL);
+
+    /**
+     * «(عليهما السلام) قال…», «عن علي عليه السلام قال…»: the chain had not ended where the last
+     * known name did, so whoever the narration names next was not heard by that man.
+     */
+    private static final Pattern STILL_THE_CHAIN = Pattern.compile(
+            "^[^\\p{L}]*(?:عن|ع|السلام|علي(?:ه|ها|هم|هما)\\s+السلام)(?!\\p{L})");
+
+    private static boolean heard(String body, int start, int end, boolean prophet) {
+        if (STILL_THE_CHAIN.matcher(plain(body)).find()) {
+            return false;
+        }
+        String before = plain(body.substring(0, start));
+        if (AND_ANOTHER.matcher(plain(body.substring(end, Math.min(body.length(), end + 60)))).matches()) {
+            return false;
+        }
+        // «لأبي عبد الله»: the preposition is written onto the name.
+        return before.endsWith("ل") && before.matches("(?s).*(?:قلت|قال|قلنا|قيل|ذكرت|للصادق)\\s+ل")
+                || MET.matcher(before).find() || !prophet && MET_AN_IMAM.matcher(before).find();
+    }
+
+    private static String plain(String text) {
+        return text.replaceAll(MARKS, "").replaceAll("[أإآ]", "ا").replace('ى', 'ي');
+    }
+
+    /** The name an Imam is heard under when it does not say which Imam, in each language. */
+    public record Kunya(String ar, String en, int at) {
+    }
+
+    /** «سمعت أبا جعفر عليه السلام»: the shared name at the head of the narration, or null. */
+    public static Kunya kunyaInOpening(String body) {
+        if (body == null) {
+            return null;
+        }
+        Matcher m = SHARED.matcher(body.length() > OPENING ? body.substring(0, OPENING) : body);
+        while (m.find()) {
+            String rest = body.substring(m.end(), Math.min(body.length(), m.end() + 30)).replaceAll(MARKS, "");
+            // «أبا الحسن علي بن…» is a man's name; the blessing has to be the next thing.
+            if (rest.matches("(?s)[^\\p{L}]*(?:ع(?!\\p{L})|علي(?:ه|هما|هم)\\s+ال?سلام).*")
+                    && heard(body, m.start(), m.end(), false)) {
+                boolean jafar = m.group(1).replaceAll(MARKS, "").equals("جعفر");
+                return new Kunya(jafar ? "أبو جعفر" : "أبو الحسن", jafar ? "Abu Ja'far" : "Abu al-Hasan", m.start());
+            }
+        }
+        return null;
     }
 
     /** One of the fourteen: who he is, and the forms that name him in a narration. */
@@ -165,13 +235,19 @@ public final class ImamInBody {
             // The blessing has to follow the name within a few words, not merely appear
             // somewhere in the opening.
             int from = matcher.end();
-            int to = Math.min(head.length(), from + 40);
-            if (!BLESSED.matcher(head.substring(from, to)).find()) {
+            int to = Math.min(head.length(), from + 60);
+            if (!BLESSED.matcher(head.substring(from, to).replaceAll(MARKS, "")).find()) {
+                continue;
+            }
+            if (!heard(body, matcher.start(), matcher.end(), "i00".equals(imam.id()))) {
                 continue;
             }
             earliest = imam;
             at = matcher.start();
         }
-        return earliest;
+        // «سمعت أبا جعفر عليه السلام يقول: قال رسول الله»: the one heard comes first, and naming
+        // the second would put the report in the wrong mouth.
+        Kunya shared = earliest == null ? null : kunyaInOpening(body);
+        return shared != null && shared.at() < at ? null : earliest;
     }
 }

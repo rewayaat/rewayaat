@@ -175,6 +175,15 @@ Two routes (al-Kafi 2:12)               Pairs (al-Faqih 5:238)
 
 **State 2026-12-31:** built ahead of phase 4 for the server-drawn card. The user rejected stacked boxes (the sketch above) and asked for a tree whose line splits and rejoins; names are cut short, tapping one opens the narrator card, the panel widens for the tree and shrinks on other tabs, four across fit a phone. Not built: the search-result card. A chain the text leaves open is listed with no lines and a note. Preview: `run.sh` in the working folder, port 8092.
 
+Changed the same day at the user's word: the tree reads from the Imam down to the book, with arrowheads,
+and every chain is drawn this way, split or not. Only the `unclear` ones stay a list. An Imam named in
+the narration and not in the chain stands at the top, marked so (`ImamInBody`): only where the words
+before his name show he was met; «أبا جعفر» and «أبا الحسن» alone are shown as the shared name, never
+as one Imam. Still to do: the search-result card (Vue).
+
+For phase 4: nine bare «سلمان» links to Salman al-Farsi, `scripts/data/narrators/salman_links_proposed.json`,
+applied to the preview only.
+
 - [ ] **Step 1 (Structured): `ChainShape.blocks(people, shape)`** returns `line`, `together`, `routes`, `either`, `unclear` blocks; nested where three routes meet at different points. Invalid or outdated shape → names without lines.
 - [ ] **Step 2: panel.** Routes stacked by default, side by side when the panel is wide enough (container query). Straight chains look exactly as now.
 - [ ] **Step 3: wording.** "7 narrators · 2 routes". "or" reads "one of these". Unclear reads "The text does not show where these routes join". Full Arabic wording, right to left.

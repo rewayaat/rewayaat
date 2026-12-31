@@ -27,8 +27,9 @@
     var LINK_MS = 260;
     var GLOW_MS = 900;
 
-    // The man the whole chain comes down to: none, where its branches never meet.
-    var LAST = ":is(.rijal__chain, .rijal-tree > .rijal-tree__line) > li:last-child";
+    // The man the whole chain goes back to: last in a list, at the top of a tree, and none
+    // where the branches start apart.
+    var LAST = ":is(.rijal__chain > li:last-child, .rijal-tree > .rijal-tree__line > li:first-child)";
 
     function arabic() {
         return (window.I18N_LOCALE || "en") === "ar";
@@ -134,7 +135,8 @@
     function endsAt(body, brief) {
         var ends = body.querySelector("[data-rijal-ends]");
         var last = body.querySelector(LAST + ".rijal-link--imam");
-        if (!ends || !last || !brief) {
+        // A tree starts from him, at the top; saying the chain ends at him would read as a contradiction.
+        if (!ends || !last || !brief || body.querySelector(".rijal-tree")) {
             return;
         }
         var text = ends.querySelector("[data-rijal-ends-text]");

@@ -81,6 +81,15 @@ public final class ChainShape {
         return once != null ? once : lay(to, Set.of(), either);
     }
 
+    /** A chain that never splits: each man from the next. */
+    public static List<Block> line(int men) {
+        List<Block> out = new ArrayList<>();
+        for (int i = 0; i < men; i++) {
+            out.add(Block.man(i));
+        }
+        return out;
+    }
+
     /** Whether the text itself leaves open how the routes join. Nothing is drawn then, not even the sure part. */
     public static boolean unsettled(Object stored) {
         return stored instanceof Map<?, ?> shape && !numbers(shape.get("unclear")).isEmpty();
@@ -283,7 +292,13 @@ public final class ChainShape {
         return n;
     }
 
-    /** The blocks as the template reads them, with each man's own link in place of his number. */
+    /**
+     * The blocks as the template reads them, with each man's own link in place of his number.
+     *
+     * <p>Turned over: the text runs from the book's own teacher up to the Imam, and the tree is
+     * drawn the way the report came down, the Imam first and the book last. So a fork that
+     * "meets" is one whose branches leave a man above it.
+     */
     public static List<Map<String, Object>> draw(List<Block> blocks, List<Map<String, Object>> links) {
         List<Map<String, Object>> out = new ArrayList<>();
         for (Block b : blocks) {
@@ -296,7 +311,7 @@ public final class ChainShape {
                 one.put("meets", b.meets());
                 one.put("arms", b.arms().stream().map(a -> draw(a, links)).toList());
             }
-            out.add(one);
+            out.add(0, one);
         }
         return out;
     }
