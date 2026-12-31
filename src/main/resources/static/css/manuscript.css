@@ -15164,8 +15164,11 @@ details.rijal-node:hover {
     .hadith-card .card-body { transition: grid-template-columns 220ms ease; }
 
     .hadith-card .card-body:has(.rijal--tree:not(.d-none)) {
-        grid-template-columns: clamp(304px, calc(var(--tree-room, 0) * 1px), 58%) 18px minmax(0, 1fr);
+        grid-template-columns: var(--tree-width, clamp(304px, calc(var(--tree-room, 0) * 1px), 58%)) 18px minmax(0, 1fr);
     }
+
+    /* The panel follows the pointer, not a step behind it. */
+    .hadith-card.is-resizing .card-body { transition: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
