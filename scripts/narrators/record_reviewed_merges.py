@@ -41,6 +41,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from identity import append_record, make_decision  # noqa: E402
+from khoei_relations import copied_entries  # noqa: E402
 
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 IDENTITY = os.path.join(REPO, "tmp", "narrators_identity")
@@ -54,8 +55,9 @@ def entry_keys(host, index, ids):
         headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=120) as response:
         docs = json.load(response)["docs"]
+    copies = copied_entries()      # a copy of another man's group entry names no record of his
     return {d["_id"]: [e["source_key"] for e in d["_source"].get("entries") or []
-                       if e.get("source_key")]
+                       if e.get("source_key") and (d["_id"], e["source_key"]) not in copies]
             for d in docs if d.get("found")}
 
 

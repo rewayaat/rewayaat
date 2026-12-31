@@ -1,0 +1,566 @@
+[
+ {
+  "key": "kashshi:405",
+  "page": "n001157",
+  "name": "مالك بن عطية",
+  "quoted_by": "khoei:31754"
+ },
+ {
+  "key": "kashshi:327",
+  "page": "n003382",
+  "name": "نوح بن دراج",
+  "quoted_by": "khoei:35006"
+ },
+ {
+  "key": "kashshi:414",
+  "page": "n067958",
+  "name": "جعفر بن عثمان",
+  "quoted_by": "khoei:24129"
+ },
+ {
+  "key": "kashshi:457",
+  "page": "n033401",
+  "name": "عبد الرحيم بن عبد ربه",
+  "quoted_by": "ardabili:5096"
+ },
+ {
+  "key": "kashshi:457",
+  "page": "n001181",
+  "name": "وهب بن عبد ربه",
+  "quoted_by": "ardabili:8322"
+ },
+ {
+  "key": "kashshi:516",
+  "page": "n005076",
+  "name": "إسماعيل بن الخطاب",
+  "quoted_by": "ardabili:2308"
+ },
+ {
+  "key": "kashshi:517",
+  "page": "n000914",
+  "name": "محمد بن سنان",
+  "quoted_by": "khoei:32840"
+ },
+ {
+  "key": "kashshi:517",
+  "page": "n000483",
+  "name": "زكريا بن آدم",
+  "quoted_by": "khoei:26625"
+ },
+ {
+  "key": "kashshi:489",
+  "page": "n067143",
+  "name": "علي بن حسان الواسطي",
+  "quoted_by": "ardabili:838"
+ },
+ {
+  "key": "kashshi:448",
+  "page": "n000408",
+  "name": "حجر بن زائدة",
+  "quoted_by": "khoei:24544"
+ },
+ {
+  "key": "kashshi:391",
+  "page": "n000509",
+  "name": "سليمان بن خالد",
+  "quoted_by": "khoei:27367"
+ },
+ {
+  "key": "kashshi:391",
+  "page": "n009304",
+  "name": "عبد السلام بن عبد الرحمن",
+  "quoted_by": "khoei:28438"
+ },
+ {
+  "key": "kashshi:392",
+  "page": "n001234",
+  "name": "يونس بن ظبيان",
+  "quoted_by": "khoei:35734"
+ },
+ {
+  "key": "kashshi:493",
+  "page": "n032631",
+  "name": "خالد الجواز",
+  "quoted_by": ""
+ },
+ {
+  "key": "kashshi:458",
+  "page": "n027106",
+  "name": "عبد الرحمن بن عبد ربه",
+  "quoted_by": "khoei:28326"
+ },
+ {
+  "key": "kashshi:458",
+  "page": "n066821",
+  "name": "إسماعيل بن عبد الخالق",
+  "quoted_by": "khoei:23305"
+ },
+ {
+  "key": "kashshi:611",
+  "page": "n012161",
+  "name": "محمد بن إسحاق",
+  "quoted_by": "khoei:32147"
+ },
+ {
+  "key": "kashshi:315",
+  "page": "n000525",
+  "name": "سالم بن أبي حفصة",
+  "quoted_by": "khoei:26874"
+ },
+ {
+  "key": "kashshi:365",
+  "page": "n000600",
+  "name": "عبد الله بن الزبير",
+  "quoted_by": "khoei:28794"
+ },
+ {
+  "key": "kashshi:320",
+  "page": "n002663",
+  "name": "عبد الله بن عجلان",
+  "quoted_by": "khoei:28919"
+ },
+ {
+  "key": "kashshi:591",
+  "page": "n067335",
+  "name": "إبراهيم بن عبده النيسابوري",
+  "quoted_by": "khoei:22140"
+ },
+ {
+  "key": "kashshi:544",
+  "page": "n037021",
+  "name": "الحسن بن النضر",
+  "quoted_by": "khoei:25109"
+ },
+ {
+  "key": "kashshi:590",
+  "page": "n067335",
+  "name": "إبراهيم بن عبده",
+  "quoted_by": "khoei:22140"
+ },
+ {
+  "key": "kashshi:229",
+  "page": "n037952",
+  "name": "عبد الله بن بديل",
+  "quoted_by": "khoei:28654"
+ },
+ {
+  "key": "kashshi:229",
+  "page": "n011776",
+  "name": "الأشتر",
+  "quoted_by": ""
+ },
+ {
+  "key": "kashshi:229",
+  "page": "n008127",
+  "name": "سعيد بن قيس",
+  "quoted_by": "khoei:27103"
+ },
+ {
+  "key": "kashshi:534",
+  "page": "n029523",
+  "name": "محمد بن نصير النميري",
+  "quoted_by": "khoei:33823"
+ },
+ {
+  "key": "kashshi:534",
+  "page": "n000873",
+  "name": "فارس بن حاتم القزويني",
+  "quoted_by": "khoei:31226"
+ },
+ {
+  "key": "kashshi:366",
+  "page": "n001131",
+  "name": "المثنى بن الوليد",
+  "quoted_by": ""
+ },
+ {
+  "key": "kashshi:366",
+  "page": "n001132",
+  "name": "المثنى بن عبد السلام",
+  "quoted_by": "ardabili:6719"
+ },
+ {
+  "key": "kashshi:536",
+  "page": "n015355",
+  "name": "أبو العباس الطرناني",
+  "quoted_by": ""
+ },
+ {
+  "key": "kashshi:536",
+  "page": "n008612",
+  "name": "أبو عبد الرحمن الكندي",
+  "quoted_by": "khoei:27609"
+ },
+ {
+  "key": "kashshi:247",
+  "page": "n003880",
+  "name": "أبي",
+  "quoted_by": "khoei:22308"
+ },
+ {
+  "key": "kashshi:247",
+  "page": "n036797",
+  "name": "الحارث",
+  "quoted_by": "khoei:24437"
+ },
+ {
+  "key": "kashshi:358",
+  "page": "n000832",
+  "name": "عيسى بن عبد الله القمي",
+  "quoted_by": "khoei:31128"
+ },
+ {
+  "key": "kashshi:567",
+  "page": "n000958",
+  "name": "محمد بن الوليد الخزاز",
+  "quoted_by": "ardabili:1407"
+ },
+ {
+  "key": "kashshi:567",
+  "page": "n029606",
+  "name": "معاوية بن حكيم",
+  "quoted_by": ""
+ },
+ {
+  "key": "kashshi:567",
+  "page": "n006183",
+  "name": "مصدق بن صدقة",
+  "quoted_by": ""
+ },
+ {
+  "key": "kashshi:378",
+  "page": "n007041",
+  "name": "حفص بن ميمون",
+  "quoted_by": "khoei:25755"
+ },
+ {
+  "key": "kashshi:378",
+  "page": "n005805",
+  "name": "جعفر بن ميمون",
+  "quoted_by": "ardabili:2900"
+ },
+ {
+  "key": "kashshi:538",
+  "page": "n015300",
+  "name": "أبو السمهري",
+  "quoted_by": "khoei:36248"
+ },
+ {
+  "key": "kashshi:538",
+  "page": "n015758",
+  "name": "ابن أبي الزرقاء",
+  "quoted_by": ""
+ },
+ {
+  "key": "kashshi:538",
+  "page": "n005809",
+  "name": "جعفر بن واقد",
+  "quoted_by": "khoei:24265"
+ },
+ {
+  "key": "kashshi:538",
+  "page": "n015553",
+  "name": "أبو الغمر",
+  "quoted_by": "ardabili:9117"
+ },
+ {
+  "key": "kashshi:554",
+  "page": "n067140",
+  "name": "الحسين الأهوازي",
+  "quoted_by": ""
+ },
+ {
+  "key": "kashshi:215",
+  "page": "n001813",
+  "name": "حذيفة",
+  "quoted_by": "khoei:24557"
+ },
+ {
+  "key": "kashshi:215",
+  "page": "n009739",
+  "name": "عبد الله بن مسعود",
+  "quoted_by": "khoei:29094"
+ },
+ {
+  "key": "kashshi:216",
+  "page": "n002596",
+  "name": "صهيب",
+  "quoted_by": "ardabili:591"
+ },
+ {
+  "key": "kashshi:239",
+  "page": "n015233",
+  "name": "أبو داود",
+  "quoted_by": "khoei:36133"
+ },
+ {
+  "key": "kashshi:292",
+  "page": "n039518",
+  "name": "أبو الفضل سدير بن حكيم",
+  "quoted_by": "khoei:26921"
+ },
+ {
+  "key": "kashshi:292",
+  "page": "n009304",
+  "name": "عبد السلام بن عبد الرحمن",
+  "quoted_by": "khoei:28438"
+ },
+ {
+  "key": "kashshi:297",
+  "page": "n067071",
+  "name": "عبد الله بن عطاء",
+  "quoted_by": "khoei:28924"
+ },
+ {
+  "key": "kashshi:310",
+  "page": "n003081",
+  "name": "محمد بن سالم بياع القصب",
+  "quoted_by": ""
+ },
+ {
+  "key": "kashshi:409",
+  "page": "n001936",
+  "name": "بشير النبال",
+  "quoted_by": "khoei:23705"
+ },
+ {
+  "key": "kashshi:409",
+  "page": "n008622",
+  "name": "شجرة",
+  "quoted_by": ""
+ },
+ {
+  "key": "kashshi:409",
+  "page": "n034586",
+  "name": "محمد بن زيد الشحام",
+  "quoted_by": "khoei:32720"
+ },
+ {
+  "key": "kashshi:425",
+  "page": "n000583",
+  "name": "ابن مسكان",
+  "quoted_by": "khoei:29095"
+ },
+ {
+  "key": "kashshi:425",
+  "page": "n000399",
+  "name": "حريز بن عبد الله السجستاني",
+  "quoted_by": "khoei:24576"
+ },
+ {
+  "key": "kashshi:442",
+  "page": "n000183",
+  "name": "إسحاق بن عمار",
+  "quoted_by": "khoei:23096"
+ },
+ {
+  "key": "kashshi:442",
+  "page": "n066841",
+  "name": "إسماعيل بن عمار",
+  "quoted_by": "khoei:23335"
+ },
+ {
+  "key": "kashshi:450",
+  "page": "n000183",
+  "name": "إسحاق بن عمار",
+  "quoted_by": "khoei:23096"
+ },
+ {
+  "key": "kashshi:450",
+  "page": "n066841",
+  "name": "إسماعيل بن عمار",
+  "quoted_by": ""
+ },
+ {
+  "key": "kashshi:445",
+  "page": "n033802",
+  "name": "علي بن أبي حمزة الثمالي",
+  "quoted_by": "khoei:29769"
+ },
+ {
+  "key": "kashshi:445",
+  "page": "n067354",
+  "name": "الحسين بن أبي حمزة",
+  "quoted_by": "ardabili:324"
+ },
+ {
+  "key": "kashshi:445",
+  "page": "n000987",
+  "name": "محمد بن أبي حمزة",
+  "quoted_by": "khoei:31920"
+ },
+ {
+  "key": "kashshi:451",
+  "page": "n008465",
+  "name": "سنان",
+  "quoted_by": "khoei:27502"
+ },
+ {
+  "key": "kashshi:451",
+  "page": "n000582",
+  "name": "عبد الله بن سنان",
+  "quoted_by": "khoei:28841"
+ },
+ {
+  "key": "kashshi:498",
+  "page": "n015164",
+  "name": "علي بن أبي حمزة",
+  "quoted_by": "khoei:37564"
+ },
+ {
+  "key": "kashshi:506",
+  "page": "n000097",
+  "name": "الحسن بن محمد بن سماعة",
+  "quoted_by": "ardabili:3252"
+ },
+ {
+  "key": "kashshi:507",
+  "page": "n057336",
+  "name": "إبراهيم بن شعيب",
+  "quoted_by": "khoei:22108"
+ },
+ {
+  "key": "kashshi:535",
+  "page": "n002787",
+  "name": "علي بن حسكة",
+  "quoted_by": "khoei:29922"
+ },
+ {
+  "key": "kashshi:539",
+  "page": "n000702",
+  "name": "علي بن الحسن بن علي بن فضال",
+  "quoted_by": "khoei:29940"
+ },
+ {
+  "key": "kashshi:539",
+  "page": "n000216",
+  "name": "أحمد بن الحسن بن علي بن فضال",
+  "quoted_by": ""
+ },
+ {
+  "key": "kashshi:539",
+  "page": "n000596",
+  "name": "عبد الله بن محمد بن خالد الطيالسي",
+  "quoted_by": "khoei:28605"
+ },
+ {
+  "key": "kashshi:539",
+  "page": "n000893",
+  "name": "القاسم بن هشام اللؤلؤي",
+  "quoted_by": "khoei:31503"
+ },
+ {
+  "key": "kashshi:539",
+  "page": "n000939",
+  "name": "محمد بن أحمد النهدي",
+  "quoted_by": "khoei:32032"
+ },
+ {
+  "key": "kashshi:539",
+  "page": "n010613",
+  "name": "علي بن عبد الله بن مروان",
+  "quoted_by": "khoei:30211"
+ },
+ {
+  "key": "kashshi:539",
+  "page": "n003779",
+  "name": "إبراهيم بن محمد بن فارس",
+  "quoted_by": "khoei:22210"
+ },
+ {
+  "key": "kashshi:539",
+  "page": "n003244",
+  "name": "محمد بن يزداد الرازي",
+  "quoted_by": "khoei:33936"
+ },
+ {
+  "key": "kashshi:570",
+  "page": "n000919",
+  "name": "محمد بن إسماعيل بن بزيع",
+  "quoted_by": "khoei:32181"
+ },
+ {
+  "key": "kashshi:570",
+  "page": "n004143",
+  "name": "أحمد بن حمزة بن بزيع",
+  "quoted_by": "khoei:22479"
+ },
+ {
+  "key": "kashshi:363",
+  "page": "n000399",
+  "name": "حريز",
+  "quoted_by": "ardabili:224"
+ },
+ {
+  "key": "kashshi:363",
+  "page": "n000869",
+  "name": "الفضل بن عبد الملك البقباق",
+  "quoted_by": "khoei:31300"
+ },
+ {
+  "key": "kashshi:363",
+  "page": "n000407",
+  "name": "حذيفة بن منصور",
+  "quoted_by": "khoei:24555"
+ },
+ {
+  "key": "kashshi:364",
+  "page": "n035371",
+  "name": "زيد الشحام",
+  "quoted_by": ""
+ },
+ {
+  "key": "kashshi:364",
+  "page": "n000385",
+  "name": "الحارث بن المغيرة النصري",
+  "quoted_by": "khoei:24453"
+ },
+ {
+  "key": "kashshi:387",
+  "page": "n003103",
+  "name": "محمد الطيار",
+  "quoted_by": "ardabili:1238"
+ },
+ {
+  "key": "kashshi:387",
+  "page": "n002444",
+  "name": "حمزة بن الطيار",
+  "quoted_by": "khoei:26001"
+ },
+ {
+  "key": "kashshi:625",
+  "page": "n035140",
+  "name": "واصل",
+  "quoted_by": "ardabili:8283"
+ },
+ {
+  "key": "kashshi:625",
+  "page": "n015564",
+  "name": "أبو الفضل الخراساني",
+  "quoted_by": "khoei:36572"
+ },
+ {
+  "key": "kashshi:632",
+  "page": "n001232",
+  "name": "يونس بن عبد الرحمن",
+  "quoted_by": ""
+ },
+ {
+  "key": "kashshi:632",
+  "page": "n046812",
+  "name": "هشام بن إبراهيم المشرقي",
+  "quoted_by": "khoei:35221"
+ },
+ {
+  "key": "kashshi:254",
+  "page": "n005862",
+  "name": "جون بن قتادة",
+  "quoted_by": "khoei:24345"
+ },
+ {
+  "key": "kashshi:254",
+  "page": "n005608",
+  "name": "جارية بن قدامة السعدي",
+  "quoted_by": "khoei:23981"
+ }
+]
