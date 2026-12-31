@@ -36,6 +36,31 @@ public final class ChainLinks {
     private ChainLinks() {
     }
 
+    /**
+     * The chain as HTML, where it may open partway into the narration's text, {@code raw}: an
+     * entry of al-Ṣadūq's mashyakha reads «و ما كان فيه عن حفص بن غياث فقد رويته» before its
+     * chain begins. The stored offsets count from the start of the text, so they are moved back
+     * by as much; without that, not one name in those chains was linked.
+     */
+    public static String render(String chain, Object raw, Object stored, String prefix) {
+        int opens = chain == null || chain.isBlank() || !(raw instanceof String text) ? 0
+                : text.trim().indexOf(chain.trim());
+        if (opens <= 0 || !(stored instanceof List<?> rows)) {
+            return render(chain, stored, prefix);
+        }
+        List<Map<String, Object>> moved = new ArrayList<>(rows.size());
+        for (Object row : rows) {
+            if (row instanceof Map<?, ?> link && number(link.get("s")) >= opens) {
+                Map<String, Object> copy = new java.util.HashMap<>();
+                link.forEach((key, value) -> copy.put(String.valueOf(key), value));
+                copy.put("s", number(link.get("s")) - opens);
+                copy.put("e", number(link.get("e")) - opens);
+                moved.add(copy);
+            }
+        }
+        return render(chain, moved, prefix);
+    }
+
     /** The chain as HTML, with a link on every name whose man is known. */
     public static String render(String chain, Object stored, String prefix) {
         if (chain == null || chain.isBlank()) {

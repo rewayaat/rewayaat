@@ -272,9 +272,9 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
         // spans are offsets into the stored text, and ChainLinks drops any whose covered
         // text no longer matches rather than slicing a name in half.
         result.put("arabicChain", ChainLinks.render(text(result.get("arabicChain")),
-                result.get("chain_links"), linkPrefix));
+                source.get("arabic"), result.get("chain_links"), linkPrefix));
         result.put("englishChain", ChainLinks.render(text(result.get("englishChain")),
-                result.get("chain_links_en"), linkPrefix));
+                source.get("english"), result.get("chain_links_en"), linkPrefix));
         // And the names the English links place outside the chain block: a translation with
         // no chain the segmenter reads, and the Imam named in the report.
         ChainLinks.linkEnglishBody(result, source.get("english"), linkPrefix);

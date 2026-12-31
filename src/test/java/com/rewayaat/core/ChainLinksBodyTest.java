@@ -61,6 +61,17 @@ class ChainLinksBodyTest {
     }
 
     @Test
+    void aChainThatOpensPartwayIntoTheTextKeepsItsLinks() {
+        String chain = "عن أبي عن سعد بن عبد الله";
+        String raw = "و ما كان فيه عن أبي الورد فقد رويته " + chain;
+        int start = raw.indexOf("سعد");
+        Object links = List.of(Map.of("s", start, "e", raw.length(), "t", "سعد بن عبد الله",
+                "p", "n1", "g", "sad"));
+        assertEquals("عن أبي عن <a class=\"chain-name\" href=\"/narrator/n1/sad\">سعد بن عبد الله</a>",
+                ChainLinks.render(chain, raw, links, ""));
+    }
+
+    @Test
     void aSpanWhoseTextMovedIsDropped() {
         String raw = RAW.replace("abu Ja'far", "abu Jafar!");
         assertEquals(raw, ChainLinks.linkBody(raw, raw, imam(), ""));

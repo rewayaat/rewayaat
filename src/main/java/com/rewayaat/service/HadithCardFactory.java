@@ -122,13 +122,13 @@ public class HadithCardFactory {
         // languages cannot disagree about the same isnād (see chain_links_en.py).
         Object chainLinksEn = source.get("chain_links_en");
         row.put("englishChain", ChainLinks.render(str(segmented.get("englishChain")),
-                chainLinksEn, locale.prefix()));
+                source.get("english"), chainLinksEn, locale.prefix()));
         // The names the English links place outside the chain block (see ChainLinks.linkBody).
         row.put("english", ChainLinks.linkBody(
                 firstNonBlank(str(segmented.get("englishContent")), str(source.get("english"))),
                 str(source.get("english")), chainLinksEn, locale.prefix()));
         row.put("arabicChain", ChainLinks.render(str(segmented.get("arabicChain")),
-                chainLinks, locale.prefix()));
+                source.get("arabic"), chainLinks, locale.prefix()));
         String arabicBody = firstNonBlank(str(segmented.get("arabicContent")), str(source.get("arabic")));
         row.put("arabic", ChainLinks.linkBody(arabicBody, str(source.get("arabic")), chainLinks,
                 locale.prefix()));

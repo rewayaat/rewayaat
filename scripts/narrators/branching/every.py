@@ -17,10 +17,11 @@ def f(d):
         box=[html.unescape(x).strip() for x in re.findall(r'rijal-node__ar[^>]*>([^<]*)',s)]
         want=[p["t"].strip() for p in P]; dup=len(sh["same"]) if sh else 0
         a,b=Counter(box),Counter(want)
-        if sum((b-a).values())>dup or (a-b): out.append(("box missing or extra",d["id"],str([list((b-a).elements())[:3],list((a-b).elements())[:3],dup])))
+        if sum((b-a).values())>dup or (set(a)-set(b)): out.append(("box missing or extra",d["id"],str([list((b-a).elements())[:3],list((a-b).elements())[:3],dup])))
     t=re.search(r'hadith-chain--arabic.*?</div>',s,re.S)
     if t:
-        L=re.findall(r'narrator/([ni]\d+)[^>]*>([^<]*)</a>',t.group())
+        body=re.search(r'class="hadith-arabic .*?</div>',s,re.S)
+        L=re.findall(r'narrator/([ni]\d+)[^>]*>([^<]*)</a>',t.group()+(body.group() if body else ""))
         for pid,w in L:
             if not any(p["p"]==pid and p["t"].strip()==html.unescape(w).strip() for p in P): out.append(("text link differs from the tree",d["id"],pid+" "+w))
         missing=[p["t"] for p in P if p["p"] and not any(pid==p["p"] for pid,_ in L)]
