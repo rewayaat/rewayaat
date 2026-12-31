@@ -24,6 +24,12 @@ VERBS = {"حدثنا", "حدثني", "حدثه", "حدثهم", "اخبرنا", "
 _MARK = "\u064b-\u0652\u0670\u0640"
 _DIPTOTE = {"احمد", "ابراهيم", "اسماعيل", "اسحاق", "يونس", "يوسف", "يعقوب", "يحيي", "عثمان",
             "عمر", "سليمان", "صفوان", "معاويه", "معاوية", "حمزة", "طلحة", "زرارة", "فضالة"}
+#: «سهل وعلي عن أبيه»: the father is ʿAlī's alone. «عن أبيهما» is the father of both.
+HIS_KIN = {"ابيه", "جده", "عمه", "اخيه", "خاله", "امه", "ابنه"}
+THEIR_KIN = {"ابيهما", "ابويهما", "ابيهم", "جدهما", "عمهما", "اخيهما"}
+#: Seen this many times more often with a man further on than with the next one, a narrator is
+#: not taken to be handing on to the next one.
+RATHER = 5
 #: A pair of men has to be seen this often in unbranched chains to count.
 SEEN = 1
 #: And a man has to open this many of a book's chains to count as its compiler's own source.
@@ -41,6 +47,11 @@ class Evidence:
     def took(self, upper, lower):
         pair = (who(upper), who(lower))
         return self.pairs[pair] >= SEEN or pair in self.stated
+
+    def rather(self, upper, lower, later):
+        """Whether he is known from `later` so much more than from `lower` that `lower` is in doubt."""
+        near, far = self.pairs[who(upper), who(lower)], self.pairs[who(upper), who(later)]
+        return far > 0 and far >= RATHER * near and (who(upper), who(lower)) not in self.stated
 
     def opens(self, book, step):
         return self.heads[book, who(step)] >= HEADS
@@ -122,7 +133,8 @@ def steps_of(chain, people):
 
 def joins(chain, steps):
     """How each step is tied to the one before: `rel` "from", "and" or "or", and what stands by it."""
-    found = [{"rel": "head", "together": False, "verb": False, "again": False}]
+    found = [{"rel": "head", "together": False, "verb": False, "again": False,
+              "said": False}]
     for before, step in zip(steps, steps[1:]):
         gap = [cm.bare(m.group()) for m in cm.WORD.finditer(chain[before["e"]:step["s"]])]
         gap = [w for w in gap if w]
@@ -144,7 +156,8 @@ def joins(chain, steps):
                     rel = "and"
         found.append({"rel": rel, "together": any(w in TOGETHER for w in gap),
                       "verb": any(w in VERBS or w[1:] in VERBS for w in gap),
-                      "again": any("رويت" in w for w in gap)})
+                      "again": any("رويت" in w for w in gap),
+                      "said": gap == ["قال"]})
     return found
 
 
@@ -156,6 +169,8 @@ def read(chain, people, book, evidence, hide_together=False):
         for tie in ties:
             tie["together"] = False
     total = len(steps)
+    governed = bool(steps) and "عن" in [cm.bare(m.group()).lstrip("و")
+                                       for m in cm.WORD.finditer(chain[:steps[0]["s"]])]
     to = [set() for _ in steps]
     above = [set() for _ in steps]
     alt, unclear, why = [], set(), {}
@@ -170,8 +185,14 @@ def read(chain, people, book, evidence, hide_together=False):
     open_ends, waiting = {0} if steps else set(), []
     for at in range(1, total):
         tie = ties[at]
+        if tie["said"] and any(one_man(steps[k], steps[at]) for k in range(at)):
+            unclear.add(at)                  # «قال عتاب بن محمد: وحدثنا…»: an earlier man speaks again
+            why[at] = "speaks again"
+            closed |= open_ends
+            open_ends = {at}
+            continue
         if tie["rel"] == "from":
-            joined = _meeting(at, open_ends, waiting, steps, ties, to, evidence, why, same, disputed)
+            joined = _meeting(at, open_ends, waiting, steps, ties, to, evidence, why, disputed)
             for upper in sorted(open_ends | joined):
                 link(upper, at)
             open_ends = {at}
@@ -190,19 +211,30 @@ def read(chain, people, book, evidence, hide_together=False):
                 alt[-1].append(at)
             else:
                 alt.append([before, at])
-            beside, reason = True, "or"
+            uppers, shares, reason = above[before], True, "or"
         else:
-            beside, reason = _beside(at, steps, ties, above, waiting, book, evidence)
+            uppers, shares, reason = _attach(
+                at, steps, ties, above, book, evidence, governed,
+                bool(_printed_again({before}, at, steps, ties)))
         why[at] = reason
-        if beside is None:
+        if uppers is None:
             unclear.add(at)
-        if beside:
-            for upper in sorted(above[before]):
-                link(upper, at)
+        for upper in sorted(uppers or ()):
+            link(upper, at)
+        if shares:
             open_ends.add(at)
+            continue
+        # «… عن ابن أبي عمير ومحمد بن يحيى عن أحمد جميعا عن ابن أبي عمير»: one man printed
+        # twice. Where he stands again is where his route joins, whatever a later word joins.
+        again = _printed_again(open_ends, at, steps, ties)
+        if again:
+            same.update(again)
+            why.update(dict.fromkeys(again, "same man"))
+        elif reason == "restart":
+            closed |= open_ends              # «ورويته عن…»: the route before it is complete
         else:
             waiting.append(open_ends)
-            open_ends = {at}
+        open_ends = {at}
     for group in waiting:
         unclear |= {end for end in group if not to[end]}
     for first in sorted(same, reverse=True):
@@ -218,6 +250,30 @@ def read(chain, people, book, evidence, hide_together=False):
     return result
 
 
+def _printed_again(ends, at, steps, ties):
+    """{his place: his later place} where the last man of a route is named again further on."""
+    if len(ends) != 1:
+        return {}
+    end = min(ends)
+    for later in range(at + 1, len(steps)):
+        if ties[later]["rel"] == "second chain":
+            return {}
+        if one_man(steps[end], steps[later]):
+            return {end: later}
+    return {}
+
+
+def one_man(first, second):
+    """Whether two steps name one man: the same person, or one name the opening of the other."""
+    if first.get("p") and second.get("p"):
+        return first["p"] == second["p"]
+    if first.get("k") not in ("name", "imam") or second.get("k") not in ("name", "imam"):
+        return False                         # «أبيه» twice is two fathers
+    short, long = sorted(([cm.bare(w) for w in step["t"].split()] for step in (first, second)),
+                         key=len)
+    return len(short) > 1 and long[:len(short)] == short
+
+
 def _next_tie(ties, at):
     """The next step a «عن» or a verb introduces after `at`, stopping at another «و»."""
     for place in range(at + 1, len(ties)):
@@ -226,53 +282,95 @@ def _next_tie(ties, at):
     return None
 
 
-def _beside(at, steps, ties, above, waiting, book, evidence):
-    """Whether the man after «و» stands beside the one before him. None where nothing says."""
+def _route_above(place, above):
+    """Everyone the report passed through on its way to this step, nearest first."""
+    found, level = [], sorted(above[place])
+    while level:
+        found += [u for u in level if u not in found]
+        level = sorted({u for low in level for u in above[low]})
+    return found
+
+
+def _attach(at, steps, ties, above, book, evidence, governed, again):
+    """Where the man after «و» belongs: (the men who took from him, whether the man before him
+    goes on to the same source, the reason). The first is None where nothing settles it.
+
+    He can stand beside the man before him, or beside anyone further up, or open a route from the
+    compiler. «محمد بن يعقوب عن عدة عن سهل وعلي عن أبيه» puts ʿAlī in the genitive for al-Kulaynī's
+    sake, not for Sahl's, so a genitive rules out the compiler and nothing more — and not even
+    him where the chain itself opens on «عن» (`governed`). `again` says the man before him is
+    printed again further on, which is a route of his own and not a pair.
+    """
     before = at - 1
     if ties[at]["again"]:
-        return False, "restart"
-    if cm.bare(steps[at]["t"].split()[0]) in ("غيره", "غيرهما", "غير"):
-        return True, "others"
-    if {"ابنا", "ابني"} & {cm.bare(w) for w in steps[at]["t"].split()[1:]}:
-        return True, "brothers"             # «الحسن ومحمد ابنا علي بن يوسف»
-    if not above[before]:
-        return True, "pair"                 # both are the compiler's own sources
-    if ties[at]["rel"] == "and" and ties[at]["verb"]:
-        return False, "new report"          # «وحدثنا فلان»
-    mine = case(steps[at]["t"])
-    subject = ties[before]["verb"]
-    under = any(evidence.took(steps[u], steps[at]) for u in above[before])
-    heads = evidence.opens(book, steps[at])
-    if mine == "N" and not subject:
-        return False, "case, against evidence" if under and not heads else "case"
-    if mine == "G":
-        return True, "case, against evidence" if heads and not under else "case"
-    if at == len(steps) - 1:
-        return True, "pair"
+        return set(), False, "restart"
+    near = set(above[before])
+    words = {cm.bare(w) for w in steps[at]["t"].split()}
+    if words & {"غيره", "غيرهما", "غير"}:
+        return near, True, "others"
+    if {"ابنا", "ابني"} & words:
+        return near, True, "brothers"        # «الحسن ومحمد ابنا علي بن يوسف»
     lower = _next_tie(ties, at)
-    # Without vowels: his place is told by who else opens this book, and by whom the man above
-    # is known to take from.
-    if ties[lower]["together"] if lower else False:
-        return (True, "marked") if under or not heads else (None, "start?")
-    if under and not heads:
-        return True, "attested"
-    if heads and not under:
-        return False, "heads"
-    if lower and evidence.took(steps[before], steps[lower]) and not heads:
-        return True, "attested"
-    return None, "start?"
+    if lower is None:
+        return near, True, "end pair"        # nobody after them: the chain ends on men side by side
+    if ties[at]["verb"]:
+        return set(), False, "new report"    # «وحدثنا فلان»
+    kin = cm.bare(steps[lower]["t"].split()[0])
+    if kin in THEIR_KIN:
+        return near, True, "their father"
+    his = kin in HIS_KIN and lower == at + 1
+    mark = next((k for k in range(at + 1, len(ties)) if ties[k]["together"]
+                 and not any(t["rel"] != "from" for t in ties[at + 1:k + 1])), None)
+    # The text joins him further on than this, or the next man is the other's own father.
+    waits = his or mark is not None and mark > lower
+    onward = any(evidence.rather(steps[before], steps[lower], steps[k])
+                 for k in range(lower + 1, len(steps)))
+    if not near:                             # both are the compiler's own sources
+        if onward and not waits and mark is None:
+            return None, False, "join?"
+        return near, not waits, "pair"
+    route = _route_above(before, above)
+    mine = case(steps[at]["t"])
+    known = [u for u in route if evidence.took(steps[u], steps[at])]
+    heads = evidence.opens(book, steps[at])
+    if mine == "N" and not ties[before]["verb"]:
+        if known and not heads:
+            return None, False, "start?"
+        return set(), False, "case"
+    can_open = mine != "G" or governed
+    spots = []                               # the places the evidence allows
+    if set(known) & near and not again:
+        spots.append(near)
+    spots += [{u} for u in known if u not in near]
+    if can_open and heads:
+        spots.append(set())
+    shared = not onward and not his and evidence.took(steps[before], steps[lower])
+    reason = "attested"
+    if not spots and not can_open and set(route) == near:
+        spots, reason = [near], "case"       # the genitive leaves one place only
+    elif not spots and again and can_open:
+        spots, reason = [set()], "same man"
+    elif not spots and not again and mark is not None and mark == lower:
+        spots, reason = [near], "marked pair"    # «صفوان وفضالة جميعا عن…»
+    elif not spots and not again and shared and not waits:
+        spots, reason = [near], "shared"     # the man before him is known to take from the next
+    if len(spots) > 1 and near in spots and shared and evidence.took(steps[at], steps[lower]):
+        spots = [near]                       # both men are known to take from the next
+    if len(spots) != 1:
+        return None, False, "start?"
+    if not spots[0]:
+        return set(), False, "heads"
+    if spots[0] != near:
+        return spots[0], False, reason
+    if shared or mark is not None and mark == lower:
+        return near, not waits, reason
+    if waits or onward or again:
+        return near, False, reason
+    return near, True, reason + ", alone"    # nothing says he goes anywhere but with his neighbour
 
 
-def _meeting(at, open_ends, waiting, steps, ties, to, evidence, why, same, disputed):
+def _meeting(at, open_ends, waiting, steps, ties, to, evidence, why, disputed):
     """The ends of earlier routes that come together at this step; they leave `waiting`."""
-    for group in list(waiting):
-        # «… عن ابن أبي عمير ومحمد بن يحيى عن أحمد جميعا عن ابن أبي عمير»: one man printed twice.
-        for place in [at, *sorted(open_ends)]:
-            if len(group) == 1 and who(steps[place]) == who(steps[min(group)]):
-                same[min(group)] = place
-                why[min(group)] = "same man"
-                waiting.remove(group)
-                break
     if not waiting:
         return set()
     if ties[at]["together"]:
@@ -327,6 +425,9 @@ def _joins_here(end, at, open_ends, steps, to, evidence, disputed):
             up.setdefault(lower, []).append(upper)
     if not evidence.took(steps[end], steps[at]) or end in disputed:
         return None
+    kin = min(open_ends)
+    if (len(open_ends) == 1 and kin == end + 2 and cm.bare(steps[kin]["t"].split()[0]) in HIS_KIN):
+        return "past his father"             # «سهل وعلي عن أبيه عن ابن محبوب»
     if {_depth(end, up)} == {_depth(other, up) for other in open_ends}:
         return "attested+equal"
     disputed.add(end)                        # he could have joined here; a later step proves nothing

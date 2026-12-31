@@ -64,6 +64,37 @@ def test_a_man_printed_twice_does_not_narrate_from_himself():
     assert got["to"] == [[1], [2], [6], [4], [5], [6], []]
 
 
+def test_a_man_named_again_outweighs_a_later_together():
+    chain = ("حدثنا سعد عن أبان بن أبي عياش عن سليم بن قيس الهلالي، وحدثنا محمد بن الحسن عن الصفار "
+             "عن يعقوب بن يزيد وإبراهيم بن هاشم جميعا عن أبان بن أبي عياش عن سليم بن قيس الهلالي")
+    got = cs.read(chain, [], "Al-Khiṣāl", cs.Evidence())
+    assert got["same"] == [[2, 8]] and got["to"][5] == [7] and got["to"][6] == [7]
+
+
+def test_a_restarted_route_is_complete_before_it():
+    got = cs.read("عن أبي عن سعد عن العلاء بن رزين. ورويته عن محمد بن الحسن عن الصفار عن صفوان", [], "", cs.Evidence())
+    assert got["to"] == [[1], [2], [], [4], [5], []] and got["closed"] == [2] and not got["unclear"]
+
+
+def test_a_genitive_can_belong_to_a_man_further_up():
+    # al-Kulayni took from both the idda and Ali; the genitive does not put Ali beside Sahl.
+    chain = "محمد بن يعقوب عن محمد بن إسماعيل عن الفضل بن شاذان وأبي علي الأشعري عن محمد بن عبد الجبار جميعا عن صفوان بن يحيى عن حماد"
+    known = seen(("~محمد بن يعقوب", "~ابي علي الاشعري"))
+    got = cs.read(chain, [], "Tahdhīb al-Aḥkām", known)
+    assert got["to"] == [[1, 3], [2], [5], [4], [5], [6], []]
+    assert cs.read(chain, [], "Tahdhīb al-Aḥkām", cs.Evidence())["unclear"]
+
+
+def test_more_than_one_is_not_a_name():
+    got = cs.read("سعد عن ابن أبي عمير عن غير واحد عن أبي عبد الله", [], "", cs.Evidence())
+    assert got["form"] == "single" and len(got["steps"]) == 4
+
+
+def test_ali_after_a_blessing_is_still_a_man():
+    got = cs.read("سَهْلٌ عَنْ أَبِي عَبْدِ الله (عَلَيْهِ السَّلام) وَعَلِيُّ بْنُ إِبْرَاهِيمَ عَنْ يُونُسَ", [], "", cs.Evidence())
+    assert len(got["steps"]) == 4
+
+
 def test_the_men_after_mithluhu_are_another_chain():
     got = cs.read("علي عن أبيه عن محمد بن علي مثله. علي بن إبراهيم عن أبيه عن حماد", [], "", cs.Evidence())
     assert got["to"] == [[1], [2], [], [4], [5], []] and got["closed"] == [2]
@@ -100,6 +131,23 @@ def test_brothers_share_the_step():
 def test_a_chain_that_ends_on_two_men():
     got = read("tahdhib_3_771")
     assert got["to"][-3:] == [[len(got["to"]) - 2, len(got["to"]) - 1], [], []]
+
+
+def test_a_chain_that_ends_on_three_men():
+    got = cs.read("حماد عن حريز عن زرارة وبكير ومحمد بن مسلم", [], "", cs.Evidence())
+    assert got["to"] == [[1], [2, 3, 4], [], [], []] and got["form"] == "branched"
+
+
+def test_his_father_is_not_the_other_mans():
+    chain = "سهل بن زياد وعلي بن إبراهيم عن أبيه عن ابن محبوب عن علي بن رئاب"
+    got = cs.read(chain, [], "Al-Kāfi", seen(("~سهل بن زياد", "~ابن محبوب")))
+    assert got["to"] == [[3], [2], [3], [4], []] and not got["unclear"]
+    assert cs.read(chain, [], "Al-Kāfi", cs.Evidence())["unclear"] == [0]
+
+
+def test_their_father_is_the_father_of_both():
+    got = cs.read("سعد عن يوسف بن محمد وعلي بن محمد عن أبويهما عن الحسن بن علي", [], "", cs.Evidence())
+    assert got["to"] == [[1, 2], [3], [3], [4], []] and not got["unclear"]
 
 
 def test_three_of_the_compilers_own_sources():

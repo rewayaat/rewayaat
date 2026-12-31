@@ -79,6 +79,8 @@ JOINERS = {
     # the chain — was read as prose. 139 chains say it this way, al-Ṭūsī's Ghayba most of
     # them, and a pointer in the chain below was then answered with the second man.
     "روى", "وروى", "رواه", "ورواه",
+    # «ورويته عن محمد بن الحسن»: al-Ṣadūq opening a second route to the same book.
+    "رويته", "ورويته", "رويت", "ورويت",
     "الاسناد", "الاسنادين", "مثله", "نحوه", "جميعا", "معا", "كلهم", "قالا", "قالوا",
     # the words that end a chain and open the body
     "قال", "فقال", "قالت", "قلت", "يقول", "انه", "اني", "ان", "في", "ثم", "وقال",
@@ -125,7 +127,7 @@ SALUTATION = {
 }
 
 # Chain conventions standing for unnamed people. Nobody to link.
-COLLECTIVE = {"بعض", "عدة", "اصحابنا", "اصحابه", "اصحابي", "واحد", "غير", "غيره", "رجل",
+COLLECTIVE = {"بعض", "عدة", "اصحابنا", "اصحابه", "اصحابي", "واحد", "غير", "غيره", "غيرهما", "رجل",
               "رجال", "جماعة", "ذكره", "الكوفيين", "اخبرني بعض", "اصحاب", "عدتي"}
 
 # Words no name contains. When the chain's «عن» is the preposition "about" rather than the
@@ -220,13 +222,16 @@ LIFE_VERB = {bare(w) for w in LIFE_VERB}
 #: safe: what is left of it without the «و» is no word at all.
 with open(f"{W}/scripts/data/narrators/name_openers.json") as _handle:
     NAME_WORDS = frozenset(bare(w) for w in json.load(_handle)["words"])
+#: Whole words that only look like «و» and a name: «غير واحد» is not «غير» and a man named Aḥad.
+WHOLE = {bare(w) for w in ("واحد", "وضوء", "وهبة", "وسلم", "وعلم", "والد", "ووالد", "وجدة", "وهما")}
+KINDRED = {bare(w) for w in ("آله", "أهل", "آبائه", "أهله")}
 OTHERS = {bare(w) for w in ("غيره", "غيرهما", "غير", "جماعة", "عدة", "بعض")}
 
 
 def beside(folded):
     """Whether a word is «و» written onto the name of another man."""
     rest = folded[1:]
-    return folded.startswith("و") and (rest in OPENERS or rest in NAME_WORDS or rest in OTHERS)
+    return folded.startswith("و") and folded not in WHOLE and (rest in OPENERS or rest in NAME_WORDS or rest in OTHERS)
 
 
 def blessed_run(run):
@@ -585,7 +590,9 @@ def segment(chain):
         if folded in ("و", "او"):
             close()
             continue
-        if run and beside(folded) and not (folded == bare("وعلى") and blessed_run(run)):
+        if run and beside(folded) and not (
+                folded == bare("وعلى") and blessed_run(run) and folded_all[at + 1:at + 2]
+                and folded_all[at + 1] in KINDRED):
             # a co-narrator standing beside the one before him
             close()
             start += word.index("و") + 1

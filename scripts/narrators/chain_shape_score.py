@@ -29,7 +29,7 @@ def _reading(row):
     """The shape, and the shape read with «جميعا» hidden where the text has it."""
     shape = cs.read(row["chain"], row["people"], row["book"], EVIDENCE)
     blind = None
-    if shape["form"] != "single" and "marked" in shape["why"].values():
+    if shape["form"] != "single" and "جميعا" in cs.cm.bare(row["chain"]):
         blind = cs.read(row["chain"], row["people"], row["book"], EVIDENCE, hide_together=True)
     return shape, blind
 
@@ -85,15 +85,18 @@ def main():
         if blind is None:
             continue
         vowels = "vowels" if any(cs.case(s["t"]) for s in shape["steps"][:2]) else "no vowels"
-        marked = {int(k) for k, v in shape["why"].items() if v == "marked"}
-        for at in marked:
-            reason = blind["why"].get(str(at), "open")
-            if at in blind["unclear"]:
+        # Each «و»: who took from the man after it, and where the man before it went.
+        for at, tie in enumerate(cs.joins(row["chain"], shape["steps"])):
+            if tie["rel"] != "and" or {at, at - 1} & set(shape["unclear"]):
+                continue
+            reason = blind["why"].get(str(at), "?") + " / " + blind["why"].get(str(at - 1), "with him")
+            if {at, at - 1} & set(blind["unclear"]):
                 left[vowels] += 1
-            elif blind["to"][at] == shape["to"][at]:
-                right[reason, vowels] += 1
-            else:
-                wrong[reason, vowels] += 1
+                continue
+            same = blind["to"][at - 1] == shape["to"][at - 1] and all(
+                (at in one) == (at in two) for one, two in zip(blind["to"], shape["to"]))
+            (right if same else wrong)[reason, vowels] += 1
+            if not same:
                 bad.append((row["id"], reason, at))
     if out:
         out.close()
@@ -106,7 +109,8 @@ def main():
     for key in sorted(set(right) | set(wrong)):
         total = right[key] + wrong[key]
         print(f"  {key}: {right[key]}/{total} = {100 * right[key] / total:.1f}%")
-    for item in bad[:25]:
+    print("all", sum(right.values()), "right", sum(wrong.values()), "wrong")
+    for item in bad[:40]:
         print("  wrong:", *item)
 
 
