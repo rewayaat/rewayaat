@@ -74,3 +74,25 @@ Joins: plain pair 2,102; marked "together" 1,409; pair at the end 798; strong ru
 ## R5. Completeness check
 Every word in a chain starting with و that the parser did not explain: 913 distinct words, 3,427 uses, 1,760 hadith not already listed. Most are not names (وجل, وما, وثلاثمائة), but real misses sit there (ووهيب, وغيرهما, والسري, ومحرز). 28 chains say "together" with no "and" found; at least 8 of 14 sampled were real misses.
 Second-chain candidates after the text: 230, mixed with false matches.
+
+## R6. Phase 1 results (2026-12-31)
+Reader: `scripts/narrators/chain_shape.py`; scorer: `chain_shape_score.py`. Final output: `shapes6.jsonl`, `score6.txt` in the working folder.
+
+| | chains |
+|---|---|
+| straight | 35,997 |
+| split, settled by rule | 3,876 |
+| split, left open for reading | 968 |
+| structurally invalid | 0 |
+
+Answer key («جميعا» hidden, every «و» scored): 1,211 right, 17 wrong (98.6%), 278 left open. Most of the 17 cannot be settled without the hidden word. Reason groups under 98% are small (7 to 189 joins); the phase 2 audit samples them separately.
+A split chain here can still be body text or a biographical note («و كنيته أبو ضريس»); phase 2 sorts those out.
+
+**Reader trial**, 40 chains, two independent Sonnet readers:
+- same answer on 40 of 40;
+- main-model check of all 40: 39 right. The miss was a planted chain with «جميعا» removed, marked "likely".
+- cost: 78,303 and 78,577 tokens, about 75 seconds each.
+- both readers corrected a rule: a genitive after «محمد بن يعقوب عن A عن B» belongs to al-Kulayni as easily as to A.
+Limit: agreement between two readers of the same model is not proof. The audit in phase 3 stays.
+
+**Still to do in phase 1:** the 300-chain gold set read by hand (steps 4 and 5).

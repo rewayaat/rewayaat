@@ -8,7 +8,7 @@
 
 **Discovery evidence:** [`discovery-receipt.md`](2026-12-31-branching-chains/discovery-receipt.md) (R1–R5)
 
-**Status:** plan only. Each phase gets its own detailed step file when it starts; phase 1 is ready to be detailed.
+**Status:** approved 2026-12-31. Phase 1 reader built and scored (receipt R6); its gold set and phase 2 are next. Reading of the open chains waits for the user's go-ahead on cost.
 
 **Execution policy:** One PR per code phase. Ask before any agent reading, and before any production write. Change of a man's identity needs a rijal book's words behind it (standing rule, 2026-12-29). No AI attribution on commits.
 
@@ -40,6 +40,8 @@ A data model change is needed, but only an addition. No existing field changes m
   "at":  [3, 27, 50, 71, 80, 108, 130],
   "to":  [[1], [4], [3], [4], [5], [6], []],
   "alt": [],
+  "same": [],
+  "closed": [],
   "unclear": [],
   "why": {"2": "attested+equal"}
 },
@@ -48,6 +50,7 @@ A data model change is needed, but only an addition. No existing field changes m
 
 - `at`: start offset of each `chain_people` step (DEC-004). `to[i]`: the steps man *i* took from; `[]` ends the chain.
 - The example is al-Kafi 2:12 (offsets illustrative): Muhammad b. Yahya→Ahmad→Ibn Mahbub, and Ali b. Ibrahim→his father→Ibn Mahbub.
+- `same`: a man printed twice, `[first place, later place]`; drawn once. `closed`: where a route ends because another begins («ورويته», «مثله»).
 - `alt`: groups of steps joined by "or". `unclear`: steps whose join is unsettled; their `to` is `[]`.
 - `why`: per join, one of `marked`, `case`, `attested+equal`, `pair`, `read`.
 - `chain_form`: `branched` or `unclear`. For counting and monitoring.
@@ -73,7 +76,7 @@ A second chain printed after the text (R2) is a separate chain, not a branch. Ph
 
 **Files:** create `scripts/narrators/chain_shape.py`, `test_chain_shape.py`, `chain_shape_score.py`, `scripts/data/narrators/chain_shape_gold.json`; modify `chain_mentions.py` + `test_chain_mentions.py`.
 
-- [ ] **Step 1 (Exact): failing tests**, one per shape in R2, from real hadith. Contract:
+- [x] **Step 1 (Exact): failing tests**, one per shape in R2, from real hadith. Contract:
 
   ```python
   # shape(text, steps, evidence) -> {"to": [...], "alt": [...], "unclear": [...], "why": {...}}
@@ -86,8 +89,8 @@ A second chain printed after the text (R2) is a separate chain, not a branch. Ph
   def test_three_pairs_in_a_row():
       assert shape(*case("Man-La-Yahduruh-al-Faqih-Volume-5-Saduq:238"))["to"] == FAQIH_5_238
   ```
-- [ ] **Step 2 (Structured): split merged names** in `chain_mentions.py` («صفوان وفضالة» → two). Split when the word after و opens a name in the corpus. Never split وهب, وهيب, واصل, الوليد, واقد, وكيع, ولاد, وضاح, or «عالم الغيب والشهادة».
-- [ ] **Step 3 (Structured): decide each join in order**: "or" → "together" word → case ending → pair attested → two routes attested and equal length → otherwise `unclear`. Evidence counts come only from unbranched chains.
+- [x] **Step 2 (Structured): split merged names** in `chain_mentions.py` («صفوان وفضالة» → two). Split when the word after و opens a name in the corpus. Never split وهب, وهيب, واصل, الوليد, واقد, وكيع, ولاد, وضاح, or «عالم الغيب والشهادة».
+- [x] **Step 3 (Structured): decide each join in order**: "or" → "together" word → case ending → pair attested → two routes attested and equal length → otherwise `unclear`. Evidence counts come only from unbranched chains.
 - [ ] **Step 4 (Structured): gold set.** 300 chains read by hand, spread by book, shape, and vowels/no vowels. Not used to tune.
 - [ ] **Step 5: score** per rule and per book; drop any rule under 98% to "read".
 
@@ -111,9 +114,9 @@ A second chain printed after the text (R2) is a separate chain, not a branch. Ph
 
 ## Phase 3: Read the hard ones
 
-**Objective:** settle about 1,815 chains rules cannot.
+**Objective:** settle the 968 chains rules cannot (1,815 before phase 1).
 
-- [ ] **Step 1: trial batch of 40**, two independent readers (Sonnet), planted known answers. Report accuracy and tokens, then **ask before the rest**.
+- [x] **Step 1: trial batch of 40**, two independent readers (Sonnet), planted known answers. Report accuracy and tokens, then **ask before the rest**.
 - [ ] **Step 2: remaining batches.** Two readings each. They see text, steps and evidence, not the rule's guess. Agreement → accepted. Disagreement → main model reads. Still open → `unclear`.
 - [ ] **Step 3: audit** 150 accepted at random.
 

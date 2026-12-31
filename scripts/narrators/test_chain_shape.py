@@ -150,6 +150,19 @@ def test_their_father_is_the_father_of_both():
     assert got["to"] == [[1, 2], [3], [3], [4], []] and not got["unclear"]
 
 
+def test_one_shaykh_in_two_routes_keeps_each_routes_teacher():
+    chain = ("عن أبي عن سعد بن عبد الله والحميري جميعا عن أحمد بن محمد بن عيسى عن العلاء بن رزين. "
+             "ورويته عن أبي عن سعد بن عبد الله عن صفوان بن يحيى عن العلاء بن رزين")
+    got = cs.read(chain, [], "", cs.Evidence())
+    assert got["to"] == [[1, 2], [3], [3], [4], [], [6], [7], [8], []]
+    assert got["same"] == [[4, 8]]
+
+
+def test_a_longer_nasab_is_not_the_same_man():
+    assert not cs.one_man({"t": "أحمد بن محمد", "k": "name"}, {"t": "أحمد بن محمد بن أبي نصر", "k": "name"})
+    assert cs.one_man({"t": "سلام بن عبد الله", "k": "name"}, {"t": "سلام بن عبد الله الهاشمي", "k": "name"})
+
+
 def test_three_of_the_compilers_own_sources():
     got = read("kamil_690")
     assert got["to"][:3] == [[3], [3], [3]]

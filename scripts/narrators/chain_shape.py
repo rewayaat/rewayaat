@@ -254,10 +254,12 @@ def _printed_again(ends, at, steps, ties):
     """{his place: his later place} where the last man of a route is named again further on."""
     if len(ends) != 1:
         return {}
-    end = min(ends)
+    end, lower = min(ends), _next_tie(ties, at)
+    if lower is not None and lower == at + 1 and ties[lower]["together"]:
+        return {}                            # «سعد والحميري جميعا عن…»: a pair, wherever else he stands
     for later in range(at + 1, len(steps)):
-        if ties[later]["rel"] == "second chain":
-            return {}
+        if ties[later]["rel"] == "second chain" or ties[later]["again"]:
+            return {}                        # the next route has its own men
         if one_man(steps[end], steps[later]):
             return {end: later}
     return {}
@@ -271,7 +273,10 @@ def one_man(first, second):
         return False                         # «أبيه» twice is two fathers
     short, long = sorted(([cm.bare(w) for w in step["t"].split()] for step in (first, second)),
                          key=len)
-    return len(short) > 1 and long[:len(short)] == short
+    # «سلام بن عبد الله» and «سلام بن عبد الله الهاشمي» are one man; «أحمد بن محمد» and «أحمد بن
+    # محمد بن أبي نصر» need not be.
+    more = long[len(short):]
+    return len(short) > 1 and long[:len(short)] == short and not (more and more[0] in cm.LINK)
 
 
 def _next_tie(ties, at):
