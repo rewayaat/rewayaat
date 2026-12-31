@@ -3,6 +3,7 @@ package com.rewayaat.service;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.rewayaat.core.CorpusKinds;
 import com.rewayaat.core.ChainLinks;
+import com.rewayaat.core.ChainShape;
 import com.rewayaat.core.HadithDisplaySegmenter;
 import com.rewayaat.core.ImamInBody;
 import com.rewayaat.core.KulayniGroups;
@@ -52,6 +53,8 @@ public class HadithCardFactory {
                 // panel from chain_people, so the omission read as "the panel works, the
                 // chain is plain text" rather than as a missing field.
                 "chain_people", "chain_links", "chain_links_en",
+                // Whom each man took from, on the chains that split.
+                ChainShape.FIELD,
                 // What we changed in a publisher's text, shown by the "Edited" label.
                 "publisher_edits"));
         for (String field : translated) {
@@ -143,7 +146,8 @@ public class HadithCardFactory {
         row.put("similarCount", source.get("llm_similar") instanceof List<?> l ? l.size() : 0);
         row.put("shareUrl", baseUrl + "/hadith/" + id);
         addChain(row, KulayniGroups.name(source.get("chain_people"), str(source.get("book")),
-                str(source.get("arabic")), locale.prefix()), str(row.get("arabic")), locale);
+                str(source.get("arabic")), locale.prefix()), source.get(ChainShape.FIELD),
+                str(row.get("arabic")), locale);
         // The generated share card, in the two themes the share menu offers. Dark is the
         // default and is what og:image points at; light exists for the newsletter, whose
         // templates are white.
@@ -173,9 +177,10 @@ public class HadithCardFactory {
      * joint is a property of the pair, not of one link, so it is decided here once and the
      * stylesheet only draws it.
      */
-    private static void addChain(Map<String, Object> row, Object stored, String body,
+    private static void addChain(Map<String, Object> row, Object stored, Object shape, String body,
                                  PageLocale locale) {
         List<Map<String, Object>> links = new ArrayList<>();
+        List<Integer> offsets = new ArrayList<>();
         int identified = 0;
         int notFound = 0;
         int groups = 0;
@@ -192,6 +197,7 @@ public class HadithCardFactory {
                 if (words.isBlank()) {
                     continue;
                 }
+                offsets.add(raw.get("s") instanceof Number n ? n.intValue() : -1);
                 String person = str(raw.get("p"));
                 String slug = str(raw.get("g"));
                 String declared = str(raw.get("k"));
@@ -301,6 +307,14 @@ public class HadithCardFactory {
             row.put("chainEndsInBody", ends);
         }
         row.put("chain", links);
+        List<ChainShape.Block> blocks = shape == null ? null : ChainShape.blocks(shape, offsets);
+        if (blocks != null) {
+            row.put("chainBlocks", ChainShape.draw(blocks, links));
+            row.put("chainSplits", ChainShape.splits(blocks));
+        }
+        // A shape that no longer fits its chain: the names still stand, the line does not.
+        row.put("chainUndrawn", shape != null && blocks == null);
+        row.put("chainUnsettled", ChainShape.unsettled(shape));
         // The rail badge used to count only the steps the cutter called names, so a chain
         // written out as the fourteen — every step of it an Imam — showed 3 beside a panel
         // whose first words are "9 links". The badge counts what the panel draws.

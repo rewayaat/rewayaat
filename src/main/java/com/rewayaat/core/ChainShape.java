@@ -1,0 +1,297 @@
+package com.rewayaat.core;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+
+/**
+ * Lays out an isnād that splits as nested blocks the page can draw.
+ *
+ * <p>{@code chain_shape.to} says, for each man, whom he took from. A chain drawn from that is
+ * a graph; a reader wants "these two, side by side, both from him". This turns the one into
+ * the other: a list of blocks, each a man or a split, and each split a list of arms that are
+ * themselves lists of blocks.
+ *
+ * <p>A shape that does not fit the steps it is drawn over, or that cannot be laid out without
+ * saying something the text does not, gives {@code null}, and the caller must not draw lines.
+ */
+public final class ChainShape {
+
+    public static final String FIELD = "chain_shape";
+
+    /** Every arm is one man: the text names them together. */
+    public static final String TOGETHER = "together";
+    /** At least one arm runs through several men before it meets the others. */
+    public static final String ROUTES = "routes";
+    /** «أو»: the narrator was not sure which. */
+    public static final String EITHER = "either";
+
+    /** One man, or one split. For a man {@code arms} is empty; for a split {@code step} is -1. */
+    public record Block(int step, String style, List<List<Block>> arms, boolean meets) {
+        static Block man(int step) {
+            return new Block(step, "man", List.of(), false);
+        }
+
+        public boolean isMan() {
+            return step >= 0;
+        }
+    }
+
+    private final List<Set<Integer>> to;
+    private final List<Set<Integer>> either;
+
+    private ChainShape(List<Set<Integer>> to, List<Set<Integer>> either) {
+        this.to = to;
+        this.either = either;
+    }
+
+    /**
+     * The blocks for a stored shape, or null.
+     *
+     * @param stored  the {@code chain_shape} object
+     * @param offsets where each drawn step starts, which must be the offsets the shape was made for
+     */
+    public static List<Block> blocks(Object stored, List<Integer> offsets) {
+        if (!(stored instanceof Map<?, ?> shape) || !offsets.equals(numbers(shape.get("at")))
+                || unsettled(shape)
+                || !(shape.get("to") instanceof List<?> edges) || edges.size() != offsets.size()) {
+            return null;
+        }
+        List<Set<Integer>> to = new ArrayList<>();
+        for (int i = 0; i < edges.size(); i++) {
+            Set<Integer> next = new TreeSet<>(numbers(edges.get(i)));
+            for (int n : next) {
+                if (n <= i || n >= edges.size()) {
+                    return null;
+                }
+            }
+            to.add(next);
+        }
+        List<Set<Integer>> either = groups(shape.get("alt"));
+        List<Set<Integer>> pairs = groups(shape.get("same"));
+
+        // A man the text prints twice is drawn once where that leaves a chain that can be
+        // drawn, and in both places where it does not.
+        List<Block> once = pairs.isEmpty() ? null : lay(merged(to, pairs), dropped(pairs), either);
+        return once != null ? once : lay(to, Set.of(), either);
+    }
+
+    /** Whether the text itself leaves open how the routes join. Nothing is drawn then, not even the sure part. */
+    public static boolean unsettled(Object stored) {
+        return stored instanceof Map<?, ?> shape && !numbers(shape.get("unclear")).isEmpty();
+    }
+
+    /** Whom each step took from, for the steps whose joint to the next man is drawn. */
+    private static List<Block> lay(List<Set<Integer>> to, Set<Integer> gone,
+                                   List<Set<Integer>> either) {
+        Set<Integer> first = new TreeSet<>();
+        for (int i = 0; i < to.size(); i++) {
+            if (!gone.contains(i)) {
+                first.add(i);
+            }
+        }
+        int men = first.size();
+        to.forEach(first::removeAll);
+        ChainShape shape = new ChainShape(to, either);
+        List<Block> out = shape.walk(first, Set.of());
+        // Every man once: a layout that lost one, or drew one twice, is not this chain.
+        return out != null && count(out) == men ? out : null;
+    }
+
+    private static int count(List<Block> blocks) {
+        int n = 0;
+        for (Block b : blocks) {
+            n += b.isMan() ? 1 : b.arms().stream().mapToInt(ChainShape::count).sum();
+        }
+        return n;
+    }
+
+    private static List<Set<Integer>> merged(List<Set<Integer>> to, List<Set<Integer>> pairs) {
+        List<Set<Integer>> out = new ArrayList<>();
+        to.forEach(t -> out.add(new TreeSet<>(t)));
+        for (Set<Integer> pair : pairs) {
+            int kept = pair.iterator().next();
+            for (int later : pair) {
+                if (later != kept) {
+                    out.get(kept).addAll(out.get(later));
+                    out.get(later).clear();
+                    out.forEach(t -> {
+                        if (t.remove(later)) {
+                            t.add(kept);
+                        }
+                    });
+                    out.get(kept).remove(kept);
+                }
+            }
+        }
+        return out;
+    }
+
+    private static Set<Integer> dropped(List<Set<Integer>> pairs) {
+        Set<Integer> gone = new HashSet<>();
+        for (Set<Integer> pair : pairs) {
+            pair.stream().skip(1).forEach(gone::add);
+        }
+        return gone;
+    }
+
+    /** Draws from the men in {@code at} down to, and not including, those in {@code stop}. */
+    private List<Block> walk(Set<Integer> at, Set<Integer> stop) {
+        List<Block> out = new ArrayList<>();
+        Set<Integer> now = new TreeSet<>(at);
+        for (int guard = 0; guard <= to.size(); guard++) {
+            if (now.isEmpty() || now.equals(stop)) {
+                return out;
+            }
+            if (now.size() == 1) {
+                int step = now.iterator().next();
+                out.add(Block.man(step));
+                now = to.get(step);
+                continue;
+            }
+            Set<Integer> meet = meeting(now, stop);
+            Set<Integer> region = below(now, meet);
+            List<Set<Integer>> parts = parts(region);
+            if (parts.size() < 2) {
+                return null;
+            }
+            List<List<Block>> arms = new ArrayList<>();
+            for (Set<Integer> part : parts) {
+                Set<Integer> heads = new TreeSet<>(now);
+                heads.retainAll(part);
+                List<Block> arm = heads.isEmpty() ? null : walk(heads, meet);
+                if (arm == null) {
+                    return null;
+                }
+                arms.add(arm);
+            }
+            boolean single = arms.stream().allMatch(a -> a.size() == 1 && a.get(0).isMan());
+            Set<Integer> heads = now;
+            String style = either.stream().anyMatch(e -> e.containsAll(heads)) ? EITHER
+                    : single ? TOGETHER : ROUTES;
+            out.add(new Block(-1, style, arms, !meet.isEmpty()));
+            now = meet;
+        }
+        return null;
+    }
+
+    /**
+     * Where the routes from {@code from} come back together: the nearest set of men that every
+     * route passes through and that every route enters whole. Usually one man; two where both
+     * of one pair took from both of the next. Empty where they never meet.
+     */
+    private Set<Integer> meeting(Set<Integer> from, Set<Integer> stop) {
+        List<Set<Integer>> candidates = new ArrayList<>();
+        for (int i = 0; i < to.size(); i++) {
+            candidates.add(Set.of(i));
+        }
+        to.stream().filter(t -> t.size() > 1).forEach(candidates::add);
+        if (!stop.isEmpty()) {
+            candidates.add(stop);
+        }
+        Set<Integer> best = Set.of();
+        int fewest = Integer.MAX_VALUE;
+        for (Set<Integer> c : candidates) {
+            if (c.stream().anyMatch(from::contains)) {
+                continue;
+            }
+            Set<Integer> region = below(from, c);
+            boolean whole = region.stream().allMatch(i -> {
+                Set<Integer> next = to.get(i);
+                boolean enters = next.stream().anyMatch(c::contains);
+                return enters ? next.equals(c) : !next.isEmpty();
+            });
+            if (whole && region.size() < fewest && parts(region).size() > 1) {
+                best = c;
+                fewest = region.size();
+            }
+        }
+        return best;
+    }
+
+    private Set<Integer> below(Set<Integer> from, Set<Integer> stop) {
+        Set<Integer> seen = new TreeSet<>();
+        List<Integer> queue = new ArrayList<>(from);
+        while (!queue.isEmpty()) {
+            int i = queue.remove(queue.size() - 1);
+            if (!stop.contains(i) && seen.add(i)) {
+                queue.addAll(to.get(i));
+            }
+        }
+        return seen;
+    }
+
+    /** The region split into the pieces no edge joins, in printed order. */
+    private List<Set<Integer>> parts(Set<Integer> region) {
+        List<Set<Integer>> parts = new ArrayList<>();
+        for (int i : region) {
+            Set<Integer> mine = new TreeSet<>(to.get(i));
+            mine.retainAll(region);
+            mine.add(i);
+            for (Set<Integer> part : List.copyOf(parts)) {
+                if (part.stream().anyMatch(mine::contains)) {
+                    mine.addAll(part);
+                    parts.remove(part);
+                }
+            }
+            parts.add(mine);
+        }
+        parts.sort((a, b) -> Integer.compare(a.iterator().next(), b.iterator().next()));
+        return parts;
+    }
+
+    private static List<Set<Integer>> groups(Object stored) {
+        List<Set<Integer>> out = new ArrayList<>();
+        if (stored instanceof Collection<?> items) {
+            items.forEach(i -> out.add(new TreeSet<>(numbers(i))));
+        }
+        out.removeIf(g -> g.size() < 2);
+        return out;
+    }
+
+    private static List<Integer> numbers(Object stored) {
+        List<Integer> out = new ArrayList<>();
+        if (stored instanceof Collection<?> items) {
+            for (Object i : items) {
+                if (i instanceof Number n) {
+                    out.add(n.intValue());
+                }
+            }
+        }
+        return out;
+    }
+
+    /** How many times the chain splits, counting splits inside splits. */
+    public static int splits(List<Block> blocks) {
+        int n = 0;
+        for (Block b : blocks) {
+            if (!b.isMan()) {
+                n += 1 + b.arms().stream().mapToInt(ChainShape::splits).sum();
+            }
+        }
+        return n;
+    }
+
+    /** The blocks as the template reads them, with each man's own link in place of his number. */
+    public static List<Map<String, Object>> draw(List<Block> blocks, List<Map<String, Object>> links) {
+        List<Map<String, Object>> out = new ArrayList<>();
+        for (Block b : blocks) {
+            Map<String, Object> one = new LinkedHashMap<>();
+            if (b.isMan()) {
+                one.put("link", links.get(b.step()));
+                one.put("index", b.step());
+            } else {
+                one.put("style", b.style());
+                one.put("meets", b.meets());
+                one.put("arms", b.arms().stream().map(a -> draw(a, links)).toList());
+            }
+            out.add(one);
+        }
+        return out;
+    }
+}

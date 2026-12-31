@@ -125,7 +125,7 @@
 
     function endsAt(body, brief) {
         var ends = body.querySelector("[data-rijal-ends]");
-        var last = body.querySelector(".rijal-link:last-child.rijal-link--imam");
+        var last = body.querySelector(".rijal__chain:not(.rijal__chain--arm) > .rijal-link:last-child.rijal-link--imam");
         if (!ends || !last || !brief) {
             return;
         }
@@ -141,7 +141,7 @@
                 fill(link, brief);
             }
         });
-        var last = body.querySelector(".rijal-link:last-child[data-rijal-id]");
+        var last = body.querySelector(".rijal__chain:not(.rijal__chain--arm) > .rijal-link:last-child[data-rijal-id]");
         if (last) {
             endsAt(body, held[last.getAttribute("data-rijal-id")]);
         }

@@ -14904,6 +14904,108 @@ a.rijal-link__words:focus-visible {
     font-size: 0.9rem;
 }
 
+/* A chain that splits (core/ChainShape). The arms sit in one box, because the box is the
+   statement: these are beside each other, not one after the other. The line leaves the box
+   once, at its foot, for the man they all took from. */
+.rijal-split {
+    position: relative;
+    margin-block-start: var(--rijal-gap);
+    padding: 0.55rem 0.6rem 0.6rem;
+    border: 1px solid rgba(200, 162, 61, 0.5);
+    border-radius: 10px;
+    background: rgba(10, 24, 44, 0.35);
+    container-type: inline-size;
+}
+
+.rijal__chain > .rijal-split:first-child {
+    margin-block-start: 0;
+}
+
+/* The line from the man above stops at the box, not in it. */
+.rijal-link:has(+ .rijal-split)::before {
+    height: calc(100% + var(--rijal-gap) - 0.9rem);
+}
+
+.rijal-split.is-meeting:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(var(--rijal-mark) / 2 - 2px);
+    top: 100%;
+    height: calc(var(--rijal-gap) + 0.5rem);
+    border-inline-start: 2px solid var(--rijal-line);
+}
+
+.rijal-split.is-meeting:not(:last-child):has(+ .rijal-split)::after {
+    height: var(--rijal-gap);
+}
+
+.rijal-split__label,
+.rijal-split__foot,
+.rijal-arm__label {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: #f3e5b8;
+}
+
+.rijal-split__label {
+    margin-block-end: 0.5rem;
+    font-weight: 700;
+}
+
+.rijal-split__foot {
+    margin-block-start: 0.55rem;
+    color: rgba(238, 243, 250, 0.82);
+}
+
+.rijal-arm__label {
+    margin-block-end: 0.35rem;
+    color: rgba(238, 243, 250, 0.82);
+}
+
+.rijal-split__arms {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+}
+
+.rijal-arm {
+    min-width: 0;
+}
+
+.rijal-split--routes > .rijal-split__arms > .rijal-arm + .rijal-arm {
+    padding-block-start: 0.6rem;
+    border-block-start: 1px solid rgba(238, 243, 250, 0.2);
+}
+
+.rijal-split--either {
+    border-style: dashed;
+}
+
+.rijal__chain--undrawn > .rijal-link::before {
+    display: none;
+}
+
+/* Side by side where there is room for two names; a phone or a narrow sidecar stacks them. */
+@container (min-width: 27rem) {
+    .rijal-split__arms {
+        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    }
+
+    .rijal-split--routes > .rijal-split__arms > .rijal-arm + .rijal-arm {
+        padding-block-start: 0;
+        border-block-start: 0;
+    }
+}
+
+[dir="rtl"] .rijal-split__label,
+[dir="rtl"] .rijal-split__foot,
+[dir="rtl"] .rijal-arm__label {
+    font-size: 0.95rem;
+}
+
 /* The assembly. Every link and connector is in the page from the first frame; these only
    animate it into place once, when the panel is first opened (rijal-chain.js adds
    .is-assembling and takes it away again, so returning to the tab does not replay it). */
