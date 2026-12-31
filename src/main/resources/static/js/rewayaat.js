@@ -5015,6 +5015,15 @@ function setupVue(query, page, sortFields) {
             narratorCapReached: function() {
                 this.syncNarratorSearchState();
             },
+            activeNarrators: {
+                immediate: true,
+                handler: function(ids) {
+                    window.chosenNarrators = (ids || []).slice();
+                    if (window.markChosenNarrators) {
+                        window.markChosenNarrators(window.chosenNarrators);
+                    }
+                }
+            },
             mobileViewport: function(mobile) {
                 // Widened past a phone with the sheet up: the panel is inline again.
                 if (!mobile && this.filterSheetOpen) {

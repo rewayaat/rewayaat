@@ -15182,6 +15182,13 @@ details.rijal-node:hover {
     line-height: 1.45;
 }
 
+/* The narrators being filtered by (narrator-preview.js, markChosen). The gold of a hover wins. */
+:root {
+    --chosen-wash: rgba(46, 139, 98, 0.22);
+    --chosen-node: #2b6b52;
+    --chosen-edge: #9adbb9;
+}
+
 /* The man under the pointer, wherever else he stands on this card. Thickened by its stroke and
    not its weight, which would widen the word and move the line under the pointer. */
 a.is-same-man {

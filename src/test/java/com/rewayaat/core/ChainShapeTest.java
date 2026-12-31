@@ -68,6 +68,13 @@ class ChainShapeTest {
     }
 
     @Test
+    void routesThatCrossAreEachWrittenOutWhole() {
+        // al-Kafi 3:382: the group's Ahmad took from both Muhammads, Ali's father from only one
+        assertEquals("(0 1 4|2 3 4|2 3 6) 5", shape(
+                List.of(l(1), l(4), l(3), l(4, 6), l(5), l(), l(7), l()), Map.of("same", List.of(l(5, 7)))));
+    }
+
+    @Test
     void aShapeMadeForOtherStepsIsRefused() {
         assertNull(ChainShape.blocks(Map.of("at", l(0, 9), "to", List.of(l(1), l())), l(0, 10)));
         assertNull(shape(List.of(l(1), l(0)), Map.of()));

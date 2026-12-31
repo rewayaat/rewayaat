@@ -106,6 +106,25 @@
     var shown = document.querySelector('[data-cf-shown]');
     var none = document.querySelector('[data-cf-none]');
 
+    /** Every way this chapter's chains spell each narrator, so the box finds any of them. */
+    var spellings = {};
+    if (sections.narrator) {
+        document.querySelectorAll('.hadith-entry .chain-name[href*="/narrator/n"]').forEach(function(name) {
+            var id = (/\/narrator\/(n\d+)/.exec(name.getAttribute('href')) || [])[1];
+            var said = fold(name.textContent.trim());
+            spellings[id] = spellings[id] || [];
+            if (said && spellings[id].indexOf(said) < 0) {
+                spellings[id].push(said);
+            }
+        });
+    }
+
+    function answersTo(option, query) {
+        return [fold(option.label)].concat(spellings[option.key] || []).some(function(name) {
+            return name.indexOf(query) >= 0;
+        });
+    }
+
     function labelOf(kind, key) {
         var section = sections[kind];
         if (!section) {
@@ -144,6 +163,11 @@
         entries.forEach(function(entry) {
             entry.el.hidden = visible.indexOf(entry) < 0;
         });
+
+        window.chosenNarrators = state.pins.narrator.slice();
+        if (window.markChosenNarrators) {
+            window.markChosenNarrators(window.chosenNarrators);
+        }
 
         var counts = { topic: {}, narrator: {} };
         visible.forEach(function(entry) {
@@ -201,7 +225,7 @@
             var count = counts[option.key] || 0;
             var isOffered = offered.indexOf(option) >= 0;
             var visible = isOffered && (query
-                ? fold(option.label).indexOf(query) >= 0
+                ? answersTo(option, query)
                 : pinned || state.expanded[kind] || shownCount < limit);
             if (visible && !pinned && !query) {
                 shownCount++;

@@ -263,6 +263,32 @@
         });
     }
 
+    /* The narrators the reader is filtering by, tinted wherever they stand in a chain. A style
+       rule and not a class on each name: cards and trees drawn later are covered by it too.
+       It goes by the narrator's page, so every spelling of the name is marked. */
+    var chosenSheet = null;
+
+    function markChosen(ids) {
+        if (!chosenSheet) {
+            chosenSheet = document.createElement("style");
+            document.head.appendChild(chosenSheet);
+        }
+        var names = (ids || []).filter(function (id) { return /^n\d{6}$/.test(id); }).map(function (id) {
+            return '.chain-name[href*="/narrator/' + id + '"]:not(.' + LIT + ")";
+        });
+        var under = function (scope) {
+            return names.map(function (name) { return scope + name; }).join(",");
+        };
+        chosenSheet.textContent = !names.length ? ""
+            : under(".hadith-card a") + "{background-color:var(--chosen-wash)!important;"
+                + "box-shadow:0 0 0 2px var(--chosen-wash)!important;-webkit-text-stroke:.4px currentColor}"
+            + under(".hadith-card .rijal a.rijal-node") + "{background-color:var(--chosen-node)!important;"
+                + "border-color:var(--chosen-edge)!important;box-shadow:0 0 0 1px var(--chosen-edge)!important}";
+    }
+    // A page's own script may know the choice before this one has loaded.
+    window.markChosenNarrators = markChosen;
+    markChosen(window.chosenNarrators);
+
     function narratorAt(target) {
         return target && target.closest ? target.closest('.hadith-card a[href*="/narrator/"]') : null;
     }

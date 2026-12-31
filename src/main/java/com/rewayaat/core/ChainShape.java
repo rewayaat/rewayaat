@@ -28,6 +28,7 @@ public final class ChainShape {
     public static final String TOGETHER = "together";
     /** At least one arm runs through several men before it meets the others. */
     public static final String ROUTES = "routes";
+    private static final int MOST_ROUTES = 6;
     /** «أو»: the narrator was not sure which. */
     public static final String EITHER = "either";
 
@@ -130,16 +131,22 @@ public final class ChainShape {
         to.forEach(first::removeAll);
         ChainShape shape = new ChainShape(to, either);
         List<Block> out = shape.walk(first, Set.of());
-        // Every man once: a layout that lost one, or drew one twice, is not this chain.
-        return out != null && count(out) == men ? out : null;
+        // A layout that lost a man is not this chain.
+        Set<Integer> drawn = new HashSet<>();
+        if (out != null) {
+            steps(out, drawn);
+        }
+        return drawn.size() == men && men > 0 ? out : null;
     }
 
-    private static int count(List<Block> blocks) {
-        int n = 0;
+    private static void steps(List<Block> blocks, Set<Integer> into) {
         for (Block b : blocks) {
-            n += b.isMan() ? 1 : b.arms().stream().mapToInt(ChainShape::count).sum();
+            if (b.isMan()) {
+                into.add(b.step());
+            } else {
+                b.arms().forEach(arm -> steps(arm, into));
+            }
         }
-        return n;
     }
 
     private static List<Set<Integer>> merged(List<Set<Integer>> to, List<Set<Integer>> pairs) {
@@ -185,11 +192,22 @@ public final class ChainShape {
                 now = to.get(step);
                 continue;
             }
-            Set<Integer> meet = meeting(now, stop);
+            Set<Integer> meet = meeting(now, stop, true);
             Set<Integer> region = below(now, meet);
             List<Set<Integer>> parts = parts(region);
             if (parts.size() < 2) {
-                return null;
+                // The routes cross: one man took from two, and another from only one of them.
+                // Each route is then written out whole, and the men they share stand in each.
+                meet = meeting(now, stop, false);
+                List<List<Block>> each = new ArrayList<>();
+                for (int head : now) {
+                    if (!follow(head, meet, List.of(), each)) {
+                        return null;
+                    }
+                }
+                out.add(new Block(-1, ROUTES, each, !meet.isEmpty()));
+                now = meet;
+                continue;
             }
             List<List<Block>> arms = new ArrayList<>();
             for (Set<Integer> part : parts) {
@@ -211,12 +229,29 @@ public final class ChainShape {
         return null;
     }
 
+    /** Adds every route from {@code man} down to {@code meet}; false where there are too many to read. */
+    private boolean follow(int man, Set<Integer> meet, List<Block> above, List<List<Block>> each) {
+        List<Block> route = new ArrayList<>(above);
+        route.add(Block.man(man));
+        Set<Integer> next = to.get(man);
+        if (next.isEmpty() || next.equals(meet)) {
+            each.add(route);
+            return each.size() <= MOST_ROUTES;
+        }
+        for (int n : next) {
+            if (!follow(n, meet, route, each)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     /**
      * Where the routes from {@code from} come back together: the nearest set of men that every
      * route passes through and that every route enters whole. Usually one man; two where both
      * of one pair took from both of the next. Empty where they never meet.
      */
-    private Set<Integer> meeting(Set<Integer> from, Set<Integer> stop) {
+    private Set<Integer> meeting(Set<Integer> from, Set<Integer> stop, boolean apart) {
         List<Set<Integer>> candidates = new ArrayList<>();
         for (int i = 0; i < to.size(); i++) {
             candidates.add(Set.of(i));
@@ -237,7 +272,7 @@ public final class ChainShape {
                 boolean enters = next.stream().anyMatch(c::contains);
                 return enters ? next.equals(c) : !next.isEmpty();
             });
-            if (whole && region.size() < fewest && parts(region).size() > 1) {
+            if (whole && region.size() < fewest && (!apart || parts(region).size() > 1)) {
                 best = c;
                 fewest = region.size();
             }
