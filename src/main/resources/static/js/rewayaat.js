@@ -7299,6 +7299,10 @@ function setupVue(query, page, sortFields) {
                         }
                         return;
                     }
+                    if (panel && chosen) {
+                        TafsirExplanation.reveal(panel);
+                        return;
+                    }
                     if (panel && panel.scrollIntoView) {
                         // 'nearest' is deliberate: it does nothing when the panel is
                         // already visible, so the page is never yanked around.
@@ -7535,7 +7539,7 @@ function setupVue(query, page, sortFields) {
                 }
                 narration.similarActiveIndex = index;
                 narration.sidecarActiveTab = 'similar';
-                this.revealNarrationPanel(narration, 'similar');
+                this.revealNarrationPanel(narration, 'similar', true);
             },
             quranicInsightsCountText: function(narration) {
                 if (!narration || typeof narration.quranicInsightsCount !== 'number' || narration.quranicInsightsCount <= 0) {

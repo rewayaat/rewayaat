@@ -7170,6 +7170,7 @@ body.is-resizing-sidecar * {
 }
 
 .hadith-inline-context--similar {
+    scroll-margin-top: 5rem;
     background: linear-gradient(180deg, #fbf1dc, #fdf8ec);
 }
 

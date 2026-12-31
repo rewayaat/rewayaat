@@ -899,6 +899,8 @@ function localeHref(path) {
         // only one, goes to the verse and its summary.
         if (kind === 'quran' && (chosen || items.length === 1)) { TafsirExplanation.reveal(host); }
         if (kind === 'similar') {
+            // It opens under the narration, often off the screen: a reader who chose it is taken to it.
+            if (chosen) { TafsirExplanation.reveal(host); }
             linkMetaSegments(host, items[index]);
         }
     }
