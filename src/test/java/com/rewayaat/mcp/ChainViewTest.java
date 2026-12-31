@@ -31,7 +31,12 @@ class ChainViewTest {
     private static final String BASE = "https://example.test";
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
-    private static final Map<String, Map<String, Object>> NARRATIONS = load("/mcp/real-chains.json");
+    /** The chains that split are kept apart: McpProtocolIntegrationTest indexes the first file whole. */
+    private static final Map<String, Map<String, Object>> NARRATIONS = new java.util.HashMap<>();
+    static {
+        NARRATIONS.putAll(load("/mcp/real-chains.json"));
+        NARRATIONS.putAll(load("/mcp/split-chains.json"));
+    }
     private static final Map<String, Map<String, Object>> NARRATORS = load("/mcp/real-narrators.json");
 
     private static Map<String, Map<String, Object>> load(String resource) {
