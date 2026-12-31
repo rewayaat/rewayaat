@@ -53,6 +53,7 @@ A data model change is needed, but only an addition. No existing field changes m
 - `same`: a man printed twice, `[first place, later place]`; drawn once. `closed`: where a route ends because another begins («ورويته», «مثله»).
 - `alt`: groups of steps joined by "or". `unclear`: steps whose join is unsettled; their `to` is `[]`.
 - `why`: per join, one of `marked`, `case`, `attested+equal`, `pair`, `read`.
+- `text`: spans stored as steps that are words of the question, not men. `aka`: another name of the man before («المعروف بابن مقبرة»). Neither is drawn as a step.
 - `chain_form`: `branched` or `unclear`. For counting and monitoring.
 
 Mapping (additive, no reindex):
