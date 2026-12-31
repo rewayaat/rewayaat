@@ -20,6 +20,7 @@ import sys
 
 W = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.insert(0, f'{W}/scripts/narrators')
+import khoei_relations  # noqa: E402
 
 DIACRITIC = re.compile(r'[ؗ-ًؚ-ْـٰ]')
 UNITS = {
@@ -108,10 +109,16 @@ def years_in(text):
     return found
 
 
+def own_entries(page):
+    """His entries, without a copy of al-Kashshī's group entry: a year there may be another man's."""
+    copies = khoei_relations.copied_entries()
+    return [e for e in page.get("entries") or [] if (page.get("person_id"), e.get("source_key")) not in copies]
+
+
 def stated_deaths(page):
     """Every year this man's own entries give as the year he died."""
     said = set()
-    for entry in page.get("entries") or []:
+    for entry in own_entries(page):
         said |= {y["year"] for y in years_in(entry.get("text_ar") or "") if y["about_death"]}
     return said
 
@@ -251,7 +258,7 @@ def main():
                 continue
             counts["death years printed"] += 1
             said = []
-            for entry in page.get("entries") or []:
+            for entry in own_entries(page):
                 said += years_in(entry.get("text_ar") or "")
             deaths = [y["year"] for y in said if y["about_death"]] or [y["year"] for y in said]
             if not deaths:

@@ -1773,7 +1773,7 @@ def vanishing(host, previous_index, documents):
         with urllib.request.urlopen(request, timeout=120) as response:
             return json.load(response)
 
-    out = []
+    out, copies = [], khoei_relations.copied_entries()
     page = post(f"/{previous_index}/_search?scroll=3m",
                 {"size": 2000, "_source": ["person_id", "entries.source_key", "moved_to"],
                  "query": {"match_all": {}}})
@@ -1785,7 +1785,7 @@ def vanishing(host, previous_index, documents):
                 continue
             votes = Counter(holder[e["source_key"]]["person_id"]
                             for e in hit["_source"].get("entries") or []
-                            if e.get("source_key") in holder)
+                            if e.get("source_key") in holder and (old, e["source_key"]) not in copies)
             target = hit["_source"].get("moved_to") if hit["_source"].get("moved_to") in held \
                 else (votes.most_common(1)[0][0] if votes else None)
             if not target:
@@ -2498,6 +2498,37 @@ EN_CLAIMS = (
                 "|تخليط|مخلط")),
     (re.compile(r"\bkuf(an|a)\b", re.I), re.compile("كوف")),
 )
+
+
+def add_group_entries(documents, items):
+    """al-Kashshī heads one entry with several men: print it on each man's page as well.
+
+    The entry stays where it stands. The copy is its words and its place in the book, with no
+    grade: the judgement read off it is not carried to another man. Returns counts.
+    """
+    pages = {d["person_id"]: d for d in documents if not d.get("moved_to")}
+    went = {d["person_id"]: d["moved_to"] for d in documents if d.get("moved_to")}
+    copies = khoei_relations.copied_entries()
+    held = {e["source_key"]: e for d in pages.values() for e in d.get("entries") or []
+            if (d["person_id"], e["source_key"]) not in copies}
+    order = lambda e: (BOOK_ORDER.get(e["book"], 99), int(e["source_key"].split(":")[1]))
+    counts = Counter()
+    for item in items:
+        doc, entry = pages.get(went.get(item["page"], item["page"])), held.get(item["key"])
+        if not doc or not entry:
+            counts["al-Kashshī group entries with no page or no entry, left"] += 1
+            continue
+        entries = doc.get("entries") or []
+        if any(e["source_key"] == item["key"] for e in entries):
+            continue
+        copy = {**json.loads(json.dumps(entry)), "grade": "not_assessed", "grade_said": None,
+                "grade_said_ar": None, "grade_leaning": None}
+        entries.insert(next((n for n, e in enumerate(entries) if order(e) > order(copy)), len(entries)), copy)
+        mark_same_work([e for e in entries if e["book"] == copy["book"]])
+        doc.update(entries=entries, entry_count=len(entries), holds_entry=True,
+                   books=sorted(set(doc.get("books") or []) | {copy["book"]}, key=lambda b: BOOK_ORDER.get(b, 99)))
+        counts["al-Kashshī group entries, printed on a second man's page"] += 1
+    return counts
 
 
 def english_overreaches(english, arabic):
@@ -4167,6 +4198,8 @@ def main():
     # Last of all: it compares the headings as they will be served.
     for label, n in title_notes.apply(documents, TRANSLITERATION).most_common():
         counts[label] = n
+    # After everything that reads a man's entries, so no grade, school or name is taken from a copy.
+    counts.update(add_group_entries(documents, khoei_relations._data("kashshi_group_entries_2026-12-31.json")))
     for label, n in counts.most_common():
         print(f"  {n:7d}  {label}")
     print(f"  «quoting» lists that lost books grading him the other way: "

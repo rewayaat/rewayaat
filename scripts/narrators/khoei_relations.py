@@ -744,26 +744,37 @@ def links_set(documents, items):
 _BOOKS_AR = {"رجال الطوسي": "Rijāl al-Ṭūsī"}
 
 
-def last_fixes(documents, items, only=None):
+def copied_entries():
+    """(page, entry) of al-Kashshī's group entries, printed a second time on another man's page.
+
+    Whoever asks which page holds an entry passes these over: the page it stood on keeps it.
+    """
+    return {(i["page"], i["key"]) for i in _data("kashshi_group_entries_2026-12-31.json")}
+
+
+def last_fixes(documents, items, only=None, shown=False):
     """The reading of random pages: names lost, links and sides that were wrong, over every page.
 
     Runs when all else is done, since the rules above are what put some of these rows there.
     With `only`, a row is touched if that book alone gives it: another book's word for the same
-    name was not what was read.
+    name was not what was read. With `shown`, only the row the page prints under that name is
+    touched: not one with an Arabic name whose English reads so.
     """
     pages = {d["person_id"]: d for d in documents if not d.get("moved_to")}
     went = {d["person_id"]: d["moved_to"] for d in documents if d.get("moved_to")}
     # a page split off here has no lasting id yet, so it is named by one of its entries
+    copies = copied_entries()
     holds = {e["source_key"]: d["person_id"] for d in pages.values() for e in d.get("entries") or []
-             if e.get("source_key")}
+             if e.get("source_key") and (d["person_id"], e["source_key"]) not in copies}
     now = lambda pid: pages.get(went.get(holds.get(pid, pid), holds.get(pid, pid)))
-    counts = {"add": 0, "link": 0, "unlink": 0, "drop": 0, "name": 0, "move": 0}
+    counts = {"add": 0, "link": 0, "unlink": 0, "drop": 0, "fold": 0, "name": 0, "move": 0}
     for item in items:
         doc = now(item["page"])
         if not doc:
             continue
         fields = ("imams_from",) if item["side"] == "imams" else ("narrated_" + item["side"], "chain_" + item["side"])
-        found = [(f, r) for f in fields for r in doc.get(f) or [] if item["name"] in (r.get("name_ar"), r.get("name"))
+        found = [(f, r) for f in fields for r in doc.get(f) or [] if item["name"] in
+                 ((r.get("name_ar") or r.get("name"),) if shown else (r.get("name_ar"), r.get("name")))
                  and (only is None or r.get("books_ar") == [only])]
         him = now(item.get("link"))
         if item["do"] == "add" and item["side"] == "imams":
@@ -785,21 +796,35 @@ def last_fixes(documents, items, only=None):
             counts["add"] += 1
             continue
         for field, row in found:
-            if item["do"] == "drop":
+            # his Arabic row is there already: it takes this one's book. Without it, the name is put right
+            twin = item["do"] == "fold" and next((r for f in fields[::-1] for r in doc.get(f) or []
+                                                  if r is not row and r.get("name_ar") == item["into"]), None)
+            if item["do"] == "drop" or twin:
                 doc[field] = [r for r in doc[field] if r is not row]
+                if shown:
+                    count = {"from": "teacher_count", "to": "student_count"}[item["side"]]
+                    doc[count] = max(0, (doc.get(count) or 0) - field.startswith("narrated_"))
+                if twin:
+                    for key in ("books", "books_ar"):
+                        twin[key] = [*(twin.get(key) or []),
+                                     *(b for b in row.get(key) or [] if b not in (twin.get(key) or []))]
             elif item["do"] == "unlink":
                 _unlink(row)
-            elif item["do"] in ("name", "move"):
+            elif item["do"] in ("name", "move", "fold"):
                 if item.get("name_ar"):
                     row.update(name=item["name_ar"], name_ar=item["name_ar"])
                 if him:
                     _link(row, him)
                 if item["do"] == "move":
                     doc[field] = [r for r in doc[field] if r is not row]
+                    if shown and field.startswith("narrated_"):
+                        count = {"from": "teacher_count", "to": "student_count"}[item["side"]]
+                        doc[count] = max(0, (doc.get(count) or 0) - 1)
                     there = {"from": "to", "to": "from"}[item["side"]]
                     if not any(_row_name(r) == _row_name(row) or row.get("person_id") and r.get("person_id") == row["person_id"]
                                for f in ("narrated_" + there, "chain_" + there) for r in doc.get(f) or []):
                         doc.setdefault("chain_" + there, []).append(row)
+                    doc["chain_only_count"] = len(doc.get("chain_from") or []) + len(doc.get("chain_to") or [])
             elif him:
                 _link(row, him)
             counts[item["do"]] += 1
@@ -1590,7 +1615,9 @@ def arabic_given(documents, items):
     ``same``: the entry's Arabic name is on that side of the page already, so the English one is
     the same man over again and goes, unless it alone is led to a page.
     """
-    at = {e.get("source_key"): d for d in documents if not d.get("moved_to") for e in d.get("entries") or []}
+    copies = copied_entries()
+    at = {e.get("source_key"): d for d in documents if not d.get("moved_to") for e in d.get("entries") or []
+          if (d.get("person_id"), e.get("source_key")) not in copies}
     counts = {"given": 0, "already there": 0}
     for item in items:
         doc = at.get(item["entry"]) or {}
@@ -1759,4 +1786,7 @@ def finish(documents):
     for did, count in arabic_given(documents, _data("english_names_2026-12-30.json")).items():
         counts[f"names read in English only, their Arabic {did}"] = count
     counts["a man on one side of a page twice, made one row"] = one_row_a_man(documents)
+    # read on the pages as served, so after every pass above
+    for did, count in last_fixes(documents, _data("older_rows_fixed_2026-12-31.json"), shown=True).items():
+        counts[f"older pages' English rows put right: {did}"] = count
     return counts

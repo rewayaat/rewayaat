@@ -1,0 +1,1319 @@
+[
+ {
+  "page": "n000001",
+  "side": "to",
+  "name": "Muhammad ibn Ubayd Allah ibn Abi Rafi'",
+  "do": "drop",
+  "why": "najashi:14: «عن محمد بن عبيدالله بن أبي رافع، عن أبيه، عن جده أبي رافع»"
+ },
+ {
+  "page": "n000005",
+  "side": "to",
+  "name": "Al-Harith al-Warraq",
+  "do": "drop",
+  "why": "No entry of this page names al-Ḥārith al-Warrāq. (The Abu Rafiʿ entry has «أحمد بن معروف قال: حدثنا الحارث الوراق», which would make al-Ḥārith a teacher, not a pupil, and does not say that Aḥmad b. Maʿrūf is this man.)"
+ },
+ {
+  "page": "n000010",
+  "side": "to",
+  "name": "Abu al-Husayn Ahmad ibn Yusuf",
+  "do": "move",
+  "why": "fihrist:164: «عن أحمد بن محمد بن سعيد، عن أحمد بن يوسف الجعفي»",
+  "name_ar": "أبو الحسين أحمد بن يوسف الجعفي"
+ },
+ {
+  "page": "n000019",
+  "side": "to",
+  "name": "Miqran (his grandson)",
+  "do": "fold",
+  "why": "najashi:19: «حدثنا مقرن عن جده ربيعة بن سميع»",
+  "name_ar": "مقرن",
+  "into": "مقرّن"
+ },
+ {
+  "page": "n000021",
+  "side": "to",
+  "name": "Sa'd ibn Talif",
+  "do": "drop",
+  "why": "najashi:21: «عن سعد بن طريف، عن الاصبغ بالعهد»"
+ },
+ {
+  "page": "n000027",
+  "side": "to",
+  "name": "al-Tabarsi (al-Ṣaffar)",
+  "do": "drop",
+  "why": "tusi:6268: «السندي بن محمد، روى عنه الصفار»"
+ },
+ {
+  "page": "n000043",
+  "side": "to",
+  "name": "Uwanah ibn al-Husayn al-Bazzar",
+  "do": "drop",
+  "why": "fihrist:56: «عن عوانة بن الحسين البزاز، عن إبراهيم»"
+ },
+ {
+  "page": "n000069",
+  "side": "from",
+  "name": "Abd al-Rahman ibn al-Hajjaj",
+  "do": "name",
+  "why": "najashi:71: «وروى هو عن أبيه وعن خالد بن نجيح وعبد الرحمن بن الحجاج»",
+  "name_ar": "عبد الرحمن بن الحجاج"
+ },
+ {
+  "page": "n000089",
+  "side": "to",
+  "name": "Ali al-Sanabi",
+  "do": "drop",
+  "why": "najashi:92: «عن علي بن السندي عن الطفاوي به»"
+ },
+ {
+  "page": "n000143",
+  "side": "to",
+  "name": "Father of Ahmad ibn Abi 'Abdullah",
+  "do": "drop",
+  "why": "fihrist:256: «عن أحمد بن أبي عبد الله، عن أبيه، عن الحسين بن المبارك»"
+ },
+ {
+  "page": "n000198",
+  "side": "to",
+  "name": "'Ubayays",
+  "do": "fold",
+  "why": "najashi:201: «له كتاب رواه عنه عبيس وغيره»",
+  "name_ar": "عبيس",
+  "into": "عبيس"
+ },
+ {
+  "page": "n000206",
+  "side": "from",
+  "name": "Sheikh's of his father",
+  "do": "drop",
+  "why": "fihrist:112: «روى عن جميع شيوخ أبيه»"
+ },
+ {
+  "page": "n000317",
+  "side": "to",
+  "name": "Thabit ibn Din al-Thumali (same person)",
+  "do": "drop",
+  "why": "ardabili:1355: «أبو حمزة الثمالي ثابت بن دينار تقدم»"
+ },
+ {
+  "page": "n000400",
+  "side": "to",
+  "name": "Father of Ahmad ibn al-Husayn ibn Sa'id",
+  "do": "drop",
+  "why": "fihrist:274: «عن أحمد بن الحسين بن سعيد أبي عبد الله 1، عن أبيه، عن الحسين بن مخارق»"
+ },
+ {
+  "page": "n000436",
+  "side": "to",
+  "name": "Shabab al-Sayrafi",
+  "do": "drop",
+  "why": "najashi:440: «محمد بن الوليد المعروف بشباب الصيرفي الرقي عن أبيه، عن داود به»"
+ },
+ {
+  "page": "n000479",
+  "side": "to",
+  "name": "Umar ibn Khalid",
+  "do": "drop",
+  "why": "najashi:483: «عن عمرو بن خالد عنه بكتابه»"
+ },
+ {
+  "page": "n000489",
+  "side": "to",
+  "name": "al-Husayn ibn Ali ibn al-Husayn al-Dinawari",
+  "do": "drop",
+  "why": "najashi:493: «وحدثنا الحسن بن علي بن الحسين الدينوري العلوي عن زكار بكتابه»"
+ },
+ {
+  "page": "n000492",
+  "side": "from",
+  "name": "Muhammad ibn al-Malik al-Daqaqi",
+  "do": "name",
+  "why": "najashi:496: «لقى من وجوههم الحسن بن عرفة ومحمد بن عبد الملك الدقيقي»",
+  "name_ar": "محمد بن عبد الملك الدقيقي"
+ },
+ {
+  "page": "n000492",
+  "side": "to",
+  "name": "Ali ibn al-Husayn ibn Musa",
+  "do": "name",
+  "why": "fihrist:365: «عن محمد بن علي بن الحسين ابن بابويه، عن أبيه ومحمد بن الحسن، عن سعد بن عبد الله»",
+  "name_ar": "علي بن الحسين بن موسى بن بابويه"
+ },
+ {
+  "page": "n000517",
+  "side": "to",
+  "name": "Ibn Nawkh",
+  "do": "drop",
+  "why": "najashi:521: «ذكر ذلك ابن نوح»"
+ },
+ {
+  "page": "n000518",
+  "side": "to",
+  "name": "al-Talaqkari",
+  "do": "fold",
+  "why": "tusi:6260: «سمع منه التلعكبري سنة سبعين وثلاثمائة»",
+  "name_ar": "التلعكبري",
+  "into": "التلعكبري"
+ },
+ {
+  "page": "n000523",
+  "side": "to",
+  "name": "al-Hamiri",
+  "do": "fold",
+  "why": "najashi:527: «حدثنا أبي وأحمد بن إدريس وسعد والحميري عن سلمة»",
+  "name_ar": "الحميري",
+  "into": "الحميري"
+ },
+ {
+  "page": "n000530",
+  "side": "to",
+  "name": "His son al-Hasan ibn Sayf",
+  "do": "drop",
+  "why": "najashi:534: «وابنه الحسن بن سيف روى عنه الحسن بن علي بن فضال»"
+ },
+ {
+  "page": "n000535",
+  "side": "from",
+  "name": "Ghayruhu (others)",
+  "do": "drop",
+  "why": "duafa:58: «روى عنه ابنه محمد، لا يعرف، وروى عنه غيره»"
+ },
+ {
+  "page": "n000585",
+  "side": "to",
+  "name": "Ayyub ibn Nawf",
+  "do": "drop",
+  "why": "ardabili:700: «عنه أيوب بن نوح والحسن بن علي»"
+ },
+ {
+  "page": "n000587",
+  "side": "from",
+  "name": "His Grandfather Hayyan ibn Abjar",
+  "do": "drop",
+  "why": "najashi:594: «روى عن أبيه عن جده حيان بن أبجر»"
+ },
+ {
+  "page": "n000587",
+  "side": "from",
+  "name": "His father Jiblah",
+  "do": "name",
+  "why": "najashi:594: «روى عن أبيه عن جده حيان بن أبجر»",
+  "name_ar": "جبلة بن حيان بن أبجر"
+ },
+ {
+  "page": "n000587",
+  "side": "from",
+  "name": "His grandfather Hayyan ibn Abhar",
+  "do": "drop",
+  "why": "ardabili:114: «يروى عن أبيه عن جده حيان بن أبحر»"
+ },
+ {
+  "page": "n000590",
+  "side": "from",
+  "name": "Mismak Kardin",
+  "do": "drop",
+  "why": "najashi:597: «روى عن مسمع كردين وغيره»"
+ },
+ {
+  "page": "n000618",
+  "side": "to",
+  "name": "Father of Ahmad ibn Abi Allah",
+  "do": "drop",
+  "why": "fihrist:478: «عن أحمد بن أبي عبد الله، عن أبيه، عنه»"
+ },
+ {
+  "page": "n000626",
+  "side": "to",
+  "name": "Muhammad ibn Musa Khurasa",
+  "do": "drop",
+  "why": "fihrist:1181: «عن محمد ابن موسى خوراء، عنه»"
+ },
+ {
+  "page": "n000647",
+  "side": "to",
+  "name": "Father of Ahmad ibn Abi Allah",
+  "do": "drop",
+  "why": "fihrist:491: «عن أحمد ابن أبي عبد الله، عن أبيه، عنه»"
+ },
+ {
+  "page": "n000710",
+  "side": "to",
+  "name": "al-Talla'kari",
+  "do": "fold",
+  "why": "tusi:6313: «روى عنه التلعكبري»",
+  "name_ar": "التلعكبري",
+  "into": "التلعكبري"
+ },
+ {
+  "page": "n000713",
+  "side": "to",
+  "name": "Abu al-Fajr 'Ali ibn al-Husayn al-Isfahani",
+  "do": "name",
+  "why": "najashi:720: «حدثنا أبو الفرج علي بن الحسين الاصبهاني من كتابه وسماعه قال: حدثنا علي بن إبراهيم بكتبه»",
+  "name_ar": "أبو الفرج علي بن الحسين الاصبهاني"
+ },
+ {
+  "page": "n000715",
+  "side": "to",
+  "name": "Salamah ibn Dhakwan",
+  "do": "name",
+  "why": "najashi:722: «أخبرنا سلامة بن ذكا أبو الخير الموصلي رحمه الله بجميع كتبه»",
+  "name_ar": "سلامة بن ذكا أبو الخير الموصلي"
+ },
+ {
+  "page": "n000729",
+  "side": "to",
+  "name": "Ali ibn Hubat Allah ibn al-Ra'iqa al-Mawsili",
+  "do": "drop",
+  "why": "najashi:736: «حدثنا علي بن هبة الله بن الرائقة الموصلي عنه به»"
+ },
+ {
+  "page": "n000735",
+  "side": "from",
+  "name": "al-Talla'kari",
+  "do": "fold",
+  "why": "tusi:6331: «يروي عن التلعكبري»",
+  "name_ar": "التلعكبري",
+  "into": "التلعكبري"
+ },
+ {
+  "page": "n000740",
+  "side": "to",
+  "name": "His son Muhammad",
+  "do": "fold",
+  "why": "najashi:748: «حدثنا محمد بن علي بن حمزة قال: سمعت أبي يحدث»",
+  "name_ar": "محمد بن علي بن حمزة",
+  "into": "محمد بن علي بن حمزة"
+ },
+ {
+  "page": "n000838",
+  "side": "to",
+  "name": "Abd al-Malik ibn Muhammad ibn al-Ala'",
+  "do": "name",
+  "why": "najashi:846: «والهلال ابن العلاء روى عنه وعبد الملك بن محمد بن العلاء»",
+  "name_ar": "عبد الملك بن محمد بن العلاء"
+ },
+ {
+  "page": "n000868",
+  "side": "to",
+  "name": "Hamid bin Ibrahim bin Sulayman",
+  "do": "drop",
+  "why": "ardabili:1003: «حميد عن إبراهيم بن سليمان عنه»"
+ },
+ {
+  "page": "n000917",
+  "side": "to",
+  "name": "Husayn ibn al-Hasan ibn Aban",
+  "do": "fold",
+  "why": "fihrist:611: «عن الحسين بن الحسن بن ابان، عنه»",
+  "name_ar": "الحسين بن الحسن بن ابان",
+  "into": "الحسين بن الحسن بن أبان"
+ },
+ {
+  "page": "n000922",
+  "side": "to",
+  "name": "al-Humayri",
+  "do": "name",
+  "why": "najashi:934: «عن الحميري قال: حدثنا محمد بن عيسى»",
+  "name_ar": "الحميري"
+ },
+ {
+  "page": "n000995",
+  "side": "from",
+  "name": "Ala'",
+  "do": "drop",
+  "why": "ardabili:1366: «عن محمد بن مسكين عن علا عن محمد بن مسلم»"
+ },
+ {
+  "page": "n000998",
+  "side": "to",
+  "name": "Father of Ahmad ibn Abi Abdullah",
+  "do": "drop",
+  "why": "fihrist:657: «عن أحمد بن أبي عبد الله، عن أبيه، عنه»"
+ },
+ {
+  "page": "n000999",
+  "side": "to",
+  "name": "Father of Ahmad ibn Abi Abdullah",
+  "do": "drop",
+  "why": "fihrist:656: «عن أحمد بن أبي عبد الله، عن أبيه، عنه»"
+ },
+ {
+  "page": "n001012",
+  "side": "to",
+  "name": "Father of Ahmad ibn Abi Abdullah",
+  "do": "drop",
+  "why": "fihrist:658: «عن أحمد بن أبي عبد الله، عن أبيه، عنه»"
+ },
+ {
+  "page": "n001052",
+  "side": "to",
+  "name": "Abu Talib Ahmad ibn Muhammad ibn al-Zarari",
+  "do": "drop",
+  "why": "fihrist:593: «منهم أبو غالب أحمد بن محمد الزراري»"
+ },
+ {
+  "page": "n001052",
+  "side": "to",
+  "name": "Shaykh Abu 'Abd Allah Muhammad ibn Muhammad ibn al-Nu'man",
+  "do": "drop",
+  "why": "fihrist:593: «الشيخ المفيد أبو عبد الله محمد بن محمد ابن النعمان، عن أبي القاسم جعفر بن محمد بن قوليه، عنه»"
+ },
+ {
+  "page": "n001053",
+  "side": "to",
+  "name": "al-Tallukkari",
+  "do": "drop",
+  "why": "tusi:6433: «روى عنه التلعكبري وسمع منه»"
+ },
+ {
+  "page": "n001070",
+  "side": "to",
+  "name": "Abu al-Abbas Ahmad ibn Ali ibn Nuh",
+  "do": "name",
+  "why": "najashi:1084: «قال لنا أبو العباس أحمد بن علي بن العباس بن نوح: حدثنا محمد بن بحر»",
+  "name_ar": "أبو العباس أحمد بن علي بن العباس بن نوح"
+ },
+ {
+  "page": "n001071",
+  "side": "to",
+  "name": "Al-Husayn ibn Ubayd Allah",
+  "do": "name",
+  "why": "najashi:1085: «منهم أبو العباس بن نوح، ومحمد بن محمد، والحسين بن عبيدالله»",
+  "name_ar": "الحسين بن عبيدالله"
+ },
+ {
+  "page": "n001165",
+  "side": "to",
+  "name": "Muhammad ibn Sakan",
+  "do": "drop",
+  "why": "ardabili:1545: «له كتاب عنه محمد بن سنان»"
+ },
+ {
+  "page": "n001173",
+  "side": "to",
+  "name": "Yunus ibn 'Ali al-'Awwar",
+  "do": "drop",
+  "why": "fihrist:729: «عن يونس بن علي العطار، عنه»"
+ },
+ {
+  "page": "n001176",
+  "side": "to",
+  "name": "Father of Salih",
+  "do": "drop",
+  "why": "najashi:1191: «حدثنا أبو الحسين صالح بن الحسين النوفلي قال: حدثنا أبي قال: حدثنا نجيح بن قباء»"
+ },
+ {
+  "page": "n001237",
+  "side": "to",
+  "name": "Abu Nu'aym Nadr ibn Asam ibn al-Mughira al-Fihrin",
+  "do": "drop",
+  "why": "najashi:1254: «حدثنا أبو نعيم نصر بن عصام بن المغيرة الفهري»"
+ },
+ {
+  "page": "n001242",
+  "side": "to",
+  "name": "Abu Bakr Muhammad ibn Ahmad ibn Ya'qub ibn Shiha",
+  "do": "name",
+  "why": "najashi:1259: «حدثنا أبو بكر محمد بن أحمد بن يعقوب بن شيبة قال: حدثنا جدي يعقوب به»",
+  "name_ar": "أبو بكر محمد بن أحمد بن يعقوب بن شيبة"
+ },
+ {
+  "page": "n001331",
+  "side": "to",
+  "name": "Ibn Buta",
+  "do": "drop",
+  "why": "fihrist:60: «عن ابن بطة، عن أحمد بن أبي عبد الله البرقي، عن إبراهيم الأعجمي»"
+ },
+ {
+  "page": "n001331",
+  "side": "to",
+  "name": "Zafar ibn Hammad ibn Shaddad al-Badarai",
+  "do": "drop",
+  "why": "fihrist:53: «أبو منصور ظفر بن حمدون بن شداد 2 البادرائي»"
+ },
+ {
+  "page": "n001425",
+  "side": "to",
+  "name": "Ibrahim ibn Sulayman ibn Hayyan",
+  "do": "name",
+  "why": "ardabili:278: «له روايات عنه إبراهيم بن سليمان»",
+  "name_ar": "إبراهيم بن سليمان"
+ },
+ {
+  "page": "n001440",
+  "side": "to",
+  "name": "Father of Ahmad ibn Abi 'Abdullah",
+  "do": "drop",
+  "why": "fihrist:257: «عن أحمد بن أبي عبد الله، عن أبيه، عن الحسين بن مخلد»"
+ },
+ {
+  "page": "n001441",
+  "side": "to",
+  "name": "Father of Ahmad ibn Abi 'Abdullah",
+  "do": "drop",
+  "why": "fihrist:258: «عن أحمد بن أبي عبد الله، عن أبيه، عنه»"
+ },
+ {
+  "page": "n001697",
+  "side": "to",
+  "name": "Hamiri",
+  "do": "drop",
+  "why": "fihrist:621: «عن سعد والحميري ومحمد بن يحيى وأحمد بن إدريس، عنه»"
+ },
+ {
+  "page": "n002122",
+  "side": "from",
+  "name": "Abū Barza Naḍla b. Abī ʿAbdillāh al-Aslamī",
+  "do": "name",
+  "why": "duafa:176: «روى عن أبي برزة نضلة بن أبي عبد الله الأسلمي»",
+  "name_ar": "أبو برزة نضلة بن أبي عبد الله الأسلمي"
+ },
+ {
+  "page": "n002569",
+  "side": "to",
+  "name": "Abdillah bin Ahmed (in chain)",
+  "do": "drop",
+  "why": "kashshi:213: «حدثني أحمد بن عبد الله العلوي»"
+ },
+ {
+  "page": "n002569",
+  "side": "to",
+  "name": "Ali (a) (prayer at his funeral)",
+  "do": "drop",
+  "why": "kashshi:213: «كبر علي بن أبي طالب على سهل بن حنيف»"
+ },
+ {
+  "page": "n002668",
+  "side": "from",
+  "name": "Fathers",
+  "do": "drop",
+  "why": "ardabili:685: «عن عبد الله بن علي عن عمر بن يزيد»"
+ },
+ {
+  "page": "n002722",
+  "side": "from",
+  "name": "Man",
+  "do": "drop",
+  "why": "\"Man\" is not a name, and the entries give no teacher of this kind."
+ },
+ {
+  "page": "n002882",
+  "side": "to",
+  "name": "Father of al-Saduq",
+  "do": "drop",
+  "why": "ardabili:959: «وروى الصدوق في الفقيه عن أبيه عنه»"
+ },
+ {
+  "page": "n003052",
+  "side": "from",
+  "name": "Al-Hamiri",
+  "do": "name",
+  "why": "tusi:6373: «روى عن سعد وعن الحميري»",
+  "name_ar": "الحميري"
+ },
+ {
+  "page": "n003114",
+  "side": "to",
+  "name": "al-Tali' al-Kubra",
+  "do": "fold",
+  "why": "tusi:6444: «روى عنه التلعكبري»",
+  "name_ar": "التلعكبري",
+  "into": "التلعكبري"
+ },
+ {
+  "page": "n003342",
+  "side": "to",
+  "name": "'Ali",
+  "do": "drop",
+  "why": "tusi:4693: «وابناه محمد وعلي»"
+ },
+ {
+  "page": "n003441",
+  "side": "to",
+  "name": "Humwayh",
+  "do": "drop",
+  "why": "ardabili:1669: «حمدويه قال لأبي مسروق ابن يقال له الهيثم»"
+ },
+ {
+  "page": "n017886",
+  "side": "from",
+  "name": "The author's father",
+  "do": "drop",
+  "why": "duafa:17: «وحدثني أبي (رحمه الله) أنه كان في مذهبه ارتفاع»"
+ },
+ {
+  "page": "n033350",
+  "side": "to",
+  "name": "Father of Ahmad ibn Abi Allah",
+  "do": "drop",
+  "why": "fihrist:492: «عن أحمد بن أبي عبد الله، عن أبيه، عنه»"
+ },
+ {
+  "page": "n066946",
+  "side": "to",
+  "name": "al-Tabarsi (al-Ṣaffar)",
+  "do": "drop",
+  "why": "fihrist:392: «عن الصفار، عنه»"
+ },
+ {
+  "page": "n067140",
+  "side": "from",
+  "name": "His father (Sa'id)",
+  "do": "drop",
+  "why": "fihrist:276: «وذكر انه كان ضيف أبيه»"
+ },
+ {
+  "page": "n067140",
+  "side": "to",
+  "name": "Al-Hasan ibn al-Hasan ibn Aban",
+  "do": "fold",
+  "why": "fihrist:276: «عن الحسين بن الحسن بن ابان، عن الحسين بن سعيد»",
+  "name_ar": "الحسين بن الحسن بن ابان",
+  "into": "الحسين بن الحسن بن ابان"
+ },
+ {
+  "page": "n000023",
+  "side": "to",
+  "name": "Abd Allah ibn Qasim",
+  "do": "fold",
+  "why": "ardabili:14: «عنه عبد الله بن القاسم بن أبي نجران»",
+  "name_ar": "عبد الله بن القاسم بن أبي نجران",
+  "into": "عبد اللّه بن القاسم بن أبي نجران"
+ },
+ {
+  "page": "n000023",
+  "side": "to",
+  "name": "Abu al-Maghra",
+  "do": "drop",
+  "why": "ardabili:14: «أبو المغرا عن محمد بن سالم عنه»"
+ },
+ {
+  "page": "n000023",
+  "side": "to",
+  "name": "Ishaq ibn Zayd",
+  "do": "drop",
+  "why": "ardabili:14: «إسحاق بن يزيد عن مهران عنه»"
+ },
+ {
+  "page": "n000024",
+  "side": "to",
+  "name": "Ahmad ibn al-Hasan ibn Ali ibn Fadhal",
+  "do": "drop",
+  "why": "ardabili:22: «أحمد بن الحسن بن علي بن فضال عن أبيه عنه»"
+ },
+ {
+  "page": "n000024",
+  "side": "to",
+  "name": "Muhammad bin Khalid al-Tayalasi",
+  "do": "fold",
+  "why": "ardabili:22: «عنه محمد بن خالد الطيالسي»",
+  "name_ar": "محمد بن خالد الطيالسي",
+  "into": "محمّد بن خالد الطّيالسي"
+ },
+ {
+  "page": "n000041",
+  "side": "to",
+  "name": "Fudala",
+  "do": "drop",
+  "why": "ardabili:67: «فضالة عن حسين عنه»"
+ },
+ {
+  "page": "n000041",
+  "side": "to",
+  "name": "Sa'id ibn Jannah",
+  "do": "drop",
+  "why": "ardabili:67: «سعيد بن جناح عن حماد عنه»"
+ },
+ {
+  "page": "n000041",
+  "side": "to",
+  "name": "Suwayd al-Qalla",
+  "do": "name",
+  "why": "ardabili:67: «سويد القلاء عن أبي أيوب عن أبي بصير»",
+  "name_ar": "سويد القلاء"
+ },
+ {
+  "page": "n000042",
+  "side": "to",
+  "name": "Yunis mawla Ali",
+  "do": "drop",
+  "why": "The man's own entry has no Yūnus. «عنه يونس مولى على» stands in the entry of Ibrāhīm b. ʿĪsā (page n000041), another man."
+ },
+ {
+  "page": "n000138",
+  "side": "to",
+  "name": "Al-Hasan ibn Muhammad ibn Samura",
+  "do": "name",
+  "why": "ardabili:116: «الحسن بن محمد بن سماعة عن الحسين بن حماد عن عديس»",
+  "name_ar": "الحسن بن محمد بن سماعة"
+ },
+ {
+  "page": "n000183",
+  "side": "to",
+  "name": "Abd al-Rahman ibn Salim",
+  "do": "name",
+  "why": "ardabili:112: «عنه عبد الرحمن بن سالم في [يب] في باب أوقات الصلاة»",
+  "name_ar": "عبد الرحمن بن سالم"
+ },
+ {
+  "page": "n000183",
+  "side": "to",
+  "name": "Abu Muhammad al-Wayshi",
+  "do": "fold",
+  "why": "ardabili:112: «عنه أبو محمد الوايشي و إبراهيم بن مهزل»",
+  "name_ar": "أبو محمد الوابشي",
+  "into": "أبو محمد الوابشي"
+ },
+ {
+  "page": "n000183",
+  "side": "to",
+  "name": "Al-Hasan al-Jamal",
+  "do": "fold",
+  "why": "ardabili:112: «عنه الحسين (الحسن خ) الجمال»",
+  "name_ar": "الحسين الجمال",
+  "into": "الحسين الجمال"
+ },
+ {
+  "page": "n000183",
+  "side": "to",
+  "name": "Hammad ibn Maymun",
+  "do": "name",
+  "why": "ardabili:112: «عنه حماد بن ميمون»",
+  "name_ar": "حماد بن ميمون"
+ },
+ {
+  "page": "n000183",
+  "side": "to",
+  "name": "Ibrahim ibn Mahzil",
+  "do": "name",
+  "why": "ardabili:112: «عنه أبو محمد الوايشي و إبراهيم بن مهزل»",
+  "name_ar": "إبراهيم بن مهزل"
+ },
+ {
+  "page": "n000183",
+  "side": "to",
+  "name": "Isma'il ibn Ammar",
+  "do": "name",
+  "why": "ardabili:112: «عنه إسماعيل بن عمار في [في] في باب التعبير»",
+  "name_ar": "إسماعيل بن عمار"
+ },
+ {
+  "page": "n000183",
+  "side": "to",
+  "name": "Muhammad ibn Ghdafir",
+  "do": "name",
+  "why": "ardabili:112: «عنه محمد بن غدافر في باب المشي مع الجنازة»",
+  "name_ar": "محمد بن غدافر"
+ },
+ {
+  "page": "n000183",
+  "side": "to",
+  "name": "Salima",
+  "do": "fold",
+  "why": "ardabili:112: «عنه سلمة صاحب السابري»",
+  "name_ar": "سلمة صاحب السابري",
+  "into": "سلمة صاحب السابري"
+ },
+ {
+  "page": "n000183",
+  "side": "to",
+  "name": "Subayh al-Hadda",
+  "do": "fold",
+  "why": "ardabili:112: «عنه صباح الحذاء»",
+  "name_ar": "صباح الحذاء",
+  "into": "صباح الحذاء"
+ },
+ {
+  "page": "n000183",
+  "side": "to",
+  "name": "Yahya ibn Umar ibn Kulayb",
+  "do": "name",
+  "why": "ardabili:112: «عنه يحيى بن عمر بن كليع»",
+  "name_ar": "يحيى بن عمر بن كليع"
+ },
+ {
+  "page": "n000282",
+  "side": "to",
+  "name": "Munthir ibn Jafir",
+  "do": "fold",
+  "why": "ardabili:7: «منذر بن جيفر عن آدم أبى الحسين اللؤلؤي»",
+  "name_ar": "منذر بن جيفر",
+  "into": "منذر بن جيفر"
+ },
+ {
+  "page": "n000437",
+  "side": "to",
+  "name": "Is-haq ibn Muhammad",
+  "do": "fold",
+  "why": "ardabili:438: «عنه إسحاق بن محمد في [في] في باب الإشارة والنص»",
+  "name_ar": "إسحاق بن محمد",
+  "into": "إسحاق بن محمد"
+ },
+ {
+  "page": "n000529",
+  "side": "to",
+  "name": "Hamid ibn Uthman",
+  "do": "fold",
+  "why": "ardabili:575: «عنه حماد بن عثمان»",
+  "name_ar": "حماد بن عثمان",
+  "into": "حماد بن عثمان"
+ },
+ {
+  "page": "n000529",
+  "side": "to",
+  "name": "Isma'il ibn Bashshar",
+  "do": "name",
+  "why": "ardabili:575: «عنه إسماعيل بن بشار الواسطي»",
+  "name_ar": "إسماعيل بن بشار الواسطي"
+ },
+ {
+  "page": "n000529",
+  "side": "to",
+  "name": "Yunis Abu al-Harith",
+  "do": "name",
+  "why": "ardabili:575: «عنه يونس أبو الحرث»",
+  "name_ar": "يونس أبو الحارث"
+ },
+ {
+  "page": "n000530",
+  "side": "to",
+  "name": "Hafiz ibn Asim",
+  "do": "fold",
+  "why": "ardabili:570: «عنه حفص بن عاصم»",
+  "name_ar": "حفص بن عاصم",
+  "into": "حفص بن عاصم"
+ },
+ {
+  "page": "n000530",
+  "side": "to",
+  "name": "Hasan ibn Rihat",
+  "do": "fold",
+  "why": "ardabili:570: «عنه الحسن بن رباط»",
+  "name_ar": "الحسن بن رباط",
+  "into": "الحسن بن رباط"
+ },
+ {
+  "page": "n000583",
+  "side": "to",
+  "name": "Abbas ibn Ma'ruf",
+  "do": "name",
+  "why": "ardabili:699: «عنه العباس بن معروف»",
+  "name_ar": "العباس بن معروف"
+ },
+ {
+  "page": "n000583",
+  "side": "to",
+  "name": "Ayyub ibn Nawf",
+  "do": "fold",
+  "why": "ardabili:699: «عنه أيوب بن نوح»",
+  "name_ar": "أيوب بن نوح",
+  "into": "أيوب بن نوح"
+ },
+ {
+  "page": "n000583",
+  "side": "to",
+  "name": "Diras",
+  "do": "name",
+  "why": "ardabili:699: «عنه درست الواسطي»",
+  "name_ar": "درست الواسطي"
+ },
+ {
+  "page": "n000583",
+  "side": "to",
+  "name": "Kiramm",
+  "do": "name",
+  "why": "ardabili:699: «عنه كرام»",
+  "name_ar": "كرام"
+ },
+ {
+  "page": "n000583",
+  "side": "to",
+  "name": "Muhammad ibn Abd Allah ibn Maskan",
+  "do": "name",
+  "why": "ardabili:699: «محمد بن عبد الله بن مسكان عن أبيه»",
+  "name_ar": "محمد بن عبد الله بن مسكان"
+ },
+ {
+  "page": "n000585",
+  "side": "to",
+  "name": "Ali ibn al-Husayn al-Tawil",
+  "do": "name",
+  "why": "ardabili:700: «على بن الحسين الطويل عن عبد الله بن المغيرة»",
+  "name_ar": "علي بن الحسين الطويل"
+ },
+ {
+  "page": "n000585",
+  "side": "to",
+  "name": "Salih ibn Muzayyin",
+  "do": "name",
+  "why": "ardabili:700: «صالح بن مزيد (يزيد خ) عن عبد الله بن المغيرة»",
+  "name_ar": "صالح بن مزيد"
+ },
+ {
+  "page": "n000587",
+  "side": "to",
+  "name": "Abu al-Hasan Ali ibn al-Husayn al-Barqi",
+  "do": "name",
+  "why": "ardabili:114: «عنه أبو الحسن على بن الحسين البرقي»",
+  "name_ar": "أبو الحسن علي بن الحسين البرقي"
+ },
+ {
+  "page": "n000587",
+  "side": "to",
+  "name": "Muhammad ibn Umaran al-Sulabi",
+  "do": "fold",
+  "why": "ardabili:114: «عنه محمد بن عمران السبيعي»",
+  "name_ar": "محمد بن عمران السبيعي",
+  "into": "محمد بن عمران السبيعي"
+ },
+ {
+  "page": "n000654",
+  "side": "to",
+  "name": "Ahmad ibn Raziq al-Ghamshani",
+  "do": "name",
+  "why": "ardabili:623: «أحمد بن رزق الغمشاني عنه»",
+  "name_ar": "أحمد بن رزق الغمشاني"
+ },
+ {
+  "page": "n000684",
+  "side": "to",
+  "name": "Al-Hasan ibn Ali ibn Abdallah",
+  "do": "drop",
+  "why": "ardabili:957: «الحسن بن الحسين عن علي بن عبد الله عنه»"
+ },
+ {
+  "page": "n000691",
+  "side": "from",
+  "name": "Isma'il ibn Mehran",
+  "do": "name",
+  "why": "ardabili:866: «عن علي بن الحسين بن علي عن إسماعيل بن مهران»",
+  "name_ar": "إسماعيل بن مهران"
+ },
+ {
+  "page": "n000735",
+  "side": "to",
+  "name": "al-Shaykh al-Tusi (in Rijal)",
+  "do": "name",
+  "why": "ardabili:869: «عنه الشيخ رحمه الله في (ست) في ترجمة إبراهيم بن محمد بن سعيد بن هلال»",
+  "name_ar": "الشيخ الطوسي"
+ },
+ {
+  "page": "n000745",
+  "side": "to",
+  "name": "Ibrahim ibn Hisham",
+  "do": "fold",
+  "why": "ardabili:969: «أحمد بن محمد بن عيسى وإبراهيم بن هاشم جميعا عنه»",
+  "name_ar": "إبراهيم بن هاشم",
+  "into": "إبراهيم بن هاشم"
+ },
+ {
+  "page": "n000745",
+  "side": "to",
+  "name": "Muhammad ibn Khalf",
+  "do": "name",
+  "why": "ardabili:969: «محمد بن خالد وعلي بن حديد عنه»",
+  "name_ar": "محمد بن خالد"
+ },
+ {
+  "page": "n000806",
+  "side": "to",
+  "name": "Abu al-Hasan 'Umar ibn Shaddad",
+  "do": "name",
+  "why": "ardabili:976: «أبو الحسن عمر بن شداد الأزدي والسري جميعا عنه»",
+  "name_ar": "أبو الحسن عمر بن شداد الأزدي"
+ },
+ {
+  "page": "n000844",
+  "side": "to",
+  "name": "Abbas ibn Maruf",
+  "do": "fold",
+  "why": "ardabili:754: «عنه العباس بن معروف»",
+  "name_ar": "العباس بن معروف",
+  "into": "العباس بن معروف"
+ },
+ {
+  "page": "n000856",
+  "side": "to",
+  "name": "Darih al-Muhibi",
+  "do": "name",
+  "why": "ardabili:607: «ذريح المحاربي عن عبادة (عباية خ) الأسدي»",
+  "name_ar": "ذريح المحاربي"
+ },
+ {
+  "page": "n000869",
+  "side": "to",
+  "name": "Abdillah bin Yakir",
+  "do": "fold",
+  "why": "ardabili:1019: «عنه عبد الله بن يكير»",
+  "name_ar": "عبد الله بن بكير",
+  "into": "عبد الله بن بكير"
+ },
+ {
+  "page": "n000869",
+  "side": "to",
+  "name": "Abu al-Maghra",
+  "do": "name",
+  "why": "ardabili:1019: «أبو المغرا حميد بن المثنى عن أبي العباس»",
+  "name_ar": "أبو المغرا حميد بن المثنى"
+ },
+ {
+  "page": "n000896",
+  "side": "to",
+  "name": "Abdullah bin Abd al-Rahman al-Asamm",
+  "do": "name",
+  "why": "ardabili:1036: «عنه عبد الله بن عبد الرحمن الأصم»",
+  "name_ar": "عبد الله بن عبد الرحمن الأصم"
+ },
+ {
+  "page": "n000916",
+  "side": "from",
+  "name": "Abd al-Hamid ibn Awwas",
+  "do": "name",
+  "why": "ardabili:7228: «محمد بن سماعة عن عبد الحميد بن عواض»",
+  "name_ar": "عبد الحميد بن عواض"
+ },
+ {
+  "page": "n000923",
+  "side": "to",
+  "name": "Sahh ibn Abdullah",
+  "do": "fold",
+  "why": "ardabili:1187: «عنه سعد بن عبد الله»",
+  "name_ar": "سعد بن عبد الله",
+  "into": "سعد بن عبد الله"
+ },
+ {
+  "page": "n000940",
+  "side": "from",
+  "name": "Ahmad ibn Suleiman",
+  "do": "name",
+  "why": "ardabili:1106: «روى الكشي عن حمدويه وإبراهيم قال حدثنا محمد بن إسماعيل الرازي قال حدثنا أحمد بن سليمان»",
+  "name_ar": "أحمد بن سليمان"
+ },
+ {
+  "page": "n000974",
+  "side": "to",
+  "name": "Sahh ibn Abdullah",
+  "do": "fold",
+  "why": "ardabili:1164: «سعد بن عبد الله عن محمد بن الحسن عن معاوية بن حكيم»",
+  "name_ar": "سعد بن عبد الله",
+  "into": "سعد بن عبد الله"
+ },
+ {
+  "page": "n001040",
+  "side": "from",
+  "name": "Ali ibn Mu'alla",
+  "do": "unlink",
+  "why": "ardabili:1320: «محمد بن الفرج عن علي بن معبد»"
+ },
+ {
+  "page": "n001040",
+  "side": "from",
+  "name": "Ali ibn Mu'alla",
+  "do": "fold",
+  "why": "ardabili:1320: «محمد بن الفرج عن علي بن معبد»",
+  "name_ar": "علي بن معبد",
+  "into": "علي بن معبد"
+ },
+ {
+  "page": "n001122",
+  "side": "from",
+  "name": "Abd Allah bin Jahlah",
+  "do": "move",
+  "why": "ardabili:1450: «عبد الله بن جبلة عن معاوية بن وهب عن أبي عبد الله»",
+  "name_ar": "عبد الله بن جبلة"
+ },
+ {
+  "page": "n001122",
+  "side": "from",
+  "name": "Isma'il bin Mirar",
+  "do": "drop",
+  "why": "ardabili:1450: «إسماعيل بن مرار عن يونس عن معاوية بن وهب»"
+ },
+ {
+  "page": "n001122",
+  "side": "from",
+  "name": "Zurayf bin Sinan",
+  "do": "name",
+  "why": "ardabili:1450: «حنان عن معاوية عن ظريف بن سنان»",
+  "name_ar": "ظريف بن سنان"
+ },
+ {
+  "page": "n001190",
+  "side": "from",
+  "name": "Hamza ibn al-Tayyar",
+  "do": "name",
+  "why": "ardabili:1579: «هشام عن حمزة بن الطيار»",
+  "name_ar": "حمزة بن الطيار"
+ },
+ {
+  "page": "n001190",
+  "side": "to",
+  "name": "Abi Dawud al-Musta'raq",
+  "do": "name",
+  "why": "ardabili:1579: «أبو داود المسترق عن هشام»",
+  "name_ar": "أبو داود المسترق"
+ },
+ {
+  "page": "n001190",
+  "side": "to",
+  "name": "Al-Hasan ibn Samaha",
+  "do": "drop",
+  "why": "ardabili:1579: «الحسن بن سماعة عن محمد بن زياد و محمد بن الحسن العطار عن هشام»"
+ },
+ {
+  "page": "n001190",
+  "side": "to",
+  "name": "Husayn al-Jarjusisi",
+  "do": "name",
+  "why": "ardabili:1579: «حسين الجرجوس في نسخة وأخرى الجرسوس عن هشام»",
+  "name_ar": "حسين الجرجوس"
+ },
+ {
+  "page": "n001190",
+  "side": "to",
+  "name": "Husayn al-Marhus",
+  "do": "drop",
+  "why": "ardabili:1579: «وأخرى الجرسوس عن هشام عن أبي عبد الله عليه السلام في (في) في باب غسل الأطفال وفى (يب) حسين المرحوس»"
+ },
+ {
+  "page": "n001190",
+  "side": "to",
+  "name": "Munzar ibn Jafar",
+  "do": "fold",
+  "why": "ardabili:1579: «عنه منذر بن جيفر»",
+  "name_ar": "منذر بن جيفر",
+  "into": "منذر بن جيفر"
+ },
+ {
+  "page": "n001811",
+  "side": "to",
+  "name": "Abu Mays al-Thaqafi",
+  "do": "name",
+  "why": "ardabili:980: «عنه أبو مر الثقفي»",
+  "name_ar": "أبو مر الثقفي"
+ },
+ {
+  "page": "n002253",
+  "side": "to",
+  "name": "Ali ibn Sief ibn Umayrah",
+  "do": "fold",
+  "why": "ardabili:142: «على بن سيف بن عميرة عنه»",
+  "name_ar": "علي بن سيف بن عميرة",
+  "into": "علي بن سيف بن عميرة"
+ },
+ {
+  "page": "n002303",
+  "side": "to",
+  "name": "'Abd al-Rahman ibn Muhammad al-'Azrami",
+  "do": "name",
+  "why": "ardabili:199: «عنه عبد الرحمن بن محمد العزرمي»",
+  "name_ar": "عبد الرحمن بن محمد العزرمي"
+ },
+ {
+  "page": "n002536",
+  "side": "from",
+  "name": "Abi al-Haytham ibn al-Tiham",
+  "do": "fold",
+  "why": "ardabili:510: «عن سلمة بن كهيل عن أبي الهيثم ابن التيهان»",
+  "name_ar": "أبو الهيثم ابن التيهان",
+  "into": "أبي الهيثم بن التيهان"
+ },
+ {
+  "page": "n002560",
+  "side": "from",
+  "name": "Abi Sa'id al-Mukkari",
+  "do": "name",
+  "why": "ardabili:541: «عن سوار عن أبي سعيد المكاري»",
+  "name_ar": "أبو سعيد المكاري"
+ },
+ {
+  "page": "n002613",
+  "side": "to",
+  "name": "Muhammad ibn Abdurrahman ibn Abi Layla",
+  "do": "name",
+  "why": "No longer text was supplied for this page, and the name is in none of its entries as given.",
+  "name_ar": "محمد بن عبد الرحمن بن أبي ليلى"
+ },
+ {
+  "page": "n002622",
+  "side": "to",
+  "name": "Yunus ibn Abdurrahman",
+  "do": "fold",
+  "why": "ardabili:628: «عنه يونس بن عبد الرحمن»",
+  "name_ar": "يونس بن عبد الرحمن",
+  "into": "يونس بن عبد الرحمان"
+ },
+ {
+  "page": "n002720",
+  "side": "to",
+  "name": "Muhammad ibn al-Muthanna al-Hadrami's father",
+  "do": "drop",
+  "why": "ardabili:751: «محمد بن المثنى الحضرمي عن أبيه عنه»"
+ },
+ {
+  "page": "n002720",
+  "side": "to",
+  "name": "والد محمد بن المستنير",
+  "do": "name",
+  "why": "al-Khoei's «والد محمد بن المستنير» is a misprint; ardabili:751: «محمد بن المثنى الحضرمي عن أبيه عنه»",
+  "name_ar": "والد محمد بن المثنى الحضرمي"
+ },
+ {
+  "page": "n002722",
+  "side": "from",
+  "name": "Abd al-Karim al-Hamdani",
+  "do": "name",
+  "why": "ardabili:753: «عن عثمان بن سعيد عن عبد الكريم الهمداني»",
+  "name_ar": "عبد الكريم الهمداني"
+ },
+ {
+  "page": "n002722",
+  "side": "to",
+  "name": "Said ibn Jannah",
+  "do": "name",
+  "why": "ardabili:753: «سعيد بن جناح عن عثمان بن سعيد»",
+  "name_ar": "سعيد بن جناح"
+ },
+ {
+  "page": "n002751",
+  "side": "to",
+  "name": "Hamid ibn Uthman (in some manuscripts)",
+  "do": "drop",
+  "why": "ardabili:786: «حماد بن عثمان عن علي بن المغيرة في نسخة وأخرى عن علي بن أبي المغيرة»"
+ },
+ {
+  "page": "n002937",
+  "side": "to",
+  "name": "Abbas bin Amr",
+  "do": "name",
+  "why": "ardabili:1035: «عنه جماعة منهم عباس بن عامر»",
+  "name_ar": "عباس بن عامر"
+ },
+ {
+  "page": "n003074",
+  "side": "from",
+  "name": "Muhammad ibn al-Mubarak",
+  "do": "name",
+  "why": "ardabili:1205: «عن محمد بن ربيع عن محمد بن المبارك»",
+  "name_ar": "محمد بن المبارك"
+ },
+ {
+  "page": "n003190",
+  "side": "to",
+  "name": "Mash'a",
+  "do": "drop",
+  "why": "ardabili:1338: «روى مجاشع عن معلى عنه»"
+ },
+ {
+  "page": "n003213",
+  "side": "from",
+  "name": "Ibn Mutahhar",
+  "do": "drop",
+  "why": "ardabili:1792: «محمد بن مكي حشره الله مع الشهداء الأولين عن الشيخ المدقق الفهامة فخر الدين أبى طالب محمد نور الله مرقده عن والده العلامة»"
+ },
+ {
+  "page": "n003213",
+  "side": "to",
+  "name": "Zayn al-Din Ali ibn Abd al-Ali",
+  "do": "drop",
+  "why": "ardabili:1792: «على بن عبد العالي الميسي رحمه الله عن الشيخ شمس الدين محمد بن المؤذن الجزيني»"
+ },
+ {
+  "page": "n003270",
+  "side": "to",
+  "name": "Jahm bin Abi Jahm",
+  "do": "name",
+  "why": "ardabili:1456: «عنه جهم بن أبي جهم»",
+  "name_ar": "جهم بن أبي جهم"
+ },
+ {
+  "page": "n003270",
+  "side": "to",
+  "name": "al-Masma'i",
+  "do": "name",
+  "why": "ardabili:1456: «عنه المسمعي في هذا الكتاب في ترجمة معلى بن خنيس»",
+  "name_ar": "المسمعي"
+ },
+ {
+  "page": "n003272",
+  "side": "to",
+  "name": "Ibn Idniyyah",
+  "do": "drop",
+  "why": "ardabili:1459: «ابن اذنية قال سمعت عمر بن يزيد يقول حدثني معروف بن خربوذ»"
+ },
+ {
+  "page": "n003297",
+  "side": "to",
+  "name": "Ṣāliḥ ibn ʿAqba",
+  "do": "name",
+  "why": "ardabili:1492: «صالح بن عقبه عن المفضل»",
+  "name_ar": "صالح بن عقبة"
+ },
+ {
+  "page": "n003341",
+  "side": "to",
+  "name": "Isma'il ibn al-Hasan ibn Isma'il ibn Shu'ayb",
+  "do": "name",
+  "why": "ardabili:1549: «إسماعيل بن الحسن بن إسماعيل بن شعيب عن ميثم التمار»",
+  "name_ar": "إسماعيل بن الحسن بن إسماعيل بن شعيب"
+ },
+ {
+  "page": "n003359",
+  "side": "to",
+  "name": "Mu'awiyah ibn 'Immar",
+  "do": "name",
+  "why": "ardabili:1571: «معوية بن عمار عن نجبة»",
+  "name_ar": "معاوية بن عمار"
+ },
+ {
+  "page": "n003442",
+  "side": "to",
+  "name": "Abd Allah ibn Jibla",
+  "do": "drop",
+  "why": "ardabili:1670: «عبد الله بن جبلة عن فزارة عن انس أو هيثم بن البراء»"
+ },
+ {
+  "page": "n003484",
+  "side": "to",
+  "name": "Muhammad ibn Abi Zayd",
+  "do": "name",
+  "why": "ardabili:1725: «محمد بن أبي زيد عنه عن أبي عبد الله»",
+  "name_ar": "محمد بن أبي زيد"
+ },
+ {
+  "page": "n028836",
+  "side": "from",
+  "name": "Is-haq ibn Ammar",
+  "do": "fold",
+  "why": "ardabili:1330: «محمد بن الفضيل عن إسحاق بن عمار»",
+  "name_ar": "إسحاق بن عمار",
+  "into": "إسحاق بن عمار"
+ },
+ {
+  "page": "n035968",
+  "side": "to",
+  "name": "Sandl",
+  "do": "fold",
+  "why": "ardabili:437: «عنه صندل في [يب]»",
+  "name_ar": "صندل",
+  "into": "صندل"
+ },
+ {
+  "page": "n066619",
+  "side": "to",
+  "name": "Muhammad ibn al-Haytham (son)",
+  "do": "name",
+  "why": "ardabili:1678: «محمد بن الهيثم التميمي عن أبيه»",
+  "name_ar": "محمد بن الهيثم التميمي"
+ },
+ {
+  "page": "n067140",
+  "side": "to",
+  "name": "Ahmad ibn Muhammad ibn al-Hasan ibn al-Sukkan",
+  "do": "name",
+  "why": "ardabili:353: «فقد روى عنه أبو جعفر أحمد بن محمد بن عيسى وأبو جعفر أحمد بن محمد بن خالد والحسين بن الحسن بن ابان وأحمد بن محمد بن الحسين بن السكن القرشي البردعي»",
+  "name_ar": "أحمد بن محمد بن الحسين بن السكن القرشي البردعي"
+ }
+]
