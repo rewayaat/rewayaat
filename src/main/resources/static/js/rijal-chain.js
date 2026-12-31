@@ -151,6 +151,16 @@
                 fill(link, brief);
             }
         });
+        // «…, both going back to al-Hasan b. Mahbub»: in the words his own box uses.
+        body.querySelectorAll("[data-rijal-from]").forEach(function (from) {
+            var box = body.querySelector('.rijal-tree [data-rijal-id="' + from.getAttribute("data-rijal-from")
+                + '"] [data-rijal-who]');
+            if (box && box.textContent) {
+                from.textContent = (from.hasAttribute("data-rijal-both")
+                    ? t("rijal.story.fromTwo", ", both going back to {0}")
+                    : t("rijal.story.from", ", all going back to {0}")).replace("{0}", box.textContent);
+            }
+        });
         var last = body.querySelector(LAST + "[data-rijal-id]");
         if (last) {
             endsAt(body, held[last.getAttribute("data-rijal-id")]);

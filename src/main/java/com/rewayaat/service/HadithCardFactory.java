@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.rewayaat.core.CorpusKinds;
 import com.rewayaat.core.ChainLinks;
 import com.rewayaat.core.ChainShape;
+import com.rewayaat.core.Compilers;
 import com.rewayaat.core.HadithDisplaySegmenter;
 import com.rewayaat.core.ImamInBody;
 import com.rewayaat.core.KulayniGroups;
@@ -148,7 +149,12 @@ public class HadithCardFactory {
         addChain(row, KulayniGroups.name(source.get("chain_people"), str(source.get("book")),
                 str(source.get("arabic")), locale.prefix()), source.get(ChainShape.FIELD),
                 str(row.get("arabic")), locale);
-        row.put("chainBook", bookLabel);
+        String bookAr = locale.isArabic() ? ArabicNames.book(str(source.get("book"))) : null;
+        row.put("chainBook", bookAr == null ? bookLabel : bookAr);
+        Compilers.Compiler compiler = Compilers.of(id);
+        if (compiler != null) {
+            row.put("chainCompiler", locale.isArabic() ? compiler.ar() : compiler.en());
+        }
         // The generated share card, in the two themes the share menu offers. Dark is the
         // default and is what og:image points at; light exists for the newsletter, whose
         // templates are white.
@@ -322,6 +328,21 @@ public class HadithCardFactory {
                 row.put("chainSplits", splits);
             }
             row.put("chainWidth", ChainShape.width(blocks));
+            int routes = ChainShape.routes(blocks);
+            if (routes > 0) {
+                row.put("chainRoutes", routes);
+                int source = ChainShape.source(blocks);
+                if (source >= 0) {
+                    row.put("chainRoutesFrom", links.get(source).get("person"));
+                }
+            } else if (splits == 0 && links.stream().allMatch(l -> !List.of("backref", "group", "collective")
+                    .contains(l.get("kind")))) {
+                // The Imam at its end is the source and not one of its narrators.
+                int narrators = links.size() - ("imam".equals(links.get(links.size() - 1).get("kind")) ? 1 : 0);
+                if (narrators > 0) {
+                    row.put("chainNarrators", narrators);
+                }
+            }
             // The Imam the narration names stands above the man who heard him, if there is one such man.
             row.put("chainFromImam", blocks.get(blocks.size() - 1).isMan());
         }

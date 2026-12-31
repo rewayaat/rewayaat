@@ -15155,6 +15155,46 @@ details.rijal-node:hover {
     font-weight: 700;
 }
 
+.rijal-node--book { max-width: 15rem; border-radius: 14px; font-size: 0.76rem; font-weight: 600; }
+.rijal-node--book strong { display: block; font-size: 0.92rem; }
+
+/* What the arrows mean, said once beside the first. */
+.rijal-tree > .rijal-tree__line > .rijal-tree__step:first-child:not(.rijal-fork) + .rijal-tree__step:not(:last-child) {
+    --stem: 2rem;
+}
+
+.rijal-tree > .rijal-tree__line > .rijal-tree__step:first-child:not(.rijal-fork) + .rijal-tree__step:not(:last-child)::after {
+    content: var(--by);
+    position: absolute;
+    top: 0.35rem;
+    inset-inline-start: calc(50% + 0.8rem);
+    color: #f3e5b8;
+    font-size: 0.76rem;
+    font-style: italic;
+    line-height: 1.2;
+}
+
+.rijal__story {
+    margin: 0 0 0.35rem;
+    color: #fff;
+    font-size: 0.98rem;
+    line-height: 1.45;
+}
+
+/* The man under the pointer, wherever else he stands on this card. Thickened by its stroke and
+   not its weight, which would widen the word and move the line under the pointer. */
+a.is-same-man {
+    -webkit-text-stroke: 0.55px currentColor;
+    background-color: rgba(200, 162, 61, 0.28) !important;
+    box-shadow: 0 0 0 2px rgba(200, 162, 61, 0.28) !important;
+}
+
+.rijal a.rijal-node.is-same-man {
+    border-color: #f3d98a;
+    background-color: #2a5284 !important;
+    box-shadow: 0 0 0 2px #f3d98a !important;
+}
+
 .rijal-node > summary { list-style: none; cursor: pointer; }
 .rijal-node > summary::-webkit-details-marker { display: none; }
 

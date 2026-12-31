@@ -72,4 +72,32 @@ class ChainShapeTest {
         assertNull(ChainShape.blocks(Map.of("at", l(0, 9), "to", List.of(l(1), l())), l(0, 10)));
         assertNull(shape(List.of(l(1), l(0)), Map.of()));
     }
+
+    private static List<ChainShape.Block> blocks(List<List<Integer>> to, Map<String, Object> more) {
+        List<Integer> at = IntStream.range(0, to.size()).map(i -> i * 10).boxed().toList();
+        Map<String, Object> stored = new java.util.HashMap<>(more);
+        stored.put("at", at);
+        stored.put("to", to);
+        return ChainShape.blocks(stored, at);
+    }
+
+    @Test
+    void routesAreCountedOnlyWhereTheTextGivesTheNumber() {
+        List<ChainShape.Block> two = blocks(List.of(l(1), l(4), l(3), l(4), l(5), l(6), l()), Map.of());
+        assertEquals(2, ChainShape.routes(two));
+        assertEquals(4, ChainShape.source(two));
+        assertEquals(0, ChainShape.routes(blocks(List.of(l(1, 2), l(3, 4), l(3, 4), l(5), l(5), l()), Map.of())));
+        assertEquals(0, ChainShape.routes(blocks(List.of(l(1, 2), l(), l()), Map.of("alt", List.of(l(1, 2))))));
+        assertEquals(-1, ChainShape.source(blocks(List.of(l(1, 3), l(2), l(), l()), Map.of())));
+        assertEquals(0, ChainShape.routes(ChainShape.line(4)));
+    }
+
+    @Test
+    void theCompilerIsReadFromTheIdAndNotTheTitle() {
+        assertEquals("al-Kulaynī", Compilers.of("Al-Kafi-Volume-2-Kulayni:12").en());
+        assertEquals("al-Mufīd", Compilers.of("Al-Amali-Mufid:4").en());
+        assertEquals("al-Ṣadūq", Compilers.of("Al-Amali-Saduq:4").en());
+        assertEquals("Ibn Qūlawayh", Compilers.of("Kamil-al-Ziyarat-Qummi:4").en());
+        assertNull(Compilers.of("Some-Book:4"));
+    }
 }

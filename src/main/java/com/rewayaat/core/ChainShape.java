@@ -81,6 +81,28 @@ public final class ChainShape {
         return once != null ? once : lay(to, Set.of(), either);
     }
 
+    /**
+     * How many routes a chain that splits once came by, or 0: where it splits twice the routes
+     * multiply on paper and the text claims no such number, and «one or the other» is one route.
+     */
+    public static int routes(List<Block> blocks) {
+        if (splits(blocks) != 1) {
+            return 0;
+        }
+        Block fork = blocks.stream().filter(b -> !b.isMan()).findFirst().orElseThrow();
+        return "either".equals(fork.style()) ? 0 : fork.arms().size();
+    }
+
+    /** The man those routes all go back to, or -1. */
+    public static int source(List<Block> blocks) {
+        for (int i = 0; i + 1 < blocks.size(); i++) {
+            if (!blocks.get(i).isMan() && blocks.get(i + 1).isMan()) {
+                return blocks.get(i + 1).step();
+            }
+        }
+        return -1;
+    }
+
     /** A chain that never splits: each man from the next. */
     public static List<Block> line(int men) {
         List<Block> out = new ArrayList<>();

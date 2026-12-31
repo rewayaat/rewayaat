@@ -180,6 +180,10 @@ and every chain is drawn this way, split or not. Only the `unclear` ones stay a 
 the narration and not in the chain stands at the top, marked so (`ImamInBody`): only where the words
 before his name show he was met; «أبا جعفر» and «أبا الحسن» alone are shown as the shared name, never
 as one Imam. Still to do: the search-result card (Vue).
+Then, also with the user: «narrated by» (Arabic «برواية») beside the first arrow only, never "narrated to" or
+"heard from"; a sentence on top ("Reached Al-Kāfi by two routes, both going back to …"), left out where the text
+gives no count; the last box names the compiler (`Compilers`, by id); hovering a name lights the same man in the
+tree and in the printed chain, and clicking still opens his card (on phones he is lit while the card is open).
 
 For phase 4: nine bare «سلمان» links to Salman al-Farsi, `scripts/data/narrators/salman_links_proposed.json`,
 applied to the preview only.
