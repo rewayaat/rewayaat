@@ -27,6 +27,7 @@ _DIPTOTE = {"احمد", "ابراهيم", "اسماعيل", "اسحاق", "يو�
 #: «سهل وعلي عن أبيه»: the father is ʿAlī's alone. «عن أبيهما» is the father of both.
 HIS_KIN = {"ابيه", "جده", "عمه", "اخيه", "خاله", "امه", "ابنه"}
 THEIR_KIN = {"ابيهما", "ابويهما", "ابيهم", "جدهما", "عمهما", "اخيهما"}
+MY_KIN = {"عمي", "اخي", "خالي", "ابي", "جدي"}
 #: Seen this many times more often with a man further on than with the next one, a narrator is
 #: not taken to be handing on to the next one.
 RATHER = 5
@@ -104,6 +105,8 @@ def _place(chain, step):
 def named(mention):
     """Whether these words open as a name does. «يبول فيها الصبي» after «أو» does not."""
     words = [cm.bare(w) for w in mention["text"].split()]
+    if words and words[0] in ("اله", "اما"):
+        return False                         # «صلى الله عليه و آله», «و أما»
     return mention["kind"] != "name" or bool(words) and (
         words[0] in ("احدهما", "لقاسم") or bool(cm.LINK & set(words))
         or words[0] in cm.OPENERS or words[0] in cm.NAME_WORDS or cm.beside("و" + words[0]))
@@ -150,7 +153,7 @@ def steps_of(chain, people):
 
 def joins(chain, steps):
     """How each step is tied to the one before: `rel` "from", "and" or "or", and what stands by it."""
-    found = [{"rel": "head", "together": False, "verb": False, "again": False,
+    found = [{"rel": "head", "together": False, "verb": False, "again": False, "told": False,
               "said": False}]
     for before, step in zip(steps, steps[1:]):
         gap = [cm.bare(m.group()) for m in cm.WORD.finditer(chain[before["e"]:step["s"]])]
@@ -174,13 +177,39 @@ def joins(chain, steps):
         found.append({"rel": rel, "together": any(w in TOGETHER for w in gap),
                       "verb": any(w in VERBS or w[1:] in VERBS for w in gap),
                       "again": any("رويت" in w for w in gap),
+                      "told": bool(gap) and gap[-1] == "عن",
                       "said": gap == ["قال"]})
     return found
+
+
+ASKED = re.compile(r"^و?(?:سال|سيل)")
+
+
+def asked_from(chain, steps):
+    """The first step that belongs to the question and not to the chain, or None.
+
+    «عن أبي عبد الله عليه السلام في الرجل يؤذن وهو على ظهر الدابة»: after the Imam and «في» or a verb
+    of asking the words are the report's own, unless someone is still handing it on further along.
+    """
+    def words(start, end):
+        return [cm.bare(m.group()) for m in cm.WORD.finditer(chain[start:end])]
+    gaps = [words(0, steps[0]["s"])] + [words(a["e"], b["s"]) for a, b in zip(steps, steps[1:])]
+    asked = any(ASKED.match(w) for w in gaps[0])
+    for at in range(1, len(steps)):
+        gap, blessed = gaps[at], {"السلام", "صلي", "ع"} & set(gaps[at])
+        imam = blessed or steps[at - 1].get("k") in ("imam", "honorific")
+        if (imam and ("في" in gap or any(ASKED.match(w) for w in gap)) or blessed and asked and "عن" in gap):
+            later = [w for g in gaps[at:] for w in g]
+            return None if VERBS & {w.lstrip("و") for w in later} | TOGETHER & set(later) else at
+    return None
 
 
 def read(chain, people, book, evidence, hide_together=False):
     """The shape of one chain: its steps, and for each the steps he took from."""
     steps = steps_of(chain, people)
+    question = asked_from(chain, steps) if steps else None
+    text = steps[question:] if question else []
+    steps = steps[:question] if question else steps
     ties = joins(chain, steps)
     if hide_together:
         for tie in ties:
@@ -229,6 +258,12 @@ def read(chain, people, book, evidence, hide_together=False):
             else:
                 alt.append([before, at])
             uppers, shares, reason = above[before], True, "or"
+            if at + 1 < total and one_man(steps[before], steps[at + 1]):
+                same[before] = at + 1        # «عن علي بن الحسن أو عن رجل عن علي بن الحسن بن فضال»
+                for upper in sorted(uppers):
+                    link(upper, at)
+                why[at], open_ends = "or, through another", {at}
+                continue
         else:
             uppers, shares, reason = _attach(
                 at, steps, ties, above, book, evidence, governed,
@@ -261,6 +296,7 @@ def read(chain, people, book, evidence, hide_together=False):
             closed.add(first)
     result = {"steps": steps, "to": [sorted(s) for s in to], "alt": alt,
               "unclear": sorted(unclear), "same": sorted(map(list, same.items())),
+              "text": [[s["s"], s["e"]] for s in text],      # words of the question, not men
               "closed": sorted(closed), "why": {str(k): v for k, v in sorted(why.items())}}
     split = any(tie["rel"] != "from" for tie in ties[1:])
     result["form"] = "unclear" if unclear else "branched" if split else "single"
@@ -336,7 +372,11 @@ def _attach(at, steps, ties, above, book, evidence, governed, again):
     if lower is None:
         return near, True, "end pair"        # nobody after them: the chain ends on men side by side
     if ties[at]["verb"]:
+        if ties[at]["told"]:
+            return {0}, False, "told me"     # «وأخبرني عن فلان»: the same shaykh speaks again
         return set(), False, "new report"    # «وحدثنا فلان»
+    if near and steps[at].get("k") == "relative" and cm.bare(steps[at]["t"]) in MY_KIN:
+        return None, False, "whose kin?"     # «وعمي»: his who is speaking, and several are
     kin = cm.bare(steps[lower]["t"].split()[0])
     if kin in THEIR_KIN:
         return near, True, "their father"
@@ -354,7 +394,9 @@ def _attach(at, steps, ties, above, book, evidence, governed, again):
     route = _route_above(before, above)
     mine = case(steps[at]["t"])
     known = [u for u in route if evidence.took(steps[u], steps[at])]
-    heads = evidence.opens(book, steps[at])
+    # Al-Ṭūsī opens chains with men of every age; only the compiler's own sources, or a man under
+    # the same opening «عن», can start a route.
+    heads = evidence.opens(book, steps[at]) and (governed or book not in ("Tahdhīb al-Aḥkām", "Al-Istibṣār"))
     if mine == "N" and not ties[before]["verb"]:
         if known and not heads:
             return None, False, "start?"

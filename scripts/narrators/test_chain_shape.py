@@ -186,6 +186,31 @@ def test_the_question_is_not_a_man():
     assert got["form"] == "single" and len(got["steps"]) == 2
 
 
+def test_what_was_asked_is_not_part_of_the_chain():
+    got = cs.read("و سأل محمد بن مسلم أبا جعفر عليه السلام : عن الرجل يؤذن و هو يمشي أو هو على ظهر الدابة",
+                  [], "", cs.Evidence())
+    assert got["form"] == "single" and len(got["steps"]) == 1
+    got = cs.read("زرارة وبكير عن أبي عبد الله (عليه السلام) في علي وأبي بكر", [], "", cs.Evidence())
+    assert got["to"] == [[2], [2], []] and len(got["text"]) == 2
+
+
+def test_through_a_man_or_not():
+    chain = "محمد بن يحيى عن علي بن الحسن أو عن رجل عن علي بن الحسن عن عمرو بن سعيد"
+    got = cs.read(chain, [], "", cs.Evidence())
+    assert got["to"] == [[1, 2], [4], [3], [4], []] and got["same"] == [[1, 3]]
+
+
+def test_he_told_me_from_another():
+    chain = "أخبرني الشيخ عن أبي جعفر عن يونس بن يعقوب وأخبرني عن أبي القاسم عن محمد بن يعقوب عن يونس بن يعقوب"
+    got = cs.read(chain, [], "", cs.Evidence())
+    assert got["to"][0] == [1, 3] and got["same"] == [[2, 5]]
+
+
+def test_whose_uncle():
+    chain = "أخبرنا الحسن بن عبد الله قال حدثنا الحسين بن شاكر قال حدثنا إسحاق بن حمزة وعمي قالا حدثنا عيسى بن موسى"
+    assert cs.read(chain, [], "", cs.Evidence())["unclear"]
+
+
 def test_three_of_the_compilers_own_sources():
     got = read("kamil_690")
     assert got["to"][:3] == [[3], [3], [3]]
