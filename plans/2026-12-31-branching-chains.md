@@ -173,7 +173,7 @@ Two routes (al-Kafi 2:12)               Pairs (al-Faqih 5:238)
  ◆ Habib al-Sijistani
 ```
 
-**State 2026-12-31:** built ahead of phase 4, at the user's request, for the server-drawn card (hadith, chapter, narrator pages). Not built: the search-result card, which still draws one line. A chain the text leaves open is listed with no lines and a note. Local preview: `run.sh` in the working folder, port 8092, index `rewayaat_hadith_branching_preview` on :9202.
+**State 2026-12-31:** built ahead of phase 4 for the server-drawn card. The user rejected stacked boxes (the sketch above) and asked for a tree whose line splits and rejoins; names are cut short, tapping one opens the narrator card, the panel widens for the tree and shrinks on other tabs, four across fit a phone. Not built: the search-result card. A chain the text leaves open is listed with no lines and a note. Preview: `run.sh` in the working folder, port 8092.
 
 - [ ] **Step 1 (Structured): `ChainShape.blocks(people, shape)`** returns `line`, `together`, `routes`, `either`, `unclear` blocks; nested where three routes meet at different points. Invalid or outdated shape → names without lines.
 - [ ] **Step 2: panel.** Routes stacked by default, side by side when the panel is wide enough (container query). Straight chains look exactly as now.

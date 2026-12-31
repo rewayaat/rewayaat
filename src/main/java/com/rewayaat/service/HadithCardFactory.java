@@ -148,6 +148,7 @@ public class HadithCardFactory {
         addChain(row, KulayniGroups.name(source.get("chain_people"), str(source.get("book")),
                 str(source.get("arabic")), locale.prefix()), source.get(ChainShape.FIELD),
                 str(row.get("arabic")), locale);
+        row.put("chainBook", bookLabel);
         // The generated share card, in the two themes the share menu offers. Dark is the
         // default and is what og:image points at; light exists for the newsletter, whose
         // templates are white.
@@ -311,6 +312,9 @@ public class HadithCardFactory {
         if (blocks != null) {
             row.put("chainBlocks", ChainShape.draw(blocks, links));
             row.put("chainSplits", ChainShape.splits(blocks));
+            row.put("chainWidth", ChainShape.width(blocks));
+            // A chain that is split from its first word hangs from the book that prints it.
+            row.put("chainFromBook", !blocks.get(0).isMan());
         }
         // A shape that no longer fits its chain: the names still stand, the line does not.
         row.put("chainUndrawn", shape != null && blocks == null);

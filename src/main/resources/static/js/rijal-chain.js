@@ -27,6 +27,9 @@
     var LINK_MS = 260;
     var GLOW_MS = 900;
 
+    // The man the whole chain comes down to: none, where its branches never meet.
+    var LAST = ":is(.rijal__chain, .rijal-tree > .rijal-tree__line) > li:last-child";
+
     function arabic() {
         return (window.I18N_LOCALE || "en") === "ar";
     }
@@ -85,6 +88,11 @@
         return parts.join(" · ");
     }
 
+    /* «Ahmad ibn Muhammad ibn Isa» as the scholars shorten it, for a box in the tree. */
+    function shorter(text) {
+        return arabic() ? text : String(text || "").replace(/ (?:ibn|bin) /gi, " b. ").replace(/ bint /gi, " bt. ");
+    }
+
     function name(brief) {
         return arabic() ? brief.display_ar : (brief.display_en || brief.display_ar);
     }
@@ -119,13 +127,13 @@
         }
         // On the English site the display name is the Latin reading beneath the Arabic
         // words; on the Arabic site it is the Arabic display name, and nothing Latin.
-        show(who, name(brief));
+        show(who, link.classList.contains("rijal-tree__step") ? shorter(name(brief)) : name(brief));
         show(life, lifeLine(brief.life));
     }
 
     function endsAt(body, brief) {
         var ends = body.querySelector("[data-rijal-ends]");
-        var last = body.querySelector(".rijal__chain:not(.rijal__chain--arm) > .rijal-link:last-child.rijal-link--imam");
+        var last = body.querySelector(LAST + ".rijal-link--imam");
         if (!ends || !last || !brief) {
             return;
         }
@@ -135,13 +143,13 @@
     }
 
     function fillAll(body) {
-        body.querySelectorAll(".rijal-link[data-rijal-id]").forEach(function (link) {
+        body.querySelectorAll("[data-rijal-id]").forEach(function (link) {
             var brief = held[link.getAttribute("data-rijal-id")];
             if (brief) {
                 fill(link, brief);
             }
         });
-        var last = body.querySelector(".rijal__chain:not(.rijal__chain--arm) > .rijal-link:last-child[data-rijal-id]");
+        var last = body.querySelector(LAST + "[data-rijal-id]");
         if (last) {
             endsAt(body, held[last.getAttribute("data-rijal-id")]);
         }
@@ -177,6 +185,19 @@
                 show(status, t("rijal.failed", "Could not load what the books say of these men."));
                 body.removeAttribute("data-rijal-opened");
             });
+    }
+
+    /* A tree too wide for the panel opens on its middle, where the branches come from. */
+    function centre(body) {
+        var tree = body.querySelector(".rijal-tree");
+        if (tree) {
+            var grid = body.closest(".card-body");
+            var across = parseInt(body.style.getPropertyValue("--across"), 10) || 1;
+            if (grid) {
+                grid.style.setProperty("--tree-room", across * 138 + 44);
+            }
+            tree.scrollLeft = (tree.scrollWidth - tree.clientWidth) / 2 * (arabic() ? -1 : 1);
+        }
     }
 
     /* Links fade and rise in turn, the connectors draw as each lands, and one glow runs the
@@ -238,6 +259,7 @@
         // one on the document; waiting a frame lets the animation start on a visible chain.
         window.requestAnimationFrame(function () {
             assemble(body);
+            centre(body);
         });
         fetchBriefs(body);
     });

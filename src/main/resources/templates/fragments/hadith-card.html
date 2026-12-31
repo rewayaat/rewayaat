@@ -112,7 +112,8 @@
                      the books say of each man the first time the panel is opened. */-->
                 <div class="hadith-sidecar__panel-body d-none rijal" data-hub-panel-body="rijal"
                      th:if="${!#lists.isEmpty(narration.chain)}"
-                     th:attr="data-rijal-ids=${narration.chainIds}">
+                     th:classappend="${narration['chainBlocks'] != null} ? ' rijal--tree'"
+                     th:attr="data-rijal-ids=${narration.chainIds},style=${narration['chainWidth'] != null} ? '--across:' + ${narration['chainWidth']} : null">
                     <p class="rijal__summary">
                         <strong th:text="${@counts.of(#lists.size(narration.chain), 'rijal.summary.links')}">8 links</strong>
                         <th:block th:if="${narration['chainSplits'] != null}">
@@ -149,13 +150,22 @@
                     <p class="rijal__status" data-rijal-status role="status" hidden></p>
                     <p class="rijal__status" th:if="${narration['chainUnsettled'] == true}"
                        th:text="#{rijal.unsettled}">This chain splits, but the text does not show how its routes join.</p>
-                    <ol class="rijal__chain" th:classappend="${narration['chainUndrawn'] == true} ? ' rijal__chain--undrawn'"
+                    <p class="rijal__status" th:if="${narration['chainBlocks'] != null}" th:text="#{rijal.tree.hint}">Read down.</p>
+                    <!--/* A chain that splits is a tree: the line itself parts and meets again. */-->
+                    <div class="rijal-tree" th:if="${narration['chainBlocks'] != null}" tabindex="0" role="group"
+                         th:attr="aria-label=#{rijal.tree.aria}">
+                        <ol class="rijal-tree__line">
+                            <li class="rijal-tree__step" th:if="${narration['chainFromBook']}">
+                                <span class="rijal-node rijal-node--book" th:text="${narration.chainBook}">Al-Kāfi</span>
+                            </li>
+                            <th:block th:insert="~{fragments/hadith-card :: rijalBlocks(${narration['chainBlocks']})}"></th:block>
+                        </ol>
+                    </div>
+                    <ol class="rijal__chain" th:if="${narration['chainBlocks'] == null}" th:classappend="${narration['chainUndrawn'] == true} ? ' rijal__chain--undrawn'"
                         th:aria-label="#{rijal.aria}" aria-label="The chain of narrators">
-                        <th:block th:if="${narration['chainBlocks'] == null}" th:each="link, state : ${narration.chain}">
+                        <th:block th:each="link, state : ${narration.chain}">
                             <li th:replace="~{fragments/hadith-card :: rijalLink(${link}, ${state.index})}"></li>
                         </th:block>
-                        <th:block th:if="${narration['chainBlocks'] != null}"
-                                  th:insert="~{fragments/hadith-card :: rijalBlocks(${narration['chainBlocks']})}"></th:block>
                     </ol>
                     <!--/* The Imam the report rests on, where the isnād did not name him and
                          the narration does. Below the chain rather than inside it: he is
@@ -395,30 +405,55 @@
     </div>
 </li>
 
-<!--/* A chain that splits: men one after the other, and splits whose arms are chains again.
-     Laid out by core/ChainShape. */-->
+<!--/* The tree of a chain that splits, laid out by core/ChainShape. A step is one man, or a
+     fork whose branches are lines of steps again. The names are cut short to fit; tapping one
+     opens the narrator card (narrator-preview.js), which has the whole name. */-->
 <th:block th:fragment="rijalBlocks(blocks)">
     <th:block th:each="block : ${blocks}">
         <!--/* th:replace runs before th:if on one element, so the test is on its parent. */-->
         <th:block th:if="${block['link'] != null}">
-            <li th:replace="~{fragments/hadith-card :: rijalLink(${block['link']}, ${block['index']})}"></li>
+            <li th:replace="~{fragments/hadith-card :: rijalNode(${block['link']})}"></li>
         </th:block>
-        <li th:if="${block['link'] == null}" class="rijal-split"
-            th:with="n=${#lists.size(block['arms'])}"
-            th:classappend="'rijal-split--' + ${block['style']} + (${block['meets']} ? ' is-meeting' : '')">
-            <p class="rijal-split__label"
-               th:text="${@counts.of(n, 'rijal.split.' + block['style'])}">2 routes</p>
-            <ol class="rijal-split__arms">
-                <li class="rijal-arm" th:each="arm, a : ${block['arms']}">
-                    <p class="rijal-arm__label" th:if="${block['style'] == 'routes'}"
-                       th:text="#{rijal.split.route(${@localeDigits.of(a.count)})}">Route 1</p>
-                    <ol class="rijal__chain rijal__chain--arm"
-                        th:insert="~{fragments/hadith-card :: rijalBlocks(${arm})}"></ol>
+        <li th:if="${block['link'] == null}" class="rijal-tree__step rijal-fork"
+            th:classappend="${block['meets']} ? ' is-meeting'">
+            <span class="rijal-fork__or" th:if="${block['style'] == 'either'}" th:text="#{rijal.tree.either}">either / or</span>
+            <ol class="rijal-fork__arms" th:classappend="${block['style'] == 'either'} ? ' is-either'"
+                th:attr="aria-label=${@counts.of(#lists.size(block['arms']), 'rijal.tree.branches')}">
+                <li class="rijal-fork__arm" th:each="arm : ${block['arms']}">
+                    <ol class="rijal-tree__line" th:insert="~{fragments/hadith-card :: rijalBlocks(${arm})}"></ol>
                 </li>
             </ol>
-            <p class="rijal-split__foot" th:if="${block['meets']}"
-               th:text="${block['style'] == 'either'} ? #{rijal.split.meetEither} : (${n == 2} ? #{rijal.split.meetBoth} : #{rijal.split.meetAll})">Both from</p>
         </li>
     </th:block>
 </th:block>
+
+<li th:fragment="rijalNode(link)" class="rijal-tree__step"
+    th:classappend="${link.kind == 'imam'} ? ' rijal-link--imam'" th:attr="data-rijal-id=${link.person}">
+    <th:block th:with="href=${link['href']}, more=${link.kind == 'several' or link['members'] != null}">
+        <a class="rijal-node" th:if="${href != null}" th:href="${href}" th:title="${link.words}"
+           th:classappend="'rijal-node--' + ${link.kind} + (${link.kind == 'backref'} ? '' : ' chain-name')">
+            <span class="rijal-node__ar arabic-text" dir="rtl" lang="ar" th:text="${link.words}">words</span>
+            <span class="rijal-node__who" data-rijal-who hidden></span>
+        </a>
+        <span class="rijal-node" th:if="${href == null and !more}" th:title="${link.words}"
+              th:classappend="'rijal-node--' + ${link.kind}">
+            <span class="rijal-node__ar arabic-text" dir="rtl" lang="ar" th:text="${link.words}">words</span>
+        </span>
+        <!--/* A name several men share, or a group whose members are known: open it to see them. */-->
+        <details class="rijal-node" th:if="${href == null and more}" th:classappend="'rijal-node--' + ${link.kind}">
+            <summary>
+                <span class="rijal-node__ar arabic-text" dir="rtl" lang="ar" th:text="${link.words}">words</span>
+                <span class="rijal-node__who" th:text="${link.kind == 'several'}
+                    ? #{rijal.tree.several(${@localeDigits.of(#lists.size(link['candidates']))})} : #{rijal.tree.members}">1 of 3 men</span>
+            </summary>
+            <a class="rijal-node__one" th:if="${link.kind == 'several'}" th:each="c : ${link['candidates']}"
+               th:href="${c['href']}" dir="rtl" lang="ar"
+               th:text="${c['name']} + (${#strings.isEmpty(c['title'])} ? '' : ' · ' + ${c['title']})">name</a>
+            <th:block th:if="${link['members'] != null}" th:each="m : ${link['members']}">
+                <a class="rijal-node__one" th:if="${!#strings.isEmpty(m['href'])}" th:href="${m['href']}" th:text="${m['name']}">name</a>
+                <span class="rijal-node__one" th:if="${#strings.isEmpty(m['href'])}" th:text="${m['name']}">name</span>
+            </th:block>
+        </details>
+    </th:block>
+</li>
 </html>

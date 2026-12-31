@@ -266,6 +266,12 @@ public final class ChainShape {
         return out;
     }
 
+    /** How many men stand beside each other at the widest place. */
+    public static int width(List<Block> blocks) {
+        return blocks.stream().mapToInt(b -> b.isMan() ? 1
+                : b.arms().stream().mapToInt(ChainShape::width).sum()).max().orElse(0);
+    }
+
     /** How many times the chain splits, counting splits inside splits. */
     public static int splits(List<Block> blocks) {
         int n = 0;

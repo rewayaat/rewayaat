@@ -14904,106 +14904,273 @@ a.rijal-link__words:focus-visible {
     font-size: 0.9rem;
 }
 
-/* A chain that splits (core/ChainShape). The arms sit in one box, because the box is the
-   statement: these are beside each other, not one after the other. The line leaves the box
-   once, at its foot, for the man they all took from. */
-.rijal-split {
-    position: relative;
-    margin-block-start: var(--rijal-gap);
-    padding: 0.55rem 0.6rem 0.6rem;
-    border: 1px solid rgba(200, 162, 61, 0.5);
-    border-radius: 10px;
-    background: rgba(10, 24, 44, 0.35);
-    container-type: inline-size;
-}
-
-.rijal__chain > .rijal-split:first-child {
-    margin-block-start: 0;
-}
-
-/* The line from the man above stops at the box, not in it. */
-.rijal-link:has(+ .rijal-split)::before {
-    height: calc(100% + var(--rijal-gap) - 0.9rem);
-}
-
-.rijal-split.is-meeting:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    inset-inline-start: calc(var(--rijal-mark) / 2 - 2px);
-    top: 100%;
-    height: calc(var(--rijal-gap) + 0.5rem);
-    border-inline-start: 2px solid var(--rijal-line);
-}
-
-.rijal-split.is-meeting:not(:last-child):has(+ .rijal-split)::after {
-    height: var(--rijal-gap);
-}
-
-.rijal-split__label,
-.rijal-split__foot,
-.rijal-arm__label {
-    margin: 0;
-    font-size: 0.78rem;
-    line-height: 1.5;
-    color: #f3e5b8;
-}
-
-.rijal-split__label {
-    margin-block-end: 0.5rem;
-    font-weight: 700;
-}
-
-.rijal-split__foot {
-    margin-block-start: 0.55rem;
-    color: rgba(238, 243, 250, 0.82);
-}
-
-.rijal-arm__label {
-    margin-block-end: 0.35rem;
-    color: rgba(238, 243, 250, 0.82);
-}
-
-.rijal-split__arms {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.6rem;
-}
-
-.rijal-arm {
-    min-width: 0;
-}
-
-.rijal-split--routes > .rijal-split__arms > .rijal-arm + .rijal-arm {
-    padding-block-start: 0.6rem;
-    border-block-start: 1px solid rgba(238, 243, 250, 0.2);
-}
-
-.rijal-split--either {
-    border-style: dashed;
-}
-
+/* The names of a chain whose routes the text leaves open: listed, not joined. */
 .rijal__chain--undrawn > .rijal-link::before {
     display: none;
 }
 
-/* Side by side where there is room for two names; a phone or a narrow sidecar stacks them. */
-@container (min-width: 27rem) {
-    .rijal-split__arms {
-        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    }
+/* ── The tree of a chain that splits (core/ChainShape) ──
+   Every step is centred on its own column, so the line is always at 50% and a fork is three
+   strokes: across the top from the first branch's middle to the last one's, down through each
+   branch, and across the bottom the same way. Logical properties throughout: the Arabic page
+   is the same tree from the other side. */
+.rijal-tree {
+    --stem: 1.15rem;
+    --bend: 0.7rem;
+    --stroke: 2px solid var(--rijal-line);
+    overflow-x: auto;
+    padding-block: 0.25rem 0.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(200, 162, 61, 0.6) transparent;
+}
 
-    .rijal-split--routes > .rijal-split__arms > .rijal-arm + .rijal-arm {
-        padding-block-start: 0;
-        border-block-start: 0;
+.rijal-tree ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rijal-tree__line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 100%;
+}
+
+.rijal-tree > .rijal-tree__line {
+    width: max(100%, calc(var(--across, 1) * 5.4rem));
+}
+
+.rijal-tree__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+}
+
+/* The line down from the step above. */
+.rijal-tree__step + .rijal-tree__step::before {
+    content: "";
+    flex: none;
+    height: var(--stem);
+    border-inline-start: var(--stroke);
+}
+
+.rijal-fork__arms {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+}
+
+.rijal-fork__arm {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: var(--stem) 0.22rem 0;
+}
+
+/* A branch with branches of its own needs their room. */
+.rijal-fork__arm:has(.rijal-fork__arm:nth-child(2)) { flex-grow: 2; }
+.rijal-fork__arm:has(.rijal-fork__arm:nth-child(3)) { flex-grow: 3; }
+.rijal-fork__arm:has(.rijal-fork__arm:nth-child(4)) { flex-grow: 4; }
+
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm {
+    padding-block-end: var(--stem);
+}
+
+/* Down into the branch. */
+.rijal-fork__arm > .rijal-tree__line::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    height: var(--stem);
+    inset-inline-start: calc(50% - 1px);
+    border-inline-start: var(--stroke);
+}
+
+/* Down out of it, past the end of a branch shorter than its neighbour. */
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm > .rijal-tree__line::after {
+    content: "";
+    flex: 1 0 0;
+    margin-block-end: calc(-1 * var(--stem));
+    min-height: var(--stem);
+    border-inline-start: var(--stroke);
+}
+
+/* Across the top, and across the bottom where the branches meet. */
+.rijal-fork__arm::before,
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    height: var(--bend);
+}
+
+.rijal-fork__arm::before {
+    top: 0;
+    border-block-start: var(--stroke);
+}
+
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm::after {
+    bottom: 0;
+    border-block-end: var(--stroke);
+}
+
+/* The outer branches turn a corner instead of crossing one. */
+.rijal-fork__arms > .rijal-fork__arm:first-child::before,
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm:first-child::after {
+    inset-inline-start: calc(50% - 1px);
+    border-inline-start: var(--stroke);
+}
+
+.rijal-fork__arms > .rijal-fork__arm:last-child::before,
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm:last-child::after {
+    inset-inline-end: calc(50% - 1px);
+    border-inline-end: var(--stroke);
+}
+
+.rijal-fork__arms > .rijal-fork__arm:first-child::before { border-start-start-radius: var(--bend); }
+.rijal-fork__arms > .rijal-fork__arm:last-child::before { border-start-end-radius: var(--bend); }
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm:first-child::after { border-end-start-radius: var(--bend); }
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm:last-child::after { border-end-end-radius: var(--bend); }
+
+/* So the straight strokes of an outer branch start where its corner ends. */
+.rijal-fork__arm:first-child > .rijal-tree__line::before,
+.rijal-fork__arm:last-child > .rijal-tree__line::before {
+    top: var(--bend);
+    height: calc(var(--stem) - var(--bend));
+}
+
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm:first-child > .rijal-tree__line::after,
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm:last-child > .rijal-tree__line::after {
+    margin-block-end: calc(var(--bend) - var(--stem));
+    min-height: calc(var(--stem) - var(--bend));
+}
+
+.rijal-fork__or {
+    padding: 0.05rem 0.6rem;
+    border: 1px dashed rgba(200, 162, 61, 0.8);
+    border-radius: 99px;
+    font-size: 0.72rem;
+    color: #f3e5b8;
+}
+
+.rijal-fork__or + .rijal-fork__arms { margin-block-start: 0; }
+.rijal-fork__or::after { content: none; }
+
+.rijal-fork__arms.is-either { --stroke: 2px dashed rgba(200, 162, 61, 0.7); }
+
+.rijal-node {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 11rem;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid rgba(243, 229, 184, 0.28);
+    border-radius: 9px;
+    background: #17355a;
+    box-shadow: 0 6px 14px -8px rgba(6, 14, 28, 0.8);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    transition: border-color 140ms ease, background 140ms ease;
+}
+
+a.rijal-node:hover,
+a.rijal-node:focus-visible,
+details.rijal-node:hover {
+    border-color: var(--gold, #c8a23d);
+    background: #1e426e;
+    color: #fff;
+}
+
+.rijal-node .rijal-node__ar.arabic-text {
+    display: block;
+    color: #fff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    text-align: center;
+}
+
+.rijal-node__who {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: rgba(243, 229, 184, 0.88);
+}
+
+.rijal-node__who[hidden] { display: none; }
+
+.rijal-node--unknown,
+.rijal-node--several,
+.rijal-node--collective {
+    border-style: dashed;
+    background: #132c4b;
+}
+
+.rijal-node--imam {
+    border-color: var(--gold, #c8a23d);
+    background: #3a3a35;
+}
+
+.rijal-node--book {
+    width: auto;
+    padding-inline: 1rem;
+    border-radius: 99px;
+    border-color: var(--gold, #c8a23d);
+    background: var(--gold, #c8a23d);
+    color: #12243d;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.rijal-node > summary { list-style: none; cursor: pointer; }
+.rijal-node > summary::-webkit-details-marker { display: none; }
+
+.rijal-node__one {
+    display: block;
+    margin-block-start: 0.3rem;
+    padding-block-start: 0.3rem;
+    border-block-start: 1px solid rgba(243, 229, 184, 0.18);
+    font-size: 0.78rem;
+    color: #f3e5b8;
+}
+
+[dir="rtl"] .rijal-node__who { font-size: 0.85rem; }
+
+/* Four across on a phone: smaller words and one more line of them, not a tree cut off. */
+@media (max-width: 768px) {
+    .rijal-fork__arm { padding-inline: 0.14rem; }
+    .rijal-node:not(.rijal-node--book) { padding: 0.35rem 0.3rem; }
+    .rijal-fork .rijal-node__who { font-size: 0.68rem; -webkit-line-clamp: 3; line-clamp: 3; }
+    .rijal-fork .rijal-node .rijal-node__ar.arabic-text { font-size: 0.95rem; }
+}
+
+/* A tree with three or more side by side needs more than the panel's usual width. */
+@media (min-width: 769px) {
+    .hadith-card .card-body { transition: grid-template-columns 220ms ease; }
+
+    .hadith-card .card-body:has(.rijal--tree:not(.d-none)) {
+        grid-template-columns: clamp(304px, calc(var(--tree-room, 0) * 1px), 58%) 18px minmax(0, 1fr);
     }
 }
 
-[dir="rtl"] .rijal-split__label,
-[dir="rtl"] .rijal-split__foot,
-[dir="rtl"] .rijal-arm__label {
-    font-size: 0.95rem;
+@media (prefers-reduced-motion: reduce) {
+    .rijal-node,
+    .hadith-card .card-body { transition: none; }
 }
 
 /* The assembly. Every link and connector is in the page from the first frame; these only
