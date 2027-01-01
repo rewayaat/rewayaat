@@ -93,6 +93,24 @@ class LookupNarratorToolTest {
 
     @Test
     @SuppressWarnings("unchecked")
+    void anEntryOnSeveralMenSaysSo() throws Exception {
+        Map<String, Object> narrator = sahl();
+        narrator.put("entries", List.of(
+                Map.of("book_title", "Ikhtiyār Maʿrifat al-Rijāl", "heading_ar", "حماد الناب وجعفر والحسين",
+                        "several_men", true),
+                Map.of("book_title", "Rijāl al-Najāshī", "heading_ar", "سهل بن زياد")));
+        LookupNarratorTool tool = toolReturning(narrator, List.of(Map.of("person_id", "n000515")));
+
+        Map<String, Object> answer = tool.call(Map.of("name", "Sahl b. Ziyad"));
+        List<Map<String, Object>> entries = (List<Map<String, Object>>)
+                ((Map<String, Object>) answer.get("narrator")).get("entries");
+
+        assertTrue(entries.get(0).containsKey("covers_several_men"));
+        assertFalse(entries.get(1).containsKey("covers_several_men"));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
     void aGradeNoBookStatedIsNotReturned() throws Exception {
         LookupNarratorTool tool = toolReturning(sahl(), List.of(Map.of("person_id", "n000515")));
 

@@ -13528,7 +13528,7 @@ html:not([dir="rtl"]) .site-nav .nav-search__shell input::placeholder {
 .narrator-entry__note {
     margin: 0 0 0.6rem;
     padding: 0.4rem 0.6rem;
-    border-left: 3px solid var(--gold);
+    border-inline-start: 3px solid var(--gold);
     background: var(--gold-bg);
     font-size: 0.8rem;
     color: var(--text-secondary);
@@ -17102,8 +17102,12 @@ div.ledger__cell {
     white-space: nowrap;
 }
 
+.chains__here--after {
+    margin-inline-start: 0.35em;
+}
+
 .chains__here--after::before {
-    content: " · ";
+    content: "· ";
     color: var(--text-muted);
 }
 

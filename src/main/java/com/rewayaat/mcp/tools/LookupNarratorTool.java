@@ -206,6 +206,9 @@ public class LookupNarratorTool implements McpTool {
             shown.put("author", entry.get("book_author"));
             shown.put("page", entry.get("page_first"));
             shown.put("heading_ar", entry.get("heading_ar"));
+            if (Boolean.TRUE.equals(entry.get("several_men"))) {
+                shown.put("covers_several_men", "This entry is on several men together, not on him alone.");
+            }
             boolean cut = put(shown, "text_ar", entry.get("text_ar"), room);
             if (entry.get("text_en") != null) {
                 cut |= put(shown, "text_en", entry.get("text_en"), room);

@@ -584,6 +584,11 @@
                th:with="noteKey='narrator.bookNote.' + ${#strings.substringBefore(entry.source_key, ':')}"
                th:text="${#messages.msgOrNull(noteKey) ?: entry.book_note}">A note about this book.</p>
 
+            <!--/* Al-Kashshī gives some entries to several men at once, and each man's page carries
+                 the entry. Unsaid, a page opened on another man's name. */-->
+            <p class="narrator-entry__note" th:if="${entry['several_men'] == true}"
+               th:text="#{narrator.entries.severalMen}">This entry covers several men together, not this man alone.</p>
+
             <!--/* Al-Kashshī's Ikhtiyār is not a biographical notice; it is every report he
                  could find about the man. Zurāra's runs to 38 printed pages, and al-Khoei's
                  to 44, so this page was emptying 91,000 characters onto the screen of the
@@ -602,7 +607,8 @@
                      th:if="${entry.text_ar != null
                              and #strings.length(entry.text_ar) &gt; 4000}">
                 <summary th:text="${#lists.size(entry.pages) > 1
-                                    ? #messages.msg('narrator.entries.longPages',
+                                    ? #messages.msg(entry['several_men'] == true
+                                            ? 'narrator.entries.longPagesSeveral' : 'narrator.entries.longPages',
                                         @localeDigits.of(#lists.size(entry.pages)))
                                     : #messages.msg('narrator.entries.long')}">
                     38 pages of reports — show them</summary>

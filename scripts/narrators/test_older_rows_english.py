@@ -92,6 +92,21 @@ def entry(key, heading="x", **more):
             "grade_leaning": None, **more}
 
 
+class WhatEntriesAre(unittest.TestCase):
+    def test_marked_and_counted_as_they_stand(self):
+        page = {"person_id": "n1", "entry_count": 3, "entries": [
+            entry("kashshi:590", book_entry_index=2, book_entry_total=2), entry("khoei:2")]}
+        right = {"person_id": "n2", "entry_count": 1, "entries": [entry("khoei:3", book_entry_index=1, book_entry_total=1)]}
+        as_it_was = copy.deepcopy(right)
+        P.say_what_entries_are([page, right, {"person_id": "n3", "moved_to": "n1", "entry_count": 4}], ["kashshi:590"])
+        self.assertEqual((2, True, None), (page["entry_count"], *(e.get("several_men") for e in page["entries"])))
+        self.assertEqual((1, 1), (page["entries"][0]["book_entry_index"], page["entries"][0]["book_entry_total"]))
+        self.assertEqual(as_it_was, right)
+
+    def test_every_copied_entry_is_one_on_several_men(self):
+        self.assertLessEqual({i["key"] for i in GROUP}, set(K._data("kashshi_several_men_2027-01-01.json")))
+
+
 class GroupEntries(unittest.TestCase):
     def pages(self):
         home = {"person_id": "n1", "entries": [entry("kashshi:405", "الأخوان", grade="thiqa", grade_said="thiqa",
