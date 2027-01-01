@@ -96,8 +96,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("live"), parser.add_argument("old"), parser.add_argument("new"), parser.add_argument("out")
     parser.add_argument("--es-host", default="http://localhost:9202")
+    parser.add_argument("--live-host", help="read LIVE itself, not a copy that may have gone stale")
     args = parser.parse_args()
-    live, old, new = (scan(args.es_host, i) for i in (args.live, args.old, args.new))
+    live = scan(args.live_host or args.es_host, args.live)
+    old, new = (scan(args.es_host, i) for i in (args.old, args.new))
     counts, changes = Counter(), {}
     for pid in live.keys() & old.keys() & new.keys():
         change = patch(live[pid], old[pid], new[pid], live)
