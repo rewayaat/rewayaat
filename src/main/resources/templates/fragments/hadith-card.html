@@ -340,7 +340,7 @@
        th:text="#{rijal.unsettled}">This chain splits, but the text does not show how its routes join.</p>
     <p class="rijal__status" th:if="${narration['chainBlocks'] != null}"><th:block th:text="#{rijal.tree.hint}">Read down.</th:block>
         <!--/* The steps the compiler left out of the narration and gave in his mashyakha. */-->
-        <th:block th:if="${narration['chainSupplied'] != null}"><th:block th:text="#{rijal.supplied.note}">The cream steps are from al-Ṣadūq's mashyakha:</th:block>
+        <th:block th:if="${narration['chainSupplied'] != null}"><th:block th:text="#{rijal.supplied.note}">The outlined steps are from al-Ṣadūq's mashyakha:</th:block>
         <th:block th:each="entry, at : ${narration['chainSupplied']}"><th:block th:unless="${at.first}">, </th:block><a
            class="rijal__entry" th:href="${entry['href']}" th:text="#{rijal.supplied.entry(${@localeDigits.of(entry['number'])})}">entry 12</a></th:block>.</th:block></p>
     <th:block th:insert="~{fragments/hadith-card :: rijalDrawing(${narration}, ${narration.chainBook}, ${narration['chainCompiler']})}"></th:block>
