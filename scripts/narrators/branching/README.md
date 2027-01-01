@@ -33,3 +33,10 @@ where a chain has one. To bring the served pages up to date without losing what 
 them directly: build twice with the same code, on the chains before and after (`index_people.py
 --hadith-index`), then `pages_patch.py LIVE OLD NEW pages.json` and `pages_ship.py check|write|verify`.
 `pages_ship.py undo` puts the pages back. Restart the site after either.
+
+## The Imams
+
+`imams_rules.py` finds them where they are named or are plainly the father of the one before and have no
+link; `imams_apply.py` adds what was read by hand. A place in a run of Imams outranks the name printed
+there («محمد بن علي» is two of them). «عن أبيه عن جده» is the first man's own grandfather: al-Kafi 1:155
+says so («وحديث أبي حديث جدي، وحديث جدي حديث الحسين»), and so does every bare chain that goes on past him.
