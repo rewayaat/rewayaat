@@ -51,7 +51,7 @@ class HadithQueryServiceTest {
     }
 
     /**
-     * Arabic is left alone in flexible mode.
+     * Arabic is never fuzzied in flexible mode; the article is the only thing that may differ.
      *
      * <p>An Arabic root is short and its neighbours are all real words, so one edit finds a
      * different word rather than the intended one: غدير matches 26 narrations and 2,143
@@ -60,8 +60,12 @@ class HadithQueryServiceTest {
      */
     @Test
     void flexibleModeDoesNotFuzzyArabic() {
-        assertEquals("غدير", service.enhanceQuery("غدير", QueryMode.SEARCH, false));
-        assertEquals("الصلاة", service.enhanceQuery("الصلاة", QueryMode.SEARCH, false));
+        for (String word : new String[]{"غدير", "الصلاة"}) {
+            String query = service.enhanceQuery(word, QueryMode.SEARCH, false);
+            assertTrue(query.startsWith("(" + word + " OR "), query);
+            assertFalse(query.contains("~"), query);
+        }
+        assertEquals("غدير الصلاة", service.enhanceQuery("غدير الصلاة", QueryMode.SEARCH, false));
     }
 
     /** A Latin term beside an Arabic one keeps its own treatment. */
@@ -277,5 +281,32 @@ class HadithQueryServiceTest {
     @Test
     void aQuotedSalutationIsSearchedForWhenItIsAllThereIs() {
         assertTrue(service.enhanceQuery("\"عليه السلام\"", QueryMode.SEARCH, false).startsWith("(\"عليه السلام\""));
+    }
+
+    @Test
+    void oneArabicWordIsAlsoTriedWithAndWithoutItsArticle() {
+        String bare = service.enhanceQuery("صبر", QueryMode.SEARCH, false);
+        assertTrue(bare.startsWith("(صبر OR الصبر^0.0001 OR "), bare);
+        assertTrue(bare.contains(" OR بالصبر^") && bare.contains(" OR للصبر^"), bare);
+        String defined = service.enhanceQuery("الصَّبر", QueryMode.SEARCH, false);
+        assertTrue(defined.startsWith("(الصبر OR صبر^0.0001 OR "), defined);
+    }
+
+    /** A reader who quotes a word, or asks for precise matching, wants that word. */
+    @Test
+    void anExactWordStaysExact() {
+        assertEquals("\"صبر\"", service.enhanceQuery("\"صبر\"", QueryMode.SEARCH, false));
+        assertEquals("صبر", service.enhanceQuery("صبر", QueryMode.SEARCH, true));
+        assertEquals("صبر", service.enhanceQuery("صبر", QueryMode.LOOKUP, false));
+        assertEquals("صبر جميل", service.enhanceQuery("صبر جميل", QueryMode.SEARCH, false));
+        assertEquals("+صبر", service.enhanceQuery("+صبر", QueryMode.SEARCH, false));
+    }
+
+    @Test
+    void wordsThatOnlyLookLikeTheyHaveAnArticleAreLeftAlone() {
+        for (String word : new String[]{"الله", "لله", "والله", "والد", "والده", "والدين"}) {
+            assertEquals(word, service.enhanceQuery(word, QueryMode.SEARCH, false));
+        }
+        assertFalse(service.enhanceQuery("له", QueryMode.SEARCH, false).contains("الله"));
     }
 }

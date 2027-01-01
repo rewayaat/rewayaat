@@ -204,4 +204,18 @@ class QuotedPhraseSearchIntegrationTest extends ElasticsearchTestSupport {
         assertEquals(true, row.get("failed"));
         assertTrue(!row.containsKey("hits"), row.toString());
     }
+
+    @Test
+    @DisplayName("a word alone finds its other forms after every narration holding it as typed")
+    void theArticleDoesNotHideAWord() throws Exception {
+        add("bare", "ليس له صبر على طول الطريق وما فيه من عناء ومشقة وتعب ونصب وسهر وجوع وعطش وخوف");
+        JsonNode body = search("صبر");
+        assertEquals(3, body.path("totalResultSetSize").asInt(), body.toString());
+        assertEquals("bare", body.path("collection").path(0).path("_id").asText());
+        assertTrue(body.path("collection").path(1).path("arabic").asText().contains("class=\"highlight\""),
+                body.toString());
+        assertEquals(1, total("\"صبر\"", "flexible"));
+        assertEquals(1, total("صبر", "precise"));
+        assertEquals("patience", search("الصبر").path("collection").path(0).path("_id").asText());
+    }
 }
