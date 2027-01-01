@@ -144,6 +144,7 @@
         more.addEventListener("click", function () {
             var open = more.getAttribute("aria-expanded") !== "true";
             more.setAttribute("aria-expanded", open ? "true" : "false");
+            more.parentElement.classList.toggle("is-open", open);
         });
     }
 

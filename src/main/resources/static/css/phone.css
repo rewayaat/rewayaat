@@ -40,7 +40,7 @@
        laid out as one column: every wrapper between the article and its parts steps
        aside, and the parts are put in order. */
 
-    .hadith-card:not(.hadith-card--skeleton):has(> .card-body > .hadith-card__strip) {
+    .hadith-card:not(.hadith-card--loading) {
         display: flex;
         flex-direction: column;
         overflow: visible;
@@ -51,14 +51,14 @@
     }
 
     .hadith-card__strip ~ .hadith-card__layout,
-    .hadith-card > .card-body:has(> .hadith-card__strip),
+    .hadith-card:not(.hadith-card--loading) > .card-body,
     .hadith-card__strip ~ .hadith-card__layout > .hadith-sidecar,
     .hadith-card__strip ~ .hadith-card__layout > .hadith-card__main,
     .hadith-card .hadith-card__strip ~ .hadith-card__layout .hadith-content {
         display: contents !important;
     }
 
-    .hadith-card:has(.hadith-card__strip) > .hadith-card__result-num,
+    .hadith-card > .hadith-card__result-num,
     .hadith-card__strip ~ .hadith-card__layout > .hadith-card__resizer,
     .hadith-card .hadith-content .hadith-card__ornament {
         display: none !important;
@@ -100,7 +100,7 @@
     }
 
     /* "AI Translation" and "Edited" stood on the card's corner, where the strip now is. */
-    .hadith-card:has(.hadith-card__strip) > .ai-chip--corner {
+    .hadith-card > .ai-chip--corner {
         position: static;
         order: 1;
         align-self: flex-start;
@@ -288,10 +288,10 @@
 
     /* ---------------------------------------------------------------- The pages */
 
-    main.chapter-page,
-    main.narration-page,
-    main.narrator-page,
-    body.is-search-mode main.container {
+    main.container.chapter-page,
+    main.container.narration-page,
+    main.container.narrator-page,
+    body.is-search-mode main.container.py-3 {
         padding-inline: var(--phone-gutter) !important;
     }
 
@@ -310,7 +310,8 @@
         display: none;
     }
 
-    .hadith-entry { margin: 0 0 18px; padding-top: 0; }
+    .hadith-entry,
+    .hadith-static-list .hadith-entry + .hadith-entry { margin: 0 0 18px; padding-top: 0; }
 
     /* One line: the end of the trail is the title just under it. */
     :is(main, .hadith-page) > .hub-crumbs {
@@ -370,7 +371,7 @@
 
     /* --- a narrator: his name and what is said of him, then the tabs, then the page */
 
-    .narrator-page { display: flex; flex-direction: column; }
+    .narrator-page { --phone-gutter: 16px; display: flex; flex-direction: column; }
     .narrator-page > * { order: 3; min-width: 0; }
     .narrator-page > .hub-crumbs,
     .narrator-page > .hub-hero { order: 0; }
@@ -380,14 +381,14 @@
     .narrator-page > .hub-hero .hub-hero__seal-key { display: none; }
 
     /* His seal beside the name, at the end of its line, and small enough to leave it room. */
-    .narrator-page .rijal__head { flex-flow: row nowrap; align-items: flex-start; gap: 14px; text-align: start; }
-    .narrator-page .rijal__head .hub-hero__seal { position: relative; inset: auto; order: 2; margin: 0; transform: none; }
-    .narrator-page .rijal__head .hub-hero__seal svg { width: 58px; height: 58px; }
+    .narrator-page .hub-hero--rijal .rijal__head { display: flex; flex-flow: row nowrap; align-items: flex-start; gap: 14px; text-align: start; }
+    .narrator-page .hub-hero--rijal .hub-hero__seal { position: relative; inset: auto; order: 2; margin: 0; transform: none; }
+    .narrator-page .hub-hero--rijal .hub-hero__seal svg { width: 58px; height: 58px; }
     .narrator-page .hub-hero__title,
     .narrator-page .hub-hero__also { margin: 0; text-align: left; }
     html[lang="ar"] .narrator-page .hub-hero__title { text-align: right; }
     .narrator-page .hub-hero__title { font-size: 27px; line-height: 1.5; }
-    html[lang="ar"] .narrator-page .hub-hero__title { line-height: 1.75; }
+    html[lang="ar"] .narrator-page > .hub-hero .hub-hero__title { font-size: 27px; line-height: 1.75; }
     .narrator-page .hub-hero__intro-text { margin: 0; font-size: 15px; line-height: 1.55; }
     html[lang="ar"] .narrator-page .hub-hero__intro-text { font-size: 16px; line-height: 1.9; }
     .narrator-page .rijal__says { margin: 8px 0 0; padding: 8px 0 0; }
@@ -416,7 +417,7 @@
     }
 
     .rijal__brief button[aria-expanded="true"] .fa { transform: rotate(180deg); }
-    .rijal__brief:has([aria-expanded="false"]) + .rijal__foot { display: none; }
+    .rijal__brief:not(.is-open) + .rijal__foot { display: none; }
 
     .narrator-page > .narrator-tabs {
         order: 1;
@@ -492,7 +493,7 @@
     }
 
     /* Every entry of a list is a layer of its own, which would keep its sheet under the scrim. */
-    .hadith-entry:has(.hadith-card[data-sheet]) {
+    .hadith-entry[data-holds-sheet] {
         isolation: auto;
     }
 
@@ -754,4 +755,9 @@
     .card-sheet__scrim {
         animation: none !important;
     }
+}
+
+/* The narrowest phones: three tabs on one line, without their counts. */
+@media (max-width: 359px) {
+    .narrator-page > .narrator-tabs .narrator-tab__count { display: none; }
 }

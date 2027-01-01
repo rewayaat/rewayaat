@@ -697,7 +697,7 @@ public class HadithCardFactory {
         parts.add(bookLabel);
         if (!volume.isBlank()) {
             parts.add(messages.getMessage("card.volumeShort",
-                    new Object[]{LocaleDigits.in(locale, volume)}, locale.locale()));
+                    new Object[]{LocaleDigits.in(locale, volume)}, "Vol. {0}", locale.locale()));
         }
         if (!number.isBlank()) {
             parts.add(locale.isArabic() ? LocaleDigits.in(locale, number) : "#" + number);

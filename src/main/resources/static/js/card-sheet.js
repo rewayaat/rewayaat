@@ -120,6 +120,8 @@ window.CardSheet = (function () {
     function show(card, step, opener) {
         open = {card: card, step: step, panel: null, opener: opener, depth: 1};
         card.setAttribute('data-sheet', step);
+        // A list's entries are layers of their own; this one has to let the sheet out over the page.
+        if (card.parentElement) { card.parentElement.setAttribute('data-holds-sheet', ''); }
         document.body.appendChild(scrim);
         document.documentElement.classList.add('has-card-sheet');
         push(step);
@@ -185,6 +187,7 @@ window.CardSheet = (function () {
         why.remove();
         scrim.remove();
         was.card.removeAttribute('data-sheet');
+        if (was.card.parentElement) { was.card.parentElement.removeAttribute('data-holds-sheet'); }
         if (was.step === 'more') { was.panel.remove(); }
         document.documentElement.classList.remove('has-card-sheet');
         if (was.opener && was.opener.isConnected) { was.opener.focus({preventScroll: true}); }
@@ -196,6 +199,14 @@ window.CardSheet = (function () {
         var was = close();
         ignorePop += 1;
         window.history.go(-was.depth);
+    }
+
+    // A link followed out of a sheet, and Back from it, lands on the sheet's own entry with
+    // the sheet long shut: step over it, or the next Back would seem to do nothing.
+    var stale = window.history.state && window.history.state.cardSheet;
+    if (stale) {
+        ignorePop += 1;
+        window.history.go(stale === 'detail' ? -2 : -1);
     }
 
     // The page's own listeners run too; for them this is no change of view.

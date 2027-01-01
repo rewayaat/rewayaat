@@ -5851,8 +5851,7 @@ function setupVue(query, page, sortFields) {
             /** "Al-Kafi · Vol. 2 · #829", the head of the card on a phone, as
                 HadithCardFactory.reference writes it for the server's card. */
             cardReference: function(narration) {
-                // The search page is sent "Volume 2" where the index holds "2".
-                var volume = strip(String(narration.volume || '')).replace(/^Volume\s+/i, '').trim();
+                var volume = strip(String(narration.volume || '')).trim();
                 return [
                     strip(String(localeField(narration, 'book') || '')).trim(),
                     volume ? t('card.volumeShort', 'Vol. {0}').replace('{0}', localeDigits(volume)) : '',
@@ -6581,6 +6580,8 @@ function setupVue(query, page, sortFields) {
                 if (value.notes) {
                     value.notes = marked(value.notes);
                 }
+                // Once, and not in the template: every count that arrives redraws every card.
+                value.reference = this.cardReference(value);
                 // The index stores a bare number; the word in front of it is display,
                 // so it comes from the bundle and reads الجزء 4 on the Arabic site.
                 if (value.volume && String(value.volume).indexOf('Volume ') !== 0
@@ -7089,6 +7090,7 @@ function setupVue(query, page, sortFields) {
                     self.requestArabicSuggestion(incoming);
                     self.$nextTick(function() {
                         self.focusNarrationFromQuery();
+                        self.resumeReading();
                     });
                 };
                 if (this.collectionMode) {
@@ -7211,7 +7213,7 @@ function setupVue(query, page, sortFields) {
                 if (!narrator || !narrator.person_id) {
                     return '#';
                 }
-                return '/narrator/' + narrator.person_id + (narrator.slug ? '/' + narrator.slug : '');
+                return localeHref('/narrator/' + narrator.person_id + (narrator.slug ? '/' + narrator.slug : ''));
             },
             /** The name he answered by, where it is not the one shown (matched-name.js). */
             matchedName: function(narrator) {
@@ -7254,6 +7256,33 @@ function setupVue(query, page, sortFields) {
                 }
                 var id = narration._id || narration.id || '';
                 return id ? ('hadith-' + domSafeHadithId(id)) : '';
+            },
+            /**
+             * A reader who opened the fortieth result and came back is at the fortieth result.
+             * The page asks for its results again on the way back and draws the first sixteen,
+             * so what was on screen is found again (search-place.js) as the pages come in.
+             */
+            resumeReading: function() {
+                var place = this.collectionMode ? null : window.SearchPlace && window.SearchPlace.pending();
+                if (!place) {
+                    return;
+                }
+                var at = this.allNarrations.findIndex(function(narration) {
+                    return (narration._id || narration.id) === place.id;
+                });
+                if (at < 0) {
+                    var more = this.allNarrations.length < Math.min(this.totalHits, SEARCH_WINDOW_CAP, place.ordinal);
+                    if (!more) {
+                        window.SearchPlace.forget();
+                    } else if (!this.searchAppendInFlight) {
+                        this.page = Math.max(1, Number(this.page) || 1) + 1;
+                        this.fetchNarrations({ append: true });
+                    }
+                    return;
+                }
+                this.visibleNarrationCount = Math.max(this.visibleNarrationCount, at + 3);
+                this.refreshVisibleNarrations();
+                this.$nextTick(function() { window.SearchPlace.restore(); });
             },
             focusNarrationFromQuery: function() {
                 var focusId = getQueryStringValue('focus_id');

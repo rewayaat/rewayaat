@@ -760,7 +760,7 @@
                     <div class="card-body">
                         <!--/* The head of the card on a phone; see fragments/hadith-card.html. */-->
                         <div class="hadith-card__strip">
-                            <a class="hadith-card__strip-ref" v-bind:href="localeHref('/hadith/' + (narration._id || narration.id))">{{ cardReference(narration) }}</a>
+                            <a class="hadith-card__strip-ref" v-bind:href="localeHref('/hadith/' + (narration._id || narration.id))">{{ narration.reference }}</a>
                             <span class="hadith-card__strip-place" v-if="totalHits > 1">{{ tr('card.place', '{0} of {1}').replace('{0}', num(resultOrdinal(narration, index))).replace('{1}', num(totalHits)) }}</span>
                         </div>
                         <div class="row g-4 hadith-card__layout">
@@ -1384,6 +1384,7 @@
 <script src="/js/sign-in-prompt.js" th:src="@{/js/sign-in-prompt.js}"></script>
 <script src="/js/my-notes.js" th:src="@{/js/my-notes.js}" defer></script>
 <script src="/js/card-sheet.js" th:src="@{/js/card-sheet.js}"></script>
+<script src="/js/search-place.js" th:src="@{/js/search-place.js}"></script>
 <!--/* Must precede the application scripts: they read window.I18N as they initialise. */-->
 <th:block th:replace="~{fragments/i18n-js :: i18n}"></th:block>
 <script src="/js/vue-components.js" th:src="@{/js/vue-components.js}"></script>
