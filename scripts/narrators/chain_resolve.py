@@ -978,6 +978,19 @@ COMPILERS_FATHER = {
 # so the resolver called it `one` 23 times in Mishkāt al-Anwār. It is listed, not guessed:
 # the candidates are widened to every man who carries the kunya, and only a neighbour the
 # books pair with one of them (`support`) can choose between them.
+def generations_back(word, before):
+    """How far up from the man printed before it a «أبيه» or «جده» reaches.
+
+    «جعفر بن محمد عن أبيه عن جده» is one man's father and that same man's grandfather, so
+    after a «أبيه» the grandfather is one step up, not two. Al-Kāfī 1:155 has it from
+    al-Ṣādiq: «حديث أبي حديث جدي، وحديث جدي حديث الحسين».
+    """
+    if word not in ("جده", "جدي"):
+        return 1
+    return 1 if before.split()[:1] and before.split()[0] in ("ابيه", "ابي") and (
+        before in ("ابيه", "ابي") or " بن " in before) else 2
+
+
 def names_imam(folded, imam):
     """Whether a chain's words name this one of the fourteen, in full or shortened.
 
@@ -1303,7 +1316,7 @@ def resolve_chain(mentions, data, book="", table=None, compiler="", seen=None):
         if len(tokens) < 3 or tokens[0] not in RELATIVE_LEADING:
             continue
         before = rows[position - 1].get("imam_id") or ""
-        for _ in range(2 if tokens[0] in ("جده", "جدي") else 1):
+        for _ in range(generations_back(tokens[0], keys[position - 1])):
             before = imams.FATHER_OF.get(before, "")
         if not before or not names_imam(" ".join(tokens[1:]), before):
             continue
@@ -1389,7 +1402,7 @@ def resolve_chain(mentions, data, book="", table=None, compiler="", seen=None):
         if row["kind"] != "relative":
             continue
         folded = keys[position]
-        steps = 2 if folded in ("جده", "جدي") else 1
+        steps = generations_back(folded, keys[position - 1] if position else "")
         if folded not in ("ابيه", "ابيها", "ابي", "جده", "جدي", "ابوه"):
             row["outcome"] = "relative"
             continue
