@@ -164,4 +164,44 @@ class HadithCardFactoryChainTest {
         assertTrue(body.contains("isNarrationSidecarTabDisabled(narration, activeTab)"),
                 "a tab that is disabled for this narration must not stay selected");
     }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void aChainPrintedAfterTheNarrationIsDrawnApartFromItsOwn() {
+        Map<String, Object> source = narration(List.of(
+                Map.of("t", "عَلِيُّ بْنُ إِبْرَاهِيمَ", "p", "n1", "k", "name", "s", 0),
+                Map.of("t", "هشام", "p", "n2", "k", "name", "s", 30),
+                Map.of("t", "زرارة", "p", "n4", "k", "name", "s", 40)), null);
+        source.put("chain_more", List.of(
+                Map.of("kind", "same", "people", List.of(
+                        Map.of("t", "أحمد", "p", "n3", "k", "name", "s", 90),
+                        Map.of("t", "هشام", "p", "n2", "k", "name", "s", 100))),
+                Map.of("kind", "same", "people", List.of(
+                        Map.of("t", "زرارة", "p", "n4", "k", "name", "s", 150))),
+                Map.of("kind", "other", "people", List.of(
+                        Map.of("t", "هشام", "p", "n2", "k", "name", "s", 200)))));
+        Map<String, Object> row = card(source);
+        assertEquals(3, chain(row).size(), "the first chain keeps its own count");
+        List<Map<String, Object>> more = (List<Map<String, Object>>) row.get("chainMore");
+        assertEquals(3, more.size());
+        assertEquals(true, more.get(0).get("joins"), "it stops at a man of the first chain");
+        assertEquals(false, more.get(0).get("separate"));
+        assertEquals(false, more.get(1).get("joins"), "the first chain ends at him too");
+        assertEquals(true, more.get(2).get("separate"), "a report of its own is no route of this one");
+        assertEquals(false, more.get(2).get("joins"));
+        assertEquals("n1,n2,n4,n3", row.get("chainIds"), "every man's brief is asked for");
+    }
+
+    @Test
+    void namesTheBookSaysItLeftOutAreAPlaceInTheChainAndNoOneInIt() {
+        Map<String, Object> row = card(narration(List.of(
+                Map.of("t", "علي", "p", "n1", "k", "name", "s", 0),
+                Map.of("t", "رفعه", "p", "", "k", "gap", "s", 10),
+                Map.of("t", "أبي عبد الله", "p", "i06", "k", "imam", "s", 20)), null));
+        assertEquals(3, chain(row).size());
+        assertEquals("gap", chain(row).get(1).get("kind"));
+        assertEquals(2, row.get("chainNamed"));
+        assertEquals(0, row.get("chainNotFound"));
+        assertEquals(null, row.get("chainNarrators"), "how many carried it is not known");
+    }
 }

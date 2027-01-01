@@ -255,3 +255,27 @@ def test_one_man_from_two_teachers():
         text, [("mahbub", "ابن محبوب"), ("hisham", "هشام"), ("jamil", "جميل"), ("zurara", "زرارة")],
         [[1, 2], [3], [3], []]))
     assert steps == [(0, 1), (0, 2), (1, 3), (2, 3)] and heads == []
+
+
+def test_a_chain_printed_after_the_narration_is_read_by_itself():
+    """«… عن هشام عن أبي بصير قال … . أحمد عن هشام عن أبي بصير مثله»: Abū Baṣīr took nothing from Aḥmad."""
+    text = "علي عن هشام عن بصير قال كذا. أحمد عن هشام عن بصير مثله"
+    source, links = split_chain(text, [("ali", "علي"), ("hisham", "هشام"), ("basir", "بصير")], [[1], [2], []])
+    people = source["chain_people"]
+    after, later = split_chain(text[text.index("أحمد"):], [("ahmad", "أحمد"), ("hisham", "هشام"), ("basir", "بصير")], [])
+    for man in later:
+        man.update(s=man["s"] + text.index("أحمد"), e=man["e"] + text.index("أحمد"))
+    source = {"arabic": text, "chain_people": people, "chain_links": links + later, "chain_more": [{"people": later}]}
+    halves = isnad_neighbours.parts(source)
+    assert [[man["p"] for man in own] for _, own in halves] == [["ali", "hisham", "basir"], ["ahmad", "hisham", "basir"]]
+    counted, chains = set(), [isnad_neighbours._spans(*half, "one") for half in halves]
+    for chain in chains:
+        chain[0]["counted"] = counted
+    reading, isnad_neighbours._chains = isnad_neighbours._chains, lambda h, i: chains
+    try:
+        table, _ = isnad_neighbours.build("http://es", least=1)
+    finally:
+        isnad_neighbours._chains = reading
+    assert table["hisham"]["before"] == {"ali": 1, "ahmad": 1}
+    assert table["hisham"]["after"] == {"basir": 1}        # one narration, one witness
+    assert "ahmad" not in table["basir"].get("after", {})

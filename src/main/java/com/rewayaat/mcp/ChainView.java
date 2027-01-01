@@ -72,6 +72,9 @@ public final class ChainView {
             + "not show how they join. Steps are in the order the chain is printed, from the "
             + "compiler's side towards the Imam. Do not say who took from whom.";
 
+    /** The status of a place where the book itself says names were left out. */
+    private static final String NAMES_LEFT_OUT = "names_left_out";
+
     private ChainView() {
     }
 
@@ -84,6 +87,9 @@ public final class ChainView {
         String status() {
             if (!quotedFrom.isEmpty() || "backref_chain".equals(kind)) {
                 return "reference";
+            }
+            if (ChainShape.GAP.equals(kind)) {
+                return NAMES_LEFT_OUT;
             }
             if ("collective".equals(kind) || "collective".equals(outcome)) {
                 return "group";
@@ -116,8 +122,30 @@ public final class ChainView {
                 ids.add(step.person());
             }
         }
+        more(source).forEach(chain -> ids.addAll(personIds(chain)));
         return ids;
     }
+
+    /** The chains printed after the narration, each as if it were a narration with that chain alone. */
+    private static List<Map<String, Object>> more(Map<String, Object> source) {
+        List<Map<String, Object>> chains = new ArrayList<>();
+        for (Map<?, ?> row : rows(source.get(ChainShape.MORE))) {
+            Map<String, Object> alone = new LinkedHashMap<>();
+            alone.put("book", source.get("book"));
+            alone.put("arabic", source.get("arabic"));
+            alone.put("chain_people", row.get("people"));
+            alone.put(ChainShape.FIELD, row.get("shape"));
+            alone.put(RELATION, ChainShape.SEPARATE.equals(row.get("kind")) ? SEPARATE_REPORT : ANOTHER_ROUTE);
+            chains.add(alone);
+        }
+        return chains;
+    }
+
+    private static final String RELATION = "relation";
+    private static final String ANOTHER_ROUTE = "Another chain the book gives for this same report. Where it "
+            + "stops at a man who is also in the main chain, it goes on from him as the main chain does.";
+    private static final String SEPARATE_REPORT = "The chain of a different report printed in the same entry. "
+            + "It is not another route of the main one.";
 
     /** Whether the narration carries any resolved chain at all. */
     public static boolean hasChain(Map<String, Object> source) {
@@ -169,7 +197,8 @@ public final class ChainView {
             String status = step.status();
             row.put("status", status);
             if (!step.kind().isEmpty() && !"name".equals(step.kind())
-                    && !"backref_chain".equals(step.kind()) && !"collective".equals(step.kind())) {
+                    && !"backref_chain".equals(step.kind()) && !"collective".equals(step.kind())
+                    && !ChainShape.GAP.equals(step.kind())) {
                 row.put("kind", kindLabel(step.kind()));
             }
             if ("identified".equals(status)) {
@@ -210,6 +239,21 @@ public final class ChainView {
         Map<String, String> explained = new LinkedHashMap<>();
         for (String key : legend) {
             explained.put(key, LEGEND.get(key));
+        }
+        List<Map<String, Object>> others = new ArrayList<>();
+        for (Map<String, Object> chain : more(source)) {
+            Map<String, Object> shown = isnad(chain, language, names, baseUrl);
+            Map<String, Object> other = new LinkedHashMap<>();
+            other.put(RELATION, chain.get(RELATION));
+            other.put("order", shown.get("order"));
+            other.put("steps", shown.get("steps"));
+            others.add(other);
+            if (shown.get("legend") instanceof Map<?, ?> theirs) {
+                theirs.forEach((code, meaning) -> explained.putIfAbsent(String.valueOf(code), String.valueOf(meaning)));
+            }
+        }
+        if (!others.isEmpty()) {
+            out.put("other_chains", others);
         }
         out.put("legend", explained);
         if (fallback > 0) {
@@ -311,6 +355,12 @@ public final class ChainView {
             }
             places.add(place);
         }
+        for (Map<String, Object> chain : more(source)) {
+            for (Map<String, Object> place : placesOf(chain, personId, language)) {
+                place.put("in_other_chain", chain.get(RELATION));
+                places.add(place);
+            }
+        }
         return places;
     }
 
@@ -335,6 +385,9 @@ public final class ChainView {
             "group", "A group or a person the chain does not name (for example 'some of our "
                     + "companions'). One exception: al-Kulayni said who he meant by 'a number of "
                     + "our companions' (ʿidda min aṣḥābinā) in al-Kafi, by the man they narrate from.",
+            NAMES_LEFT_OUT, "The book says here, with 'he raised it' (rafaʿahu) or 'by his chain' "
+                    + "(bi-isnādihi), that names between the two steps were left out. Not a man; "
+                    + "the steps on either side did not necessarily meet.",
             "reference", "Points to an earlier chain (for example 'by this chain') or to a "
                     + "chain in another book; it is not a man.");
 

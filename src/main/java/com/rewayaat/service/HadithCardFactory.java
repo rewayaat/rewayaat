@@ -19,6 +19,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.LinkedHashSet;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -55,7 +57,7 @@ public class HadithCardFactory {
                 // chain is plain text" rather than as a missing field.
                 "chain_people", "chain_links", "chain_links_en",
                 // Whom each man took from, on the chains that split.
-                ChainShape.FIELD,
+                ChainShape.FIELD, ChainShape.MORE,
                 // What we changed in a publisher's text, shown by the "Edited" label.
                 "publisher_edits"));
         for (String field : translated) {
@@ -151,6 +153,7 @@ public class HadithCardFactory {
         addChain(row, KulayniGroups.name(source.get("chain_people"), str(source.get("book")),
                 str(source.get("arabic")), locale.prefix()), source.get(ChainShape.FIELD),
                 arabicBody, locale);
+        addMoreChains(row, source, locale);
         String bookAr = locale.isArabic() ? ArabicNames.book(str(source.get("book"))) : null;
         row.put("chainBook", bookAr == null ? bookLabel : bookAr);
         Compilers.Compiler compiler = Compilers.of(id);
@@ -195,6 +198,7 @@ public class HadithCardFactory {
         int groups = 0;
         int namedGroups = 0;
         int several = 0;
+        int gaps = 0;
         int imams = 0;
         int named = 0;
         if (stored instanceof List<?> items) {
@@ -246,6 +250,10 @@ public class HadithCardFactory {
                 if (raw.get(KulayniGroups.MEMBERS) != null || raw.get(KulayniGroups.EITHER) != null) {
                     kind = "group";
                     namedGroups++;
+                } else if (ChainShape.GAP.equals(declared)) {
+                    // «رفعه»: the book says it left names out here. A place in the chain, not a man in it.
+                    kind = ChainShape.GAP;
+                    gaps++;
                 } else if ("collective".equals(declared)) {
                     kind = "collective";
                     groups++;
@@ -273,7 +281,7 @@ public class HadithCardFactory {
                     named++;
                 }
                 // An undecided step is open like an unidentified one: the joint is not known.
-                boolean open = "collective".equals(kind) || "unknown".equals(kind)
+                boolean open = "collective".equals(kind) || ChainShape.GAP.equals(kind) || "unknown".equals(kind)
                         || "several".equals(kind) || raw.get(KulayniGroups.EITHER) != null;
                 Map<String, Object> link = new LinkedHashMap<>();
                 link.put("words", words);
@@ -337,7 +345,7 @@ public class HadithCardFactory {
                 if (source >= 0) {
                     row.put("chainRoutesFrom", links.get(source).get("person"));
                 }
-            } else if (splits == 0 && links.stream().allMatch(l -> !List.of("backref", "group", "collective")
+            } else if (splits == 0 && links.stream().allMatch(l -> !List.of("backref", "group", "collective", ChainShape.GAP)
                     .contains(l.get("kind")))) {
                 // The Imam at its end is the source and not one of its narrators.
                 int narrators = links.size() - ("imam".equals(links.get(links.size() - 1).get("kind")) ? 1 : 0);
@@ -354,7 +362,8 @@ public class HadithCardFactory {
         // The rail badge used to count only the steps the cutter called names, so a chain
         // written out as the fourteen — every step of it an Imam — showed 3 beside a panel
         // whose first words are "9 links". The badge counts what the panel draws.
-        row.put("chainNamed", links.size());
+        row.put("chainNamed", links.size() - gaps);
+        row.put("chainGaps", gaps);
         row.put("chainNames", named);
         row.put("chainIdentified", identified);
         row.put("chainNotFound", notFound);
@@ -364,6 +373,47 @@ public class HadithCardFactory {
         row.put("chainImams", imams);
         row.put("chainIds", links.stream().map(l -> str(l.get("person")))
                 .filter(v -> !v.isBlank()).distinct().collect(Collectors.joining(",")));
+    }
+
+    /**
+     * The chains printed after the narration, «ورواه فلان عن فلان مثله»: each drawn as the first one
+     * is, under it. {@code joins} says that the man such a chain stops at stands in the first chain,
+     * so the rest of the way is the one already shown and the page can say so.
+     */
+    private static void addMoreChains(Map<String, Object> row, Map<String, Object> source, PageLocale locale) {
+        if (!(source.get(ChainShape.MORE) instanceof List<?> stored)) {
+            return;
+        }
+        Set<String> everyone = new LinkedHashSet<>(List.of(str(row.get("chainIds")).split(",")));
+        Set<String> first = new LinkedHashSet<>(everyone);
+        // Above the man the first chain ends at there is nothing more to follow.
+        if (row.get("chain") instanceof List<?> links && !links.isEmpty()) {
+            first.remove(str(((Map<?, ?>) links.get(links.size() - 1)).get("person")));
+        }
+        List<Map<String, Object>> more = new ArrayList<>();
+        for (Object item : stored) {
+            if (!(item instanceof Map<?, ?> chain)) {
+                continue;
+            }
+            Map<String, Object> drawn = new LinkedHashMap<>();
+            addChain(drawn, KulayniGroups.name(chain.get("people"), str(source.get("book")),
+                    str(source.get("arabic")), locale.prefix()), chain.get("shape"), "", locale);
+            if (!(drawn.get("chain") instanceof List<?> links) || links.isEmpty()) {
+                continue;
+            }
+            boolean separate = ChainShape.SEPARATE.equals(chain.get("kind"));
+            drawn.put("separate", separate);
+            Map<?, ?> last = (Map<?, ?>) links.get(links.size() - 1);
+            drawn.put("joins", !separate && Boolean.TRUE.equals(drawn.get("chainFromImam"))
+                    && "man".equals(last.get("kind")) && first.contains(str(last.get("person"))));
+            everyone.addAll(List.of(str(drawn.get("chainIds")).split(",")));
+            more.add(drawn);
+        }
+        if (!more.isEmpty()) {
+            everyone.remove("");
+            row.put("chainMore", more);
+            row.put("chainIds", String.join(",", everyone));
+        }
     }
 
     /**

@@ -167,6 +167,40 @@ def joins(source, links):
     return steps, heads
 
 
+def parts(source):
+    """The narration's own chain and each chain printed after it, every one as a source of its own
+    with its links. `chain_links` holds the links of all of them in printed order, and read as one
+    line it would make the last man of the first chain a pupil of the first man of the next."""
+    links = sorted(source.get("chain_links") or [], key=lambda span: span.get("s", 0))
+    more = source.get("chain_more") or []
+    if not more:
+        return [(source, links)]
+    found = []
+    for people, shape in [(source.get("chain_people") or [], source.get("chain_shape"))] + [
+            (chain["people"], chain.get("shape")) for chain in more]:
+        own = {man["s"] for man in people}
+        found.append((dict(source, chain_people=people, chain_shape=shape),
+                      [link for link in links if link["s"] in own]))
+    return found
+
+
+def _spans(source, links, narration):
+    text = source.get("arabic") or ""
+    spans = [dict(span, h=narration) for span in links]
+    if spans:
+        start, _ = _locate(text, spans[0])
+        spans[0]["opens"] = opens_the_chain(text[:max(start, 0)])
+        spans[0]["after_idda"] = bool(_IDDA.search(
+            _fold(text[:max(start, 0)]).replace("ة", "ه")))
+        spans[0]["book"] = source.get("book")
+        spans[0]["joins"] = joins(source, links)
+    for previous, span in zip(spans, spans[1:]):
+        _, end = _locate(text, previous)
+        start, _ = _locate(text, span)
+        span["joined"] = joined(text[end:start]) if start >= end else True
+    return spans
+
+
 def _chains(host, index):
     """Every narration's resolved chain, in printed order, one page held at a time.
 
@@ -174,7 +208,8 @@ def _chains(host, index):
     before says only that the one took from the other.
     """
     page = _post(host, f"/{index}/_search?scroll=5m",
-                 {"size": 500, "_source": ["chain_links", "arabic", "book", "chain_people", "chain_shape"],
+                 {"size": 500, "_source": ["chain_links", "arabic", "book", "chain_people", "chain_shape",
+                                         "chain_more"],
                   "query": {"exists": {"field": "chain_links"}}})
     scroll = page.get("_scroll_id")
     while True:
@@ -182,22 +217,12 @@ def _chains(host, index):
         if not hits:
             return
         for hit in hits:
-            text = hit["_source"].get("arabic") or ""
-            links = sorted(hit["_source"].get("chain_links") or [],
-                           key=lambda span: span.get("s", 0))
-            spans = [dict(span, h=hit["_id"]) for span in links]
-            if spans:
-                start, _ = _locate(text, spans[0])
-                spans[0]["opens"] = opens_the_chain(text[:max(start, 0)])
-                spans[0]["after_idda"] = bool(_IDDA.search(
-                    _fold(text[:max(start, 0)]).replace("ة", "ه")))
-                spans[0]["book"] = hit["_source"].get("book")
-                spans[0]["joins"] = joins(hit["_source"], links)
-            for previous, span in zip(spans, spans[1:]):
-                _, end = _locate(text, previous)
-                start, _ = _locate(text, span)
-                span["joined"] = joined(text[end:start]) if start >= end else True
-            yield spans
+            counted = set()                  # a pair two chains of one narration share is one witness
+            for source, links in parts(hit["_source"]):
+                spans = _spans(source, links, hit["_id"])
+                if spans:
+                    spans[0]["counted"] = counted
+                yield spans
         page = _post(host, "/_search/scroll", {"scroll": "5m", "scroll_id": scroll})
 
 
@@ -306,6 +331,7 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
         nexts = defaultdict(list)
         for i, j in steps_of:
             nexts[i].append(j)
+        counted = links[0].get("counted", set()) if links else set()
         seen = set()
         for position, span in enumerate(links):
             who = span.get("p")
@@ -320,7 +346,7 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
             for other in nexts[position]:
                 nxt = links[other].get("p")
                 # A man the text prints at the head of both routes took from each teacher once.
-                if split and (who, nxt) in seen:
+                if split and (who, nxt) in seen or (who, nxt) in counted:
                     continue
                 seen.add((who, nxt))
                 # A name repeated across two spans is one man, not a pair. «أبيه» resolved
@@ -333,6 +359,7 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
                     if span.get("h"):
                         held[who][nxt].add(span["h"])
                         held[nxt][who].add(span["h"])
+        counted |= seen
     only_again = [(one, other, count) for one, others in ahead_again.items()
                   for other, count in others.items()
                   if not ahead[one].get(other) and not ahead[other].get(one)]

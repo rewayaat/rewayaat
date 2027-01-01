@@ -201,15 +201,17 @@
 
     /* A tree too wide for the panel opens on its middle, where the branches come from. */
     function centre(body) {
-        var tree = body.querySelector(".rijal-tree");
-        if (tree) {
-            var grid = body.closest(".card-body");
-            var across = parseInt(body.style.getPropertyValue("--across"), 10) || 1;
-            if (grid) {
-                grid.style.setProperty("--tree-room", across * 138 + 44);
-            }
-            tree.scrollLeft = (tree.scrollWidth - tree.clientWidth) / 2 * (arabic() ? -1 : 1);
+        var trees = body.querySelectorAll(".rijal-tree");
+        var grid = body.closest(".card-body");
+        if (trees.length && grid) {
+            var across = Math.max.apply(null, Array.prototype.map.call(trees, function (tree) {
+                return parseInt(tree.style.getPropertyValue("--across"), 10) || 1;
+            }));
+            grid.style.setProperty("--tree-room", across * 138 + 44);
         }
+        trees.forEach(function (tree) {
+            tree.scrollLeft = (tree.scrollWidth - tree.clientWidth) / 2 * (arabic() ? -1 : 1);
+        });
     }
 
     /* Links fade and rise in turn, the connectors draw as each lands, and one glow runs the

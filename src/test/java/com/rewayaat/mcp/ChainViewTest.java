@@ -401,4 +401,30 @@ class ChainViewTest {
         Map<String, Object> isnad = ChainView.isnad(moved, "en", NARRATORS, BASE);
         assertFalse(String.valueOf(isnad.get("steps")).contains("takes_from"));
     }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void aChainPrintedAfterTheNarrationIsGivenApartFromItsOwn() {
+        Map<String, Object> source = Map.of("book", "Al-Kāfi", "arabic", "", "chain_people", List.of(
+                        Map.of("t", "علي", "p", "n1", "k", "name", "o", "one", "s", 0)),
+                "chain_more", List.of(Map.of("kind", "same", "people", List.of(
+                        Map.of("t", "أحمد", "p", "n3", "k", "name", "o", "one", "s", 90)))));
+        Map<String, Object> isnad = ChainView.isnad(source, "en", Map.of(), BASE);
+        assertEquals(1, ((List<?>) isnad.get("steps")).size());
+        Map<String, Object> other = ((List<Map<String, Object>>) isnad.get("other_chains")).get(0);
+        assertTrue(String.valueOf(other.get("relation")).contains("same report"));
+        assertEquals(1, ((List<?>) other.get("steps")).size());
+        assertEquals(java.util.Set.of("n1", "n3"), ChainView.personIds(source));
+        assertEquals(1, ChainView.placesOf(source, "n3", "en").size());
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void namesTheBookLeftOutAreSaidToBeLeftOut() {
+        Map<String, Object> isnad = ChainView.isnad(Map.of("book", "Al-Kāfi", "arabic", "", "chain_people", List.of(
+                Map.of("t", "علي", "p", "n1", "k", "name", "o", "one", "s", 0),
+                Map.of("t", "رفعه", "p", "", "k", "gap", "o", "gap", "s", 9))), "en", Map.of(), BASE);
+        assertEquals("names_left_out", ((List<Map<String, Object>>) isnad.get("steps")).get(1).get("status"));
+        assertTrue(((Map<String, Object>) isnad.get("legend")).containsKey("names_left_out"));
+    }
 }

@@ -16500,6 +16500,29 @@ div.ledger__cell {
     color: var(--verdict-against-ink);
 }
 
+/* The chains an entry prints after the narration, each under the one before it. */
+.rijal__more {
+    margin-top: 1.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(200, 162, 61, 0.35);
+}
+
+.hadith-card .rijal__more-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #f3e5b8;
+}
+
+.rijal-node--gap {
+    border-style: dotted;
+    background: transparent;
+}
+.rijal-node--above {
+    border-style: dashed;
+    font-size: 0.72rem;
+}
+
 /* The Imam the report rests on, where the isnād did not name him. Below the chain and
    quieter than a step, because he is not one: he stands in the narration's own words. */
 .rijal__in-body {

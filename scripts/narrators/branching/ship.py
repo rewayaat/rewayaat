@@ -6,8 +6,8 @@
     ship.py verify --es-host URL --index INDEX              reads only
     ship.py undo   --es-host URL --index INDEX --save FILE  puts the old values back
 
-final.jsonl holds what each changed narration should become, prod.jsonl what it was when the work
-began. A narration whose text or chain has changed since is never written over: it is listed, and
+--want holds what each changed narration should become, --was what the index held when the work
+began, later files over earlier ones. A narration whose text or chain has changed since is never written over: it is listed, and
 nothing is written at all until it has been taken in (drift.py, moved.py, refresh.py, full.sh).
 Every write names the version it read, so a change made in between is refused by Elasticsearch.
 """
@@ -20,9 +20,10 @@ import time
 import urllib.request
 
 WORK = "/mnt/share/rewayaat-backup/tmp/branching_chains_20261231"
-NEW = ("chain_people", "chain_links", "chain_links_en", "chain_shape")
-SEEN = ("arabic", "english", "chain_people", "chain_links", "chain_links_en")
-SHAPE = {"properties": {"chain_shape": {"type": "object", "enabled": False}}}
+NEW = ("chain_people", "chain_links", "chain_links_en", "chain_shape", "chain_more")
+SEEN = ("arabic", "english", "chain_people", "chain_links", "chain_links_en", "chain_shape", "chain_more")
+SHAPE = {"properties": {"chain_shape": {"type": "object", "enabled": False},
+                        "chain_more": {"type": "object", "enabled": False}}}
 
 
 def rows(name):
@@ -36,6 +37,8 @@ def main():
     parser.add_argument("--es-host", required=True)
     parser.add_argument("--index", required=True)
     parser.add_argument("--save")
+    parser.add_argument("--want", default="release.jsonl")
+    parser.add_argument("--was", nargs="+", default=["prod.jsonl", "final.jsonl"])
     parser.add_argument("--pause", type=float, default=.3)
     args = parser.parse_args()
     if args.do in ("write", "undo") and not args.save:
@@ -76,8 +79,12 @@ def main():
         items = [(d["_id"], version(d), {k: old[d["_id"]].get(k) for k in NEW}) for d in read(sorted(old))]
         sys.exit(1 if send(items) else 0)
 
-    want = {d["id"]: {k: d.get(k) for k in NEW} for d in rows("final.jsonl")}
-    start = {d["id"]: d for d in rows("prod.jsonl") if d["id"] in want}
+    want = {d["id"]: {k: d.get(k) for k in NEW} for d in rows(args.want)}
+    start = {}
+    for name in args.was:          # each file holds what the one before it did not yet know
+        for d in rows(name):
+            if d["id"] in want:
+                start.setdefault(d["id"], {}).update(d)
     live = {d["_id"]: d for d in read(sorted(want))}
     gone = [i for i, d in live.items() if not d.get("found")]
     done = {i for i, d in live.items() if d.get("found") and all(d["_source"].get(k) == want[i][k] for k in NEW)}
