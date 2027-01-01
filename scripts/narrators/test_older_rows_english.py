@@ -64,6 +64,16 @@ class EnglishRows(unittest.TestCase):
         self.assertEqual((["أحمد بن يوسف"], 2, 4),
                          ([r["name_ar"] for r in page["chain_from"]], page["chain_only_count"], page["student_count"]))
 
+    def test_the_second_list_is_whole(self):
+        rows = K._data("older_rows_fixed_2027-01-01.json")
+        counts = {}
+        for row in rows:
+            counts[row["do"]] = counts.get(row["do"], 0) + 1
+            self.assertTrue(row["why"], row)
+            self.assertEqual(row["do"] != "drop", bool(row.get("name_ar")), row)
+        self.assertEqual({"name": 38, "fold": 152, "drop": 19, "move": 3}, counts)
+        self.assertEqual(len(rows), len({(r["page"], r["side"], r["name"]) for r in rows}))
+
     def test_the_other_side_takes_it_once(self):
         move = {"page": "n1", "side": "to", "name": "Ahmad", "do": "move", "name_ar": "أحمد بن يوسف"}
         page = {"person_id": "n1", "narrated_to": [english("Ahmad")], "chain_from": []}

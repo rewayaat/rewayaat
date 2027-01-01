@@ -7,5 +7,1825 @@
   "name_ar": "أبو الحسين أحمد بن يوسف الجعفي",
   "into": "أحمد بن يوسف",
   "why": "khoei:22960: «روى عن محمد بن يزيد النخعي، وروى عنه أحمد بن محمد بن سعيد، ذكره الشيخ في ترجمة الأصبغ بن نباته»"
+ },
+ {
+  "page": "n000488",
+  "side": "to",
+  "name": "Bakr his brother",
+  "do": "fold",
+  "why": "khoei:26600: «وبكير أخوه»",
+  "name_ar": "بكير بن أعين",
+  "into": "بكير بن أعين"
+ },
+ {
+  "page": "n000549",
+  "side": "from",
+  "name": "Ayyub ibn al-Hurr",
+  "do": "fold",
+  "why": "the same name already stands in this list in Arabic",
+  "name_ar": "أيوب بن الحر",
+  "into": "أيوب بن الحر"
+ },
+ {
+  "page": "n000549",
+  "side": "from",
+  "name": "Bareed al-Ajali",
+  "do": "fold",
+  "why": "khoei:27851: «وبريد،»",
+  "name_ar": "بريد",
+  "into": "بريد"
+ },
+ {
+  "page": "n000549",
+  "side": "from",
+  "name": "Husayn bin Abi al-'Ala'",
+  "do": "fold",
+  "why": "khoei:27851: «والحسين بن أبي العلا،»",
+  "name_ar": "الحسين بن أبي العلا",
+  "into": "الحسين بن أبي العلا"
+ },
+ {
+  "page": "n000549",
+  "side": "from",
+  "name": "Ishaq bin Ammar al-Sayrafi",
+  "do": "fold",
+  "why": "khoei:27851: «وإسحاق بن عمار»",
+  "name_ar": "إسحاق بن عمار",
+  "into": "إسحاق بن عمار"
+ },
+ {
+  "page": "n000549",
+  "side": "from",
+  "name": "Isma'il bin Abd al-Khalik",
+  "do": "fold",
+  "why": "the same name already stands in this list in Arabic",
+  "name_ar": "إسماعيل بن عبد الخالق",
+  "into": "إسماعيل بن عبد الخالق"
+ },
+ {
+  "page": "n000549",
+  "side": "from",
+  "name": "Isma'il bin Abd al-Khalik brother of Shihab bin Abd Rabbih",
+  "do": "fold",
+  "why": "the same name already stands in this list in Arabic",
+  "name_ar": "إسماعيل بن عبد الخالق",
+  "into": "إسماعيل بن عبد الخالق"
+ },
+ {
+  "page": "n000549",
+  "side": "from",
+  "name": "Isma'il bin Abd al-Khalik nephew of Shihab bin Abd Rabbih",
+  "do": "fold",
+  "why": "the same name already stands in this list in Arabic",
+  "name_ar": "إسماعيل بن عبد الخالق",
+  "into": "إسماعيل بن عبد الخالق"
+ },
+ {
+  "page": "n000549",
+  "side": "from",
+  "name": "Salam al-Hannat Abu al-Fadl",
+  "do": "fold",
+  "why": "khoei:27851: «وسالم أبي الفضل الحناط»",
+  "name_ar": "سالم أبي الفضل الحناط",
+  "into": "سالم أبي الفضل الحناط"
+ },
+ {
+  "page": "n000549",
+  "side": "from",
+  "name": "Zayd ibn al-Jahim al-Hilali",
+  "do": "fold",
+  "why": "khoei:27858: «وزيد بن الجهم الهلالي»",
+  "name_ar": "زيد بن الجهم الهلالي",
+  "into": "زيد بن الجهم الهلالي"
+ },
+ {
+  "page": "n000549",
+  "side": "to",
+  "name": "Husayn bin Sa'id",
+  "do": "name",
+  "why": "khoei:27851: «والحسين بن سعيد»",
+  "name_ar": "الحسين بن سعيد"
+ },
+ {
+  "page": "n000549",
+  "side": "to",
+  "name": "Ibrahim ibn Hisham",
+  "do": "fold",
+  "why": "khoei:27851: «وإبراهيم بن هاشم»",
+  "name_ar": "إبراهيم بن هاشم",
+  "into": "إبراهيم بن هاشم"
+ },
+ {
+  "page": "n001232",
+  "side": "from",
+  "name": "Abd al-Salih",
+  "do": "name",
+  "why": "khoei:35735: «والعبد الصالح، وموسى بن جعفر»",
+  "name_ar": "العبد الصالح"
+ },
+ {
+  "page": "n001232",
+  "side": "from",
+  "name": "Al-Fadil ibn Yasar",
+  "do": "fold",
+  "why": "the same name already stands in this list in Arabic",
+  "name_ar": "الفضيل بن يسار",
+  "into": "الفضيل بن يسار"
+ },
+ {
+  "page": "n001232",
+  "side": "from",
+  "name": "Ibn Mascan",
+  "do": "fold",
+  "why": "khoei:35735: «وابن مسكان،»",
+  "name_ar": "ابن مسكان",
+  "into": "ابن مسكان"
+ },
+ {
+  "page": "n000205",
+  "side": "from",
+  "name": "Abdus ibn Ibrahim al-Baghdadi",
+  "do": "fold",
+  "why": "khoei:22347: «وعبدوس بن إبراهيم البغدادي»",
+  "name_ar": "عبدوس بن إبراهيم البغدادي",
+  "into": "عبدوس بن إبراهيم البغدادي"
+ },
+ {
+  "page": "n000205",
+  "side": "from",
+  "name": "Ibn al-Arzaqi",
+  "do": "fold",
+  "why": "khoei:22347: «وابن العرزمي،»",
+  "name_ar": "ابن العرزمي",
+  "into": "ابن العرزمي"
+ },
+ {
+  "page": "n000205",
+  "side": "from",
+  "name": "al-Arzaqi",
+  "do": "fold",
+  "why": "khoei:22347: «والعرزمي،»",
+  "name_ar": "العرزمي",
+  "into": "العرزمي"
+ },
+ {
+  "page": "n000205",
+  "side": "to",
+  "name": "Ahmad b. Abdillah b. daughter of al-Barqi",
+  "do": "fold",
+  "why": "khoei:22795: «أحمد بن عبد الله ابن بنت البرقي»",
+  "name_ar": "أحمد بن عبد الله بن بنت البرقي",
+  "into": "أحمد بن عبد الله بن بنت البرقي"
+ },
+ {
+  "page": "n000205",
+  "side": "to",
+  "name": "Ali Majduwayh",
+  "do": "fold",
+  "why": "khoei:22347: «وعلي ماجيلويه،»",
+  "name_ar": "علي ماجيلويه",
+  "into": "علي ماجيلويه"
+ },
+ {
+  "page": "n000399",
+  "side": "to",
+  "name": "'Umar ibn Shamar",
+  "do": "fold",
+  "why": "khoei:24576: «وعمرو بن شمر،»",
+  "name_ar": "عمرو بن شمر",
+  "into": "عمرو بن شمر"
+ },
+ {
+  "page": "n000702",
+  "side": "from",
+  "name": "Brother Ahmad ibn al-Hasan",
+  "do": "fold",
+  "why": "khoei:29945: «وأخيه أحمد بن الحسن،»",
+  "name_ar": "أحمد بن الحسن",
+  "into": "أحمد بن الحسن"
+ },
+ {
+  "page": "n000702",
+  "side": "from",
+  "name": "Brother Ahmad ibn al-Hasan ibn Faddal",
+  "do": "fold",
+  "why": "khoei:29945: «أحمد بن الحسن بن فضال»",
+  "name_ar": "أحمد بن الحسن",
+  "into": "أحمد بن الحسن"
+ },
+ {
+  "page": "n000967",
+  "side": "from",
+  "name": "Muhammad ibn Hassaan",
+  "do": "fold",
+  "why": "khoei:33254: «ومحمد بن حسان»",
+  "name_ar": "محمد بن حسان",
+  "into": "محمد بن حسان"
+ },
+ {
+  "page": "n000024",
+  "side": "from",
+  "name": "Fadil ibn Yasir",
+  "do": "fold",
+  "why": "khoei:21974: «وفضيل بن يسار»",
+  "name_ar": "الفضيل بن يسار",
+  "into": "الفضيل بن يسار"
+ },
+ {
+  "page": "n000690",
+  "side": "from",
+  "name": "al-Rajul",
+  "do": "name",
+  "why": "khoei:30472: «والرجل، عليهم السلام»",
+  "name_ar": "الرجل"
+ },
+ {
+  "page": "n000183",
+  "side": "to",
+  "name": "Abdillah al-Kindani",
+  "do": "fold",
+  "why": "khoei:23096: «وعبد الله الكناني»",
+  "name_ar": "عبد الله الكناني",
+  "into": "عبد الله الكناني"
+ },
+ {
+  "page": "n000183",
+  "side": "to",
+  "name": "Ghayath ibn Kulayb ibn Fahis al-Bajali",
+  "do": "fold",
+  "why": "khoei:23096: «وغياث ابن كلوب بن فهيس البجلي»",
+  "name_ar": "غياث بن كلوب بن فهيس البجلي",
+  "into": "غياث بن كلوب بن فهيس البجلي"
+ },
+ {
+  "page": "n000395",
+  "side": "to",
+  "name": "Falala",
+  "do": "fold",
+  "why": "khoei:25897: «وفضالة بن أيوب»",
+  "name_ar": "فضالة بن أيوب الازدي",
+  "into": "فضالة بن أيوب الازدي"
+ },
+ {
+  "page": "n000902",
+  "side": "from",
+  "name": "Abdul Malik",
+  "do": "fold",
+  "why": "khoei:31709: «وروى عن عبد الملك»",
+  "name_ar": "عبد الملك",
+  "into": "عبد الملك"
+ },
+ {
+  "page": "n000902",
+  "side": "to",
+  "name": "Khattab ibn Muslimah",
+  "do": "fold",
+  "why": "the same name already stands in this list in Arabic",
+  "name_ar": "خطّاب بن مسلمة",
+  "into": "خطّاب بن مسلمة"
+ },
+ {
+  "page": "n001231",
+  "side": "from",
+  "name": "Mihal ibn 'Umar",
+  "do": "fold",
+  "why": "khoei:35746: «ومنهال بن عمر»",
+  "name_ar": "منهال بن عمر",
+  "into": "منهال بن عمر"
+ },
+ {
+  "page": "n000063",
+  "side": "from",
+  "name": "al-'Ammam",
+  "do": "drop",
+  "why": "khoei:23223: «يروي عن العوام»"
+ },
+ {
+  "page": "n000655",
+  "side": "to",
+  "name": "Muhammad ibn Abd al-Jabar",
+  "do": "fold",
+  "why": "the same name already stands in this list in Arabic",
+  "name_ar": "محمد بن عبد الجبار",
+  "into": "محمد بن عبد الجبار"
+ },
+ {
+  "page": "n000495",
+  "side": "to",
+  "name": "Ahmad b. Muhammad al-Barqi",
+  "do": "fold",
+  "why": "khoei:26972: «أحمد ابن محمد بن خالد، عن سعد بن سعد»",
+  "name_ar": "أحمد البرقي",
+  "into": "أحمد البرقي"
+ },
+ {
+  "page": "n001821",
+  "side": "to",
+  "name": "Hamza his son",
+  "do": "fold",
+  "why": "khoei:25957: «وحمزة ابنه، وحمزة بن حمران»",
+  "name_ar": "حمزة بن حمران",
+  "into": "حمزة بن حمران"
+ },
+ {
+  "page": "n001172",
+  "side": "from",
+  "name": "Abdillah ibn Suman",
+  "do": "name",
+  "why": "khoei:34942: «وعبد الله بن سنان،»",
+  "name_ar": "عبد الله بن سنان"
+ },
+ {
+  "page": "n001172",
+  "side": "from",
+  "name": "Husayn ibn Abdillah",
+  "do": "fold",
+  "why": "khoei:34949: «والحسين بن عبد الله،»",
+  "name_ar": "الحسين بن عبد الله",
+  "into": "الحسين بن عبد الله"
+ },
+ {
+  "page": "n001172",
+  "side": "from",
+  "name": "Husayn ibn Abdillah al-Arjani",
+  "do": "fold",
+  "why": "khoei:34949: «والحسين بن عبد الله الأرجاني»",
+  "name_ar": "الحسين بن عبد الله",
+  "into": "الحسين بن عبد الله"
+ },
+ {
+  "page": "n001172",
+  "side": "from",
+  "name": "Ibn Suman",
+  "do": "name",
+  "why": "khoei:34942: «وابن سنان،»",
+  "name_ar": "ابن سنان"
+ },
+ {
+  "page": "n001172",
+  "side": "from",
+  "name": "Sa'id al-Aqarqafi",
+  "do": "fold",
+  "why": "khoei:34942: «وشعيب العقرقوفي»",
+  "name_ar": "شعيب العقرقوفي",
+  "into": "شعيب العقرقوفي"
+ },
+ {
+  "page": "n000065",
+  "side": "to",
+  "name": "Ahmad ibn al-Barqi",
+  "do": "name",
+  "why": "khoei:23378: «وأحمد بن محمد البرقي»",
+  "name_ar": "أحمد بن محمد البرقي"
+ },
+ {
+  "page": "n001149",
+  "side": "to",
+  "name": "Bashir ibn Muslima",
+  "do": "fold",
+  "why": "khoei:34268: «وبشر بن مسلمة»",
+  "name_ar": "بشر بن مسلمة",
+  "into": "بشر بن مسلمة"
+ },
+ {
+  "page": "n000779",
+  "side": "from",
+  "name": "Musmi' b. al-Malik",
+  "do": "fold",
+  "why": "khoei:30631: «ومسمع بن عبد الملك»",
+  "name_ar": "مسمع بن عبد الملك",
+  "into": "مسمع بن عبد الملك"
+ },
+ {
+  "page": "n000779",
+  "side": "to",
+  "name": "Abdullah al-'Adh",
+  "do": "fold",
+  "why": "khoei:36911: «وعبد العظيم،»",
+  "name_ar": "عبد العظيم",
+  "into": "عبد العظيم"
+ },
+ {
+  "page": "n000779",
+  "side": "to",
+  "name": "Ahmad ibn Aid (from his father)",
+  "do": "fold",
+  "why": "khoei:36911: «وأحمد بن عائذ عن أبيه»",
+  "name_ar": "والد أحمد بن عائذ",
+  "into": "والد أحمد بن عائذ"
+ },
+ {
+  "page": "n000779",
+  "side": "to",
+  "name": "Harith",
+  "do": "fold",
+  "why": "khoei:30631: «وحريز،»",
+  "name_ar": "حريز",
+  "into": "حريز"
+ },
+ {
+  "page": "n000778",
+  "side": "from",
+  "name": "Hafz al-Jawhari",
+  "do": "fold",
+  "why": "khoei:30752: «حفص الجوهري أبي عبد الله»",
+  "name_ar": "حفص الجوهري أبي عبد الله",
+  "into": "حفص الجوهري أبي عبد الله"
+ },
+ {
+  "page": "n000339",
+  "side": "to",
+  "name": "Al-Shaykh Muhammad ibn Muhammad ibn al-Nu'man al-Mufid",
+  "do": "fold",
+  "why": "khoei:24195: «وأخبرنا عنه محمد بن محمد بن النعمان»",
+  "name_ar": "الشيخ أبو عبد الله محمد بن محمد بن النعمان المفيد",
+  "into": "الشيخ أبو عبد الله محمد بن محمد بن النعمان المفيد"
+ },
+ {
+  "page": "n000325",
+  "side": "from",
+  "name": "Umaran al-Halabi",
+  "do": "fold",
+  "why": "the same name already stands in this list in Arabic",
+  "name_ar": "عمران الحلبي",
+  "into": "عمران الحلبي"
+ },
+ {
+  "page": "n000197",
+  "side": "to",
+  "name": "Ibn Abi J",
+  "do": "drop",
+  "why": "khoei:22369: «وابن أبي جيد، عن أحمد ابن محمد بن يحيى العطار»"
+ },
+ {
+  "page": "n006228",
+  "side": "to",
+  "name": "Yahya brother of Darim",
+  "do": "fold",
+  "why": "khoei:34334: «ويحيى أخو دارم»",
+  "name_ar": "يحيى أخو دارم",
+  "into": "يحيى أخو دارم"
+ },
+ {
+  "page": "n000643",
+  "side": "from",
+  "name": "Abdul Malik bin A'yun",
+  "do": "fold",
+  "why": "khoei:29329: «وعبد الملك بن أعين»",
+  "name_ar": "عبد الملك بن أعين",
+  "into": "عبد الملك بن أعين"
+ },
+ {
+  "page": "n001234",
+  "side": "to",
+  "name": "Abban ibn Mas'ud",
+  "do": "fold",
+  "why": "khoei:35734: «وأبان بن مصعب»",
+  "name_ar": "أبان بن مصعب",
+  "into": "أبان بن مصعب"
+ },
+ {
+  "page": "n001125",
+  "side": "from",
+  "name": "The Servant of Allah (al-Abd al-Salih)",
+  "do": "name",
+  "why": "khoei:34576: «روى عن العبد الصالح عليه السلام»",
+  "name_ar": "العبد الصالح"
+ },
+ {
+  "page": "n000170",
+  "side": "to",
+  "name": "Abu al-Qasim Ja'far ibn Muhammad ibn Qulawayh",
+  "do": "fold",
+  "why": "khoei:25555: «جعفر بن محمد بن قولويه أبو القاسم»",
+  "name_ar": "جعفر بن محمد بن قولويه أبو القاسم",
+  "into": "جعفر بن محمد بن قولويه أبو القاسم"
+ },
+ {
+  "page": "n000693",
+  "side": "from",
+  "name": "Ali ibn Riba",
+  "do": "fold",
+  "why": "khoei:37270: «وعلي بن رباط»",
+  "name_ar": "علي بن رباط",
+  "into": "علي بن رباط"
+ },
+ {
+  "page": "n000457",
+  "side": "from",
+  "name": "Mudmar (report)",
+  "do": "drop",
+  "why": "khoei:26406: «مضمرة»"
+ },
+ {
+  "page": "n000098",
+  "side": "from",
+  "name": "'Ali ibn Hassa",
+  "do": "name",
+  "why": "khoei:25092: «وعلي بن حسان،»",
+  "name_ar": "علي بن حسان"
+ },
+ {
+  "page": "n000374",
+  "side": "from",
+  "name": "Abi al-Mustahal",
+  "do": "name",
+  "why": "khoei:36703: «وروى عنه الحكم بن مسكين»",
+  "name_ar": "أبو المستهل"
+ },
+ {
+  "page": "n000374",
+  "side": "from",
+  "name": "Manah",
+  "do": "fold",
+  "why": "khoei:25817: «ومنة أخت محمد بن أبي عمير»",
+  "name_ar": "منة أخت محمد بن أبي عمير بياع السابري",
+  "into": "منة أخت محمد بن أبي عمير بياع السابري"
+ },
+ {
+  "page": "n001071",
+  "side": "to",
+  "name": "Abu al-Hasan Ali ibn al-Husayn",
+  "do": "move",
+  "why": "khoei:32034: «وروى عن علي بن الحسين بن بابويه أبي الحسن»",
+  "name_ar": "علي بن الحسين بن بابويه أبو الحسن"
+ },
+ {
+  "page": "n032287",
+  "side": "to",
+  "name": "Al-Hasan ibn Sumaya",
+  "do": "fold",
+  "why": "khoei:25130: «وروى عنه الحسن بن محمد بن سماعة»",
+  "name_ar": "الحسن بن محمد بن سماعة",
+  "into": "الحسن بن محمد بن سماعة"
+ },
+ {
+  "page": "n001251",
+  "side": "to",
+  "name": "Muhammad ibn Isa ibn Ubayda",
+  "do": "fold",
+  "why": "khoei:35314: «وروى عنه محمد بن عيسى»",
+  "name_ar": "محمد بن عيسى",
+  "into": "محمد بن عيسى"
+ },
+ {
+  "page": "n000378",
+  "side": "to",
+  "name": "The Shaykh (Tusi)",
+  "do": "drop",
+  "why": "khoei:25779: «وطريق الشيخ إليه ضعيف»"
+ },
+ {
+  "page": "n004014",
+  "side": "from",
+  "name": "Imara ibn Marwan",
+  "do": "fold",
+  "why": "khoei:32696: «وعمارة بن مروان»",
+  "name_ar": "عمارة بن مروان",
+  "into": "عمارة بن مروان"
+ },
+ {
+  "page": "n000200",
+  "side": "to",
+  "name": "Nasr ibn Sabah al-Balkhi",
+  "do": "fold",
+  "why": "the same name already stands in this list in Arabic",
+  "name_ar": "نصر بن الصباح",
+  "into": "نصر بن الصباح"
+ },
+ {
+  "page": "n001103",
+  "side": "to",
+  "name": "al-Humayri",
+  "do": "name",
+  "why": "khoei:34665: «روى عنه الحميري»",
+  "name_ar": "الحميري"
+ },
+ {
+  "page": "n000973",
+  "side": "from",
+  "name": "His father (Abi al-Qasim)",
+  "do": "fold",
+  "why": "khoei:31961: «فقد روى عن أبيه»",
+  "name_ar": "أبوه",
+  "into": "أبوه"
+ },
+ {
+  "page": "n000992",
+  "side": "from",
+  "name": "Utba ibn Bashir",
+  "do": "name",
+  "why": "khoei:33158: «وعقبة بن بشير»",
+  "name_ar": "عقبة بن بشير"
+ },
+ {
+  "page": "n000990",
+  "side": "from",
+  "name": "Ghiyath ibn al-Dari",
+  "do": "fold",
+  "why": "khoei:33918: «وغياث بن إبراهيم الداري»",
+  "name_ar": "غياث بن إبراهيم الداري",
+  "into": "غياث بن إبراهيم الداري"
+ },
+ {
+  "page": "n000027",
+  "side": "to",
+  "name": "Muhammad ibn al-Ashari",
+  "do": "name",
+  "why": "khoei:27521: «ومحمد بن أحمد الأشعري»",
+  "name_ar": "محمد بن أحمد الأشعري"
+ },
+ {
+  "page": "n001503",
+  "side": "to",
+  "name": "Sahl ibn Ziyad or other",
+  "do": "fold",
+  "why": "khoei:26577: «وسهل بن زياد»",
+  "name_ar": "سهل بن زياد",
+  "into": "سهل بن زياد"
+ },
+ {
+  "page": "n001113",
+  "side": "to",
+  "name": "Abu Amr al-Hannat/Al-Khayyat",
+  "do": "move",
+  "why": "khoei:34679: «التفليسي، عن أبي عمر الحناط»",
+  "name_ar": "أبو عمر الحناط"
+ },
+ {
+  "page": "n031678",
+  "side": "to",
+  "name": "Shaykh Muhammad ibn Muhammad ibn al-Numan (al-Mufid)",
+  "do": "fold",
+  "why": "khoei:22776: «وروى عنه المفيد»",
+  "name_ar": "الشيخ المفيد",
+  "into": "الشيخ المفيد"
+ },
+ {
+  "page": "n066821",
+  "side": "to",
+  "name": "Ibn Mascan",
+  "do": "fold",
+  "why": "khoei:23305: «وابن مسكان،»",
+  "name_ar": "ابن مسكان",
+  "into": "ابن مسكان"
+ },
+ {
+  "page": "n014805",
+  "side": "to",
+  "name": "Abd Allah ibn Ibrahin ibn Ali",
+  "do": "fold",
+  "why": "khoei:35562: «عبد الله بن إبراهيم بن علي بن عبد الله بن جعفر بن أبي طالب»",
+  "name_ar": "عبد الله بن إبراهيم بن علي بن عبد الله بن جعفر بن أبي طالب",
+  "into": "عبد الله بن إبراهيم بن علي بن عبد الله بن جعفر بن أبي طالب"
+ },
+ {
+  "page": "n014805",
+  "side": "to",
+  "name": "Abd Allah ibn Muhammad ibn 'Imarah al-Jurmi",
+  "do": "fold",
+  "why": "khoei:35562: «وعبد الله ابن محمد بن عمارة الجرمي»",
+  "name_ar": "عبد الله بن محمد بن عمارة",
+  "into": "عبد الله بن محمد بن عمارة"
+ },
+ {
+  "page": "n011895",
+  "side": "to",
+  "name": "Ibrahim and Muhammad (sons of al-Faraj)",
+  "do": "name",
+  "why": "khoei:31881: «عن إبراهيم، ومحمد ابني الفرج، عن محمد بن إبراهيم ابن مهزيار»",
+  "name_ar": "إبراهيم ومحمد ابنا الفرج"
+ },
+ {
+  "page": "n000704",
+  "side": "to",
+  "name": "Abu Muhammad al-Hasan ibn Hamza al-Alawi al-Tabari",
+  "do": "name",
+  "why": "khoei:30394: «وروى عنه أبو محمد الحسن بن حمزة العلوي الحسيني الطبري»",
+  "name_ar": "أبو محمد الحسن بن حمزة العلوي الحسيني الطبري"
+ },
+ {
+  "page": "n000704",
+  "side": "to",
+  "name": "Al-Kashi (Author of the book containing the narration)",
+  "do": "fold",
+  "why": "khoei:30394: «اعتمد أبو عمر والكشي في كتاب الرجال»",
+  "name_ar": "الكشي",
+  "into": "الكشي"
+ },
+ {
+  "page": "n000756",
+  "side": "from",
+  "name": "Salma",
+  "do": "move",
+  "why": "khoei:30126: «وسلمة، وسلمة بن الخطاب»",
+  "name_ar": "سلمة"
+ },
+ {
+  "page": "n000756",
+  "side": "from",
+  "name": "Umar ibn Shamar",
+  "do": "fold",
+  "why": "khoei:30126: «وعمرو بن شمر»",
+  "name_ar": "عمرو بن شمر",
+  "into": "عمرو بن شمر"
+ },
+ {
+  "page": "n000903",
+  "side": "to",
+  "name": "Aliwayh ibn Manwiyah (Muthwiyah)",
+  "do": "fold",
+  "why": "khoei:32731: «علوية بن مثوية»",
+  "name_ar": "علوية بن متوية",
+  "into": "علوية بن متوية"
+ },
+ {
+  "page": "n000188",
+  "side": "from",
+  "name": "Rabi'i ibn Abdullah",
+  "do": "fold",
+  "why": "khoei:29875: «وربعي بن عبد الله»",
+  "name_ar": "ربعى بن عبد الله بن الجارود",
+  "into": "ربعى بن عبد الله بن الجارود"
+ },
+ {
+  "page": "n012112",
+  "side": "from",
+  "name": "Utba ibn Khalid",
+  "do": "name",
+  "why": "khoei:33054: «وعقبة ابن خالد»",
+  "name_ar": "عقبة بن خالد"
+ },
+ {
+  "page": "n006195",
+  "side": "to",
+  "name": "Hisham ibn Waqid",
+  "do": "fold",
+  "why": "khoei:24842: «وروى عنه الهيثم بن واقد»",
+  "name_ar": "الهيثم بن واقد",
+  "into": "الهيثم بن واقد"
+ },
+ {
+  "page": "n001742",
+  "side": "to",
+  "name": "Ubayd Allah ibn Mu'awiyah ibn Shurayh",
+  "do": "fold",
+  "why": "the same name already stands in this list in Arabic",
+  "name_ar": "عبيد الله بن معاوية بن شريح",
+  "into": "عبيد الله بن معاوية بن شريح"
+ },
+ {
+  "page": "n001742",
+  "side": "to",
+  "name": "Ubayd ibn Mu'awiyah ibn Shurayh",
+  "do": "fold",
+  "why": "the same name already stands in this list in Arabic",
+  "name_ar": "عبيد بن معاوية بن شريح",
+  "into": "عبيد بن معاوية بن شريح"
+ },
+ {
+  "page": "n003553",
+  "side": "from",
+  "name": "Ali ibn Hazid",
+  "do": "fold",
+  "why": "the same name already stands in this list in Arabic",
+  "name_ar": "عليّ بن حديد المدائني",
+  "into": "عليّ بن حديد المدائني"
+ },
+ {
+  "page": "n014809",
+  "side": "to",
+  "name": "Salih ibn Aqabah al-Khayyat/Qayyat/Khaybari",
+  "do": "name",
+  "why": "khoei:27766: «ويزيد بن عبد الملك النوفلي»",
+  "name_ar": "صالح بن عقبة"
+ },
+ {
+  "page": "n077512",
+  "side": "from",
+  "name": "Hashim ibn al-Hakam",
+  "do": "fold",
+  "why": "khoei:28123: «روى عن هشام بن الحكم»",
+  "name_ar": "هشام بن الحكم",
+  "into": "هشام بن الحكم"
+ },
+ {
+  "page": "n000201",
+  "side": "from",
+  "name": "Al-Kulayni's books",
+  "do": "drop",
+  "why": "not a person"
+ },
+ {
+  "page": "n015699",
+  "side": "to",
+  "name": "Yunas",
+  "do": "name",
+  "why": "khoei:36776: «وروى عنه يونس»",
+  "name_ar": "يونس"
+ },
+ {
+  "page": "n037566",
+  "side": "to",
+  "name": "Al-Hasan ibn Hazim al-Kalabi",
+  "do": "fold",
+  "why": "khoei:27352: «وروى عنه الحسن ابن حازم الكلبي»",
+  "name_ar": "الحسن ابن حازم الكلبي ابن أخت هشام بن سالم",
+  "into": "الحسن ابن حازم الكلبي ابن أخت هشام بن سالم"
+ },
+ {
+  "page": "n000698",
+  "side": "to",
+  "name": "Humayd -> Ahmad ibn Mitham",
+  "do": "fold",
+  "why": "khoei:30299: «حدثنا أحمد ابن ميثم بن أبي نعيم، عنه»",
+  "name_ar": "أحمد بن ميثم بن أبي نعيم",
+  "into": "أحمد بن ميثم بن أبي نعيم"
+ },
+ {
+  "page": "n012819",
+  "side": "to",
+  "name": "Abd Allah ibn Muhammad al-Mazkhafar",
+  "do": "name",
+  "why": "khoei:33034: «عن عبد الله بن محمد المزخرف، أبي محمد، قال: حدثني محمد بن عبد الله»",
+  "name_ar": "عبد الله بن محمد المزخرف"
+ },
+ {
+  "page": "n001206",
+  "side": "from",
+  "name": "al-Rijal",
+  "do": "drop",
+  "why": "not a person"
+ },
+ {
+  "page": "n003330",
+  "side": "to",
+  "name": "Abd al-Rahman al-Naysaburi",
+  "do": "name",
+  "why": "khoei:34584: «وروى عنه الشيخ المفيد، عبد الرحمان النيسابوري»",
+  "name_ar": "عبد الرحمان النيسابوري"
+ },
+ {
+  "page": "n002505",
+  "side": "to",
+  "name": "Asim al-Qari",
+  "do": "name",
+  "why": "khoei:26599: «أخذ عنه عاصم القراءة»",
+  "name_ar": "عاصم"
+ },
+ {
+  "page": "n002739",
+  "side": "to",
+  "name": "Abd al-Rahman al-Nisaburi (student)",
+  "do": "name",
+  "why": "khoei:29678: «وقرأ عليه المفيد عبد الرحمان النيسابوري»",
+  "name_ar": "عبد الرحمان النيسابوري"
+ },
+ {
+  "page": "n003870",
+  "side": "to",
+  "name": "Ali",
+  "do": "fold",
+  "why": "khoei:22285: «وروى عنه ابنه علي»",
+  "name_ar": "علي بن إبراهيم الحضرمي",
+  "into": "علي بن إبراهيم الحضرمي"
+ },
+ {
+  "page": "n011909",
+  "side": "to",
+  "name": "al-Kashi",
+  "do": "name",
+  "why": "khoei:31899: «هو من مشايخ الكشي، روى عنه في عدة موارد»",
+  "name_ar": "الكشي"
+ },
+ {
+  "page": "n010070",
+  "side": "to",
+  "name": "Ali bin Hacid",
+  "do": "fold",
+  "why": "khoei:29512: «وروى عنه علي بن حديد»",
+  "name_ar": "علي بن حديد",
+  "into": "علي بن حديد"
+ },
+ {
+  "page": "n008125",
+  "side": "to",
+  "name": "Shaykh Munajjim al-Din",
+  "do": "drop",
+  "why": "khoei:26997: «قال الشيخ منتجب الدين في فهرسته»"
+ },
+ {
+  "page": "n067400",
+  "side": "to",
+  "name": "Muhammad b. 'Abd al-Hamid",
+  "do": "name",
+  "why": "khoei:32952: «وسعد بن زيد»",
+  "name_ar": "محمد بن عبد الحميد"
+ },
+ {
+  "page": "n000034",
+  "side": "from",
+  "name": "Saif",
+  "do": "fold",
+  "why": "khoei:22267: «عن أبيه، عن سيف بن عميرة»",
+  "name_ar": "سيف بن عميرة",
+  "into": "سيف بن عميرة"
+ },
+ {
+  "page": "n000220",
+  "side": "from",
+  "name": "Abd Allah ibn Bakir al-Hijri",
+  "do": "fold",
+  "why": "khoei:22836: «وعبد الله بن بكير، وعبد الله بن الحسين الطويل»",
+  "name_ar": "عبد الله بن بكير",
+  "into": "عبد الله بن بكير"
+ },
+ {
+  "page": "n000220",
+  "side": "from",
+  "name": "Haron ibn al-Jahm",
+  "do": "fold",
+  "why": "the same name already stands in this list in Arabic",
+  "name_ar": "هارون بن الجهم",
+  "into": "هارون بن الجهم"
+ },
+ {
+  "page": "n000220",
+  "side": "from",
+  "name": "Mervan",
+  "do": "fold",
+  "why": "khoei:22836: «عن أحمد بن محمد بن عيسى، عن مروان بن عبيد»",
+  "name_ar": "مروان بن عبيد",
+  "into": "مروان بن عبيد"
+ },
+ {
+  "page": "n001405",
+  "side": "from",
+  "name": "Jadid ibn Hakim",
+  "do": "fold",
+  "why": "khoei:25009: «وحديد بن حكيم»",
+  "name_ar": "حديد بن حكيم",
+  "into": "حديد بن حكيم"
+ },
+ {
+  "page": "n001405",
+  "side": "from",
+  "name": "al-Hasan ibn Amara",
+  "do": "name",
+  "why": "khoei:37035: «والحسن بن عمارة»",
+  "name_ar": "الحسن بن عمارة"
+ },
+ {
+  "page": "n001405",
+  "side": "from",
+  "name": "al-Husayn ibn Amara",
+  "do": "fold",
+  "why": "khoei:37035: «والحسين بن عمارة»",
+  "name_ar": "الحسين بن عمارة",
+  "into": "الحسين بن عمارة"
+ },
+ {
+  "page": "n001405",
+  "side": "to",
+  "name": "Ibrahim ibn Hisham",
+  "do": "fold",
+  "why": "khoei:25009: «وإبراهيم بن هاشم»",
+  "name_ar": "إبراهيم بن هاشم",
+  "into": "إبراهيم بن هاشم"
+ },
+ {
+  "page": "n000966",
+  "side": "to",
+  "name": "Muhammad b. al-Husayn al-Jawhari",
+  "do": "fold",
+  "why": "khoei:32093: «محمد بن الحسين بن مت الجوهري، عن محمد بن أحمد بن يحيى»",
+  "name_ar": "محمد بن الحسين بن مت الجوهري",
+  "into": "محمد بن الحسين بن مت الجوهري"
+ },
+ {
+  "page": "n000203",
+  "side": "to",
+  "name": "Ya'ya ibn Zakariyya ibn Shayban",
+  "do": "fold",
+  "why": "khoei:22737: «حدثنا يحيى بن زكريا بن شيبان، قال: حدثنا أحمد بن محمد بن أبي نصر»",
+  "name_ar": "يحيى بن زكريا بن شيبان",
+  "into": "يحيى بن زكريا بن شيبان"
+ },
+ {
+  "page": "n000744",
+  "side": "from",
+  "name": "Hashim al-Kindi",
+  "do": "name",
+  "why": "khoei:30021: «وهشام الكندي»",
+  "name_ar": "هشام الكندي"
+ },
+ {
+  "page": "n000744",
+  "side": "from",
+  "name": "Hashim ibn Salim",
+  "do": "fold",
+  "why": "khoei:30021: «وهشام بن سالم»",
+  "name_ar": "هشام بن سالم",
+  "into": "هشام بن سالم"
+ },
+ {
+  "page": "n000744",
+  "side": "from",
+  "name": "Hashim ibn Salim al-Jawaliqi",
+  "do": "fold",
+  "why": "khoei:30021: «وهشام بن سالم، وهشام بن سالم الجواليقي»",
+  "name_ar": "هشام بن سالم",
+  "into": "هشام بن سالم"
+ },
+ {
+  "page": "n000744",
+  "side": "from",
+  "name": "Hashim ibn al-Hakam",
+  "do": "fold",
+  "why": "khoei:30021: «وهشام بن الحكم»",
+  "name_ar": "هشام بن الحكم",
+  "into": "هشام بن الحكم"
+ },
+ {
+  "page": "n000744",
+  "side": "from",
+  "name": "Ibn Sannan",
+  "do": "fold",
+  "why": "khoei:30021: «وابن سنان»",
+  "name_ar": "ابن سنان",
+  "into": "ابن سنان"
+ },
+ {
+  "page": "n000585",
+  "side": "to",
+  "name": "Ahmad ibn Abi Abdullah from his father",
+  "do": "fold",
+  "why": "khoei:29108: «وأحمد بن أبي عبد الله عن أبيه»",
+  "name_ar": "والد أحمد بن أبي عبد الله",
+  "into": "والد أحمد بن أبي عبد الله"
+ },
+ {
+  "page": "n000585",
+  "side": "to",
+  "name": "Ahmad ibn Muhammad from his father",
+  "do": "fold",
+  "why": "khoei:29108: «وأحمد بن محمد عن أبيه»",
+  "name_ar": "والد أحمد بن محمد",
+  "into": "والد أحمد بن محمد"
+ },
+ {
+  "page": "n001075",
+  "side": "to",
+  "name": "Shaykh (al-Mufid)",
+  "do": "fold",
+  "why": "khoei:33172: «وروى عنه الشيخ (المفيد)»",
+  "name_ar": "الشيخ أبو عبد الله المفيد",
+  "into": "الشيخ أبو عبد الله المفيد"
+ },
+ {
+  "page": "n003573",
+  "side": "from",
+  "name": "Al-Hasan ibn Zayd al-Attar",
+  "do": "fold",
+  "why": "khoei:21953: «والحسن بن زياد العطار»",
+  "name_ar": "الحسن بن زياد العطار",
+  "into": "الحسن بن زياد العطار"
+ },
+ {
+  "page": "n003573",
+  "side": "from",
+  "name": "Al-Hasan ibn Zayd al-Tai",
+  "do": "name",
+  "why": "khoei:21953: «والحسن بن زياد الطائي»",
+  "name_ar": "الحسن بن زياد الطائي"
+ },
+ {
+  "page": "n000922",
+  "side": "from",
+  "name": "Abu al-Qasm and his son",
+  "do": "fold",
+  "why": "khoei:33429: «وأبي القاسم الصيقل، وولده»",
+  "name_ar": "أبي القاسم الصيقل",
+  "into": "أبي القاسم الصيقل"
+ },
+ {
+  "page": "n000922",
+  "side": "from",
+  "name": "Ibrahim ibn Muhammad al-Mazni",
+  "do": "fold",
+  "why": "khoei:33429: «وإبراهم بن محمد المدني (المزني)»",
+  "name_ar": "إبراهيم بن محمد المدني",
+  "into": "إبراهيم بن محمد المدني"
+ },
+ {
+  "page": "n000317",
+  "side": "from",
+  "name": "Sa'id ibn Musayyib",
+  "do": "fold",
+  "why": "khoei:37124: «وروى عن سعيد بن المسيب»",
+  "name_ar": "سعيد بن المسيب",
+  "into": "سعيد بن المسيب"
+ },
+ {
+  "page": "n000317",
+  "side": "from",
+  "name": "The Worshipful One (al-Abd al-Salih)",
+  "do": "name",
+  "why": "khoei:36091: «والعبد الصالح، عليهم السلام»",
+  "name_ar": "العبد الصالح"
+ },
+ {
+  "page": "n000317",
+  "side": "to",
+  "name": "Ali ibn Asbat via his father",
+  "do": "fold",
+  "why": "khoei:36091: «وعلي بن أسباط عن أبيه»",
+  "name_ar": "والد علي بن أسباط",
+  "into": "والد علي بن أسباط"
+ },
+ {
+  "page": "n000317",
+  "side": "to",
+  "name": "Ayyub ibn al-Harith",
+  "do": "fold",
+  "why": "khoei:36091: «وأيوب بن الحر»",
+  "name_ar": "أيّوب بن الحرّ",
+  "into": "أيّوب بن الحرّ"
+ },
+ {
+  "page": "n000317",
+  "side": "to",
+  "name": "Hafs the Seller of Saburi",
+  "do": "fold",
+  "why": "khoei:36091: «وحفص بياع السابري»",
+  "name_ar": "حفص بياع السابري",
+  "into": "حفص بياع السابري"
+ },
+ {
+  "page": "n000317",
+  "side": "to",
+  "name": "Hasan ibn Hamza",
+  "do": "drop",
+  "why": "khoei:36093: «وحسن بن حمزة، عن جده»"
+ },
+ {
+  "page": "n000317",
+  "side": "to",
+  "name": "via his grandfather",
+  "do": "fold",
+  "why": "khoei:36093: «وحسن بن حمزة، عن جده»",
+  "name_ar": "جد حسن بن حمزة",
+  "into": "جد حسن بن حمزة"
+ },
+ {
+  "page": "n001106",
+  "side": "from",
+  "name": "Men (al-Rijal)",
+  "do": "drop",
+  "why": "khoei:34647: «وعن الرجال»"
+ },
+ {
+  "page": "n000542",
+  "side": "from",
+  "name": "Non-specific individuals (regarding the month of Ramadan and other rulings)",
+  "do": "drop",
+  "why": "not a person"
+ },
+ {
+  "page": "n000542",
+  "side": "to",
+  "name": "Abi Ma'ra'a Hamid ibn al-Mathanna",
+  "do": "fold",
+  "why": "khoei:27481: «وأبو المغراء، وابن أبي عمير»",
+  "name_ar": "أبو المغراء",
+  "into": "أبو المغراء"
+ },
+ {
+  "page": "n000084",
+  "side": "from",
+  "name": "A righteous man (Rajul Salih)",
+  "do": "name",
+  "why": "khoei:23243: «قال لي رجل صالح»",
+  "name_ar": "رجل صالح"
+ },
+ {
+  "page": "n000597",
+  "side": "to",
+  "name": "Father of al-Saduq",
+  "do": "fold",
+  "why": "khoei:28688: «وعلي بن الحسين بن بابويه والد الصدوق»",
+  "name_ar": "علي بن الحسين بن بابويه",
+  "into": "علي بن الحسين بن بابويه"
+ },
+ {
+  "page": "n008196",
+  "side": "from",
+  "name": "Ali ibn al-Hussein",
+  "do": "name",
+  "why": "khoei:27118: «سمع منه (علي بن الحسين عليه السلام) وروى عنه»",
+  "name_ar": "علي بن الحسين"
+ },
+ {
+  "page": "n000529",
+  "side": "from",
+  "name": "Mansur ibn al-Hazim",
+  "do": "fold",
+  "why": "khoei:27588: «ومنصور بن الحازم»",
+  "name_ar": "منصور بن حازم",
+  "into": "منصور بن حازم"
+ },
+ {
+  "page": "n000529",
+  "side": "to",
+  "name": "al-Husayn ibn Sayf (from his brother)",
+  "do": "fold",
+  "why": "khoei:27588: «والحسين بن سيف عن أخيه»",
+  "name_ar": "أخو الحسين بن سيف",
+  "into": "أخو الحسين بن سيف"
+ },
+ {
+  "page": "n000010",
+  "side": "to",
+  "name": "Abu al-Hasan Muhammad ibn Ahmad ibn Da'ud",
+  "do": "fold",
+  "why": "khoei:22805: «ومحمد بن أحمد بن داود أبو الحسن»",
+  "name_ar": "محمد بن أحمد بن داود",
+  "into": "محمد بن أحمد بن داود"
+ },
+ {
+  "page": "n000010",
+  "side": "to",
+  "name": "Al-Sharif al-Fadil Abu 'Abd Allah Muhammad ibn Muhammad ibn Tahir al-Musawi",
+  "do": "fold",
+  "why": "khoei:22805: «ومحمد بن محمد بن طاهر الموسوي أبو عبد الله الشريف الفاضل»",
+  "name_ar": "محمد بن محمد بن طاهر الموسوي أبو عبد الله الشريف الفاضل",
+  "into": "محمد بن محمد بن طاهر الموسوي أبو عبد الله الشريف الفاضل"
+ },
+ {
+  "page": "n001834",
+  "side": "to",
+  "name": "Ibn Umaira",
+  "do": "fold",
+  "why": "khoei:35866: «وسيف، وسيف بن عميرة»",
+  "name_ar": "سيف",
+  "into": "سيف"
+ },
+ {
+  "page": "n001403",
+  "side": "to",
+  "name": "Abu Raja' al-'Attardi",
+  "do": "name",
+  "why": "khoei:24324: «عن أبي رجاء العطاردي، قال خطب أبو ذر»",
+  "name_ar": "أبو رجاء العطاردي"
+ },
+ {
+  "page": "n000743",
+  "side": "from",
+  "name": "Uncle Marazim ibn Hakim",
+  "do": "fold",
+  "why": "khoei:29915: «ومرازم بن حكيم عمه»",
+  "name_ar": "مرازم",
+  "into": "مرازم"
+ },
+ {
+  "page": "n000402",
+  "side": "from",
+  "name": "Father (Sadir)",
+  "do": "fold",
+  "why": "khoei:26039: «روى عن أبيه، وروى عنه»",
+  "name_ar": "سدير",
+  "into": "سدير"
+ },
+ {
+  "page": "n002358",
+  "side": "from",
+  "name": "Muhammad ibn 'Abdullah 'ammihi",
+  "do": "name",
+  "why": "khoei:24908: «عن عمه محمد بن أبي عبد الله»",
+  "name_ar": "محمد بن أبي عبد الله"
+ },
+ {
+  "page": "n000493",
+  "side": "to",
+  "name": "Ali b. al-Hukam",
+  "do": "fold",
+  "why": "the same name already stands in this list in Arabic",
+  "name_ar": "علي بن الحكم",
+  "into": "علي بن الحكم"
+ },
+ {
+  "page": "n009241",
+  "side": "to",
+  "name": "Muhammad ibn Mahbub",
+  "do": "fold",
+  "why": "khoei:30115: «وروى عنه محمد، ومحمد بن أحمد، ومحمد بن أحمد بن يحيى، ومحمد بن علي ابن محبوب»",
+  "name_ar": "محمد بن علي ابن محبوب",
+  "into": "محمد بن علي ابن محبوب"
+ },
+ {
+  "page": "n035171",
+  "side": "to",
+  "name": "The Shaykh (Tusi)",
+  "do": "drop",
+  "why": "khoei:35108: «وقال الشيخ (779): \" وهيب بن حفص، له كتاب»"
+ },
+ {
+  "page": "n000806",
+  "side": "to",
+  "name": "Umar ibn Abi Miqdam",
+  "do": "fold",
+  "why": "khoei:30588: «وعمرو بن أبي المقدام»",
+  "name_ar": "عمرو بن أبي المقدام",
+  "into": "عمرو بن أبي المقدام"
+ },
+ {
+  "page": "n039518",
+  "side": "to",
+  "name": "Abí Ḥamád al-Aʿrábí",
+  "do": "fold",
+  "why": "khoei:26921: «وروى عنه أبو حماد الأعرابي»",
+  "name_ar": "أبو حماد الأعرابي",
+  "into": "أبو حماد الأعرابي"
+ },
+ {
+  "page": "n029388",
+  "side": "from",
+  "name": "Isma'il ibn Abi Zayd",
+  "do": "fold",
+  "why": "khoei:25645: «وإسماعيل بن أبي زياد السكوني»",
+  "name_ar": "إسماعيل بن أبي زياد السكوني",
+  "into": "إسماعيل بن أبي زياد السكوني"
+ },
+ {
+  "page": "n029388",
+  "side": "from",
+  "name": "Isma'il ibn Abi Zayd al-Sakuni",
+  "do": "fold",
+  "why": "khoei:25645: «وإسماعيل بن أبي زياد السكوني»",
+  "name_ar": "إسماعيل بن أبي زياد السكوني",
+  "into": "إسماعيل بن أبي زياد السكوني"
+ },
+ {
+  "page": "n000508",
+  "side": "to",
+  "name": "Abu Ayyub Sulayman ibn Maqal al-Mada'ini",
+  "do": "fold",
+  "why": "khoei:27354: «وسليمان ابن مقبل المدائني أبو أيوب»",
+  "name_ar": "سليمان بن مقبل المدائني أبو أيوب",
+  "into": "سليمان بن مقبل المدائني أبو أيوب"
+ },
+ {
+  "page": "n035968",
+  "side": "from",
+  "name": "Umar ibn Uthman al-Juhani",
+  "do": "fold",
+  "why": "khoei:26355: «وعمرو بن عثمان الجهني»",
+  "name_ar": "عمرو بن عثمان الجهني",
+  "into": "عمرو بن عثمان الجهني"
+ },
+ {
+  "page": "n035968",
+  "side": "to",
+  "name": "Siffin",
+  "do": "fold",
+  "why": "khoei:26355: «وصفوان بن يحيى»",
+  "name_ar": "صفوان بن يحيى",
+  "into": "صفوان بن يحيى"
+ },
+ {
+  "page": "n001068",
+  "side": "to",
+  "name": "Ahmad ibn Abi al-Hasan (his son)",
+  "do": "fold",
+  "why": "khoei:32449: «وأحمد أبو الحسن ابنه»",
+  "name_ar": "أحمد أبو الحسن ابنه",
+  "into": "أحمد أبو الحسن ابنه"
+ },
+ {
+  "page": "n001224",
+  "side": "from",
+  "name": "Ayyub ibn al-Harith",
+  "do": "fold",
+  "why": "khoei:35512: «وأيوب بن الحر»",
+  "name_ar": "أيوب بن الحر",
+  "into": "أيوب بن الحر"
+ },
+ {
+  "page": "n000105",
+  "side": "from",
+  "name": "Al-Husayn ibn Ali ibn Yaqut",
+  "do": "fold",
+  "why": "khoei:24936: «وأخيه الحسين»",
+  "name_ar": "الحسين بن علي بن يقطين",
+  "into": "الحسين بن علي بن يقطين"
+ },
+ {
+  "page": "n001127",
+  "side": "from",
+  "name": "Muhammad bin Abdillah bin Wasil",
+  "do": "fold",
+  "why": "khoei:34590: «ومحمد بن عبد الله بن واسع»",
+  "name_ar": "محمد بن عبد الله بن واسع",
+  "into": "محمد بن عبد الله بن واسع"
+ },
+ {
+  "page": "n000714",
+  "side": "from",
+  "name": "Abu al-Hasan Muhammad ibn Umar",
+  "do": "name",
+  "why": "khoei:29906: «أبي الحسن محمد بن عمرو»",
+  "name_ar": "أبو الحسن محمد بن عمرو"
+ },
+ {
+  "page": "n000714",
+  "side": "from",
+  "name": "Husayn ibn Ali ibn Shayban (heard/read his books)",
+  "do": "drop",
+  "why": "khoei:29780: «عن أبي عبد الله الحسين بن علي ابن شيبان القزويني»"
+ },
+ {
+  "page": "n000714",
+  "side": "from",
+  "name": "al-Hasan via his father",
+  "do": "name",
+  "why": "khoei:29906: «والحسن عن أبيه»",
+  "name_ar": "الحسن"
+ },
+ {
+  "page": "n000714",
+  "side": "to",
+  "name": "Husayn ibn Ali ibn Shayban al-Qazwini",
+  "do": "fold",
+  "why": "khoei:29780: «عن أبي عبد الله الحسين بن علي ابن شيبان القزويني، سماعا عنه»",
+  "name_ar": "أبو عبد الله الحسين بن علي بن شيبان القزويني",
+  "into": "أبو عبد الله الحسين بن علي بن شيبان القزويني"
+ },
+ {
+  "page": "n000714",
+  "side": "to",
+  "name": "al-Talawkuki",
+  "do": "fold",
+  "why": "khoei:29780: «روى عنه التلعكبري»",
+  "name_ar": "التلعكبري",
+  "into": "التلعكبري"
+ },
+ {
+  "page": "n000233",
+  "side": "to",
+  "name": "Chain transmitters (Majlis)",
+  "do": "drop",
+  "why": "not a person"
+ },
+ {
+  "page": "n001240",
+  "side": "to",
+  "name": "al-Hasan ibn Muhammad ibn Sumaa'a",
+  "do": "fold",
+  "why": "khoei:35630: «عن الحسن بن سماعة، عنه»",
+  "name_ar": "الحسن ابن سماعة",
+  "into": "الحسن ابن سماعة"
+ },
+ {
+  "page": "n038674",
+  "side": "to",
+  "name": "Muhammad ibn Urwa al-Qummi",
+  "do": "fold",
+  "why": "khoei:32383: «ومحمد بن أورمة القمي»",
+  "name_ar": "محمد بن أورمة القمي",
+  "into": "محمد بن أورمة القمي"
+ },
+ {
+  "page": "n000826",
+  "side": "from",
+  "name": "Ali (upon whom be peace)",
+  "do": "drop",
+  "why": "khoei:31132: «روى عن أبيه، عن جده، عن علي عليه السلام»"
+ },
+ {
+  "page": "n000826",
+  "side": "from",
+  "name": "The Commander of the Faithful (Ali)",
+  "do": "drop",
+  "why": "khoei:31133: «روى عن أبيه، عن جده، عن أبيه، عن أمير المؤمنين عليه السلام»"
+ },
+ {
+  "page": "n000955",
+  "side": "to",
+  "name": "Ibrahim ibn Hisham",
+  "do": "fold",
+  "why": "khoei:33332: «وروى عنه إبراهيم بن هاشم»",
+  "name_ar": "إبراهيم بن هاشم",
+  "into": "إبراهيم بن هاشم"
+ },
+ {
+  "page": "n002176",
+  "side": "to",
+  "name": "Ali b. al-Hukam",
+  "do": "fold",
+  "why": "the same name already stands in this list in Arabic",
+  "name_ar": "عليّ بن الحكم",
+  "into": "عليّ بن الحكم"
+ },
+ {
+  "page": "n000616",
+  "side": "from",
+  "name": "Ubaydullah bin Jafar bin Ibrahim",
+  "do": "fold",
+  "why": "khoei:28752: «عبد الله بن جعفر بن إبراهيم الجعفري»",
+  "name_ar": "عبد الله بن جعفر",
+  "into": "عبد الله بن جعفر"
+ },
+ {
+  "page": "n001966",
+  "side": "from",
+  "name": "Muhammad ibn Hafiz",
+  "do": "drop",
+  "why": "khoei:25318: «ومحمد بن حفص»"
+ },
+ {
+  "page": "n001966",
+  "side": "to",
+  "name": "Muhammad ibn Hafiz",
+  "do": "fold",
+  "why": "khoei:25318: «ومحمد بن حفص»",
+  "name_ar": "محمد بن حفص",
+  "into": "محمد بن حفص"
+ },
+ {
+  "page": "n001966",
+  "side": "to",
+  "name": "Muhammad ibn Ismail al-Jabali",
+  "do": "fold",
+  "why": "khoei:25318: «ومحمد بن أسلم الجبلي»",
+  "name_ar": "محمد بن أسلم الجبلي",
+  "into": "محمد بن أسلم الجبلي"
+ },
+ {
+  "page": "n001201",
+  "side": "to",
+  "name": "Harith",
+  "do": "fold",
+  "why": "khoei:35127: «وحريز»",
+  "name_ar": "حريز",
+  "into": "حريز"
+ },
+ {
+  "page": "n000786",
+  "side": "to",
+  "name": "Ibn Fadala (Ali ibn al-Hasan?)",
+  "do": "name",
+  "why": "khoei:30612: «وروى عنه ابن فضال»",
+  "name_ar": "ابن فضال"
+ },
+ {
+  "page": "n002755",
+  "side": "from",
+  "name": "al-Husayn ibn Yasar al-Madani",
+  "do": "fold",
+  "why": "khoei:29815: «والحسين بن يسار المدائني»",
+  "name_ar": "الحسين بن يسار المدائني",
+  "into": "الحسين بن يسار المدائني"
+ },
+ {
+  "page": "n000861",
+  "side": "from",
+  "name": "Ubayda bin Khalid",
+  "do": "fold",
+  "why": "khoei:31192: «روى عن عقبة بن خالد»",
+  "name_ar": "عقبة بن خالد",
+  "into": "عقبة بن خالد"
+ },
+ {
+  "page": "n000257",
+  "side": "to",
+  "name": "Muhammad",
+  "do": "fold",
+  "why": "khoei:22496: «وروى عنه ابنه محمد»",
+  "name_ar": "محمد",
+  "into": "محمد"
+ },
+ {
+  "page": "n001280",
+  "side": "to",
+  "name": "Ibrahim ibn his nephew",
+  "do": "name",
+  "why": "khoei:36255: «وإبراهيم ابن أخيه»",
+  "name_ar": "إبراهيم ابن أخيه"
+ },
+ {
+  "page": "n001214",
+  "side": "to",
+  "name": "Ibn Akhi Tahir",
+  "do": "fold",
+  "why": "khoei:35382: «روى ابن أخي طاهر عنه»",
+  "name_ar": "ابن أخي طاهر",
+  "into": "ابن أخي طاهر"
+ },
+ {
+  "page": "n003103",
+  "side": "to",
+  "name": "Hamzah his son",
+  "do": "fold",
+  "why": "khoei:34009: «وروى عنه حمزة ابنه»",
+  "name_ar": "حمزة",
+  "into": "حمزة"
+ },
+ {
+  "page": "n000918",
+  "side": "from",
+  "name": "Fadl b. Dukayn (Abu Nuaym)",
+  "do": "fold",
+  "why": "khoei:31984: «روى عن الفضل بن دكين أبي نعيم»",
+  "name_ar": "الفضل بن دكين أبي نعيم",
+  "into": "الفضل بن دكين أبي نعيم"
+ },
+ {
+  "page": "n012888",
+  "side": "to",
+  "name": "Father of Shaykh Munajjib al-Din",
+  "do": "drop",
+  "why": "khoei:33237: «أخبرنا الوالد عن والده، عنه»"
+ },
+ {
+  "page": "n010143",
+  "side": "to",
+  "name": "Zayd bin Muhammad bin Suqa",
+  "do": "fold",
+  "why": "khoei:29617: «وروى عنه زياد بن محمد بن سوقة»",
+  "name_ar": "زياد بن محمد بن سوقة",
+  "into": "زياد بن محمد بن سوقة"
+ },
+ {
+  "page": "n002729",
+  "side": "to",
+  "name": "Muhammad ibn Azzafar",
+  "do": "fold",
+  "why": "khoei:29586: «وروى عنه ابنه محمد»",
+  "name_ar": "ابنه محمد",
+  "into": "ابنه محمد"
+ },
+ {
+  "page": "n003954",
+  "side": "to",
+  "name": "Ibrahim ibn Hisham",
+  "do": "drop",
+  "why": "khoei:35375: «عن علي بن إبراهيم بن هاشم، عن أبيه، عن محمد بن أبي عمير، عن أبان بن عثمان، عن يحيى»"
+ },
+ {
+  "page": "n000120",
+  "side": "to",
+  "name": "Ibn Nuhayk",
+  "do": "fold",
+  "why": "fihrist:229: «عن ابن نهيك»",
+  "name_ar": "ابن نهيك",
+  "into": "ابن نهيك"
+ },
+ {
+  "page": "n002361",
+  "side": "from",
+  "name": "The Man (al-Rajul) (a.s.)",
+  "do": "name",
+  "why": "khoei:24923: «وروى عن الرجل عليه السلام»",
+  "name_ar": "الرجل عليه السلام"
+ },
+ {
+  "page": "n000573",
+  "side": "from",
+  "name": "his brother al-Awwam ibn Khushub",
+  "do": "fold",
+  "why": "khoei:27943: «روى عن أخيه العوام بن خوشب»",
+  "name_ar": "العوام بن خوشب",
+  "into": "العوام بن خوشب"
+ },
+ {
+  "page": "n025342",
+  "side": "to",
+  "name": "Al-Kashi",
+  "do": "name",
+  "why": "khoei:32385: «روى الكشي في عدة موارد، عن محمد بن الحسن البراني»",
+  "name_ar": "الكشي"
+ },
+ {
+  "page": "n077581",
+  "side": "to",
+  "name": "'Ali",
+  "do": "fold",
+  "why": "khoei:36179: «وروى عنه ابنه علي»",
+  "name_ar": "ابنه علي",
+  "into": "ابنه علي"
+ },
+ {
+  "page": "n001053",
+  "side": "to",
+  "name": "Al-Talkankari",
+  "do": "fold",
+  "why": "khoei:33514: «روى عنه التلعكبري»",
+  "name_ar": "التلعكبري",
+  "into": "التلعكبري"
+ },
+ {
+  "page": "n010283",
+  "side": "to",
+  "name": "His son Ubaydullah",
+  "do": "fold",
+  "why": "khoei:29782: «وروى عنه ابنه عبيد الله»",
+  "name_ar": "عبيد الله",
+  "into": "عبيد الله"
+ },
+ {
+  "page": "n000470",
+  "side": "to",
+  "name": "Ali bin al-Hasan al-Attar",
+  "do": "fold",
+  "why": "khoei:26555: «علي بن الحسن أطاطري»",
+  "name_ar": "علي بن الحسن الطاطري",
+  "into": "علي بن الحسن الطاطري"
+ },
+ {
+  "page": "n003363",
+  "side": "to",
+  "name": "Abu Abdillah al-Husayn ibn Ubaydillah al-Ghada'iri",
+  "do": "fold",
+  "why": "khoei:34921: «أخبرنا أبو عبد الله الحسين بن عبيد الله، قال: قرأت عليه»",
+  "name_ar": "أبو عبد الله الحسين بن عبيد الله",
+  "into": "أبو عبد الله الحسين بن عبيد الله"
+ },
+ {
+  "page": "n002405",
+  "side": "to",
+  "name": "Bashar ibn Yazir",
+  "do": "fold",
+  "why": "khoei:25278: «روى عنه بشر بن يسار»",
+  "name_ar": "بشر بن يسار",
+  "into": "بشر بن يسار"
+ },
+ {
+  "page": "n015345",
+  "side": "to",
+  "name": "Sa'id ibn Junayb",
+  "do": "name",
+  "why": "khoei:36325: «عن سعيد بن جناح، عن أخيه أبي عامر»",
+  "name_ar": "سعيد بن جناح"
+ },
+ {
+  "page": "n011621",
+  "side": "to",
+  "name": "Yunus ibn Abdillah",
+  "do": "fold",
+  "why": "khoei:31554: «وروى عنه يونس بن (عبد الرحمان) عبد الله»",
+  "name_ar": "يونس بن عبد الله",
+  "into": "يونس بن عبد الله"
+ },
+ {
+  "page": "n006191",
+  "side": "to",
+  "name": "al-Talkukuki",
+  "do": "fold",
+  "why": "khoei:24835: «روى عنه التلعكبري»",
+  "name_ar": "التلعكبري",
+  "into": "التلعكبري"
+ },
+ {
+  "page": "n006529",
+  "side": "from",
+  "name": "Abdul Malik ibn Amr",
+  "do": "fold",
+  "why": "khoei:25215: «روى عن عبد الملك بن عمرو»",
+  "name_ar": "عبد الملك بن عمرو",
+  "into": "عبد الملك بن عمرو"
+ },
+ {
+  "page": "n002841",
+  "side": "from",
+  "name": "Ali ibn A'yan",
+  "do": "fold",
+  "why": "khoei:30094: «روى عن علي بن عابس»",
+  "name_ar": "علي بن عابس",
+  "into": "علي بن عابس"
+ },
+ {
+  "page": "n014663",
+  "side": "to",
+  "name": "Sulayman bin Mihran (Al-A'mash)",
+  "do": "fold",
+  "why": "khoei:35367: «روى عنه الأعمش»",
+  "name_ar": "الأعمش",
+  "into": "الأعمش"
+ },
+ {
+  "page": "n002021",
+  "side": "to",
+  "name": "The Ghulat",
+  "do": "drop",
+  "why": "not a person"
+ },
+ {
+  "page": "n077576",
+  "side": "from",
+  "name": "Mundhir ibn 'Ali",
+  "do": "fold",
+  "why": "khoei:34286: «روى عن مندل بن علي»",
+  "name_ar": "مندل بن علي",
+  "into": "مندل بن علي"
  }
 ]
