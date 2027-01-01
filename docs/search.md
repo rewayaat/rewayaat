@@ -35,6 +35,14 @@ for two ways the books differ from what a reader types:
 
 One quoted word is never widened.
 
+### One Arabic word
+
+An unquoted Arabic word searched for on its own, in flexible mode, also finds the word with or
+without its article («صبر», «الصبر», «بالصبر»). `HadithQueryService.widenArticle` writes the other
+forms at a weight that keeps every narration holding the word as typed above them. Nothing else
+about the word is changed: there is no stemming. Quote the word, or use precise mode, for that
+form only.
+
 ### Closest wording
 
 When a search that is one quoted Arabic phrase of three words or more finds nothing, and no
