@@ -63,3 +63,10 @@ frees openings with a stray word in them («ذلك محمد بن يعقوب»), 
 
 Al-Tusi says «ومن جملة ما ذكرته عن ...» of some routes, and does not say which narration came by which.
 They are shown one at a time and none is called the narration's own.
+
+`release5b.py`, `release5c.py` and `release5d.py` correct what the whole-route check found, in that order: lines the text
+does not have; «رويته عن أبي» in al-Saduq's entries, which is always his own father; and routes hung on the wrong man where
+a chain opens «وعنه عن» or «وبهذا الإسناد عن». What ships is `release5d.jsonl`. `drawn.py` compares every route
+from top to bottom, not pairs of men: a pair can be right in a route the book never gave.
+
+Every man has one box where that adds no such route (`core/Weave`); where it would, he keeps two.
