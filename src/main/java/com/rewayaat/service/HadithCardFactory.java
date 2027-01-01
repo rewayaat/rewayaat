@@ -573,7 +573,7 @@ public class HadithCardFactory {
         Map<String, Object> drawn = new LinkedHashMap<>();
         List<Object> steps = new ArrayList<>((List<?>) route.get("people"));
         steps.add(leadsTo);
-        List<?> named = (List<?>) KulayniGroups.name(steps, SuppliedRoutes.BEFORE.equals(route.get("list")) ? "Al-Kāfī" : "",
+        List<?> named = (List<?>) KulayniGroups.name(steps, SuppliedRoutes.BEFORE.equals(route.get("list")) ? "Al-Kāfi" : "",
                 null, locale.prefix());
         addChain(drawn, named.subList(0, named.size() - 1), null, "", locale);
         if (!(drawn.get("chain") instanceof List<?> men) || men.size() != ((List<?>) route.get("people")).size()) {
