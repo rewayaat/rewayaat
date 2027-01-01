@@ -25,6 +25,7 @@ Usage:
 """
 import argparse
 from collections import Counter
+from functools import lru_cache
 import json
 import os
 import re
@@ -78,12 +79,16 @@ JOINERS = {
     # the chain — was read as prose. 139 chains say it this way, al-Ṭūsī's Ghayba most of
     # them, and a pointer in the chain below was then answered with the second man.
     "روى", "وروى", "رواه", "ورواه",
+    # «ورويته عن محمد بن الحسن»: al-Ṣadūq opening a second route to the same book.
+    "رويته", "ورويته", "رويت", "ورويت",
     "الاسناد", "الاسنادين", "مثله", "نحوه", "جميعا", "معا", "كلهم", "قالا", "قالوا",
     # the words that end a chain and open the body
     "قال", "فقال", "قالت", "قلت", "يقول", "انه", "اني", "ان", "في", "ثم", "وقال",
     "دخلت", "سالت", "وسالته", "سالته", "كنت", "ذكر", "وذكر", "يقال", "سال", "وسال", "اخاه", "اخاها",
     # The year a man was heard from is not a step: «بالأهواز سنة سبع وعشرين ومائتين».
     "سنة", "وسنة",
+    # «وقد حدثني فلان», «وعبد الله بن الصلت واللفظ له»
+    "وقد", "فقد", "واللفظ",
 }
 
 # «و هو يعرف بكذا» — the words a rijālī uses to give a man a second name. They do not join
@@ -124,7 +129,7 @@ SALUTATION = {
 }
 
 # Chain conventions standing for unnamed people. Nobody to link.
-COLLECTIVE = {"بعض", "عدة", "اصحابنا", "اصحابه", "اصحابي", "واحد", "غير", "غيره", "رجل",
+COLLECTIVE = {"بعض", "عدة", "اصحابنا", "اصحابه", "اصحابي", "واحد", "غير", "غيره", "غيرهما", "رجل",
               "رجال", "جماعة", "ذكره", "الكوفيين", "اخبرني بعض", "اصحاب", "عدتي"}
 
 # Words no name contains. When the chain's «عن» is the preposition "about" rather than the
@@ -188,6 +193,7 @@ OPENERS = {"محمد", "احمد", "علي", "الحسن", "الحسين", "جع
            "داود", "زيد", "سلمة", "عيسي", "غياث", "فضال", "مسعدة", "نوح", "هارون", "الهيثم"}
 
 
+@lru_cache(maxsize=None)
 def bare(word):
     """Strip vowels and fold the letters that vary, so a joiner can be recognised."""
     return _NOT_ARABIC.sub("", _TASHKEEL.sub("", word).translate(_FOLD))
@@ -210,6 +216,40 @@ NAME_GLUE = {bare(w) for w in NAME_GLUE}
 RELATIVE = {bare(w) for w in RELATIVE}
 OPENERS = {bare(w) for w in OPENERS}
 LIFE_VERB = {bare(w) for w in LIFE_VERB}
+
+
+#: Every word that opens a name or is a nisba in the rijāl books' own headings. OPENERS holds
+#: the commonest few, and «صفوان وفضالة» and «أبي الحسن عمرو بن شداد الأزدي والسري» were each
+#: read as one man for want of the rest. A name that itself begins with «و» («وهب», «وكيع») is
+#: safe: what is left of it without the «و» is no word at all.
+with open(f"{W}/scripts/data/narrators/name_openers.json") as _handle:
+    NAME_WORDS = frozenset(bare(w) for w in json.load(_handle)["words"])
+#: Whole words that only look like «و» and a name: «غير واحد» is not «غير» and a man named Aḥad.
+WHOLE = {bare(w) for w in ("واحد", "وضوء", "وهبة", "وسلم", "وعلم", "والد", "ووالد", "وجدة", "وهما")}
+KINDRED = {bare(w) for w in ("آله", "أهل", "آبائه", "أهله")}
+OTHERS = {bare(w) for w in ("غيره", "غيرهما", "غير", "جماعة", "عدة", "بعض")}
+
+
+#: «وأخوه معاذ بن يعقوب», «والشيخ أبو بكر». «وجده» is left out: it is also "he found it".
+BESIDE_TOO = {bare(w) for w in ("اخوه", "اخيه", "اخوته", "ابوه", "ابيه", "عمه", "عمي", "خاله", "ابنه",
+                                "الشيخ", "السيد", "الشريف")}
+
+
+def beside(folded):
+    """Whether a word is «و» written onto the name of another man."""
+    rest = folded[1:]
+    if not folded.startswith("و") or folded in WHOLE:
+        return False
+    if rest in OPENERS or rest in NAME_WORDS or rest in OTHERS or rest in BESIDE_TOO:
+        return True
+    # The space left out: «وأبوعروبة», «وأحمدبن إدريس», «وعبدالرحمن».
+    return (len(rest) > 5 and (rest[:3] in ("ابو", "ابي") or rest[:5] == "عبدال")
+            or rest.endswith("بن") and (rest[:-2] in OPENERS or rest[:-2] in NAME_WORDS))
+
+
+def ali(folded_all, at):
+    """Whether «وعلى» is ʿAlī and not the «وعلى آله» of a blessing: the letters are the same."""
+    return folded_all[at] == bare("وعلى") and folded_all[at + 1:at + 2] and folded_all[at + 1] not in KINDRED
 
 
 LINK = {"بن", "ابن"}
@@ -560,12 +600,15 @@ def segment(chain):
                 or (at + 1 < len(folded_all) and folded_all[at + 1] in LINK)):
             close()
             continue
-        if folded == "و" or (folded.startswith("و") and folded[1:] in OPENERS and run):
+        if folded in ("و", "او"):
+            close()
+            continue
+        if (run or mentions) and (ali(folded_all, at) if folded == bare("وعلى") else beside(folded)):
             # a co-narrator standing beside the one before him
             close()
-            if folded == "و":
-                continue
             start += word.index("و") + 1
+            while start < end and _TASHKEEL.match(chain[start]):
+                start += 1           # the vowel of the «و» is not the first of his name
             word = chain[start:end]
         run.append((start, end, word))
     close()

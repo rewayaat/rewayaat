@@ -3,6 +3,8 @@ package com.rewayaat.service;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.rewayaat.core.CorpusKinds;
 import com.rewayaat.core.ChainLinks;
+import com.rewayaat.core.ChainShape;
+import com.rewayaat.core.Compilers;
 import com.rewayaat.core.HadithDisplaySegmenter;
 import com.rewayaat.core.ImamInBody;
 import com.rewayaat.core.KulayniGroups;
@@ -52,6 +54,8 @@ public class HadithCardFactory {
                 // panel from chain_people, so the omission read as "the panel works, the
                 // chain is plain text" rather than as a missing field.
                 "chain_people", "chain_links", "chain_links_en",
+                // Whom each man took from, on the chains that split.
+                ChainShape.FIELD,
                 // What we changed in a publisher's text, shown by the "Edited" label.
                 "publisher_edits"));
         for (String field : translated) {
@@ -118,14 +122,16 @@ public class HadithCardFactory {
         // languages cannot disagree about the same isnād (see chain_links_en.py).
         Object chainLinksEn = source.get("chain_links_en");
         row.put("englishChain", ChainLinks.render(str(segmented.get("englishChain")),
-                chainLinksEn, locale.prefix()));
+                source.get("english"), chainLinksEn, locale.prefix()));
         // The names the English links place outside the chain block (see ChainLinks.linkBody).
         row.put("english", ChainLinks.linkBody(
                 firstNonBlank(str(segmented.get("englishContent")), str(source.get("english"))),
                 str(source.get("english")), chainLinksEn, locale.prefix()));
         row.put("arabicChain", ChainLinks.render(str(segmented.get("arabicChain")),
-                chainLinks, locale.prefix()));
-        row.put("arabic", firstNonBlank(str(segmented.get("arabicContent")), str(source.get("arabic"))));
+                source.get("arabic"), chainLinks, locale.prefix()));
+        String arabicBody = firstNonBlank(str(segmented.get("arabicContent")), str(source.get("arabic")));
+        row.put("arabic", ChainLinks.linkBody(arabicBody, str(source.get("arabic")), chainLinks,
+                locale.prefix()));
         row.put("notes", notesFor(source, locale));
         // An entry of al-Ṣadūq's mashyakha: part of the book, not a narration.
         // The English, never the narration: the card says who translated it, not who said it.
@@ -143,7 +149,14 @@ public class HadithCardFactory {
         row.put("similarCount", source.get("llm_similar") instanceof List<?> l ? l.size() : 0);
         row.put("shareUrl", baseUrl + "/hadith/" + id);
         addChain(row, KulayniGroups.name(source.get("chain_people"), str(source.get("book")),
-                str(source.get("arabic")), locale.prefix()), str(row.get("arabic")), locale);
+                str(source.get("arabic")), locale.prefix()), source.get(ChainShape.FIELD),
+                arabicBody, locale);
+        String bookAr = locale.isArabic() ? ArabicNames.book(str(source.get("book"))) : null;
+        row.put("chainBook", bookAr == null ? bookLabel : bookAr);
+        Compilers.Compiler compiler = Compilers.of(id);
+        if (compiler != null) {
+            row.put("chainCompiler", locale.isArabic() ? compiler.ar() : compiler.en());
+        }
         // The generated share card, in the two themes the share menu offers. Dark is the
         // default and is what og:image points at; light exists for the newsletter, whose
         // templates are white.
@@ -173,9 +186,10 @@ public class HadithCardFactory {
      * joint is a property of the pair, not of one link, so it is decided here once and the
      * stylesheet only draws it.
      */
-    private static void addChain(Map<String, Object> row, Object stored, String body,
+    private static void addChain(Map<String, Object> row, Object stored, Object shape, String body,
                                  PageLocale locale) {
         List<Map<String, Object>> links = new ArrayList<>();
+        List<Integer> offsets = new ArrayList<>();
         int identified = 0;
         int notFound = 0;
         int groups = 0;
@@ -192,6 +206,7 @@ public class HadithCardFactory {
                 if (words.isBlank()) {
                     continue;
                 }
+                offsets.add(raw.get("s") instanceof Number n ? n.intValue() : -1);
                 String person = str(raw.get("p"));
                 String slug = str(raw.get("g"));
                 String declared = str(raw.get("k"));
@@ -299,8 +314,43 @@ public class HadithCardFactory {
                 ends.put("words", ends.get("wordsAr"));
             }
             row.put("chainEndsInBody", ends);
+        } else if (imams == 0) {
+            ImamInBody.Kunya heard = ImamInBody.kunyaInOpening(body);
+            if (heard != null) {
+                row.put("chainHeard", locale.isArabic() ? heard.ar() : heard.en());
+            }
         }
         row.put("chain", links);
+        List<ChainShape.Block> blocks = shape == null ? ChainShape.line(links.size())
+                : ChainShape.blocks(shape, offsets);
+        if (blocks != null && !blocks.isEmpty()) {
+            row.put("chainBlocks", ChainShape.draw(blocks, links));
+            int splits = ChainShape.splits(blocks);
+            if (splits > 0) {
+                row.put("chainSplits", splits);
+            }
+            row.put("chainWidth", ChainShape.width(blocks));
+            int routes = ChainShape.routes(blocks);
+            if (routes > 0) {
+                row.put("chainRoutes", routes);
+                int source = ChainShape.source(blocks);
+                if (source >= 0) {
+                    row.put("chainRoutesFrom", links.get(source).get("person"));
+                }
+            } else if (splits == 0 && links.stream().allMatch(l -> !List.of("backref", "group", "collective")
+                    .contains(l.get("kind")))) {
+                // The Imam at its end is the source and not one of its narrators.
+                int narrators = links.size() - ("imam".equals(links.get(links.size() - 1).get("kind")) ? 1 : 0);
+                if (narrators > 0) {
+                    row.put("chainNarrators", narrators);
+                }
+            }
+            // The Imam the narration names stands above the man who heard him, if there is one such man.
+            row.put("chainFromImam", blocks.get(blocks.size() - 1).isMan());
+        }
+        // A shape that no longer fits its chain: the names still stand, the line does not.
+        row.put("chainUndrawn", shape != null && blocks == null);
+        row.put("chainUnsettled", ChainShape.unsettled(shape));
         // The rail badge used to count only the steps the cutter called names, so a chain
         // written out as the fourteen — every step of it an Imam — showed 3 beside a panel
         // whose first words are "9 links". The badge counts what the panel draws.

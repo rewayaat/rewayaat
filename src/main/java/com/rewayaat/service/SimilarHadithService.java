@@ -150,11 +150,12 @@ public class SimilarHadithService {
                 // and the names sat there as plain text until now.
                 mutableSource.put("arabicChain", ChainLinks.render(
                         stringValue(mutableSource.get("arabicChain")),
-                        mutableSource.get("chain_links"), linkPrefix));
+                        doc.get("arabic"), mutableSource.get("chain_links"), linkPrefix));
                 mutableSource.put("englishChain", ChainLinks.render(
                         stringValue(mutableSource.get("englishChain")),
-                        mutableSource.get("chain_links_en"), linkPrefix));
+                        doc.get("english"), mutableSource.get("chain_links_en"), linkPrefix));
                 ChainLinks.linkEnglishBody(mutableSource, doc.get("english"), linkPrefix);
+                ChainLinks.linkArabicBody(mutableSource, doc.get("arabic"), linkPrefix);
                 results.add(mapper.convertValue(mutableSource, HadithObject.class));
             }
 

@@ -7170,6 +7170,7 @@ body.is-resizing-sidecar * {
 }
 
 .hadith-inline-context--similar {
+    scroll-margin-top: 5rem;
     background: linear-gradient(180deg, #fbf1dc, #fdf8ec);
 }
 
@@ -14904,6 +14905,343 @@ a.rijal-link__words:focus-visible {
     font-size: 0.9rem;
 }
 
+/* The names of a chain whose routes the text leaves open: listed, not joined. */
+.rijal__chain--undrawn > .rijal-link::before {
+    display: none;
+}
+
+/* ── The tree of a chain that splits (core/ChainShape) ──
+   Every step is centred on its own column, so the line is always at 50% and a fork is three
+   strokes: across the top from the first branch's middle to the last one's, down through each
+   branch, and across the bottom the same way. Logical properties throughout: the Arabic page
+   is the same tree from the other side. */
+.rijal-tree {
+    --stem: 1.35rem;
+    --bend: 0.7rem;
+    --stroke: 2px solid var(--rijal-line);
+    overflow-x: auto;
+    padding-block: 0.25rem 0.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(200, 162, 61, 0.6) transparent;
+}
+
+.rijal-tree ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rijal-tree__line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 100%;
+}
+
+.rijal-tree > .rijal-tree__line {
+    width: max(100%, calc(var(--across, 1) * 5.4rem));
+}
+
+.rijal-tree__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+}
+
+/* The line down from the step above. */
+.rijal-tree__step + .rijal-tree__step::before {
+    content: "";
+    flex: none;
+    height: var(--stem);
+    border-inline-start: var(--stroke);
+}
+
+.rijal-fork__arms {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+}
+
+.rijal-fork__arm {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 0.22rem var(--stem);
+}
+
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm {
+    padding-block-start: var(--stem);
+}
+
+/* A branch with branches of its own needs their room. */
+.rijal-fork__arm:has(.rijal-fork__arm:nth-child(2)) { flex-grow: 2; }
+.rijal-fork__arm:has(.rijal-fork__arm:nth-child(3)) { flex-grow: 3; }
+.rijal-fork__arm:has(.rijal-fork__arm:nth-child(4)) { flex-grow: 4; }
+
+/* The bottom of a fork is always joined: the branches come down to one man, or to the book.
+   Its top is joined only where they all left the same man. */
+.rijal-fork__arm > .rijal-tree__line::after {
+    content: "";
+    flex: 1 0 auto;
+    height: calc(var(--stem) - var(--bend));
+    margin-block-end: calc(var(--bend) - var(--stem));
+    border-inline-start: var(--stroke);
+}
+
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm > .rijal-tree__line::before {
+    content: "";
+    position: absolute;
+    top: var(--bend);
+    height: calc(var(--stem) - var(--bend));
+    inset-inline-start: calc(50% - 1px);
+    border-inline-start: var(--stroke);
+}
+
+.rijal-fork__arm::after,
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    height: var(--bend);
+}
+
+.rijal-fork__arm::after {
+    bottom: 0;
+    border-block-end: var(--stroke);
+}
+
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm::before {
+    top: 0;
+    border-block-start: var(--stroke);
+}
+
+/* The outer branches turn a corner; one between them crosses the bar, so its own line runs on
+   to it. */
+.rijal-fork__arm:first-child::before,
+.rijal-fork__arm:first-child::after {
+    inset-inline-start: calc(50% - 1px) !important;
+    border-inline-start: var(--stroke);
+}
+
+.rijal-fork__arm:last-child::before,
+.rijal-fork__arm:last-child::after {
+    inset-inline-end: calc(50% - 1px) !important;
+    border-inline-end: var(--stroke);
+}
+
+.rijal-fork__arm:first-child::before { border-start-start-radius: var(--bend); }
+.rijal-fork__arm:last-child::before { border-start-end-radius: var(--bend); }
+.rijal-fork__arm:first-child::after { border-end-start-radius: var(--bend); }
+.rijal-fork__arm:last-child::after { border-end-end-radius: var(--bend); }
+
+.rijal-fork__arm:not(:first-child):not(:last-child) > .rijal-tree__line::after {
+    height: var(--stem);
+    margin-block-end: calc(-1 * var(--stem));
+}
+
+.rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm:not(:first-child):not(:last-child) > .rijal-tree__line::before {
+    top: 0;
+    height: var(--stem);
+}
+
+/* Arrowheads: which way the report came. */
+.rijal-tree__step + .rijal-tree__step > .rijal-node::before,
+.is-meeting > .rijal-fork__arms > .rijal-fork__arm > .rijal-tree__line > .rijal-tree__step:first-child > .rijal-node::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    border: 6px solid transparent;
+    border-block-start: 8px solid var(--gold, #c8a23d);
+    border-block-end: 0;
+    transform: translateX(-50%);
+}
+
+.rijal-fork__or {
+    padding: 0.05rem 0.6rem;
+    border: 1px dashed rgba(200, 162, 61, 0.8);
+    border-radius: 99px;
+    font-size: 0.72rem;
+    color: #f3e5b8;
+}
+
+.rijal-fork__or + .rijal-fork__arms { margin-block-start: 0; }
+.rijal-fork__or::after { content: none; }
+
+.rijal-fork__arms.is-either { --stroke: 2px dashed rgba(200, 162, 61, 0.7); }
+
+.rijal-node {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 11rem;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid rgba(243, 229, 184, 0.28);
+    border-radius: 9px;
+    background: #17355a;
+    box-shadow: 0 6px 14px -8px rgba(6, 14, 28, 0.8);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    transition: border-color 140ms ease, background 140ms ease;
+}
+
+a.rijal-node:hover,
+a.rijal-node:focus-visible,
+details.rijal-node:hover {
+    border-color: var(--gold, #c8a23d);
+    background: #1e426e;
+    color: #fff;
+}
+
+.rijal-node .rijal-node__ar.arabic-text {
+    display: block;
+    color: #fff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    text-align: center;
+}
+
+.rijal-node__who {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: rgba(243, 229, 184, 0.88);
+}
+
+.rijal-node__name {
+    display: block;
+    font-size: 0.86rem;
+    line-height: 1.4;
+    color: #fff;
+}
+
+.rijal-node__who[hidden] { display: none; }
+
+.rijal-node--unknown,
+.rijal-node--several,
+.rijal-node--collective {
+    border-style: dashed;
+    background: #132c4b;
+}
+
+.rijal-node--imam {
+    border-color: var(--gold, #c8a23d);
+    background: #3a3a35;
+}
+
+.rijal-node--book {
+    width: auto;
+    padding-inline: 1rem;
+    border-radius: 99px;
+    border-color: var(--gold, #c8a23d);
+    background: var(--gold, #c8a23d);
+    color: #12243d;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.rijal-node--book { max-width: 15rem; border-radius: 14px; font-size: 0.76rem; font-weight: 600; }
+.rijal-node--book strong { display: block; font-size: 0.92rem; }
+
+/* What the arrows mean, said once beside the first. */
+.rijal-tree > .rijal-tree__line > .rijal-tree__step:first-child:not(.rijal-fork) + .rijal-tree__step:not(:last-child) {
+    --stem: 2rem;
+}
+
+.rijal-tree > .rijal-tree__line > .rijal-tree__step:first-child:not(.rijal-fork) + .rijal-tree__step:not(:last-child)::after {
+    content: var(--by);
+    position: absolute;
+    top: 0.35rem;
+    inset-inline-start: calc(50% + 0.8rem);
+    color: #f3e5b8;
+    font-size: 0.76rem;
+    font-style: italic;
+    line-height: 1.2;
+}
+
+.rijal__story {
+    margin: 0 0 0.35rem;
+    color: #fff;
+    font-size: 0.98rem;
+    line-height: 1.45;
+}
+
+/* The narrators being filtered by (narrator-preview.js, markChosen). The gold of a hover wins. */
+:root {
+    --chosen-wash: rgba(46, 139, 98, 0.22);
+    --chosen-node: #2b6b52;
+    --chosen-edge: #9adbb9;
+}
+
+/* The man under the pointer, wherever else he stands on this card. Thickened by its stroke and
+   not its weight, which would widen the word and move the line under the pointer. */
+a.is-same-man {
+    -webkit-text-stroke: 0.55px currentColor;
+    background-color: rgba(200, 162, 61, 0.28) !important;
+    box-shadow: 0 0 0 2px rgba(200, 162, 61, 0.28) !important;
+}
+
+.rijal a.rijal-node.is-same-man {
+    border-color: #f3d98a;
+    background-color: #2a5284 !important;
+    box-shadow: 0 0 0 2px #f3d98a !important;
+}
+
+.rijal-node > summary { list-style: none; cursor: pointer; }
+.rijal-node > summary::-webkit-details-marker { display: none; }
+
+.rijal-node__one {
+    display: block;
+    margin-block-start: 0.3rem;
+    padding-block-start: 0.3rem;
+    border-block-start: 1px solid rgba(243, 229, 184, 0.18);
+    font-size: 0.78rem;
+    color: #f3e5b8;
+}
+
+[dir="rtl"] .rijal-node__who { font-size: 0.85rem; }
+
+/* Four across on a phone: smaller words and one more line of them, not a tree cut off. */
+@media (max-width: 768px) {
+    .rijal-fork__arm { padding-inline: 0.14rem; }
+    .rijal-node:not(.rijal-node--book) { padding: 0.35rem 0.3rem; }
+    .rijal-fork .rijal-node__who { font-size: 0.68rem; -webkit-line-clamp: 3; line-clamp: 3; }
+    .rijal-fork .rijal-node .rijal-node__ar.arabic-text { font-size: 0.95rem; }
+}
+
+/* A tree with three or more side by side needs more than the panel's usual width. */
+@media (min-width: 769px) {
+    .hadith-card .card-body { transition: grid-template-columns 220ms ease; }
+
+    .hadith-card .card-body:has(.rijal--tree:not(.d-none)) {
+        grid-template-columns: var(--tree-width, clamp(304px, calc(var(--tree-room, 0) * 1px), 58%)) 18px minmax(0, 1fr);
+    }
+
+    /* The panel follows the pointer, not a step behind it. */
+    .hadith-card.is-resizing .card-body { transition: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rijal-node,
+    .hadith-card .card-body { transition: none; }
+}
+
 /* The assembly. Every link and connector is in the page from the first frame; these only
    animate it into place once, when the panel is first opened (rijal-chain.js adds
    .is-assembling and takes it away again, so returning to the tab does not replay it). */
@@ -16188,18 +16526,6 @@ div.ledger__cell {
 
 .rijal__in-body-name:hover {
     color: #fff;
-}
-
-.rijal__in-body-note {
-    display: block;
-    margin-top: 0.15rem;
-    font-size: 0.7rem;
-    font-style: italic;
-    color: rgba(238, 243, 250, 0.5);
-}
-
-[dir="rtl"] .rijal__in-body-note {
-    font-style: normal;
 }
 
 [dir="rtl"] .rijal__in-body-lede {
@@ -17971,6 +18297,7 @@ button.chains__open[aria-expanded="true"] {
    took the browser's default blue in the middle of running prose. Same colour and gold rule as
    a name in the isnād; the report's own weight, not the chain's 600, since it sits in prose. */
 .hadith-english .chain-name,
+.hadith-arabic .chain-name,
 .similar-full-english .chain-name {
     color: #1b4a7a;
     text-decoration: none;
@@ -17981,6 +18308,8 @@ button.chains__open[aria-expanded="true"] {
 
 .hadith-english .chain-name:hover,
 .hadith-english .chain-name:focus-visible,
+.hadith-arabic .chain-name:hover,
+.hadith-arabic .chain-name:focus-visible,
 .similar-full-english .chain-name:hover,
 .similar-full-english .chain-name:focus-visible {
     color: #8a6420;

@@ -131,6 +131,10 @@
     "analyzer": "english_fold",
     "search_analyzer": "english_fold_search"
    },
+   "chain_shape": {
+    "type": "object",
+    "enabled": false
+   },
    "chapter_ar": {
     "type": "keyword",
     "fields": {

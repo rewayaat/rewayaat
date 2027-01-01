@@ -899,6 +899,8 @@ function localeHref(path) {
         // only one, goes to the verse and its summary.
         if (kind === 'quran' && (chosen || items.length === 1)) { TafsirExplanation.reveal(host); }
         if (kind === 'similar') {
+            // It opens under the narration, often off the screen: a reader who chose it is taken to it.
+            if (chosen) { TafsirExplanation.reveal(host); }
             linkMetaSegments(host, items[index]);
         }
     }
@@ -1099,10 +1101,17 @@ function localeHref(path) {
             var startWidth = aside.getBoundingClientRect().width;
             handle.setPointerCapture(event.pointerId);
             card.classList.add('is-resizing');
+            // A tree has a width of its own, so that dragging it wide does not leave the
+            // Details tab wide as well. It may take most of the card, less a readable column.
+            var tree = card.querySelector('.rijal--tree:not(.d-none)');
+            var name = tree ? '--tree-width' : '--hadith-sidecar-width';
+            var most = tree ? Math.max(SIDECAR_MAX, card.getBoundingClientRect().width - 340) : SIDECAR_MAX;
+            // On the Arabic page the panel is on the right, and grows leftwards.
+            var way = getComputedStyle(card).direction === 'rtl' ? -1 : 1;
 
             function move(e) {
-                var next = Math.min(SIDECAR_MAX, Math.max(SIDECAR_MIN, startWidth + (e.clientX - startX)));
-                card.style.setProperty('--hadith-sidecar-width', next + 'px');
+                var next = Math.min(most, Math.max(SIDECAR_MIN, startWidth + way * (e.clientX - startX)));
+                card.style.setProperty(name, next + 'px');
             }
             function stop() {
                 card.classList.remove('is-resizing');
@@ -1120,7 +1129,10 @@ function localeHref(path) {
             var handle = event.target.closest('.hadith-card__resizer');
             if (!handle) { return; }
             var card = handle.closest('.hadith-card');
-            if (card) { card.style.removeProperty('--hadith-sidecar-width'); }
+            if (card) {
+                card.style.removeProperty(card.querySelector('.rijal--tree:not(.d-none)')
+                    ? '--tree-width' : '--hadith-sidecar-width');
+            }
         });
     }
 

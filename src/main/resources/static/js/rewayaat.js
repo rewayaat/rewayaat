@@ -5015,6 +5015,15 @@ function setupVue(query, page, sortFields) {
             narratorCapReached: function() {
                 this.syncNarratorSearchState();
             },
+            activeNarrators: {
+                immediate: true,
+                handler: function(ids) {
+                    window.chosenNarrators = (ids || []).slice();
+                    if (window.markChosenNarrators) {
+                        window.markChosenNarrators(window.chosenNarrators);
+                    }
+                }
+            },
             mobileViewport: function(mobile) {
                 // Widened past a phone with the sheet up: the panel is inline again.
                 if (!mobile && this.filterSheetOpen) {
@@ -5687,107 +5696,53 @@ function setupVue(query, page, sortFields) {
                 }
                 return t(base, '{0}').replace('{0}', localeDigits(howMany));
             },
-            // The chain of one narration, shaped the way the server shapes it for the card
-            // it renders: the same four kinds of link, the same «open» joint where the
-            // chain is broken, so one stylesheet and one script serve both.
-            chainOf: function(narration) {
-                var people = (narration && narration.chain_people) || [];
-                var prefix = (window.I18N_LOCALE === 'ar') ? '/ar' : '';
-                var links = [];
-                for (var i = 0; i < people.length; i++) {
-                    var one = people[i] || {};
-                    var words = one.t || '';
-                    if (!words) {
-                        continue;
-                    }
-                    var person = one.p || '';
-                    /* «وبهذا الإسناد» points at a narration rather than at a man, so it
-                       gets that narration's URL and not a narrator's. The server twin of
-                       this is HadithCardFactory.addChain. */
-                    if (one.k === 'backref_chain') {
-                        links.push({
-                            words: words, kind: 'backref', person: '', weak: false, open: false,
-                            number: one.rn || '',
-                            href: one.r ? prefix + '/hadith/' + encodeURIComponent(one.r) : ''
-                        });
-                        continue;
-                    }
-                    /* The resolver found several men of this name and would not choose
-                       between them. That is not «not found» — it knows exactly who they
-                       are — so the step names them and lets the reader settle it. */
-                    var several = !person && (one.c || []).length > 0;
-                    var kind = one.m || one.me ? 'group'
-                        : one.k === 'collective' ? 'collective'
-                        : (one.k === 'imam' && person) ? 'imam'
-                        : person ? 'man'
-                        : several ? 'several' : 'unknown';
-                    var weak = kind === 'collective' || !!one.me || kind === 'unknown' || several;
-                    links.push({
-                        words: words, kind: kind, person: person, weak: weak, open: weak,
-                        members: one.m || [], either: !!one.me,
-                        candidates: (one.c || []).map(function(c) {
-                            return {
-                                person: c.p || '', name: c.n || '', title: c.h || '',
-                                href: prefix + '/narrator/' + (c.p || '') + (c.g ? '/' + c.g : '')
-                            };
-                        }),
-                        href: (person && kind !== 'collective')
-                            ? prefix + '/narrator/' + person + (one.g ? '/' + one.g : '')
-                            : ''
-                    });
-                }
-                // A joint is open when either end of it is, which is a property of the pair.
-                for (var at = 0; at < links.length; at++) {
-                    var below = at + 1 < links.length && links[at + 1].weak;
-                    links[at].open = links[at].weak || below;
-                }
-                return links;
-            },
-            chainIdsOf: function(narration) {
-                var seen = [];
-                this.chainOf(narration).forEach(function(link) {
-                    if (link.person && seen.indexOf(link.person) < 0) {
-                        seen.push(link.person);
-                    }
-                });
-                return seen.join(',');
-            },
-            // The rail badge counts what the panel draws, not the steps the cutter called
-            // names: a chain written out as the fourteen showed 3 beside "9 links".
+            // What the rail badge counts: every step the panel draws.
             namedInChain: function(narration) {
-                return this.chainOf(narration).length;
-            },
-            identifiedInChain: function(narration) {
-                return this.countInChain(narration, 'man');
-            },
-            imamsInChain: function(narration) {
-                return this.countInChain(narration, 'imam');
-            },
-            severalInChain: function(narration) {
-                return this.countInChain(narration, 'several');
-            },
-            notFoundInChain: function(narration) {
-                return this.countInChain(narration, 'unknown');
-            },
-            namedGroupsInChain: function(narration) {
-                return this.countInChain(narration, 'group');
-            },
-            groupsInChain: function(narration) {
-                return this.countInChain(narration, 'collective');
-            },
-            countInChain: function(narration, kind) {
-                return this.chainOf(narration).filter(function(link) {
-                    return link.kind === kind;
+                return ((narration && narration.chain_people) || []).filter(function(one) {
+                    return !!(one && one.t);
                 }).length;
             },
-            /* The Imam a chain ends on without naming him, in the language of the page.
-               Both forms come from the server, which decided which Imam it is; this only
-               picks the one the reader is reading. */
-            imamWords: function(ends) {
-                if (!ends) {
-                    return '';
+            // The panel comes from the server, drawn by the same fragment as a hadith's own
+            // page, so the two cannot come to draw one chain differently.
+            openRijalPanel: function(narration) {
+                var self = this;
+                var id = narration._id || narration.id;
+                var shown = function(first) {
+                    self.$nextTick(function() {
+                        var card = document.getElementById(self.narrationDomId(narration));
+                        var body = card && card.querySelector('[data-rijal-ids]');
+                        if (body && typeof window.rijalPanelShown === 'function') {
+                            window.rijalPanelShown(body, first);
+                        }
+                    });
+                };
+                if (narration.rijalPanel) {
+                    shown(false);
+                    return;
                 }
-                return (window.I18N_LOCALE === 'ar' && ends.wordsAr) ? ends.wordsAr : ends.words;
+                if (narration.rijalLoading) {
+                    return;
+                }
+                narration.rijalLoading = true;
+                narration.rijalFailed = false;
+                fetch((window.I18N_LOCALE === 'ar' ? '/ar' : '') + '/hadith/' + encodeURIComponent(id) + '/rijal')
+                    .then(function(response) {
+                        if (!response.ok) {
+                            throw new Error('rijal ' + response.status);
+                        }
+                        return response.text();
+                    })
+                    .then(function(html) {
+                        // The page's own card keeps the panel shut until its tab is opened.
+                        narration.rijalPanel = html.replace('panel-body d-none rijal', 'panel-body rijal');
+                        shown(true);
+                    })
+                    .catch(function() {
+                        narration.rijalFailed = true;
+                    })
+                    .then(function() {
+                        narration.rijalLoading = false;
+                    });
             },
             // The Imams he transmitted under, in the language of the page.
             imamLine: function(narrator) {
@@ -6486,10 +6441,20 @@ function setupVue(query, page, sortFields) {
                 if (!isFinite(clientX)) {
                     return;
                 }
+                // A tree has a width of its own, so that dragging it wide does not leave every
+                // other tab wide as well (the hadith page's twin is in hub-pages.js).
+                var card = evt.target && evt.target.closest ? evt.target.closest('.hadith-card') : null;
+                var tree = card && card.querySelector('.rijal--tree');
                 this.sidecarResizeState = {
                     startX: clientX,
-                    startWidth: this.clampSidecarWidth(this.sidecarWidth)
+                    startWidth: tree ? card.querySelector('.hadith-sidecar').getBoundingClientRect().width
+                        : this.clampSidecarWidth(this.sidecarWidth),
+                    way: card && getComputedStyle(card).direction === 'rtl' ? -1 : 1,
+                    tree: tree ? card : null
                 };
+                if (tree) {
+                    card.classList.add('is-resizing');
+                }
                 document.body.classList.add('is-resizing-sidecar');
             },
             handleSidecarResizeMove: function(evt) {
@@ -6500,12 +6465,23 @@ function setupVue(query, page, sortFields) {
                 if (!isFinite(clientX)) {
                     return;
                 }
-                var nextWidth = this.sidecarResizeState.startWidth + (clientX - this.sidecarResizeState.startX);
+                var state = this.sidecarResizeState;
+                var nextWidth = state.startWidth + state.way * (clientX - state.startX);
+                if (state.tree) {
+                    var limits = this.sidecarWidthLimits();
+                    var most = Math.max(limits.max, state.tree.getBoundingClientRect().width - 340);
+                    state.tree.style.setProperty('--tree-width',
+                        Math.min(most, Math.max(limits.min, nextWidth)) + 'px');
+                    return;
+                }
                 this.sidecarWidth = this.clampSidecarWidth(nextWidth);
             },
             stopSidecarResize: function() {
                 if (!this.sidecarResizeState) {
                     return;
+                }
+                if (this.sidecarResizeState.tree) {
+                    this.sidecarResizeState.tree.classList.remove('is-resizing');
                 }
                 this.sidecarWidth = this.clampSidecarWidth(this.sidecarWidth);
                 this.sidecarResizeState = null;
@@ -6515,7 +6491,12 @@ function setupVue(query, page, sortFields) {
             handleSidecarResizeWindow: function() {
                 this.sidecarWidth = this.clampSidecarWidth(this.sidecarWidth);
             },
-            resetSidecarWidth: function() {
+            resetSidecarWidth: function(evt) {
+                var card = evt && evt.target && evt.target.closest ? evt.target.closest('.hadith-card') : null;
+                if (card && card.querySelector('.rijal--tree')) {
+                    card.style.removeProperty('--tree-width');
+                    return;
+                }
                 this.sidecarWidth = this.clampSidecarWidth(304);
                 this.persistSidecarWidthPreference();
             },
@@ -7299,6 +7280,10 @@ function setupVue(query, page, sortFields) {
                         }
                         return;
                     }
+                    if (panel && chosen) {
+                        TafsirExplanation.reveal(panel);
+                        return;
+                    }
                     if (panel && panel.scrollIntoView) {
                         // 'nearest' is deliberate: it does nothing when the panel is
                         // already visible, so the page is never yanked around.
@@ -7351,6 +7336,9 @@ function setupVue(query, page, sortFields) {
                 if (nextTab === 'quran' && !narration.quranicInsightsItemsLoaded && !narration.quranicInsightsItemsLoading) {
                     this.fetchQuranicInsights(narration, true);
                 }
+                if (nextTab === 'rijal') {
+                    this.openRijalPanel(narration);
+                }
                 if (nextTab === 'similar' || nextTab === 'quran') {
                     this.revealNarrationPanel(narration, nextTab);
                 }
@@ -7385,7 +7373,7 @@ function setupVue(query, page, sortFields) {
                 // whether there is one — so the panel is open whenever the resolver read an
                 // isnād out of it. Anything else this card does not know is still refused.
                 if (tab === 'rijal') {
-                    return !this.chainOf(narration).length;
+                    return !this.namedInChain(narration);
                 }
                 return true;
             },
@@ -7535,7 +7523,7 @@ function setupVue(query, page, sortFields) {
                 }
                 narration.similarActiveIndex = index;
                 narration.sidecarActiveTab = 'similar';
-                this.revealNarrationPanel(narration, 'similar');
+                this.revealNarrationPanel(narration, 'similar', true);
             },
             quranicInsightsCountText: function(narration) {
                 if (!narration || typeof narration.quranicInsightsCount !== 'number' || narration.quranicInsightsCount <= 0) {
@@ -8451,6 +8439,9 @@ function decorateNarrationForSimilarity(narration) {
     narration.quranicInsightsOpen = false;
     narration.quranicDropdownOpen = false;
     narration.quranicInsightsActiveIndex = 0;
+    narration.rijalPanel = '';
+    narration.rijalLoading = false;
+    narration.rijalFailed = false;
     narration.sidecarActiveTab = 'metadata';
     narration.selectedForCollection = false;
     return narration;

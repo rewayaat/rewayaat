@@ -36,6 +36,31 @@ public final class ChainLinks {
     private ChainLinks() {
     }
 
+    /**
+     * The chain as HTML, where it may open partway into the narration's text, {@code raw}: an
+     * entry of al-Ṣadūq's mashyakha reads «و ما كان فيه عن حفص بن غياث فقد رويته» before its
+     * chain begins. The stored offsets count from the start of the text, so they are moved back
+     * by as much; without that, not one name in those chains was linked.
+     */
+    public static String render(String chain, Object raw, Object stored, String prefix) {
+        int opens = chain == null || chain.isBlank() || !(raw instanceof String text) ? 0
+                : text.trim().indexOf(chain.trim());
+        if (opens <= 0 || !(stored instanceof List<?> rows)) {
+            return render(chain, stored, prefix);
+        }
+        List<Map<String, Object>> moved = new ArrayList<>(rows.size());
+        for (Object row : rows) {
+            if (row instanceof Map<?, ?> link && number(link.get("s")) >= opens) {
+                Map<String, Object> copy = new java.util.HashMap<>();
+                link.forEach((key, value) -> copy.put(String.valueOf(key), value));
+                copy.put("s", number(link.get("s")) - opens);
+                copy.put("e", number(link.get("e")) - opens);
+                moved.add(copy);
+            }
+        }
+        return render(chain, moved, prefix);
+    }
+
     /** The chain as HTML, with a link on every name whose man is known. */
     public static String render(String chain, Object stored, String prefix) {
         if (chain == null || chain.isBlank()) {
@@ -154,11 +179,24 @@ public final class ChainLinks {
      * did not. {@code raw} is the stored English, before any highlight was put on it.
      */
     public static void linkEnglishBody(Map<String, Object> narration, Object raw, String prefix) {
+        linkBodies(narration, raw, "chain_links_en", List.of("englishContent", "english"), prefix);
+    }
+
+    /**
+     * The same for the Arabic, where a chain runs on past the point the segmenter ended it:
+     * «… عن الصفار قال حدثني أحمد بن إسحاق عن بكر بن محمد» leaves its last men in the body.
+     */
+    public static void linkArabicBody(Map<String, Object> narration, Object raw, String prefix) {
+        linkBodies(narration, raw, "chain_links", List.of("arabicContent", "arabic"), prefix);
+    }
+
+    private static void linkBodies(Map<String, Object> narration, Object raw, String field,
+                                   List<String> keys, String prefix) {
         if (!(raw instanceof String stored)) {
             return;
         }
-        Object links = narration.get("chain_links_en");
-        for (String key : List.of("englishContent", "english")) {
+        Object links = narration.get(field);
+        for (String key : keys) {
             if (narration.get(key) instanceof String body) {
                 narration.put(key, linkBody(body, stored, links, prefix));
             }

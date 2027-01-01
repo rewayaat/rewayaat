@@ -27,6 +27,10 @@
     var LINK_MS = 260;
     var GLOW_MS = 900;
 
+    // The man the whole chain goes back to: last in a list, at the top of a tree, and none
+    // where the branches start apart.
+    var LAST = ":is(.rijal__chain > li:last-child, .rijal-tree > .rijal-tree__line > li:first-child)";
+
     function arabic() {
         return (window.I18N_LOCALE || "en") === "ar";
     }
@@ -85,6 +89,11 @@
         return parts.join(" · ");
     }
 
+    /* «Ahmad ibn Muhammad ibn Isa» as the scholars shorten it, for a box in the tree. */
+    function shorter(text) {
+        return arabic() ? text : String(text || "").replace(/ (?:ibn|bin) /gi, " b. ").replace(/ bint /gi, " bt. ");
+    }
+
     function name(brief) {
         return arabic() ? brief.display_ar : (brief.display_en || brief.display_ar);
     }
@@ -119,14 +128,15 @@
         }
         // On the English site the display name is the Latin reading beneath the Arabic
         // words; on the Arabic site it is the Arabic display name, and nothing Latin.
-        show(who, name(brief));
+        show(who, link.classList.contains("rijal-tree__step") ? shorter(name(brief)) : name(brief));
         show(life, lifeLine(brief.life));
     }
 
     function endsAt(body, brief) {
         var ends = body.querySelector("[data-rijal-ends]");
-        var last = body.querySelector(".rijal-link:last-child.rijal-link--imam");
-        if (!ends || !last || !brief) {
+        var last = body.querySelector(LAST + ".rijal-link--imam");
+        // A tree starts from him, at the top; saying the chain ends at him would read as a contradiction.
+        if (!ends || !last || !brief || body.querySelector(".rijal-tree")) {
             return;
         }
         var text = ends.querySelector("[data-rijal-ends-text]");
@@ -135,13 +145,23 @@
     }
 
     function fillAll(body) {
-        body.querySelectorAll(".rijal-link[data-rijal-id]").forEach(function (link) {
+        body.querySelectorAll("[data-rijal-id]").forEach(function (link) {
             var brief = held[link.getAttribute("data-rijal-id")];
             if (brief) {
                 fill(link, brief);
             }
         });
-        var last = body.querySelector(".rijal-link:last-child[data-rijal-id]");
+        // «…, both going back to al-Hasan b. Mahbub»: in the words his own box uses.
+        body.querySelectorAll("[data-rijal-from]").forEach(function (from) {
+            var box = body.querySelector('.rijal-tree [data-rijal-id="' + from.getAttribute("data-rijal-from")
+                + '"] [data-rijal-who]');
+            if (box && box.textContent) {
+                from.textContent = (from.hasAttribute("data-rijal-both")
+                    ? t("rijal.story.fromTwo", ", both going back to {0}")
+                    : t("rijal.story.from", ", all going back to {0}")).replace("{0}", box.textContent);
+            }
+        });
+        var last = body.querySelector(LAST + "[data-rijal-id]");
         if (last) {
             endsAt(body, held[last.getAttribute("data-rijal-id")]);
         }
@@ -179,6 +199,19 @@
             });
     }
 
+    /* A tree too wide for the panel opens on its middle, where the branches come from. */
+    function centre(body) {
+        var tree = body.querySelector(".rijal-tree");
+        if (tree) {
+            var grid = body.closest(".card-body");
+            var across = parseInt(body.style.getPropertyValue("--across"), 10) || 1;
+            if (grid) {
+                grid.style.setProperty("--tree-room", across * 138 + 44);
+            }
+            tree.scrollLeft = (tree.scrollWidth - tree.clientWidth) / 2 * (arabic() ? -1 : 1);
+        }
+    }
+
     /* Links fade and rise in turn, the connectors draw as each lands, and one glow runs the
        length of the chain at the end. Applied over markup that is already there, and not at
        all under reduced motion. */
@@ -196,49 +229,33 @@
         }, total);
     }
 
-    document.addEventListener("click", function (event) {
-        var button = event.target.closest && event.target.closest('[data-hub-panel="rijal"]');
-        if (!button) {
-            return;
-        }
-        var card = button.closest(".hadith-card");
-        // The server renders the panel with the page; the search results draw it in the
-        // browser a tick after the click, from the same chain_people. So the panel is
-        // looked for by its ids attribute as well as by its hub name, and if it is not
-        // there yet it is waited for rather than given up on.
-        var body = card && (card.querySelector('[data-hub-panel-body="rijal"]')
-                || card.querySelector('[data-rijal-ids]'));
-        if (!body) {
-            // Vue replaces the card's subtree when it draws the panel, so the card element
-            // caught at click time is detached a moment later and anything found through it
-            // is found in a document fragment nobody is looking at. The button and the panel
-            // carry the narration's own id for that reason, and the panel is looked up by it.
-            var mine = button.getAttribute("data-rijal-for");
-            var waited = 0;
-            var waiting = window.setInterval(function () {
-                var late = mine
-                    ? document.querySelector('[data-rijal-for="' + mine + '"][data-rijal-ids]')
-                    : (card && card.querySelector('[data-rijal-ids]'));
-                if (late && !late.getAttribute("data-rijal-opened")) {
-                    window.clearInterval(waiting);
-                    late.setAttribute("data-rijal-opened", "1");
-                    assemble(late);
-                    fetchBriefs(late);
-                } else if (++waited > 40) {
-                    window.clearInterval(waiting);
-                }
-            }, 25);
-            return;
-        }
-        if (body.getAttribute("data-rijal-opened")) {
-            return;
-        }
+    /* A panel come into view. `first` is false where it was opened before and only drawn
+       again, which the search results do on every return to the tab. */
+    function opened(body, first) {
         body.setAttribute("data-rijal-opened", "1");
         // hub-pages.js unhides the panel in its own click handler, which runs after this
         // one on the document; waiting a frame lets the animation start on a visible chain.
         window.requestAnimationFrame(function () {
-            assemble(body);
+            if (first) {
+                assemble(body);
+            }
+            centre(body);
         });
         fetchBriefs(body);
+    }
+
+    // The search results ask the server for the panel, and say here when it has come.
+    window.rijalPanelShown = opened;
+
+    document.addEventListener("click", function (event) {
+        var button = event.target.closest && event.target.closest('[data-hub-panel="rijal"]');
+        if (!button || button.hasAttribute("data-rijal-asked")) {
+            return;
+        }
+        var card = button.closest(".hadith-card");
+        var body = card && card.querySelector('[data-hub-panel-body="rijal"]');
+        if (body && !body.getAttribute("data-rijal-opened")) {
+            opened(body, true);
+        }
     });
 }());

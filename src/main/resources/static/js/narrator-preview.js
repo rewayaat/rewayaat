@@ -240,6 +240,79 @@
             + escaped(t("js.preview.open", "Open his page")) + "</a></div>";
     }
 
+    function idIn(name) {
+        var tail = (name.getAttribute("href") || "").split("/narrator/")[1];
+        return tail ? tail.split(/[/?#]/)[0] : "";
+    }
+
+    /* The same man in the printed chain and in the tree beside it, lit together: under the
+       pointer or the keyboard, and while his card is open, which is all a phone has. */
+    var LIT = "is-same-man";
+
+    function light(name) {
+        document.querySelectorAll("." + LIT).forEach(function (el) { el.classList.remove(LIT); });
+        var id = name && idIn(name);
+        var hadith = id && name.closest(".hadith-card");
+        if (!hadith) {
+            return;
+        }
+        hadith.querySelectorAll('a[href*="/narrator/' + id + '"]').forEach(function (el) {
+            if (idIn(el) === id && el.closest(".hadith-chain, .hadith-english, .hadith-arabic, .rijal")) {
+                el.classList.add(LIT);
+            }
+        });
+    }
+
+    /* The narrators the reader is filtering by, tinted wherever they stand in a chain. A style
+       rule and not a class on each name: cards and trees drawn later are covered by it too.
+       It goes by the narrator's page, so every spelling of the name is marked. */
+    var chosenSheet = null;
+
+    function markChosen(ids) {
+        if (!chosenSheet) {
+            chosenSheet = document.createElement("style");
+            document.head.appendChild(chosenSheet);
+        }
+        var names = (ids || []).filter(function (id) { return /^n\d{6}$/.test(id); }).map(function (id) {
+            return '.chain-name[href*="/narrator/' + id + '"]:not(.' + LIT + ")";
+        });
+        var under = function (scope) {
+            return names.map(function (name) { return scope + name; }).join(",");
+        };
+        chosenSheet.textContent = !names.length ? ""
+            : under(".hadith-card a") + "{background-color:var(--chosen-wash)!important;"
+                + "box-shadow:0 0 0 2px var(--chosen-wash)!important;-webkit-text-stroke:.4px currentColor}"
+            + under(".hadith-card .rijal a.rijal-node") + "{background-color:var(--chosen-node)!important;"
+                + "border-color:var(--chosen-edge)!important;box-shadow:0 0 0 1px var(--chosen-edge)!important}";
+    }
+    // A page's own script may know the choice before this one has loaded.
+    window.markChosenNarrators = markChosen;
+    markChosen(window.chosenNarrators);
+
+    function narratorAt(target) {
+        return target && target.closest ? target.closest('.hadith-card a[href*="/narrator/"]') : null;
+    }
+
+    ["pointerover", "focusin"].forEach(function (kind) {
+        document.addEventListener(kind, function (event) {
+            if (event.pointerType === "touch") {
+                return;
+            }
+            var name = narratorAt(event.target);
+            if (name) {
+                light(name);
+            }
+        });
+    });
+    ["pointerout", "focusout"].forEach(function (kind) {
+        document.addEventListener(kind, function (event) {
+            if (event.pointerType !== "touch" && narratorAt(event.target)
+                    && narratorAt(event.target) !== narratorAt(event.relatedTarget)) {
+                light(openedFrom);
+            }
+        });
+    });
+
     function shut() {
         if (!card || !card.classList.contains("is-open")) {
             return;
@@ -249,6 +322,7 @@
             openedFrom.focus();
         }
         openedFrom = null;
+        light(null);
     }
 
     /* hadith.html, chapter.html and index.html build their own heads, so the card's
@@ -307,6 +381,7 @@
         card.querySelector(".np__body").innerHTML = body(man);
         card.classList.add("is-open");
         openedFrom = anchor;
+        light(anchor);
         place(anchor);
         var go = card.querySelector(".np__go");
         if (go) {
@@ -360,8 +435,7 @@
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
                 return;
             }
-            var tail = (name.getAttribute("href") || "").split("/narrator/")[1];
-            var id = tail ? tail.split("/")[0].split("?")[0] : "";
+            var id = idIn(name);
             if (!id) {
                 return;
             }

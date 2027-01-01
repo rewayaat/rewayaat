@@ -99,6 +99,20 @@ class ChapterChainLinksIntegrationTest extends ElasticsearchTestSupport {
     }
 
     @Test
+    @DisplayName("the panel a search result asks for is the tree of the hadith page, in either language")
+    void thePanelComesByItself() {
+        String panel = restTemplate.getForObject("/hadith/Al-Kafi:1/rijal", String.class);
+        assertTrue(panel.stripLeading().startsWith("<div"), "a piece of a page, not a page");
+        assertTrue(panel.contains("class=\"rijal-tree\"") && panel.contains("href=\"" + HREF), panel);
+        // rewayaat.js opens the panel by taking this out.
+        assertTrue(panel.contains("panel-body d-none rijal"), panel);
+        String arabic = restTemplate.getForObject("/ar/hadith/Al-Kafi:1/rijal", String.class);
+        assertTrue(arabic.contains("href=\"/ar" + HREF), arabic);
+        org.junit.jupiter.api.Assertions.assertEquals(404,
+                restTemplate.getForEntity("/hadith/Al-Kafi:999/rijal", String.class).getStatusCode().value());
+    }
+
+    @Test
     @DisplayName("a chapter page links the names in its chains")
     void theChapterPagePutsLinksInTheChain() {
         String path = chapterUrl();
