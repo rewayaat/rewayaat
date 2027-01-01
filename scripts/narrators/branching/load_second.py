@@ -2,6 +2,7 @@
 """release.jsonl -> the local preview index only. It is not for the live one: ship.py is."""
 import json
 import os
+import sys
 import urllib.request
 
 WORK = "/mnt/share/rewayaat-backup/tmp/branching_chains_20261231"
@@ -15,7 +16,7 @@ def ask(path, body, method="POST"):
 
 
 ask("/_mapping", json.dumps({"properties": {"chain_more": {"type": "object", "enabled": False}}}), "PUT")
-rows = [json.loads(row) for row in open(os.path.join(WORK, "release.jsonl"))]
+rows = [json.loads(row) for row in open(os.path.join(WORK, sys.argv[1] if len(sys.argv) > 1 else "release.jsonl"))]
 wanted, whole = {row["id"] for row in rows}, {}
 for name in ("prod.jsonl", "final.jsonl"):          # the live text, for an entry the preview does not hold yet
     for row in open(os.path.join(WORK, name)):
