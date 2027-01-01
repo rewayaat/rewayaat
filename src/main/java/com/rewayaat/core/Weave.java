@@ -360,6 +360,7 @@ public final class Weave {
         rows.get(0).forEach(p -> floor.add(line(p.at, columns / 2.0, NOBODY, p.high)));
         Map<String, Object> drawn = new LinkedHashMap<>();
         drawn.put("columns", columns);
+        drawn.put("abreast", (int) Math.ceil(columns / (double) BOX));
         drawn.put("rows", out);
         drawn.put("floor", floor);
         return drawn;

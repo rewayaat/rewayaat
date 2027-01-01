@@ -509,7 +509,7 @@
             </div>
         </li>
         <!--/* Where the routes cross: every man once, in rows, with the lines drawn between them (core/Weave). */-->
-        <li th:if="${block['weave'] != null}" class="rijal-tree__step rijal-weave" th:with="w=${block['weave']}"
+        <li th:if="${block['weave'] != null}" class="rijal-tree__step rijal-weave" th:with="w=${block['weave']}" th:style="'--men:' + ${w['abreast']}"
             th:classappend="${block['open']} ? 'is-either'">
             <span class="rijal-fork__or" th:if="${block['open']}" th:text="#{rijal.tree.either}">either / or</span>
             <th:block th:each="row : ${w['rows']}">
