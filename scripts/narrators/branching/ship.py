@@ -20,10 +20,12 @@ import time
 import urllib.request
 
 WORK = "/mnt/share/rewayaat-backup/tmp/branching_chains_20261231"
-NEW = ("chain_people", "chain_links", "chain_links_en", "chain_shape", "chain_more")
-SEEN = ("arabic", "english", "chain_people", "chain_links", "chain_links_en", "chain_shape", "chain_more")
+NEW = ("chain_people", "chain_links", "chain_links_en", "chain_shape", "chain_more", "chain_supplied")
+SEEN = ("arabic", "english", "chain_people", "chain_links", "chain_links_en", "chain_shape", "chain_more",
+        "chain_supplied")
 SHAPE = {"properties": {"chain_shape": {"type": "object", "enabled": False},
-                        "chain_more": {"type": "object", "enabled": False}}}
+                        "chain_more": {"type": "object", "enabled": False},
+                        "chain_supplied": {"type": "object", "enabled": False}}}
 
 
 def rows(name):
