@@ -206,4 +206,46 @@ class HadithQueryServiceTest {
         assertEquals(null, service.phraseOf("prayer AND fasting"));
         assertEquals(null, service.phraseOf("pray*"));
     }
+
+    /** Some books print «و أنا» apart and the index keeps the two words; readers type «وأنا». */
+    @Test
+    void aQuotedPhraseIsTriedWithItsWawJoinedAndApart() {
+        String query = service.enhanceQuery("\"حسين مني وأنا من حسين\"", QueryMode.SEARCH, false);
+        assertTrue(query.startsWith("(\"حسين مني وأنا من حسين\" OR "), query);
+        assertTrue(query.contains("\"حسين مني و أنا من حسين\""), query);
+        assertTrue(service.enhanceQuery("\"حسين مني و أنا من حسين\"", QueryMode.SEARCH, false)
+                .contains("\"حسين مني وأنا من حسين\""));
+    }
+
+    /** «أما الحوادث الواقعة» is printed «وأما الحوادث الواقعة», one word in the index. */
+    @Test
+    void aQuotedPhraseIsTriedWithTheWawItWasQuotedWithout() {
+        assertEquals("(\"أما الحوادث الواقعة\" OR \"وأما الحوادث الواقعة\"^0.05)",
+                service.enhanceQuery("\"أما الحوادث الواقعة\"", QueryMode.SEARCH, false));
+    }
+
+    /** The book prints every salutation the query drops, so the phrase stretches over them all. */
+    @Test
+    void aQuotedPhraseStretchesOverEachSalutation() {
+        for (String query : new String[]{
+            "\"جبرئيل عليه السلام إلى محمد صلى الله عليه وآله سبعة\"", "\"جبرئيل (ع) إلى محمد (ص) سبعة\""}) {
+            assertTrue(service.enhanceQuery(query, QueryMode.SEARCH, false)
+                    .startsWith("(\"جبرئيل إلى محمد سبعة\"~7 OR "), query);
+        }
+        assertFalse(service.enhanceQuery("\"قال الصادق عليه السلام إن\"", QueryMode.SEARCH, false).contains("~"));
+    }
+
+    /** One word in quotes was quoted to get that word and no other. */
+    @Test
+    void oneQuotedWordStaysExactlyAsTyped() {
+        assertEquals("\"الصبر\"", service.enhanceQuery("\"الصبر\"", QueryMode.SEARCH, false));
+        assertEquals("\"والصبر\"", service.enhanceQuery("\"والصبر\"", QueryMode.SEARCH, false));
+    }
+
+    @Test
+    void quotedEnglishAndQuotedFieldValuesAreLeftAlone() {
+        assertEquals("\"fear of God\"", service.enhanceQuery("\"fear of God\"", QueryMode.SEARCH, false));
+        assertEquals("book_ar:\"الكافي وغيره\"",
+                service.enhanceQuery("book_ar:\"الكافي وغيره\"", QueryMode.SEARCH, false));
+    }
 }

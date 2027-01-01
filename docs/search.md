@@ -23,6 +23,18 @@ Strict matching requiring more terms to match:
 - Less fuzziness
 - Better for targeted queries where precision matters
 
+### Quoted Arabic
+
+A quoted phrase matches its words in order, and `HadithQueryService.widenQuotedArabic` allows
+for two ways the books differ from what a reader types:
+
+- «و» printed apart («و أنا») or joined («وأنا»), and an opening «و» the reader left off. The
+  other spellings score well under the one typed.
+- Salutations, which are dropped from the query but printed in the books: the phrase stretches
+  over every one it held.
+
+One quoted word is never widened.
+
 ### Result Processing
 
 - Pagination with configurable `per_page`
