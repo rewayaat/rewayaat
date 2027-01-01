@@ -159,6 +159,7 @@ public class HadithCardFactory {
                 arabicBody, locale);
         addMoreChains(row, source, locale);
         addSuppliedRoutes(row, source, locale);
+        addGroupMembers(row, locale);
         String bookAr = locale.isArabic() ? ArabicNames.book(str(source.get("book"))) : null;
         row.put("chainBook", bookAr == null ? bookLabel : bookAr);
         Compilers.Compiler compiler = Compilers.of(id);
@@ -450,14 +451,14 @@ public class HadithCardFactory {
         List<Map<String, Object>> entries = new ArrayList<>();
         for (Map<?, ?> route : all) {
             List<List<Map<?, ?>>> choices = frames.computeIfAbsent(((Number) route.get("at")).intValue(), k -> new ArrayList<>());
-            if (choices.isEmpty() || route.get("list") != null) {
+            if (choices.isEmpty() || SuppliedRoutes.TUSI.equals(route.get("list"))) {
                 choices.add(new ArrayList<>());
             }
             choices.get(choices.size() - 1).add(route);
             String entry = str(route.get("entry"));
             String number = str(route.get("number"));
             if (entries.stream().noneMatch(e -> number.equals(e.get("number")))) {
-                entries.add(route.get("list") == null
+                entries.add(!SuppliedRoutes.TUSI.equals(route.get("list"))
                         ? Map.of("number", number, "href", locale.prefix() + "/hadith/" + entry)
                         : Map.of("number", number, "words", str(route.get("words")), "page", str(route.get("page"))));
             }
@@ -477,6 +478,7 @@ public class HadithCardFactory {
         }
         @SuppressWarnings("unchecked")
         List<Map<String, Object>> tree = labelled((List<Map<String, Object>>) row.get("chainBlocks"), drawn, false);
+        String by = all.get(0).get("list") == null ? "saduq" : str(all.get(0).get("list"));
         // A man inside a crossing has no place under him for his route, and a note about an outlined
         // part would then speak of nothing.
         if (frames(tree) < drawn.size()) {
@@ -491,7 +493,7 @@ public class HadithCardFactory {
         row.put("chainWidth", widths.get(0));
         row.put("chainSupplied", entries);
         row.put("chainSuppliedWidths", widths);
-        row.put("chainSuppliedBy", all.get(0).get("list") == null ? "saduq" : SuppliedRoutes.TUSI);
+        row.put("chainSuppliedBy", by);
         row.put("chainSuppliedOpen", most > 1);
         // «Reached al-Faqīh through two narrators» would be said over a tree that shows six.
         row.remove("chainNarrators");
@@ -507,7 +509,7 @@ public class HadithCardFactory {
         List<Map<String, Object>> links = new ArrayList<>();
         List<Map<?, ?>> here = new ArrayList<>();
         for (Map<?, ?> route : routes) {
-            List<Map<String, Object>> men = suppliedMen(route, locale);
+            List<Map<String, Object>> men = suppliedMen(route, Map.of("p", str(((Map<?, ?>) man).get("person")), "t", str(((Map<?, ?>) man).get("words"))), locale);
             if (men == null) {
                 return null;
             }
@@ -567,9 +569,13 @@ public class HadithCardFactory {
     }
 
     /** A route's men as links, or null where one could not be made. */
-    private static List<Map<String, Object>> suppliedMen(Map<?, ?> route, PageLocale locale) {
+    private static List<Map<String, Object>> suppliedMen(Map<?, ?> route, Map<?, ?> leadsTo, PageLocale locale) {
         Map<String, Object> drawn = new LinkedHashMap<>();
-        addChain(drawn, route.get("people"), null, "", locale);
+        List<Object> steps = new ArrayList<>((List<?>) route.get("people"));
+        steps.add(leadsTo);
+        List<?> named = (List<?>) KulayniGroups.name(steps, SuppliedRoutes.BEFORE.equals(route.get("list")) ? "Al-Kāfī" : "",
+                null, locale.prefix());
+        addChain(drawn, named.subList(0, named.size() - 1), null, "", locale);
         if (!(drawn.get("chain") instanceof List<?> men) || men.size() != ((List<?>) route.get("people")).size()) {
             return null;
         }
@@ -579,6 +585,68 @@ public class HadithCardFactory {
             Map<String, Object> link = (Map<String, Object>) man;
             link.put("supplied", true);
             out.add(link);
+        }
+        return out;
+    }
+
+    /** The men al-Kulaynī said he meant by «عدة من أصحابنا», drawn under the words: he took the report from each. */
+    private static void addGroupMembers(Map<String, Object> row, PageLocale locale) {
+        if (!(row.get("chainBlocks") instanceof List<?> blocks)) {
+            return;
+        }
+        Set<String> everyone = new LinkedHashSet<>(List.of(str(row.get("chainIds")).split(",")));
+        int before = everyone.size();
+        List<Map<String, Object>> tree = withMembers(blocks, everyone, locale);
+        if (everyone.size() == before && tree.equals(blocks)) {
+            return;
+        }
+        row.put("chainBlocks", tree);
+        row.put("chainGroup", true);
+        row.put("chainWidth", across(tree, 0));
+        if (row.get("chainSuppliedWidths") instanceof List<?> widths) {
+            row.put("chainSuppliedWidths", java.util.stream.IntStream.range(0, widths.size()).mapToObj(k -> across(tree, k)).toList());
+        }
+        everyone.remove("");
+        row.put("chainIds", String.join(",", everyone));
+    }
+
+    private static List<Map<String, Object>> withMembers(List<?> blocks, Set<String> everyone, PageLocale locale) {
+        List<Map<String, Object>> out = new ArrayList<>();
+        for (Object item : blocks) {
+            Map<String, Object> block = new LinkedHashMap<>();
+            ((Map<?, ?>) item).forEach((k, v) -> block.put(String.valueOf(k), v));
+            out.add(block);
+            if (block.get("arms") instanceof List<?> arms) {
+                List<List<Map<String, Object>>> lines = arms.stream()
+                        .map(arm -> withMembers((List<?>) arm, everyone, locale)).toList();
+                block.put("arms", lines);
+                block.put("across", lines.stream().map(line -> across(line, 0)).toList());
+            } else if (block.get("choices") instanceof List<?> choices) {
+                block.put("choices", choices.stream().map(c -> withMembers((List<?>) c, everyone, locale)).toList());
+            } else if (block.get("link") instanceof Map<?, ?> link && link.get("members") instanceof List<?> members) {
+                Map<String, Object> group = new LinkedHashMap<>();
+                link.forEach((k, v) -> group.put(String.valueOf(k), v));
+                group.remove("members");
+                group.put("listed", true);
+                block.put("link", group);
+                List<Map<String, Object>> steps = new ArrayList<>();
+                for (Object one : members) {
+                    Map<?, ?> member = (Map<?, ?>) one;
+                    steps.add(Map.of("t", str(member.get("words")), "p", str(member.get("person")),
+                            "g", str(member.get("slug")), "k", "name"));
+                    everyone.add(str(member.get("person")));
+                }
+                Map<String, Object> drawn = new LinkedHashMap<>();
+                addChain(drawn, steps, null, "", locale);
+                List<List<Map<String, Object>>> arms = ((List<?>) drawn.get("chain")).stream()
+                        .map(l -> List.<Map<String, Object>>of(new LinkedHashMap<>(Map.of("link", l)))).toList();
+                Map<String, Object> fork = new LinkedHashMap<>();
+                fork.put("style", "together");
+                fork.put("meets", true);
+                fork.put("arms", arms);
+                fork.put("across", arms.stream().map(a -> 1).toList());
+                out.add(new LinkedHashMap<>(Map.of("from", "full", "by", "group", "choices", List.of(List.of(fork)))));
+            }
         }
         return out;
     }

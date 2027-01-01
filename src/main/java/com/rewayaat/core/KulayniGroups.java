@@ -116,6 +116,9 @@ public final class KulayniGroups {
         String at = prefix == null ? "" : prefix;
         Map<String, String> row = new LinkedHashMap<>();
         row.put("name", at.isEmpty() ? member.nameEn() : member.nameAr());
+        row.put("words", member.nameAr());
+        row.put("person", member.id());
+        row.put("slug", member.slug());
         row.put("href", member.id().isEmpty() ? "" : at + "/narrator/" + member.id() + "/" + member.slug());
         return row;
     }
