@@ -4,6 +4,7 @@
     python3 scripts/ops/search_terms_report.py                      # top 20, last 30 days
     python3 scripts/ops/search_terms_report.py --top 50 --days 90
     python3 scripts/ops/search_terms_report.py --zero-hits          # searches that found nothing
+    python3 scripts/ops/search_terms_report.py --failed             # searches that ended in an error
     python3 scripts/ops/search_terms_report.py --monthly            # a rolling month-by-month series
     python3 scripts/ops/search_terms_report.py --es-host http://HOST:9200
 
@@ -50,10 +51,12 @@ def window(days: int) -> dict:
     return {"range": {"timestamp": {"gte": f"now-{days}d/d", "lte": "now"}}}
 
 
-def report_top(host: str, days: int, top: int, zero_hits: bool) -> None:
+def report_top(host: str, days: int, top: int, zero_hits: bool, failed: bool = False) -> None:
     query = {"bool": {"filter": [window(days)]}}
     if zero_hits:
         query["bool"]["filter"].append({"term": {"hits": 0}})
+    if failed:
+        query["bool"]["filter"].append({"term": {"failed": True}})
     body = {
         "size": 0,
         "query": query,
@@ -70,7 +73,7 @@ def report_top(host: str, days: int, top: int, zero_hits: bool) -> None:
     data = search(host, body)
     aggs = data["aggregations"]
     total = int(aggs["searches"]["value"])
-    label = "searches that found nothing" if zero_hits else "searches"
+    label = "searches that failed" if failed else "searches that found nothing" if zero_hits else "searches"
     print(f"\nLast {days} days: {total:,} {label}, "
           f"{int(aggs['distinct']['value']):,} distinct terms\n")
     if not total:
@@ -120,6 +123,8 @@ def main() -> int:
     parser.add_argument("--es-host", default="http://localhost:9200")
     parser.add_argument("--days", type=int, default=30)
     parser.add_argument("--top", type=int, default=20)
+    parser.add_argument("--failed", action="store_true",
+                        help="only searches that ended in an error")
     parser.add_argument("--zero-hits", action="store_true",
                         help="only searches that returned no results")
     parser.add_argument("--monthly", action="store_true",
@@ -130,7 +135,7 @@ def main() -> int:
     if args.monthly:
         report_monthly(args.es_host, args.months, args.top)
     else:
-        report_top(args.es_host, args.days, args.top, args.zero_hits)
+        report_top(args.es_host, args.days, args.top, args.zero_hits, args.failed)
     return 0
 
 

@@ -2,6 +2,7 @@ package com.rewayaat.integration;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.rewayaat.service.SearchLog;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -152,5 +153,55 @@ class QuotedPhraseSearchIntegrationTest extends ElasticsearchTestSupport {
 
     private int total(String query, String mode) throws Exception {
         return search(query, mode).path("totalResultSetSize").asInt(-1);
+    }
+
+    @Test
+    @DisplayName("a quotation a word out finds nothing, and is offered the nearest passage apart")
+    void theClosestWordingIsOfferedApart() throws Exception {
+        for (String mode : new String[]{"flexible", "precise"}) {
+            JsonNode body = search("\"الصبر رأس كل الإيمان والدين\"", mode);
+            assertEquals(0, body.path("totalResultSetSize").asInt(), mode);
+            assertEquals(0, body.path("collection").size(), mode);
+            JsonNode near = body.path("closestWording");
+            assertEquals("patience", near.path(0).path("_id").asText(), body.toString());
+            StringBuilder passage = new StringBuilder();
+            near.path(0).path("passage").forEach(part -> passage.append(part.path("match").asBoolean()
+                    ? "[" + part.path("text").asText() + "]" : part.path("text").asText()));
+            assertEquals("[الصبر] [رأس] [الإيمان]", passage.toString());
+        }
+    }
+
+    @Test
+    @DisplayName("nothing close is offered beside results, under a filter, or for an unquoted search")
+    void theClosestWordingIsOnlyForAQuotationThatFindsNothing() throws Exception {
+        for (String query : new String[]{"\"الصبر رأس الإيمان\"", "الصبر رأس كل الإيمان والدين",
+                "\"الجبال والبحار والأنهار\"", "\"الصبر والدين\"", "book:\"Al-Kāfi\" \"الصبر رأس كل الإيمان والدين\""}) {
+            assertTrue(search(query).path("closestWording").isMissingNode(), query);
+        }
+        String filtered = restTemplate.getForObject(URI.create(restTemplate.getRootUri()
+                + "/v1/narrations?page=1&topic_tags=patience&q="
+                + URLEncoder.encode("\"الصبر رأس كل الإيمان والدين\"", StandardCharsets.UTF_8)), String.class);
+        assertTrue(JSON.readTree(filtered).path("closestWording").isMissingNode(), filtered);
+    }
+
+    @Test
+    @DisplayName("a search that ends in an error is logged as failed, with no count")
+    void aFailedSearchIsLogged() throws Exception {
+        assertEquals(500, restTemplate.getForEntity(
+                URI.create(restTemplate.getRootUri() + "/v1/narrations?q=/unclosed"), String.class)
+                .getStatusCode().value());
+        java.util.Map<?, ?> row = null;
+        for (int attempt = 0; attempt < 40 && row == null; attempt++) {
+            Thread.sleep(250);
+            if (client.indices().exists(ExistsRequest.of(e -> e.index(SearchLog.INDEX))).value()) {
+                client.indices().refresh(r -> r.index(SearchLog.INDEX));
+                row = client.search(r -> r.index(SearchLog.INDEX).query(q -> q.term(t -> t
+                        .field("query_normalized").value("/unclosed"))), java.util.Map.class)
+                        .hits().hits().stream().findFirst().map(h -> h.source()).orElse(null);
+            }
+        }
+        assertNotNull(row, "the failed search never reached the log");
+        assertEquals(true, row.get("failed"));
+        assertTrue(!row.containsKey("hits"), row.toString());
     }
 }

@@ -443,7 +443,7 @@ public class HadithQueryService {
      * <p>A query that is nothing but a salutation, quoted or not, keeps it, so that searching for the
      * phrase itself still works.
      */
-    private String dropHonorifics(String query) {
+    static String dropHonorifics(String query) {
         String stripped = HONORIFIC.matcher(query).replaceAll(" ").replaceAll("\\s+", " ").trim();
         return stripped.chars().anyMatch(Character::isLetterOrDigit) ? stripped : query;
     }

@@ -35,6 +35,19 @@ for two ways the books differ from what a reader types:
 
 One quoted word is never widened.
 
+### Closest wording
+
+When a search that is one quoted Arabic phrase of three words or more finds nothing, and no
+filter is on, `ClosestWording` looks for passages near it. Up to three come back as
+`closestWording`, apart from `collection`, and the total stays 0; the page says no narration has
+the exact words before showing them. A passage has to share at least half the words, in order,
+carrying 60% of the phrase's weight (rare words weigh more).
+
+### Failed searches
+
+`rewayaat_search_log` keeps a search that ended in an error as `failed: true`, with no `hits`.
+`scripts/ops/search_terms_report.py --failed` lists them.
+
 ### Operators
 
 AND, OR and NOT, in capitals, join the terms on either side in both modes. Where the reader

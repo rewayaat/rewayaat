@@ -8,6 +8,7 @@ import com.rewayaat.core.QueryStringQueryResult;
 import com.rewayaat.core.UpdateRequest;
 import com.rewayaat.core.data.HadithObject;
 import com.rewayaat.core.data.UserAccount;
+import com.rewayaat.service.ClosestWording;
 import com.rewayaat.service.AuthService;
 import com.rewayaat.service.HadithEditorAccessService;
 import com.rewayaat.service.HadithQueryService;
@@ -118,6 +119,8 @@ public class HadithController {
     @Autowired
     private SearchLog searchLog;
     @Autowired
+    private ClosestWording closestWording;
+    @Autowired
     private SearchFacets searchFacets;
     @Autowired
     private SimilarHadithService similarHadithService;
@@ -194,23 +197,39 @@ public class HadithController {
             queryMode = QueryMode.LOOKUP;
         }
         boolean strictMatchMode = hadithQueryService.isPreciseMatchMode(matchMode);
-        HadithObjectCollection results = new QueryStringQueryResult(
-                hadithQueryService.enhanceQuery(query, queryMode, strictMatchMode),
-                page - 1,
-                perPage,
-                sortBuilders,
-                strictMatchMode,
-                0,
-                topicTags,
-                topicTagsAny)
-                // so an isnād link on the Arabic site stays on the Arabic site
-                .withLinkPrefix(request == null ? "" : PageLocale.of(request).prefix())
-                .withPhrase(queryMode == QueryMode.SEARCH ? hadithQueryService.phraseOf(query) : null)
-                .withNarrators(pinnedNarrators.ids())
-                .withBooks(pinnedBooks.names())
-                .withVerses(pinnedVerses.keys())
-                .withFacetCounts(searchFacets.enabled())
-                .result();
+        HadithObjectCollection results;
+        try {
+            results = new QueryStringQueryResult(
+                    hadithQueryService.enhanceQuery(query, queryMode, strictMatchMode),
+                    page - 1,
+                    perPage,
+                    sortBuilders,
+                    strictMatchMode,
+                    0,
+                    topicTags,
+                    topicTagsAny)
+                    // so an isnād link on the Arabic site stays on the Arabic site
+                    .withLinkPrefix(request == null ? "" : PageLocale.of(request).prefix())
+                    .withPhrase(queryMode == QueryMode.SEARCH ? hadithQueryService.phraseOf(query) : null)
+                    .withNarrators(pinnedNarrators.ids())
+                    .withBooks(pinnedBooks.names())
+                    .withVerses(pinnedVerses.keys())
+                    .withFacetCounts(searchFacets.enabled())
+                    .result();
+        } catch (Exception e) {
+            // Otherwise a kind of search that always fails is one nobody ever hears about.
+            if (queryMode == QueryMode.SEARCH && request != null) {
+                searchLog.recordFailure(query, page, PageLocale.of(request).isArabic() ? "ar" : "en",
+                        request.getServerName(), request.getHeader("User-Agent"));
+            }
+            throw e;
+        }
+        // Under a filter, nothing found may only mean that the filter left it out.
+        if (results.getTotalResultSetSize() == 0 && queryMode == QueryMode.SEARCH && page <= 1
+                && !anyValue(topicTags) && !anyValue(topicTagsAny) && pinnedNarrators.ids().isEmpty()
+                && pinnedBooks.names().isEmpty() && pinnedVerses.keys().isEmpty()) {
+            results.setClosestWording(closestWording.find(query));
+        }
         // Labels for the counts, first page only: an append page ran no aggregation and the
         // reader's screen already holds the facets. The kill switch leaves the keys out.
         if (searchFacets.enabled()) {

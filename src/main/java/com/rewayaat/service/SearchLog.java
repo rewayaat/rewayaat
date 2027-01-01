@@ -99,6 +99,19 @@ public class SearchLog {
      * @param userAgent used only to recognise a crawler, and never stored
      */
     public void record(String query, long hits, int page, String locale, String host, String userAgent) {
+        add(query, hits, page, locale, host, userAgent);
+    }
+
+    /**
+     * Records a search that ended in an error. It has no count rather than a count of zero:
+     * nothing was found out about it. «prayer AND fasting» failed for every reader who typed
+     * it, and nothing here said so, because only answered searches were written down.
+     */
+    public void recordFailure(String query, int page, String locale, String host, String userAgent) {
+        add(query, null, page, locale, host, userAgent);
+    }
+
+    private void add(String query, Long hits, int page, String locale, String host, String userAgent) {
         if (query == null || query.isBlank() || page > 1 || isCrawler(userAgent)) {
             return;
         }
@@ -109,7 +122,11 @@ public class SearchLog {
         Map<String, Object> row = new HashMap<>();
         row.put("query", trimmed);
         row.put("query_normalized", normalise(trimmed));
-        row.put("hits", hits);
+        if (hits == null) {
+            row.put("failed", true);
+        } else {
+            row.put("hits", hits);
+        }
         row.put("locale", locale == null ? "en" : locale);
         row.put("host", host == null ? "" : host);
         row.put("timestamp", Instant.now().toString());
@@ -175,6 +192,7 @@ public class SearchLog {
             properties.put("query", Property.of(p -> p.text(t -> t)));
             properties.put("query_normalized", Property.of(p -> p.keyword(k -> k)));
             properties.put("hits", Property.of(p -> p.long_(l -> l)));
+            properties.put("failed", Property.of(p -> p.boolean_(b -> b)));
             properties.put("locale", Property.of(p -> p.keyword(k -> k)));
             properties.put("host", Property.of(p -> p.keyword(k -> k)));
             properties.put("timestamp", Property.of(p -> p.date(d -> d)));

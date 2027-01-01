@@ -667,6 +667,18 @@
             </div>
             <button type="button" class="btn btn-link btn-sm" v-on:click="clearAllFilters">{{ tr('js.facets.clearAll', 'Clear all filters') }}</button>
         </div>
+        <!--/* Nothing holds the quotation: say so first, then what comes near it. */-->
+        <section class="closest-wording" v-if="closestWording.length > 0" aria-labelledby="closest-wording-heading">
+            <p class="closest-wording__none" role="status">{{ tr('js.closest.none', 'No narration has these exact words.') }}</p>
+            <h2 class="closest-wording__heading" id="closest-wording-heading">{{ tr('js.closest.heading', 'Closest wording') }}</h2>
+            <p class="closest-wording__note">{{ tr('js.closest.note', 'These passages are similar, not the same. The words they share with your search are marked.') }}</p>
+            <ul class="closest-wording__list">
+                <li class="closest-wording__item" v-for="near in closestWording" v-bind:key="near._id">
+                    <p class="closest-wording__passage arabic-text" lang="ar" dir="rtl"><template v-for="part in near.passage"><mark class="highlight" v-if="part.match">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></p>
+                    <a class="closest-wording__source" v-bind:href="narrationHref(near)"><bdi>{{ narrationReferenceLine(near) }}</bdi></a>
+                </li>
+            </ul>
+        </section>
         <div class="vstack gap-3 mt-3">
             <article class="hadith-card hadith-card--loading"
                      v-if="narrationsLoading"

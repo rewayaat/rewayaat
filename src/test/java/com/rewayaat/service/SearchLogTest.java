@@ -116,4 +116,16 @@ class SearchLogTest {
         log.record("qwertyuiop", 0, 1, "en", "rewayaat.info", BROWSER);
         assertEquals(1, log.queued(), "a search with no results is the interesting one");
     }
+
+    /** A kind of search that always fails has to show somewhere. */
+    @Test
+    void aFailedSearchIsQueuedLikeAnyOther() {
+        SearchLog log = log();
+        log.recordFailure("prayer AND fasting", 1, "en", "rewayaat.info", BROWSER);
+        assertEquals(1, log.queued());
+        log.recordFailure("prayer AND fasting", 2, "en", "rewayaat.info", BROWSER);
+        log.recordFailure("prayer AND fasting", 1, "en", "rewayaat.info", "curl/8.4.0");
+        log.recordFailure(" ", 1, "en", "rewayaat.info", BROWSER);
+        assertEquals(1, log.queued(), "paging, crawlers and blank searches are still left out");
+    }
 }

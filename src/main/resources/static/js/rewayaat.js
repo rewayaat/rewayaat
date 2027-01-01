@@ -4936,6 +4936,8 @@ function setupVue(query, page, sortFields) {
             appendExhausted: false,
             // The last search request failed: never shown as «no narrations match».
             searchFailed: false,
+            // Passages near a quotation nothing holds; never mixed in with results.
+            closestWording: [],
             baseNarrationTotal: 0,
             searchResultOrdinalMap: {},
             visibleNarrationCount: INITIAL_VISIBLE_NARRATIONS,
@@ -6359,6 +6361,9 @@ function setupVue(query, page, sortFields) {
                 }
                 return ((pageNum - 1) * size) + idx + 1;
             },
+            narrationHref: function(narration) {
+                return (window.I18N_LOCALE === 'ar' ? '/ar' : '') + '/hadith/' + encodeURIComponent(narration._id);
+            },
             narrationReferenceLine: function(narration) {
                 if (!narration) {
                     return '';
@@ -6988,6 +6993,7 @@ function setupVue(query, page, sortFields) {
                     this.topicTagFacets = {};
                     this.appendExhausted = false;
                     this.searchFailed = false;
+                    this.closestWording = [];
                     this.baseNarrationTotal = 0;
                     this.collectionTitle = '';
                     this.collectionMeta = null;
@@ -7033,6 +7039,12 @@ function setupVue(query, page, sortFields) {
                             self.baseNarrationTotal = 0;
                             self.totalHits = Number(respJSON.totalResultSetSize) || 0;
                             self.topicTagFacets = respJSON.topicTagFacets || {};
+                            return;
+                        }
+                        if (Array.isArray(respJSON.closestWording) && respJSON.closestWording.length) {
+                            self.closestWording = respJSON.closestWording;
+                            self.totalHits = 0;
+                            self.topicTagFacets = {};
                             return;
                         }
                         swal(t('js.oops', 'Oops...'),
