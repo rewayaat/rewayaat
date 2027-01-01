@@ -16630,6 +16630,19 @@ div.ledger__cell {
     text-align: center;
 }
 
+/* A group's men one under another on a phone, where five do not fit side by side. No line and no arrowhead
+   between them: they narrate together, not from each other. */
+@media (max-width: 768px) {
+    .rijal-tree:has(.rijal-supplied--group) > .rijal-tree__line { width: 100%; }
+    .rijal-supplied--group .rijal-fork__arms { flex-direction: column; align-items: center; gap: 0.3rem; }
+    .rijal-supplied--group .rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm { flex: none; width: 11rem; padding: 0; }
+    .rijal-supplied--group .rijal-fork__arm::before,
+    .rijal-supplied--group .rijal-fork__arm::after,
+    .rijal-supplied--group .rijal-fork__arm > .rijal-tree__line::before,
+    .rijal-supplied--group .rijal-fork__arm > .rijal-tree__line::after,
+    .rijal-supplied--group .rijal-fork__arm .rijal-node::before { content: none !important; }
+}
+
 .rijal-supplied--group { transition: border-color 0.15s, background-color 0.15s; }
 .rijal-supplied--group.is-same-group {
     border-color: #f3d98a;

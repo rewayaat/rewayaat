@@ -496,7 +496,7 @@
                 <button type="button" class="rijal-supplied__title" th:if="${block['by'] == 'group'}"
                         th:attr="popovertarget='group-' + ${narration.id}" th:text="#{rijal.supplied.from.group}">Al-Kulaynī's own list</button>
                 <button type="button" class="rijal-supplied__title" th:if="${block['by'] == null}" th:attr="popovertarget='mashyakha-' + ${narration.id}"
-                        th:text="${block['from'] == 'short' and narration['chainSuppliedBy'] != 'before'} ? #{rijal.supplied.short} : #{${'rijal.supplied.from.' + narration['chainSuppliedBy']}}">From al-Ṣadūq's mashyakha</button>
+                        th:text="${block['from'] == 'short' and narration['chainSuppliedBy'] != 'before'} ? #{rijal.supplied.short} : (${narration['chainSuppliedBy'] == 'before' and #lists.size(narration['chainSupplied']) == 1} ? #{rijal.supplied.from.before.one(${@localeDigits.of(narration['chainSupplied'][0]['number'])})} : #{${'rijal.supplied.from.' + narration['chainSuppliedBy']}})">From al-Ṣadūq's mashyakha</button>
                 <!--/* He gives several routes to this man and does not say which: one at a time, and none preferred. */-->
                 <span class="rijal-supplied__routes" role="group" th:if="${#lists.size(block['choices']) > 1}"
                       th:aria-label="#{rijal.supplied.routes}">
