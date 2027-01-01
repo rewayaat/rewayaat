@@ -2,6 +2,7 @@ package com.rewayaat.mcp;
 
 import com.rewayaat.core.ChainShape;
 import com.rewayaat.core.KulayniGroups;
+import com.rewayaat.core.SuppliedRoutes;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -123,6 +124,7 @@ public final class ChainView {
             }
         }
         more(source).forEach(chain -> ids.addAll(personIds(chain)));
+        supplied(source).forEach(chain -> ids.addAll(personIds(chain)));
         return ids;
     }
 
@@ -140,6 +142,42 @@ public final class ChainView {
         }
         return chains;
     }
+
+    /**
+     * The compiler's own ways to the man the chain opens with, each as a chain that ends with him.
+     */
+    private static List<Map<String, Object>> supplied(Map<String, Object> source) {
+        List<Map<String, Object>> chains = new ArrayList<>();
+        for (Map<?, ?> route : SuppliedRoutes.of(source)) {
+            List<Object> men = new ArrayList<>((List<?>) route.get("people"));
+            men.add(((List<?>) source.get("chain_people")).get(((Number) route.get("at")).intValue()));
+            List<Map<String, Object>> people = new ArrayList<>();
+            for (Object man : men) {
+                Map<String, Object> step = new LinkedHashMap<>();
+                ((Map<?, ?>) man).forEach((k, v) -> step.put(String.valueOf(k), v));
+                step.put("s", people.size());
+                people.add(step);
+            }
+            List<Object> to = new ArrayList<>((List<?>) route.get("to"));
+            to.add(List.of());
+            Map<String, Object> shape = new LinkedHashMap<>();
+            shape.put("at", SuppliedRoutes.offsets(people.size()));
+            shape.put("to", to);
+            shape.put("same", route.get("same"));
+            shape.put("alt", route.get("alt"));
+            Map<String, Object> alone = new LinkedHashMap<>();
+            alone.put("chain_people", people);
+            alone.put(ChainShape.FIELD, shape);
+            alone.put("entry", NarrationView.str(route.get("entry")));
+            chains.add(alone);
+        }
+        return chains;
+    }
+
+    private static final String SUPPLIED = "Not printed with this narration. Al-Saduq opens a narration with "
+            + "the man whose book he took it from, and gives his own route to that man once, in the mashyakha "
+            + "at the end of the book. This is that route; its last step is the man the printed chain opens "
+            + "with. Say it comes from the mashyakha when you use it.";
 
     private static final String RELATION = "relation";
     private static final String ANOTHER_ROUTE = "Another chain the book gives for this same report. Where it "
@@ -254,6 +292,21 @@ public final class ChainView {
         }
         if (!others.isEmpty()) {
             out.put("other_chains", others);
+        }
+        List<Map<String, Object>> routes = new ArrayList<>();
+        for (Map<String, Object> chain : supplied(source)) {
+            Map<String, Object> shown = isnad(chain, language, names, baseUrl);
+            Map<String, Object> route = new LinkedHashMap<>();
+            route.put("source_url", NarrationView.url(NarrationView.str(chain.get("entry")), baseUrl));
+            route.put("order", shown.get("order"));
+            route.put("steps", shown.get("steps"));
+            routes.add(route);
+            if (shown.get("legend") instanceof Map<?, ?> theirs) {
+                theirs.forEach((code, meaning) -> explained.putIfAbsent(String.valueOf(code), String.valueOf(meaning)));
+            }
+        }
+        if (!routes.isEmpty()) {
+            out.put("from_mashyakha", Map.of("note", SUPPLIED, "routes", routes));
         }
         out.put("legend", explained);
         if (fallback > 0) {

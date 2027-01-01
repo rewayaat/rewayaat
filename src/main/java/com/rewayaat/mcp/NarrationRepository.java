@@ -9,6 +9,7 @@ import co.elastic.clients.elasticsearch.core.search.Hit;
 import com.rewayaat.config.ESClientProvider;
 import com.rewayaat.core.QueryMode;
 import com.rewayaat.core.ChainShape;
+import com.rewayaat.core.SuppliedRoutes;
 import com.rewayaat.core.CorpusKinds;
 import com.rewayaat.core.QueryStringQueryResult;
 import com.rewayaat.service.HadithQueryService;
@@ -92,7 +93,7 @@ public class NarrationRepository {
      * is not going to display it should not pay to read it.
      */
     private static final List<String> CHAIN_FIELDS = List.of(
-            "chain_people", "chain_links_en", ChainShape.FIELD, ChainShape.MORE);
+            "chain_people", "chain_links_en", ChainShape.FIELD, ChainShape.MORE, SuppliedRoutes.FIELD);
 
     private static List<String> fields(boolean withChain) {
         if (!withChain) {

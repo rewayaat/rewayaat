@@ -16523,6 +16523,56 @@ div.ledger__cell {
     font-size: 0.72rem;
 }
 
+/* The steps al-Ṣadūq gives in his mashyakha and not with the narration: lighter than the printed ones. */
+.is-supplied > .rijal-node {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(243, 229, 184, 0.22);
+    box-shadow: none;
+}
+
+.is-supplied > .rijal-node .rijal-node__ar.arabic-text { color: rgba(255, 255, 255, 0.82); }
+
+.is-supplied > a.rijal-node:hover,
+.is-supplied > a.rijal-node:focus-visible { background: rgba(255, 255, 255, 0.14); }
+
+.rijal-node--from {
+    width: auto;
+    max-width: 15rem;
+    padding: 0.2rem 0.8rem;
+    border-radius: 99px;
+    border-color: rgba(200, 162, 61, 0.65);
+    background: transparent;
+    box-shadow: none;
+    color: var(--gold-soft, #f3e5b8);
+    font-size: 0.74rem;
+    line-height: 1.5;
+}
+
+/* «narrated by» stands before a man, not before this label. */
+.rijal-tree > .rijal-tree__line > .rijal-tree__step:first-child:not(.rijal-fork) + .rijal-tree__step:has(> .rijal-node--from)::after {
+    content: none;
+}
+
+.rijal__supplied {
+    display: flex;
+    gap: 0.55rem;
+    margin: 0.5rem 0 0.9rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.rijal__supplied-key {
+    flex: none;
+    width: 1.5rem;
+    height: 0.95rem;
+    margin-top: 0.15rem;
+    border: 1px solid rgba(243, 229, 184, 0.35);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.rijal__supplied a { color: var(--gold, #c8a23d); white-space: nowrap; }
+
 /* The Imam the report rests on, where the isnād did not name him. Below the chain and
    quieter than a step, because he is not one: he stands in the narration's own words. */
 .rijal__in-body {
