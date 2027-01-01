@@ -1,0 +1,4204 @@
+{
+ "1": {
+  "covers": "all",
+  "page": 130,
+  "words": "فما ذكرناه في هذا الكتاب عن محمد بن يعقوب، الكليني، رحمه الله: فقد أخبرنا به الشيخ أبو عبد الله، محمد بن محمد بن النعمان رحمه الله. عن أبي القاسم جعفر بن محمد بن قولويه رحمه الله، عن محمد بن يعقوب. وأخبرنا - أيضا - الحسين بن عبيد الله عن أبي غالب، أحمد بن محمد الزراري وأبي محمد، هارون بن موسى، التلعكبري، وأبي القاسم جعفر بن محمد بن قولويه، وأبي عبد الله، أحمد بن أبي رافع الصيمري وأبى المفضل، الشيباني: كلهم: عن محمد بن يعقوب، الكليني. وأخبرنا به - أيضا - أحمد بن عبدون، المعروف بابن الحاشر، عن أحمد بن أبي رافع وأبي الحسين عبد الكريم بن عبد الله بن نصر البزاز، بتنيس، وبغداد، عن أبي جعفر محمد بن يعقوب الكليني جميع مصنفاته وأحاديثه سماعا وإجازة، ببغداد بباب الكوفة، بدرب السلسلة سنة 327.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبي غالب أحمد بن محمد الزراري",
+    "p": "n000223",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-sulayman"
+   },
+   {
+    "t": "أبي محمد هارون بن موسى التلعكبري",
+    "p": "n001209",
+    "k": "name",
+    "o": "chosen",
+    "g": "harun-ibn-musa-ibn-ahmad"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي المفضل الشيباني",
+    "p": "n001085",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-abd-allah-ibn-al-muttalib"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي الحسين عبد الكريم بن عبد الله بن نصر البزاز",
+    "p": "n009393",
+    "k": "name",
+    "o": "chosen",
+    "g": "abd-al-karim-ibn-abdul"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    11
+   ],
+   [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ]
+  ]
+ },
+ "2": {
+  "covers": "all",
+  "page": 131,
+  "words": "وما ذكرته عن علي بن إبراهيم بن هاشم: فقد رويته - بهذه الأسانيد - عن محمد بن يعقوب، عن علي بن إبراهيم. وأخبرني - أيضا - برواياته الشيخ، أبو عبد الله، محمد بن محمد بن النعمان، والحسين بن عبيد الله، وأحمد بن عبدون: كلهم: عن أبي محمد، الحسن بن حمزة العلوي الطبري، عن علي بن إبراهيم.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبي غالب أحمد بن محمد الزراري",
+    "p": "n000223",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-sulayman"
+   },
+   {
+    "t": "أبي محمد هارون بن موسى التلعكبري",
+    "p": "n001209",
+    "k": "name",
+    "o": "chosen",
+    "g": "harun-ibn-musa-ibn-ahmad"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي المفضل الشيباني",
+    "p": "n001085",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-abd-allah-ibn-al-muttalib"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي الحسين عبد الكريم بن عبد الله بن نصر البزاز",
+    "p": "n009393",
+    "k": "name",
+    "o": "chosen",
+    "g": "abd-al-karim-ibn-abdul"
+   },
+   {
+    "t": "محمد بن يعقوب",
+    "p": "n001052",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yaqub-ibn-ishaq"
+   },
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي محمد الحسن بن حمزة العلوي",
+    "p": "n000164",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-hasan-ibn-hamza-al-alawi-al-tabari"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    11
+   ],
+   [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    16
+   ],
+   [
+    15
+   ],
+   [
+    15
+   ],
+   [
+    15
+   ],
+   [
+    16
+   ]
+  ]
+ },
+ "3": {
+  "covers": "all",
+  "page": 131,
+  "words": "وما ذكرته عن محمد بن يحيى العطار: فقد رويته - بهذه الأسانيد - عن محمد بن يعقوب، عن محمد بن يحيى العطار. وأخبرني به - أيضا - الحسين بن عبيد الله وأبو الحسين ابن أبي جيدالقمي: جميعا: عن أحمد بن محمد بن يحيى عن أبيه محمد بن يحى، العطار.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبي غالب أحمد بن محمد الزراري",
+    "p": "n000223",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-sulayman"
+   },
+   {
+    "t": "أبي محمد هارون بن موسى التلعكبري",
+    "p": "n001209",
+    "k": "name",
+    "o": "chosen",
+    "g": "harun-ibn-musa-ibn-ahmad"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي المفضل الشيباني",
+    "p": "n001085",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-abd-allah-ibn-al-muttalib"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي الحسين عبد الكريم بن عبد الله بن نصر البزاز",
+    "p": "n009393",
+    "k": "name",
+    "o": "chosen",
+    "g": "abd-al-karim-ibn-abdul"
+   },
+   {
+    "t": "محمد بن يعقوب",
+    "p": "n001052",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yaqub-ibn-ishaq"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبو الحسين بن أبي جيد القمي",
+    "p": "n002761",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-abi-jayd"
+   },
+   {
+    "t": "أحمد بن محمد بن يحيى",
+    "p": "n016517",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-yahya-al-attar"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    11
+   ],
+   [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    15
+   ],
+   [
+    14
+   ],
+   [
+    14
+   ],
+   [
+    15
+   ]
+  ]
+ },
+ "4": {
+  "covers": "all",
+  "page": 131,
+  "words": "وما ذكرته عن أحمد بن إدريس: فقد رويته - بهذا الإسناد - عن محمد بن يعقوب، عن أحمد بن إدريس. وأخبرني به - أيضا - الشيخ، أبو عبد الله محمد بن محمد بن النعمان، والحسين بن عبيد الله، جميعا: عن أبي جعفر، محمد بن الحسين بن سفيان البزوفرى، عن أحمد بن إدريس.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبي غالب أحمد بن محمد الزراري",
+    "p": "n000223",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-sulayman"
+   },
+   {
+    "t": "أبي محمد هارون بن موسى التلعكبري",
+    "p": "n001209",
+    "k": "name",
+    "o": "chosen",
+    "g": "harun-ibn-musa-ibn-ahmad"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي المفضل الشيباني",
+    "p": "n001085",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-abd-allah-ibn-al-muttalib"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي الحسين عبد الكريم بن عبد الله بن نصر البزاز",
+    "p": "n009393",
+    "k": "name",
+    "o": "chosen",
+    "g": "abd-al-karim-ibn-abdul"
+   },
+   {
+    "t": "محمد بن يعقوب",
+    "p": "n001052",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yaqub-ibn-ishaq"
+   },
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبي جعفر محمد بن الحسين البزوفري",
+    "p": "n012383",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-husayn-al-bazufri"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    11
+   ],
+   [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    15
+   ],
+   [
+    14
+   ],
+   [
+    14
+   ],
+   [
+    15
+   ]
+  ]
+ },
+ "5": {
+  "covers": "all",
+  "page": 132,
+  "words": "وما ذكرته عن الحسين بن محمد: فقد رويته - بهذه الأسانيد - عن محمد بن يعقوب، عن الحسين بن محمد.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبي غالب أحمد بن محمد الزراري",
+    "p": "n000223",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-sulayman"
+   },
+   {
+    "t": "أبي محمد هارون بن موسى التلعكبري",
+    "p": "n001209",
+    "k": "name",
+    "o": "chosen",
+    "g": "harun-ibn-musa-ibn-ahmad"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي المفضل الشيباني",
+    "p": "n001085",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-abd-allah-ibn-al-muttalib"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي الحسين عبد الكريم بن عبد الله بن نصر البزاز",
+    "p": "n009393",
+    "k": "name",
+    "o": "chosen",
+    "g": "abd-al-karim-ibn-abdul"
+   },
+   {
+    "t": "محمد بن يعقوب",
+    "p": "n001052",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yaqub-ibn-ishaq"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    11
+   ],
+   [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ]
+  ]
+ },
+ "6": {
+  "covers": "all",
+  "page": 132,
+  "words": "وما ذكرته عن محمد بن اسماعيل: فقد رويته - بهذا الإسناد - عن محمد بن يعقوب، عن محمد بن إسماعيل.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبي غالب أحمد بن محمد الزراري",
+    "p": "n000223",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-sulayman"
+   },
+   {
+    "t": "أبي محمد هارون بن موسى التلعكبري",
+    "p": "n001209",
+    "k": "name",
+    "o": "chosen",
+    "g": "harun-ibn-musa-ibn-ahmad"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي المفضل الشيباني",
+    "p": "n001085",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-abd-allah-ibn-al-muttalib"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي الحسين عبد الكريم بن عبد الله بن نصر البزاز",
+    "p": "n009393",
+    "k": "name",
+    "o": "chosen",
+    "g": "abd-al-karim-ibn-abdul"
+   },
+   {
+    "t": "محمد بن يعقوب",
+    "p": "n001052",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yaqub-ibn-ishaq"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    11
+   ],
+   [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ]
+  ]
+ },
+ "7": {
+  "covers": "all",
+  "page": 132,
+  "words": "وما ذكرته عن حميد بن زياد: رويته - بهذه الأسانيد - عن محمد بن يعقوب، عن حميد بن زياد. وأخبرني به - أيضا - أحمد بن عبدون، عن أبي طالب الأنباري، عن حميد بن زياد.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبي غالب أحمد بن محمد الزراري",
+    "p": "n000223",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-sulayman"
+   },
+   {
+    "t": "أبي محمد هارون بن موسى التلعكبري",
+    "p": "n001209",
+    "k": "name",
+    "o": "chosen",
+    "g": "harun-ibn-musa-ibn-ahmad"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي المفضل الشيباني",
+    "p": "n001085",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-abd-allah-ibn-al-muttalib"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي الحسين عبد الكريم بن عبد الله بن نصر البزاز",
+    "p": "n009393",
+    "k": "name",
+    "o": "chosen",
+    "g": "abd-al-karim-ibn-abdul"
+   },
+   {
+    "t": "محمد بن يعقوب",
+    "p": "n001052",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yaqub-ibn-ishaq"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي طالب الأنباري",
+    "p": "n000642",
+    "k": "name",
+    "o": "chosen",
+    "g": "ubayd-allah-ibn-abi-zayd-ahmad-ibn-yaqub-ibn-nasr-al-anbari"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    11
+   ],
+   [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    14
+   ],
+   [
+    13
+   ],
+   [
+    14
+   ]
+  ]
+ },
+ "8": {
+  "covers": "some",
+  "page": 132,
+  "words": "ومن جملة ما ذكرته عن أحمد بن محمد بن عيسى: ما رويته - بهذه الأسانيد - عن محمد بن يعقوب، عن عدة من أصحابنا، عن أحمد بن محمد بن عيسى.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبي غالب أحمد بن محمد الزراري",
+    "p": "n000223",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-sulayman"
+   },
+   {
+    "t": "أبي محمد هارون بن موسى التلعكبري",
+    "p": "n001209",
+    "k": "name",
+    "o": "chosen",
+    "g": "harun-ibn-musa-ibn-ahmad"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي المفضل الشيباني",
+    "p": "n001085",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-abd-allah-ibn-al-muttalib"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي الحسين عبد الكريم بن عبد الله بن نصر البزاز",
+    "p": "n009393",
+    "k": "name",
+    "o": "chosen",
+    "g": "abd-al-karim-ibn-abdul"
+   },
+   {
+    "t": "محمد بن يعقوب",
+    "p": "n001052",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yaqub-ibn-ishaq"
+   },
+   {
+    "t": "عدة من أصحابنا",
+    "k": "collective",
+    "o": "collective",
+    "p": "",
+    "g": ""
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    11
+   ],
+   [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ],
+   [
+    13
+   ]
+  ]
+ },
+ "9": {
+  "covers": "some",
+  "page": 132,
+  "words": "ومن جملة ما ذكرته عن أحمد بن محمد بن خالد: ما رويته - بهذه الأسانيد - عن محمد بن يعقوب، عن عدة من أصحابنا، عن أحمد بن محمد بن خالد.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبي غالب أحمد بن محمد الزراري",
+    "p": "n000223",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-sulayman"
+   },
+   {
+    "t": "أبي محمد هارون بن موسى التلعكبري",
+    "p": "n001209",
+    "k": "name",
+    "o": "chosen",
+    "g": "harun-ibn-musa-ibn-ahmad"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي المفضل الشيباني",
+    "p": "n001085",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-abd-allah-ibn-al-muttalib"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي الحسين عبد الكريم بن عبد الله بن نصر البزاز",
+    "p": "n009393",
+    "k": "name",
+    "o": "chosen",
+    "g": "abd-al-karim-ibn-abdul"
+   },
+   {
+    "t": "محمد بن يعقوب",
+    "p": "n001052",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yaqub-ibn-ishaq"
+   },
+   {
+    "t": "عدة من أصحابنا",
+    "k": "collective",
+    "o": "collective",
+    "p": "",
+    "g": ""
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    11
+   ],
+   [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ],
+   [
+    13
+   ]
+  ]
+ },
+ "10": {
+  "covers": "some",
+  "page": 132,
+  "words": "ومن جملة ما ذكرته عن الفضل بن شاذان: ما رويته - بهذه الأسانيد - عن محمد بن يعقوب، عن علي بن إبراهيم، عن أبيه وعن محمد بن إسماعيل: عن الفضل بن شاذان.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبي غالب أحمد بن محمد الزراري",
+    "p": "n000223",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-sulayman"
+   },
+   {
+    "t": "أبي محمد هارون بن موسى التلعكبري",
+    "p": "n001209",
+    "k": "name",
+    "o": "chosen",
+    "g": "harun-ibn-musa-ibn-ahmad"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي المفضل الشيباني",
+    "p": "n001085",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-abd-allah-ibn-al-muttalib"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي الحسين عبد الكريم بن عبد الله بن نصر البزاز",
+    "p": "n009393",
+    "k": "name",
+    "o": "chosen",
+    "g": "abd-al-karim-ibn-abdul"
+   },
+   {
+    "t": "محمد بن يعقوب",
+    "p": "n001052",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yaqub-ibn-ishaq"
+   },
+   {
+    "t": "علي بن إبراهيم",
+    "p": "n000706",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-ibrahim-ibn-hashim"
+   },
+   {
+    "t": "أبيه",
+    "p": "n000034",
+    "k": "relative",
+    "o": "chosen",
+    "g": "ibrahim-ibn-hashim"
+   },
+   {
+    "t": "محمد بن إسماعيل",
+    "p": "n038633",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-ismail"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    11
+   ],
+   [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    12,
+    14
+   ],
+   [
+    13
+   ],
+   [
+    15
+   ],
+   [
+    15
+   ]
+  ]
+ },
+ "11": {
+  "covers": "some",
+  "page": 133,
+  "words": "ومن جملة ما ذكرته عن الحسن بن محبوب: ما رويته - بهذه الأسانيد - عن علي بن إبراهيم، عن ابيه، عن الحسن بن محبوب.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبي غالب أحمد بن محمد الزراري",
+    "p": "n000223",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-sulayman"
+   },
+   {
+    "t": "أبي محمد هارون بن موسى التلعكبري",
+    "p": "n001209",
+    "k": "name",
+    "o": "chosen",
+    "g": "harun-ibn-musa-ibn-ahmad"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي المفضل الشيباني",
+    "p": "n001085",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-abd-allah-ibn-al-muttalib"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي الحسين عبد الكريم بن عبد الله بن نصر البزاز",
+    "p": "n009393",
+    "k": "name",
+    "o": "chosen",
+    "g": "abd-al-karim-ibn-abdul"
+   },
+   {
+    "t": "محمد بن يعقوب",
+    "p": "n001052",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yaqub-ibn-ishaq"
+   },
+   {
+    "t": "علي بن إبراهيم",
+    "p": "n000706",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-ibrahim-ibn-hashim"
+   },
+   {
+    "t": "أبيه",
+    "p": "n000034",
+    "k": "relative",
+    "o": "chosen",
+    "g": "ibrahim-ibn-hashim"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    11
+   ],
+   [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ],
+   [
+    13
+   ],
+   [
+    14
+   ]
+  ]
+ },
+ "12": {
+  "covers": "all",
+  "page": 133,
+  "words": "وما ذكرته عن سهل بن زياد: فقد رويته - بهذه الأسانيد - عن محمد بن يعقوب عن عدة من أصحابنا: منهم علي بن محمد وغيره: عن سهل بن زياد.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبي غالب أحمد بن محمد الزراري",
+    "p": "n000223",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-sulayman"
+   },
+   {
+    "t": "أبي محمد هارون بن موسى التلعكبري",
+    "p": "n001209",
+    "k": "name",
+    "o": "chosen",
+    "g": "harun-ibn-musa-ibn-ahmad"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي المفضل الشيباني",
+    "p": "n001085",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-abd-allah-ibn-al-muttalib"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي عبد الله أحمد بن أبي رافع الصيمري",
+    "p": "n000225",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-ibrahim-ibn-abi-rafi"
+   },
+   {
+    "t": "أبي الحسين عبد الكريم بن عبد الله بن نصر البزاز",
+    "p": "n009393",
+    "k": "name",
+    "o": "chosen",
+    "g": "abd-al-karim-ibn-abdul"
+   },
+   {
+    "t": "محمد بن يعقوب",
+    "p": "n001052",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yaqub-ibn-ishaq"
+   },
+   {
+    "t": "عدة من أصحابنا",
+    "k": "collective",
+    "o": "collective",
+    "p": "",
+    "g": ""
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    11
+   ],
+   [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ],
+   [
+    13
+   ]
+  ]
+ },
+ "13": {
+  "covers": "all",
+  "page": 133,
+  "words": "وما ذكرته في هذا الكتاب عن علي بن الحسن بن فضال: فقد أخبرني به أحمد بن عبدون المعروف بابن الحاشر - سماعا منه، وإجازة - عن علي بن محمد بن الزبير، عن علي بن الحسن بن فضال.",
+  "people": [
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "علي بن محمد بن الزبير",
+    "p": "n015843",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-muhammad-al-qurashi"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ]
+ },
+ "14": {
+  "covers": "book",
+  "page": 133,
+  "words": "وما ذكرته عن الحسن بن محبوب - مما أخذته من كتبه ومصنفاته -: فقد أخبرني بها أحمد بن عبدون، عن علي بن محمد بن الزبير القرشي، عن أحمد بن الحسين بن عبد الملك الأزدي عن الحسن بن محبوب. وأخبرني به - أيضا - الشيخ أبو عبد الله، محمد بن محمد بن النعمان والحسين بن عبيد الله وأحمد بن عبدون: عن أبي الحسن أحمد بن محمد بن الحسن بن الوليد، عن أبيه، محمد بن الحسن بن الوليد. وأخبرني - أيضا - أبو الحسين، بن أبي جيد، عن محمد بن الحسن بن الوليد: عن محمد بن الحسن الصفار عن أحمد بن محمد ومعاوية بن حكيم والهيثم بن أبي مسروق: عن الحسن بن محبوب.",
+  "people": [
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "علي بن محمد بن الزبير",
+    "p": "n015843",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-muhammad-al-qurashi"
+   },
+   {
+    "t": "أحمد بن الحسين بن عبد الملك الأزدي",
+    "p": "n000215",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-al-husayn-ibn-abd-al-malik"
+   },
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أحمد بن محمد بن الحسن بن الوليد",
+    "p": "n031678",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-al-hasan-ibn-al-walid"
+   },
+   {
+    "t": "أبو الحسين بن أبي جيد القمي",
+    "p": "n002761",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-abi-jayd"
+   },
+   {
+    "t": "محمد بن الحسن بن الوليد",
+    "p": "n001068",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-hasan-ibn-ahmad-ibn-al-walid"
+   },
+   {
+    "t": "محمد بن الحسن الصفار",
+    "p": "n000974",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-hasan-ibn-farrukh-al-saffar"
+   },
+   {
+    "t": "أحمد بن محمد",
+    "p": "n000220",
+    "k": "name",
+    "o": "convention",
+    "g": "ahmad-ibn-muhammad-ibn-isa-al-ashari"
+   },
+   {
+    "t": "معاوية بن حكيم",
+    "p": "n029606",
+    "k": "name",
+    "o": "chosen",
+    "g": "muawiyah-ibn-hakim-ibn-muawiyah-ibn-ammar"
+   },
+   {
+    "t": "الهيثم بن أبي مسروق",
+    "p": "n003441",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-haytham-ibn-abi-masruq"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    13
+   ],
+   [
+    6
+   ],
+   [
+    6
+   ],
+   [
+    6
+   ],
+   [
+    8
+   ],
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    10,
+    11,
+    12
+   ],
+   [
+    13
+   ],
+   [
+    13
+   ],
+   [
+    13
+   ]
+  ]
+ },
+ "15": {
+  "covers": "all",
+  "page": 134,
+  "words": "وما ذكرته في هذا الكتاب عن الحسين بن سعيد: فقد أخبرني به الشيخ أبو عبد الله محمد بن محمد بن النعمان، والحسين بن عبيد الله وأحمد بن عبدون، كلهم: عن أحمد بن محمد بن الحسن بن الوليد، عن أبيه، محمد بن الحسن بن الوليد. وأخبرني - أيضا - أبو الحسين بن أبي جيد القمي، عن محمد بن الحسن بن الوليد: عن الحسين بن الحسن بن أبان عن الحسين بن سعيد. ورواه - أيضا - محمد بن الحسن بن الوليد، عن محمد بن الحسن، الصفار، عن أحمد بن محمد، عن الحسين بن سعيد.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أحمد بن محمد بن الحسن بن الوليد",
+    "p": "n031678",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-al-hasan-ibn-al-walid"
+   },
+   {
+    "t": "أبو الحسين بن أبي جيد القمي",
+    "p": "n002761",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-abi-jayd"
+   },
+   {
+    "t": "محمد بن الحسن بن الوليد",
+    "p": "n001068",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-hasan-ibn-ahmad-ibn-al-walid"
+   },
+   {
+    "t": "الحسين بن الحسن بن أبان",
+    "p": "n067964",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-bin-al-hasan-bin-aban"
+   },
+   {
+    "t": "محمد بن الحسن الصفار",
+    "p": "n000974",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-hasan-ibn-farrukh-al-saffar"
+   },
+   {
+    "t": "أحمد بن محمد",
+    "p": "n000220",
+    "k": "name",
+    "o": "convention",
+    "g": "ahmad-ibn-muhammad-ibn-isa-al-ashari"
+   }
+  ],
+  "to": [
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    5
+   ],
+   [
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    9
+   ],
+   [
+    8
+   ],
+   [
+    9
+   ]
+  ]
+ },
+ "17": {
+  "covers": "all",
+  "page": 135,
+  "words": "وما ذكرته في هذا الكتاب عن محمد بن أحمد بن يحيى الأشعري: فقد أخبرني به الشيخ أبو عبد الله والحسين بن عبيد الله وأحمد بن عبدون: كلهم: عن أبي جعفر محمد بن الحسين بن سفيان، عن أحمد بن إدريس، عن محمد بن أحمد بن يحيى. وأخبرني أبو الحسين، ابن أبي جيد، عن محمد بن الحسن بن الوليد، عن محمد بن يحيى وأحمد بن ادريس: جميعا: عن محمد بن أحمد بن يحيى. وأخبرني به - أيضا - الحسين بن عبيد الله، عن أحمد بن محمد بن يحيى عن أبيه: محمد بن يحيى، عن محمد بن أحمد بن يحيى. وأخبرنا الشيخ أبو عبد الله والحسين بن عبيد الله وأحمد بن عبدون: كلهم: عن أبي محمد الحسن بن حمزة العلوي، وأبي جعفر، محمد بن الحسين البزوفري: جميعا: عن أحمد بن إدريس، عن محمد بن أحمد بن يحيى.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي محمد الحسن بن حمزة العلوي",
+    "p": "n000164",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-hasan-ibn-hamza-al-alawi-al-tabari"
+   },
+   {
+    "t": "أبي جعفر محمد بن الحسين البزوفري",
+    "p": "n012383",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-husayn-al-bazufri"
+   },
+   {
+    "t": "أحمد بن إدريس",
+    "p": "n000250",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-idris-ibn-ahmad"
+   },
+   {
+    "t": "أبو الحسين بن أبي جيد القمي",
+    "p": "n002761",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-abi-jayd"
+   },
+   {
+    "t": "محمد بن الحسن بن الوليد",
+    "p": "n001068",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-hasan-ibn-ahmad-ibn-al-walid"
+   },
+   {
+    "t": "محمد بن يحيى",
+    "p": "n034836",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yahya-al-attar"
+   },
+   {
+    "t": "أحمد بن إدريس",
+    "p": "n000250",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-idris-ibn-ahmad"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن محمد بن يحيى",
+    "p": "n016517",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-yahya-al-attar"
+   },
+   {
+    "t": "محمد بن يحيى",
+    "p": "n034836",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yahya-al-attar"
+   }
+  ],
+  "to": [
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5
+   ],
+   [
+    5
+   ],
+   [
+    13
+   ],
+   [
+    7
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    13
+   ],
+   [
+    13
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ],
+   [
+    13
+   ]
+  ]
+ },
+ "18": {
+  "covers": "all",
+  "page": 135,
+  "words": "وما ذكرته في هذا الكتاب عن محمد بن علي بن محبوب: فقد أخبرني به الحسين بن عبيد الله، عن أحمد بن محمد بن يحيى العطار، عن أبيه محمد بن يحيى، عن محمد بن علي بن محبوب.",
+  "people": [
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن محمد بن يحيى",
+    "p": "n016517",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-yahya-al-attar"
+   },
+   {
+    "t": "محمد بن يحيى",
+    "p": "n034836",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yahya-al-attar"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ]
+ },
+ "19": {
+  "covers": "some",
+  "page": 135,
+  "words": "ومن جملة ما ذكرته عن أحمد بن محمد بن عيسى: ما رويته - بهذا الإسناد - عن محمد بن علي بن محبوب، عن أحمد بن محمد.",
+  "people": [
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن محمد بن يحيى",
+    "p": "n016517",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-yahya-al-attar"
+   },
+   {
+    "t": "محمد بن يحيى",
+    "p": "n034836",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yahya-al-attar"
+   },
+   {
+    "t": "محمد بن علي بن محبوب",
+    "p": "n000967",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-ali-ibn-mahbub"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ]
+  ]
+ },
+ "20": {
+  "covers": "some",
+  "page": 136,
+  "words": "ومن جملة ما رويته عن الحسين بن سعيد والحسن بن محبوب: ما رويته - بهذا الإسناد - عن محمد بن علي بن محبوب، عن أحمد بن محمد، عنهما جميعا.",
+  "people": [
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن محمد بن يحيى",
+    "p": "n016517",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-yahya-al-attar"
+   },
+   {
+    "t": "محمد بن يحيى",
+    "p": "n034836",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yahya-al-attar"
+   },
+   {
+    "t": "محمد بن علي بن محبوب",
+    "p": "n000967",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-ali-ibn-mahbub"
+   },
+   {
+    "t": "أحمد بن محمد",
+    "p": "n000220",
+    "k": "name",
+    "o": "convention",
+    "g": "ahmad-ibn-muhammad-ibn-isa-al-ashari"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ]
+ },
+ "21": {
+  "covers": "all",
+  "page": 136,
+  "words": "وما ذكرته في هذا الكتاب عن محمد بن الحسن الصفار: فقد أخبرني به الشيخ أبو عبد الله محمد بن محمد بن النعمان، والحسين بن عبيد الله وأحمد بن عبدون: كلهم: عن أحمد بن محمد بن الحسن بن الوليد، عن أبيه. وأخبرني به - أيضا - أبو الحسين، ابن أبي جيد، عن محمد بن الحسن بن الوليد. عن محمد بن الحسن الصفار.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أحمد بن محمد بن الحسن بن الوليد",
+    "p": "n031678",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-al-hasan-ibn-al-walid"
+   },
+   {
+    "t": "أبو الحسين بن أبي جيد القمي",
+    "p": "n002761",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-abi-jayd"
+   },
+   {
+    "t": "محمد بن الحسن بن الوليد",
+    "p": "n001068",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-hasan-ibn-ahmad-ibn-al-walid"
+   }
+  ],
+  "to": [
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    5
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ]
+  ]
+ },
+ "22": {
+  "covers": "some",
+  "page": 136,
+  "words": "ومن جملة ما ذكرته عن أحمد بن محمد: ما رويته - بهذا الإسناد - عن محمد بن الحسن الصفار، عن أحمد بن محمد.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أحمد بن محمد بن الحسن بن الوليد",
+    "p": "n031678",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-al-hasan-ibn-al-walid"
+   },
+   {
+    "t": "أبو الحسين بن أبي جيد القمي",
+    "p": "n002761",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-abi-jayd"
+   },
+   {
+    "t": "محمد بن الحسن بن الوليد",
+    "p": "n001068",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-hasan-ibn-ahmad-ibn-al-walid"
+   },
+   {
+    "t": "محمد بن الحسن الصفار",
+    "p": "n000974",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-hasan-ibn-farrukh-al-saffar"
+   }
+  ],
+  "to": [
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    5
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ],
+   [
+    7
+   ]
+  ]
+ },
+ "23": {
+  "covers": "some",
+  "page": 136,
+  "words": "ومن جملة ما ذكرته عن الحسين بن سعيد والحسن بن محبوب: ما رويته بهذا الإسناد، عن أحمد بن محمد، عنهما.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أحمد بن محمد بن الحسن بن الوليد",
+    "p": "n031678",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-al-hasan-ibn-al-walid"
+   },
+   {
+    "t": "أبو الحسين بن أبي جيد القمي",
+    "p": "n002761",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-abi-jayd"
+   },
+   {
+    "t": "محمد بن الحسن بن الوليد",
+    "p": "n001068",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-hasan-ibn-ahmad-ibn-al-walid"
+   },
+   {
+    "t": "محمد بن الحسن الصفار",
+    "p": "n000974",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-hasan-ibn-farrukh-al-saffar"
+   },
+   {
+    "t": "أحمد بن محمد",
+    "p": "n000220",
+    "k": "name",
+    "o": "convention",
+    "g": "ahmad-ibn-muhammad-ibn-isa-al-ashari"
+   }
+  ],
+  "to": [
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    5
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ],
+   [
+    7
+   ],
+   [
+    8
+   ]
+  ]
+ },
+ "24": {
+  "covers": "all",
+  "page": 136,
+  "words": "وما ذكرته في هذا الكتاب عن سعد بن عبد الله: فقد أخبرني به الشيخ أبو عبد الله، عن أبي القاسم جعفر بن محمد بن قولوية، عن أبيه، عن سعد بن عبد الله. وأخبرني به - أيضا - الشيخ رحمه الله، عن أبي جعفر، محمد بن علي بن الحسين، عن أبيه، عن سعد بن عبد الله.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "أبيه",
+    "p": "n001996",
+    "k": "relative",
+    "o": "chosen",
+    "g": "muhammad-ibn-qulawayh-al-jammal"
+   },
+   {
+    "t": "أبي جعفر محمد بن علي بن الحسين",
+    "p": "n001075",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-ali-ibn-al-husayn-ibn-babawayh"
+   },
+   {
+    "t": "أبيه",
+    "p": "n000710",
+    "k": "relative",
+    "o": "chosen",
+    "g": "ali-ibn-al-husayn-ibn-musa-ibn-babawayh"
+   }
+  ],
+  "to": [
+   [
+    1,
+    3
+   ],
+   [
+    2
+   ],
+   [
+    5
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ]
+ },
+ "25": {
+  "covers": "some",
+  "page": 137,
+  "words": "ومن جملة ما ذكرته عن أحمد بن محمد: ما رويته - بهذا الإسناد - عن سعد بن عبد الله عن أحمد بن بن محمد.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "أبيه",
+    "p": "n001996",
+    "k": "relative",
+    "o": "chosen",
+    "g": "muhammad-ibn-qulawayh-al-jammal"
+   },
+   {
+    "t": "أبي جعفر محمد بن علي بن الحسين",
+    "p": "n001075",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-ali-ibn-al-husayn-ibn-babawayh"
+   },
+   {
+    "t": "أبيه",
+    "p": "n000710",
+    "k": "relative",
+    "o": "chosen",
+    "g": "ali-ibn-al-husayn-ibn-musa-ibn-babawayh"
+   },
+   {
+    "t": "سعد بن عبد الله",
+    "p": "n000492",
+    "k": "name",
+    "o": "chosen",
+    "g": "sad-ibn-abdullah-ibn-abi-khalaf"
+   }
+  ],
+  "to": [
+   [
+    1,
+    3
+   ],
+   [
+    2
+   ],
+   [
+    5
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ]
+  ]
+ },
+ "26": {
+  "covers": "some",
+  "page": 137,
+  "words": "ومن جملة ما ذكرته عن الحسين بن سعيد والحسن بن محبوب: ما رويته - بهذا الإسناد - عن أحمد بن محمد، عنهما جميعا.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "أبيه",
+    "p": "n001996",
+    "k": "relative",
+    "o": "chosen",
+    "g": "muhammad-ibn-qulawayh-al-jammal"
+   },
+   {
+    "t": "أبي جعفر محمد بن علي بن الحسين",
+    "p": "n001075",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-ali-ibn-al-husayn-ibn-babawayh"
+   },
+   {
+    "t": "أبيه",
+    "p": "n000710",
+    "k": "relative",
+    "o": "chosen",
+    "g": "ali-ibn-al-husayn-ibn-musa-ibn-babawayh"
+   },
+   {
+    "t": "سعد بن عبد الله",
+    "p": "n000492",
+    "k": "name",
+    "o": "chosen",
+    "g": "sad-ibn-abdullah-ibn-abi-khalaf"
+   },
+   {
+    "t": "أحمد بن محمد",
+    "p": "n000220",
+    "k": "name",
+    "o": "convention",
+    "g": "ahmad-ibn-muhammad-ibn-isa-al-ashari"
+   }
+  ],
+  "to": [
+   [
+    1,
+    3
+   ],
+   [
+    2
+   ],
+   [
+    5
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ],
+   [
+    7
+   ]
+  ]
+ },
+ "27": {
+  "covers": "book",
+  "page": 137,
+  "words": "وما ذكرته، عن أحمد بن محمد بن عيسى - الذي أخذته من نوادره -: فقد أخبرني به الشيخ رحمه الله أبو عبد الله والحسين بن عبيد الله وأحمد بن عبدون: كلهم: عن الحسن بن حمزة العلوي ومحمد بن الحسين البزوفري: جميعا: عن أحمد بن إدريس، عن أحمد بن محمد بن عيسى. وأخبرني - أيضا - الحسين بن عبيد الله وأبو الحسين بن أبي جيد: جميعا: عن أحمد بن محمد بن يحيى، عن أبيه: محمد بن يحيى العطار، عن أحمد بن محمد بن عيسى.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي محمد الحسن بن حمزة العلوي",
+    "p": "n000164",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-hasan-ibn-hamza-al-alawi-al-tabari"
+   },
+   {
+    "t": "أبي جعفر محمد بن الحسين البزوفري",
+    "p": "n012383",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-husayn-al-bazufri"
+   },
+   {
+    "t": "أحمد بن إدريس",
+    "p": "n000250",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-idris-ibn-ahmad"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبو الحسين بن أبي جيد القمي",
+    "p": "n002761",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-abi-jayd"
+   },
+   {
+    "t": "أحمد بن محمد بن يحيى",
+    "p": "n016517",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-yahya-al-attar"
+   },
+   {
+    "t": "محمد بن يحيى",
+    "p": "n034836",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yahya-al-attar"
+   }
+  ],
+  "to": [
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5
+   ],
+   [
+    5
+   ],
+   [
+    10
+   ],
+   [
+    8
+   ],
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ]
+  ]
+ },
+ "28": {
+  "covers": "some",
+  "page": 137,
+  "words": "ومن جملة ما ذكرته، عن الحسن بن محبوب: ما رويته - بهذا الإسناد - عن أحمد بن محمد، عن الحسن بن محبوب.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي محمد الحسن بن حمزة العلوي",
+    "p": "n000164",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-hasan-ibn-hamza-al-alawi-al-tabari"
+   },
+   {
+    "t": "أبي جعفر محمد بن الحسين البزوفري",
+    "p": "n012383",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-husayn-al-bazufri"
+   },
+   {
+    "t": "أحمد بن إدريس",
+    "p": "n000250",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-idris-ibn-ahmad"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبو الحسين بن أبي جيد القمي",
+    "p": "n002761",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-abi-jayd"
+   },
+   {
+    "t": "أحمد بن محمد بن يحيى",
+    "p": "n016517",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-yahya-al-attar"
+   },
+   {
+    "t": "محمد بن يحيى",
+    "p": "n034836",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yahya-al-attar"
+   },
+   {
+    "t": "أحمد بن محمد",
+    "p": "n000220",
+    "k": "name",
+    "o": "convention",
+    "g": "ahmad-ibn-muhammad-ibn-isa-al-ashari"
+   }
+  ],
+  "to": [
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5
+   ],
+   [
+    5
+   ],
+   [
+    10
+   ],
+   [
+    8
+   ],
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ],
+   [
+    11
+   ]
+  ]
+ },
+ "29": {
+  "covers": "all",
+  "page": 137,
+  "words": "وما ذكرته عن محمد بن الحسن بن الوليد وعلي بن الحسين بن بابويه: فقد أخبرني به الشيخ أبو عبد الله، عن أبي جعفر محمد بن علي بن الحسين عن أبيه: علي بن الحسين ومحمد بن الحسن بن الوليد.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي جعفر محمد بن علي بن الحسين",
+    "p": "n001075",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-ali-ibn-al-husayn-ibn-babawayh"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ]
+ },
+ "30": {
+  "covers": "all",
+  "page": 138,
+  "words": "وما ذكرته في هذا الكتاب عن الحسن بن محمد بن سماعة: فقد أخبرني به أحمد بن عبدون، عن أبي طالب الأنباري، عن حميد بن زياد، عن الحسن بن محمد بن سماعة. وأخبرني - أيضا - الشيخ أبو عبد الله والحسين بن عبيد الله وأحمد بن عبدون: كلهم: عن أبي عبد الله الحسين بن سفيان البزوفري عن حميد بن زياد، عن الحسن بن محمد بن سماعة.",
+  "people": [
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي طالب الأنباري",
+    "p": "n000642",
+    "k": "name",
+    "o": "chosen",
+    "g": "ubayd-allah-ibn-abi-zayd-ahmad-ibn-yaqub-ibn-nasr-al-anbari"
+   },
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي عبد الله الحسين بن سفيان البزوفري",
+    "p": "n015384",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ali-ibn-sufyan-ibn-khalid"
+   },
+   {
+    "t": "حميد بن زياد",
+    "p": "n000360",
+    "k": "name",
+    "o": "chosen",
+    "g": "humayd-ibn-ziyad"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    6
+   ],
+   [
+    5
+   ],
+   [
+    5
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ],
+   [
+    7
+   ]
+  ]
+ },
+ "31": {
+  "covers": "all",
+  "page": 138,
+  "words": "وما ذكرته عن علي بن الحسن الطاطري: فقد أخبرني به أحمد بن عبدون، عن علي بن محمد بن الزبير، عن أبي الملك أحمد بن عمر بن كيسبة عن علي بن الحسن الطاطري.",
+  "people": [
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "علي بن محمد بن الزبير",
+    "p": "n015843",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-muhammad-al-qurashi"
+   },
+   {
+    "t": "أبي الملك أحمد بن عمر بن كيسبة",
+    "p": "n004286",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-umar-ibn-kaysaba"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ]
+ },
+ "32": {
+  "covers": "all",
+  "page": 138,
+  "words": "وما ذكرته عن أبي العباس أحمد بن محمد بن سعيد: فقد أخبرني به أحمد بن محمد بن موسى، عن أبي العباس أحمد بن محمد بن سعيد.",
+  "people": [
+   {
+    "t": "أحمد بن محمد بن موسى",
+    "p": "n039621",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-musa"
+   }
+  ],
+  "to": [
+   [
+    1
+   ]
+  ]
+ },
+ "33": {
+  "covers": "all",
+  "page": 138,
+  "words": "وما ذكرته عن أبي جعفر، محمد بن علي بن الحسين: فقد أخبرني الشيخ أبو عبد الله محمد بن محمد بن النعمان، عنه.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   }
+  ],
+  "to": [
+   [
+    1
+   ]
+  ]
+ },
+ "34": {
+  "covers": "all",
+  "page": 138,
+  "words": "وما ذكرته عن أحمد بن دواد القمي: فقد أخبرني به الشيخ أبو عبد الله محمد بن محمد بن النعمان، والحسين بن عبيد الله: عن أبي الحسن محمد بن أحمد بن داود، عن أبيه.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبي الحسن محمد بن أحمد بن داود",
+    "p": "n001071",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-ahmad-ibn-dawud-ibn-ali"
+   }
+  ],
+  "to": [
+   [
+    2
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ]
+ },
+ "35": {
+  "covers": "all",
+  "page": 139,
+  "words": "وما ذكرته عن أبي القاسم جعفر بن محمد بن قولويه: فقد اخبرني به الشيخ أبو عبد الله والحسين بن عبيد الله. جميعا: عن جعفر بن محمد بن قولويه.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   }
+  ],
+  "to": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ]
+ },
+ "36": {
+  "covers": "all",
+  "page": 139,
+  "words": "وما ذكرته عن ابن أبي عمير: فقد رويته - بهذا الإسناد - عن أبي القاسم بن قولويه، عن أبي القاسم جعفر بن محمد العلوي، الموسوي، عن عبيد الله بن أحمد بن نهيك، عن ابن أبي عمير.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد بن قولويه",
+    "p": "n000339",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-jafar-ibn-musa"
+   },
+   {
+    "t": "أبي القاسم جعفر بن محمد العلوي الموسوي",
+    "p": "n029699",
+    "k": "name",
+    "o": "chosen",
+    "g": "jafar-ibn-muhammad-ibn-ibrahim"
+   },
+   {
+    "t": "عبيد الله بن أحمد بن نهيك",
+    "p": "n000640",
+    "k": "name",
+    "o": "chosen",
+    "g": "ubayd-allah-ibn-ahmad-ibn-nuhayk"
+   }
+  ],
+  "to": [
+   [
+    2
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ]
+ },
+ "37": {
+  "covers": "all",
+  "page": 139,
+  "words": "وما ذكرته عن إبراهيم بن إسحاق الأحمر: فقد أخبرني به الشيخ أبو عبد الله والحسين بن عبيد الله: عن أبي محمد هارون بن موسى التلعكبري، عن محمد بن هوذة عن إبراهيم بن إسحاق الأحمري.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبي محمد هارون بن موسى التلعكبري",
+    "p": "n001209",
+    "k": "name",
+    "o": "chosen",
+    "g": "harun-ibn-musa-ibn-ahmad"
+   },
+   {
+    "t": "محمد بن هوذة",
+    "k": "name",
+    "o": "none"
+   }
+  ],
+  "to": [
+   [
+    2
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ]
+  ]
+ },
+ "38": {
+  "covers": "all",
+  "page": 139,
+  "words": "وما ذكرته عن علي بن حاتم القزويني: فقد أخبرني به الشيخ أبو عبد الله، واحمد بن عبدون، عن أبي عبد الله الحسين بن علي بن شيبان القزويني، عن على بن حاتم.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي عبد الله الحسين بن علي بن شيبان القزويني",
+    "p": "n058299",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ali-ibn-shayban"
+   }
+  ],
+  "to": [
+   [
+    2
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ]
+ },
+ "39": {
+  "covers": "all",
+  "page": 139,
+  "words": "وما ذكرته عن موسى بن القاسم بن معاوية بن وهب: فقد أخبرني به الشيخ أبو عبد الله، عن أبي جعفر محمد بن علي بن الحسين بن بابويه، عن محمد بن الحسن بن الوليد، عن محمد بن الحسن الصفار وسعد بن عبد الله: عن الفضل بن غانم واحمد بن محمد: عن موسى بن القاسم.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي جعفر محمد بن علي بن الحسين",
+    "p": "n001075",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-ali-ibn-al-husayn-ibn-babawayh"
+   },
+   {
+    "t": "محمد بن الحسن بن الوليد",
+    "p": "n001068",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-hasan-ibn-ahmad-ibn-al-walid"
+   },
+   {
+    "t": "محمد بن الحسن الصفار",
+    "p": "n000974",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-hasan-ibn-farrukh-al-saffar"
+   },
+   {
+    "t": "سعد بن عبد الله",
+    "p": "n000492",
+    "k": "name",
+    "o": "chosen",
+    "g": "sad-ibn-abdullah-ibn-abi-khalaf"
+   },
+   {
+    "t": "الفضل بن غانم",
+    "p": "n011409",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-fadl-ibn-ghanim"
+   },
+   {
+    "t": "أحمد بن محمد",
+    "p": "n000220",
+    "k": "name",
+    "o": "convention",
+    "g": "ahmad-ibn-muhammad-ibn-isa-al-ashari"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7
+   ],
+   [
+    7
+   ]
+  ]
+ },
+ "40": {
+  "covers": "all",
+  "page": 140,
+  "words": "وما ذكرته في هذا الكتاب، عن يونس بن عبد الرحمن: فقد أخبرني به الشيخ أبو عبد الله محمد بن محمد بن النعمان، عن أبي جعفر محمد بن علي بن الحسين عن ابيه ومحمد بن الحسن: عن سعد بن عبد الله والحميري وعلي بن إبراهيم بن هاشم: عن إسماعيل بن مرار، وصالح بن السندي: عن يونس بن عبد الرحمن. وأخبرني الشيخ - أيضا - والحسين بن عبيد وأحمد بن عبدون: كلهم: عن الحسن بن حمزة العلوي، عن علي بن إبراهيم، عن محمد بن عيسى بن عبيد عن يونس. وأخبرني - أيضا - الحسين بن عبيد الله، عن أبي المفضل محمد بن عبد الله بن محمد بن عبيد الله بن المطلب الشيباني، عن أبي العباس، محمد بن جعفر الرزاز عن محمد بن عيسى بن عبيد اليقطيني، عن يونس بن عبد الرحمن.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي جعفر محمد بن علي بن الحسين",
+    "p": "n001075",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-ali-ibn-al-husayn-ibn-babawayh"
+   },
+   {
+    "t": "أبيه",
+    "p": "n000710",
+    "k": "relative",
+    "o": "chosen",
+    "g": "ali-ibn-al-husayn-ibn-musa-ibn-babawayh"
+   },
+   {
+    "t": "محمد بن الحسن بن الوليد",
+    "p": "n001068",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-hasan-ibn-ahmad-ibn-al-walid"
+   },
+   {
+    "t": "سعد بن عبد الله",
+    "p": "n000492",
+    "k": "name",
+    "o": "chosen",
+    "g": "sad-ibn-abdullah-ibn-abi-khalaf"
+   },
+   {
+    "t": "الحميري",
+    "p": "n000597",
+    "k": "name",
+    "o": "chosen",
+    "g": "abd-allah-ibn-jafar-al-himyari"
+   },
+   {
+    "t": "علي بن إبراهيم",
+    "p": "n000706",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-ibrahim-ibn-hashim"
+   },
+   {
+    "t": "إسماعيل بن مرار",
+    "p": "n003817",
+    "k": "name",
+    "o": "chosen",
+    "g": "ismail-ibn-marrar"
+   },
+   {
+    "t": "صالح بن السندي",
+    "p": "n001546",
+    "k": "name",
+    "o": "chosen",
+    "g": "salih-ibn-al-sandi"
+   },
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي محمد الحسن بن حمزة العلوي",
+    "p": "n000164",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-hasan-ibn-hamza-al-alawi-al-tabari"
+   },
+   {
+    "t": "علي بن إبراهيم",
+    "p": "n000706",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-ibrahim-ibn-hashim"
+   },
+   {
+    "t": "محمد بن عيسى بن عبيد",
+    "p": "n000922",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-isa-ibn-ubayd-ibn-yaqtin"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أبي المفضل الشيباني",
+    "p": "n001085",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-abd-allah-ibn-al-muttalib"
+   },
+   {
+    "t": "أبي العباس محمد بن جعفر الرزاز",
+    "p": "n012256",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-jafar-abu-al-abbas"
+   },
+   {
+    "t": "محمد بن عيسى بن عبيد",
+    "p": "n000922",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-isa-ibn-ubayd-ibn-yaqtin"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5,
+    6
+   ],
+   [
+    4,
+    5,
+    6
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    19
+   ],
+   [
+    19
+   ],
+   [
+    12
+   ],
+   [
+    12
+   ],
+   [
+    12
+   ],
+   [
+    13
+   ],
+   [
+    14
+   ],
+   [
+    19
+   ],
+   [
+    16
+   ],
+   [
+    17
+   ],
+   [
+    18
+   ],
+   [
+    19
+   ]
+  ]
+ },
+ "41": {
+  "covers": "all",
+  "page": 140,
+  "words": "وما ذكرته في هذا الكتاب عن علي بن مهزيار: فقد أخبرني به الشيخ أبو عبد الله، عن محمد بن علي بن الحسين، عن أبيه ومحمد بن الحسن: عن سعد بن عبد الله والحميري ومحمد بن يحيى وأحمد بن إدريس: كلهم: عن أحمد بن محمد، عن العباس بن معروف عن علي بن مهزيار.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي جعفر محمد بن علي بن الحسين",
+    "p": "n001075",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-ali-ibn-al-husayn-ibn-babawayh"
+   },
+   {
+    "t": "أبيه",
+    "p": "n000710",
+    "k": "relative",
+    "o": "chosen",
+    "g": "ali-ibn-al-husayn-ibn-musa-ibn-babawayh"
+   },
+   {
+    "t": "محمد بن الحسن بن الوليد",
+    "p": "n001068",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-hasan-ibn-ahmad-ibn-al-walid"
+   },
+   {
+    "t": "سعد بن عبد الله",
+    "p": "n000492",
+    "k": "name",
+    "o": "chosen",
+    "g": "sad-ibn-abdullah-ibn-abi-khalaf"
+   },
+   {
+    "t": "الحميري",
+    "p": "n000597",
+    "k": "name",
+    "o": "chosen",
+    "g": "abd-allah-ibn-jafar-al-himyari"
+   },
+   {
+    "t": "محمد بن يحيى",
+    "p": "n034836",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yahya-al-attar"
+   },
+   {
+    "t": "أحمد بن إدريس",
+    "p": "n000250",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-idris-ibn-ahmad"
+   },
+   {
+    "t": "أحمد بن محمد",
+    "p": "n000220",
+    "k": "name",
+    "o": "convention",
+    "g": "ahmad-ibn-muhammad-ibn-isa-al-ashari"
+   },
+   {
+    "t": "العباس بن معروف",
+    "p": "n000770",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-abbas-ibn-maruf"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    8
+   ],
+   [
+    8
+   ],
+   [
+    8
+   ],
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ]
+  ]
+ },
+ "42": {
+  "covers": "all",
+  "page": 141,
+  "words": "وما ذكرته عن أحمد بن أبي عبد الله البرقي: فقد أخبرني به الشيخ أبو عبد الله، عن أبي الحسن أحمد بن محمد بن الحسن بن الوليد، عن أبيه، عن سعد بن عبد الله عنه. وأخبرني - أيضا - الشيخ، عن أبي جعفر محمد بن على بن الحسين بن بابويه، عن أبيه ومحمد بن الحسن بن الوليد: عن سعد بن عبد الله والحميري: عن أحمد بن أبي عبد الله. وأخبرني به - أيضا - الحسين بن عبيد الله، عن أحمد بن محمد، الزراري، عن علي بن الحسين السعد آبادي عن أحمد بن أبي عبد الله.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أحمد بن محمد بن الحسن بن الوليد",
+    "p": "n031678",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-al-hasan-ibn-al-walid"
+   },
+   {
+    "t": "محمد بن الحسن بن الوليد",
+    "p": "n001068",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-hasan-ibn-ahmad-ibn-al-walid"
+   },
+   {
+    "t": "سعد بن عبد الله",
+    "p": "n000492",
+    "k": "name",
+    "o": "chosen",
+    "g": "sad-ibn-abdullah-ibn-abi-khalaf"
+   },
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "أبي جعفر محمد بن علي بن الحسين",
+    "p": "n001075",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-ali-ibn-al-husayn-ibn-babawayh"
+   },
+   {
+    "t": "أبيه",
+    "p": "n000710",
+    "k": "relative",
+    "o": "chosen",
+    "g": "ali-ibn-al-husayn-ibn-musa-ibn-babawayh"
+   },
+   {
+    "t": "محمد بن الحسن بن الوليد",
+    "p": "n001068",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-al-hasan-ibn-ahmad-ibn-al-walid"
+   },
+   {
+    "t": "سعد بن عبد الله",
+    "p": "n000492",
+    "k": "name",
+    "o": "chosen",
+    "g": "sad-ibn-abdullah-ibn-abi-khalaf"
+   },
+   {
+    "t": "الحميري",
+    "p": "n000597",
+    "k": "name",
+    "o": "chosen",
+    "g": "abd-allah-ibn-jafar-al-himyari"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن محمد الزراري",
+    "p": "n000223",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-sulayman"
+   },
+   {
+    "t": "علي بن الحسين السعد آبادي",
+    "p": "n002800",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-al-husayn-al-sadabadi"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    13
+   ],
+   [
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    13
+   ],
+   [
+    13
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ],
+   [
+    13
+   ]
+  ]
+ },
+ "43": {
+  "covers": "all",
+  "page": 141,
+  "words": "وما ذكرته عن علي بن جعفر: فقد أخبرني به الحسين بن عبيد الله، عن أحمد بن محمد بن يحيى، عن أبيه محمد بن يحيى، عن العمركي النيسابوري البوفكي عن علي بن جعفر.",
+  "people": [
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن محمد بن يحيى",
+    "p": "n016517",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-muhammad-ibn-yahya-al-attar"
+   },
+   {
+    "t": "محمد بن يحيى",
+    "p": "n034836",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-yahya-al-attar"
+   },
+   {
+    "t": "العمركي النيسابوري البوفكي",
+    "p": "n000854",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-amraki-ibn-ali"
+   }
+  ],
+  "to": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ]
+  ]
+ },
+ "44": {
+  "covers": "all",
+  "page": 141,
+  "words": "وما ذكرته عن الفضل بن شاذان: فقد أخبرني به الشيخ أبو عبد الله والحسين بن عبيد الله وأحمد بن عبدون: كلهم: عن أبي محمد الحسن بن حمزة العلوي الحسيني الطبري، عن علي بن محمد بن قتيبة النيسابوري عن الفضل بن شاذان. وروى أبو محمد الحسن بن حمزة، عن علي بن إبراهيم، عن أبيه، عن الفضل بن شاذان. وأخبرنا الشريف أبو محمد الحسن بن أحمد بن القاسم، العلوي المحمدي، عن أبي عبد الله محمد بن أحمد بن الصفواني عن علي بن إبراهيم، عن أبيه، عن الفضل بن شاذان.",
+  "people": [
+   {
+    "t": "الشيخ أبو عبد الله محمد بن محمد بن النعمان",
+    "p": "n001092",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-muhammad-ibn-al-numan"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   },
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "أبي محمد الحسن بن حمزة العلوي",
+    "p": "n000164",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-hasan-ibn-hamza-al-alawi-al-tabari"
+   },
+   {
+    "t": "علي بن محمد بن قتيبة النيسابوري",
+    "p": "n000704",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-muhammad-ibn-qutayba-al-nishapuri"
+   },
+   {
+    "t": "علي بن إبراهيم",
+    "p": "n000706",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-ibrahim-ibn-hashim"
+   },
+   {
+    "t": "أبيه",
+    "p": "n000034",
+    "k": "relative",
+    "o": "chosen",
+    "g": "ibrahim-ibn-hashim"
+   },
+   {
+    "t": "الشريف أبو محمد الحسن بن أحمد بن القاسم العلوي المحمدي",
+    "p": "n000166",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-hasan-ibn-ahmad-ibn-al-qasim"
+   },
+   {
+    "t": "أبي عبد الله محمد بن أحمد الصفواني",
+    "p": "n001076",
+    "k": "name",
+    "o": "chosen",
+    "g": "muhammad-ibn-ahmad-abu-abd-allah"
+   },
+   {
+    "t": "علي بن إبراهيم",
+    "p": "n000706",
+    "k": "name",
+    "o": "chosen",
+    "g": "ali-ibn-ibrahim-ibn-hashim"
+   },
+   {
+    "t": "أبيه",
+    "p": "n000034",
+    "k": "relative",
+    "o": "chosen",
+    "g": "ibrahim-ibn-hashim"
+   }
+  ],
+  "to": [
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    11
+   ],
+   [
+    6
+   ],
+   [
+    11
+   ],
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ],
+   [
+    11
+   ]
+  ]
+ },
+ "45": {
+  "covers": "all",
+  "page": 142,
+  "words": "وما ذكرته عن أبي عبد الله الحسين بن سفيان البزوفري: فقد أخبرني به أحمد بن عبدون والحسين بن عبيد الله، عنه.",
+  "people": [
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   },
+   {
+    "t": "الحسين بن عبيد الله",
+    "p": "n032442",
+    "k": "name",
+    "o": "chosen",
+    "g": "al-husayn-ibn-ubayd-allah-ibn-ibrahim"
+   }
+  ],
+  "to": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ]
+ },
+ "46": {
+  "covers": "all",
+  "page": 142,
+  "words": "وما ذكرته عن أبي طالب الأنباري: فقد أخبرني، به أحمد بن عبدون، عنه.",
+  "people": [
+   {
+    "t": "أحمد بن عبدون",
+    "p": "n000233",
+    "k": "name",
+    "o": "chosen",
+    "g": "ahmad-ibn-abd-al-wahid-ibn-ahmad-al-bazzaz"
+   }
+  ],
+  "to": [
+   [
+    1
+   ]
+  ]
+ }
+}

@@ -260,4 +260,20 @@
             opened(body, true);
         }
     });
+
+    /* Al-Ṭūsī gives some men several routes and does not say which one a report came by: the
+       reader turns from one to the next. */
+    document.addEventListener("click", function (event) {
+        var pick = event.target.closest && event.target.closest("[data-route-pick]");
+        var frame = pick && pick.closest(".rijal-supplied");
+        if (!frame) {
+            return;
+        }
+        frame.querySelectorAll("[data-route-pick]").forEach(function (one) {
+            one.setAttribute("aria-pressed", String(one === pick));
+        });
+        frame.querySelectorAll(":scope > [data-route]").forEach(function (line) {
+            line.hidden = line.getAttribute("data-route") !== pick.getAttribute("data-route-pick");
+        });
+    });
 }());

@@ -16562,6 +16562,35 @@ div.ledger__cell {
     border-radius: 4px;
 }
 
+.rijal-supplied__routes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    margin-block: 0.15rem 0.45rem;
+    color: #d9e2ef;
+    font-size: 0.78rem;
+}
+
+.rijal-supplied__routes button {
+    min-width: 1.9rem;
+    min-height: 1.9rem;
+    border: 1px solid rgba(243, 229, 184, 0.45);
+    border-radius: 7px;
+    background: none;
+    color: #f3e5b8;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rijal-supplied__routes button[aria-pressed="true"] { background: #f3e5b8; color: #14294a; }
+
+.rijal-supplied__routes button:focus-visible { outline: 2px solid var(--gold, #c8a23d); outline-offset: 2px; }
+
+.rijal-supplied > .rijal-tree__line[hidden] { display: none; }
+
 /* Opens in the browser's top layer, so the tree's own scrolling cannot cut it off. */
 .rijal-about {
     box-sizing: border-box;
@@ -16577,6 +16606,14 @@ div.ledger__cell {
 }
 
 .rijal-about p { margin: 0.35rem 0 0; color: inherit; }
+
+.rijal-about__words { margin-top: 0.6rem; }
+
+.rijal-about__words summary { color: #7a5a0c; font-weight: 700; cursor: pointer; }
+
+.rijal-about__words[open] { max-height: 14rem; overflow-y: auto; }
+
+.rijal-about__words cite { color: #5b677a; font-size: 0.8em; font-style: normal; }
 
 .rijal-about__title { display: block; padding-inline-end: 1.5rem; font-size: 0.95rem; }
 
