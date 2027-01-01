@@ -801,9 +801,11 @@ def last_fixes(documents, items, only=None, shown=False):
                                                   if r is not row and r.get("name_ar") == item["into"]), None)
             if item["do"] == "drop" or twin:
                 doc[field] = [r for r in doc[field] if r is not row]
-                if shown:
+                if shown and field.startswith("narrated_"):
                     count = {"from": "teacher_count", "to": "student_count"}[item["side"]]
-                    doc[count] = max(0, (doc.get(count) or 0) - field.startswith("narrated_"))
+                    doc[count] = max(0, (doc.get(count) or 0) - 1)
+                elif shown:
+                    doc["chain_only_count"] = len(doc.get("chain_from") or []) + len(doc.get("chain_to") or [])
                 if twin:
                     for key in ("books", "books_ar"):
                         twin[key] = [*(twin.get(key) or []),
@@ -1787,6 +1789,8 @@ def finish(documents):
         counts[f"names read in English only, their Arabic {did}"] = count
     counts["a man on one side of a page twice, made one row"] = one_row_a_man(documents)
     # read on the pages as served, so after every pass above
-    for did, count in last_fixes(documents, _data("older_rows_fixed_2026-12-31.json"), shown=True).items():
-        counts[f"older pages' English rows put right: {did}"] = count
+    for name in ("older_rows_fixed_2026-12-31.json", "older_rows_fixed_2027-01-01.json"):
+        for did, count in last_fixes(documents, _data(name), shown=True).items():
+            label = f"older pages' English rows put right: {did}"
+            counts[label] = counts.get(label, 0) + count
     return counts
