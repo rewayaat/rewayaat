@@ -59,4 +59,28 @@ class SuppliedRoutesTest {
 
         assertThat(drawn.get(1).get("across")).isEqualTo(List.of(1, 2));
     }
+
+    @Test
+    void aPointerIntoAlTusisListBringsItsRoute() {
+        Map<String, Object> source = narration(Map.of("list", "tusi", "number", "13", "at", 0));
+        Map<?, ?> route = SuppliedRoutes.of(source).get(0);
+
+        // «أحمد بن عبدون عن علي بن محمد بن الزبير عن علي بن الحسن بن فضال»
+        assertThat((List<?>) route.get("people")).hasSize(2);
+        assertThat(route.get("to")).isEqualTo(List.of(List.of(1), List.of(2)));
+        assertThat(String.valueOf(route.get("words"))).contains("علي بن الحسن بن فضال");
+        assertThat(SuppliedRoutes.of(narration(Map.of("list", "tusi", "number", "16", "at", 0)))).isEmpty();
+    }
+
+    @Test
+    void everyRouteInAlTusisListCanBeDrawn() {
+        for (int n = 1; n <= 46; n++) {
+            List<Map<?, ?>> routes = SuppliedRoutes.of(narration(Map.of("list", "tusi", "number", String.valueOf(n), "at", 0)));
+            if (n != 16) {          // 16 tells how al-Husayn b. Sa'id had it from others, and is no route of his own
+                int men = ((List<?>) routes.get(0).get("people")).size();
+                assertThat(ChainShape.blocks(SuppliedRoutes.joined(routes, null, 2), SuppliedRoutes.offsets(men + 2)))
+                        .as("entry " + n).isNotNull();
+            }
+        }
+    }
 }

@@ -35,18 +35,48 @@ public final class ChainShape {
     public static final String TOGETHER = "together";
     /** At least one arm runs through several men before it meets the others. */
     public static final String ROUTES = "routes";
-    private static final int MOST_ROUTES = 6;
+    /** The routes cross: one man had two students who did not go on together. Drawn by {@link Weave}. */
+    public static final String WOVEN = "woven";
     /** «أو»: the narrator was not sure which. */
     public static final String EITHER = "either";
 
     /** One man, or one split. For a man {@code arms} is empty; for a split {@code step} is -1. */
-    public record Block(int step, String style, List<List<Block>> arms, boolean meets) {
+    public record Block(int step, String style, List<List<Block>> arms, boolean meets, Woven woven) {
         static Block man(int step) {
-            return new Block(step, "man", List.of(), false);
+            return new Block(step, "man", List.of(), false, null);
         }
 
         public boolean isMan() {
             return step >= 0;
+        }
+    }
+
+    /**
+     * The part of a chain whose routes cross.
+     *
+     * @param steps its men
+     * @param to    whom each took from among them, by place in {@code steps}
+     * @param out   those who took from the man, or men, the routes come back together at
+     * @param heads those the man below took from, who may have taken from one another
+     * @param open  the text leaves open which of them it was
+     */
+    public record Woven(List<Integer> steps, List<Set<Integer>> to, Set<Integer> out, Set<Integer> heads,
+                        boolean open) {
+        /** How many ways there are through it. */
+        int routes() {
+            int[] ways = new int[to.size()];
+            for (int i = to.size() - 1; i >= 0; i--) {
+                ways(i, ways);
+            }
+            return heads.stream().mapToInt(i -> ways[i]).sum();
+        }
+
+        private int ways(int i, int[] ways) {
+            if (ways[i] == 0) {
+                ways[i] = (out.contains(i) || to.get(i).isEmpty() ? 1 : 0)
+                        + to.get(i).stream().mapToInt(j -> ways(j, ways)).sum();
+            }
+            return ways[i];
         }
     }
 
@@ -120,7 +150,8 @@ public final class ChainShape {
             return 0;
         }
         Block fork = blocks.stream().filter(b -> !b.isMan()).findFirst().orElseThrow();
-        return "either".equals(fork.style()) ? 0 : fork.arms().size();
+        return EITHER.equals(fork.style()) || fork.woven() != null && fork.woven().open() ? 0
+                : fork.woven() != null ? fork.woven().routes() : fork.arms().size();
     }
 
     /** The man those routes all go back to, or -1. */
@@ -172,6 +203,8 @@ public final class ChainShape {
         for (Block b : blocks) {
             if (b.isMan()) {
                 into.add(b.step());
+            } else if (b.woven() != null) {
+                into.addAll(b.woven().steps());
             } else {
                 b.arms().forEach(arm -> steps(arm, into));
             }
@@ -226,15 +259,8 @@ public final class ChainShape {
             List<Set<Integer>> parts = parts(region);
             if (parts.size() < 2) {
                 // The routes cross: one man took from two, and another from only one of them.
-                // Each route is then written out whole, and the men they share stand in each.
                 meet = meeting(now, stop, false);
-                List<List<Block>> each = new ArrayList<>();
-                for (int head : now) {
-                    if (!follow(head, meet, List.of(), each)) {
-                        return null;
-                    }
-                }
-                out.add(new Block(-1, ROUTES, each, !meet.isEmpty()));
+                out.add(new Block(-1, WOVEN, List.of(), !meet.isEmpty(), woven(now, meet)));
                 now = meet;
                 continue;
             }
@@ -252,27 +278,30 @@ public final class ChainShape {
             Set<Integer> heads = now;
             String style = either.stream().anyMatch(e -> e.containsAll(heads)) ? EITHER
                     : single ? TOGETHER : ROUTES;
-            out.add(new Block(-1, style, arms, !meet.isEmpty()));
+            out.add(new Block(-1, style, arms, !meet.isEmpty(), null));
             now = meet;
         }
         return null;
     }
 
-    /** Adds every route from {@code man} down to {@code meet}; false where there are too many to read. */
-    private boolean follow(int man, Set<Integer> meet, List<Block> above, List<List<Block>> each) {
-        List<Block> route = new ArrayList<>(above);
-        route.add(Block.man(man));
-        Set<Integer> next = to.get(man);
-        if (next.isEmpty() || next.equals(meet)) {
-            each.add(route);
-            return each.size() <= MOST_ROUTES;
-        }
-        for (int n : next) {
-            if (!follow(n, meet, route, each)) {
-                return false;
+    private Woven woven(Set<Integer> from, Set<Integer> meet) {
+        List<Integer> steps = List.copyOf(below(from, meet));
+        List<Set<Integer>> inside = new ArrayList<>();
+        Set<Integer> out = new TreeSet<>();
+        for (int i = 0; i < steps.size(); i++) {
+            Set<Integer> next = new TreeSet<>();
+            for (int n : to.get(steps.get(i))) {
+                if (meet.contains(n)) {
+                    out.add(i);
+                } else {
+                    next.add(steps.indexOf(n));
+                }
             }
+            inside.add(next);
         }
-        return true;
+        Set<Integer> heads = new TreeSet<>();
+        from.forEach(i -> heads.add(steps.indexOf(i)));
+        return new Woven(steps, inside, out, heads, either.stream().anyMatch(e -> e.containsAll(from)));
     }
 
     /**
@@ -364,6 +393,7 @@ public final class ChainShape {
     /** How many men stand beside each other at the widest place. */
     public static int width(List<Block> blocks) {
         return blocks.stream().mapToInt(b -> b.isMan() ? 1
+                : b.woven() != null ? Weave.width(Weave.draw(b.woven(), null))
                 : b.arms().stream().mapToInt(ChainShape::width).sum()).max().orElse(0);
     }
 
@@ -392,6 +422,10 @@ public final class ChainShape {
             if (b.isMan()) {
                 one.put("link", links.get(b.step()));
                 one.put("index", b.step());
+            } else if (b.woven() != null) {
+                one.put("weave", Weave.draw(b.woven(), links));
+                one.put("meets", b.meets());
+                one.put("open", b.woven().open());
             } else {
                 one.put("style", b.style());
                 one.put("meets", b.meets());

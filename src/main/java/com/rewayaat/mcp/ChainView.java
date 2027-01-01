@@ -169,6 +169,10 @@ public final class ChainView {
             alone.put("chain_people", people);
             alone.put(ChainShape.FIELD, shape);
             alone.put("entry", NarrationView.str(route.get("entry")));
+            alone.put("list", route.get("list"));
+            alone.put("covers", route.get("covers"));
+            alone.put("words", route.get("words"));
+            alone.put("page", route.get("page"));
             chains.add(alone);
         }
         return chains;
@@ -178,6 +182,17 @@ public final class ChainView {
             + "the man whose book he took it from, and gives his own route to that man once, in the mashyakha "
             + "at the end of the book. This is that route; its last step is the man the printed chain opens "
             + "with. Say it comes from the mashyakha when you use it.";
+
+    private static final String SUPPLIED_TUSI = "Not printed with this narration. Al-Tusi usually opens a chain "
+            + "with the author whose book he is quoting, and lists his own routes to those authors once, in the "
+            + "mashyakha at the end of the Tahdhib and the Istibsar. The last step of each route is the man the "
+            + "printed chain opens with. Where there are several routes to one man, al-Tusi does not say which "
+            + "one this narration came by: do not present one of them as its chain. Say it comes from the "
+            + "mashyakha when you use it.";
+    private static final Map<Object, String> TUSI_COVERS = Map.of(
+            "all", "what he quotes from this man",
+            "book", "what he took from this man's own book",
+            "some", "some of what he quotes from this man; he does not say which");
 
     private static final String RELATION = "relation";
     private static final String ANOTHER_ROUTE = "Another chain the book gives for this same report. Where it "
@@ -293,11 +308,19 @@ public final class ChainView {
         if (!others.isEmpty()) {
             out.put("other_chains", others);
         }
+        boolean tusi = false;
         List<Map<String, Object>> routes = new ArrayList<>();
         for (Map<String, Object> chain : supplied(source)) {
             Map<String, Object> shown = isnad(chain, language, names, baseUrl);
             Map<String, Object> route = new LinkedHashMap<>();
-            route.put("source_url", NarrationView.url(NarrationView.str(chain.get("entry")), baseUrl));
+            if (SuppliedRoutes.TUSI.equals(chain.get("list"))) {
+                tusi = true;
+                route.put("source", "al-Tusi's mashyakha, as quoted in Wasa'il al-Shi'a 30:" + chain.get("page"));
+                route.put("source_words", chain.get("words"));
+                route.put("covers", TUSI_COVERS.getOrDefault(chain.get("covers"), ""));
+            } else {
+                route.put("source_url", NarrationView.url(NarrationView.str(chain.get("entry")), baseUrl));
+            }
             route.put("order", shown.get("order"));
             route.put("steps", shown.get("steps"));
             routes.add(route);
@@ -306,7 +329,7 @@ public final class ChainView {
             }
         }
         if (!routes.isEmpty()) {
-            out.put("from_mashyakha", Map.of("note", SUPPLIED, "routes", routes));
+            out.put("from_mashyakha", Map.of("note", tusi ? SUPPLIED_TUSI : SUPPLIED, "routes", routes));
         }
         out.put("legend", explained);
         if (fallback > 0) {

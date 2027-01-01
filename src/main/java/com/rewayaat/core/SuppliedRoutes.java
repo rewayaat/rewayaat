@@ -1,10 +1,16 @@
 package com.rewayaat.core;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.IntStream;
+import org.springframework.core.io.ClassPathResource;
 
 /**
  * The part of an isnād the compiler left out and gave elsewhere.
@@ -15,11 +21,20 @@ import java.util.stream.IntStream;
  * same?, alt?}]}, where {@code at} is the step of the printed chain it leads to, and a {@code to}
  * of {@code people.size()} means that step.
  *
+ * <p>Al-Ṭūsī's list, for the <i>Tahdhīb</i> and the <i>Istibṣār</i>, is not in the volumes we hold, so it
+ * is kept in {@code data/mashyakha-tusi.json}, and a narration only points into it:
+ * {@code {list: "tusi", number, at}}. He gives some men several routes without saying which report came
+ * by which; those share one {@code at}, and are to be offered one at a time, never as one chain.
+ *
  * <p>It is never part of the printed chain: what shows it must say where it comes from.
  */
 public final class SuppliedRoutes {
 
     public static final String FIELD = "chain_supplied";
+
+    /** The {@code list} of a route that stands in al-Ṭūsī's own list. */
+    public static final String TUSI = "tusi";
+    private static final Map<String, Map<String, Object>> TUSI_LIST = read("data/mashyakha-tusi.json");
 
     private SuppliedRoutes() {
     }
@@ -29,7 +44,9 @@ public final class SuppliedRoutes {
         List<Map<?, ?>> out = new ArrayList<>();
         if (source.get(FIELD) instanceof List<?> stored) {
             int steps = source.get("chain_people") instanceof List<?> people ? people.size() : 0;
-            for (Object item : stored) {
+            for (Object kept : stored) {
+                Object item = kept instanceof Map<?, ?> pointer && TUSI.equals(pointer.get("list"))
+                        ? fromList(pointer) : kept;
                 if (item instanceof Map<?, ?> route && route.get("people") instanceof List<?> men && !men.isEmpty()
                         && route.get("to") instanceof List<?> to && to.size() == men.size()
                         && route.get("at") instanceof Number at && at.intValue() >= 0 && at.intValue() < steps) {
@@ -77,6 +94,20 @@ public final class SuppliedRoutes {
         out.put("same", same);
         out.put("alt", alt);
         return out;
+    }
+
+    private static Map<String, Object> fromList(Map<?, ?> pointer) {
+        Map<String, Object> route = new LinkedHashMap<>(TUSI_LIST.getOrDefault(String.valueOf(pointer.get("number")), Map.of()));
+        pointer.forEach((k, v) -> route.put(String.valueOf(k), v));
+        return route;
+    }
+
+    private static Map<String, Map<String, Object>> read(String file) {
+        try (InputStream in = new ClassPathResource(file).getInputStream()) {
+            return new ObjectMapper().readValue(in, new TypeReference<>() { });
+        } catch (IOException e) {
+            throw new UncheckedIOException(file, e);
+        }
     }
 
     public static List<Integer> offsets(int steps) {

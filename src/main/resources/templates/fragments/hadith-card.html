@@ -340,14 +340,21 @@
        th:text="#{rijal.unsettled}">This chain splits, but the text does not show how its routes join.</p>
     <p class="rijal__status" th:if="${narration['chainBlocks'] != null}"><th:block th:text="#{rijal.tree.hint}">Read down.</th:block>
         <!--/* The steps the compiler left out of the narration and gave in his mashyakha. */-->
-        <th:block th:if="${narration['chainSupplied'] != null}"><th:block th:text="#{rijal.supplied.note}">The outlined steps are from al-Ṣadūq's mashyakha:</th:block>
+        <th:block th:if="${narration['chainSuppliedBy'] == 'saduq'}"><th:block th:text="#{rijal.supplied.note}">The outlined steps are from al-Ṣadūq's mashyakha:</th:block>
         <th:block th:each="entry, at : ${narration['chainSupplied']}"><th:block th:unless="${at.first}">, </th:block><a
-           class="rijal__entry" th:href="${entry['href']}" th:text="#{rijal.supplied.entry(${@localeDigits.of(entry['number'])})}">entry 12</a></th:block>.</th:block></p>
+           class="rijal__entry" th:href="${entry['href']}" th:text="#{rijal.supplied.entry(${@localeDigits.of(entry['number'])})}">entry 12</a></th:block>.</th:block>
+        <th:block th:if="${narration['chainSuppliedBy'] == 'tusi'}" th:text="${narration['chainSuppliedOpen']} ? #{rijal.supplied.note.tusi.several} : #{rijal.supplied.note.tusi}">The outlined steps are from al-Ṭūsī's mashyakha.</th:block></p>
     <th:block th:insert="~{fragments/hadith-card :: rijalDrawing(${narration}, ${narration.chainBook}, ${narration['chainCompiler']})}"></th:block>
     <!--/* What a mashyakha is, opened from its heading in the tree. */-->
     <div class="rijal-about" popover th:if="${narration['chainSupplied'] != null}" th:id="'mashyakha-' + ${narration.id}">
         <strong class="rijal-about__title" th:text="#{rijal.supplied.about.title}">What is a mashyakha?</strong>
-        <p th:text="#{rijal.supplied.about.body}">A compiler's list of his routes to his sources.</p>
+        <p th:text="#{${'rijal.supplied.about.body.' + narration['chainSuppliedBy']}}">A compiler's list of his routes to his sources.</p>
+        <!--/* Al-Ṭūsī's list is not among our pages, so his words are given here. */-->
+        <details class="rijal-about__words" th:if="${narration['chainSuppliedBy'] == 'tusi'}">
+            <summary th:text="#{rijal.supplied.words}">His words</summary>
+            <p lang="ar" dir="rtl" class="arabic-text" th:each="entry : ${narration['chainSupplied']}"><th:block
+                th:text="${entry['words']}">وما ذكرته</th:block> <cite th:text="#{rijal.supplied.cite(${@localeDigits.of(entry['page'])})}">Wasa'il 30:134</cite></p>
+        </details>
         <button type="button" class="rijal-about__shut" popovertargetaction="hide"
                 th:attr="popovertarget='mashyakha-' + ${narration.id},aria-label=#{rijal.supplied.about.close}">&times;</button>
     </div>
@@ -474,12 +481,37 @@
         </th:block>
         <li th:if="${block['from'] != null}" class="rijal-tree__step">
             <div class="rijal-supplied">
-<button type="button" class="rijal-supplied__title" th:attr="popovertarget='mashyakha-' + ${narration.id}"
-                        th:text="${block['from'] == 'short'} ? #{rijal.supplied.short} : #{rijal.supplied.from}">From al-Ṣadūq's mashyakha</button>
-                <ol class="rijal-tree__line" th:insert="~{fragments/hadith-card :: rijalBlocks(${block['inside']})}"></ol>
+                <button type="button" class="rijal-supplied__title" th:attr="popovertarget='mashyakha-' + ${narration.id}"
+                        th:text="${block['from'] == 'short'} ? #{rijal.supplied.short} : #{${'rijal.supplied.from.' + narration['chainSuppliedBy']}}">From al-Ṣadūq's mashyakha</button>
+                <!--/* He gives several routes to this man and does not say which: one at a time, and none preferred. */-->
+                <span class="rijal-supplied__routes" role="group" th:if="${#lists.size(block['choices']) > 1}"
+                      th:aria-label="#{rijal.supplied.routes}">
+                    <span th:text="#{rijal.supplied.route}">Route</span>
+                    <button type="button" th:each="c, at : ${block['choices']}" th:attr="data-route-pick=${at.index},aria-pressed=${at.first},data-across=${narration['chainSuppliedWidths'][at.index]}"
+                            th:text="${@localeDigits.of(at.count)}">1</button>
+                </span>
+                <ol class="rijal-tree__line" th:each="choice, at : ${block['choices']}" th:attr="data-route=${at.index}"
+                    th:hidden="${!at.first}"><th:block th:insert="~{fragments/hadith-card :: rijalBlocks(${choice})}"></th:block></ol>
             </div>
         </li>
-        <li th:if="${block['link'] == null and block['from'] == null}" class="rijal-tree__step rijal-fork"
+        <!--/* Where the routes cross: every man once, in rows, with the lines drawn between them (core/Weave). */-->
+        <li th:if="${block['weave'] != null}" class="rijal-tree__step rijal-weave" th:with="w=${block['weave']}"
+            th:classappend="${block['open']} ? 'is-either'">
+            <span class="rijal-fork__or" th:if="${block['open']}" th:text="#{rijal.tree.either}">either / or</span>
+            <th:block th:each="row : ${w['rows']}">
+                <svg th:if="${!#lists.isEmpty(row['lines'])}" th:attr="viewBox='0 0 ' + ${w['columns']} + ' 10'" preserveAspectRatio="none" aria-hidden="true"><path
+                    th:each="l : ${row['lines']}" th:attr="d=${l['path']},data-low=${l['low']},data-high=${l['high']}"/></svg>
+                <ol class="rijal-weave__row" th:style="'grid-template-columns:repeat(' + ${w['columns']} + ',minmax(0,1fr))'">
+                    <li th:each="cell : ${row['cells']}" th:class="(${cell['link'] != null} ? 'rijal-weave-man' : 'rijal-weave-line') + (${cell['first']} ? ' is-first' : '')"
+                        th:style="'grid-column:' + ${cell['place']}" th:attr="data-step=${cell['link'] != null} ? ${cell['step']} : null,data-low=${cell['link'] == null} ? ${cell['low']} : null,data-high=${cell['link'] == null} ? ${cell['high']} : null,aria-hidden=${cell['link'] == null} ? 'true' : null">
+                        <ol th:if="${cell['link'] != null}"><th:block th:insert="~{fragments/hadith-card :: rijalNode(${cell['link']})}"></th:block></ol>
+                    </li>
+                </ol>
+            </th:block>
+            <svg th:attr="viewBox='0 0 ' + ${w['columns']} + ' 10'" preserveAspectRatio="none" aria-hidden="true"><path
+                th:each="l : ${w['floor']}" th:attr="d=${l['path']},data-low=${l['low']},data-high=${l['high']}"/></svg>
+        </li>
+        <li th:if="${block['link'] == null and block['from'] == null and block['weave'] == null}" class="rijal-tree__step rijal-fork"
             th:classappend="${block['meets']} ? ' is-meeting'">
             <span class="rijal-fork__or" th:if="${block['style'] == 'either'}" th:text="#{rijal.tree.either}">either / or</span>
             <ol class="rijal-fork__arms" th:classappend="${block['style'] == 'either'} ? ' is-either'"

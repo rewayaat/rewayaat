@@ -51,3 +51,22 @@ it and links to the entries, and the connector gives it apart, as `from_mashyakh
 
 `drawn.py SHARD OF` reads every tree back out of a running site's pages and compares each line in it with
 the stored chain. Run it after any change to `ChainShape`, `SuppliedRoutes` or the templates.
+
+## The mashyakha of al-Tusi
+
+His list is at the end of the Tahdhib and the Istibsar, in no volume we hold; it is taken from Wasa'il
+30:129-142, which copies it whole (`tusi1.py` compares two printed editions). `tusi2.py` holds the 45
+routes as written out by hand and checks that every man in them is named in the entry; `tusi_build.py`
+writes `src/main/resources/data/mashyakha-tusi.json`, which the app reads. A narration only points into it:
+`{list: "tusi", number, at}`. `tusi3.py` matches by the page of the man who opens the chain, `tusi4.py`
+frees openings with a stray word in them («ذلك محمد بن يعقوب»), `release5.py` makes the file `ship.py` takes.
+
+Al-Tusi says «ومن جملة ما ذكرته عن ...» of some routes, and does not say which narration came by which.
+They are shown one at a time and none is called the narration's own.
+
+`release5b.py`, `release5c.py` and `release5d.py` correct what the whole-route check found, in that order: lines the text
+does not have; «رويته عن أبي» in al-Saduq's entries, which is always his own father; and routes hung on the wrong man where
+a chain opens «وعنه عن» or «وبهذا الإسناد عن». What ships is `release5d.jsonl`. `drawn.py` compares every route
+from top to bottom, not pairs of men: a pair can be right in a route the book never gave.
+
+Every man has one box where that adds no such route (`core/Weave`); where it would, he keeps two.

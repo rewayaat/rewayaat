@@ -14,6 +14,7 @@ class ChainShapeTest {
     /** «0 (1|2) 3»: a split in brackets, its arms parted by «|», «?» for "or". */
     private static String drawn(List<ChainShape.Block> blocks) {
         return blocks.stream().map(b -> b.isMan() ? String.valueOf(b.step())
+                : b.woven() != null ? b.woven().steps().stream().map(String::valueOf).collect(Collectors.joining(" ", "{", "}"))
                 : (b.style().equals("either") ? "?" : "") + "(" + b.arms().stream()
                 .map(ChainShapeTest::drawn).collect(Collectors.joining("|")) + ")" + (b.meets() ? "" : "."))
                 .collect(Collectors.joining(" "));
@@ -68,9 +69,9 @@ class ChainShapeTest {
     }
 
     @Test
-    void routesThatCrossAreEachWrittenOutWhole() {
+    void whereRoutesCrossEveryManIsDrawnOnce() {
         // al-Kafi 3:382: the group's Ahmad took from both Muhammads, Ali's father from only one
-        assertEquals("(0 1 4|2 3 4|2 3 6) 5", shape(
+        assertEquals("{0 1 2 3 4 6} 5", shape(
                 List.of(l(1), l(4), l(3), l(4, 6), l(5), l(), l(7), l()), Map.of("same", List.of(l(5, 7)))));
     }
 
