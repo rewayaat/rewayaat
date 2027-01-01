@@ -2531,6 +2531,32 @@ def add_group_entries(documents, items):
     return counts
 
 
+def say_what_entries_are(documents, several_men):
+    """Mark each entry a book gives to several men, and count every page's entries as they stand.
+
+    «Entries on him» is not true of al-Kashshī's «Isḥāq b. Ismāʿīl, Ibrāhīm b. ʿAbda, al-Maḥmūdī ...»,
+    so the page says it is on them all. The counts are made where a page is first put together, and
+    12 pages that gave up an entry afterwards still said they had it. Runs last. Returns counts.
+    """
+    several_men, counts = set(several_men), Counter()
+    for doc in documents:
+        entries = doc.get("entries") or []
+        if doc.get("moved_to"):
+            continue
+        for entry in entries:
+            if entry.get("source_key") in several_men:
+                entry["several_men"] = True
+                counts["entries on several men, said to be so"] += 1
+        if (doc.get("entry_count") or 0) != len(entries):
+            doc["entry_count"] = len(entries)
+            counts["pages whose count of entries was wrong"] += 1
+        in_book = Counter(e["book"] for e in entries)
+        if any(e.get("book_entry_total") not in (None, in_book[e["book"]]) for e in entries):
+            mark_same_work(entries)
+            counts["pages whose entries were numbered wrongly"] += 1
+    return counts
+
+
 def english_overreaches(english, arabic):
     """Whether an English summary claims a grade, a madhhab or Kufa its Arabic does not."""
     if not english:
@@ -4200,6 +4226,7 @@ def main():
         counts[label] = n
     # After everything that reads a man's entries, so no grade, school or name is taken from a copy.
     counts.update(add_group_entries(documents, khoei_relations._data("kashshi_group_entries_2026-12-31.json")))
+    counts.update(say_what_entries_are(documents, khoei_relations._data("kashshi_several_men_2027-01-01.json")))
     for label, n in counts.most_common():
         print(f"  {n:7d}  {label}")
     print(f"  «quoting» lists that lost books grading him the other way: "
