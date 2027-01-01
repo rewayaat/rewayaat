@@ -477,7 +477,7 @@ public class HadithCardFactory {
         row.put("chainIds", String.join(",", everyone));
     }
 
-    /** Puts a label between each man in {@code joints} and the supplied steps under him. */
+    /** Sets the supplied steps under each man in {@code joints} apart, as a part of the tree with its own heading. */
     private static List<Map<String, Object>> labelled(List<Map<String, Object>> blocks, Set<Integer> joints,
                                                       boolean inArm) {
         List<Map<String, Object>> out = new ArrayList<>();
@@ -492,7 +492,9 @@ public class HadithCardFactory {
             }
             out.add(block);
             if (joints.contains(block.get("index")) && i + 1 < blocks.size()) {
-                out.add(Map.of("from", inArm ? "short" : "full"));
+                // Everything under him on this line is the supplied part.
+                out.add(Map.of("from", inArm ? "short" : "full", "inside", blocks.subList(i + 1, blocks.size())));
+                break;
             }
         }
         return out;

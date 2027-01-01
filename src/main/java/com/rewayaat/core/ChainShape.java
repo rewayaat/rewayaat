@@ -396,6 +396,8 @@ public final class ChainShape {
                 one.put("style", b.style());
                 one.put("meets", b.meets());
                 one.put("arms", b.arms().stream().map(a -> draw(a, links)).toList());
+                // How many stand side by side in each branch, so that it is given the room for them.
+                one.put("across", b.arms().stream().map(ChainShape::width).toList());
             }
             out.add(0, one);
         }

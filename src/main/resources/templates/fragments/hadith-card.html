@@ -338,14 +338,11 @@
     <p class="rijal__status" data-rijal-status role="status" hidden></p>
     <p class="rijal__status" th:if="${narration['chainUnsettled'] == true}"
        th:text="#{rijal.unsettled}">This chain splits, but the text does not show how its routes join.</p>
-    <p class="rijal__status" th:if="${narration['chainBlocks'] != null}" th:text="#{rijal.tree.hint}">Read down.</p>
-    <!--/* The steps the compiler left out of the narration and gave in his mashyakha. */-->
-    <p class="rijal__supplied" th:if="${narration['chainSupplied'] != null}">
-        <span class="rijal__supplied-key" aria-hidden="true"></span>
-        <span><th:block th:text="#{rijal.supplied.note}">The lighter steps are not printed with this narration.</th:block>
-<th:block th:each="entry, at : ${narration['chainSupplied']}"><th:block th:unless="${at.first}"> &middot; </th:block><a
-           th:href="${entry['href']}" th:text="#{rijal.supplied.entry(${@localeDigits.of(entry['number'])})}">Entry 12</a></th:block></span>
-    </p>
+    <p class="rijal__status" th:if="${narration['chainBlocks'] != null}"><th:block th:text="#{rijal.tree.hint}">Read down.</th:block>
+        <!--/* The steps the compiler left out of the narration and gave in his mashyakha. */-->
+        <th:block th:if="${narration['chainSupplied'] != null}"><th:block th:text="#{rijal.supplied.note}">The cream steps are from al-Ṣadūq's mashyakha:</th:block>
+        <th:block th:each="entry, at : ${narration['chainSupplied']}"><th:block th:unless="${at.first}">, </th:block><a
+           class="rijal__entry" th:href="${entry['href']}" th:text="#{rijal.supplied.entry(${@localeDigits.of(entry['number'])})}">entry 12</a></th:block>.</th:block></p>
     <th:block th:insert="~{fragments/hadith-card :: rijalDrawing(${narration}, ${narration.chainBook}, ${narration['chainCompiler']})}"></th:block>
     <!--/* The Imam the report rests on, where the isnād did not name him and
          the narration does. Below the chain rather than inside it: he is
@@ -469,14 +466,18 @@
             <li th:replace="~{fragments/hadith-card :: rijalNode(${block['link']})}"></li>
         </th:block>
         <li th:if="${block['from'] != null}" class="rijal-tree__step">
-            <span class="rijal-node rijal-node--from" th:text="${block['from'] == 'short'} ? #{rijal.supplied.short} : #{rijal.supplied.from}">From al-Ṣadūq's mashyakha</span>
+            <div class="rijal-supplied">
+                <span class="rijal-supplied__title" th:text="${block['from'] == 'short'} ? #{rijal.supplied.short} : #{rijal.supplied.from}">From al-Ṣadūq's mashyakha</span>
+                <ol class="rijal-tree__line" th:insert="~{fragments/hadith-card :: rijalBlocks(${block['inside']})}"></ol>
+            </div>
         </li>
         <li th:if="${block['link'] == null and block['from'] == null}" class="rijal-tree__step rijal-fork"
             th:classappend="${block['meets']} ? ' is-meeting'">
             <span class="rijal-fork__or" th:if="${block['style'] == 'either'}" th:text="#{rijal.tree.either}">either / or</span>
             <ol class="rijal-fork__arms" th:classappend="${block['style'] == 'either'} ? ' is-either'"
                 th:attr="aria-label=${@counts.of(#lists.size(block['arms']), 'rijal.tree.branches')}">
-                <li class="rijal-fork__arm" th:each="arm : ${block['arms']}">
+                <li class="rijal-fork__arm" th:each="arm, at : ${block['arms']}"
+                    th:style="${block['across'][at.index] > 1} ? 'flex-grow:' + ${block['across'][at.index]} : null">
                     <ol class="rijal-tree__line" th:insert="~{fragments/hadith-card :: rijalBlocks(${arm})}"></ol>
                 </li>
             </ol>

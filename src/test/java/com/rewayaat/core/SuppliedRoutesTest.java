@@ -49,4 +49,14 @@ class SuppliedRoutesTest {
         assertThat(SuppliedRoutes.of(narration(Map.of("at", 0, "people", List.of(man("أبي")),
                 "to", List.of())))).isEmpty();
     }
+
+    @Test
+    void eachBranchIsGivenRoomForTheMenSideBySideInIt() {
+        // One branch of one man, and one that itself splits in two.
+        List<ChainShape.Block> blocks = ChainShape.blocks(Map.of("at", List.of(0, 1, 2, 3, 4),
+                "to", List.of(List.of(4), List.of(3), List.of(3), List.of(4), List.of())), List.of(0, 1, 2, 3, 4));
+        List<Map<String, Object>> drawn = ChainShape.draw(blocks, List.of(man("أ"), man("ب"), man("ج"), man("د"), man("ه")));
+
+        assertThat(drawn.get(1).get("across")).isEqualTo(List.of(1, 2));
+    }
 }

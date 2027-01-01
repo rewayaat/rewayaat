@@ -14979,11 +14979,6 @@ a.rijal-link__words:focus-visible {
     padding-block-start: var(--stem);
 }
 
-/* A branch with branches of its own needs their room. */
-.rijal-fork__arm:has(.rijal-fork__arm:nth-child(2)) { flex-grow: 2; }
-.rijal-fork__arm:has(.rijal-fork__arm:nth-child(3)) { flex-grow: 3; }
-.rijal-fork__arm:has(.rijal-fork__arm:nth-child(4)) { flex-grow: 4; }
-
 /* The bottom of a fork is always joined: the branches come down to one man, or to the book.
    Its top is joined only where they all left the same man. */
 .rijal-fork__arm > .rijal-tree__line::after {
@@ -16523,55 +16518,76 @@ div.ledger__cell {
     font-size: 0.72rem;
 }
 
-/* The steps al-Ṣadūq gives in his mashyakha and not with the narration: lighter than the printed ones. */
-.is-supplied > .rijal-node {
-    background: rgba(255, 255, 255, 0.07);
-    border-color: rgba(243, 229, 184, 0.22);
-    box-shadow: none;
+/* What al-Ṣadūq gives in his mashyakha and not with the narration: a part of the tree set apart by
+   its frame and heading, and its boxes cream where the printed chain's are blue. */
+.rijal-supplied {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.55rem 0.4rem 0.6rem;
+    border: 2px dashed rgba(243, 229, 184, 0.6);
+    border-radius: 14px;
+    background: rgba(243, 229, 184, 0.09);
 }
 
-.is-supplied > .rijal-node .rijal-node__ar.arabic-text { color: rgba(255, 255, 255, 0.82); }
+/* The boxes keep to the frame, as they do to a branch. */
+.rijal-supplied > .rijal-tree__line {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+}
+
+.rijal-supplied__title {
+    margin-block-end: 0.15rem;
+    color: #f3e5b8;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.rijal-fork .rijal-supplied { padding-inline: 0.15rem; }
+.rijal-fork .rijal-supplied__title { font-size: 0.74rem; }
+
+/* The line goes on through the frame: from the heading down, and out at the bottom of a fork. */
+.rijal-supplied > .rijal-tree__line > .rijal-tree__step:first-child::before,
+.rijal-supplied:has(> .rijal-tree__line > .rijal-fork:last-child)::after {
+    content: "";
+    flex: none;
+    height: 0.9rem;
+    border-inline-start: var(--stroke);
+}
+
+.rijal-supplied:has(> .rijal-tree__line > .rijal-fork:last-child) { padding-block-end: 0; }
+
+.is-supplied > .rijal-node {
+    border-color: #d9c183;
+    background: #f7eed6;
+    color: #12243d;
+}
+
+.is-supplied > .rijal-node .rijal-node__ar.arabic-text { color: #12243d; }
+.is-supplied > .rijal-node .rijal-node__who,
+.is-supplied > .rijal-node .rijal-node__one { color: #5a4712; }
 
 .is-supplied > a.rijal-node:hover,
-.is-supplied > a.rijal-node:focus-visible { background: rgba(255, 255, 255, 0.14); }
+.is-supplied > a.rijal-node:focus-visible,
+.is-supplied > details.rijal-node:hover { background: #fffaea; color: #12243d; }
 
-.rijal-node--from {
-    width: auto;
-    max-width: 15rem;
-    padding: 0.2rem 0.8rem;
-    border-radius: 99px;
-    border-color: rgba(200, 162, 61, 0.65);
-    background: transparent;
-    box-shadow: none;
-    color: var(--gold-soft, #f3e5b8);
-    font-size: 0.74rem;
-    line-height: 1.5;
-}
+.rijal .is-supplied > a.rijal-node.is-same-man { background-color: #ffe9a8 !important; }
 
-/* «narrated by» stands before a man, not before this label. */
-.rijal-tree > .rijal-tree__line > .rijal-tree__step:first-child:not(.rijal-fork) + .rijal-tree__step:has(> .rijal-node--from)::after {
+.is-supplied > .rijal-node--unknown,
+.is-supplied > .rijal-node--several,
+.is-supplied > .rijal-node--collective { background: #e9dfc4; border-color: #a58a44; }
+
+/* «narrated by» stands before a man, not before this frame. */
+.rijal-tree > .rijal-tree__line > .rijal-tree__step:first-child:not(.rijal-fork) + .rijal-tree__step:has(> .rijal-supplied)::after {
     content: none;
 }
 
-.rijal__supplied {
-    display: flex;
-    gap: 0.55rem;
-    margin: 0.5rem 0 0.9rem;
-    font-size: 0.8rem;
-    line-height: 1.5;
-}
-
-.rijal__supplied-key {
-    flex: none;
-    width: 1.5rem;
-    height: 0.95rem;
-    margin-top: 0.15rem;
-    border: 1px solid rgba(243, 229, 184, 0.35);
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.07);
-}
-
-.rijal__supplied a { color: var(--gold, #c8a23d); white-space: nowrap; }
+.rijal__entry { color: var(--gold, #c8a23d); white-space: nowrap; }
 
 /* The Imam the report rests on, where the isnād did not name him. Below the chain and
    quieter than a step, because he is not one: he stands in the narration's own words. */
