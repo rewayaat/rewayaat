@@ -154,8 +154,11 @@ public class HadithCardFactory {
         row.put("tagSlugs", tagSlugs(source));
         row.put("similarCount", source.get("llm_similar") instanceof List<?> l ? l.size() : 0);
         row.put("shareUrl", baseUrl + "/hadith/" + id);
-        addChain(row, KulayniGroups.name(source.get("chain_people"), str(source.get("book")),
-                str(source.get("arabic")), locale.prefix()), source.get(ChainShape.FIELD),
+        Object steps = KulayniGroups.name(source.get("chain_people"), str(source.get("book")), str(source.get("arabic")), locale.prefix());
+        for (String chain : List.of("arabicChain", "englishChain")) {
+            row.computeIfPresent(chain, (key, html) -> KulayniGroups.mark(str(html), steps));
+        }
+        addChain(row, steps, source.get(ChainShape.FIELD),
                 arabicBody, locale);
         addMoreChains(row, source, locale);
         addSuppliedRoutes(row, source, locale);
@@ -624,11 +627,8 @@ public class HadithCardFactory {
             } else if (block.get("choices") instanceof List<?> choices) {
                 block.put("choices", choices.stream().map(c -> withMembers((List<?>) c, everyone, locale)).toList());
             } else if (block.get("link") instanceof Map<?, ?> link && link.get("members") instanceof List<?> members) {
-                Map<String, Object> group = new LinkedHashMap<>();
-                link.forEach((k, v) -> group.put(String.valueOf(k), v));
-                group.remove("members");
-                group.put("listed", true);
-                block.put("link", group);
+                // «عدة من أصحابنا» is a phrase, not a man: it heads the frame its men stand in, and has no box.
+                out.remove(out.size() - 1);
                 List<Map<String, Object>> steps = new ArrayList<>();
                 for (Object one : members) {
                     Map<?, ?> member = (Map<?, ?>) one;
@@ -645,7 +645,7 @@ public class HadithCardFactory {
                 fork.put("meets", true);
                 fork.put("arms", arms);
                 fork.put("across", arms.stream().map(a -> 1).toList());
-                out.add(new LinkedHashMap<>(Map.of("from", "full", "by", "group", "choices", List.of(List.of(fork)))));
+                out.add(new LinkedHashMap<>(Map.of("from", "full", "by", "group", "words", str(link.get("words")), "choices", List.of(List.of(fork)))));
             }
         }
         return out;

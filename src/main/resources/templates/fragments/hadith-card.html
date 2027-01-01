@@ -490,7 +490,9 @@
             <li th:replace="~{fragments/hadith-card :: rijalNode(${block['link']})}"></li>
         </th:block>
         <li th:if="${block['from'] != null}" class="rijal-tree__step">
-            <div class="rijal-supplied">
+            <div class="rijal-supplied" th:classappend="${block['by'] == 'group'} ? 'rijal-supplied--group'">
+                <span class="rijal-supplied__phrase arabic-text" dir="rtl" lang="ar" th:if="${block['by'] == 'group'}"
+                      th:text="${block['words']}">عدة من أصحابنا</span>
                 <button type="button" class="rijal-supplied__title" th:if="${block['by'] == 'group'}"
                         th:attr="popovertarget='group-' + ${narration.id}" th:text="#{rijal.supplied.from.group}">Al-Kulaynī's own list</button>
                 <button type="button" class="rijal-supplied__title" th:if="${block['by'] == null}" th:attr="popovertarget='mashyakha-' + ${narration.id}"
@@ -550,7 +552,7 @@
         <span class="rijal-node" th:if="${href == null and !more}" th:title="${link.words}"
               th:classappend="'rijal-node--' + ${link.kind}">
             <span class="rijal-node__ar arabic-text" dir="rtl" lang="ar" th:text="${link.words}">words</span>
-            <span class="rijal-node__who" th:if="${link.kind == 'collective'}" th:text="${link['listed']} ? #{rijal.group.below} : #{rijal.collective}">Not named in the chain</span>
+            <span class="rijal-node__who" th:if="${link.kind == 'collective'}" th:text="#{rijal.collective}">Not named in the chain</span>
             <span class="rijal-node__who" th:if="${link.kind == 'gap'}" th:text="#{rijal.gap}">Names left out here</span>
             <span class="rijal-node__who" th:if="${link.kind == 'backref'}"><th:block
                 th:text="${link['quotedFrom'] != null} ? #{rijal.backref.quoted} : #{rijal.backref.unknown}">The chain before</th:block>
