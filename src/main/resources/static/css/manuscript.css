@@ -15058,6 +15058,72 @@ a.rijal-link__words:focus-visible {
     transform: translateX(-50%);
 }
 
+/* Where the routes cross (core/Weave): rows of boxes, and the lines between two rows in an
+   svg stretched to their width. Its ends meet the boxes' middles, which the grid sets. */
+.rijal-tree__step + .rijal-weave::before { content: none; }
+
+.rijal-weave > svg {
+    display: block;
+    width: 100%;
+    height: 2.4rem;
+    overflow: visible;
+}
+
+[dir="rtl"] .rijal-weave > svg { transform: scaleX(-1); }
+
+.rijal-weave path {
+    fill: none;
+    stroke: var(--rijal-line);
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+    transition: stroke 140ms ease, opacity 140ms ease;
+}
+
+.rijal-weave__row {
+    display: grid;
+    width: 100%;
+}
+
+.rijal-weave-man { min-width: 0; padding-inline: 0.22rem; }
+
+.rijal-weave-man > ol,
+.rijal-weave-man .rijal-tree__step { height: 100%; }
+
+.rijal-weave-man .rijal-node {
+    flex: 1 1 auto;
+    padding-inline: 0.25rem;
+}
+
+.rijal-weave svg + .rijal-weave__row > .rijal-weave-man:not(.is-first) .rijal-node::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    border: 6px solid transparent;
+    border-block-start: 8px solid var(--gold, #c8a23d);
+    border-block-end: 0;
+    transform: translateX(-50%);
+}
+
+.rijal-weave-line {
+    justify-self: center;
+    border-inline-start: var(--stroke);
+    transition: border-color 140ms ease, opacity 140ms ease;
+}
+
+.rijal-weave.is-either { --stroke: 2px dashed rgba(200, 162, 61, 0.7); }
+.rijal-weave > .rijal-fork__or { margin-block-end: 0.5rem; }
+.rijal-weave.is-either path { stroke-dasharray: 5 4; }
+
+/* Pointing at a man brings out his own lines. */
+.rijal-weave.is-tracing :is(path, .rijal-weave-line) { opacity: 0.3; }
+
+.rijal-weave.is-tracing :is(path, .rijal-weave-line).is-on {
+    opacity: 1;
+    stroke: #ffe08a;
+    border-color: #ffe08a;
+}
+
 .rijal-fork__or {
     padding: 0.05rem 0.6rem;
     border: 1px dashed rgba(200, 162, 61, 0.8);

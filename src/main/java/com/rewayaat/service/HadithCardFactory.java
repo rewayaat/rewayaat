@@ -5,6 +5,7 @@ import com.rewayaat.core.CorpusKinds;
 import com.rewayaat.core.ChainLinks;
 import com.rewayaat.core.ChainShape;
 import com.rewayaat.core.SuppliedRoutes;
+import com.rewayaat.core.Weave;
 import com.rewayaat.core.Compilers;
 import com.rewayaat.core.HadithDisplaySegmenter;
 import com.rewayaat.core.ImamInBody;
@@ -17,7 +18,6 @@ import org.springframework.stereotype.Component;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -310,6 +310,20 @@ public class HadithCardFactory {
                 links.add(link);
             }
         }
+        // A man the chain comes back to has one box in the tree, and is one man in the summary.
+        int again = 0;
+        for (Set<Integer> same : ChainShape.printedTwice(shape)) {
+            for (int i : same.stream().skip(1).filter(i -> i < links.size()).toList()) {
+                again++;
+                switch (str(links.get(i).get("kind"))) {
+                    case "imam" -> imams--;
+                    case "man" -> identified--;
+                    case "several" -> several--;
+                    case "unknown" -> notFound--;
+                    default -> again--;
+                }
+            }
+        }
         for (int i = 0; i < links.size(); i++) {
             boolean below = i + 1 < links.size() && (Boolean) links.get(i + 1).get("weak");
             links.get(i).put("open", (Boolean) links.get(i).get("weak") || below);
@@ -365,7 +379,7 @@ public class HadithCardFactory {
         // The rail badge used to count only the steps the cutter called names, so a chain
         // written out as the fourteen — every step of it an Imam — showed 3 beside a panel
         // whose first words are "9 links". The badge counts what the panel draws.
-        row.put("chainNamed", links.size() - gaps);
+        row.put("chainNamed", links.size() - gaps - again);
         row.put("chainGaps", gaps);
         row.put("chainNames", named);
         row.put("chainIdentified", identified);
@@ -429,29 +443,15 @@ public class HadithCardFactory {
                 || !(row.get("chain") instanceof List<?> printed)) {
             return;
         }
-        // Where al-Ṭūsī gives a man several routes, the first is drawn and the others wait behind it.
-        List<Map<?, ?>> routes = new ArrayList<>();
-        Map<Integer, List<Map<?, ?>>> others = new LinkedHashMap<>();
-        for (Map<?, ?> route : all) {
-            int at = ((Number) route.get("at")).intValue();
-            if (route.get("list") != null && routes.stream().anyMatch(r -> ((Number) r.get("at")).intValue() == at)) {
-                others.computeIfAbsent(at, k -> new ArrayList<>()).add(route);
-            } else {
-                routes.add(route);
-            }
-        }
-        List<Map<String, Object>> links = new ArrayList<>();
+        // Al-Ṣadūq's routes to one man are one picture. Al-Ṭūsī's are offered one at a time.
+        Map<Integer, List<List<Map<?, ?>>>> frames = new LinkedHashMap<>();
         List<Map<String, Object>> entries = new ArrayList<>();
-        Set<Integer> joints = new HashSet<>();
-        for (Map<?, ?> route : routes) {
-            List<Map<String, Object>> men = suppliedMen(route, locale);
-            if (men == null) {
-                return;
-            }
-            links.addAll(men);
-            joints.add(((Number) route.get("at")).intValue());
-        }
         for (Map<?, ?> route : all) {
+            List<List<Map<?, ?>>> choices = frames.computeIfAbsent(((Number) route.get("at")).intValue(), k -> new ArrayList<>());
+            if (choices.isEmpty() || route.get("list") != null) {
+                choices.add(new ArrayList<>());
+            }
+            choices.get(choices.size() - 1).add(route);
             String entry = str(route.get("entry"));
             String number = str(route.get("number"));
             if (entries.stream().noneMatch(e -> number.equals(e.get("number")))) {
@@ -460,62 +460,108 @@ public class HadithCardFactory {
                         : Map.of("number", number, "words", str(route.get("words")), "page", str(route.get("page"))));
             }
         }
-        int before = links.size();
-        for (Object link : printed) {
-            @SuppressWarnings("unchecked")
-            Map<String, Object> own = (Map<String, Object>) link;
-            links.add(own);
+        Set<String> everyone = new LinkedHashSet<>(List.of(str(row.get("chainIds")).split(",")));
+        Map<Object, List<List<Map<String, Object>>>> drawn = new LinkedHashMap<>();
+        for (Map.Entry<Integer, List<List<Map<?, ?>>>> frame : frames.entrySet()) {
+            List<List<Map<String, Object>>> choices = new ArrayList<>();
+            for (List<Map<?, ?>> routes : frame.getValue()) {
+                List<Map<String, Object>> one = suppliedTree(routes, printed.get(frame.getKey()), everyone, locale);
+                if (one == null) {
+                    return;
+                }
+                choices.add(one);
+            }
+            drawn.put(frame.getKey(), choices);
         }
-        List<ChainShape.Block> blocks = ChainShape.blocks(
-                SuppliedRoutes.joined(routes, source.get(ChainShape.FIELD), printed.size()),
-                SuppliedRoutes.offsets(links.size()));
-        if (blocks == null) {
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> tree = labelled((List<Map<String, Object>>) row.get("chainBlocks"), drawn, false);
+        // A man inside a crossing has no place under him for his route, and a note about an outlined
+        // part would then speak of nothing.
+        if (frames(tree) < drawn.size()) {
             return;
         }
-        int width = ChainShape.width(blocks);
-        // How many stand side by side with each route shown, so that a narrow one is not given a wide one's room.
-        int own = Math.max(1, ChainShape.width(ChainShape.blocks(SuppliedRoutes.joined(List.of(),
-                source.get(ChainShape.FIELD), printed.size()), SuppliedRoutes.offsets(printed.size()))));
-        List<Integer> widths = new ArrayList<>(List.of(width));
-        Set<String> everyone = new LinkedHashSet<>(List.of(str(row.get("chainIds")).split(",")));
-        links.forEach(l -> everyone.add(str(l.get("person"))));
-        Map<Integer, List<List<Map<String, Object>>>> waiting = new LinkedHashMap<>();
-        for (Map.Entry<Integer, List<Map<?, ?>>> one : others.entrySet()) {
-            List<List<Map<String, Object>>> drawn = new ArrayList<>();
-            for (Map<?, ?> route : one.getValue()) {
-                List<Map<String, Object>> men = suppliedMen(route, locale);
-                if (men == null) {
-                    return;
-                }
-                men.add(links.get(before + one.getKey()));
-                Map<String, Object> alone = new LinkedHashMap<>();
-                route.forEach((k, v) -> alone.put(String.valueOf(k), v));
-                alone.put("at", 0);
-                List<ChainShape.Block> its = ChainShape.blocks(SuppliedRoutes.joined(List.of(alone), null, 1),
-                        SuppliedRoutes.offsets(men.size()));
-                if (its == null) {
-                    return;
-                }
-                widths.add(own > 1 ? Math.max(width, ChainShape.width(its)) : ChainShape.width(its));
-                men.forEach(l -> everyone.add(str(l.get("person"))));
-                // He is drawn already, over them all.
-                drawn.add(ChainShape.draw(its, men).stream().skip(1).toList());
-            }
-            waiting.put(before + one.getKey(), drawn);
+        int most = drawn.values().stream().mapToInt(List::size).max().orElse(1);
+        List<Integer> widths = new ArrayList<>();
+        for (int k = 0; k < most; k++) {
+            widths.add(across(tree, k));
         }
-        Set<Integer> at = joints.stream().map(j -> before + j).collect(Collectors.toSet());
-        row.put("chainBlocks", labelled(ChainShape.draw(blocks, links), at, waiting, false));
-        row.put("chainWidth", width);
+        row.put("chainBlocks", tree);
+        row.put("chainWidth", widths.get(0));
         row.put("chainSupplied", entries);
         row.put("chainSuppliedWidths", widths);
-        row.put("chainSuppliedBy", routes.get(0).get("list") == null ? "saduq" : SuppliedRoutes.TUSI);
-        row.put("chainSuppliedOpen", !others.isEmpty());
+        row.put("chainSuppliedBy", all.get(0).get("list") == null ? "saduq" : SuppliedRoutes.TUSI);
+        row.put("chainSuppliedOpen", most > 1);
         // «Reached al-Faqīh through two narrators» would be said over a tree that shows six.
         row.remove("chainNarrators");
         row.remove("chainRoutes");
         row.remove("chainRoutesFrom");
         everyone.remove("");
         row.put("chainIds", String.join(",", everyone));
+    }
+
+    /** The routes to one man as one drawing under him, each of their men in one box; null where they cannot be drawn. */
+    private static List<Map<String, Object>> suppliedTree(List<Map<?, ?>> routes, Object man, Set<String> everyone,
+                                                          PageLocale locale) {
+        List<Map<String, Object>> links = new ArrayList<>();
+        List<Map<?, ?>> here = new ArrayList<>();
+        for (Map<?, ?> route : routes) {
+            List<Map<String, Object>> men = suppliedMen(route, locale);
+            if (men == null) {
+                return null;
+            }
+            links.addAll(men);
+            Map<String, Object> moved = new LinkedHashMap<>();
+            route.forEach((k, v) -> moved.put(String.valueOf(k), v));
+            moved.put("at", 0);
+            here.add(moved);
+        }
+        links.forEach(l -> everyone.add(str(l.get("person"))));
+        @SuppressWarnings("unchecked")
+        Map<String, Object> above = (Map<String, Object>) man;
+        links.add(above);
+        Map<String, Object> shape = SuppliedRoutes.joined(here, null, 1);
+        List<Integer> offsets = SuppliedRoutes.offsets(links.size());
+        List<String> who = new ArrayList<>();
+        for (int i = 0; i < links.size(); i++) {
+            String person = str(links.get(i).get("person"));
+            who.add(person.isEmpty() || i == links.size() - 1 ? "step " + i : person);
+        }
+        for (Set<Integer> same : ChainShape.printedTwice(shape)) {
+            same.forEach(i -> who.set(i, who.get(same.iterator().next())));
+        }
+        Weave.Merged once = Weave.merge(who, ChainShape.takesFrom(shape, offsets));
+        List<Map<String, Object>> men = once.steps().stream().map(links::get).toList();
+        List<List<Integer>> either = ChainShape.alternatives(shape).stream()
+                .map(g -> g.stream().map(once.steps()::indexOf).filter(i -> i >= 0).toList()).toList();
+        List<ChainShape.Block> blocks = ChainShape.blocks(Map.of("at", SuppliedRoutes.offsets(men.size()),
+                "to", once.to().stream().map(List::copyOf).toList(), "alt", either), SuppliedRoutes.offsets(men.size()));
+        // He is drawn already, over them all.
+        return blocks == null ? null : ChainShape.draw(blocks, men).stream().skip(1).toList();
+    }
+
+    private static int frames(List<?> blocks) {
+        return blocks.stream().map(b -> (Map<?, ?>) b).mapToInt(b -> b.containsKey("from") ? 1
+                : b.get("arms") instanceof List<?> arms ? arms.stream().mapToInt(a -> frames((List<?>) a)).sum() : 0).sum();
+    }
+
+    /** How many stand side by side, with route {@code choice} shown where there is a choice. */
+    private static int across(List<?> blocks, int choice) {
+        int widest = 1;
+        for (Object item : blocks) {
+            Map<?, ?> block = (Map<?, ?>) item;
+            int here = 1;
+            if (block.get("arms") instanceof List<?> arms) {
+                here = arms.stream().mapToInt(a -> across((List<?>) a, choice)).sum();
+            } else if (block.get("choices") instanceof List<?> choices) {
+                here = across((List<?>) choices.get(Math.min(choice, choices.size() - 1)), choice);
+            } else if (block.get("weave") instanceof Map<?, ?> weave) {
+                @SuppressWarnings("unchecked")
+                Map<String, Object> drawn = (Map<String, Object>) weave;
+                here = Weave.width(drawn);
+            }
+            widest = Math.max(widest, here);
+        }
+        return widest;
     }
 
     /** A route's men as links, or null where one could not be made. */
@@ -535,28 +581,24 @@ public class HadithCardFactory {
         return out;
     }
 
-    /** Sets the supplied steps under each man in {@code joints} apart, as a part of the tree with its own heading. */
-    private static List<Map<String, Object>> labelled(List<Map<String, Object>> blocks, Set<Integer> joints,
-                                                      Map<Integer, List<List<Map<String, Object>>>> waiting,
-                                                      boolean inArm) {
+    /** Sets the supplied routes under each man they lead to, as a part of the tree with its own heading. */
+    private static List<Map<String, Object>> labelled(List<Map<String, Object>> blocks,
+                                                      Map<Object, List<List<Map<String, Object>>>> routes, boolean inArm) {
         List<Map<String, Object>> out = new ArrayList<>();
-        for (int i = 0; i < blocks.size(); i++) {
-            Map<String, Object> block = new LinkedHashMap<>(blocks.get(i));
+        for (Map<String, Object> plain : blocks) {
+            Map<String, Object> block = new LinkedHashMap<>(plain);
             if (block.get("arms") instanceof List<?> arms) {
-                block.put("arms", arms.stream().map(arm -> {
+                List<List<Map<String, Object>>> lines = arms.stream().map(arm -> {
                     @SuppressWarnings("unchecked")
                     List<Map<String, Object>> line = (List<Map<String, Object>>) arm;
-                    return labelled(line, joints, waiting, true);
-                }).toList());
+                    return labelled(line, routes, true);
+                }).toList();
+                block.put("arms", lines);
+                block.put("across", lines.stream().map(line -> across(line, 0)).toList());
             }
             out.add(block);
-            if (joints.contains(block.get("index")) && i + 1 < blocks.size()) {
-                // Everything under him on this line is the supplied part.
-                List<List<Map<String, Object>>> choices = new ArrayList<>();
-                choices.add(blocks.subList(i + 1, blocks.size()));
-                choices.addAll(waiting.getOrDefault(block.get("index"), List.of()));
-                out.add(Map.of("from", inArm ? "short" : "full", "choices", choices));
-                break;
+            if (routes.containsKey(block.get("index"))) {
+                out.add(Map.of("from", inArm ? "short" : "full", "choices", routes.get(block.get("index"))));
             }
         }
         return out;

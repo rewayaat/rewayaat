@@ -494,7 +494,24 @@
                     th:hidden="${!at.first}"><th:block th:insert="~{fragments/hadith-card :: rijalBlocks(${choice})}"></th:block></ol>
             </div>
         </li>
-        <li th:if="${block['link'] == null and block['from'] == null}" class="rijal-tree__step rijal-fork"
+        <!--/* Where the routes cross: every man once, in rows, with the lines drawn between them (core/Weave). */-->
+        <li th:if="${block['weave'] != null}" class="rijal-tree__step rijal-weave" th:with="w=${block['weave']}"
+            th:classappend="${block['open']} ? 'is-either'">
+            <span class="rijal-fork__or" th:if="${block['open']}" th:text="#{rijal.tree.either}">either / or</span>
+            <th:block th:each="row : ${w['rows']}">
+                <svg th:if="${!#lists.isEmpty(row['lines'])}" th:attr="viewBox='0 0 ' + ${w['columns']} + ' 10'" preserveAspectRatio="none" aria-hidden="true"><path
+                    th:each="l : ${row['lines']}" th:attr="d=${l['path']},data-low=${l['low']},data-high=${l['high']}"/></svg>
+                <ol class="rijal-weave__row" th:style="'grid-template-columns:repeat(' + ${w['columns']} + ',minmax(0,1fr))'">
+                    <li th:each="cell : ${row['cells']}" th:class="(${cell['link'] != null} ? 'rijal-weave-man' : 'rijal-weave-line') + (${cell['first']} ? ' is-first' : '')"
+                        th:style="'grid-column:' + ${cell['place']}" th:attr="data-step=${cell['link'] != null} ? ${cell['step']} : null,data-low=${cell['link'] == null} ? ${cell['low']} : null,data-high=${cell['link'] == null} ? ${cell['high']} : null,aria-hidden=${cell['link'] == null} ? 'true' : null">
+                        <ol th:if="${cell['link'] != null}"><th:block th:insert="~{fragments/hadith-card :: rijalNode(${cell['link']})}"></th:block></ol>
+                    </li>
+                </ol>
+            </th:block>
+            <svg th:attr="viewBox='0 0 ' + ${w['columns']} + ' 10'" preserveAspectRatio="none" aria-hidden="true"><path
+                th:each="l : ${w['floor']}" th:attr="d=${l['path']},data-low=${l['low']},data-high=${l['high']}"/></svg>
+        </li>
+        <li th:if="${block['link'] == null and block['from'] == null and block['weave'] == null}" class="rijal-tree__step rijal-fork"
             th:classappend="${block['meets']} ? ' is-meeting'">
             <span class="rijal-fork__or" th:if="${block['style'] == 'either'}" th:text="#{rijal.tree.either}">either / or</span>
             <ol class="rijal-fork__arms" th:classappend="${block['style'] == 'either'} ? ' is-either'"

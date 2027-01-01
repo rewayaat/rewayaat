@@ -278,4 +278,25 @@
         pick.closest(".rijal-tree").style.setProperty("--across", pick.getAttribute("data-across"));
         centre(pick.closest(".rijal"));
     });
+
+    /* Where routes cross, pointing at a man, or tabbing to him, brings out the lines that are his. */
+    function trace(event) {
+        var man = event.target.closest && event.target.closest(".rijal-weave-man");
+        document.querySelectorAll(".rijal-weave.is-tracing").forEach(function (weave) {
+            if (!man || !weave.contains(man)) {
+                weave.classList.remove("is-tracing");
+            }
+        });
+        if (!man) {
+            return;
+        }
+        var step = man.getAttribute("data-step");
+        var weave = man.closest(".rijal-weave");
+        weave.classList.add("is-tracing");
+        weave.querySelectorAll("[data-low]").forEach(function (line) {
+            line.classList.toggle("is-on", line.getAttribute("data-low") === step || line.getAttribute("data-high") === step);
+        });
+    }
+    document.addEventListener("pointerover", trace);
+    document.addEventListener("focusin", trace);
 }());
