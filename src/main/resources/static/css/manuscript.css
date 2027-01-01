@@ -14979,11 +14979,6 @@ a.rijal-link__words:focus-visible {
     padding-block-start: var(--stem);
 }
 
-/* A branch with branches of its own needs their room. */
-.rijal-fork__arm:has(.rijal-fork__arm:nth-child(2)) { flex-grow: 2; }
-.rijal-fork__arm:has(.rijal-fork__arm:nth-child(3)) { flex-grow: 3; }
-.rijal-fork__arm:has(.rijal-fork__arm:nth-child(4)) { flex-grow: 4; }
-
 /* The bottom of a fork is always joined: the branches come down to one man, or to the book.
    Its top is joined only where they all left the same man. */
 .rijal-fork__arm > .rijal-tree__line::after {
@@ -16522,6 +16517,112 @@ div.ledger__cell {
     border-style: dashed;
     font-size: 0.72rem;
 }
+
+/* What al-Ṣadūq gives in his mashyakha and not with the narration: a part of the tree set apart by
+   its frame and heading. */
+.rijal-supplied {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.55rem 0.4rem 0.6rem;
+    border: 2px dashed rgba(243, 229, 184, 0.6);
+    border-radius: 14px;
+    background: rgba(243, 229, 184, 0.09);
+}
+
+/* The boxes keep to the frame, as they do to a branch. */
+.rijal-supplied > .rijal-tree__line {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+}
+
+.rijal-supplied__title {
+    margin: 0 0 0.15rem;
+    padding: 0.1rem 0.25rem;
+    border: 0;
+    background: none;
+    color: #f3e5b8;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+}
+
+.rijal-supplied__title:hover { color: #fff; }
+
+.rijal-supplied__title:focus-visible {
+    outline: 2px solid var(--gold, #c8a23d);
+    border-radius: 4px;
+}
+
+/* Opens in the browser's top layer, so the tree's own scrolling cannot cut it off. */
+.rijal-about {
+    box-sizing: border-box;
+    width: min(20rem, calc(100vw - 2rem));
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--gold, #c8a23d);
+    border-radius: 12px;
+    background: #fffdf6;
+    box-shadow: 0 18px 40px -12px rgba(6, 14, 28, 0.6);
+    color: #1c2b42;
+    font-size: 0.88rem;
+    line-height: 1.55;
+}
+
+.rijal-about p { margin: 0.35rem 0 0; color: inherit; }
+
+.rijal-about__title { display: block; padding-inline-end: 1.5rem; font-size: 0.95rem; }
+
+.rijal-about__shut {
+    position: absolute;
+    top: 0.35rem;
+    inset-inline-end: 0.45rem;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Beside the heading where the browser can; in the middle of the screen where it cannot. */
+@supports (position-area: bottom) {
+    .rijal-about {
+        position-area: bottom;
+        position-try-fallbacks: flip-block;
+        margin: 0.4rem;
+    }
+}
+
+.rijal-fork .rijal-supplied { padding-inline: 0.15rem; }
+.rijal-fork .rijal-supplied__title { font-size: 0.74rem; }
+
+/* The line goes on through the frame: from the heading down, and out at the bottom of a fork. */
+.rijal-supplied > .rijal-tree__line > .rijal-tree__step:first-child::before,
+.rijal-supplied:has(> .rijal-tree__line > .rijal-fork:last-child)::after {
+    content: "";
+    flex: none;
+    height: 0.9rem;
+    border-inline-start: var(--stroke);
+}
+
+.rijal-supplied:has(> .rijal-tree__line > .rijal-fork:last-child) { padding-block-end: 0; }
+
+/* «narrated by» stands before a man, not before this frame. */
+.rijal-tree > .rijal-tree__line > .rijal-tree__step:first-child:not(.rijal-fork) + .rijal-tree__step:has(> .rijal-supplied)::after {
+    content: none;
+}
+
+.rijal__entry { color: var(--gold, #c8a23d); white-space: nowrap; }
 
 /* The Imam the report rests on, where the isnād did not name him. Below the chain and
    quieter than a step, because he is not one: he stands in the narration's own words. */

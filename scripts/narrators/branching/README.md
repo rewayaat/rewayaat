@@ -40,3 +40,14 @@ them directly: build twice with the same code, on the chains before and after (`
 link; `imams_apply.py` adds what was read by hand. A place in a run of Imams outranks the name printed
 there («محمد بن علي» is two of them). «عن أبيه عن جده» is the first man's own grandfather: al-Kafi 1:155
 says so («وحديث أبي حديث جدي، وحديث جدي حديث الحسين»), and so does every bare chain that goes on past him.
+
+## The mashyakha of al-Faqih
+
+Al-Saduq opens a narration with the man he quotes, and gives his own route to that man once, at the end
+of the book. `supplied_apply.py` (on `masha.py`, `masha2.py`, `supplied.py`, `supplied2.py`) finds the
+entry for each opening and writes `chain_supplied`; `release4.py` lays it over the live chains as whole
+records, which is what `ship.py --want` takes. It is never part of the printed chain: the page outlines
+it and links to the entries, and the connector gives it apart, as `from_mashyakha`.
+
+`drawn.py SHARD OF` reads every tree back out of a running site's pages and compares each line in it with
+the stored chain. Run it after any change to `ChainShape`, `SuppliedRoutes` or the templates.

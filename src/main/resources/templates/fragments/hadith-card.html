@@ -338,8 +338,19 @@
     <p class="rijal__status" data-rijal-status role="status" hidden></p>
     <p class="rijal__status" th:if="${narration['chainUnsettled'] == true}"
        th:text="#{rijal.unsettled}">This chain splits, but the text does not show how its routes join.</p>
-    <p class="rijal__status" th:if="${narration['chainBlocks'] != null}" th:text="#{rijal.tree.hint}">Read down.</p>
+    <p class="rijal__status" th:if="${narration['chainBlocks'] != null}"><th:block th:text="#{rijal.tree.hint}">Read down.</th:block>
+        <!--/* The steps the compiler left out of the narration and gave in his mashyakha. */-->
+        <th:block th:if="${narration['chainSupplied'] != null}"><th:block th:text="#{rijal.supplied.note}">The outlined steps are from al-Ṣadūq's mashyakha:</th:block>
+        <th:block th:each="entry, at : ${narration['chainSupplied']}"><th:block th:unless="${at.first}">, </th:block><a
+           class="rijal__entry" th:href="${entry['href']}" th:text="#{rijal.supplied.entry(${@localeDigits.of(entry['number'])})}">entry 12</a></th:block>.</th:block></p>
     <th:block th:insert="~{fragments/hadith-card :: rijalDrawing(${narration}, ${narration.chainBook}, ${narration['chainCompiler']})}"></th:block>
+    <!--/* What a mashyakha is, opened from its heading in the tree. */-->
+    <div class="rijal-about" popover th:if="${narration['chainSupplied'] != null}" th:id="'mashyakha-' + ${narration.id}">
+        <strong class="rijal-about__title" th:text="#{rijal.supplied.about.title}">What is a mashyakha?</strong>
+        <p th:text="#{rijal.supplied.about.body}">A compiler's list of his routes to his sources.</p>
+        <button type="button" class="rijal-about__shut" popovertargetaction="hide"
+                th:attr="popovertarget='mashyakha-' + ${narration.id},aria-label=#{rijal.supplied.about.close}">&times;</button>
+    </div>
     <!--/* The Imam the report rests on, where the isnād did not name him and
          the narration does. Below the chain rather than inside it: he is
          not a step, and the counts above count steps. */-->
@@ -461,12 +472,20 @@
         <th:block th:if="${block['link'] != null}">
             <li th:replace="~{fragments/hadith-card :: rijalNode(${block['link']})}"></li>
         </th:block>
-        <li th:if="${block['link'] == null}" class="rijal-tree__step rijal-fork"
+        <li th:if="${block['from'] != null}" class="rijal-tree__step">
+            <div class="rijal-supplied">
+<button type="button" class="rijal-supplied__title" th:attr="popovertarget='mashyakha-' + ${narration.id}"
+                        th:text="${block['from'] == 'short'} ? #{rijal.supplied.short} : #{rijal.supplied.from}">From al-Ṣadūq's mashyakha</button>
+                <ol class="rijal-tree__line" th:insert="~{fragments/hadith-card :: rijalBlocks(${block['inside']})}"></ol>
+            </div>
+        </li>
+        <li th:if="${block['link'] == null and block['from'] == null}" class="rijal-tree__step rijal-fork"
             th:classappend="${block['meets']} ? ' is-meeting'">
             <span class="rijal-fork__or" th:if="${block['style'] == 'either'}" th:text="#{rijal.tree.either}">either / or</span>
             <ol class="rijal-fork__arms" th:classappend="${block['style'] == 'either'} ? ' is-either'"
                 th:attr="aria-label=${@counts.of(#lists.size(block['arms']), 'rijal.tree.branches')}">
-                <li class="rijal-fork__arm" th:each="arm : ${block['arms']}">
+                <li class="rijal-fork__arm" th:each="arm, at : ${block['arms']}"
+                    th:style="${block['across'][at.index] > 1} ? 'flex-grow:' + ${block['across'][at.index]} : null">
                     <ol class="rijal-tree__line" th:insert="~{fragments/hadith-card :: rijalBlocks(${arm})}"></ol>
                 </li>
             </ol>
@@ -475,7 +494,8 @@
 </th:block>
 
 <li th:fragment="rijalNode(link)" class="rijal-tree__step"
-    th:classappend="${link.kind == 'imam'} ? ' rijal-link--imam'" th:attr="data-rijal-id=${link.person}">
+    th:classappend="(${link.kind == 'imam'} ? ' rijal-link--imam' : '') + (${link['supplied'] == true} ? ' is-supplied' : '')"
+    th:attr="data-rijal-id=${link.person}">
     <th:block th:with="href=${link['href']}, more=${link.kind == 'several' or link['members'] != null}">
         <a class="rijal-node" th:if="${href != null}" th:href="${href}" th:title="${link.words}"
            th:classappend="'rijal-node--' + ${link.kind} + (${link.kind == 'backref'} ? '' : ' chain-name')">

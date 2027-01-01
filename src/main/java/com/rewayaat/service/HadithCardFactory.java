@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.rewayaat.core.CorpusKinds;
 import com.rewayaat.core.ChainLinks;
 import com.rewayaat.core.ChainShape;
+import com.rewayaat.core.SuppliedRoutes;
 import com.rewayaat.core.Compilers;
 import com.rewayaat.core.HadithDisplaySegmenter;
 import com.rewayaat.core.ImamInBody;
@@ -16,6 +17,7 @@ import org.springframework.stereotype.Component;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -57,7 +59,7 @@ public class HadithCardFactory {
                 // chain is plain text" rather than as a missing field.
                 "chain_people", "chain_links", "chain_links_en",
                 // Whom each man took from, on the chains that split.
-                ChainShape.FIELD, ChainShape.MORE,
+                ChainShape.FIELD, ChainShape.MORE, SuppliedRoutes.FIELD,
                 // What we changed in a publisher's text, shown by the "Edited" label.
                 "publisher_edits"));
         for (String field : translated) {
@@ -154,6 +156,7 @@ public class HadithCardFactory {
                 str(source.get("arabic")), locale.prefix()), source.get(ChainShape.FIELD),
                 arabicBody, locale);
         addMoreChains(row, source, locale);
+        addSuppliedRoutes(row, source, locale);
         String bookAr = locale.isArabic() ? ArabicNames.book(str(source.get("book"))) : null;
         row.put("chainBook", bookAr == null ? bookLabel : bookAr);
         Compilers.Compiler compiler = Compilers.of(id);
@@ -414,6 +417,87 @@ public class HadithCardFactory {
             row.put("chainMore", more);
             row.put("chainIds", String.join(",", everyone));
         }
+    }
+
+    /**
+     * The compiler's own way to the man the narration opens with, from his mashyakha: drawn under
+     * that man in the same tree, and marked. The counts above it stay counts of the printed chain.
+     */
+    private static void addSuppliedRoutes(Map<String, Object> row, Map<String, Object> source, PageLocale locale) {
+        List<Map<?, ?>> routes = SuppliedRoutes.of(source);
+        if (routes.isEmpty() || row.get("chainBlocks") == null
+                || !(row.get("chain") instanceof List<?> printed)) {
+            return;
+        }
+        List<Map<String, Object>> links = new ArrayList<>();
+        List<Map<String, Object>> entries = new ArrayList<>();
+        Set<Object> joints = new HashSet<>();
+        for (Map<?, ?> route : routes) {
+            Map<String, Object> drawn = new LinkedHashMap<>();
+            addChain(drawn, route.get("people"), null, "", locale);
+            if (!(drawn.get("chain") instanceof List<?> men) || men.size() != ((List<?>) route.get("people")).size()) {
+                return;
+            }
+            for (Object man : men) {
+                @SuppressWarnings("unchecked")
+                Map<String, Object> link = (Map<String, Object>) man;
+                link.put("supplied", true);
+                links.add(link);
+            }
+            joints.add(((Number) route.get("at")).intValue());
+            String entry = str(route.get("entry"));
+            if (entries.stream().noneMatch(e -> entry.equals(e.get("id")))) {
+                entries.add(Map.of("id", entry, "href", locale.prefix() + "/hadith/" + entry,
+                        "number", str(route.get("number"))));
+            }
+        }
+        int before = links.size();
+        for (Object link : printed) {
+            @SuppressWarnings("unchecked")
+            Map<String, Object> own = (Map<String, Object>) link;
+            links.add(own);
+        }
+        List<ChainShape.Block> blocks = ChainShape.blocks(
+                SuppliedRoutes.joined(routes, source.get(ChainShape.FIELD), printed.size()),
+                SuppliedRoutes.offsets(links.size()));
+        if (blocks == null) {
+            return;
+        }
+        Set<Integer> at = joints.stream().map(j -> before + (Integer) j).collect(Collectors.toSet());
+        row.put("chainBlocks", labelled(ChainShape.draw(blocks, links), at, false));
+        row.put("chainWidth", ChainShape.width(blocks));
+        row.put("chainSupplied", entries);
+        // «Reached al-Faqīh through two narrators» would be said over a tree that shows six.
+        row.remove("chainNarrators");
+        row.remove("chainRoutes");
+        row.remove("chainRoutesFrom");
+        Set<String> everyone = new LinkedHashSet<>(List.of(str(row.get("chainIds")).split(",")));
+        links.forEach(l -> everyone.add(str(l.get("person"))));
+        everyone.remove("");
+        row.put("chainIds", String.join(",", everyone));
+    }
+
+    /** Sets the supplied steps under each man in {@code joints} apart, as a part of the tree with its own heading. */
+    private static List<Map<String, Object>> labelled(List<Map<String, Object>> blocks, Set<Integer> joints,
+                                                      boolean inArm) {
+        List<Map<String, Object>> out = new ArrayList<>();
+        for (int i = 0; i < blocks.size(); i++) {
+            Map<String, Object> block = new LinkedHashMap<>(blocks.get(i));
+            if (block.get("arms") instanceof List<?> arms) {
+                block.put("arms", arms.stream().map(arm -> {
+                    @SuppressWarnings("unchecked")
+                    List<Map<String, Object>> line = (List<Map<String, Object>>) arm;
+                    return labelled(line, joints, true);
+                }).toList());
+            }
+            out.add(block);
+            if (joints.contains(block.get("index")) && i + 1 < blocks.size()) {
+                // Everything under him on this line is the supplied part.
+                out.add(Map.of("from", inArm ? "short" : "full", "inside", blocks.subList(i + 1, blocks.size())));
+                break;
+            }
+        }
+        return out;
     }
 
     /**
