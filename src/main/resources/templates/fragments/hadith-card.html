@@ -299,7 +299,7 @@
             th:attr="data-rijal-from=${narration['chainRoutesFrom']},data-rijal-both=${narration['chainRoutes'] == 2} ? 'yes' : null"></span>
     </p>
     <p class="rijal__summary">
-        <strong th:text="${@counts.of(#lists.size(narration.chain), 'rijal.summary.links')}">8 links</strong>
+        <strong th:text="${@counts.of(narration.chainNamed, 'rijal.summary.links')}">8 links</strong>
         <th:block th:if="${narration['chainSplits'] != null and narration['chainRoutes'] == null}">
             <span class="rijal__dot" aria-hidden="true">&middot;</span>
             <span th:text="${@counts.of(narration['chainSplits'], 'rijal.summary.splits')}">splits in 1 place</span>
@@ -325,6 +325,10 @@
         <th:block th:if="${narration.chainGroups > 0}">
             <span class="rijal__dot" aria-hidden="true">&middot;</span>
             <span th:text="${@counts.of(narration.chainGroups, 'rijal.summary.groups')}">1 unnamed group</span>
+        </th:block>
+        <th:block th:if="${narration.chainGaps > 0}">
+            <span class="rijal__dot" aria-hidden="true">&middot;</span>
+            <span th:text="#{rijal.summary.gap}">names left out</span>
         </th:block>
         <span class="rijal__ends" data-rijal-ends hidden>
             <span class="rijal__dot" aria-hidden="true">&middot;</span>
@@ -483,6 +487,7 @@
               th:classappend="'rijal-node--' + ${link.kind}">
             <span class="rijal-node__ar arabic-text" dir="rtl" lang="ar" th:text="${link.words}">words</span>
             <span class="rijal-node__who" th:if="${link.kind == 'collective'}" th:text="#{rijal.collective}">Not named in the chain</span>
+            <span class="rijal-node__who" th:if="${link.kind == 'gap'}" th:text="#{rijal.gap}">Names left out here</span>
             <span class="rijal-node__who" th:if="${link.kind == 'backref'}"><th:block
                 th:text="${link['quotedFrom'] != null} ? #{rijal.backref.quoted} : #{rijal.backref.unknown}">The chain before</th:block>
                 <bdi lang="ar" th:if="${link['quotedFrom'] != null}" th:text="${link['quotedFrom']}">الكافي</bdi></span>

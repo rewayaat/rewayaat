@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""more_final.jsonl -> the local preview index only. It is not for the live one: ship.py is."""
+"""release.jsonl -> the local preview index only. It is not for the live one: ship.py is."""
 import json
 import os
 import urllib.request
@@ -15,7 +15,7 @@ def ask(path, body, method="POST"):
 
 
 ask("/_mapping", json.dumps({"properties": {"chain_more": {"type": "object", "enabled": False}}}), "PUT")
-rows = [json.loads(row) for row in open(os.path.join(WORK, "more_final.jsonl"))]
+rows = [json.loads(row) for row in open(os.path.join(WORK, "release.jsonl"))]
 wanted, whole = {row["id"] for row in rows}, {}
 for name in ("prod.jsonl", "final.jsonl"):          # the live text, for an entry the preview does not hold yet
     for row in open(os.path.join(WORK, name)):

@@ -72,6 +72,9 @@ public final class ChainView {
             + "not show how they join. Steps are in the order the chain is printed, from the "
             + "compiler's side towards the Imam. Do not say who took from whom.";
 
+    /** The status of a place where the book itself says names were left out. */
+    private static final String NAMES_LEFT_OUT = "names_left_out";
+
     private ChainView() {
     }
 
@@ -84,6 +87,9 @@ public final class ChainView {
         String status() {
             if (!quotedFrom.isEmpty() || "backref_chain".equals(kind)) {
                 return "reference";
+            }
+            if (ChainShape.GAP.equals(kind)) {
+                return NAMES_LEFT_OUT;
             }
             if ("collective".equals(kind) || "collective".equals(outcome)) {
                 return "group";
@@ -191,7 +197,8 @@ public final class ChainView {
             String status = step.status();
             row.put("status", status);
             if (!step.kind().isEmpty() && !"name".equals(step.kind())
-                    && !"backref_chain".equals(step.kind()) && !"collective".equals(step.kind())) {
+                    && !"backref_chain".equals(step.kind()) && !"collective".equals(step.kind())
+                    && !ChainShape.GAP.equals(step.kind())) {
                 row.put("kind", kindLabel(step.kind()));
             }
             if ("identified".equals(status)) {
@@ -378,6 +385,9 @@ public final class ChainView {
             "group", "A group or a person the chain does not name (for example 'some of our "
                     + "companions'). One exception: al-Kulayni said who he meant by 'a number of "
                     + "our companions' (ʿidda min aṣḥābinā) in al-Kafi, by the man they narrate from.",
+            NAMES_LEFT_OUT, "The book says here, with 'he raised it' (rafaʿahu) or 'by his chain' "
+                    + "(bi-isnādihi), that names between the two steps were left out. Not a man; "
+                    + "the steps on either side did not necessarily meet.",
             "reference", "Points to an earlier chain (for example 'by this chain') or to a "
                     + "chain in another book; it is not a man.");
 

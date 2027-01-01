@@ -417,4 +417,14 @@ class ChainViewTest {
         assertEquals(java.util.Set.of("n1", "n3"), ChainView.personIds(source));
         assertEquals(1, ChainView.placesOf(source, "n3", "en").size());
     }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void namesTheBookLeftOutAreSaidToBeLeftOut() {
+        Map<String, Object> isnad = ChainView.isnad(Map.of("book", "Al-Kāfi", "arabic", "", "chain_people", List.of(
+                Map.of("t", "علي", "p", "n1", "k", "name", "o", "one", "s", 0),
+                Map.of("t", "رفعه", "p", "", "k", "gap", "o", "gap", "s", 9))), "en", Map.of(), BASE);
+        assertEquals("names_left_out", ((List<Map<String, Object>>) isnad.get("steps")).get(1).get("status"));
+        assertTrue(((Map<String, Object>) isnad.get("legend")).containsKey("names_left_out"));
+    }
 }

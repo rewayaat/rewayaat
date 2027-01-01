@@ -16514,6 +16514,10 @@ div.ledger__cell {
     color: #f3e5b8;
 }
 
+.rijal-node--gap {
+    border-style: dotted;
+    background: transparent;
+}
 .rijal-node--above {
     border-style: dashed;
     font-size: 0.72rem;

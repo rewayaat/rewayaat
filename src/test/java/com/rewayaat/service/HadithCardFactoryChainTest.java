@@ -191,4 +191,17 @@ class HadithCardFactoryChainTest {
         assertEquals(false, more.get(2).get("joins"));
         assertEquals("n1,n2,n4,n3", row.get("chainIds"), "every man's brief is asked for");
     }
+
+    @Test
+    void namesTheBookSaysItLeftOutAreAPlaceInTheChainAndNoOneInIt() {
+        Map<String, Object> row = card(narration(List.of(
+                Map.of("t", "علي", "p", "n1", "k", "name", "s", 0),
+                Map.of("t", "رفعه", "p", "", "k", "gap", "s", 10),
+                Map.of("t", "أبي عبد الله", "p", "i06", "k", "imam", "s", 20)), null));
+        assertEquals(3, chain(row).size());
+        assertEquals("gap", chain(row).get(1).get("kind"));
+        assertEquals(2, row.get("chainNamed"));
+        assertEquals(0, row.get("chainNotFound"));
+        assertEquals(null, row.get("chainNarrators"), "how many carried it is not known");
+    }
 }

@@ -198,6 +198,7 @@ public class HadithCardFactory {
         int groups = 0;
         int namedGroups = 0;
         int several = 0;
+        int gaps = 0;
         int imams = 0;
         int named = 0;
         if (stored instanceof List<?> items) {
@@ -249,6 +250,10 @@ public class HadithCardFactory {
                 if (raw.get(KulayniGroups.MEMBERS) != null || raw.get(KulayniGroups.EITHER) != null) {
                     kind = "group";
                     namedGroups++;
+                } else if (ChainShape.GAP.equals(declared)) {
+                    // «رفعه»: the book says it left names out here. A place in the chain, not a man in it.
+                    kind = ChainShape.GAP;
+                    gaps++;
                 } else if ("collective".equals(declared)) {
                     kind = "collective";
                     groups++;
@@ -276,7 +281,7 @@ public class HadithCardFactory {
                     named++;
                 }
                 // An undecided step is open like an unidentified one: the joint is not known.
-                boolean open = "collective".equals(kind) || "unknown".equals(kind)
+                boolean open = "collective".equals(kind) || ChainShape.GAP.equals(kind) || "unknown".equals(kind)
                         || "several".equals(kind) || raw.get(KulayniGroups.EITHER) != null;
                 Map<String, Object> link = new LinkedHashMap<>();
                 link.put("words", words);
@@ -340,7 +345,7 @@ public class HadithCardFactory {
                 if (source >= 0) {
                     row.put("chainRoutesFrom", links.get(source).get("person"));
                 }
-            } else if (splits == 0 && links.stream().allMatch(l -> !List.of("backref", "group", "collective")
+            } else if (splits == 0 && links.stream().allMatch(l -> !List.of("backref", "group", "collective", ChainShape.GAP)
                     .contains(l.get("kind")))) {
                 // The Imam at its end is the source and not one of its narrators.
                 int narrators = links.size() - ("imam".equals(links.get(links.size() - 1).get("kind")) ? 1 : 0);
@@ -357,7 +362,8 @@ public class HadithCardFactory {
         // The rail badge used to count only the steps the cutter called names, so a chain
         // written out as the fourteen — every step of it an Imam — showed 3 beside a panel
         // whose first words are "9 links". The badge counts what the panel draws.
-        row.put("chainNamed", links.size());
+        row.put("chainNamed", links.size() - gaps);
+        row.put("chainGaps", gaps);
         row.put("chainNames", named);
         row.put("chainIdentified", identified);
         row.put("chainNotFound", notFound);

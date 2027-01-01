@@ -24,6 +24,9 @@ public final class ChainShape {
 
     public static final String FIELD = "chain_shape";
     /** Chains an entry prints besides its own: {@code [{kind, people, shape}]}. */
+    /** The kind of a step that stands for names the book says it left out, «رفعه» or «بإسناده». */
+    public static final String GAP = "gap";
+
     public static final String MORE = "chain_more";
     /** The {@code kind} of a chain in {@link #MORE} that carries a report of its own, not another route. */
     public static final String SEPARATE = "other";
