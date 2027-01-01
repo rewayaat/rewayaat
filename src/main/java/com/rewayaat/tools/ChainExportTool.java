@@ -132,6 +132,8 @@ public final class ChainExportTool {
         source.add("volume");
         source.add("number");
         source.add("source");
+        source.add("chain_people");
+        source.add("chain_links_en");
         body.set("query", MAPPER.createObjectNode().set("match_all", MAPPER.createObjectNode()));
         return postJson("/" + encode(index) + "/_search?scroll=" + encode(SCROLL_KEEPALIVE), body.toString());
     }

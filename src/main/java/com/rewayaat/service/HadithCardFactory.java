@@ -102,6 +102,8 @@ public class HadithCardFactory {
         Map<String, Object> segmented = new LinkedHashMap<>();
         segmented.put("english", source.get("english"));
         segmented.put("arabic", source.get("arabic"));
+        segmented.put("chain_people", source.get("chain_people"));
+        segmented.put("chain_links_en", source.get("chain_links_en"));
         try {
             HadithDisplaySegmenter.enrich(segmented);
         } catch (Exception e) {
