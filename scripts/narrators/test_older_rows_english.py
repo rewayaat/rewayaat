@@ -55,6 +55,15 @@ class EnglishRows(unittest.TestCase):
         self.assertEqual((["Another"], 1), ([r["name"] for r in page["narrated_to"]], page["student_count"]))
         self.assertEqual([("n9", ["معجم", "جامع الرواة"])], [(r["person_id"], r["books_ar"]) for r in page["chain_to"]])
 
+    def test_a_row_from_the_chains_is_counted_off_the_tab(self):
+        page = {"person_id": "n1", "student_count": 4, "chain_only_count": 3,
+                "chain_from": [arabic("أحمد بن يوسف", person_id="n9"), arabic("أبو الحسين أحمد بن يوسف الجعفي")],
+                "chain_to": [english("Harith")]}
+        twice(self, [page], [{"page": "n1", "side": "from", "name": "أبو الحسين أحمد بن يوسف الجعفي", "do": "fold",
+                              "name_ar": "أبو الحسين أحمد بن يوسف الجعفي", "into": "أحمد بن يوسف"}])
+        self.assertEqual((["أحمد بن يوسف"], 2, 4),
+                         ([r["name_ar"] for r in page["chain_from"]], page["chain_only_count"], page["student_count"]))
+
     def test_the_other_side_takes_it_once(self):
         move = {"page": "n1", "side": "to", "name": "Ahmad", "do": "move", "name_ar": "أحمد بن يوسف"}
         page = {"person_id": "n1", "narrated_to": [english("Ahmad")], "chain_from": []}
