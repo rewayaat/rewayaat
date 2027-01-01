@@ -196,6 +196,10 @@ public class HadithQueryService {
             if (s.isEmpty()) {
                 continue; // Skip empty strings to avoid invalid "~" queries
             }
+            if (OPERATORS.contains(s)) {
+                allFieldItems.add(s);
+                continue;
+            }
             int salutationWidth = 0;
             for (long quoted = QUOTED.matcher(s).results().count(); quoted > 0; quoted--) {
                 Integer width = salutationWidths.poll();
@@ -219,13 +223,45 @@ public class HadithQueryService {
             }
             allFieldItems.add(widenQuotedArabic(s, salutationWidth));
         }
-        if (strictMatchMode || queryMode == QueryMode.LOOKUP) {
-            query = String.join(" AND ", allFieldItems);
-        } else {
-            query = String.join(" ", allFieldItems);
-        }
+        query = joinTerms(allFieldItems, strictMatchMode || queryMode == QueryMode.LOOKUP);
         log.debug("Final query post modifications: {}", query);
         return query;
+    }
+
+    /** In capitals, as the query parser reads them; «and» in a sentence is a word. */
+    private static final Set<String> OPERATORS = Set.of("AND", "OR", "NOT");
+
+    /**
+     * The terms with the reader's own AND, OR and NOT between them, and AND wherever a search
+     * for every word has none.
+     *
+     * <p>They used to be treated as words: flexible mode fuzzied them, which the query parser
+     * refuses, so «prayer AND fasting» failed, and precise mode read OR as AND. An operator
+     * with nothing to join is dropped, since the parser refuses that too.
+     */
+    private static String joinTerms(List<String> items, boolean everyWord) {
+        List<String> joined = new ArrayList<>();
+        String binary = null;
+        boolean not = false;
+        for (String item : items) {
+            if ("NOT".equals(item)) {
+                not = true;
+            } else if (OPERATORS.contains(item)) {
+                binary = binary == null ? item : binary;
+                not = false;
+            } else {
+                if (!joined.isEmpty() && (binary != null || everyWord)) {
+                    joined.add(binary == null ? "AND" : binary);
+                }
+                if (not) {
+                    joined.add("NOT");
+                }
+                joined.add(item);
+                binary = null;
+                not = false;
+            }
+        }
+        return String.join(" ", joined);
     }
 
     private static final java.util.regex.Pattern QUOTED = java.util.regex.Pattern.compile("\"([^\"]*)\"");
@@ -404,12 +440,12 @@ public class HadithQueryService {
      * either way: it follows every name in twenty thousand narrations. Dropping it from
      * the query lets all the forms match each other.
      *
-     * <p>A query that is nothing but a salutation keeps it, so that searching for the
+     * <p>A query that is nothing but a salutation, quoted or not, keeps it, so that searching for the
      * phrase itself still works.
      */
     private String dropHonorifics(String query) {
         String stripped = HONORIFIC.matcher(query).replaceAll(" ").replaceAll("\\s+", " ").trim();
-        return stripped.isEmpty() ? query : stripped;
+        return stripped.chars().anyMatch(Character::isLetterOrDigit) ? stripped : query;
     }
 
     /** Whether a term has anything in it to search for, once punctuation is discounted. */

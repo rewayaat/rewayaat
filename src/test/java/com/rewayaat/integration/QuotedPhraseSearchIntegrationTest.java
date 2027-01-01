@@ -119,4 +119,38 @@ class QuotedPhraseSearchIntegrationTest extends ElasticsearchTestSupport {
         assertNotNull(body, "the search endpoint returned nothing for: " + query);
         return JSON.readTree(body);
     }
+
+    @Test
+    @DisplayName("a quotation stretched over two salutations is highlighted too")
+    void aStretchedMatchIsHighlighted() throws Exception {
+        for (String mode : new String[]{"flexible", "precise"}) {
+            String body = search("\"به جبرئيل عليه السلام إلى محمد صلى الله عليه وآله سبعة\"", mode).toString();
+            assertTrue(body.contains("class=\\\"highlight\\\""), mode + ": " + body);
+        }
+    }
+
+    @Test
+    @DisplayName("AND, OR and NOT do what they say, in either mode")
+    void operatorsWork() throws Exception {
+        for (String mode : new String[]{"flexible", "precise"}) {
+            assertEquals(1, total("الصبر AND الإيمان", mode), mode);
+            assertEquals(0, total("الصبر AND القرآن", mode), mode);
+            assertEquals(2, total("الصبر OR القرآن", mode), mode);
+            assertEquals(1, total("رسول NOT القرآن", mode), mode);
+            assertEquals(0, total("الصبر NOT الإيمان", mode), mode);
+            assertEquals(1, total("\"حسين مني وأنا\" AND رسول", mode), mode);
+            assertEquals(5, total("book:\"Al-Kāfi\" AND text", mode), mode);
+            assertTrue(search("الصبر OR القرآن", mode).toString().contains("class=\\\"highlight\\\""), mode);
+        }
+    }
+
+    @Test
+    @DisplayName("a salutation quoted alone finds only the narrations printing it")
+    void aQuotedSalutationAlone() throws Exception {
+        assertEquals(1, total("\"عليه السلام\"", "flexible"));
+    }
+
+    private int total(String query, String mode) throws Exception {
+        return search(query, mode).path("totalResultSetSize").asInt(-1);
+    }
 }

@@ -248,4 +248,34 @@ class HadithQueryServiceTest {
         assertEquals("book_ar:\"الكافي وغيره\"",
                 service.enhanceQuery("book_ar:\"الكافي وغيره\"", QueryMode.SEARCH, false));
     }
+
+    /** Fuzzied like a word, an operator was a syntax error and the search failed. */
+    @Test
+    void operatorsJoinTheTermsInFlexibleMode() {
+        assertEquals("(prayer^6 OR prayer~1) AND (fasting^6 OR fasting~1)",
+                service.enhanceQuery("prayer AND fasting", QueryMode.SEARCH, false));
+        assertEquals("الصبر OR الشكر", service.enhanceQuery("الصبر OR الشكر", QueryMode.SEARCH, false));
+        assertEquals("الصبر NOT الشكر", service.enhanceQuery("الصبر NOT الشكر", QueryMode.SEARCH, false));
+    }
+
+    @Test
+    void preciseModeKeepsTheOperatorAndJoinsTheRestWithAnd() {
+        assertEquals("prayer OR fasting", service.enhanceQuery("prayer OR fasting", QueryMode.SEARCH, true));
+        assertEquals("prayer AND NOT fasting AND night",
+                service.enhanceQuery("prayer NOT fasting night", QueryMode.SEARCH, true));
+        assertEquals("prayer AND fasting", service.enhanceQuery("prayer AND fasting", QueryMode.SEARCH, true));
+    }
+
+    @Test
+    void anOperatorWithNothingToJoinIsDropped() {
+        for (String query : new String[]{"AND الصبر", "الصبر OR", "OR الصبر NOT", "الصبر AND NOT"}) {
+            assertEquals("الصبر", service.enhanceQuery(query, QueryMode.SEARCH, false), query);
+        }
+        assertEquals("الصبر AND الشكر", service.enhanceQuery("الصبر AND OR الشكر", QueryMode.SEARCH, false));
+    }
+
+    @Test
+    void aQuotedSalutationIsSearchedForWhenItIsAllThereIs() {
+        assertTrue(service.enhanceQuery("\"عليه السلام\"", QueryMode.SEARCH, false).startsWith("(\"عليه السلام\""));
+    }
 }

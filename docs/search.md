@@ -35,6 +35,11 @@ for two ways the books differ from what a reader types:
 
 One quoted word is never widened.
 
+### Operators
+
+AND, OR and NOT, in capitals, join the terms on either side in both modes. Where the reader
+wrote none, precise mode puts AND between terms. An operator with nothing to join is dropped.
+
 ### Result Processing
 
 - Pagination with configurable `per_page`
