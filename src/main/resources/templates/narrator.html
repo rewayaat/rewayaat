@@ -158,7 +158,22 @@
 
         <!--/* The generations and the facts share the foot of the panel, which is where the
              width that was going spare now goes. */-->
-        <div class="rijal__foot">
+        <!--/* On a phone (phone.css) this line stands for the two blocks below it, and its button
+             opens them: the tabs under this panel are what most readers came for. */-->
+        <div class="rijal__brief">
+            <span>
+                <th:block th:if="${narrator.life.city != null or (isArabic and narrator.life.city_ar != null)}"
+                          th:text="${isArabic and narrator.life.city_ar != null
+                                     ? narrator.life.city_ar : narrator.life.city}">Kufa</th:block>
+                <th:block th:if="${narrator.life.died != null}"><span class="rijal__brief-died"
+                          th:text="#{narrator.died} + ' ' + #{narrator.yearAh(${@localeDigits.of(narrator.life.died)})}">Died 150 AH</span></th:block>
+            </span>
+            <button type="button" data-rijal-more aria-controls="rijal-foot" aria-expanded="false">
+                <span th:text="#{narrator.more}">More</span>
+                <i class="fa fa-angle-down" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="rijal__foot" id="rijal-foot">
             <div class="rijal__gens">
             <p class="rijal__gens-label" th:if="${!#lists.isEmpty(narrator['imam_ordinals'])}"
                th:text="#{narrator.gens.label}">When he lived</p>

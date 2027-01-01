@@ -5,7 +5,7 @@
 <th:block th:replace="~{fragments/facet-icons :: sprite}"></th:block>
 <nav th:replace="~{fragments/site :: sitenav}"></nav>
 
-<main class="container py-3" th:style="${shelfBook != null} ? |--leather:${shelfBook.leather}|">
+<main class="container py-3 chapter-page" th:style="${shelfBook != null} ? |--leather:${shelfBook.leather}|">
     <nav th:replace="~{fragments/site :: crumbtrail}"></nav>
 
     <header class="hub-hero">
@@ -22,7 +22,7 @@
             </span>
             <span class="hub-stat">
                 <span class="hub-stat__value" th:text="${#numbers.formatInteger(chapter.count, 0, 'COMMA')}">12</span>
-                <span th:text="#{books.stat.narrations}">narrations</span>
+                <span th:text="${chapter.count == 1} ? #{books.stat.narrationsOne} : #{books.stat.narrations}">narrations</span>
             </span>
         </div>
     </header>

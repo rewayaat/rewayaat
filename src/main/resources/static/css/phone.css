@@ -1,0 +1,757 @@
+/*
+ * The site on a phone: a narration's card, and the pages that list them.
+ *
+ * Linked after the site's other sheets, and everything in it but the first rule is inside
+ * one media query, so a wide screen is exactly as manuscript.css leaves it. Many rules there
+ * carry !important or several classes; the ones here that undo them have to as well.
+ *
+ * Arabic is not the English mirrored. Its letters stand taller and its marks sit above and
+ * below the line, so wherever a height or a line-height is set here the Arabic has its own.
+ */
+
+/* What only a phone shows. */
+.hadith-card__strip,
+.rijal__brief,
+.icon-action__word,
+.icon-action--more {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --phone-gutter: 12px;
+        --phone-navy: #14305a;
+        --phone-navy-deep: #0d2140;
+        --phone-gold: #c99b3b;
+        --phone-gold-pale: #f3e5b8;
+        --phone-line: #c3cddb;
+        --phone-quiet: #40526b;
+        --phone-ui: Manrope, sans-serif;
+    }
+
+    html[lang="ar"] {
+        --phone-ui: "IBM Plex Sans Arabic", sans-serif;
+    }
+
+    /* ---------------------------------------------------------------- The card
+
+       The narration first, then the way into what surrounds it, then what can be done
+       with it. The tabs are written before the narration in both cards, so the card is
+       laid out as one column: every wrapper between the article and its parts steps
+       aside, and the parts are put in order. */
+
+    .hadith-card:not(.hadith-card--skeleton):has(> .card-body > .hadith-card__strip) {
+        display: flex;
+        flex-direction: column;
+        overflow: visible;
+        background: #fff;
+        border: 0 !important;
+        border-radius: 14px !important;
+        box-shadow: 0 3px 14px rgba(15, 36, 68, 0.16);
+    }
+
+    .hadith-card__strip ~ .hadith-card__layout,
+    .hadith-card > .card-body:has(> .hadith-card__strip),
+    .hadith-card__strip ~ .hadith-card__layout > .hadith-sidecar,
+    .hadith-card__strip ~ .hadith-card__layout > .hadith-card__main,
+    .hadith-card .hadith-card__strip ~ .hadith-card__layout .hadith-content {
+        display: contents !important;
+    }
+
+    .hadith-card:has(.hadith-card__strip) > .hadith-card__result-num,
+    .hadith-card__strip ~ .hadith-card__layout > .hadith-card__resizer,
+    .hadith-card .hadith-content .hadith-card__ornament {
+        display: none !important;
+    }
+
+    .hadith-card .hadith-card__strip {
+        order: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 44px;
+        padding: 0 14px;
+        color: var(--phone-gold-pale);
+        background: linear-gradient(180deg, var(--phone-navy), #0f2444);
+        border-bottom: 2px solid var(--phone-gold);
+        border-radius: 14px 14px 0 0;
+        font: 600 14px/1.35 var(--phone-ui);
+    }
+
+    html[lang="ar"] .hadith-card .hadith-card__strip {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .hadith-card__strip-ref {
+        min-width: 0;
+        padding: 10px 0;
+        color: inherit !important;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+    }
+
+    .hadith-card__strip-place {
+        flex: none;
+        color: #d5dff0;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    /* "AI Translation" and "Edited" stood on the card's corner, where the strip now is. */
+    .hadith-card:has(.hadith-card__strip) > .ai-chip--corner {
+        position: static;
+        order: 1;
+        align-self: flex-start;
+        margin: 12px 14px 0;
+        transform: none;
+        font-size: 12px;
+    }
+
+    .hadith-card .hadith-content > * {
+        margin-inline: 14px;
+    }
+
+    .hadith-card .hadith-content > .hadith-kind-note { order: 2; margin-top: 14px; }
+    .hadith-card .hadith-content > .hadith-reading-scroll {
+        /* Still there while a tab is open: the tab is over it, not instead of it. */
+        display: block !important;
+        order: 3;
+        margin-top: 14px;
+        padding: 0;
+    }
+    .hadith-card .hadith-content > .hadith-reading-foot { order: 4; }
+    .hadith-card .hadith-content > .hadith-notes { order: 5; }
+    .hadith-card .hadith-content > .my-note { order: 7; }
+    .hadith-card .hadith-content > .hadith-card__footer { order: 8; }
+
+    /* A chain is small type, and was a grey too faint for it. */
+    .hadith-card .hadith-chain,
+    .hadith-card .hadith-chain--arabic {
+        color: #4b5c74 !important;
+    }
+
+    /* Set tight in the related panel, where its marks ran into the line above. */
+    .hadith-card .hadith-inline-context .hadith-chain--arabic {
+        font-size: 1.15rem !important;
+        line-height: 2 !important;
+    }
+
+    /* --- the tabs, under the narration */
+
+    .hadith-card .hadith-sidecar__rail {
+        order: 6;
+        display: flex;
+        flex-flow: row wrap;
+        gap: 8px;
+        width: auto;
+        min-height: 0;
+        margin: 14px 14px 0;
+        padding: 0;
+        overflow: visible;
+        background: none;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .hadith-card .hadith-sidecar__rail::before,
+    .hadith-card .hadith-sidecar__rail::after,
+    .hadith-card .hadith-sidecar__rail-indicator,
+    .hadith-card .hadith-sidecar__rail-icon {
+        display: none !important;
+    }
+
+    .hadith-card .hadith-sidecar__rail-btn,
+    .hadith-card .hadith-sidecar__rail-btn.is-active {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: auto;
+        min-width: 0;
+        height: auto;
+        min-height: 44px;
+        padding: 0 8px;
+        color: var(--phone-navy);
+        background: #f4f7fb;
+        border: 1px solid var(--phone-line);
+        border-radius: 10px;
+        box-shadow: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .hadith-card .hadith-sidecar__rail-btn:active {
+        background: #dfe7f2;
+    }
+
+    /* Details is the one every card has and the one fewest readers want. */
+    .hadith-card .hadith-sidecar__rail-btn:first-child {
+        order: 9;
+    }
+
+    .hadith-card .hadith-sidecar__rail-label {
+        display: inline-block;
+        margin: 0;
+        padding: 0;
+        color: inherit;
+        font: 600 13.5px/1.2 var(--phone-ui);
+        letter-spacing: 0;
+        text-transform: lowercase;
+        opacity: 1;
+    }
+
+    .hadith-card .hadith-sidecar__rail-label::first-letter {
+        text-transform: uppercase;
+    }
+
+    html[lang="ar"] .hadith-card .hadith-sidecar__rail-label {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .hadith-card .hadith-sidecar__rail-badge {
+        position: static;
+        width: auto;
+        min-width: 20px;
+        height: 18px;
+        padding: 0 5px;
+        color: #fff;
+        background: var(--phone-navy);
+        border: 0;
+        border-radius: 9px;
+        font: 600 12px/18px var(--phone-ui);
+        text-align: center;
+        transform: none;
+    }
+
+    /* --- what can be done with it */
+
+    .hadith-card .hadith-card__footer {
+        display: block;
+        margin-top: 12px;
+        padding: 0;
+        border: 0;
+    }
+
+    .hadith-card .hadith-card__actions {
+        display: flex;
+        flex-wrap: nowrap !important;
+        gap: 0 !important;
+        width: auto;
+        margin: 12px -14px 0;
+        padding: 0 4px;
+        border-top: 1px solid #dde4ee;
+    }
+
+    .hadith-card .hadith-card__actions > * { flex: 1 1 0; min-width: 0; }
+    .hadith-card .hadith-share-dropdown { order: 1; }
+    .hadith-card .icon-action--save { order: 2; }
+    .hadith-card .icon-action--note { order: 3; }
+    .hadith-card .icon-action--more { order: 4; }
+
+    .hadith-card .hadith-copy-dropdown,
+    .hadith-card .icon-action--edit,
+    .hadith-card .icon-action--remove,
+    .hadith-card .icon-action--report {
+        display: none !important;
+    }
+
+    .hadith-card .hadith-card__actions .icon-action {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        width: 100%;
+        height: auto;
+        min-height: 48px;
+        padding: 0 2px;
+        color: var(--phone-quiet);
+        background: none;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        font: 600 13.5px/1.2 var(--phone-ui);
+    }
+
+    html[lang="ar"] .hadith-card .hadith-card__actions .icon-action {
+        line-height: 1.7;
+    }
+
+    .hadith-card .hadith-card__actions .icon-action:active { background: #eef2f8; }
+    .hadith-card .hadith-card__actions .icon-action .fa { color: #5d7290; font-size: 15px; }
+    .icon-action__word { display: inline; white-space: nowrap; }
+
+    /* ---------------------------------------------------------------- The pages */
+
+    main.chapter-page,
+    main.narration-page,
+    main.narrator-page,
+    body.is-search-mode main.container {
+        padding-inline: var(--phone-gutter) !important;
+    }
+
+    /* A list of cards is not itself a card. */
+    #hadithView .hadith-layout > .hadith-content,
+    .hadith-static-list .hadith-layout > .hadith-content {
+        margin: 0;
+        padding: 0 !important;
+        background: none;
+        border: 0;
+        box-shadow: none;
+    }
+
+    #hadithView .hadith-layout > .hadith-content::before,
+    #hadithView .hadith-layout > .hadith-content::after {
+        display: none;
+    }
+
+    .hadith-entry { margin: 0 0 18px; padding-top: 0; }
+
+    /* One line: the end of the trail is the title just under it. */
+    :is(main, .hadith-page) > .hub-crumbs {
+        display: block;
+        margin-bottom: 8px;
+        overflow: hidden;
+        font-size: 13px;
+        line-height: 1.9;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    :is(main, .hadith-page) > .hub-crumbs > * { display: inline; margin-inline-end: 5px; }
+
+    /* --- a chapter */
+
+    .chapter-page {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 10px;
+    }
+
+    .chapter-page > * { flex: 0 0 100%; min-width: 0; }
+
+    .chapter-page > .hub-hero {
+        margin-bottom: 12px;
+        padding: 14px 16px;
+        border-radius: 16px;
+    }
+
+    .chapter-page .hub-hero__eyebrow { margin: 0; font-size: 12px; }
+    .chapter-page .hub-hero__title { margin: 2px 0 6px; font-size: 25px; line-height: 1.25; }
+    .chapter-page .hub-hero__stats { margin: 0; }
+    html[lang="ar"] .chapter-page .hub-hero__eyebrow { font-size: 15px; line-height: 1.8; }
+    html[lang="ar"] .chapter-page .hub-hero__title { margin-bottom: 10px; line-height: 1.75; }
+    .chapter-page > .hub-ornament { display: none; }
+
+    /* The filter and the PDF, side by side. */
+    .chapter-page > .chapter-filter { flex: 1 1 0; margin: 0 0 14px; }
+    .chapter-page > .hub-list-actions { flex: 0 0 auto; margin: 0 0 14px; margin-inline-start: auto; }
+    .chapter-page .search-filterbar { margin: 0; padding: 0; }
+    .chapter-page .search-filterbar__open,
+    .chapter-page .hub-list-actions .hub-save { min-height: 44px; margin: 0; }
+    .chapter-page .search-filterbar__hint { display: none; }
+
+    .chapter-page > .hub-group__label { margin: 0; padding: 0; border: 0; }
+    .chapter-page > .hub-group__label::before,
+    .chapter-page > .hub-group__label::after { display: none; }
+    .chapter-page > .hub-group__label > span:first-child {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .chapter-page > .hub-group__label > .hub-group__note:not([hidden]) { display: block; margin: 0 0 12px; }
+
+    /* --- a narrator: his name and what is said of him, then the tabs, then the page */
+
+    .narrator-page { display: flex; flex-direction: column; }
+    .narrator-page > * { order: 3; min-width: 0; }
+    .narrator-page > .hub-crumbs,
+    .narrator-page > .hub-hero { order: 0; }
+    .narrator-page > .hub-hero { margin-bottom: 8px; padding: 16px 18px 6px; border-radius: 18px; }
+    .narrator-page > .hub-ornament,
+    .narrator-page > .hub-hero .hub-hero__eyebrow,
+    .narrator-page > .hub-hero .hub-hero__seal-key { display: none; }
+
+    /* His seal beside the name, at the end of its line, and small enough to leave it room. */
+    .narrator-page .rijal__head { flex-flow: row nowrap; align-items: flex-start; gap: 14px; text-align: start; }
+    .narrator-page .rijal__head .hub-hero__seal { position: relative; inset: auto; order: 2; margin: 0; transform: none; }
+    .narrator-page .rijal__head .hub-hero__seal svg { width: 58px; height: 58px; }
+    .narrator-page .hub-hero__title,
+    .narrator-page .hub-hero__also { margin: 0; text-align: left; }
+    html[lang="ar"] .narrator-page .hub-hero__title { text-align: right; }
+    .narrator-page .hub-hero__title { font-size: 27px; line-height: 1.5; }
+    html[lang="ar"] .narrator-page .hub-hero__title { line-height: 1.75; }
+    .narrator-page .hub-hero__intro-text { margin: 0; font-size: 15px; line-height: 1.55; }
+    html[lang="ar"] .narrator-page .hub-hero__intro-text { font-size: 16px; line-height: 1.9; }
+    .narrator-page .rijal__says { margin: 8px 0 0; padding: 8px 0 0; }
+
+    .rijal__brief {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        color: #f3dd9c;
+        font: 600 14px/1.5 var(--phone-ui);
+    }
+
+    .rijal__brief > span > * + .rijal__brief-died::before { content: "· "; }
+
+    .rijal__brief button {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 0;
+        color: #fff;
+        background: none;
+        border: 0;
+        font: inherit;
+    }
+
+    .rijal__brief button[aria-expanded="true"] .fa { transform: rotate(180deg); }
+    .rijal__brief:has([aria-expanded="false"]) + .rijal__foot { display: none; }
+
+    .narrator-page > .narrator-tabs {
+        order: 1;
+        position: sticky;
+        z-index: 900;
+        top: var(--phone-header, 62px);
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 0;
+        width: auto;
+        margin: 0 calc(-1 * var(--phone-gutter)) 14px;
+        padding: 0 6px;
+        overflow: auto hidden;
+        scrollbar-width: none;
+        background: #f7f9fc;
+        border: 0;
+        border-bottom: 1px solid var(--phone-line);
+        border-radius: 0;
+        box-shadow: 0 6px 10px -8px rgba(15, 36, 68, 0.35);
+    }
+
+    .narrator-page > .narrator-tabs > .narrator-tab {
+        flex: 1 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        width: auto;
+        min-height: 48px;
+        padding: 3px 6px 0;
+        color: var(--phone-quiet);
+        background: none;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        border-radius: 0;
+        box-shadow: none;
+        font: 600 13.5px/1.4 var(--phone-ui);
+        white-space: nowrap;
+    }
+
+    html[lang="ar"] .narrator-page > .narrator-tabs > .narrator-tab { font-size: 14px; line-height: 1.7; }
+
+    .narrator-page > .narrator-tabs > .narrator-tab.is-active {
+        color: var(--phone-navy);
+        border-bottom-color: var(--phone-gold);
+    }
+
+    .narrator-page > .narrator-tabs .narrator-tab__count,
+    html[lang="ar"] .narrator-page > .narrator-tabs .narrator-tab__count {
+        padding: 0;
+        color: #52657f;
+        background: none;
+        border: 0;
+        font-size: 12px;
+    }
+
+    .narrator-tabs.is-loading > .narrator-tab.is-active { animation: tab-wait 0.9s ease-in-out infinite alternate; }
+    @keyframes tab-wait { to { border-bottom-color: #f3e2b4; } }
+
+    /* The counts belong to the overview, and stand at the head of it. */
+    .narrator-page > .corpus-band { order: 2; margin: 0 0 18px; padding: 14px 16px; border-radius: 14px; }
+    .narrator-page:has(.narrator-tab:first-child:not(.is-active)) > .corpus-band { display: none; }
+
+    .narrator-page > .corpus-band,
+    .narrator-page > #narrator-view { scroll-margin-top: 124px; }
+
+    /* ---------------------------------------------------------------- The sheet
+       js/card-sheet.js. Under a narrator's own card (z 1090), over everything else. */
+
+    .hadith-card .hadith-sidecar__panel,
+    .hadith-card .hadith-content > .hadith-inline-context {
+        display: none !important;
+    }
+
+    /* Every entry of a list is a layer of its own, which would keep its sheet under the scrim. */
+    .hadith-entry:has(.hadith-card[data-sheet]) {
+        isolation: auto;
+    }
+
+    .has-card-sheet,
+    .has-card-sheet body {
+        overflow: hidden;
+    }
+
+    .card-sheet__scrim {
+        position: fixed;
+        z-index: 1070;
+        inset: 0;
+        background: rgba(6, 14, 28, 0.55);
+        animation: card-sheet-fade 0.2s ease-out;
+    }
+
+    .hadith-card[data-sheet="list"] .hadith-sidecar__panel,
+    .hadith-card[data-sheet="detail"] .hadith-content > .hadith-inline-context:not(.d-none),
+    .card-sheet__more {
+        position: fixed !important;
+        z-index: 1075;
+        inset: auto 0 0;
+        display: block !important;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        min-height: 0;
+        max-height: 80vh !important;
+        max-height: 80dvh !important;
+        margin: 0;
+        padding: 0 14px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+        overflow: hidden auto !important;
+        overscroll-behavior: contain;
+        color: #e6edf8;
+        background: linear-gradient(180deg, var(--phone-navy), var(--phone-navy-deep));
+        border: 0;
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    /* It rises once, on opening; its second step is the same sheet and only changes. */
+    .hadith-card[data-sheet="list"] .hadith-sidecar__panel:not(.was-open),
+    .card-sheet__more {
+        animation: card-sheet-rise 0.26s cubic-bezier(0.2, 0.8, 0.3, 1);
+    }
+
+    @keyframes card-sheet-rise { from { transform: translateY(100%); } }
+    @keyframes card-sheet-fade { from { opacity: 0; } }
+
+    .card-sheet__head {
+        position: sticky;
+        z-index: 5;
+        top: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 -14px 12px;
+        padding: 16px 12px 8px 16px;
+        padding-inline: 16px 12px;
+        color: #fff;
+        background: var(--phone-navy);
+        border-bottom: 1px solid #3a5480;
+    }
+
+    .card-sheet__head::before {
+        content: "";
+        position: absolute;
+        top: 7px;
+        left: 50%;
+        width: 40px;
+        height: 4px;
+        margin-left: -20px;
+        background: #8ea3c4;
+        border-radius: 2px;
+    }
+
+    .card-sheet__title {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+        color: #fff;
+        font: 600 17px/1.3 var(--phone-ui);
+        outline: 0;
+    }
+
+    html[lang="ar"] .card-sheet__title { line-height: 1.8; }
+
+    .card-sheet__back {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 0;
+        color: #f3dd9c;
+        background: none;
+        border: 0;
+        font: 600 15px/1.5 var(--phone-ui);
+        text-align: start;
+    }
+
+    .card-sheet__back[hidden],
+    .card-sheet__back:not([hidden]) + .card-sheet__title {
+        display: none;
+    }
+
+    [dir="rtl"] .card-sheet__back .fa { transform: scaleX(-1); }
+
+    .card-sheet__shut {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        color: #fff;
+        background: #26436f;
+        border: 0;
+        border-radius: 50%;
+        font-size: 16px;
+    }
+
+    .card-sheet__head button:focus-visible,
+    .card-sheet__action:focus-visible {
+        outline: 2px solid var(--phone-gold-pale);
+        outline-offset: 2px;
+    }
+
+    .card-sheet__why {
+        margin: 0 2px 12px;
+        color: #e6edf8;
+        font: 400 14px/1.55 var(--phone-ui);
+    }
+
+    .card-sheet__why strong { color: #fff; font-weight: 600; }
+
+    /* --- a list in it: the rows alone, each a step to what it names */
+
+    .hadith-card[data-sheet] .hadith-sidecar__panel-body {
+        width: 100%;
+        max-height: none;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .hadith-card[data-sheet] .hadith-sidecar__list { max-height: none; overflow: visible; gap: 8px; }
+    .hadith-card[data-sheet] .hadith-sidecar__accordion-body { display: none; }
+
+    .hadith-card[data-sheet] .hadith-sidecar__accordion-item,
+    .hadith-card[data-sheet] .hadith-sidecar__accordion-item.is-active {
+        background: none;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .hadith-card[data-sheet] .hadith-sidecar__list-item,
+    .hadith-card[data-sheet] .hadith-sidecar__list-item.is-active {
+        position: relative;
+        width: 100%;
+        min-height: 52px;
+        padding: 10px 14px;
+        padding-inline-end: 36px;
+        color: #fff;
+        background: #1b3c68;
+        border: 1px solid #33527f;
+        border-radius: 12px;
+        box-shadow: none;
+        text-align: start;
+    }
+
+    .hadith-card[data-sheet] .hadith-sidecar__list-item:active { background: #26497b; }
+
+    .hadith-card[data-sheet] .hadith-sidecar__list-item::after {
+        content: "";
+        position: absolute;
+        inset-inline-end: 16px;
+        inset-inline-start: auto;
+        top: 50%;
+        width: 8px;
+        height: 8px;
+        border: solid #b9c8df;
+        border-width: 2px 2px 0 0;
+        transform: translateY(-50%) rotate(45deg);
+    }
+
+    [dir="rtl"] .hadith-card[data-sheet] .hadith-sidecar__list-item::after {
+        transform: translateY(-50%) rotate(-135deg);
+    }
+
+    .hadith-card[data-sheet] .hadith-sidecar__list-eyebrow,
+    .hadith-card[data-sheet] .hadith-sidecar__list-text { font-size: 14px; }
+    .hadith-card[data-sheet] .hadith-sidecar__list-sub {
+        color: #d5dff0;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    html[lang="ar"] .hadith-card[data-sheet] .hadith-sidecar__list-sub { line-height: 1.8; }
+    .hadith-card[data-sheet] .match-type-badge,
+    .hadith-card[data-sheet] .quran-row-kind { font-size: 12px; }
+    /* Told in full on the next step. */
+    .hadith-card[data-sheet] .hadith-sidecar__list-why { display: none; }
+
+    /* --- the details in it */
+
+    .hadith-card[data-sheet] .meta-item { gap: 12px; padding: 8px 0; }
+    .hadith-card[data-sheet] .meta-icon { width: 34px; height: 34px; }
+    .hadith-card[data-sheet] .meta-label { margin-bottom: 2px; font-size: 12px; }
+    .hadith-card[data-sheet] .meta-text,
+    .hadith-card[data-sheet] .meta-value { font-size: 15px; line-height: 1.5; }
+    html[lang="ar"] .hadith-card[data-sheet] :is(.meta-text, .meta-value, .meta-label) { line-height: 1.8; }
+
+    /* --- one related narration, or one verse and its tafsir: all of it, one scroll */
+
+    .hadith-card[data-sheet="detail"] .hadith-content > .hadith-inline-context:not(.d-none) {
+        color: var(--ink, #1d2c42);
+        background: #fff;
+    }
+
+    .hadith-card[data-sheet="detail"] .card-sheet__why {
+        margin: 0 0 12px;
+        padding: 10px 12px;
+        color: #33455e;
+        background: #f4f7fb;
+        border-radius: 10px;
+    }
+
+    .hadith-card[data-sheet="detail"] .card-sheet__why strong { color: var(--phone-navy); }
+
+    .hadith-card[data-sheet="detail"] .hadith-inline-context__scroll,
+    .hadith-card[data-sheet="detail"] .hadith-inline-context__snippets {
+        max-height: none;
+        overflow: visible;
+    }
+
+    /* --- the rest of the actions in it */
+
+    .card-sheet__action {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        min-height: 52px;
+        padding: 0 4px;
+        color: #fff;
+        background: none;
+        border: 0;
+        border-bottom: 1px solid #2b4773;
+        font: 500 16px/1.6 var(--phone-ui);
+        text-align: start;
+    }
+
+    .card-sheet__action:last-child { border-bottom: 0; }
+    .card-sheet__action:active { background: #26497b; }
+    .card-sheet__action .fa { width: 20px; color: #b9c8df; text-align: center; }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    .hadith-card[data-sheet] .hadith-sidecar__panel,
+    .card-sheet__more,
+    .card-sheet__scrim {
+        animation: none !important;
+    }
+}

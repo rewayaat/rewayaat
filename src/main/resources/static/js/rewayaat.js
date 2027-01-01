@@ -5848,6 +5848,17 @@ function setupVue(query, page, sortFields) {
                     ? localeDigits(similar.number)
                     : '#' + similar.number;
             },
+            /** "Al-Kafi · Vol. 2 · #829", the head of the card on a phone, as
+                HadithCardFactory.reference writes it for the server's card. */
+            cardReference: function(narration) {
+                // The search page is sent "Volume 2" where the index holds "2".
+                var volume = strip(String(narration.volume || '')).replace(/^Volume\s+/i, '').trim();
+                return [
+                    strip(String(localeField(narration, 'book') || '')).trim(),
+                    volume ? t('card.volumeShort', 'Vol. {0}').replace('{0}', localeDigits(volume)) : '',
+                    this.similarNumberLabel({ number: strip(String(narration.number || '')).trim() })
+                ].filter(Boolean).join(' · ');
+            },
             taxonomyLabel: function(slug) {
                 // taxonomy.json carries both: {"slug":"prayer","en":"Prayer","ar":"صلاة"}.
                 // Only the English was ever read, so the Arabic site showed English tags.
@@ -7271,6 +7282,8 @@ function setupVue(query, page, sortFields) {
             revealNarrationPanel: function(narration, tab, chosen) {
                 var self = this;
                 var domId = this.narrationDomId(narration);
+                // On a phone it opens as a sheet, and there is nowhere to go (card-sheet.js).
+                if (window.CardSheet && window.CardSheet.inUse()) { return; }
                 if (!domId || typeof window === 'undefined' || !window.requestAnimationFrame) {
                     return;
                 }

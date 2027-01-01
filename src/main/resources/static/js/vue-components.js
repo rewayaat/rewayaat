@@ -106,7 +106,7 @@
                 template: `
                     <div class="hadith-details">
                        <div class="meta-item"
-                            v-for="item in visibleMetadataItems"
+                            v-for="item in metadataItems"
                             v-bind:key="item.key">
                           <div class="meta-icon"><i v-bind:class="item.icon" aria-hidden="true"></i></div>
                           <div>
@@ -117,16 +117,6 @@
                                   v-on:click="handleMetadataClick(item)"></div>
                           </div>
                        </div>
-                       <button type="button"
-                               class="hadith-details__mobile-toggle"
-                               v-if="hasCollapsedMobileMetadata"
-                               v-bind:aria-expanded="mobileExpanded ? 'true' : 'false'"
-                               v-on:click="mobileExpanded = !mobileExpanded">
-                          <span>{{ mobileExpanded ? t('js.showFewerDetails', 'Show fewer details') : t('js.showAllDetails', 'Show all details') }}</span>
-                          <i class="fa"
-                             v-bind:class="mobileExpanded ? 'fa-angle-up' : 'fa-angle-down'"
-                             aria-hidden="true"></i>
-                       </button>
                     </div>
                 `,
                 props: {
@@ -138,12 +128,6 @@
                         type: [Number, String],
                         default: null
                     }
-                },
-                data: function() {
-                    return {
-                        mobileExpanded: false,
-                        mobileViewport: typeof window !== 'undefined' ? window.innerWidth <= 768 : false
-                    };
                 },
                 computed: {
                     metadataItems: function() {
@@ -251,27 +235,6 @@
                             });
                         }
                         return items;
-                    },
-                    visibleMetadataItems: function() {
-                        if (!this.mobileViewport || this.mobileExpanded || this.metadataItems.length <= 2) {
-                            return this.metadataItems;
-                        }
-                        return this.metadataItems.slice(0, 2);
-                    },
-                    hasCollapsedMobileMetadata: function() {
-                        return this.mobileViewport && this.metadataItems.length > 2;
-                    }
-                },
-                mounted: function() {
-                    if (typeof window !== 'undefined') {
-                        this._handleMobileViewportResize = this.handleViewportResize.bind(this);
-                        window.addEventListener('resize', this._handleMobileViewportResize);
-                        this.handleViewportResize();
-                    }
-                },
-                beforeDestroy: function() {
-                    if (typeof window !== 'undefined' && this._handleMobileViewportResize) {
-                        window.removeEventListener('resize', this._handleMobileViewportResize);
                     }
                 },
                 methods: {
@@ -300,12 +263,6 @@
                         return this.escapeHtml(value).replace(
                             /&lt;span class="highlight"&gt;([\s\S]*?)&lt;\/span&gt;/g,
                             '<span class="highlight">$1</span>');
-                    },
-                    handleViewportResize: function() {
-                        this.mobileViewport = window.innerWidth <= 768;
-                        if (!this.mobileViewport) {
-                            this.mobileExpanded = false;
-                        }
                     },
                     handleMetadataClick: function(item) {
                         if (item && item.clickable && typeof item.onClick === 'function') {
