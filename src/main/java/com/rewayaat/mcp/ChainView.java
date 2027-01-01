@@ -116,8 +116,30 @@ public final class ChainView {
                 ids.add(step.person());
             }
         }
+        more(source).forEach(chain -> ids.addAll(personIds(chain)));
         return ids;
     }
+
+    /** The chains printed after the narration, each as if it were a narration with that chain alone. */
+    private static List<Map<String, Object>> more(Map<String, Object> source) {
+        List<Map<String, Object>> chains = new ArrayList<>();
+        for (Map<?, ?> row : rows(source.get(ChainShape.MORE))) {
+            Map<String, Object> alone = new LinkedHashMap<>();
+            alone.put("book", source.get("book"));
+            alone.put("arabic", source.get("arabic"));
+            alone.put("chain_people", row.get("people"));
+            alone.put(ChainShape.FIELD, row.get("shape"));
+            alone.put(RELATION, ChainShape.SEPARATE.equals(row.get("kind")) ? SEPARATE_REPORT : ANOTHER_ROUTE);
+            chains.add(alone);
+        }
+        return chains;
+    }
+
+    private static final String RELATION = "relation";
+    private static final String ANOTHER_ROUTE = "Another chain the book gives for this same report. Where it "
+            + "stops at a man who is also in the main chain, it goes on from him as the main chain does.";
+    private static final String SEPARATE_REPORT = "The chain of a different report printed in the same entry. "
+            + "It is not another route of the main one.";
 
     /** Whether the narration carries any resolved chain at all. */
     public static boolean hasChain(Map<String, Object> source) {
@@ -210,6 +232,21 @@ public final class ChainView {
         Map<String, String> explained = new LinkedHashMap<>();
         for (String key : legend) {
             explained.put(key, LEGEND.get(key));
+        }
+        List<Map<String, Object>> others = new ArrayList<>();
+        for (Map<String, Object> chain : more(source)) {
+            Map<String, Object> shown = isnad(chain, language, names, baseUrl);
+            Map<String, Object> other = new LinkedHashMap<>();
+            other.put(RELATION, chain.get(RELATION));
+            other.put("order", shown.get("order"));
+            other.put("steps", shown.get("steps"));
+            others.add(other);
+            if (shown.get("legend") instanceof Map<?, ?> theirs) {
+                theirs.forEach((code, meaning) -> explained.putIfAbsent(String.valueOf(code), String.valueOf(meaning)));
+            }
+        }
+        if (!others.isEmpty()) {
+            out.put("other_chains", others);
         }
         out.put("legend", explained);
         if (fallback > 0) {
@@ -310,6 +347,12 @@ public final class ChainView {
                 place.put("kind", kindLabel(step.kind()));
             }
             places.add(place);
+        }
+        for (Map<String, Object> chain : more(source)) {
+            for (Map<String, Object> place : placesOf(chain, personId, language)) {
+                place.put("in_other_chain", chain.get(RELATION));
+                places.add(place);
+            }
         }
         return places;
     }

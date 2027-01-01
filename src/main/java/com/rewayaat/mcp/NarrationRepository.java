@@ -92,7 +92,7 @@ public class NarrationRepository {
      * is not going to display it should not pay to read it.
      */
     private static final List<String> CHAIN_FIELDS = List.of(
-            "chain_people", "chain_links_en", ChainShape.FIELD);
+            "chain_people", "chain_links_en", ChainShape.FIELD, ChainShape.MORE);
 
     private static List<String> fields(boolean withChain) {
         if (!withChain) {
@@ -436,7 +436,10 @@ public class NarrationRepository {
         SearchRequest request = new SearchRequest.Builder()
                 .index(ESClientProvider.INDEX)
                 .query(q -> q.bool(b -> {
-                    b.filter(f -> f.term(t -> t.field("chain_people.p.keyword").value(personId)));
+                    // chain_links also holds the men of the chains printed after a narration.
+                    b.filter(f -> f.bool(either -> either
+                            .should(s -> s.term(t -> t.field("chain_people.p.keyword").value(personId)))
+                            .should(s -> s.term(t -> t.field("chain_links.p.keyword").value(personId)))));
                     b.mustNot(CorpusKinds.notANarration());
                     if (book != null && !book.isBlank()) {
                         b.filter(f -> f.term(t -> t.field("book").value(book.trim())));

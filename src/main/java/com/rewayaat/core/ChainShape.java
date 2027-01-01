@@ -23,6 +23,10 @@ import java.util.TreeSet;
 public final class ChainShape {
 
     public static final String FIELD = "chain_shape";
+    /** Chains an entry prints besides its own: {@code [{kind, people, shape}]}. */
+    public static final String MORE = "chain_more";
+    /** The {@code kind} of a chain in {@link #MORE} that carries a report of its own, not another route. */
+    public static final String SEPARATE = "other";
 
     /** Every arm is one man: the text names them together. */
     public static final String TOGETHER = "together";

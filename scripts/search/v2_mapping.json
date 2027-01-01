@@ -135,6 +135,10 @@
     "type": "object",
     "enabled": false
    },
+   "chain_more": {
+    "type": "object",
+    "enabled": false
+   },
    "chapter_ar": {
     "type": "keyword",
     "fields": {

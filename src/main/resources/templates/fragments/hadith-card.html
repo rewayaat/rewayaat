@@ -335,38 +335,7 @@
     <p class="rijal__status" th:if="${narration['chainUnsettled'] == true}"
        th:text="#{rijal.unsettled}">This chain splits, but the text does not show how its routes join.</p>
     <p class="rijal__status" th:if="${narration['chainBlocks'] != null}" th:text="#{rijal.tree.hint}">Read down.</p>
-    <!--/* A chain that splits is a tree: the line itself parts and meets again. */-->
-    <div class="rijal-tree" th:if="${narration['chainBlocks'] != null}" tabindex="0" role="group"
-         th:attr="aria-label=#{rijal.tree.aria}">
-        <ol class="rijal-tree__line" th:style="'--by:&quot;' + #{rijal.tree.by} + '&quot;'">
-            <!--/* Named in the narration and not in the chain. */-->
-            <li class="rijal-tree__step" th:if="${narration['chainEndsInBody'] != null and narration['chainFromImam']}">
-                <a class="rijal-node rijal-node--imam chain-name" th:href="${narration['chainEndsInBody']['href']}">
-                    <span class="rijal-node__name" th:text="${narration['chainEndsInBody']['words']}">Ja'far al-Sadiq</span>
-                </a>
-            </li>
-            <!--/* «أبا جعفر»: an Imam, and the name does not say which, so neither do we. */-->
-            <li class="rijal-tree__step" th:if="${narration['chainHeard'] != null and narration['chainFromImam']}">
-                <span class="rijal-node rijal-node--imam">
-                    <span class="rijal-node__name"><th:block th:text="${narration['chainHeard']}">Abu Ja'far</th:block> <th:block th:text="'(' + #{rijal.salutation} + ')'">(a.s.)</th:block></span>
-                </span>
-            </li>
-            <th:block th:insert="~{fragments/hadith-card :: rijalBlocks(${narration['chainBlocks']})}"></th:block>
-            <li class="rijal-tree__step">
-                <span class="rijal-node rijal-node--book">
-                    <th:block th:if="${narration['chainCompiler'] != null}"
-                              th:text="#{rijal.tree.recorded(${narration['chainCompiler']})}">Recorded by al-Kulaynī in</th:block>
-                    <strong th:text="${narration['chainCompiler'] != null} ? #{rijal.tree.inBook(${narration.chainBook})} : ${narration.chainBook}">in Al-Kāfi</strong>
-                </span>
-            </li>
-        </ol>
-    </div>
-    <ol class="rijal__chain" th:if="${narration['chainBlocks'] == null}" th:classappend="${narration['chainUndrawn'] == true} ? ' rijal__chain--undrawn'"
-        th:aria-label="#{rijal.aria}" aria-label="The chain of narrators">
-        <th:block th:each="link, state : ${narration.chain}">
-            <li th:replace="~{fragments/hadith-card :: rijalLink(${link}, ${state.index})}"></li>
-        </th:block>
-    </ol>
+    <th:block th:insert="~{fragments/hadith-card :: rijalDrawing(${narration}, ${narration.chainBook}, ${narration['chainCompiler']})}"></th:block>
     <!--/* The Imam the report rests on, where the isnād did not name him and
          the narration does. Below the chain rather than inside it: he is
          not a step, and the counts above count steps. */-->
@@ -376,7 +345,53 @@
            th:href="${narration['chainEndsInBody']['href']}"
            th:text="${narration['chainEndsInBody']['words']}">Ja'far al-Sadiq</a>
     </p>
+    <!--/* Other chains the entry prints, after the narration: another route of the same report, or a
+         report of its own, which must not be called a route of this one. */-->
+    <section class="rijal__more" th:each="extra : ${narration['chainMore']}">
+        <h4 class="rijal__more-title" th:text="${extra['separate']} ? #{rijal.more.separate} : #{rijal.more.same}">Also narrated through</h4>
+        <th:block th:insert="~{fragments/hadith-card :: rijalDrawing(${extra}, ${narration.chainBook}, ${narration['chainCompiler']})}"></th:block>
+    </section>
 </div>
+
+<!--/* One chain, as a tree or, where its shape is not known, as a list. */-->
+<th:block th:fragment="rijalDrawing(n, book, compiler)">
+    <!--/* A chain that splits is a tree: the line itself parts and meets again. */-->
+    <div class="rijal-tree" th:if="${n['chainBlocks'] != null}" tabindex="0" role="group"
+         th:attr="aria-label=#{rijal.tree.aria},style=${n['chainWidth'] != null} ? '--across:' + ${n['chainWidth']} : null">
+        <ol class="rijal-tree__line" th:style="'--by:&quot;' + #{rijal.tree.by} + '&quot;'">
+            <!--/* This chain stops at a man of the first one, and goes on as that one does. */-->
+            <li class="rijal-tree__step" th:if="${n['joins'] == true}">
+                <span class="rijal-node rijal-node--above" th:text="#{rijal.more.joins}">As in the chain above</span>
+            </li>
+            <!--/* Named in the narration and not in the chain. */-->
+            <li class="rijal-tree__step" th:if="${n['chainEndsInBody'] != null and n['chainFromImam']}">
+                <a class="rijal-node rijal-node--imam chain-name" th:href="${n['chainEndsInBody']['href']}">
+                    <span class="rijal-node__name" th:text="${n['chainEndsInBody']['words']}">Ja'far al-Sadiq</span>
+                </a>
+            </li>
+            <!--/* «أبا جعفر»: an Imam, and the name does not say which, so neither do we. */-->
+            <li class="rijal-tree__step" th:if="${n['chainHeard'] != null and n['chainFromImam']}">
+                <span class="rijal-node rijal-node--imam">
+                    <span class="rijal-node__name"><th:block th:text="${n['chainHeard']}">Abu Ja'far</th:block> <th:block th:text="'(' + #{rijal.salutation} + ')'">(a.s.)</th:block></span>
+                </span>
+            </li>
+            <th:block th:insert="~{fragments/hadith-card :: rijalBlocks(${n['chainBlocks']})}"></th:block>
+            <li class="rijal-tree__step">
+                <span class="rijal-node rijal-node--book">
+                    <th:block th:if="${compiler != null}"
+                              th:text="#{rijal.tree.recorded(${compiler})}">Recorded by al-Kulaynī in</th:block>
+                    <strong th:text="${compiler != null} ? #{rijal.tree.inBook(${book})} : ${book}">in Al-Kāfi</strong>
+                </span>
+            </li>
+        </ol>
+    </div>
+    <ol class="rijal__chain" th:if="${n['chainBlocks'] == null}" th:classappend="${n['chainUndrawn'] == true} ? ' rijal__chain--undrawn'"
+        th:aria-label="#{rijal.aria}" aria-label="The chain of narrators">
+        <th:block th:each="link, state : ${n['chain']}">
+            <li th:replace="~{fragments/hadith-card :: rijalLink(${link}, ${state.index})}"></li>
+        </th:block>
+    </ol>
+</th:block>
 
 <!--/* One man of the chain. */-->
 <li th:fragment="rijalLink(link, index)" class="rijal-link"
