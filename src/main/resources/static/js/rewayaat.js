@@ -2742,7 +2742,7 @@ function initSelect2(select2_id) {
             option: window.rewayaatSuggestion,
             option_create: function(data, escape) {
                 return '<div class="create">'
-                    + t('js.addTerm', 'Add {0}\u2026').replace('{0}', '<strong>' + escape(data.input) + '</strong>')
+                    + t('js.addTerm', 'Search for {0}').replace('{0}', '<strong>' + escape(data.input) + '</strong>')
                     + '</div>';
             },
             no_results: function() {
