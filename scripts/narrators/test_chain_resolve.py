@@ -308,6 +308,19 @@ def test_ahmad_ibn_muhammad_after_a_teacher_of_al_tusi_is_that_teachers_man():
     assert rows[1]["person_id"] == "n000220", rows
 
 
+def test_his_grandfather_after_his_father_is_his_own():
+    # «حديث أبي حديث جدي، وحديث جدي حديث الحسين»: al-Sadiq's grandfather is al-Sajjad.
+    assert cr.generations_back("ابيه", "جعفر بن محمد") == 1
+    assert cr.generations_back("جده", "جعفر بن محمد") == 2
+    assert cr.generations_back("جده", "ابيه") == 1
+    assert cr.generations_back("جده", "ابيه محمد بن علي") == 1
+    assert cr.generations_back("جده", "ابي بصير") == 2
+    texts = ("أبي عبد الله", "أبيه", "جده")
+    mentions = [{"text": t, "kind": k, "start": 0, "end": len(t)} for t, k in zip(texts, ("imam", "relative", "relative"))]
+    rows = cr.resolve_chain(mentions, index(man("n1", "زرارة")), "Al-Khiṣāl", {}, "")
+    assert [r.get("imam_id") for r in rows] == ["i06", "i05", "i04"], rows
+
+
 def test_jafar_from_his_father_is_the_imam_unless_the_man_before_lived_too_late():
     rows = cr.sadiq_from_his_father(chain(("السكوني", "n000063"), ("جعفر", None), ("أبيه", None)))
     assert [r.get("imam_id") for r in rows] == [None, "i06", "i05"], rows
