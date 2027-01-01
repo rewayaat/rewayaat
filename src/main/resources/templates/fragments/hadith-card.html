@@ -344,6 +344,13 @@
         <th:block th:each="entry, at : ${narration['chainSupplied']}"><th:block th:unless="${at.first}">, </th:block><a
            class="rijal__entry" th:href="${entry['href']}" th:text="#{rijal.supplied.entry(${@localeDigits.of(entry['number'])})}">entry 12</a></th:block>.</th:block></p>
     <th:block th:insert="~{fragments/hadith-card :: rijalDrawing(${narration}, ${narration.chainBook}, ${narration['chainCompiler']})}"></th:block>
+    <!--/* What a mashyakha is, opened from its heading in the tree. */-->
+    <div class="rijal-about" popover th:if="${narration['chainSupplied'] != null}" th:id="'mashyakha-' + ${narration.id}">
+        <strong class="rijal-about__title" th:text="#{rijal.supplied.about.title}">What is a mashyakha?</strong>
+        <p th:text="#{rijal.supplied.about.body}">A compiler's list of his routes to his sources.</p>
+        <button type="button" class="rijal-about__shut" popovertargetaction="hide"
+                th:attr="popovertarget='mashyakha-' + ${narration.id},aria-label=#{rijal.supplied.about.close}">&times;</button>
+    </div>
     <!--/* The Imam the report rests on, where the isnād did not name him and
          the narration does. Below the chain rather than inside it: he is
          not a step, and the counts above count steps. */-->
@@ -467,7 +474,8 @@
         </th:block>
         <li th:if="${block['from'] != null}" class="rijal-tree__step">
             <div class="rijal-supplied">
-                <span class="rijal-supplied__title" th:text="${block['from'] == 'short'} ? #{rijal.supplied.short} : #{rijal.supplied.from}">From al-Ṣadūq's mashyakha</span>
+<button type="button" class="rijal-supplied__title" th:attr="popovertarget='mashyakha-' + ${narration.id}"
+                        th:text="${block['from'] == 'short'} ? #{rijal.supplied.short} : #{rijal.supplied.from}">From al-Ṣadūq's mashyakha</button>
                 <ol class="rijal-tree__line" th:insert="~{fragments/hadith-card :: rijalBlocks(${block['inside']})}"></ol>
             </div>
         </li>

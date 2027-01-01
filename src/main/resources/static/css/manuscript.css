@@ -16540,12 +16540,67 @@ div.ledger__cell {
 }
 
 .rijal-supplied__title {
-    margin-block-end: 0.15rem;
+    margin: 0 0 0.15rem;
+    padding: 0.1rem 0.25rem;
+    border: 0;
+    background: none;
     color: #f3e5b8;
+    font: inherit;
     font-size: 0.82rem;
     font-weight: 700;
     line-height: 1.4;
     text-align: center;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+}
+
+.rijal-supplied__title:hover { color: #fff; }
+
+.rijal-supplied__title:focus-visible {
+    outline: 2px solid var(--gold, #c8a23d);
+    border-radius: 4px;
+}
+
+/* Opens in the browser's top layer, so the tree's own scrolling cannot cut it off. */
+.rijal-about {
+    box-sizing: border-box;
+    width: min(20rem, calc(100vw - 2rem));
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--gold, #c8a23d);
+    border-radius: 12px;
+    background: #fffdf6;
+    box-shadow: 0 18px 40px -12px rgba(6, 14, 28, 0.6);
+    color: #1c2b42;
+    font-size: 0.88rem;
+    line-height: 1.55;
+}
+
+.rijal-about p { margin: 0.35rem 0 0; color: inherit; }
+
+.rijal-about__title { display: block; padding-inline-end: 1.5rem; font-size: 0.95rem; }
+
+.rijal-about__shut {
+    position: absolute;
+    top: 0.35rem;
+    inset-inline-end: 0.45rem;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Beside the heading where the browser can; in the middle of the screen where it cannot. */
+@supports (position-area: bottom) {
+    .rijal-about {
+        position-area: bottom;
+        position-try-fallbacks: flip-block;
+        margin: 0.4rem;
+    }
 }
 
 .rijal-fork .rijal-supplied { padding-inline: 0.15rem; }
