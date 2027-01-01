@@ -16613,6 +16613,8 @@ div.ledger__cell {
 
 .rijal-about__words[open] { max-height: 14rem; overflow-y: auto; }
 
+.rijal-about .rijal-about__words p { font-size: 1.05rem; line-height: 1.75; }
+
 .rijal-about__words cite { color: #5b677a; font-size: 0.8em; font-style: normal; }
 
 .rijal-about__title { display: block; padding-inline-end: 1.5rem; font-size: 0.95rem; }

@@ -28,7 +28,7 @@ def line(ol,E,V,over=False):
             if above and not meets: E.add(("!","not joined above"))
             if meets and not above: E.add(("!","joined to nothing"))
         elif fr:
-            t,b=line([o for o in fr[0] if o.tag=="ol"][0],E,V,above)
+            t,b=line([o for o in fr[0].iter("ol") if o.get("data-route")==str(PICK)][0],E,V,above)
         else:
             n=node(li)
             if n is None: above=True; continue
@@ -46,6 +46,7 @@ def graph(P,to,same):
     one={(w(keep[y]),w(keep[x])) for x,z in enumerate(to) for y in z if keep[x]!=keep[y]}
     return (raw,{w(i) for i in range(len(P))}),(one,{w(keep[i]) for i in range(len(P))})
 def own(P,sh): return (sh["to"],sh.get("same") or []) if sh else ([[i+1] if i+1<len(P) else [] for i in range(len(P))],[])
+LIST=json.load(open('/mnt/share/git/rewayaat-branching/src/main/resources/data/mashyakha-tusi.json')); PICK=0
 def want(d):
     out=[]; P=d["chain_people"]; sh=d.get("chain_shape")
     if sh and sh.get("unclear"): out.append(None)
@@ -61,6 +62,21 @@ def look(x):
     i,d=x
     try: t=html.fromstring(u.urlopen("http://localhost:8092/hadith/"+q.quote(i,safe=":")+"/rijal",timeout=40).read().decode())
     except Exception as e: return "failed "+str(e)[:30],i,""
+    R=d.get("chain_supplied") or []; n=1
+    if R and R[0].get("list"):
+        by={}
+        for r in R: by.setdefault(r["at"],[]).append({**LIST[r["number"]],**r})
+        d["chain_supplied"]=[v[0] for v in by.values()]; n=max(map(len,by.values())); picks=[len([b for b in x.iter("button") if b.get("data-route-pick")]) for x in t.iter("div") if "rijal-supplied" in cls(x)]
+        if max(picks)!=(n if n>1 else 0): return "buttons",i,(picks,n)
+        shown=[o.get("data-route") for o in t.iter("ol") if o.get("data-route") and o.get("hidden") is None]
+        if set(shown)!={"0"}: return "shown",i,shown
+        if len(by)==1 and n>1:      # every further route, drawn and compared on its own
+            v=next(iter(by.values())); P=d["chain_people"]; at=v[0]["at"]
+            for k in range(1,n):
+                r=v[k]; g=graph(r["people"]+[P[at]],r["to"]+[[]],[])[0]
+                ol=[o for o in t.iter("ol") if o.get("data-route")==str(k)][0]; E=set(); V=Counter(); x,y=line(ol,E,V,True); man=" ".join(P[at]["t"].split()); E|={(man,z) for z in x}
+                got={(" ".join(a.split())," ".join(b.split())) for a,b in E}
+                if got!=g[0]: return "route differs",i,(k,sorted(g[0]-got)[:2],sorted(got-g[0])[:2])
     W=want(d); D=[ol for ol in t.iter("ol") if "rijal-tree__line" in cls(ol) and not any("rijal-tree__line" in cls(a) for a in ol.iterancestors())]
     W1=[w for w in W if w]
     if len(W1)!=len(D): return "trees %d of %d"%(len(D),len(W1)),i,""
@@ -74,6 +90,6 @@ def look(x):
 random.seed(K); L=[x for x in docs() if x[1].get("chain_people")]
 A=[x for x in L if x[1].get("chain_shape") or x[1].get("chain_more") or x[1].get("chain_supplied")]; B=[x for x in L if x not in A] if len(L)<1 else [x for x in L if not(x[1].get("chain_shape") or x[1].get("chain_more") or x[1].get("chain_supplied"))]
 A+=random.sample(B,min(150,len(B)))
-with TP(3) as t: R=list(t.map(look,A))
+with TP(4) as t: R=list(t.map(look,A))
 print(len(L),"with a chain,",sum(1 for x in L if x[1].get("chain_shape")),"split,",len(A),"read",Counter(r[0] for r in R))
 for r in [r for r in R if r[0]!="ok"][:6]: print("  ",r)

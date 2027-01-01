@@ -473,6 +473,10 @@ public class HadithCardFactory {
             return;
         }
         int width = ChainShape.width(blocks);
+        // How many stand side by side with each route shown, so that a narrow one is not given a wide one's room.
+        int own = Math.max(1, ChainShape.width(ChainShape.blocks(SuppliedRoutes.joined(List.of(),
+                source.get(ChainShape.FIELD), printed.size()), SuppliedRoutes.offsets(printed.size()))));
+        List<Integer> widths = new ArrayList<>(List.of(width));
         Set<String> everyone = new LinkedHashSet<>(List.of(str(row.get("chainIds")).split(",")));
         links.forEach(l -> everyone.add(str(l.get("person"))));
         Map<Integer, List<List<Map<String, Object>>>> waiting = new LinkedHashMap<>();
@@ -492,7 +496,7 @@ public class HadithCardFactory {
                 if (its == null) {
                     return;
                 }
-                width = Math.max(width, ChainShape.width(its));
+                widths.add(own > 1 ? Math.max(width, ChainShape.width(its)) : ChainShape.width(its));
                 men.forEach(l -> everyone.add(str(l.get("person"))));
                 // He is drawn already, over them all.
                 drawn.add(ChainShape.draw(its, men).stream().skip(1).toList());
@@ -503,6 +507,7 @@ public class HadithCardFactory {
         row.put("chainBlocks", labelled(ChainShape.draw(blocks, links), at, waiting, false));
         row.put("chainWidth", width);
         row.put("chainSupplied", entries);
+        row.put("chainSuppliedWidths", widths);
         row.put("chainSuppliedBy", routes.get(0).get("list") == null ? "saduq" : SuppliedRoutes.TUSI);
         row.put("chainSuppliedOpen", !others.isEmpty());
         // «Reached al-Faqīh through two narrators» would be said over a tree that shows six.

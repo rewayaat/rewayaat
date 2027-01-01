@@ -275,5 +275,7 @@
         frame.querySelectorAll(":scope > [data-route]").forEach(function (line) {
             line.hidden = line.getAttribute("data-route") !== pick.getAttribute("data-route-pick");
         });
+        pick.closest(".rijal-tree").style.setProperty("--across", pick.getAttribute("data-across"));
+        centre(pick.closest(".rijal"));
     });
 }());

@@ -487,7 +487,7 @@
                 <span class="rijal-supplied__routes" role="group" th:if="${#lists.size(block['choices']) > 1}"
                       th:aria-label="#{rijal.supplied.routes}">
                     <span th:text="#{rijal.supplied.route}">Route</span>
-                    <button type="button" th:each="c, at : ${block['choices']}" th:attr="data-route-pick=${at.index},aria-pressed=${at.first}"
+                    <button type="button" th:each="c, at : ${block['choices']}" th:attr="data-route-pick=${at.index},aria-pressed=${at.first},data-across=${narration['chainSuppliedWidths'][at.index]}"
                             th:text="${@localeDigits.of(at.count)}">1</button>
                 </span>
                 <ol class="rijal-tree__line" th:each="choice, at : ${block['choices']}" th:attr="data-route=${at.index}"
