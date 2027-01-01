@@ -18597,6 +18597,60 @@ button.chains__open[aria-expanded="true"] {
     color: var(--primary);
 }
 
+.closest-wording {
+    margin: 1rem 0;
+}
+
+.closest-wording__none {
+    margin: 0 0 1.4rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.closest-wording__heading {
+    margin: 0 0 0.25rem;
+    font-size: 1.05rem;
+}
+
+.closest-wording__note {
+    margin: 0 0 0.9rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.closest-wording__list {
+    display: grid;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.closest-wording__item {
+    padding: 1rem 1.2rem;
+    border: 1px dashed rgba(16, 35, 63, 0.3);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.closest-wording .closest-wording__passage {
+    margin: 0 0 0.5rem;
+    text-align: right;
+    line-height: 2.3;
+}
+
+.closest-wording__passage .highlight {
+    padding: 0 2px;
+    border-radius: 3px;
+    background: rgba(200, 162, 61, 0.34);
+    color: inherit;
+}
+
+.closest-wording__source {
+    font-size: 0.9rem;
+}
+
 .search-active-filters--inline {
     justify-content: center;
 }

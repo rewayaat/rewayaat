@@ -34,6 +34,9 @@ public class HadithObjectCollection {
     private List<Map<String, Object>> narratorFacets;
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private Map<String, Object> appliedFilters;
+    /** Passages near the words of a quotation nothing holds. Not results, and not counted as any. */
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private List<Map<String, Object>> closestWording;
 
     public HadithObjectCollection(List<HadithObject> collection, long totalResultSize) {
         this.setCollection(collection);
@@ -128,6 +131,14 @@ public class HadithObjectCollection {
 
     public void setVerseFacets(List<Map<String, Object>> verseFacets) {
         this.verseFacets = verseFacets;
+    }
+
+    public List<Map<String, Object>> getClosestWording() {
+        return closestWording;
+    }
+
+    public void setClosestWording(List<Map<String, Object>> closestWording) {
+        this.closestWording = closestWording;
     }
 
     public Map<String, Object> getAppliedFilters() {
