@@ -1,6 +1,7 @@
 package com.rewayaat.service;
 
 import com.rewayaat.core.QueryMode;
+import com.rewayaat.core.QueryStringQueryResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -10,8 +11,14 @@ import co.elastic.clients.elasticsearch._types.ScriptSortType;
 import co.elastic.clients.elasticsearch._types.SortOptions;
 import co.elastic.clients.elasticsearch._types.SortOrder;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 /**
  * Service for querying hadith.
@@ -21,6 +28,8 @@ public class HadithQueryService {
 
     private static final Logger log = LoggerFactory.getLogger(HadithQueryService.class);
     private static final int FLEXIBLE_EXACT_BOOST = 6;
+    /** The stretch every quoted phrase already has. */
+    private static final int DEFAULT_PHRASE_SLOP = (int) QueryStringQueryResult.PHRASE_SLOP;
 
     /**
      * How far flexible mode will bend a word: one edit, not Lucene's AUTO.
@@ -148,6 +157,8 @@ public class HadithQueryService {
             query = "";
         }
         query = balanceDelimiters(query);
+        // Read before the salutations go: each one leaves a gap in the phrase that held it.
+        Deque<Integer> salutationWidths = quotedSalutationWidths(query);
         query = dropHonorifics(query);
         query = splitJoinedAbd(query);
         // splits query by all spaces that are not enclosed by double quotes or brackets
@@ -185,6 +196,11 @@ public class HadithQueryService {
             if (s.isEmpty()) {
                 continue; // Skip empty strings to avoid invalid "~" queries
             }
+            int salutationWidth = 0;
+            for (long quoted = QUOTED.matcher(s).results().count(); quoted > 0; quoted--) {
+                Integer width = salutationWidths.poll();
+                salutationWidth += width == null ? 0 : width;
+            }
             s = normalizeFieldAlias(s);
             s = stripArabicDiacritics(s);
             s = escapePunctuation(s);
@@ -201,7 +217,7 @@ public class HadithQueryService {
                     !s.startsWith("+") && !s.startsWith("-")) {
                 s = "(" + s + "^" + FLEXIBLE_EXACT_BOOST + " OR " + s + FLEXIBLE_FUZZINESS + ")";
             }
-            allFieldItems.add(s);
+            allFieldItems.add(widenQuotedArabic(s, salutationWidth));
         }
         if (strictMatchMode || queryMode == QueryMode.LOOKUP) {
             query = String.join(" AND ", allFieldItems);
@@ -210,6 +226,115 @@ public class HadithQueryService {
         }
         log.debug("Final query post modifications: {}", query);
         return query;
+    }
+
+    private static final java.util.regex.Pattern QUOTED = java.util.regex.Pattern.compile("\"([^\"]*)\"");
+
+    /** A term that is one quoted phrase and nothing else, with its + or - if it has one. */
+    private static final java.util.regex.Pattern QUOTED_TERM =
+            java.util.regex.Pattern.compile("([+-]?)\"([^\"]*)\"");
+
+    /** Well under the spelling typed, so that a close match on that one still comes first. */
+    private static final String OTHER_SPELLING_WEIGHT = "^0.05";
+
+    /** Past this many places for a «و», only the typed, joined and split readings are tried. */
+    private static final int MAX_WAW_COMBINATIONS = 3;
+
+    /**
+     * How many words of salutation each quoted phrase holds, in the order the phrases come.
+     *
+     * <p>{@link #dropHonorifics} takes them out of the query but the books still print them,
+     * so the phrase has to stretch over every one. The slop it runs with covers one: a
+     * narration of al-Kāfī quoted word for word, naming Jibrīl «عليه السلام» and the Prophet
+     * «صلى الله عليه وآله», found nothing.
+     */
+    private static Deque<Integer> quotedSalutationWidths(String query) {
+        Deque<Integer> widths = new ArrayDeque<>();
+        java.util.regex.Matcher quoted = QUOTED.matcher(query);
+        while (quoted.find()) {
+            widths.add(HONORIFIC.matcher(quoted.group(1)).results()
+                    .mapToInt(m -> salutationWidth(m.group())).sum());
+        }
+        return widths;
+    }
+
+    /** The words a salutation takes in the books, which may spell out what a reader abbreviates. */
+    private static int salutationWidth(String salutation) {
+        if (salutation.contains("ص")) {
+            return salutation.contains("وسلم") ? 6 : 5;     // «صلى الله عليه و آله», «و» apart
+        }
+        return salutation.contains("رض") ? 3 : 2;
+    }
+
+    /**
+     * A quoted Arabic phrase in each way the books print its «و», stretched over its salutations.
+     *
+     * <p>Some of the books set the conjunction apart, «و أنا», and the index keeps it as a word
+     * of its own; readers type «وأنا». «"حسين مني وأنا من حسين"» found nothing, and the same
+     * words with the space found both narrations. A phrase is often quoted from after its
+     * opening «و» too, so the first word is also tried with one. The words and their order are
+     * the reader's in every reading: only the spacing differs.
+     *
+     * <p>One quoted word is left exactly as typed. It was quoted to get that word.
+     */
+    private String widenQuotedArabic(String term, int salutationWidth) {
+        java.util.regex.Matcher quoted = QUOTED_TERM.matcher(term);
+        if (!quoted.matches() || !isArabicScript(quoted.group(2))) {
+            return term;
+        }
+        String slop = salutationWidth > DEFAULT_PHRASE_SLOP ? "~" + salutationWidth : "";
+        List<String> words = joinLoneWaw(quoted.group(2).trim().split("\\s+"));
+        if (words.size() < 2) {
+            return term + slop;
+        }
+        Set<String> readings = new LinkedHashSet<>();
+        readings.add(quoted.group(2).trim());
+        readings.addAll(wawReadings(words));
+        if (!words.get(0).startsWith("و")) {
+            words.set(0, "و" + words.get(0));
+            readings.addAll(wawReadings(words).stream().filter(r -> !r.startsWith("و ")).toList());
+        }
+        if (readings.size() == 1) {
+            return term + slop;
+        }
+        // The reader's own spelling scores as it always did, and the others come in under it.
+        String typed = quoted.group(2).trim();
+        return quoted.group(1) + readings.stream()
+                .map(r -> "\"" + r + "\"" + slop + (r.equals(typed) ? "" : OTHER_SPELLING_WEIGHT))
+                .collect(Collectors.joining(" OR ", "(", ")"));
+    }
+
+    /** «و أنا» as «وأنا», so that both spellings start from the same words. */
+    private static List<String> joinLoneWaw(String[] words) {
+        List<String> joined = new ArrayList<>();
+        for (int i = 0; i < words.length; i++) {
+            boolean lone = "و".equals(words[i]) && i + 1 < words.length;
+            joined.add(lone ? "و" + words[++i] : words[i]);
+        }
+        return joined;
+    }
+
+    private static List<String> wawReadings(List<String> words) {
+        List<Integer> places = new ArrayList<>();
+        for (int i = 0; i < words.size(); i++) {
+            if (words.get(i).startsWith("و") && words.get(i).length() > 2) {
+                places.add(i);
+            }
+        }
+        int all = 1 << Math.min(places.size(), 30);
+        boolean every = places.size() <= MAX_WAW_COMBINATIONS;
+        List<String> readings = new ArrayList<>();
+        for (int choice : every ? IntStream.range(0, all).toArray() : new int[]{0, all - 1}) {
+            List<String> reading = new ArrayList<>(words);
+            for (int p = 0; p < Math.min(places.size(), 30); p++) {
+                if ((choice >> p & 1) == 1) {
+                    int at = places.get(p);
+                    reading.set(at, "و " + words.get(at).substring(1));
+                }
+            }
+            readings.add(String.join(" ", reading));
+        }
+        return readings;
     }
 
     /** Any Arabic letter marks the term as Arabic; a mixed term is treated as Arabic. */

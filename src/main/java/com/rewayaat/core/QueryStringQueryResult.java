@@ -44,6 +44,9 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
     private static final Pattern BOOST_PATTERN = Pattern.compile("\\^(\\d+(?:\\.\\d+)?)");
     private static final Pattern FUZZY_SUFFIX_PATTERN = Pattern.compile("~\\d*");
     private static final Pattern BOOLEAN_OPERATOR_PATTERN = Pattern.compile("(?i)\\b(?:AND|OR|NOT)\\b");
+    /** The group HadithQueryService writes for a quoted phrase: ("as typed" OR "..." OR "..."). */
+    private static final Pattern PHRASE_READINGS_PATTERN =
+            Pattern.compile("\\((\"[^\"]+\")(?:~\\d+)?(?: OR \"[^\"]+\"(?:~\\d+)?\\^[\\d.]+)+\\)");
     private static final Pattern HIGHLIGHT_TOKEN_PATTERN = Pattern.compile("\"[^\"]+\"|\\S+");
     private static final List<TopicTaxonomySupport.TopicTaxonomyEntry> TAXONOMY = loadTaxonomy();
     private static final Map<String, List<TopicTaxonomySupport.TopicTaxonomyEntry>> TAXONOMY_CHILDREN =
@@ -625,7 +628,8 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
                     qs.query(buildHighlightQueryString(query)).fields(SEARCHABLE_FIELDS);
                     qs.fuzzyPrefixLength(FUZZY_PREFIX_LENGTH);
                     qs.phraseSlop(PHRASE_SLOP);
-                    if (strictMatchMode) {
+                    // No narration holds every spelling of a phrase, so they cannot all be required.
+                    if (strictMatchMode && !PHRASE_READINGS_PATTERN.matcher(query).find()) {
                         qs.defaultOperator(Operator.And);
                     }
                     return qs;
@@ -691,7 +695,7 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
      * the longest of those insertions, «صلى الله عليه وآله», and no wider: a phrase is
      * still a phrase.
      */
-    private static final double PHRASE_SLOP = 4;
+    public static final double PHRASE_SLOP = 4;
 
     private static final List<String> SEARCHABLE_FIELDS = List.of(
             "english", "arabic", "chapter", "notes",
@@ -776,7 +780,10 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
     private void applyMetadataRankingBoost(
             co.elastic.clients.elasticsearch._types.query_dsl.BoolQuery.Builder boolBuilder,
             String residualQuery) {
-        String normalized = buildHighlightQueryString(residualQuery);
+        // Every word has to match here, so a phrase written out in several spellings of its
+        // «و» would match nothing: only the reader's own spelling, the first, is asked for.
+        String asTyped = PHRASE_READINGS_PATTERN.matcher(residualQuery).replaceAll("$1");
+        String normalized = buildHighlightQueryString(asTyped);
         if (normalized == null || normalized.isBlank() || "*".equals(normalized)) {
             return;
         }
