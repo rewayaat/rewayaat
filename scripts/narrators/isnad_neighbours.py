@@ -127,6 +127,46 @@ def opens_the_chain(prefix):
     return bool(_OPENING.match(folded))
 
 
+_AND = re.compile(r"(?<!\S)و(?=\s|عن|حدث|اخبر|$)")
+
+
+def joins(source, links):
+    """Who took from whom, as `chain_shape` records it, for a chain that splits: (the steps, as
+    pairs of places in `links`; the places of men no one in the chain took from), or None.
+
+    Printed order is not enough there: «علي بن إبراهيم عن أبيه، ومحمد بن إسماعيل عن الفضل، جميعا
+    عن ابن أبي عمير» has Ibrāhīm b. Hāshim take from Ibn Abī ʿUmayr with two men printed between,
+    and read by order alone that step was lost. None where the chain is straight, where the shape
+    was made for other steps, or where the text leaves the joins open; order is then read, which
+    counts only men with «عن» between them.
+    """
+    shape, people = source.get("chain_shape"), source.get("chain_people") or []
+    if not shape or shape.get("unclear") or [p["s"] for p in people] != shape.get("at"):
+        return None
+    text = source.get("arabic") or ""
+    place = {link["s"]: n for n, link in enumerate(links)}
+    steps, taken = [], set()
+    for i, to in enumerate(shape["to"]):
+        for j in to:
+            taken.add(j)
+            if people[i]["s"] not in place or people[j]["s"] not in place:
+                continue
+            _, end = _locate(text, people[j - 1])
+            start, _ = _locate(text, people[j])
+            gap = text[end:start]
+            # «رفعه», or a word nobody read, before the man taken from is a step not stated.
+            if joined(gap if j == i + 1 else _AND.sub("", _fold(gap))):
+                steps.append((place[people[i]["s"]], place[people[j]["s"]]))
+    heads = []
+    for j in range(1, len(people)):
+        if j not in taken and people[j]["s"] in place:
+            _, end = _locate(text, people[j - 1])
+            start, _ = _locate(text, people[j])
+            if not _AND.sub("", _fold(text[end:start])).split():
+                heads.append(place[people[j]["s"]])
+    return steps, heads
+
+
 def _chains(host, index):
     """Every narration's resolved chain, in printed order, one page held at a time.
 
@@ -134,7 +174,7 @@ def _chains(host, index):
     before says only that the one took from the other.
     """
     page = _post(host, f"/{index}/_search?scroll=5m",
-                 {"size": 500, "_source": ["chain_links", "arabic", "book"],
+                 {"size": 500, "_source": ["chain_links", "arabic", "book", "chain_people", "chain_shape"],
                   "query": {"exists": {"field": "chain_links"}}})
     scroll = page.get("_scroll_id")
     while True:
@@ -152,6 +192,7 @@ def _chains(host, index):
                 spans[0]["after_idda"] = bool(_IDDA.search(
                     _fold(text[:max(start, 0)]).replace("ة", "ه")))
                 spans[0]["book"] = hit["_source"].get("book")
+                spans[0]["joins"] = joins(hit["_source"], links)
             for previous, span in zip(spans, spans[1:]):
                 _, end = _locate(text, previous)
                 start, _ = _locate(text, span)
@@ -196,6 +237,12 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
     places = defaultdict(list)
     for links in _chains(host, index):
         repeats = bool(links) and links[0].get("book") in REPEATS
+        # The steps of this chain: as its shape records them, or else each man from the next.
+        split = links[0].get("joins") if links else None
+        steps_of = split[0] if split else [(n, n + 1) for n in range(len(links) - 1)
+                                           if links[n + 1].get("joined", True)]
+        # His place is read from the last line alone, split chain or not: it is a rough guide, used
+        # to unlink names the books print, and more chains behind it unlinked ones they have right.
         if links and (links[-1].get("p") or "").startswith(IMAM_PREFIX):
             depth = 0
             for j in range(len(links) - 2, -1, -1):
@@ -214,7 +261,7 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
         # Within one unbroken line only: «عدة من أصحابنا عن أحمد بن محمد، وعلي بن إبراهيم عن
         # أبيه» prints ʿAlī b. Ibrāhīm after Ibn ʿĪsā in a parallel chain, not below him.
         segment, order = [], []
-        for position, span in enumerate(links):
+        for position, span in enumerate([] if split else links):
             if position and not span.get("joined", True):
                 order.append(segment)
                 segment = []
@@ -223,6 +270,19 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
                 segment.append(who)
         order.append(segment)
         pairs = set()
+        if split:
+            for n in range(len(links)):
+                reached, line = set(), [n]
+                for at in line:
+                    for i, j in steps_of:
+                        if i == at and j not in reached:
+                            reached.add(j)
+                            line.append(j)
+                one = links[n].get("p")
+                pairs.update((one, links[j]["p"]) for j in reached
+                             if one and links[j].get("p") and one != links[j]["p"]
+                             and not one.startswith(IMAM_PREFIX)
+                             and not links[j]["p"].startswith(IMAM_PREFIX))
         for segment in order:
             for i, one in enumerate(segment):
                 for other in segment[i + 1:]:
@@ -237,6 +297,16 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
                 compiled[shaykh][compiler].add(links[0]["h"])
             elif links[0].get("after_idda"):
                 idda[compiler][shaykh] += 1
+        # «محمد بن يحيى عن أحمد، وعلي بن إبراهيم عن أبيه جميعا»: the compiler heard both.
+        if split and compiler and (links[0].get("opens") or links[0].get("after_idda")):
+            for n in split[1]:
+                head = links[n].get("p")
+                if head and head != compiler and not head.startswith(IMAM_PREFIX):
+                    compiled[head][compiler].add(links[0]["h"])
+        nexts = defaultdict(list)
+        for i, j in steps_of:
+            nexts[i].append(j)
+        seen = set()
         for position, span in enumerate(links):
             who = span.get("p")
             if not who:
@@ -247,8 +317,12 @@ def build(host="http://localhost:9200", index="rewayaat_hadith",
             # through it. Its step to the next man is not counted.
             if position == 0 and _fold(span.get("t") or "").split() in (["عنه"], ["وعنه"]):
                 continue
-            if position + 1 < len(links) and links[position + 1].get("joined", True):
-                nxt = links[position + 1].get("p")
+            for other in nexts[position]:
+                nxt = links[other].get("p")
+                # A man the text prints at the head of both routes took from each teacher once.
+                if split and (who, nxt) in seen:
+                    continue
+                seen.add((who, nxt))
                 # A name repeated across two spans is one man, not a pair. «أبيه» resolved
                 # to the same id as the name before it is the common way that happens.
                 if nxt and nxt != who:

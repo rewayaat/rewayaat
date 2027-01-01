@@ -190,3 +190,68 @@ def test_a_pair_only_al_istibsar_holds_is_read_from_it():
     line = ("Al-Istibṣār", ("a", "b"))
     table = table_for(line, line)
     assert table["a"]["after"] == {"b": 2} and table["a"]["ahead_of"] == {"b": 2}
+
+
+def split_chain(text, names, to, **shape):
+    """A narration as the index holds it, and its links, from printed names and who took from whom."""
+    people, at = [], 0
+    for pid, name in names:
+        at = text.index(name, at)
+        people.append({"p": pid, "t": name, "s": at, "e": at + len(name)})
+        at += len(name)
+    source = {"arabic": text, "chain_people": people,
+              "chain_shape": {"at": [p["s"] for p in people], "to": to, **shape}}
+    return source, [dict(p) for p in people if p["p"]]
+
+
+TWO_ROUTES = ("محمد بن يحيى عن أحمد بن محمد وعلي بن إبراهيم عن أبيه جميعا عن ابن محبوب عن هشام",
+              [("yahya", "محمد بن يحيى"), ("ahmad", "أحمد بن محمد"), ("ali", "علي بن إبراهيم"),
+               ("father", "أبيه"), ("mahbub", "ابن محبوب"), ("hisham", "هشام")],
+              [[1], [4], [3], [4], [5], []])
+
+
+def test_a_chain_that_splits_is_read_by_its_joins():
+    steps, heads = isnad_neighbours.joins(*split_chain(*TWO_ROUTES))
+    assert steps == [(0, 1), (1, 4), (2, 3), (3, 4), (4, 5)]
+    assert heads == [2]                       # al-Kulaynī heard ʿAlī b. Ibrāhīm himself
+
+
+def test_a_teacher_shared_by_two_routes_is_counted_for_both():
+    source, links = split_chain(*TWO_ROUTES)
+    links[0]["joins"] = isnad_neighbours.joins(source, links)
+    reading, isnad_neighbours._chains = isnad_neighbours._chains, lambda h, i: [links, links]
+    for n, link in enumerate(links):
+        link["h"] = "one"
+    try:
+        table, _ = isnad_neighbours.build("http://es")
+    finally:
+        isnad_neighbours._chains = reading
+    assert table["ahmad"]["after"] == {"mahbub": 2}
+    assert table["father"]["after"] == {"mahbub": 2}
+    assert "ali" not in table["ahmad"]["beside"]
+    assert table["mahbub"]["before"] == {"ahmad": 2, "father": 2}
+
+
+def test_joins_the_text_leaves_open_are_not_used():
+    assert isnad_neighbours.joins(*split_chain(*TWO_ROUTES, unclear=[1])) is None
+
+
+def test_a_shape_made_for_other_steps_is_not_used():
+    source, links = split_chain(*TWO_ROUTES)
+    source["chain_people"] = source["chain_people"][:4]
+    assert isnad_neighbours.joins(source, links) is None
+
+
+def test_a_raised_report_is_no_step():
+    text = "محمد بن يحيى وعلي بن إبراهيم رفعه عن هشام"
+    steps, _ = isnad_neighbours.joins(*split_chain(
+        text, [("yahya", "محمد بن يحيى"), ("ali", "علي بن إبراهيم"), ("hisham", "هشام")], [[2], [2], []]))
+    assert steps == []
+
+
+def test_one_man_from_two_teachers():
+    text = "ابن محبوب عن هشام وجميل عن زرارة"
+    steps, heads = isnad_neighbours.joins(*split_chain(
+        text, [("mahbub", "ابن محبوب"), ("hisham", "هشام"), ("jamil", "جميل"), ("zurara", "زرارة")],
+        [[1, 2], [3], [3], []]))
+    assert steps == [(0, 1), (0, 2), (1, 3), (2, 3)] and heads == []

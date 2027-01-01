@@ -25,3 +25,11 @@ Code first: without `chain_shape` a chain is drawn as one line, as before. Then 
 5. Open pages of each kind on the site, in search and through the connector.
 
 Undo: `ship.py undo --save FILE`, then restart.
+
+## The narrator pages afterwards
+
+Teachers and students are read from the chains by `isnad_neighbours.py`, which follows `chain_shape`
+where a chain has one. To bring the served pages up to date without losing what has been corrected on
+them directly: build twice with the same code, on the chains before and after (`index_people.py
+--hadith-index`), then `pages_patch.py LIVE OLD NEW pages.json` and `pages_ship.py check|write|verify`.
+`pages_ship.py undo` puts the pages back. Restart the site after either.
