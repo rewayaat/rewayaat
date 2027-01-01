@@ -42,12 +42,15 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(QueryStringQueryResult.class);
     private static final Pattern BOOST_PATTERN = Pattern.compile("\\^(\\d+(?:\\.\\d+)?)");
-    private static final Pattern FUZZY_SUFFIX_PATTERN = Pattern.compile("~\\d*");
+    private static final Pattern FUZZY_SUFFIX_PATTERN = Pattern.compile("(?<!\")~\\d*");
+    /** The stretch on a quoted phrase, which highlighting needs as much as matching does. */
+    private static final Pattern PHRASE_SLOP_PATTERN = Pattern.compile("(?<=\")~\\d+");
+    private static final Pattern NOT_EVERY_WORD_PATTERN = Pattern.compile("\\b(?:OR|NOT)\\b");
     private static final Pattern BOOLEAN_OPERATOR_PATTERN = Pattern.compile("(?i)\\b(?:AND|OR|NOT)\\b");
     /** The group HadithQueryService writes for a quoted phrase: ("as typed" OR "..." OR "..."). */
     private static final Pattern PHRASE_READINGS_PATTERN =
             Pattern.compile("\\((\"[^\"]+\")(?:~\\d+)?(?: OR \"[^\"]+\"(?:~\\d+)?\\^[\\d.]+)+\\)");
-    private static final Pattern HIGHLIGHT_TOKEN_PATTERN = Pattern.compile("\"[^\"]+\"|\\S+");
+    private static final Pattern HIGHLIGHT_TOKEN_PATTERN = Pattern.compile("\"[^\"]+\"(?:~\\d+)?|\\S+");
     private static final List<TopicTaxonomySupport.TopicTaxonomyEntry> TAXONOMY = loadTaxonomy();
     private static final Map<String, List<TopicTaxonomySupport.TopicTaxonomyEntry>> TAXONOMY_CHILDREN =
             TopicTaxonomySupport.childrenByParent(TAXONOMY);
@@ -628,8 +631,9 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
                     qs.query(buildHighlightQueryString(query)).fields(SEARCHABLE_FIELDS);
                     qs.fuzzyPrefixLength(FUZZY_PREFIX_LENGTH);
                     qs.phraseSlop(PHRASE_SLOP);
-                    // No narration holds every spelling of a phrase, so they cannot all be required.
-                    if (strictMatchMode && !PHRASE_READINGS_PATTERN.matcher(query).find()) {
+                    // With an OR, the reader's or between spellings of a phrase, or a NOT, no
+                    // narration need hold every word, so they cannot all be required.
+                    if (strictMatchMode && !NOT_EVERY_WORD_PATTERN.matcher(query).find()) {
                         qs.defaultOperator(Operator.And);
                     }
                     return qs;
@@ -783,7 +787,7 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
         // Every word has to match here, so a phrase written out in several spellings of its
         // «و» would match nothing: only the reader's own spelling, the first, is asked for.
         String asTyped = PHRASE_READINGS_PATTERN.matcher(residualQuery).replaceAll("$1");
-        String normalized = buildHighlightQueryString(asTyped);
+        String normalized = PHRASE_SLOP_PATTERN.matcher(buildHighlightQueryString(asTyped)).replaceAll("");
         if (normalized == null || normalized.isBlank() || "*".equals(normalized)) {
             return;
         }

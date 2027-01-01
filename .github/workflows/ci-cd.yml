@@ -148,6 +148,21 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add k8s/kustomization.yaml
-          git diff --cached --quiet || git commit -m "ci: update rewayaat-v2 image tag to ${GITHUB_RUN_ID}"
-          git push
+          # Anything merged while this ran has moved master and the push is refused, so take
+          # the new master and write the tag again. A later deploy's tag is left alone: it
+          # was built from a master that already held this commit.
+          for attempt in 1 2 3 4 5; do
+            git add k8s/kustomization.yaml
+            git diff --cached --quiet || git commit -m "ci: update rewayaat-v2 image tag to ${GITHUB_RUN_ID}"
+            if git push; then exit 0; fi
+            sleep $((attempt * 3))
+            git fetch origin master
+            git reset --hard FETCH_HEAD
+            live=$(sed -n 's/.*newTag: "\([0-9]*\)".*/\1/p' k8s/kustomization.yaml)
+            if [ "${live:-0}" -gt "${GITHUB_RUN_ID}" ]; then
+              echo "A later deploy, ${live}, is already on master."
+              exit 0
+            fi
+            sed -i "s|newTag: .*|newTag: \"${GITHUB_RUN_ID}\"|" k8s/kustomization.yaml
+          done
+          exit 1
