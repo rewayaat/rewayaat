@@ -2,6 +2,7 @@ package com.rewayaat.service;
 
 import com.rewayaat.core.QueryMode;
 import com.rewayaat.core.QueryStringQueryResult;
+import com.rewayaat.core.SimilarHadithRanking;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -223,9 +224,56 @@ public class HadithQueryService {
             }
             allFieldItems.add(widenQuotedArabic(s, salutationWidth));
         }
+        if (allFieldItems.size() == 1 && !strictMatchMode && queryMode == QueryMode.SEARCH) {
+            allFieldItems.set(0, widenArticle(allFieldItems.get(0)));
+        }
         query = joinTerms(allFieldItems, strictMatchMode || queryMode == QueryMode.LOOKUP);
         log.debug("Final query post modifications: {}", query);
         return query;
+    }
+
+    private static final java.util.regex.Pattern ONE_ARABIC_WORD =
+            java.util.regex.Pattern.compile("[\\u0621-\\u063A\\u0641-\\u064A\\u0671]{2,}");
+
+    /** The article, with the letters that join on in front of it. */
+    private static final java.util.regex.Pattern ARTICLE =
+            java.util.regex.Pattern.compile("^(?:ال(?=.{2})|(?:[وف]ال|[وف]?[بك]ال|[وف]?لل)(?=.{3}))");
+
+    /** «والد» and the name of God begin with the same letters and hold no article. */
+    private static final java.util.regex.Pattern NO_ARTICLE = java.util.regex.Pattern.compile(
+            "والد(?:ه|ي|يه|يك|ين|ته|تي|ان|كم|هم|ها|اي)?|[وفبت]?الله|لله");
+
+    private static final List<String> ARTICLES = List.of(
+            "", "ال", "وال", "فال", "بال", "كال", "لل", "وبال", "فبال", "وكال", "فكال", "ولل", "فلل");
+
+    /** So low that the best match on another form stays under the weakest on the word typed. */
+    private static final String OTHER_FORM_WEIGHT = "^0.0001";
+
+    /**
+     * One Arabic word searched for on its own, with and without its article.
+     *
+     * <p>«صبر» and «الصبر» are the same word and found different narrations. Only the article
+     * and what joins on to it differ, never the word: a stemmer was tried, and took «المنية»
+     * from 28 narrations to 33,156. The word as typed comes first, whole, before any other form.
+     *
+     * <p>A quoted word, and precise mode, still find that word exactly as it was typed.
+     */
+    private static String widenArticle(String term) {
+        if (!ONE_ARABIC_WORD.matcher(term).matches() || hasNoArticle(term)) {
+            return term;
+        }
+        String word = ARTICLE.matcher(term).replaceFirst("");
+        String others = ARTICLES.stream()
+                .map(article -> article + word)
+                .filter(form -> !form.equals(term) && !hasNoArticle(form)
+                        && ARTICLE.matcher(form).replaceFirst("").equals(word))
+                .map(form -> " OR " + form + OTHER_FORM_WEIGHT)
+                .collect(Collectors.joining());
+        return others.isEmpty() ? term : "(" + term + others + ")";
+    }
+
+    private static boolean hasNoArticle(String word) {
+        return NO_ARTICLE.matcher(SimilarHadithRanking.normalizeArabic(word)).matches();
     }
 
     /** In capitals, as the query parser reads them; «and» in a sentence is a word. */

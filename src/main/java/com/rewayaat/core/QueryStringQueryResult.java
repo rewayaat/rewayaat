@@ -47,9 +47,13 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
     private static final Pattern PHRASE_SLOP_PATTERN = Pattern.compile("(?<=\")~\\d+");
     private static final Pattern NOT_EVERY_WORD_PATTERN = Pattern.compile("\\b(?:OR|NOT)\\b");
     private static final Pattern BOOLEAN_OPERATOR_PATTERN = Pattern.compile("(?i)\\b(?:AND|OR|NOT)\\b");
-    /** The group HadithQueryService writes for a quoted phrase: ("as typed" OR "..." OR "..."). */
+    /**
+     * The group HadithQueryService writes for a quoted phrase, ("as typed" OR "..."^n), or for one
+     * Arabic word, (صبر OR الصبر^n).
+     */
     private static final Pattern PHRASE_READINGS_PATTERN =
-            Pattern.compile("\\((\"[^\"]+\")(?:~\\d+)?(?: OR \"[^\"]+\"(?:~\\d+)?\\^[\\d.]+)+\\)");
+            Pattern.compile("\\((\"[^\"]+\"|[\\u0621-\\u0671]+)(?:~\\d+)?"
+                    + "(?: OR (?:\"[^\"]+\"|[\\u0621-\\u0671]+)(?:~\\d+)?\\^[\\d.]+)+\\)");
     private static final Pattern HIGHLIGHT_TOKEN_PATTERN = Pattern.compile("\"[^\"]+\"(?:~\\d+)?|\\S+");
     private static final List<TopicTaxonomySupport.TopicTaxonomyEntry> TAXONOMY = loadTaxonomy();
     private static final Map<String, List<TopicTaxonomySupport.TopicTaxonomyEntry>> TAXONOMY_CHILDREN =
@@ -785,7 +789,8 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
             co.elastic.clients.elasticsearch._types.query_dsl.BoolQuery.Builder boolBuilder,
             String residualQuery) {
         // Every word has to match here, so a phrase written out in several spellings of its
-        // «و» would match nothing: only the reader's own spelling, the first, is asked for.
+        // «و», or a word with and without its article, would match nothing: only the reader's
+        // own spelling, the first, is asked for.
         String asTyped = PHRASE_READINGS_PATTERN.matcher(residualQuery).replaceAll("$1");
         String normalized = PHRASE_SLOP_PATTERN.matcher(buildHighlightQueryString(asTyped)).replaceAll("");
         if (normalized == null || normalized.isBlank() || "*".equals(normalized)) {
