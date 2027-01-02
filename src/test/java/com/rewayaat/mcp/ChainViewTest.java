@@ -249,7 +249,7 @@ class ChainViewTest {
                 .get("chain_people")).get(0);
         assertEquals(stored.get("t"), steps.get(0).get("words"));
         assertTrue(String.valueOf(steps.get(0).get("words")).contains("بْنُ"));
-        assertEquals("محمد بن علي الباقر", narrator(steps.get(5)).get("name"));
+        assertEquals("الإمام محمد بن علي الباقر عليه السلام", narrator(steps.get(5)).get("name"));
         assertNull(isnad.get("note"));
         for (Map<String, Object> step : steps) {
             assertNull(step.get("words_language"));

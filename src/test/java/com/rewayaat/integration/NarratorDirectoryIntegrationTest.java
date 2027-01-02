@@ -66,11 +66,11 @@ class NarratorDirectoryIntegrationTest extends SearchFacetsSeed {
     @Test
     void theCompanionsOfAnImamAreListedInBothLanguages() {
         String html = get("/narrators/imam/6");
-        assertTrue(html.contains("Companions of Jaʿfar al-Ṣādiq"));
+        assertTrue(html.contains("Companions of Imam Jaʿfar al-Ṣādiq (a.s.)"));
         assertTrue(html.contains("rel=\"alternate\" hreflang=\"ar\"") || html.contains("https://rewayaat.info/ar/narrators/imam/6"));
         assertTrue(html.contains(">Kufa<"), "the city, which tells two men of one name apart");
         String arabic = get("/ar/narrators/imam/6");
-        assertTrue(arabic.contains("أصحاب جعفر بن محمد الصادق"));
+        assertTrue(arabic.contains("أصحاب الإمام جعفر بن محمد الصادق عليه السلام"));
         assertTrue(arabic.contains("href=\"/ar/narrator/n100000/bishr-0\""));
         assertStatus(HttpStatus.NOT_FOUND, "/narrators/imam/13");
     }
