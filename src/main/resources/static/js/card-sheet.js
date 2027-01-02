@@ -299,9 +299,14 @@ window.CardSheet = (function () {
         else if (more) { openMore(card, more); }
     });
 
+    function explaining() {
+        try { return !!document.querySelector('[popover]:popover-open'); }
+        catch (e) { return false; }   // a browser without popovers does not know the selector
+    }
+
     document.addEventListener('keydown', function (event) {
-        // A narrator's card can be open over the sheet, and answers Escape first.
-        if (!open || document.querySelector('.narrator-preview.is-open')) { return; }
+        // A narrator's card or a chain's explanation can be open over the sheet, and answers first.
+        if (!open || document.querySelector('.narrator-preview.is-open') || explaining()) { return; }
         if (event.key === 'Escape') {
             if (open.step === 'detail') { window.history.back(); } else { dismiss(); }
         } else if (event.key === 'Tab' && open.panel) {
