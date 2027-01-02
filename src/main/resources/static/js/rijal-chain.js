@@ -234,7 +234,7 @@
             }
             var hidden = Array.prototype.map.call(routes, function (route) { return route.hidden; });
             var widest = 0;
-            frame.style.minWidth = "";
+            frame.style.removeProperty("--widest-route");
             frame.style.width = "min-content";
             routes.forEach(function (route) {
                 routes.forEach(function (one) { one.hidden = one !== route; });
@@ -242,7 +242,7 @@
             });
             routes.forEach(function (route, i) { route.hidden = hidden[i]; });
             frame.style.width = "";
-            frame.style.minWidth = widest + "px";
+            frame.style.setProperty("--widest-route", widest + "px");     // used on a phone, where a branch grows to fit
         });
         return across;
     }
