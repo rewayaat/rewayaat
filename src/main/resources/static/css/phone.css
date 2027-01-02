@@ -100,8 +100,12 @@
     }
 
     /* "AI Translation" and "Edited" stood on the card's corner, where the strip now is. */
+    /* Relative, for the "Edited" label's tap area is laid out from it: with nothing nearer to
+       hold that, it spread over the whole card and took every tap. */
     .hadith-card > .ai-chip--corner {
-        position: static;
+        position: relative;
+        inset: auto;
+        z-index: 1;
         order: 1;
         align-self: flex-start;
         margin: 12px 14px 0;
