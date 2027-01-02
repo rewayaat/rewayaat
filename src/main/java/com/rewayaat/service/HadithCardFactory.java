@@ -269,7 +269,8 @@ public class HadithCardFactory {
                 } else if ("collective".equals(declared)) {
                     kind = "collective";
                     groups++;
-                } else if ("imam".equals(declared) && !person.isBlank()) {
+                } else if (Honorifics.houseOf(person) != null || "imam".equals(declared) && !person.isBlank()) {
+                    // By who he is and not by how the step is worded: «his father» is al-Bāqir too.
                     // Counted on his own. Nobody grades an Imam, so he is not one of the
                     // men the rijāl books identified; left out of every count, though, the
                     // summary stopped adding up — a chain of the fourteen written out in
@@ -373,8 +374,8 @@ public class HadithCardFactory {
                 }
             } else if (splits == 0 && links.stream().allMatch(l -> !List.of("backref", "group", "collective", ChainShape.GAP)
                     .contains(l.get("kind")))) {
-                // The Imam at its end is the source and not one of its narrators.
-                int narrators = links.size() - ("imam".equals(links.get(links.size() - 1).get("kind")) ? 1 : 0);
+                // An Imam is not counted among the narrators, at the end of the chain or along it.
+                int narrators = (int) links.stream().filter(l -> !"imam".equals(l.get("kind"))).count();
                 if (narrators > 0) {
                     row.put("chainNarrators", narrators);
                 }

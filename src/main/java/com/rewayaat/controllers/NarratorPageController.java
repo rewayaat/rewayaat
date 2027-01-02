@@ -354,8 +354,8 @@ public class NarratorPageController {
         // path prefixed, for every link on the page.
         String path = "/narrator/" + id + (canonicalSlug.isEmpty() ? "" : "/" + canonicalSlug);
         String base = locale.prefix() + path;
-        String arabic = text(narrator.get("display_ar"));
-        String english = text(narrator.get("display_en"));
+        String arabic = com.rewayaat.service.Honorifics.titled(narrator.get("display_ar"), id, true);
+        String english = com.rewayaat.service.Honorifics.titled(narrator.get("display_en"), id, false);
 
         // A reader who knows the books better than this index does needs somewhere to say
         // so, and a rijāl page is where he will notice: a wrong verdict, a man fused with
@@ -716,7 +716,8 @@ public class NarratorPageController {
             String slug = text(man.get("slug"));
             Map<String, Object> row = new LinkedHashMap<>();
             String name = text(man.get(locale.isArabic() ? "display_ar" : "display_en"));
-            row.put("name", name.isEmpty() ? text(man.get("display_ar")) : name);
+            row.put("name", com.rewayaat.service.Honorifics.titled(
+                    name.isEmpty() ? text(man.get("display_ar")) : name, other, locale.isArabic()));
             row.put("url", locale.prefix() + "/narrator/" + other + (slug.isEmpty() ? "" : "/" + slug));
             row.put("chains", prominent.chainsOf(other));
             out.add(row);

@@ -526,8 +526,8 @@ public final class ChainView {
         boolean both = BOTH.equals(language);
         Map<String, Object> record = names == null ? null : names.get(step.person());
         if (record != null) {
-            String ar = NarrationView.str(record.get("display_ar"));
-            String en = NarrationView.str(record.get("display_en"));
+            String ar = NarrationView.str(com.rewayaat.service.Honorifics.titled(record.get("display_ar"), step.person(), true));
+            String en = NarrationView.str(com.rewayaat.service.Honorifics.titled(record.get("display_en"), step.person(), false));
             String name = ARABIC.equals(language) ? (ar.isEmpty() ? en : ar)
                     : (en.isEmpty() ? ar : en);
             if (!name.isEmpty()) {

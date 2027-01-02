@@ -2,6 +2,7 @@ package com.rewayaat.service;
 
 import org.springframework.stereotype.Component;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -22,12 +23,18 @@ import java.util.Map;
 @Component("honorifics")
 public class Honorifics {
 
-    private static final String IMAM_EN = "(ʿa)";
-    private static final String PROPHET_EN = "(ṣ)";
+    private static final String IMAM_EN = "(a.s.)";
+    private static final String PROPHET_EN = "(s.a.w.)";
     private static final String IMAM_AR = "عليه السلام";
     private static final String LADY_AR = "عليها السلام";
     private static final String PROPHET_AR =
             "صلى الله عليه وآله";
+
+    /** What is said before the name. An Imam is never named here as a narrator is. */
+    private static final String IMAM_TITLE_EN = "Imam ";
+    private static final String IMAM_TITLE_AR = "الإمام ";
+    private static final String LADY_TITLE_EN = "Lady ";
+    private static final String LADY_TITLE_AR = "السيدة ";
 
     /** The two of the Fourteen who are not Imams, by the roster's ids. */
     private static final String PROPHET_ID = "i00";
@@ -79,7 +86,7 @@ public class Honorifics {
      * only place the three are distinguishable, so the reading of them lives here, beside
      * the salutations it governs, and the wording hangs off it in the bundles.
      */
-    public String houseOf(Object personId) {
+    public static String houseOf(Object personId) {
         String id = personId == null ? "" : personId.toString().trim();
         if (PROPHET_ID.equals(id)) {
             return "prophet";
@@ -96,13 +103,21 @@ public class Honorifics {
     }
 
     /** One name, saluted if it is one of the Fourteen and left alone if it is not. */
-    public String of(Object name, boolean arabic) {
+    public static String of(Object name, boolean arabic) {
         String text = name == null ? "" : name.toString().trim();
         if (text.isEmpty()) {
             return "";
         }
         String salute = (arabic ? AR : EN).get(text);
-        return salute == null ? text : text + " " + salute;
+        if (salute == null) {
+            return text;
+        }
+        if (PROPHET_EN.equals(salute) || PROPHET_AR.equals(salute)) {
+            return text + " " + salute;
+        }
+        boolean lady = LADY_AR.equals(salute) || text.startsWith("Fāṭima");
+        String title = lady ? (arabic ? LADY_TITLE_AR : LADY_TITLE_EN) : (arabic ? IMAM_TITLE_AR : IMAM_TITLE_EN);
+        return title + text.replaceFirst("^the ", "al-") + " " + salute;
     }
 
     /**
@@ -111,7 +126,7 @@ public class Honorifics {
      * Abī Ṭālib», forms no map above holds, so {@link #of} left them bare. The house decides
      * the salutation; a heading that already carries it is left as it is.
      */
-    public String titled(Object name, Object personId, boolean arabic) {
+    public static String titled(Object name, Object personId, boolean arabic) {
         String text = name == null ? "" : name.toString().trim();
         String house = houseOf(personId);
         if (text.isEmpty() || house == null) {
@@ -122,11 +137,43 @@ public class Honorifics {
             case "lady" -> arabic ? LADY_AR : IMAM_EN;
             default -> arabic ? IMAM_AR : IMAM_EN;
         };
-        return text.endsWith(salute) ? text : text + " " + salute;
+        String title = switch (house) {
+            case "prophet" -> "";
+            case "lady" -> arabic ? LADY_TITLE_AR : LADY_TITLE_EN;
+            default -> arabic ? IMAM_TITLE_AR : IMAM_TITLE_EN;
+        };
+        return (text.startsWith(title) ? "" : title) + text + (text.endsWith(salute) ? "" : " " + salute);
+    }
+
+    /**
+     * A narrator's record as the browser is given it: his names, and the names of the Imams he
+     * lived under, with the title and the salutation in them. Every script that prints a name
+     * prints what it is handed, so none of them has to know who is an Imam.
+     */
+    public static Map<String, Object> dressed(Map<String, Object> man) {
+        if (man == null) {
+            return null;
+        }
+        Map<String, Object> out = new LinkedHashMap<>(man);
+        Object id = man.get("person_id") != null ? man.get("person_id") : man.get("id");
+        out.computeIfPresent("display_ar", (k, v) -> titled(v, id, true));
+        out.computeIfPresent("display_en", (k, v) -> titled(v, id, false));
+        if (man.get("life") instanceof Map<?, ?> life) {
+            Map<String, Object> lived = new LinkedHashMap<>();
+            life.forEach((k, v) -> lived.put(String.valueOf(k), v));
+            lived.computeIfPresent("imams", (k, v) -> each(v, false));
+            lived.computeIfPresent("imams_ar", (k, v) -> each(v, true));
+            out.put("life", lived);
+        }
+        return out;
+    }
+
+    private static Object each(Object names, boolean arabic) {
+        return names instanceof List<?> list ? list.stream().map(name -> of(name, arabic)).toList() : names;
     }
 
     /** A list of them, each saluted, joined as the caller would have joined them. */
-    public String join(List<?> names, String separator, boolean arabic) {
+    public static String join(List<?> names, String separator, boolean arabic) {
         if (names == null || names.isEmpty()) {
             return "";
         }
@@ -163,6 +210,12 @@ public class Honorifics {
             + "|\u0639\u0633\u0643\u0631\u064a|\u0633\u062c\u0627\u062f|\u0645\u0647\u062f\u064a))"
             + "(?!\\s*(?:\u0639\u0644\u064a\u0647|\u0635\u0644\u0649)|\\s+\u0628\u0646\\b)");
 
+    /** What may stand before one of those titles and leave no room for «Imam». */
+    private static final java.util.regex.Pattern CALLED_EN = java.util.regex.Pattern.compile(
+            "(?:Imam|Jaʿfar|Mūsā|ʿAlī|Muḥammad|al-Ḥasan|al-Ḥusayn)\\s+$");
+    private static final java.util.regex.Pattern CALLED_AR = java.util.regex.Pattern.compile(
+            "(?:الإمام|الامام|جعفر|موسى|علي|محمد|الحسن|الحسين)\\s+$");
+
     /**
      * A sentence with one of them in it, saluted in place.
      *
@@ -170,14 +223,17 @@ public class Honorifics {
      * says who a man kept company with. The salutation belongs to the reading of that
      * sentence as much as to a name printed on its own.
      */
-    public String salute(Object text, boolean arabic) {
+    public static String salute(Object text, boolean arabic) {
         String body = text == null ? "" : text.toString();
         if (body.isEmpty()) {
             return body;
         }
-        return arabic
-                ? TITLES_AR.matcher(body).replaceAll("$1 " + IMAM_AR)
-                : TITLES_EN.matcher(body).replaceAll("$1 " + IMAM_EN);
+        return (arabic ? TITLES_AR : TITLES_EN).matcher(body).replaceAll(found -> {
+            // «Jaʿfar al-Ṣādiq» and «Imam al-Ṣādiq» have a word in front of the title already.
+            boolean called = (arabic ? CALLED_AR : CALLED_EN).matcher(body.substring(0, found.start())).find();
+            return (called ? "" : arabic ? IMAM_TITLE_AR : IMAM_TITLE_EN)
+                    + found.group(1) + " " + (arabic ? IMAM_AR : IMAM_EN);
+        });
     }
 
 }

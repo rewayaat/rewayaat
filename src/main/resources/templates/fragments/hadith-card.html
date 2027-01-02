@@ -322,8 +322,10 @@
             <span class="rijal__dot" aria-hidden="true">&middot;</span>
             <span th:text="${@counts.of(narration['chainSplits'], 'rijal.summary.splits')}">splits in 1 place</span>
         </th:block>
-        <span class="rijal__dot" aria-hidden="true">&middot;</span>
-        <span th:text="${@counts.of(narration.chainIdentified, 'rijal.summary.identified')}">5 identified</span>
+        <th:block th:if="${narration.chainIdentified > 0 or narration.chainImams == 0}">
+            <span class="rijal__dot" aria-hidden="true">&middot;</span>
+            <span th:text="${@counts.of(narration.chainIdentified, 'rijal.summary.identified')}">5 identified</span>
+        </th:block>
         <th:block th:if="${narration.chainImams > 0}">
             <span class="rijal__dot" aria-hidden="true">&middot;</span>
             <span th:text="${@counts.of(narration.chainImams, 'rijal.summary.imams')}">2 Imams</span>

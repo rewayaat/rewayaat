@@ -259,7 +259,7 @@ public class NarratorFinder {
         Map<String, Object> row = named(man);
         row.put("matched", man.get("matched"));
         row.put("life", man.get("life"));
-        return row;
+        return Honorifics.dressed(row);
     }
 
     private static Map<String, Object> named(Map<String, Object> man) {
@@ -268,7 +268,7 @@ public class NarratorFinder {
         row.put("slug", man.get("slug"));
         row.put("display_ar", man.get("display_ar") != null ? man.get("display_ar") : man.get("name_ar"));
         row.put("display_en", man.get("display_en") != null ? man.get("display_en") : man.get("name"));
-        return row;
+        return Honorifics.dressed(row);
     }
 
     /** An Imam's row carries his id under a name of its own. */

@@ -340,6 +340,11 @@ public class NarratorController {
      * <p>One list, because the preview card and the rijāl panel share a browser cache and
      * a brief from either must be usable by both.
      */
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> dressed(Map<?, ?> man) {
+        return com.rewayaat.service.Honorifics.dressed((Map<String, Object>) man);
+    }
+
     private Map<String, Object> briefOf(Map<String, Object> narrator) {
         Map<String, Object> brief = new LinkedHashMap<>();
         for (String field : new String[]{"person_id", "display_ar", "display_en", "slug",
@@ -358,7 +363,7 @@ public class NarratorController {
         // The seal's ring and the card's footer: narrations his name stands in.
         brief.put("chains", prominent.chainsOf(String.valueOf(narrator.get("person_id"))));
         brief.put("book_count", narrator.get("books") instanceof List<?> books ? books.size() : 0);
-        return brief;
+        return com.rewayaat.service.Honorifics.dressed(brief);
     }
 
     @CrossOrigin(origins = {"*"}, allowCredentials = "false")
@@ -402,6 +407,8 @@ public class NarratorController {
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("ok", true);
         payload.putAll(narratorService.search(query, page, perPage));
+        payload.computeIfPresent("narrators", (key, rows) -> rows instanceof List<?> men
+                ? men.stream().map(man -> man instanceof Map<?, ?> row ? dressed(row) : man).toList() : rows);
         if (withChains && payload.get("narrators") instanceof List<?> found) {
             // A cached count each, at most one page of them; the search box asks for eight.
             // Off by default so the callers that never show it pay nothing.

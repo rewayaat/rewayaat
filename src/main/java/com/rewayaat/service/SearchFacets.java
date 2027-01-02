@@ -311,7 +311,7 @@ public class SearchFacets {
         label.put("display_ar", doc.get("display_ar"));
         label.put("display_en", doc.get("display_en"));
         label.put("slug", doc.get("slug"));
-        return label;
+        return Honorifics.dressed(label);
     }
 
     private static Map<String, Object> bookLabel(BookCatalog.Book book) {

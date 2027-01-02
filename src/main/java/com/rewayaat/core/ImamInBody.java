@@ -195,8 +195,7 @@ public final class ImamInBody {
             return null;
         }
         for (Object step : steps) {
-            if (step instanceof Map<?, ?> row && "imam".equals(String.valueOf(row.get("k")))
-                    && !String.valueOf(row.get("p")).isBlank()) {
+            if (step instanceof Map<?, ?> row && com.rewayaat.service.Honorifics.houseOf(row.get("p")) != null) {
                 return null;  // the chain names one itself
             }
         }

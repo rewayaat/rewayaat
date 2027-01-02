@@ -29,7 +29,13 @@ def main():
     sup=[json.loads(l)["id"] for l in open("release_isnad.jsonl")]; ids=sorted(set(ids)|set(sup)); c=Counter(); books=Counter(); bad=[]
     F=("arabic","english","semantic_matn_source","chain_people","chain_links","chain_links_en","chain_shape","chain_more","chain_supplied")
     get=lambda idx,ids,f:[d for r in ThreadPoolExecutor(4).map(lambda a:ask(idx+"/_mget"+f,{"ids":ids[a:a+200]})["docs"],range(0,len(ids),200)) for d in r if d.get("found")]
-    docs={d["_id"]:d["_source"] for d in get("rewayaat_hadith",ids,"?_source_includes="+",".join(F))}; moved=[]
+    docs={d["_id"]:d["_source"] for d in get("rewayaat_hadith",ids,"?_source_includes="+",".join(F))}
+    import os
+    if "--after-imams" in sys.argv:          # on top of imam_fix.py, until that is in production
+        for l in open("imam_want.jsonl"):
+            r=json.loads(l); i=r.pop("id")
+            if i in docs: docs[i].update({f:v for f,v in r.items() if f in F})
+    moved=[]
     w1=open("glue_want.jsonl","w"); w0=open("glue_was.jsonl","w")
     for i,s in docs.items():
         a=s["arabic"]; C=cuts(a); n=json.loads(json.dumps(s)); n["arabic"]=fix(a)

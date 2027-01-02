@@ -98,6 +98,20 @@ class HadithCardFactoryChainTest {
     }
 
     @Test
+    void anImamIsAnImamHoweverTheStepIsWorded() {
+        // «عن أبيه» is al-Bāqir after al-Ṣādiq, and a step stored as a plain name is al-Riḍā all the same.
+        Map<String, Object> row = card(narration(List.of(
+                Map.of("t", "عَلِيُّ بْنُ إِبْرَاهِيمَ", "p", "n000706", "k", "name"),
+                Map.of("t", "الرِّضَا", "p", "i08", "k", "name"),
+                Map.of("t", "أَبِيهِ", "p", "i07", "k", "relative")), null));
+        assertEquals("imam", chain(row).get(1).get("kind"));
+        assertEquals("imam", chain(row).get(2).get("kind"));
+        assertEquals(2, row.get("chainImams"));
+        assertEquals(1, row.get("chainIdentified"));
+        assertEquals(1, row.get("chainNarrators"), "the Imams are not counted among the narrators");
+    }
+
+    @Test
     @SuppressWarnings("unchecked")
     void anUndecidedStepIsNeitherNotFoundNorLost() {
         // The resolver found three men named Aḥmad b. Muḥammad and would not choose. The
