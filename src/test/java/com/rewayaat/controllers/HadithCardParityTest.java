@@ -53,6 +53,10 @@ class HadithCardParityTest {
             "hadith-card",
             "hadith-card__result-num",
             "card-body",
+            "hadith-card__strip",         // the head of the card on a phone (phone.css)
+            "hadith-card__strip-ref",
+            "hadith-card__strip-place",
+            "icon-action__word",          // the names a phone writes beside the actions
             "hadith-card__layout",
             "hadith-sidecar",
             "hadith-card__meta",
@@ -387,6 +391,19 @@ class HadithCardParityTest {
         for (String cls : List.of("hadith-card", "hadith-sidecar", "hadith-english", "hadith-arabic")) {
             assertTrue(containsClass(index, cls), "search card lost " + cls);
             assertTrue(containsClass(card, cls), "server card lost " + cls);
+        }
+    }
+
+    /**
+     * On a phone the tabs of both cards open as sheets, which one script does for both. A page
+     * that draws a card without it has tabs whose panels phone.css hides and nothing shows.
+     */
+    @Test
+    void everyPageWithACardHasTheSheetItsTabsOpenIn() throws IOException {
+        for (String page : List.of("index.html", "hadith.html", "fragments/site.html")) {
+            String html = read(Path.of("src/main/resources/templates", page));
+            assertTrue(html.contains("/js/card-sheet.js"), page + " lost the script its card tabs open with");
+            assertTrue(html.contains("/css/phone.css"), page + " lost the phone's stylesheet");
         }
     }
 

@@ -81,6 +81,8 @@
     <link th:if="${shelf != null}" href="/css/bookshelf.css" rel="stylesheet" th:href="@{/css/bookshelf.css}"/>
     <!--/* A page with styles of its own names its sheet here; the About page does. */-->
     <link th:if="${pageCss != null}" rel="stylesheet" th:href="@{${pageCss}}"/>
+    <!--/* Last of the site's own sheets: how a narration and its page sit on a phone. */-->
+    <link href="/css/phone.css" rel="stylesheet" th:href="@{/css/phone.css}"/>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&family=Cormorant+Garamond:wght@500;600;700&family=Scheherazade+New:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
           rel="stylesheet"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -362,7 +364,7 @@
     <script src="/js/my-notes.js" th:src="@{/js/my-notes.js}" defer></script>
     <script src="/js/tafsir-explanation.js" th:src="@{/js/tafsir-explanation.js}"></script>
     <script src="/js/hub-pages.js" th:src="@{/js/hub-pages.js}"></script>
-    <script src="/js/meta-drawer.js" th:src="@{/js/meta-drawer.js}" defer></script>
+    <script src="/js/card-sheet.js" th:src="@{/js/card-sheet.js}"></script>
     <script src="/js/support-nudge.js" th:src="@{/js/support-nudge.js}" defer></script>
     <script src="/js/list-depth.js" th:src="@{/js/list-depth.js}" defer></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3HSRTQD7GM"></script>

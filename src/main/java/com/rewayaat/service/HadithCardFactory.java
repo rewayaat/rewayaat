@@ -119,6 +119,7 @@ public class HadithCardFactory {
         row.put("number", number);
         String bookLabel = localised(source, "book", book, locale);
         row.put("label", (bookLabel + (number.isBlank() ? "" : " #" + number)).trim());
+        row.put("reference", reference(bookLabel, str(source.get("volume")), number, locale));
         // The isnād carries a link on each name whose man the rijāl books identify; the
         // spans were measured against this same segmenter's output (see ChainLinks).
         Object chainLinks = source.get("chain_links");
@@ -757,6 +758,21 @@ public class HadithCardFactory {
         addRow(rows, "fa fa-building", label("card.publisher", locale),
                 localised(source, "publisher", str(source.get("publisher")), locale), null, locale);
         return rows;
+    }
+
+    /** "Al-Kafi · Vol. 2 · #829": the head of the card on a phone. No hash in Arabic, where
+     * it is no convention and would land on the wrong side of the numeral. */
+    private String reference(String bookLabel, String volume, String number, PageLocale locale) {
+        List<String> parts = new ArrayList<>();
+        parts.add(bookLabel);
+        if (!volume.isBlank()) {
+            parts.add(messages.getMessage("card.volumeShort",
+                    new Object[]{LocaleDigits.in(locale, volume)}, "Vol. {0}", locale.locale()));
+        }
+        if (!number.isBlank()) {
+            parts.add(locale.isArabic() ? LocaleDigits.in(locale, number) : "#" + number);
+        }
+        return String.join(" · ", parts);
     }
 
     private String label(String key, PageLocale locale) {

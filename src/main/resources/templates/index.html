@@ -52,6 +52,8 @@
          results was styled by manuscript.css alone and the cards in it never turned
          navy. A stylesheet has no business living inside a reactive subtree. */-->
     <link href="/css/narrator-cards.css" rel="stylesheet" th:href="@{/css/narrator-cards.css}"/>
+    <!--/* Last of the site's own sheets: how a narration and its page sit on a phone. */-->
+    <link href="/css/phone.css" rel="stylesheet" th:href="@{/css/phone.css}"/>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&family=Cormorant+Garamond:wght@500;600;700&family=Scheherazade+New:wght@400;700&family=Aref+Ruqaa+Ink:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
           rel="stylesheet"/>
     <link href="/css/pace.css" rel="stylesheet" th:href="@{/css/pace.css}"/>
@@ -199,7 +201,7 @@
                     {{ narratorMatchesExpanded
                         ? t('js.narratorStrip.fewer', 'Show fewer')
                         : t('js.narratorStrip.more', 'Show {0} more')
-                            .replace('{0}', narratorMatches.length - 3) }}
+                            .replace('{0}', num(narratorMatches.length - 3)) }}
                 </button>
             </div>
         </div>
@@ -756,6 +758,11 @@
                             v-bind:data-edits="JSON.stringify(narration.publisher_edits)"
                             th:aria-label="#{js.publisherEdits.open}" aria-expanded="false" th:text="#{card.edited}">Edited</button>
                     <div class="card-body">
+                        <!--/* The head of the card on a phone; see fragments/hadith-card.html. */-->
+                        <div class="hadith-card__strip">
+                            <a class="hadith-card__strip-ref" v-bind:href="localeHref('/hadith/' + (narration._id || narration.id))">{{ narration.reference }}</a>
+                            <span class="hadith-card__strip-place" v-if="totalHits > 1">{{ tr('card.place', '{0} of {1}').replace('{0}', num(resultOrdinal(narration, index))).replace('{1}', num(totalHits)) }}</span>
+                        </div>
                         <div class="row g-4 hadith-card__layout">
                             <aside class="hadith-sidecar hadith-card__meta">
                                 <div class="hadith-sidecar__rail" role="tablist" aria-label="Hadith context panels" th:aria-label="#{sidecar.aria}">
@@ -905,7 +912,7 @@
                                                           v-if="localeField(similar, 'chapter')">{{ localeField(similar, 'chapter') }}</span>
                                                     <!--/* The reason the pair was judged similar was written in
                                                          English by the model that judged it, and has no Arabic. */-->
-                                                    <span class="hadith-sidecar__list-sub"
+                                                    <span class="hadith-sidecar__list-sub hadith-sidecar__list-why"
                                                           th:if="${!isArabic}"
                                                           v-if="similar.matchReason">{{ similar.matchReason }}</span>
                                                 </button>
@@ -1223,6 +1230,7 @@
                                                     v-on:click.stop.prevent="saveNarrationToCollection(narration)"
                                                     aria-label="Save hadith" th:aria-label="#{card.save}" title="Save to collection" th:title="#{card.saveToCollection}">
                                                 <i class="fa fa-bookmark" aria-hidden="true"></i>
+                                                <span class="icon-action__word" th:text="#{card.saveWord}">Save</span>
                                             </button>
                                             <button class="icon-action icon-action--edit" type="button"
                                                     v-if="canEditNarrations()"
@@ -1251,6 +1259,7 @@
                                                         aria-label="Share hadith" th:aria-label="#{card.share}"
                                                         title="Share" th:title="#{card.share}">
                                                     <i class="fa fa-share-from-square" aria-hidden="true"></i>
+                                                    <span class="icon-action__word" th:text="#{card.shareWord}">Share</span>
                                                 </button>
                                                 <ul class="dropdown-menu dropdown-menu-end hadith-copy-menu">
                                                     <li>
@@ -1280,7 +1289,14 @@
                                                     aria-expanded="false" aria-label="My note" th:aria-label="#{note.mine}"
                                                     title="My note" th:title="#{note.mine}">
                                                 <i class="fa fa-feather-pointed" aria-hidden="true"></i>
+                                                <span class="icon-action__word" th:text="#{card.noteWord}">Note</span>
                                                 <span class="note-toggle__new" th:text="#{note.new}">New</span>
+                                            </button>
+                                            <!--/* On a phone the four actions above carry their names, and the rest wait here
+                                                 (card-sheet.js, which lists whatever this card offers and the row does not show). */-->
+                                            <button type="button" class="icon-action icon-action--more" data-card-more aria-haspopup="dialog">
+                                                <i class="fa fa-ellipsis" aria-hidden="true"></i>
+                                                <span class="icon-action__word" th:text="#{card.more}">More</span>
                                             </button>
                                         </div>
                                     </div>
@@ -1367,6 +1383,8 @@
 <script src="/js/share-card-modal.js" th:src="@{/js/share-card-modal.js}"></script>
 <script src="/js/sign-in-prompt.js" th:src="@{/js/sign-in-prompt.js}"></script>
 <script src="/js/my-notes.js" th:src="@{/js/my-notes.js}" defer></script>
+<script src="/js/card-sheet.js" th:src="@{/js/card-sheet.js}"></script>
+<script src="/js/search-place.js" th:src="@{/js/search-place.js}"></script>
 <!--/* Must precede the application scripts: they read window.I18N as they initialise. */-->
 <th:block th:replace="~{fragments/i18n-js :: i18n}"></th:block>
 <script src="/js/vue-components.js" th:src="@{/js/vue-components.js}"></script>

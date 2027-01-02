@@ -79,6 +79,13 @@
         return true;
     }
 
+    function busy(on) {
+        region.classList.toggle("is-loading", on);
+        region.setAttribute("aria-busy", on ? "true" : "false");
+        var strip = document.querySelector(".narrator-tabs");
+        if (strip) { strip.classList.toggle("is-loading", on); }
+    }
+
     var inFlight = null;
     var showing = window.location.pathname + window.location.search;
 
@@ -88,7 +95,9 @@
         }
         var controller = new AbortController();
         inFlight = controller;
-        region.classList.add("is-loading");
+        // The tab answers the finger at once; its page is a second behind.
+        mark(url);
+        busy(true);
         fetch(url, {signal: controller.signal, headers: {"X-Requested-With": "fetch"}})
             .then(function (response) {
                 if (!response.ok) {
@@ -98,7 +107,7 @@
             })
             .then(function (html) {
                 inFlight = null;
-                region.classList.remove("is-loading");
+                busy(false);
                 if (!swap(html, url)) {
                     window.location.href = url;
                     return;
@@ -109,7 +118,13 @@
                 // The reader asked for a different reading of the same man, so put him at
                 // the top of it rather than wherever he happened to be scrolled to.
                 var strip = document.querySelector(".narrator-tabs");
-                if (strip && strip.getBoundingClientRect().top < 0) {
+                if (strip && window.getComputedStyle(strip).position === "sticky") {
+                    // On a phone the strip stays on screen, so it is the region that is
+                    // brought up to it (its scroll-margin is the strip's own height).
+                    if (region.getBoundingClientRect().top < strip.getBoundingClientRect().bottom) {
+                        region.scrollIntoView({block: "start"});
+                    }
+                } else if (strip && strip.getBoundingClientRect().top < 0) {
                     strip.scrollIntoView({block: "start", behavior: "smooth"});
                 }
             })
@@ -118,9 +133,19 @@
                     return;
                 }
                 inFlight = null;
-                region.classList.remove("is-loading");
+                busy(false);
                 window.location.href = url;
             });
+    }
+
+    // What a phone folds away under his name.
+    var more = document.querySelector("[data-rijal-more]");
+    if (more) {
+        more.addEventListener("click", function () {
+            var open = more.getAttribute("aria-expanded") !== "true";
+            more.setAttribute("aria-expanded", open ? "true" : "false");
+            more.parentElement.classList.toggle("is-open", open);
+        });
     }
 
     document.addEventListener("click", function (event) {

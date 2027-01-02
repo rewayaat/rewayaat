@@ -41,6 +41,15 @@
     <!--/* .card-body carries the three-column grid (sidecar | resizer | main) and the
          .row inside it is display:contents, so both wrappers are load-bearing. */-->
     <div class="card-body">
+    <!--/* The head of the card on a phone (phone.css), in place of the number above: which
+         narration this is, and how far down the chapter it stands. */-->
+    <div class="hadith-card__strip">
+        <a class="hadith-card__strip-ref" th:unless="${ownPage}" th:href="${narration.url}"
+           th:text="${narration.reference}">Al-Kafi · Vol. 2 · #829</a>
+        <span class="hadith-card__strip-ref" th:if="${ownPage}" th:text="${narration.reference}">Al-Kafi · Vol. 2 · #829</span>
+        <span class="hadith-card__strip-place" th:if="${it != null and it.size > 1}"
+              th:text="#{card.place(${@localeDigits.of(it.count)},${@localeDigits.of(it.size)})}">1 of 39</span>
+    </div>
     <div class="row g-4 hadith-card__layout">
         <aside class="hadith-sidecar hadith-card__meta">
             <div class="hadith-sidecar__rail" role="tablist" aria-label="Hadith context panels" th:aria-label="#{sidecar.aria}">
@@ -71,7 +80,7 @@
                     <span class="hadith-sidecar__rail-label" th:text="#{sidecar.related}">RELATED</span>
                     <span class="hadith-sidecar__rail-icon"><i class="fa fa-clone" aria-hidden="true"></i></span>
                     <span class="hadith-sidecar__rail-badge"
-                          th:text="${narration.similarCount}">0</span>
+                          th:text="${@localeDigits.of(narration.similarCount)}">0</span>
                 </button>
                 <!--/* Offered in both languages since the v2 links (2026-11): every link has
                      an Arabic reason, and each site shows only tafsir in its own language. */-->
@@ -82,7 +91,7 @@
                     <span class="hadith-sidecar__rail-label" th:text="#{sidecar.tafsir}">TAFSIR</span>
                     <span class="hadith-sidecar__rail-icon"><i class="fa fa-book" aria-hidden="true"></i></span>
                     <span class="hadith-sidecar__rail-badge"
-                          th:text="${narration.quranCount}">0</span>
+                          th:text="${@localeDigits.of(narration.quranCount)}">0</span>
                 </button>
             </div>
 
@@ -216,6 +225,7 @@
                                 th:attr="data-save-hadith=${narration.id}, data-save-label=${narration.label}"
                                 aria-label="Save hadith" th:aria-label="#{card.save}" title="Save to collection" th:title="#{card.saveToCollection}">
                             <i class="fa fa-bookmark" aria-hidden="true"></i>
+                            <span class="icon-action__word" th:text="#{card.saveWord}">Save</span>
                         </button>
 
                         <!--/* No href here on purpose. robots.txt disallows /edit, so a
@@ -243,6 +253,7 @@
                                     aria-expanded="false"
                                     aria-label="Share hadith" th:aria-label="#{card.share}" title="Share" th:title="#{card.share}">
                                 <i class="fa fa-share-from-square" aria-hidden="true"></i>
+                                <span class="icon-action__word" th:text="#{card.shareWord}">Share</span>
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end hadith-copy-menu" data-hub-menu>
                                 <li>
@@ -270,7 +281,14 @@
                                 aria-expanded="false" aria-label="My note" th:aria-label="#{note.mine}"
                                 title="My note" th:title="#{note.mine}">
                             <i class="fa fa-feather-pointed" aria-hidden="true"></i>
+                            <span class="icon-action__word" th:text="#{card.noteWord}">Note</span>
                             <span class="note-toggle__new" th:text="#{note.new}">New</span>
+                        </button>
+                        <!--/* On a phone the four actions above carry their names, and the rest wait here
+                             (card-sheet.js, which lists whatever this card offers and the row does not show). */-->
+                        <button type="button" class="icon-action icon-action--more" data-card-more aria-haspopup="dialog">
+                            <i class="fa fa-ellipsis" aria-hidden="true"></i>
+                            <span class="icon-action__word" th:text="#{card.more}">More</span>
                         </button>
                     </div>
                 </div>

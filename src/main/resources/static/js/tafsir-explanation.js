@@ -184,6 +184,8 @@ window.TafsirExplanation = (function () {
 
     /** Brings the chosen verse, and the summary under it, to the top of the screen. */
     function reveal(panel) {
+        // On a phone it opens as a sheet, and there is nowhere to go (card-sheet.js).
+        if (window.CardSheet && window.CardSheet.inUse()) { return; }
         var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         panel.scrollIntoView({behavior: still ? 'auto' : 'smooth', block: 'start'});
     }

@@ -303,7 +303,8 @@
     function head(mount) {
         var row = make('div', 'my-note__head');
         [['my-note__label', 'note', t('note.mine', 'My note')],
-            ['my-note__private', 'lock', t('note.private', 'Only you can see this')]].forEach(function (part) {
+            ['my-note__private', 'lock', phone.matches
+                ? t('note.privateShort', 'Private') : t('note.private', 'Only you can see this')]].forEach(function (part) {
             var node = make('span', part[0]);
             // The quill of the button that opens it.
             node.innerHTML = part[1] === 'note' ? '<i class="fa fa-feather-pointed" aria-hidden="true"></i>' : svg(part[1]);

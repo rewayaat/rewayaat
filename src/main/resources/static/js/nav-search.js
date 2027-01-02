@@ -240,7 +240,7 @@
                 option: window.rewayaatSuggestion,
                 option_create: function (data, escape) {
                     return '<div class="create">'
-                        + t('js.addTerm', 'Add {0}…')
+                        + t('js.addTerm', 'Search for {0}')
                             .replace('{0}', '<strong>' + escape(data.input) + '</strong>')
                         + '</div>';
                 },
