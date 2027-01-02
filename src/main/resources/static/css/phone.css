@@ -123,7 +123,7 @@
     }
     .hadith-card .hadith-content > .hadith-reading-foot { order: 4; }
     .hadith-card .hadith-content > .hadith-notes { order: 5; }
-    .hadith-card .hadith-content > .my-note { order: 7; }
+    .hadith-card .hadith-content > .my-note { order: 7; margin-top: 12px; }
     .hadith-card .hadith-content > .hadith-card__footer { order: 8; }
 
     /* A chain is small type, and was a grey too faint for it. */
@@ -213,6 +213,10 @@
         line-height: 1.7;
     }
 
+    /* So that all four keep to one line on a 390px phone, as the English ones do. */
+    html[lang="ar"] .hadith-card .hadith-sidecar__rail { gap: 6px; }
+    html[lang="ar"] .hadith-card .hadith-sidecar__rail-btn { gap: 5px; padding-inline: 4px; }
+
     .hadith-card .hadith-sidecar__rail-badge {
         position: static;
         width: auto;
@@ -285,6 +289,27 @@
     .hadith-card .hadith-card__actions .icon-action:active { background: #eef2f8; }
     .hadith-card .hadith-card__actions .icon-action .fa { color: #5d7290; font-size: 15px; }
     .icon-action__word { display: inline; white-space: nowrap; }
+
+    /* A written note's tick sits on the quill. At the button's corner, which is a quarter of
+       the card wide here, it was nearer the next button. It takes no room in the row: its
+       width and the row's gap are given back. */
+    .hadith-card .note-toggle[data-has-note]::before {
+        position: relative;
+        top: -8px;
+        inset-inline-end: auto;
+        inset-inline-start: 8px;
+        flex: none;
+        width: 14px;
+        height: 14px;
+        margin-inline-end: -21px;
+        font-size: 9px;
+        line-height: 14px;
+    }
+    .hadith-card .note-toggle__new { top: 2px; inset-inline-end: 2px; }
+    /* The Arabic word stands taller beside it, so the tick keeps to the quill's far corner. */
+    html[lang="ar"] .hadith-card .note-toggle[data-has-note]::before { inset-inline-start: -5px; }
+    html[lang="ar"] .hadith-card .note-toggle__new { top: 1px; inset-inline-end: 0; line-height: 12px; }
+    .profile-dropdown { border-radius: 14px; }
 
     /* ---------------------------------------------------------------- The pages */
 

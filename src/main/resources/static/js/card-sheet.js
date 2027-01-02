@@ -89,7 +89,7 @@ window.CardSheet = (function () {
             undress(open.panel);
             open.panel = panel;
         }
-        var wording = open.step === 'more' ? t('card.moreTitle', 'More actions') : heading(open.card);
+        var wording = open.step === 'more' ? open.wording : heading(open.card);
         if (title.textContent !== wording) { title.textContent = wording; }
         var first = panel.firstElementChild;
         if (first === head) { return; }
@@ -226,33 +226,53 @@ window.CardSheet = (function () {
 
     // ---- The rest of a card's actions.
 
-    /** Everything the row does not show by name, in a list of its own; each does what its
-     *  button in the card does, by pressing it. */
-    function openMore(card, opener) {
+    /** A list of actions; each does what its button in the card does, by pressing it. */
+    function openActions(card, opener, wording, actions) {
         var panel = make('div', 'card-sheet__more');
-        function add(glyph, text, press) {
+        actions.forEach(function (action) {
             var row = make('button', 'card-sheet__action');
             row.type = 'button';
-            row.appendChild(icon(glyph));
-            row.appendChild(make('span', '', text));
-            row.addEventListener('click', function () { dismiss(); press(); });
+            row.appendChild(icon(action.glyph));
+            row.appendChild(make('span', '', action.button.textContent.trim() || action.button.getAttribute('aria-label')));
+            row.addEventListener('click', function () { dismiss(); action.button.click(); });
             panel.appendChild(row);
-        }
-        card.querySelectorAll('.hadith-copy-dropdown .dropdown-item').forEach(function (item) {
-            add('fa-copy', item.textContent.trim(), function () { item.click(); });
         });
-        card.querySelectorAll('.icon-action--edit:not(.d-none), .icon-action--remove, .icon-action--report')
-            .forEach(function (button) {
-                add(button.querySelector('i').className.replace(/^fa /, ''),
-                    button.getAttribute('aria-label'), function () { button.click(); });
-            });
         document.body.appendChild(panel);
         show(card, 'more', opener);
         open.panel = panel;
+        open.wording = wording;
         back.hidden = true;
         dress();
         title.focus({preventScroll: true});
     }
+
+    function found(card, selector, glyph) {
+        return Array.prototype.map.call(card.querySelectorAll(selector), function (button, i) {
+            return {button: button, glyph: glyph ? glyph[i] : button.querySelector('i').className.replace(/^fa /, '')};
+        });
+    }
+
+    /** Everything the row does not show by name. */
+    function openMore(card, opener) {
+        openActions(card, opener, t('card.moreTitle', 'More actions'),
+            found(card, '.hadith-copy-dropdown .dropdown-item', ['fa-copy', 'fa-copy']).concat(
+                found(card, '.icon-action--edit:not(.d-none), .icon-action--remove, .icon-action--report')));
+    }
+
+    function openShare(card, opener) {
+        openActions(card, opener, t('card.share', 'Share hadith'),
+            found(card, '.hadith-share-dropdown .dropdown-item', ['fa-link', 'fa-image']));
+    }
+
+    // Before the menu's own script, Bootstrap's or hub-pages.js's, sees the press and drops it
+    // down inside the card. On the window, because Bootstrap listens on the document the same way.
+    window.addEventListener('click', function (event) {
+        var share = PHONE.matches && !open && event.target.closest('.hadith-card .hadith-share-trigger');
+        if (!share) { return; }
+        event.preventDefault();
+        event.stopPropagation();
+        openShare(share.closest('.hadith-card'), share);
+    }, true);
 
     // ---- What a tap does. The cards' own handlers have run by now, or run beside this one.
 

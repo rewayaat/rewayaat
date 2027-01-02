@@ -1161,7 +1161,8 @@ body.is-collection-mode .home-nav-links {
     max-width: min(320px, 92vw);
     max-height: calc(100vh - 6rem);
     z-index: 2200;
-    background: var(--surface);
+    /* --surface is let through a little for the cards, and here the page showed behind the words. */
+    background: #fff;
     border: 1px solid var(--border);
     border-radius: 0;
     box-shadow: var(--shadow-xl);
@@ -5213,9 +5214,12 @@ body::after {
     content: "";
     position: absolute;
     top: 20%;
-    left: -40%;
-    width: 30%;
     height: 60%;
+    /* As wide as the bar, with only the light moving in it. The box itself used to travel,
+       and ended past the right edge: that widened the page, and on a phone, where a tap
+       leaves the bar hovered, it stayed widened. */
+    left: 0;
+    width: 100%;
     background: linear-gradient(
         105deg,
         transparent 30%,
@@ -5223,14 +5227,16 @@ body::after {
         rgba(255, 255, 255, 0.12) 50%,
         rgba(255, 255, 255, 0.06) 55%,
         transparent 70%
-    );
-    transition: none;
+    ) -60% 0 / 30% 100% no-repeat;
     pointer-events: none;
     z-index: 0;
-    border-radius: 50%;
 }
 .site-nav:hover::before {
-    animation: navShimmer 0.7s ease-out forwards;
+    animation: navLight 0.7s ease-out forwards;
+}
+@keyframes navLight {
+    0% { background-position-x: -60%; }
+    100% { background-position-x: 160%; }
 }
 @keyframes navShimmer {
     0% { left: -40%; }
@@ -9494,6 +9500,13 @@ body.is-search-mode .site-nav .search-entry-shell {
     isolation: isolate;
 }
 
+/* Each entry being a layer of its own, a menu opened in one went under the next card however
+   high its own z-index. The entry holding an open menu stands above the rest; under the site's
+   bar still. */
+.hadith-entry:has(.dropdown-menu.show) {
+    z-index: 20;
+}
+
 .hadith-card__result-num {
     top: 0;
     left: 33.333%;
@@ -12095,15 +12108,14 @@ a.hub-hero__eyebrow:hover {
    about is this file's decorations. Several of them are light sweeps parked off
    the left edge of their host until a hover animates them across:
 
-       .site-nav::before      left: -40%
        .hub-card::before      transform: translateX(-190%)
        .topic-tag-pills::before, the action rail, the share card
 
    In a left-to-right document a box hanging off the left edge is invisible and
    costs nothing: the browser does not make leftward overflow scrollable. In a
    right-to-left document the left edge is the *end* of the inline axis, so the
-   same box becomes scrollable overflow. .site-nav::before is 40% of the navbar
-   wide, which made the document 1,771px in a 1,280px viewport and pushed the
+   same box becomes scrollable overflow. .site-nav::before was once one, 40% of the
+   navbar wide, which made the document 1,771px in a 1,280px viewport and pushed the
    whole page sideways, with the content cut off at one edge and 506px of empty
    space at the other. */
 
@@ -12117,9 +12129,8 @@ a.hub-hero__eyebrow:hover {
 /* Mirror the sweeps so they enter from the side the reader's eye starts on.
    The clip above already stops them distorting the page; this is what makes
    them sweep the right way rather than backwards. */
-[dir="rtl"] .site-nav::before {
-    left: auto;
-    right: -40%;
+[dir="rtl"] .site-nav:hover::before {
+    animation-direction: reverse;
 }
 
 [dir="rtl"] .hub-card::before {
@@ -20251,7 +20262,8 @@ body.has-note-sheet { overflow: hidden; }
 .my-note__hadith summary .note-icon { transition: transform 160ms ease-out; }
 .my-note__hadith[open] summary .note-icon { transform: rotate(180deg); }
 .my-note__lines { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; flex: 1 1 auto; font-weight: 400; line-height: 1.5; color: var(--text); }
-.my-note__lines:dir(rtl) { font-family: "Scheherazade New", "Amiri", serif; font-size: 1.25rem; }
+/* Tall enough that the marks over the third line stay out of sight under the second. */
+.my-note__lines:dir(rtl) { font-family: "Scheherazade New", "Amiri", serif; font-size: 1.25rem; line-height: 1.8; }
 .my-note__hadith[open] .my-note__lines, .my-note__hadith:not([open]) .my-note__close { display: none; }
 .my-note__hadith p { margin: 0 0 0.5rem; color: var(--text); }
 @media (max-width: 768px) {
@@ -20260,8 +20272,6 @@ body.has-note-sheet { overflow: hidden; }
     /* Its hover sweep waits off the left edge, which widens a right-to-left page. */
     .hadith-card__tags::before { display: none; }
     .hadith-card__actions { flex-wrap: nowrap !important; }
-    /* These panels take the narration's place here, so its note goes with it. */
-    .hadith-content:is(.sidecar-active--similar, .sidecar-active--quran) :is(.note-toggle, .my-note) { display: none !important; }
     .hadith-content .my-note__btn { min-height: 44px; }
     .hadith-content .my-note__tool { width: 44px; height: 44px; }
     /* One row, whatever the width: the words give way, not the buttons. */
