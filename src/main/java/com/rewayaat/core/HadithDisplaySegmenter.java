@@ -16,10 +16,16 @@ public final class HadithDisplaySegmenter {
     private static final int NEAR_AN_OPENING_CHARS = 60;
     private static final int NAMED_WORDS = 3;
     private static final int MAX_CHAIN_HEAD_CHARS = 400;
+    private static final int MAX_PROSE_HEAD_CHARS = 200;
     private static final double CHAIN_BAND_LOW = 0.6;
     private static final double CHAIN_BAND_HIGH = 4.0;
     private static final int CHAIN_BAND_FLOOR = 120;
     private static final int CHAIN_CUE_SPACING = 120;
+    private static final int PROSE_CHARS = 100;
+    private static final int ARABIC_CUE_SPACING = 35;
+    private static final int MOST_TO_A_COLON = 90;
+    private static final Pattern ARABIC_LIST_WORDS = Pattern.compile("(?<!\\S)و?(?:عن|حدثنا|حدثني|اخبرنا|اخبرني|رواية|رواه|روي|روى"
+            + "|بن|ابن|ابي|ابيه|باسناده|رفعه)(?!\\S)");
 
     private static final Pattern HTML_TAG_PATTERN = Pattern.compile("<[^>]+>");
     private static final Pattern MULTISPACE_PATTERN = Pattern.compile("\\s+");
@@ -486,7 +492,70 @@ public final class HadithDisplaySegmenter {
         // English isnād is a translation of the Arabic one, not a second discovery, so its
         // length is known within a factor before a single marker is looked for.
         splitAndAttach(source, "arabic", true);
+        endAtTheLastName(source, "arabic", true);
+        if (source.get("arabicChain") instanceof String chain && !holdsAChain(chain,
+                source.get("chain_people") instanceof java.util.List<?> ? 2 * ARABIC_CUE_SPACING : ARABIC_CUE_SPACING)) {
+            endAtTheColon(source, chain);
+        }
         splitAndAttach(source, "english", false);
+        endAtTheLastName(source, "english", false);
+    }
+
+    /**
+     * A chain whose men are known ends with the last of them, not with the «قال» that answers the question
+     * he was asked. Reads {@code chain_people} and {@code chain_links_en}; without them nothing changes.
+     */
+    private static void endAtTheLastName(Map<String, Object> source, String field, boolean arabic) {
+        if (!(source.get(field + "Chain") instanceof String chain) || !(source.get(field) instanceof String stored)) {
+            return;
+        }
+        String raw = stored.trim();
+        if (!raw.startsWith(chain)) {
+            return;                 // the mashyakha, whose chain stands last
+        }
+        // A search marks the words it found, and the offsets are into the text without the marks.
+        VisibleText visible = toVisibleText(chain);
+        Object people = source.get("chain_people");
+        int cut = arabic ? ChainEnd.arabic(visible.visible(), people)
+                : ChainEnd.english(visible.visible(), source.get("chain_links_en"), people);
+        if (cut <= 0) {
+            return;
+        }
+        SplitResult split = buildSplit(raw, moveSplitBoundaryOutsideHtml(raw, visible.toRawBoundary(cut)));
+        if (split.hasSplit()) {
+            source.put(field + "Chain", split.chain());
+            source.put(field + "Content", split.content());
+        }
+    }
+
+    /**
+     * Whether the words that came out as chain are packed with transmission as one is. Al-Ṣadūq's own account
+     * of the Kaaba ran for a thousand characters up to the first «فقال» in it, and was shown as chain throughout.
+     */
+    private static boolean holdsAChain(String chain, int spacing) {
+        String words = normalizeArabicForMatching(HTML_TAG_PATTERN.matcher(chain).replaceAll("")).normalized();
+        return words.length() < PROSE_CHARS || words.length() <= spacing * (1 + countMatches(ARABIC_LIST_WORDS, words));
+    }
+
+    /** «عن فلان: …»: a short opening keeps its chain up to the colon; anything else was never a chain. */
+    private static void endAtTheColon(Map<String, Object> source, String chain) {
+        String raw = String.valueOf(source.get("arabic")).trim();
+        int colon = chain.indexOf(':');
+        String opening = colon > 0 && colon <= MOST_TO_A_COLON
+                ? normalizeArabicForMatching(chain.substring(0, colon)).normalized().trim() : "";
+        SplitResult split = raw.startsWith(chain) && (opening.startsWith("عن ") || opening.startsWith("الامام "))
+                ? buildSplit(raw, colon + 1) : SplitResult.none();
+        if (split.hasSplit()) {
+            source.put("arabicChain", split.chain());
+            source.put("arabicContent", split.content());
+        } else {
+            source.remove("arabicChain");
+            source.remove("arabicContent");
+        }
+    }
+
+    private static int countMatches(Pattern pattern, String text) {
+        return (int) pattern.matcher(text).results().count();
     }
 
     private static void splitAndAttach(Map<String, Object> source, String field, boolean arabic) {
@@ -689,7 +758,7 @@ public final class HadithDisplaySegmenter {
         // 570 characters — but what fills the space does. An isnād is a list, and a list
         // says «on the authority of» or «from» every few words; a sermon of the same length
         // says it once or not at all.
-        if (arabicChainChars <= 0 && bestSplit > MAX_CHAIN_HEAD_CHARS
+        if (arabicChainChars <= 0 && bestSplit > MAX_PROSE_HEAD_CHARS
                 && !readsLikeAChain(lower, bestSplit)) {
             return -1;
         }

@@ -263,6 +263,31 @@
         });
     }
 
+    /* «عدة من أصحابنا» is several men: pointing at the words, in the chain or over the tree's frame, lights the
+       whole frame and the words together. */
+    var GROUP_LIT = "is-same-group";
+    function groupAt(target) {
+        return target && target.closest
+            ? target.closest(".chain-group, .rijal-supplied__phrase, .rijal-supplied--group > .rijal-supplied__title") : null;
+    }
+    function lightGroup(at) {
+        document.querySelectorAll("." + GROUP_LIT).forEach(function (el) { el.classList.remove(GROUP_LIT); });
+        var hadith = at && at.closest(".hadith-card");
+        if (hadith) {
+            hadith.querySelectorAll(".chain-group, .rijal-supplied--group").forEach(function (el) { el.classList.add(GROUP_LIT); });
+        }
+    }
+    ["pointerover", "focusin"].forEach(function (kind) {
+        document.addEventListener(kind, function (event) {
+            if (event.pointerType !== "touch" && groupAt(event.target)) { lightGroup(groupAt(event.target)); }
+        });
+    });
+    ["pointerout", "focusout"].forEach(function (kind) {
+        document.addEventListener(kind, function (event) {
+            if (groupAt(event.target) && !groupAt(event.relatedTarget)) { lightGroup(null); }
+        });
+    });
+
     /* The narrators the reader is filtering by, tinted wherever they stand in a chain. A style
        rule and not a class on each name: cards and trees drawn later are covered by it too.
        It goes by the narrator's page, so every spelling of the name is marked. */

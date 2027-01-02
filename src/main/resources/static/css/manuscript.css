@@ -15205,6 +15205,8 @@ details.rijal-node:hover {
 
 .rijal-node__who[hidden] { display: none; }
 
+.is-once .rijal-node__ar.arabic-text { overflow: visible; white-space: normal; text-overflow: clip; }
+
 .rijal-node--unknown,
 .rijal-node--several,
 .rijal-node--collective {
@@ -16630,6 +16632,50 @@ div.ledger__cell {
     text-decoration: underline dotted;
     text-underline-offset: 0.25em;
     cursor: pointer;
+}
+
+/* A phrase the chain prints for several men: a heading over them, never a box like theirs. */
+.rijal-supplied__phrase {
+    display: block;
+    color: #fff;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* No box thinner than a name can be read in: a branch is as wide as the men in it need, and the tree scrolls
+   inside the panel where that is more than the screen. */
+@media (max-width: 768px) {
+    .rijal-tree .rijal-node:not(.rijal-node--book) { min-width: 5.2rem; }
+    .rijal-fork .rijal-node:not(.rijal-node--book) { contain: inline-size; width: 100%; }
+    .rijal-tree .rijal-fork__arm { min-width: min-content; }
+    .rijal-tree .rijal-weave { min-width: calc(var(--men, 1) * 5.5rem); }
+    .rijal-weave .rijal-node { contain: inline-size; }
+    .rijal-tree > .rijal-tree__line { width: min-content; min-width: 100%; }
+}
+
+/* A group's men one under another on a phone, where five do not fit side by side. No line and no arrowhead
+   between them: they narrate together, not from each other. */
+@media (max-width: 768px) {
+    .rijal-supplied--group .rijal-fork__arms { flex-direction: column; align-items: center; gap: 0.3rem; }
+    .rijal-supplied--group .rijal-fork.is-meeting > .rijal-fork__arms > .rijal-fork__arm { flex: none; width: 11rem; padding: 0; }
+    .rijal-supplied--group .rijal-fork__arm::before,
+    .rijal-supplied--group .rijal-fork__arm::after,
+    .rijal-supplied--group .rijal-fork__arm > .rijal-tree__line::before,
+    .rijal-supplied--group .rijal-fork__arm > .rijal-tree__line::after,
+    .rijal-supplied--group .rijal-fork__arm .rijal-node::before { content: none !important; }
+}
+
+.rijal-supplied--group { transition: border-color 0.15s, background-color 0.15s; }
+.rijal-supplied--group.is-same-group {
+    border-color: #f3d98a;
+    background-color: rgba(200, 162, 61, 0.28);
+    box-shadow: 0 0 0 2px #f3d98a;
+}
+.chain-group.is-same-group {
+    -webkit-text-stroke: 0.55px currentColor;
+    background-color: rgba(200, 162, 61, 0.28);
+    box-shadow: 0 0 0 2px rgba(200, 162, 61, 0.28);
 }
 
 .rijal-supplied__title:hover { color: #fff; }

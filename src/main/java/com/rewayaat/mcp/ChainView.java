@@ -183,6 +183,11 @@ public final class ChainView {
             + "at the end of the book. This is that route; its last step is the man the printed chain opens "
             + "with. Say it comes from the mashyakha when you use it.";
 
+    private static final String SUPPLIED_BEFORE = "Not printed with this narration. Al-Kulayni often leaves out the "
+            + "head of a chain where it is the same as in a narration just before, and opens with a man further along or "
+            + "with 'from him'. These steps are the head as that earlier narration (source_url) prints it. The last step "
+            + "of each route is the man this chain opens with. Say they come from the earlier chain when you use them.";
+
     private static final String SUPPLIED_TUSI = "Not printed with this narration. Al-Tusi usually opens a chain "
             + "with the author whose book he is quoting, and lists his own routes to those authors once, in the "
             + "mashyakha at the end of the Tahdhib and the Istibsar. The last step of each route is the man the "
@@ -309,6 +314,7 @@ public final class ChainView {
             out.put("other_chains", others);
         }
         boolean tusi = false;
+        boolean before = false;
         List<Map<String, Object>> routes = new ArrayList<>();
         for (Map<String, Object> chain : supplied(source)) {
             Map<String, Object> shown = isnad(chain, language, names, baseUrl);
@@ -319,6 +325,7 @@ public final class ChainView {
                 route.put("source_words", chain.get("words"));
                 route.put("covers", TUSI_COVERS.getOrDefault(chain.get("covers"), ""));
             } else {
+                before = SuppliedRoutes.BEFORE.equals(chain.get("list"));
                 route.put("source_url", NarrationView.url(NarrationView.str(chain.get("entry")), baseUrl));
             }
             route.put("order", shown.get("order"));
@@ -328,7 +335,9 @@ public final class ChainView {
                 theirs.forEach((code, meaning) -> explained.putIfAbsent(String.valueOf(code), String.valueOf(meaning)));
             }
         }
-        if (!routes.isEmpty()) {
+        if (before) {
+            out.put("from_earlier_chain", Map.of("note", SUPPLIED_BEFORE, "routes", routes));
+        } else if (!routes.isEmpty()) {
             out.put("from_mashyakha", Map.of("note", tusi ? SUPPLIED_TUSI : SUPPLIED, "routes", routes));
         }
         out.put("legend", explained);
