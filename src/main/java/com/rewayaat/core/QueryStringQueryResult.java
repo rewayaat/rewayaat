@@ -291,6 +291,9 @@ public class QueryStringQueryResult implements RewayaatQueryResult {
         // Who al-Kulaynī's «عدة من أصحابنا» are, worked out here for the same reason as below.
         result.computeIfPresent("chain_people", (key, steps) -> KulayniGroups.name(steps,
                 text(source.get("book")), text(source.get("arabic")), linkPrefix));
+        for (String chain : List.of("arabicChain", "englishChain")) {
+            result.computeIfPresent(chain, (key, html) -> KulayniGroups.mark(text(html), result.get("chain_people")));
+        }
         // Where the isnād names no Imam and the narration does, say where the chain ends.
         // Computed here rather than in the browser so that the roster of the fourteen
         // stays in one place: the search card draws its chain from chain_people in JS,

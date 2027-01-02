@@ -41,8 +41,11 @@ def main():
     parser.add_argument("--save")
     parser.add_argument("--want", default="release.jsonl")
     parser.add_argument("--was", nargs="+", default=["prod.jsonl", "final.jsonl"])
+    parser.add_argument("--also", nargs="*", default=[], help="more fields the --want file holds, such as notes notes_ar")
     parser.add_argument("--pause", type=float, default=.3)
     args = parser.parse_args()
+    global NEW, SEEN
+    NEW, SEEN = NEW + tuple(args.also), SEEN + tuple(args.also)
     if args.do in ("write", "undo") and not args.save:
         sys.exit("--save FILE is needed: it holds the old values")
 

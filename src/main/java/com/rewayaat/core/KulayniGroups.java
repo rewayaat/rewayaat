@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 /**
  * Who al-Kulaynī meant by «عدة من أصحابنا».
@@ -25,6 +26,9 @@ public final class KulayniGroups {
 
     private static final String KULAYNI = "n001052";
     private static final String GROUP = "عدة من أصحابنا";
+    private static final String OPEN_MARK = "<span class=\"chain-group\">";
+    private static final Pattern ENGLISH_GROUP = Pattern.compile(
+            "(?i)\\b(?:a )?(?:number|group|several) of our (?:people|companions|associates|colleagues|fellows)\\b");
 
     private record Member(String nameEn, String nameAr, String id, String slug) { }
 
@@ -88,6 +92,25 @@ public final class KulayniGroups {
         return changed ? out : chainPeople;
     }
 
+    /**
+     * The chain's HTML with the words for a named group marked, so that the page can light the group's frame in
+     * the tree with them. Nothing is marked where no step has its members ({@link #name}).
+     */
+    public static String mark(String html, Object namedSteps) {
+        if (html == null || html.isBlank() || !(namedSteps instanceof List<?> steps)) {
+            return html;
+        }
+        String out = html;
+        for (Object item : steps) {
+            if (item instanceof Map<?, ?> step && step.get(MEMBERS) != null && !text(step, "t").isBlank()) {
+                out = ENGLISH_GROUP.matcher(out.replace(text(step, "t"), OPEN_MARK + text(step, "t") + "</span>"))
+                        .replaceAll(OPEN_MARK + "$0</span>");
+                break;
+            }
+        }
+        return out;
+    }
+
     private static boolean isHis(List<?> steps, int i, Map<?, ?> step, String book, String arabic) {
         String words = plain(text(step, "t"));
         boolean alone = words.equals(GROUP);
@@ -116,6 +139,9 @@ public final class KulayniGroups {
         String at = prefix == null ? "" : prefix;
         Map<String, String> row = new LinkedHashMap<>();
         row.put("name", at.isEmpty() ? member.nameEn() : member.nameAr());
+        row.put("words", member.nameAr());
+        row.put("person", member.id());
+        row.put("slug", member.slug());
         row.put("href", member.id().isEmpty() ? "" : at + "/narrator/" + member.id() + "/" + member.slug());
         return row;
     }

@@ -32,6 +32,12 @@ public final class SuppliedRoutes {
 
     public static final String FIELD = "chain_supplied";
 
+    /**
+     * The {@code list} of steps an earlier narration printed: al-Kulaynī opens a chain with «عنه», or with a
+     * man he never met, where its head is the one he has just given. {@code entry} is that narration.
+     */
+    public static final String BEFORE = "before";
+
     /** The {@code list} of a route that stands in al-Ṭūsī's own list. */
     public static final String TUSI = "tusi";
     private static final Map<String, Map<String, Object>> TUSI_LIST = read("data/mashyakha-tusi.json");
