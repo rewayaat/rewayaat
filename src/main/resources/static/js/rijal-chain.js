@@ -219,14 +219,40 @@
             });
     }
 
+    /* Gives a tree, and each frame that offers several routes, the width of its widest route from the start, so
+       that turning from one to the next moves nothing else. Returns how many men that is, side by side. */
+    function roomForEveryRoute(tree) {
+        var across = parseInt(tree.style.getPropertyValue("--across"), 10) || 1;
+        tree.querySelectorAll("[data-across]").forEach(function (pick) {
+            across = Math.max(across, parseInt(pick.getAttribute("data-across"), 10) || 1);
+        });
+        tree.style.setProperty("--across", across);
+        tree.querySelectorAll(".rijal-supplied").forEach(function (frame) {
+            var routes = frame.querySelectorAll(":scope > [data-route]");
+            if (routes.length < 2) {
+                return;
+            }
+            var hidden = Array.prototype.map.call(routes, function (route) { return route.hidden; });
+            var widest = 0;
+            frame.style.minWidth = "";
+            frame.style.width = "min-content";
+            routes.forEach(function (route) {
+                routes.forEach(function (one) { one.hidden = one !== route; });
+                widest = Math.max(widest, frame.offsetWidth);
+            });
+            routes.forEach(function (route, i) { route.hidden = hidden[i]; });
+            frame.style.width = "";
+            frame.style.minWidth = widest + "px";
+        });
+        return across;
+    }
+
     /* A tree too wide for the panel opens on its middle, where the branches come from. */
     function centre(body) {
         var trees = body.querySelectorAll(".rijal-tree");
         var grid = body.closest(".card-body");
         if (trees.length && grid) {
-            var across = Math.max.apply(null, Array.prototype.map.call(trees, function (tree) {
-                return parseInt(tree.style.getPropertyValue("--across"), 10) || 1;
-            }));
+            var across = Math.max.apply(null, Array.prototype.map.call(trees, roomForEveryRoute));
             grid.style.setProperty("--tree-room", across * 138 + 44);
         }
         trees.forEach(function (tree) {
@@ -289,14 +315,16 @@
         if (!frame) {
             return;
         }
+        var stood = pick.getBoundingClientRect().left;
         frame.querySelectorAll("[data-route-pick]").forEach(function (one) {
             one.setAttribute("aria-pressed", String(one === pick));
         });
         frame.querySelectorAll(":scope > [data-route]").forEach(function (line) {
             line.hidden = line.getAttribute("data-route") !== pick.getAttribute("data-route-pick");
         });
-        pick.closest(".rijal-tree").style.setProperty("--across", pick.getAttribute("data-across"));
-        centre(pick.closest(".rijal"));
+        // The button stays under the finger: the reader is comparing routes here, not starting the tree again.
+        var tree = pick.closest(".rijal-tree");
+        tree.scrollLeft += pick.getBoundingClientRect().left - stood;
     });
 
     /* Where routes cross, pointing at a man, or tabbing to him, brings out the lines that are his. */
