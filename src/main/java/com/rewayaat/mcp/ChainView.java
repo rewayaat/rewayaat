@@ -183,10 +183,12 @@ public final class ChainView {
             + "at the end of the book. This is that route; its last step is the man the printed chain opens "
             + "with. Say it comes from the mashyakha when you use it.";
 
-    private static final String SUPPLIED_BEFORE = "Not printed with this narration. Al-Kulayni often leaves out the "
-            + "head of a chain where it is the same as in a narration just before, and opens with a man further along or "
-            + "with 'from him'. These steps are the head as that earlier narration (source_url) prints it. The last step "
-            + "of each route is the man this chain opens with. Say they come from the earlier chain when you use them.";
+    private static final String SUPPLIED_BEFORE = "Not printed with this narration. Compilers often leave out the "
+            + "head of a chain where it is the same as in a narration just before, and open with 'by this chain', with "
+            + "'from him', or with a man further along. These steps are the head as that earlier narration (source_url) "
+            + "gives it. The last step of each route is where the printed chain takes over; where that step is a "
+            + "reference, the text names nobody after 'by this chain' and the route is the whole chain. Say these steps "
+            + "come from the earlier chain when you use them.";
 
     private static final String SUPPLIED_TUSI = "Not printed with this narration. Al-Tusi usually opens a chain "
             + "with the author whose book he is quoting, and lists his own routes to those authors once, in the "

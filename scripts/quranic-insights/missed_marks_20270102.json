@@ -1,0 +1,648 @@
+[
+{
+"id": "Al-Amali-Mufid:105",
+"field": "arabic",
+"text": "وفوق كل ذي علم عليم",
+"target": "12:76",
+"kind": "echo"
+},
+{
+"id": "Al-Amali-Mufid:105",
+"field": "english",
+"text": "Over everyone endowed with knowledge, there is One Who knows most",
+"target": "12:76",
+"kind": "echo"
+},
+{
+"id": "Al-Amali-Mufid:205",
+"field": "arabic",
+"text": "هذه الأمثال ضربها الله للناس، وما يعقلها إلا العالمون",
+"target": "29:43",
+"kind": "echo"
+},
+{
+"id": "Al-Amali-Mufid:205",
+"field": "english",
+"text": "These are the examples Allah has set forth for people and none can understand them but the learned ones",
+"target": "29:43",
+"kind": "echo"
+},
+{
+"id": "Al-Amali-Saduq:165",
+"field": "arabic",
+"text": "والله على ما نقول وكيل",
+"target": "28:28",
+"kind": "echo",
+"also": [
+"12:66"
+]
+},
+{
+"id": "Al-Amali-Saduq:165",
+"field": "english",
+"text": "Allah is a guardian and witness to what we say",
+"target": "28:28",
+"kind": "echo",
+"also": [
+"12:66"
+]
+},
+{
+"id": "Al-Amali-Saduq:373",
+"field": "arabic",
+"text": "فلما رجعوا إلى أبيهم، قالوا",
+"target": "12:63",
+"kind": "story"
+},
+{
+"id": "Al-Amali-Saduq:373",
+"field": "english",
+"text": "When they returned to their father, they said",
+"target": "12:63",
+"kind": "story"
+},
+{
+"id": "Al-Amali-Saduq:63",
+"field": "arabic",
+"text": "وما ذلك على الله بعزيز",
+"target": "14:20",
+"kind": "echo",
+"also": [
+"35:17"
+]
+},
+{
+"id": "Al-Amali-Saduq:63",
+"field": "english",
+"text": "there is nothing too great for Allah",
+"target": "14:20",
+"kind": "echo",
+"also": [
+"35:17"
+]
+},
+{
+"id": "Al-Amali-Saduq:80",
+"field": "arabic",
+"text": "ثم قال له: كن فيكون",
+"target": "3:59",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-1-Kulayni:322",
+"field": "arabic",
+"text": "الْقَائِمُ عَلَى كُلِّ نَفْسٍ بِمَا كَسَبَتْ",
+"target": "13:33",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-1-Kulayni:322",
+"field": "english",
+"text": "Allah stands over every soul and what it gains",
+"target": "13:33",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-1-Kulayni:322",
+"field": "arabic",
+"text": "أَنْ يَقُولَ لَهُ كُنْ فَيَكُونُ",
+"target": "36:82",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-1-Kulayni:322",
+"field": "english",
+"text": "say it Be and it is",
+"target": "36:82",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-1-Kulayni:821",
+"field": "arabic",
+"text": "إِنَّ الله يَفْعَلُ مَا يَشَاءُ",
+"target": "22:18",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-1-Kulayni:821",
+"field": "english",
+"text": "Allah certainly does what He wills",
+"target": "22:18",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-6-Kulayni:46",
+"field": "arabic",
+"text": "إِنَّ اللَّهَ يَفْعَلُ مَا يَشَاءُ",
+"target": "22:18",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-6-Kulayni:46",
+"field": "english",
+"text": "Indeed Allah does what He wills",
+"target": "22:18",
+"kind": "echo"
+},
+{
+"id": "Kitab-al-Ghayba-Numani:317",
+"field": "arabic",
+"text": "إن الله يفعل ما يشاء",
+"target": "22:18",
+"kind": "echo"
+},
+{
+"id": "Kitab-al-Ghayba-Numani:317",
+"field": "english",
+"text": "Allah does what he wills",
+"target": "22:18",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-2-Kulayni:1822",
+"field": "arabic",
+"text": "قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ غُرُوبِهَا",
+"target": "20:130",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-2-Kulayni:1822",
+"field": "english",
+"text": "before sunrise and before sunset",
+"target": "20:130",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-2-Kulayni:1832",
+"field": "arabic",
+"text": "وَلَمْ يَكُنْ لَهُ كُفُواً أَحَدٌ",
+"target": "112:4",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-2-Kulayni:1832",
+"field": "english",
+"text": "no one is His partner or one of His kind",
+"target": "112:4",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-4-Kulayni:1489",
+"field": "arabic",
+"text": "وَلَمْ يَكُنْ لَهُ كُفُواً أَحَدٌ",
+"target": "112:4",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-4-Kulayni:1489",
+"field": "english",
+"text": "there is no one like Him",
+"target": "112:4",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-2-Kulayni:1923",
+"field": "arabic",
+"text": "تَوَكَّلْتُ عَلَى الْحَيِّ الَّذِي لا يَمُوتُ",
+"target": "25:58",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-2-Kulayni:1923",
+"field": "english",
+"text": "I place my trust in the Living One who does not die",
+"target": "25:58",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-3-Kulayni:754",
+"field": "arabic",
+"text": "هَذَا مَا وَعَدَنَا الله وَرَسُولُهُ",
+"target": "33:22",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-3-Kulayni:754",
+"field": "english",
+"text": "This is what Allah and His Messenger have promised us",
+"target": "33:22",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-4-Kulayni:119",
+"field": "arabic",
+"text": "لَهُ فِي الآخِرَةِ مِنْ خَلاقٍ",
+"target": "2:200",
+"kind": "echo",
+"also": [
+"2:102"
+]
+},
+{
+"id": "Al-Kafi-Volume-4-Kulayni:1509",
+"field": "arabic",
+"text": "مِنِّي إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ",
+"target": "3:35",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-4-Kulayni:1509",
+"field": "english",
+"text": "accept them from me; You are all-Hearing and all-Knowing",
+"target": "3:35",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-4-Kulayni:227",
+"field": "arabic",
+"text": "وَلا تَجْعَلْ يَدَكَ مَغْلُولَةً إِلى عُنُقِكَ وَلا تَبْسُطْها كُلَّ الْبَسْطِ فَتَقْعُدَ مَلُوماً مَحْسُوراً",
+"target": "17:29",
+"kind": "quote"
+},
+{
+"id": "Al-Kafi-Volume-4-Kulayni:227",
+"field": "english",
+"text": "Do not keep your hands tied up to your neck nor open them excessively to remain thereafter tied down and blame-worthy",
+"target": "17:29",
+"kind": "quote"
+},
+{
+"id": "Al-Kafi-Volume-5-Kulayni:1091",
+"field": "arabic",
+"text": "إِلا أَنْ تَكُونَ تِجَارَةً حَاضِرَةً",
+"target": "2:282",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-5-Kulayni:1091",
+"field": "english",
+"text": "unless it was a hand in hand business deal",
+"target": "2:282",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-5-Kulayni:2074",
+"field": "arabic",
+"text": "وَلا يُزَكِّيهِمْ وَلَهُمْ عَذَابٌ أَلِيمٌ",
+"target": "3:77",
+"kind": "echo",
+"also": [
+"2:174"
+]
+},
+{
+"id": "Al-Kafi-Volume-5-Kulayni:2078",
+"field": "arabic",
+"text": "وَغَضِبَ اللهُ عَلَيْهِ وَلَعَنَهُ وَأَعَدَّ لَهُ جَهَنَّمَ",
+"target": "4:93",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-5-Kulayni:2078",
+"field": "english",
+"text": "Allah becomes angry with him and condemns him, prepares hell for him",
+"target": "4:93",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-5-Kulayni:79",
+"field": "arabic",
+"text": "أَلا لَعْنَةُ اللهِ عَلَى الظَّالِمِينَ",
+"target": "11:18",
+"kind": "echo"
+},
+{
+"id": "Al-Kafi-Volume-5-Kulayni:79",
+"field": "english",
+"text": "Allah's curse be upon the wrongdoers",
+"target": "11:18",
+"kind": "echo"
+},
+{
+"id": "Al-Khisal-Saduq:1226",
+"field": "arabic",
+"text": "وما عند الله خير وأبقى",
+"target": "28:60",
+"kind": "echo",
+"also": [
+"42:36"
+]
+},
+{
+"id": "Al-Khisal-Saduq:1226",
+"field": "english",
+"text": "what is near God is better and more permanent",
+"target": "28:60",
+"kind": "echo",
+"also": [
+"42:36"
+]
+},
+{
+"id": "Al-Khisal-Saduq:659",
+"field": "arabic",
+"text": "فَخُذْ أَرْبَعَةً مِنْ الطَّيْرِ فَصُرْهُنَّ إِلَيْكَ",
+"target": "2:260",
+"kind": "quote"
+},
+{
+"id": "Al-Khisal-Saduq:818",
+"field": "arabic",
+"text": "إني أخاف الله رب العالمين",
+"target": "5:28",
+"kind": "echo",
+"also": [
+"59:16"
+]
+},
+{
+"id": "Al-Khisal-Saduq:818",
+"field": "english",
+"text": "they fear the Lord of the Two Worlds",
+"target": "5:28",
+"kind": "echo",
+"also": [
+"59:16"
+]
+},
+{
+"id": "Al-Tawhid-Saduq:248",
+"field": "arabic",
+"text": "سبحان الله وتعالى عما يشركون",
+"target": "28:68",
+"kind": "echo"
+},
+{
+"id": "Al-Tawhid-Saduq:248",
+"field": "english",
+"text": "Glory be to Allah, and Exalted be He, from what they associate",
+"target": "28:68",
+"kind": "echo"
+},
+{
+"id": "Al-Tawhid-Saduq:372",
+"field": "arabic",
+"text": "فطرة الله التي فطر الناس عليها",
+"target": "30:30",
+"kind": "quote"
+},
+{
+"id": "Al-Tawhid-Saduq:372",
+"field": "english",
+"text": "The nature made by Allah is which He has made men",
+"target": "30:30",
+"kind": "quote"
+},
+{
+"id": "Al-Tawhid-Saduq:450",
+"field": "arabic",
+"text": "يزيد في الخلق ما يشاء",
+"target": "35:1",
+"kind": "echo"
+},
+{
+"id": "Al-Tawhid-Saduq:450",
+"field": "english",
+"text": "Allah increases for the creation whatever He wills",
+"target": "35:1",
+"kind": "echo"
+},
+{
+"id": "Mishkat-al-Anwar-Tabrisi:140",
+"field": "arabic",
+"text": "يزيد في الخلق ما يشاء",
+"target": "35:1",
+"kind": "echo"
+},
+{
+"id": "Mishkat-al-Anwar-Tabrisi:140",
+"field": "english",
+"text": "He will increase which ever He pleases",
+"target": "35:1",
+"kind": "echo"
+},
+{
+"id": "Ghurar-al-Hikam-Amidi:8248",
+"field": "arabic",
+"text": "جَعَلَ اللّهُ لِكُلِّ شَيْء قَدْراً",
+"target": "65:3",
+"kind": "echo"
+},
+{
+"id": "Ghurar-al-Hikam-Amidi:8248",
+"field": "english",
+"text": "Allah has set for everything a measure",
+"target": "65:3",
+"kind": "echo"
+},
+{
+"id": "Kitab-al-Ghayba-Tusi:669",
+"field": "arabic",
+"text": "أماته الله مائة عام ثم بعثه",
+"target": "2:259",
+"kind": "story"
+},
+{
+"id": "Kitab-al-Ghayba-Tusi:669",
+"field": "english",
+"text": "Allah made him die for a hundred a years and then raised him up again",
+"target": "2:259",
+"kind": "story"
+},
+{
+"id": "Maani-al-Akhbar-Saduq:207",
+"field": "arabic",
+"text": "لم يذكر اسم الله عليه",
+"target": "6:121",
+"kind": "echo"
+},
+{
+"id": "Maani-al-Akhbar-Saduq:207",
+"field": "english",
+"text": "the Name of Allah has not been mentioned upon",
+"target": "6:121",
+"kind": "echo"
+},
+{
+"id": "Man-La-Yahduruh-al-Faqih-Volume-3-Saduq:1033",
+"field": "arabic",
+"text": "لَمْ يُذْكَرِ اِسْمُ اَللّٰهِ عَلَيْهِ",
+"target": "6:121",
+"kind": "echo"
+},
+{
+"id": "Man-La-Yahduruh-al-Faqih-Volume-3-Saduq:1033",
+"field": "english",
+"text": "upon whom the name of Allah (swt) has not been mentioned",
+"target": "6:121",
+"kind": "echo"
+},
+{
+"id": "Mishkat-al-Anwar-Tabrisi:723",
+"field": "arabic",
+"text": "له في الآخرة من نصيب",
+"target": "42:20",
+"kind": "echo"
+},
+{
+"id": "Mishkat-al-Anwar-Tabrisi:723",
+"field": "english",
+"text": "will receive no benefits in the Hereafter",
+"target": "42:20",
+"kind": "echo"
+},
+{
+"id": "Mizan-al-Hikma-Rayshahri:1164",
+"field": "arabic",
+"text": "ومَا آمَنَ مَعَهُ إلّا قَلِيلٌ",
+"target": "11:40",
+"kind": "quote"
+},
+{
+"id": "Mizan-al-Hikma-Rayshahri:1164",
+"field": "english",
+"text": "And none believed with him except a few",
+"target": "11:40",
+"kind": "quote"
+},
+{
+"id": "Thawab-al-Amal-wa-iqab-al-Amal-Saduq:233",
+"field": "arabic",
+"text": "شَهْرَیْنِ مُتَتابِعَیْنِ تَوْبَهٌ مِنَ اللَّهِ",
+"target": "4:92",
+"kind": "partial_quote"
+},
+{
+"id": "Thawab-al-Amal-wa-iqab-al-Amal-Saduq:233",
+"field": "english",
+"text": "Fasting for these two months continuously is like repenting before Allah",
+"target": "4:92",
+"kind": "partial_quote"
+},
+{
+"id": "Thawab-al-Amal-wa-iqab-al-Amal-Saduq:784",
+"field": "arabic",
+"text": "أَلْفَ سَنَهٍ إِلَّا خَمْسِینَ عاماً",
+"target": "29:14",
+"kind": "story"
+},
+{
+"id": "Uyun-akhbar-al-Rida-Volume-1-Saduq:158",
+"field": "arabic",
+"text": "الْقَائِمُ عَلى كُلِّ نَفْسٍ بِما كَسَبَتْ",
+"target": "13:33",
+"kind": "echo"
+},
+{
+"id": "Uyun-akhbar-al-Rida-Volume-1-Saduq:158",
+"field": "english",
+"text": "Standing behind every soul regarding what it gains",
+"target": "13:33",
+"kind": "echo"
+},
+{
+"id": "Uyun-akhbar-al-Rida-Volume-2-Saduq:162",
+"field": "arabic",
+"text": "لا يَسْمَعُ وَلا يُبصِرُ",
+"target": "19:42",
+"kind": "echo"
+},
+{
+"id": "Uyun-akhbar-al-Rida-Volume-2-Saduq:162",
+"field": "english",
+"text": "which neither hears nor sees",
+"target": "19:42",
+"kind": "echo"
+},
+{
+"id": "Uyun-akhbar-al-Rida-Volume-2-Saduq:407",
+"field": "arabic",
+"text": "والسّلام على من اتّبع الهدى",
+"target": "20:47",
+"kind": "quote"
+},
+{
+"id": "Al-Kafi-Volume-1-Kulayni:1122",
+"field": "english",
+"text": "3:90",
+"target": "3:90",
+"kind": "number"
+},
+{
+"id": "Al-Kafi-Volume-1-Kulayni:497",
+"field": "english",
+"text": "(22:78)",
+"target": "22:78",
+"kind": "number"
+},
+{
+"id": "Al-Kafi-Volume-1-Kulayni:645",
+"field": "english",
+"text": "Ha Mim",
+"target": "44:1",
+"kind": "quote"
+},
+{
+"id": "Al-Kafi-Volume-1-Kulayni:645",
+"field": "english",
+"text": "(44:1)",
+"target": "44:1",
+"kind": "number"
+},
+{
+"id": "Al-Kafi-Volume-4-Kulayni:851",
+"field": "english",
+"text": "22:78",
+"target": "22:78",
+"kind": "number"
+},
+{
+"id": "Al-Kafi-Volume-5-Kulayni:1996",
+"field": "english",
+"text": "(24:60)",
+"target": "24:60",
+"kind": "number"
+},
+{
+"id": "Al-Kafi-Volume-5-Kulayni:2085",
+"field": "english",
+"text": "(11:82-83)",
+"target": "11:82-83",
+"kind": "number"
+},
+{
+"id": "Mizan-al-Hikma-Rayshahri:2724",
+"field": "english",
+"text": "31:6",
+"target": "31:6",
+"kind": "number"
+},
+{
+"id": "Mizan-al-Hikma-Rayshahri:3788",
+"field": "english",
+"text": "18:110",
+"target": "18:110",
+"kind": "number"
+},
+{
+"id": "Mujam-al-Ahadith-al-Mutabara-Muhsini:334",
+"field": "english",
+"text": "with Firaun in the most severe punishment by morning and night",
+"target": "40:46",
+"kind": "echo"
+},
+{
+"id": "Mujam-al-Ahadith-al-Mutabara-Muhsini:334",
+"field": "english",
+"text": "40:46",
+"target": "40:46",
+"kind": "number"
+},
+{
+"id": "Mujam-al-Ahadith-al-Mutabara-Muhsini:334",
+"field": "arabic",
+"text": "مع فرعون في أشد العذاب غدوا و عشيا",
+"target": "40:46",
+"kind": "echo"
+}
+]
