@@ -181,10 +181,13 @@ def main():
     if refused:
         sys.exit("nothing written while any mark is refused")
     json.dump([(i, d, w and w["_source"], n) for i, d, w, n in changes], open(a.undo, "w"), ensure_ascii=False)
+    lines = []
     for index, i, was, doc in changes:
-        # Only over the copy that was read: a document changed since stops the run here.
-        guard = f"?if_seq_no={was['_seq_no']}&if_primary_term={was['_primary_term']}" if was else "?op_type=create"
-        call(a.es, "PUT", f"{index}/_doc/{quoted(i)}{guard}", doc)
+        # Only over the copy that was read: a document changed since is refused, and named below.
+        guard = {"if_seq_no": was["_seq_no"], "if_primary_term": was["_primary_term"]} if was else {}
+        lines += [json.dumps({"index" if was else "create": dict(guard, _index=index, _id=i)}), json.dumps(doc, ensure_ascii=False)]
+    req = urllib.request.Request(f"{a.es}/_bulk", ("\n".join(lines) + "\n").encode(), {"Content-Type": "application/x-ndjson"})
+    json.load(urllib.request.urlopen(req, timeout=120))
     for index in {c[0] for c in changes}:
         call(a.es, "POST", f"{index}/_refresh")
     READ.clear()
