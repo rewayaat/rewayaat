@@ -16631,6 +16631,7 @@ div.ledger__cell {
     .rijal-tree .rijal-node:not(.rijal-node--book) { min-width: 5.2rem; }
     .rijal-fork .rijal-node:not(.rijal-node--book) { contain: inline-size; width: 100%; }
     .rijal-tree .rijal-fork__arm { min-width: min-content; }
+    .rijal-supplied { min-width: var(--widest-route, 0); }
     .rijal-tree .rijal-weave { min-width: calc(var(--men, 1) * 5.5rem); }
     .rijal-weave .rijal-node { contain: inline-size; }
     .rijal-tree > .rijal-tree__line { width: min-content; min-width: 100%; }
