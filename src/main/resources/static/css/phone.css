@@ -522,10 +522,14 @@
         isolation: auto;
     }
 
+    /* A wide chain is dragged sideways in its sheet. Chrome takes a drag that has nothing left
+       to move for Back, which shut the sheet under the reader's finger. */
     .has-card-sheet,
     .has-card-sheet body {
         overflow: hidden;
+        overscroll-behavior: none;
     }
+    .has-card-sheet .rijal-tree { overscroll-behavior-x: contain; }
 
     .card-sheet__scrim {
         position: fixed;
