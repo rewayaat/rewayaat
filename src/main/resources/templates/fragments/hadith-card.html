@@ -361,7 +361,7 @@
         <th:block th:if="${narration['chainSuppliedBy'] == 'saduq'}"><th:block th:text="#{rijal.supplied.note}">The outlined steps are from al-Ṣadūq's mashyakha:</th:block>
         <th:block th:each="entry, at : ${narration['chainSupplied']}"><th:block th:unless="${at.first}">, </th:block><a
            class="rijal__entry" th:href="${entry['href']}" th:text="#{rijal.supplied.entry(${@localeDigits.of(entry['number'])})}">entry 12</a></th:block>.</th:block>
-        <th:block th:if="${narration['chainSuppliedBy'] == 'before'}"><th:block th:text="#{rijal.supplied.note.before}">The outlined steps are from an earlier chain:</th:block>
+        <th:block th:if="${narration['chainSuppliedBy'] == 'before'}"><th:block th:text="${narration['chainSuppliedAgain']} ? #{rijal.supplied.note.again} : #{rijal.supplied.note.before}">The outlined steps are from an earlier chain:</th:block>
         <th:block th:each="entry, at : ${narration['chainSupplied']}"><th:block th:unless="${at.first}">, </th:block><a
             class="rijal__entry" th:href="${entry['href']}" th:text="#{rijal.supplied.hadith(${@localeDigits.of(entry['number'])})}">hadith 481</a></th:block>.</th:block>
         <th:block th:if="${narration['chainGroup']}" th:text="#{rijal.supplied.note.group}">Al-Kulaynī named the men of his group elsewhere.</th:block>

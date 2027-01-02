@@ -204,4 +204,36 @@ class HadithCardFactoryChainTest {
         assertEquals(0, row.get("chainNotFound"));
         assertEquals(null, row.get("chainNarrators"), "how many carried it is not known");
     }
+
+    private static Map<String, Object> pointingBack(List<?> printed, int at) {
+        Map<String, Object> source = narration(printed, null);
+        source.put("chain_supplied", List.of(Map.of("list", "before", "entry", "Al-Istibsar-Volume-1-Tusi:151",
+                "number", "151", "at", at, "to", List.of(List.of(1), List.of(2)),
+                "people", List.of(Map.of("t", "المفيد", "p", "n1", "k", "name"), Map.of("t", "الصفار", "p", "n2", "k", "name")))));
+        return source;
+    }
+
+    /** «وبهذا الإسناد عن فلان»: the men it stands for are drawn in its place and counted, and the phrase is not. */
+    @Test
+    void aChainThatSaysByThisChainShowsTheMenItMeans() {
+        Map<String, Object> phrase = Map.of("t", "وبهذا الإسناد", "k", "backref_chain", "r", "b:151", "rn", "151");
+        Map<String, Object> row = card(pointingBack(List.of(phrase,
+                Map.of("t", "فضالة", "p", "n3", "k", "name"), Map.of("t", "الصادق", "p", "i06", "k", "imam")), 1));
+        assertEquals(true, row.get("chainSuppliedAgain"));
+        assertEquals(4, row.get("chainNamed"));
+        assertEquals(3, row.get("chainIdentified"));
+        assertEquals(1, row.get("chainImams"));
+        assertFalse(String.valueOf(row.get("chainBlocks")).contains("backref"));
+        assertTrue(String.valueOf(row.get("chainBlocks")).contains("الصفار"));
+    }
+
+    /** «وبهذا الإسناد قال قال رسول الله»: nobody is named after the phrase, so the frame is the whole chain. */
+    @Test
+    void thePhraseAloneStandsForTheWholeChain() {
+        Map<String, Object> row = card(pointingBack(List.of(
+                Map.of("t", "وبهذا الإسناد", "k", "backref_chain", "r", "b:151", "rn", "151")), 0));
+        assertEquals(2, row.get("chainNamed"));
+        assertEquals(1, ((List<?>) row.get("chainBlocks")).size());
+        assertFalse(String.valueOf(row.get("chainBlocks")).contains("backref"));
+    }
 }

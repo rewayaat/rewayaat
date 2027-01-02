@@ -18,6 +18,8 @@ import org.springframework.stereotype.Component;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -472,7 +474,8 @@ public class HadithCardFactory {
         for (Map.Entry<Integer, List<List<Map<?, ?>>>> frame : frames.entrySet()) {
             List<List<Map<String, Object>>> choices = new ArrayList<>();
             for (List<Map<?, ?>> routes : frame.getValue()) {
-                List<Map<String, Object>> one = suppliedTree(routes, printed.get(frame.getKey()), everyone, locale);
+                List<Map<String, Object>> one = suppliedTree(routes, printed.get(frame.getKey()), everyone,
+                        str(source.get("book")), locale);
                 if (one == null) {
                     return;
                 }
@@ -483,9 +486,13 @@ public class HadithCardFactory {
         @SuppressWarnings("unchecked")
         List<Map<String, Object>> tree = labelled((List<Map<String, Object>>) row.get("chainBlocks"), drawn, false);
         String by = all.get(0).get("list") == null ? "saduq" : str(all.get(0).get("list"));
+        int drawnFrames = frames(tree);
+        // «وبهذا الإسناد» is not a stored step everywhere; the route says so where it is only in the text.
+        boolean again = SuppliedRoutes.BEFORE.equals(by) && (withoutPointers(tree, frames.keySet())
+                | all.stream().anyMatch(route -> Boolean.TRUE.equals(route.get("again"))));
         // A man inside a crossing has no place under him for his route, and a note about an outlined
         // part would then speak of nothing.
-        if (frames(tree) < drawn.size()) {
+        if (drawnFrames < drawn.size()) {
             return;
         }
         int most = drawn.values().stream().mapToInt(List::size).max().orElse(1);
@@ -499,6 +506,14 @@ public class HadithCardFactory {
         row.put("chainSuppliedWidths", widths);
         row.put("chainSuppliedBy", by);
         row.put("chainSuppliedOpen", most > 1);
+        row.put("chainSuppliedAgain", again);
+        if (again) {
+            countAgain(row, printed, drawn.values());
+            // The Imam the narration names is not set over the chain when it has him already.
+            if (row.get("chainEndsInBody") instanceof Map<?, ?> ends && everyone.contains(str(ends.get("person")))) {
+                row.remove("chainEndsInBody");
+            }
+        }
         // «Reached al-Faqīh through two narrators» would be said over a tree that shows six.
         row.remove("chainNarrators");
         row.remove("chainRoutes");
@@ -507,13 +522,55 @@ public class HadithCardFactory {
         row.put("chainIds", String.join(",", everyone));
     }
 
+    /**
+     * Takes out «وبهذا الإسناد» where the steps it stands for are drawn: beside them it would read as one more
+     * man. It is the step the frame hangs on, where the text names nobody after it, or the one before.
+     */
+    private static boolean withoutPointers(List<Map<String, Object>> tree, Set<Integer> frames) {
+        return tree.removeIf(block -> block.get("link") instanceof Map<?, ?> link && "backref".equals(link.get("kind"))
+                && block.get("index") instanceof Integer at && (frames.contains(at) || frames.contains(at + 1)));
+    }
+
+    /** «وبهذا الإسناد» stands for its men, so the summary counts them, each once, and not the phrase. */
+    private static void countAgain(Map<String, Object> row, List<?> printed,
+                                   Collection<List<List<Map<String, Object>>>> drawn) {
+        Map<String, String> kinds = new LinkedHashMap<>();
+        printed.forEach(link -> count((Map<?, ?>) link, kinds));
+        drawn.forEach(choices -> choices.forEach(blocks -> count(blocks, kinds)));
+        kinds.values().removeIf("backref"::equals);
+        Map<String, Integer> sums = new HashMap<>();
+        kinds.values().forEach(kind -> sums.merge(kind, 1, Integer::sum));
+        row.put("chainIdentified", sums.getOrDefault("man", 0));
+        row.put("chainImams", sums.getOrDefault("imam", 0));
+        row.put("chainSeveral", sums.getOrDefault("several", 0));
+        row.put("chainNotFound", sums.getOrDefault("unknown", 0));
+        row.put("chainGroups", sums.getOrDefault("collective", 0));
+        row.put("chainNamedGroups", sums.getOrDefault("group", 0));
+        row.put("chainGaps", sums.getOrDefault(ChainShape.GAP, 0));
+        row.put("chainNamed", kinds.size() - sums.getOrDefault(ChainShape.GAP, 0));
+    }
+
+    /** Every box of a drawing by who stands in it: a man by his page, anybody else by his place. */
+    private static void count(Object drawing, Map<String, String> kinds) {
+        if (drawing instanceof List<?> items) {
+            items.forEach(item -> count(item, kinds));
+        } else if (drawing instanceof Map<?, ?> map) {
+            if (map.get("words") != null && map.get("kind") != null) {
+                String person = str(map.get("person"));
+                kinds.putIfAbsent(person.isBlank() ? "@" + System.identityHashCode(map) : person, str(map.get("kind")));
+            } else {
+                map.values().forEach(value -> count(value, kinds));
+            }
+        }
+    }
+
     /** The routes to one man as one drawing under him, each of their men in one box; null where they cannot be drawn. */
     private static List<Map<String, Object>> suppliedTree(List<Map<?, ?>> routes, Object man, Set<String> everyone,
-                                                          PageLocale locale) {
+                                                          String book, PageLocale locale) {
         List<Map<String, Object>> links = new ArrayList<>();
         List<Map<?, ?>> here = new ArrayList<>();
         for (Map<?, ?> route : routes) {
-            List<Map<String, Object>> men = suppliedMen(route, Map.of("p", str(((Map<?, ?>) man).get("person")), "t", str(((Map<?, ?>) man).get("words"))), locale);
+            List<Map<String, Object>> men = suppliedMen(route, Map.of("p", str(((Map<?, ?>) man).get("person")), "t", str(((Map<?, ?>) man).get("words"))), book, locale);
             if (men == null) {
                 return null;
             }
@@ -573,11 +630,11 @@ public class HadithCardFactory {
     }
 
     /** A route's men as links, or null where one could not be made. */
-    private static List<Map<String, Object>> suppliedMen(Map<?, ?> route, Map<?, ?> leadsTo, PageLocale locale) {
+    private static List<Map<String, Object>> suppliedMen(Map<?, ?> route, Map<?, ?> leadsTo, String book, PageLocale locale) {
         Map<String, Object> drawn = new LinkedHashMap<>();
         List<Object> steps = new ArrayList<>((List<?>) route.get("people"));
         steps.add(leadsTo);
-        List<?> named = (List<?>) KulayniGroups.name(steps, SuppliedRoutes.BEFORE.equals(route.get("list")) ? "Al-Kāfi" : "",
+        List<?> named = (List<?>) KulayniGroups.name(steps, SuppliedRoutes.BEFORE.equals(route.get("list")) ? book : "",
                 null, locale.prefix());
         addChain(drawn, named.subList(0, named.size() - 1), null, "", locale);
         if (!(drawn.get("chain") instanceof List<?> men) || men.size() != ((List<?>) route.get("people")).size()) {

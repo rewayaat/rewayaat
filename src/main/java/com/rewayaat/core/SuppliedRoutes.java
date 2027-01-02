@@ -33,8 +33,9 @@ public final class SuppliedRoutes {
     public static final String FIELD = "chain_supplied";
 
     /**
-     * The {@code list} of steps an earlier narration printed: al-Kulaynī opens a chain with «عنه», or with a
-     * man he never met, where its head is the one he has just given. {@code entry} is that narration.
+     * The {@code list} of steps an earlier narration printed: a compiler opens a chain with «وبهذا الإسناد» or
+     * «عنه», or with a man he never met, where its head is the one he has just given. {@code entry} is that
+     * narration.
      */
     public static final String BEFORE = "before";
 
