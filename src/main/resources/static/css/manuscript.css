@@ -15194,6 +15194,8 @@ details.rijal-node:hover {
 
 .rijal-node__who[hidden] { display: none; }
 
+.is-once .rijal-node__ar.arabic-text { overflow: visible; white-space: normal; text-overflow: clip; }
+
 .rijal-node--unknown,
 .rijal-node--several,
 .rijal-node--collective {

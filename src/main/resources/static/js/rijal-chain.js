@@ -98,6 +98,25 @@
         return arabic() ? brief.display_ar : (brief.display_en || brief.display_ar);
     }
 
+    /* A name as its letters alone: no vowel marks, one spelling of hamza and yāʾ, and «أبي» and «أبا» as «أبو». */
+    function letters(words) {
+        return String(words || "").replace(/[\u0610-\u061a\u0640\u064b-\u065f\u0670\u200b-\u200f]/g, "")
+            .replace(/[أإآٱ]/g, "ا").replace(/[یى]/g, "ي").replace(/ک/g, "ك").replace(/ة/g, "ه")
+            .replace(/\s+/g, " ").trim().split(" ")
+            .map(function (word) { return word === "ابي" || word === "ابا" ? "ابو" : word === "ابن" ? "بن" : word; }).join(" ");
+    }
+
+    /* On the Arabic site the man's name under the printed one often only says it again. The words stay in the
+       box, hidden, because the line about where the routes meet reads them from there. */
+    function onlyOnce(link, who) {
+        var printed = arabic() && who && link.querySelector(".rijal-node__ar");
+        if (printed && who.textContent
+                && (" " + letters(printed.textContent) + " ").indexOf(" " + letters(who.textContent) + " ") !== -1) {
+            who.hidden = true;
+            link.classList.add("is-once");      // the printed name is all there is now: shown whole, not cut
+        }
+    }
+
     /** Fills one link from the brief for its man. */
     function fill(link, brief) {
         var imam = link.classList.contains("rijal-link--imam");
@@ -149,6 +168,7 @@
             var brief = held[link.getAttribute("data-rijal-id")];
             if (brief) {
                 fill(link, brief);
+                onlyOnce(link, link.querySelector("[data-rijal-who]"));
             }
         });
         // «…, both going back to al-Hasan b. Mahbub»: in the words his own box uses.
